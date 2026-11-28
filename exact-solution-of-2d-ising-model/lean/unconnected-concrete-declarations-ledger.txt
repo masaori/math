@@ -123,7 +123,6 @@ Ising2D.Conjugation.mul_mul_inv_rev_matrix
 Ising2D.Conjugation.units_mul_inv_rev_matrix
 Ising2D.Dnbhd
 Ising2D.Dnbhd_convex
-Ising2D.E_mul_E
 Ising2D.EvenSectorBridge.cvec_reVec_add
 Ising2D.EvenSectorBridge.exists_maximizer
 Ising2D.EvenSectorBridge.rayleighSup_le_two_mul_LambdaM
@@ -716,7 +715,6 @@ Ising2D.neg_one_pow_mul_neg_one_pow
 Ising2D.neg_sub_neg_matrix
 Ising2D.neg_thetaTilde_add_int_mul
 Ising2D.one_dimensional_subspace_is_multiples_of_nonzero_element
-Ising2D.one_eq_sum_E
 Ising2D.one_le_gamma1R_thetaTilde
 Ising2D.one_sub_cos_eq
 Ising2D.onsager_exact_solution

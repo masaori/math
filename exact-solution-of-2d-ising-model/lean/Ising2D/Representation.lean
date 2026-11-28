@@ -17,7 +17,6 @@
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Data.Matrix.Basis
 import Mathlib.LinearAlgebra.Multilinear.Basic
-import Ising2D.NecSuf.MatrixUnits
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.TheoremTensorBasis
 
 open scoped TensorProduct
@@ -138,20 +137,52 @@ theorem matrixUnitBasis_apply (IJ : Conf M × Conf M) :
     matrixUnitBasis M IJ = E IJ.1 IJ.2 :=
   Matrix.stdBasis_eq_single _ _ _
 
-/-- 人手証明 003 Step 2 の積公式 `E_{IJ} E_{KL} = δ_{JK} E_{IL}`。
+/-- 人手証明 `centralizer_is_scalar` Step 2 の積公式 `E_{IJ} E_{KL} = δ_{JK} E_{IL}`。
 
-必要十分版は `Ising2D/NecSuf/MatrixUnits.lean` の
-`Ising2D.NecSuf.single_mul_single_eq_ite`（係数は任意の半環、添字は 4 つとも別の型でよい）。
-ここではその特殊化として、係数 `ℂ`・添字 `Conf M` の場合を人手証明の記法で述べる。 -/
+成分 `(P, Q)` を `mat_mult` の和 `Σ_R (E_{IJ})_{PR} (E_{KL})_{RQ}` で計算する。
+本文の Step 2 は `E_{IJ}` をクロネッカー積 `E_{i_1 j_1} ⊠ ⋯ ⊠ E_{i_M j_M}` として定め、
+`kronecker_product_rule` (1) と `kronecker_multilinear` で示すが、Lean の `E` は `Conf M` で添字づけた
+行列の単位（`Matrix.single`）として定めてあるので、その鎖を辿れない（定義の食い違いは未定義の記号の観点の件）。
+必要十分版 `Ising2D.NecSuf.single_mul_single_eq_ite` の特殊化としての導出は
+`MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/LemmaCentralizerIsScalarFromNecSuf.lean` の
+`E_mul_E_of_necSuf` にある。 -/
 theorem E_mul_E (I J K L : Conf M) :
-    E I J * E K L = if J = K then E I L else 0 :=
-  NecSuf.single_mul_single_eq_ite I J K L
+    E I J * E K L = if J = K then E I L else 0 := by
+  have hE : ∀ A B P Q : Conf M, E A B P Q = if A = P ∧ B = Q then 1 else 0 :=
+    fun A B P Q => Matrix.single_apply A B 1 P Q
+  ext P Q
+  rw [Matrix.mul_apply]
+  by_cases h : J = K
+  · rw [if_pos h, Finset.sum_eq_single J]
+    · rw [hE, hE, hE, ← h]
+      by_cases hP : I = P <;> by_cases hQ : L = Q <;> simp [hP, hQ]
+    · intro R _ hR
+      rw [hE, if_neg (fun hc => hR hc.2.symm), zero_mul]
+    · intro hJ; exact absurd (Finset.mem_univ J) hJ
+  · rw [if_neg h, Matrix.zero_apply]
+    refine Finset.sum_eq_zero fun R _ => ?_
+    rw [hE, hE]
+    by_cases hR : J = R
+    · have h2 : ¬(K = R ∧ L = Q) := fun hc => h (hR.trans hc.1.symm)
+      rw [if_neg h2, mul_zero]
+    · rw [if_neg (fun hc => hR hc.2), zero_mul]
 
-/-- 人手証明 003 Step 2 の単位元の展開 `I = Σ_P E_{PP}`。
+/-- 人手証明 `centralizer_is_scalar` Step 2 の単位元の展開 `I = Σ_P E_{PP}`。
 
-必要十分版は `Ising2D.NecSuf.one_eq_sum_single`（係数は任意の半環、添字は任意の有限型）。 -/
-theorem one_eq_sum_E : (1 : TensorPow M) = ∑ P : Conf M, E P P :=
-  NecSuf.one_eq_sum_single
+成分 `(P, Q)` を、和の成分（`finite_sum_of_matrices_entrywise`）と単位行列の成分で計算する。
+本文はクロネッカー積の積の規則と多重線型性で示すが、`E_mul_E` と同じ理由でその鎖を辿れない。
+必要十分版 `Ising2D.NecSuf.one_eq_sum_single` の特殊化としての導出は `one_eq_sum_E_of_necSuf`
+（`LemmaCentralizerIsScalarFromNecSuf.lean`）にある。 -/
+theorem one_eq_sum_E : (1 : TensorPow M) = ∑ P : Conf M, E P P := by
+  have hE : ∀ A B P Q : Conf M, E A B P Q = if A = P ∧ B = Q then 1 else 0 :=
+    fun A B P Q => Matrix.single_apply A B 1 P Q
+  ext P Q
+  rw [Matrix.sum_apply, Matrix.one_apply, Finset.sum_eq_single P]
+  · rw [hE]
+    by_cases h : P = Q <;> simp [h]
+  · intro R _ hR
+    rw [hE, if_neg (fun hc => hR hc.1)]
+  · intro hP; exact absurd (Finset.mem_univ P) hP
 
 end MatrixUnits
 

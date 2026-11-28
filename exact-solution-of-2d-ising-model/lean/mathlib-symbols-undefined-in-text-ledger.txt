@@ -3506,12 +3506,6 @@ Ising2D.matrixUnitBasis_apply	Prod.fst
 Ising2D.matrixUnitBasis_apply	Prod.snd
 Ising2D.matrix_add_hasRealEntries	HAdd.hAdd@Matrix[?,?,Complex],Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.add
 Ising2D.matrix_add_hasRealEntries	Matrix@?,?,Complex
-Ising2D.matrix_centralizer_is_scalar	DecidableEq
-Ising2D.matrix_centralizer_is_scalar	Fintype
-Ising2D.matrix_centralizer_is_scalar	HMul.hMul@Matrix[?,?,Complex],Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
-Ising2D.matrix_centralizer_is_scalar	HSMul.hSMul@Complex,Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.smul
-Ising2D.matrix_centralizer_is_scalar	Matrix@?,?,Complex
-Ising2D.matrix_centralizer_is_scalar	OfNat.ofNat@Matrix[?,?,Complex],1@One.toOfNat1
 Ising2D.matrix_conjTranspose_norm	Matrix.frobeniusNormedAddCommGroup@Fin,Fin,Complex@Fin.fintype,Fin.fintype,Complex.instNormedAddCommGroup
 Ising2D.matrix_conjTranspose_norm	Norm.norm@Matrix[Fin,Fin,Complex]@Matrix.frobeniusNormedAddCommGroup
 Ising2D.matrix_conjTranspose_tendsto	Filter.Tendsto

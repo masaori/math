@@ -262,7 +262,11 @@ targets=(
   Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm
   Ising2D.centralizer_is_scalar
   Ising2D.centralizer_is_scalar_abstract
-  # --- 全章の土台（Representation.lean。行列単位は NecSuf/MatrixUnits.lean）と、転送行列・射影の章の一部 ---
+  Ising2D.matrix_centralizer_is_scalar_of_necSuf
+  Ising2D.centralizer_is_scalar_of_necSuf
+  Ising2D.E_mul_E_of_necSuf
+  Ising2D.one_eq_sum_E_of_necSuf
+  # --- 全章の土台（Representation.lean。必要十分版の行列単位は NecSuf/MatrixUnits.lean）と、転送行列・射影の章の一部 ---
   Ising2D.tensorPowAlgEquiv
   Ising2D.toFinPowAlgEquiv
   Ising2D.E_mul_E

@@ -12,8 +12,10 @@
   `E_{IJ} E_{KL} = δ_{JK} E_{IL}`,  `I = Σ_P E_{PP}`
 
 具体版（`Mat(2, ℂ)^{⊗M}` = `TensorPow M` の側）は `Ising2D/Representation.lean` の
-`Ising2D.E_mul_E` と `Ising2D.one_eq_sum_E` にあり、いずれも本ファイルの必要十分版からの
-特殊化として導出される。
+`Ising2D.E_mul_E` と `Ising2D.one_eq_sum_E` にある（成分の計算で示し、本ファイルを使わない）。
+本ファイルの特殊化としての導出は
+`Ising2D/MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/LemmaCentralizerIsScalarFromNecSuf.lean`
+の `E_mul_E_of_necSuf`・`one_eq_sum_E_of_necSuf` にある。
 
 ## 必要十分版が何を明らかにするか
 
