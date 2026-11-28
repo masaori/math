@@ -81,7 +81,7 @@ theorem toCl_numberedHomomorphismFromMatrix (QY : QuadraticSpaceWithBasis Y) (e 
 
 /-! ### Ω̂ が直交基底の元の像を送る先 -/
 
-/-- 本文 `claim_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix` を、
+/-- 本文 `theorem_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix` を、
 必要十分版の主張を Ω̂ = Ω̂_N ∘ T_Y で引き戻して得たもの。 -/
 theorem numberedHomomorphismToMatrix_first_of_necSuf (QY : QuadraticSpaceWithBasis Y) (e : ℕ → Y)
     (he : IsOrthonormalBasisFamily QY.space QY.form (D.M + D.M) e) (m : ℕ) (hm : 1 ≤ m ∧ m ≤ D.M) :
@@ -92,7 +92,7 @@ theorem numberedHomomorphismToMatrix_first_of_necSuf (QY : QuadraticSpaceWithBas
     imaginaryUnit_mul_self inverseOfTwo mul_inverseOfTwo QY.toNecSuf
     ((isQuadraticForm_iff_necSuf QY.space QY.form).1 QY.isQuadraticForm) e he.toNecSuf m hm
 
-/-- 本文 `claim_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix` を、
+/-- 本文 `theorem_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix` を、
 必要十分版の主張を Ω̂ = Ω̂_N ∘ T_Y で引き戻して得たもの。 -/
 theorem numberedHomomorphismToMatrix_second_of_necSuf (QY : QuadraticSpaceWithBasis Y) (e : ℕ → Y)
     (he : IsOrthonormalBasisFamily QY.space QY.form (D.M + D.M) e) (m : ℕ) (hm : 1 ≤ m ∧ m ≤ D.M) :

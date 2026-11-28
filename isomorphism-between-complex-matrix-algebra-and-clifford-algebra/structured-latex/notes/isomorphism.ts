@@ -39,8 +39,8 @@ export default defineNotes([
         "あちらの虚数単位 ", math(String.raw`i`), " は、この本文の ", math(String.raw`\mathrm{i}`), "（", ref("def_imaginary_unit"), "）に当たり、", math(String.raw`(Y,Q)`), " を ",
         math(String.raw`(\mathbb{C}^{2M},\sum_a v_a^2)`), "、", math(String.raw`e`), " を標準基底にとった場合があちらの設定である。この場合に系の同型 ",
         math(String.raw`\widehat{\Omega}`), " は、", math(String.raw`\gamma_Y(e_m)`), "・", math(String.raw`\gamma_Y(e_{M+m})`), " をあちらの ", math(String.raw`Z_m`), "・", math(String.raw`Y_m`), " へ送る（",
-        ref("claim_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix"), "、",
-        ref("claim_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix"), "）。",
+        ref("theorem_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix"), "、",
+        ref("theorem_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix"), "）。",
       ]),
       paragraph([
         "番号付け ", math(String.raw`r_M`), " は、本文の 2 進の番号付け（", ref("claim_binary_numbering_is_numbering_of_power_set"), " の写像。", math(String.raw`M`),

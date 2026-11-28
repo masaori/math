@@ -11,9 +11,9 @@
   def_homomorphism_from_general_clifford_algebra_to_matrices_indexed_by_numbers      numberedHomomorphismToMatrix（Ω̂）    なし
   def_homomorphism_to_general_clifford_algebra_from_matrices_indexed_by_numbers      numberedHomomorphismFromMatrix（Ω̂'） h が 1 + 1 の両側の逆元
                                                                                                                           （Ω' を作るため）
-  claim_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix
+  theorem_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix
                                                                                      numberedHomomorphismToMatrix_first    (1 + 1) · h = 1
-  claim_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix
+  theorem_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix
                                                                                      numberedHomomorphismToMatrix_second   (1 + 1) · h = 1
   theorem_homomorphisms_between_general_clifford_algebra_and_matrices_indexed_by_numbers_are_mutually_inverse_isomorphisms
                                                                                      numberedHomomorphisms_mutually_inverse_of_family・
@@ -68,7 +68,7 @@ def numberedHomomorphismFromMatrix (hneg : ∀ a : K, a + -a = 0) (hneg_mul : �
 
 /-! ### Ω̂ が直交基底の元の像を送る先 -/
 
-/-- 本文 `claim_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix`
+/-- 本文 `theorem_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix`
 の必要十分版：Ω̂(γ_Y(e_m)) = Z^{(2^M)}_m。 -/
 theorem numberedHomomorphismToMatrix_first (hneg : ∀ a : K, a + -a = 0) (hneg_mul : ∀ a b : K, (-a) * b = -(a * b))
     (hneg_neg : ∀ a : K, -(-a) = a) (i : K) (hi : i * i = -1) (h : K) (hh : (1 + 1) * h = 1)
@@ -87,7 +87,7 @@ theorem numberedHomomorphismToMatrix_first (hneg : ∀ a : K, a + -a = 0) (hneg_
   _ = numberedJordanWignerZ C.valuedMaps C.mul_comm C.uniqueness.mul_zero i D.M m :=
       firstSiteHighestReindexMatrix_jordanWignerZ C.valuedMaps C.mul_comm C.uniqueness.mul_zero i D.M m
 
-/-- 本文 `claim_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix`
+/-- 本文 `theorem_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix`
 の必要十分版：Ω̂(γ_Y(e_{M+m})) = Y^{(2^M)}_m。 -/
 theorem numberedHomomorphismToMatrix_second (hneg : ∀ a : K, a + -a = 0) (hneg_mul : ∀ a b : K, (-a) * b = -(a * b))
     (hneg_neg : ∀ a : K, -(-a) = a) (i : K) (hi : i * i = -1) (h : K) (hh : (1 + 1) * h = 1)

@@ -13945,10 +13945,10 @@ a
     ],
   },
   {
-    id: "isomorphism_claim_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix",
-    kind: "claim",
-    title: { text: "番号の行列環への写像は、直交基底の前半の元の像を番号で添字づけた Zm へ送る" },
-    labels: ["claim_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix"],
+    id: "isomorphism_theorem_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix",
+    kind: "theorem",
+    title: { text: "系：Jordan–Wigner 行列への接続：番号の行列環への写像は、直交基底の前半の元の像を番号で添字づけた Zm へ送る" },
+    labels: ["theorem_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix"],
     statement: [
       paragraph([
         math(String.raw`M`), " を ", ref("def_setting_of_general_even_dimensional_corollary"), "、", math(String.raw`\gamma_Y`), " を ",
@@ -13971,10 +13971,10 @@ a
     ],
   },
   {
-    id: "isomorphism_claim_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix",
-    kind: "claim",
-    title: { text: "番号の行列環への写像は、直交基底の後半の元の像を番号で添字づけた Ym へ送る" },
-    labels: ["claim_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix"],
+    id: "isomorphism_theorem_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix",
+    kind: "theorem",
+    title: { text: "系：Jordan–Wigner 行列への接続：番号の行列環への写像は、直交基底の後半の元の像を番号で添字づけた Ym へ送る" },
+    labels: ["theorem_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix"],
     statement: [
       paragraph([
         math(String.raw`M`), " を ", ref("def_setting_of_general_even_dimensional_corollary"), "、", math(String.raw`\gamma_Y`), " を ",

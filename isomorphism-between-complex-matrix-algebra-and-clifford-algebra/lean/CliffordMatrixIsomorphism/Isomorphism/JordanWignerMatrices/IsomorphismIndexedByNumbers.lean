@@ -6,9 +6,9 @@ Mat_{1,…,2^M}(ℂ) へ移した写像 Ω̂ := ν_{r_M} ∘ Ω・Ω̂' := Ω' �
   本文のラベル                                                                       このファイル
   def_homomorphism_from_general_clifford_algebra_to_matrices_indexed_by_numbers      numberedHomomorphismToMatrix（Ω̂）
   def_homomorphism_to_general_clifford_algebra_from_matrices_indexed_by_numbers      numberedHomomorphismFromMatrix（Ω̂'）
-  claim_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix
+  theorem_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix
                                                                                      numberedHomomorphismToMatrix_first
-  claim_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix
+  theorem_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix
                                                                                      numberedHomomorphismToMatrix_second
   theorem_homomorphisms_between_general_clifford_algebra_and_matrices_indexed_by_numbers_are_mutually_inverse_isomorphisms
                                                                                      numberedHomomorphisms_mutually_inverse_of_family・
@@ -69,7 +69,7 @@ def numberedHomomorphismFromMatrix (QY : Clifford.QuadraticSpaceWithBasis Y) (e 
 
 /-! ### Ω̂ が直交基底の元の像を送る先 -/
 
-/-- 本文 `claim_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix`：
+/-- 本文 `theorem_homomorphism_to_matrices_indexed_by_numbers_sends_first_half_of_orthonormal_basis_to_jordan_wigner_z_matrix`：
 Ω̂(γ_Y(e_m)) = Z^{(2^M)}_m。 -/
 theorem numberedHomomorphismToMatrix_first (QY : Clifford.QuadraticSpaceWithBasis Y) (e : ℕ → Y)
     (he : IsOrthonormalBasisFamily QY.space QY.form (D.M + D.M) e) (m : ℕ) (hm : 1 ≤ m ∧ m ≤ D.M) :
@@ -83,7 +83,7 @@ theorem numberedHomomorphismToMatrix_first (QY : Clifford.QuadraticSpaceWithBasi
   -- claim_reindexing_of_jordan_wigner_z_matrix_is_jordan_wigner_z_matrix_indexed_by_numbers
   _ = numberedJordanWignerZ D.M m := firstSiteHighestReindexMatrix_jordanWignerZ D.M m
 
-/-- 本文 `claim_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix`：
+/-- 本文 `theorem_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix`：
 Ω̂(γ_Y(e_{M+m})) = Y^{(2^M)}_m。 -/
 theorem numberedHomomorphismToMatrix_second (QY : Clifford.QuadraticSpaceWithBasis Y) (e : ℕ → Y)
     (he : IsOrthonormalBasisFamily QY.space QY.form (D.M + D.M) e) (m : ℕ) (hm : 1 ≤ m ∧ m ≤ D.M) :
