@@ -23402,6 +23402,7 @@ A\cap(E\setminus F)
                       labels: ["claim_even_edge_set_count"],
                       habitat: "N",
                       lean: [
+                        "Ising2DLambda.Tools.finiteConnectedGraph_evenEdgeSet_count_edges",
                         "Ising2DLambda.Tools.finiteConnectedGraph_evenEdgeSet_count",
                         "Ising2DLambda.NecSuf.Tools.evenEdgeSet_count",
                         "Ising2DLambda.Tools.finiteConnectedGraph_evenEdgeSet_count_from_necSuf",
@@ -23429,11 +23430,11 @@ A\cap(E\setminus F)
                         displayMath(String.raw`\begin{aligned}
 |E|+1-|V|
 &=|E|+1-(|F|+1)
-&&\bigl(\because\ \blkref{claim_finite_tree_edge_count}\bigr)\\
+&& \bigl(\because\ \blkref{claim_finite_tree_edge_count}\bigr)\\
 &=|E|-|F|
-&&\bigl(\because\ \mathbb N\text{ の四則}\bigr)\\
+&& \bigl(\because\ \mathbb N\text{ の四則}\bigr)\\
 &=|E\setminus F|
-&&\bigl(\because\ F\subseteq E\text{ と有限集合の差の個数}\bigr)
+&& \bigl(\because\ F\subseteq E\text{ と有限集合の差の個数}\bigr)
 \end{aligned}`),
                         displayMath(String.raw`|E\setminus F|\in\mathbb N\qquad\bigl(\because\ \blkref{def_cardinality_notation}\bigr)`),
                         displayMath(String.raw`\begin{aligned}

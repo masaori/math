@@ -42,4 +42,16 @@ theorem finiteConnectedGraph_evenEdgeSet_count {n : ℕ} (G : FiniteSimpleGraph 
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_powerset]
   rw [hpowerset, hout]
 
+/-- The count stated with the paper's finite edge set, rather than a graph API. -/
+theorem finiteConnectedGraph_evenEdgeSet_count_edges {n : ℕ}
+    (G : FiniteSimpleGraphEdgeData n)
+    (hG : FiniteGraphConnected G.toSimpleGraph) :
+    Nat.card {A : Finset (Sym2 (Fin n)) // IsEvenEdgeSubsetOfData n G A} =
+      2 ^ (G.edges.card + 1 - n) := by
+  classical
+  have hcount := finiteConnectedGraph_evenEdgeSet_count G.toSimpleGraph hG
+  rw [G.edgeFinset_toSimpleGraph] at hcount
+  simpa only [IsEvenEdgeSubsetOfData, IsEvenEdgeSubsetOf,
+    G.edgeFinset_toSimpleGraph] using hcount
+
 end Ising2DLambda.Tools
