@@ -167,4 +167,20 @@ theorem finiteGraphConnected_has_spanningTree {n : ℕ} (G : FiniteSimpleGraph n
   intro u ⟨p⟩
   exact hinvariant.2 p.1 p.2
 
+/-- The spanning tree has the paper's vertex set and an actual subset of its edge set. -/
+theorem finiteGraphConnected_has_spanningTree_edges {n : ℕ}
+    (G : FiniteSimpleGraphEdgeData n)
+    (hG : FiniteGraphConnected G.toSimpleGraph) :
+    ∃ T : FiniteSimpleGraphEdgeData n,
+      FiniteTree T.toSimpleGraph ∧ T.edges ⊆ G.edges := by
+  classical
+  obtain ⟨T, hT⟩ := finiteGraphConnected_has_spanningTree G.toSimpleGraph hG
+  let Td := FiniteSimpleGraphEdgeData.ofSimpleGraph T
+  have hTd : Td.toSimpleGraph = T :=
+    FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph T
+  refine ⟨Td, ?_, ?_⟩
+  · simpa only [hTd] using hT.1
+  · exact (FiniteSimpleGraphEdgeData.toSimpleGraph_le_iff Td G).mp
+      (hTd ▸ hT.2)
+
 end Ising2DLambda.Tools

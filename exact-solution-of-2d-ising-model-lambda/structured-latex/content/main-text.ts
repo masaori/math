@@ -4576,7 +4576,7 @@ y+_{\mathbb{Z}/L\mathbb{Z}}\bar1
                             " と置く。", math(String.raw`\mathbb{Q}`),
                             " の Archimedes 性により、ある ", math(String.raw`n\in\mathbb{N}`), " が存在して",
                           ]),
-                          displayMath(String.raw`\frac{1}{n+1}<\varepsilon\qquad(\because\ \mathbb{Q}\text{ の Archimedes 性})`),
+                          displayMath(String.raw`\frac{1}{n+1}<\varepsilon\qquad\bigl(\because\ \mathbb{Q}\text{ の Archimedes 性}\bigr)`),
                           paragraph([
                             "となる。", math(String.raw`N:=n+1\in\mathbb{N}`), "、",
                             math(String.raw`h_N:=1/N\in\mathbb{Q}`), " と置く。",
@@ -4587,15 +4587,15 @@ y+_{\mathbb{Z}/L\mathbb{Z}}\bar1
                           displayMath(String.raw`\begin{aligned}
 h_N\cdot h_N
 &<h_N
-&&(\because\ 0<h_N<1\ \text{と}\ \mathbb{Q}\ \text{の積の単調性})\\
+&&\bigl(\because\ 0<h_N<1\ \text{と}\ \mathbb{Q}\ \text{の積の単調性}\bigr)\\
 &=\frac{1}{N}
-&&(\because\ h_N\text{ の定義})\\
+&&\bigl(\because\ h_N\text{ の定義}\bigr)\\
 &=\frac{1}{n+1}
-&&(\because\ N=n+1)\\
+&&\bigl(\because\ N=n+1\bigr)\\
 &<\varepsilon
-&&(\because\ n\ \text{の取り方})\\
+&&\bigl(\because\ n\ \text{の取り方}\bigr)\\
 &\le\delta
-&&(\because\ \varepsilon=\min\{\delta,1\})
+&&\bigl(\because\ \varepsilon=\min\{\delta,1\}\bigr)
 \end{aligned}`),
                           paragraph([
                             "である。よって ", math(String.raw`N`), " と ", math(String.raw`h_N`),
@@ -22249,6 +22249,7 @@ F_i&=F_{i-1}\cup\{e\}\quad\bigl(\because\ \text{辺選択の規則}\bigr)\\
                       labels: ["claim_finite_connected_graph_has_spanning_tree"],
                       habitat: "N",
                       lean: [
+                        "Ising2DLambda.Tools.finiteGraphConnected_has_spanningTree_edges",
                         "Ising2DLambda.Tools.finiteGraphConnected_has_spanningTree",
                         "Ising2DLambda.NecSuf.Tools.forestEdgeScan_spanningTree",
                       ],
