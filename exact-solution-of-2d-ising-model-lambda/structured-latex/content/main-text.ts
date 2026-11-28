@@ -99007,10 +99007,10 @@ q_{\vec e,\vec f}
                       paragraph(["もし ", math(String.raw`r\in T_P`), " なら ", math(String.raw`p(\vec e)\in P`), " なので、"]),
                       displayMath(String.raw`\begin{aligned}
 \vec f&=\kappa(\vec e)&&\bigl(\because\ \blkref{claim_local_pairing_matching_pair_support}\bigr),\\
-\operatorname{src}(\vec f)&=\operatorname{src}(\vec e)&&\bigl(\because\ \blkref{claim_local_pairing_matching_pair_support}\bigr).
+\operatorname{src}(\vec f)&=\operatorname{src}(\vec e)&&\bigl(\because\ \blkref{claim_local_pairing_matching_pair_support}\bigr)
 \end{aligned}`),
                       paragraph(["昇順対の二元は相異なるので ", math(String.raw`\vec f\ne\vec e`), " である。もし ", math(String.raw`r\notin T_P`), " なら ", math(String.raw`p(\vec e)\notin P`), " なので、"]),
-                      displayMath(String.raw`\vec f=\iota(\vec e)\quad\bigl(\because\ \blkref{claim_local_pairing_matching_pair_support}\bigr).`),
+                      displayMath(String.raw`\vec f=\iota(\vec e)\quad\bigl(\because\ \blkref{claim_local_pairing_matching_pair_support}\bigr)`),
                       paragraph(["標識は ", math(String.raw`p(\vec e)\in P`), " の真偽だけで定まり、長い対と短い対の二元集合が一致する場合にも選択は変わらない。"]),
                     ],
                   },
