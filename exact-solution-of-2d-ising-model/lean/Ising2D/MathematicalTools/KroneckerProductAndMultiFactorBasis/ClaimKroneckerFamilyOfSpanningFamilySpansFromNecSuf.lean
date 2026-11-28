@@ -15,6 +15,7 @@
    `matrix_eq_sum_E` と、`E_{I,J}` が行列単位のクロネッカー積であること（`E_eq_siteProd_single`）から得る。
 -/
 import Ising2D.NecSuf.MultilinearImageOfSpanningFamilySpans
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.TheoremTensorBasisFromNecSuf
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerFamilyOfSpanningFamilySpans
 
 namespace Ising2D

@@ -21,10 +21,16 @@
 | Step 3 の `E_{I,J} = E_{i_1j_1} ⊠ ⋯ ⊠ E_{i_Mj_M}`（`tensor_basis` の定義と、その Step 2 の行列単位であること） | `E_eq_siteProd_single` |
 | Step 3（`tensor_basis` (1) の展開、`C(M)`、Step 1 で結ぶ） | `kronecker_family_of_spanning_family_spans` |
 
+Step 3 の `tensor_basis` (1) の展開 `X = Σ_{I,J} X_{IJ} E_{I,J}` は、`tensor_basis` (1) に具体版の宣言が無いので、
+その証明が引く `matrix_units_form_basis` の Step 1 の式 (C) と Step 2（係数 `b_t := A_{π_1(t)π_2(t)}`）の成分の鎖を、
+添字の組 `(I, J)` について証明の中で辿る。人手は全単射 `π : {1, …, 4^M} → 𝓘_M × 𝓘_M` で並べるが、Lean は組を添字とする和で書く。
+Lean の `E I J` は `Matrix.single` なので、`E_{I,J}` の成分は `tensor_basis` の Step 2 の `E_{I,J} = E^{(2^M,2^M)}_{ν(I)ν(J)}` の形で
+直接読み、式 (C) の `δ_{kk}δ_{ll}` の二つの δ は一つの条件 `I = K ∧ J = L` の場合分けになる。
+式 (C) の具体版 `matUnit_linComb_apply` を引かないのは、本文のこの証明が `matrix_units_form_basis` を直接引かないためである。
+
 必要十分版は `Ising2D/NecSuf/MultilinearImageOfSpanningFamilySpans.lean`、
 具体版をその特殊化として得る導出は `ClaimKroneckerFamilyOfSpanningFamilySpansFromNecSuf.lean`。
 -/
-import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.TheoremTensorBasisFromNecSuf
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
 
 namespace Ising2D
@@ -126,7 +132,7 @@ theorem E_eq_siteProd_single (I J : Conf M) :
 /-- **`<kronecker_family_of_spanning_family_spans>` の形式化**: `b_1, …, b_4` が `Mat(2, ℂ)` を張るならば、
 任意の `X ∈ Mat(2^M, ℂ)` は `b_{a_1} ⊠ ⋯ ⊠ b_{a_M}` の ℂ-線型結合である。
 
-人手 Step 3: `tensor_basis` (1) の展開 `X = Σ_{I,J} X_{IJ} E_{I,J}`（Lean の `matrix_eq_sum_E`）、
+人手 Step 3: `tensor_basis` (1) の展開 `X = Σ_{I,J} X_{IJ} E_{I,J}`（証明の中の `hX`。`matrix_units_form_basis` の式 (C) と Step 2 の成分の計算）、
 各 `E_{I,J}` が `C(M)`（条件は空）で `𝒮` に入ること、Step 1 で結ぶ。 -/
 theorem kronecker_family_of_spanning_family_spans (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)
     (hb : ∀ A : Matrix (Fin 2) (Fin 2) ℂ, ∃ c : Fin 4 → ℂ, A = ∑ a, c a • b a)
@@ -139,7 +145,29 @@ theorem kronecker_family_of_spanning_family_spans (b : Fin 4 → Matrix (Fin 2) 
       fun k hk => absurd hk (by omega)                                    -- `C(M)`（`M < k` となる `k` は無い）
   have h := linComb_mem_kroneckerFamilyCombinations b Finset.univ
     (fun IJ : Conf M × Conf M => E IJ.1 IJ.2) (fun IJ => X IJ.1 IJ.2) hE  -- Step 1（`r → N, X_t → E_{I_t,J_t}`）
-  rw [← matrix_eq_sum_E M X] at h                                         -- `tensor_basis` (1): `X = Σ κ_t E_{I_t,J_t}`
+  have hX : X = ∑ IJ : Conf M × Conf M, X IJ.1 IJ.2 • E IJ.1 IJ.2 := by  -- `tensor_basis` (1): `X = Σ κ_t E_{I_t,J_t}`
+    ext K L                                                               -- 行列の等号は成分ごとの等号
+    symm
+    calc (∑ IJ : Conf M × Conf M, X IJ.1 IJ.2 • E IJ.1 IJ.2) K L
+        = ∑ IJ : Conf M × Conf M, (X IJ.1 IJ.2 • E IJ.1 IJ.2) K L :=
+          Matrix.sum_apply K L _ _                                        -- `finite_sum_of_matrices_entrywise`
+      _ = ∑ IJ : Conf M × Conf M, X IJ.1 IJ.2 * E IJ.1 IJ.2 K L := by
+          simp only [Matrix.smul_apply, smul_eq_mul]                      -- `def_matrix_scalar_multiple` を各 `(I, J)` へ
+      _ = X K L * E K L K L := by
+          rw [Finset.sum_eq_single (K, L)
+            (fun IJ _ hIJ => by                                           -- `(I, J) ≠ (K, L)` の項は `0_ℂ`
+              have hE0 : E IJ.1 IJ.2 K L = 0 := by
+                show Matrix.single IJ.1 IJ.2 (1 : ℂ) K L = 0
+                rw [Matrix.single_apply, if_neg]                          -- `tensor_basis` の Step 2 と `def_kronecker_delta`
+                rintro ⟨h1, h2⟩
+                exact hIJ (Prod.ext h1 h2)
+              rw [hE0, mul_zero])                                         -- `complex_times_zero_is_zero`
+            (fun h => absurd (Finset.mem_univ (K, L)) h)]                 -- `finite_sum_with_single_nonzero_term`
+      _ = X K L * 1 := by
+          show X K L * Matrix.single K L (1 : ℂ) K L = X K L * 1
+          rw [Matrix.single_apply, if_pos ⟨rfl, rfl⟩]                     -- `tensor_basis` の Step 2 と `def_kronecker_delta`
+      _ = X K L := mul_one _                                              -- `complex_one_is_multiplicative_identity`
+  rw [← hX] at h
   exact h
 
 end Ising2D
