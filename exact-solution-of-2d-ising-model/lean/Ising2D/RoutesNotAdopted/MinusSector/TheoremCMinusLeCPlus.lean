@@ -74,15 +74,21 @@ theorem quad_le_sectorRayleighSup_pos {W : Matrix (Conf M) (Conf M) ℝ} (hpos :
 /-- **人手証明の定理 `c_minus_le_c_plus`** `c_-(M) ≤ c_+(M)`。 -/
 theorem c_minus_le_c_plus {W : Matrix (Conf M) (Conf M) ℝ}
     (hpsd : ∀ x : Conf M → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (hpos : ∀ k l, 0 < W k l) :
-    sectorRayleighSup W (epsilonR M) (-1 : ℝ) ≤ sectorRayleighSup W (epsilonR M) 1 :=
-  NecSuf.sectorRayleighSup_neg_le_pos hpsd (fun k l => (hpos k l).le)
+    sectorRayleighSup W (epsilonR M) (-1 : ℝ) ≤ sectorRayleighSup W (epsilonR M) 1 := by
+  have h : epsilonR M = NecSuf.permMat (flipConf (M := M)) :=
+    Matrix.ext fun l k => by rw [epsilonR_apply, NecSuf.permMat_apply]
+  rw [h]
+  exact NecSuf.sectorRayleighSup_neg_le_pos hpsd (fun k l => (hpos k l).le)
     flipConf_involutive
 
 /-- 上の非負版（必要十分版で分かった、本当に効いている仮定）。 -/
 theorem c_minus_le_c_plus_of_nonneg {W : Matrix (Conf M) (Conf M) ℝ}
     (hpsd : ∀ x : Conf M → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (hnn : ∀ k l, 0 ≤ W k l) :
-    sectorRayleighSup W (epsilonR M) (-1 : ℝ) ≤ sectorRayleighSup W (epsilonR M) 1 :=
-  NecSuf.sectorRayleighSup_neg_le_pos hpsd hnn flipConf_involutive
+    sectorRayleighSup W (epsilonR M) (-1 : ℝ) ≤ sectorRayleighSup W (epsilonR M) 1 := by
+  have h : epsilonR M = NecSuf.permMat (flipConf (M := M)) :=
+    Matrix.ext fun l k => by rw [epsilonR_apply, NecSuf.permMat_apply]
+  rw [h]
+  exact NecSuf.sectorRayleighSup_neg_le_pos hpsd hnn flipConf_involutive
 
 /-! ## 章 011 の `W = V_1^{1/2} V_2 V_1^{1/2}` への特殊化 -/
 

@@ -440,7 +440,7 @@
 | 人手の段 | Lean |
 | --- | --- |
 | `u_k := |x_k|`, `uᵀWu ≥ |xᵀWx| ≥ xᵀWx` | `NecSuf.quad_le_quad_absVec`（`NecSuf/PermMatrix.lean`） |
-| `ε` は置換行列（`trace_of_epsilon_V_plus` Step 3 (b)）、`‖εu‖ = ‖u‖ = ‖x‖ = 1` | `epsilonR M = permMat flipConf`、`NecSuf.vecNormSq_permMat_mulVec`、`NecSuf.vecNormSq_absVec` |
+| `ε` は置換行列（`trace_of_epsilon_V_plus` Step 3 (b)）、`‖εu‖ = ‖u‖ = ‖x‖ = 1` | `epsilonR M` は成分ごとに `permMat flipConf`（記録の定理 `onsager_step3_c_le_two_c_plus` は証明の中で示して渡す。同じ等式の導出は `epsilonR_eq_permMat_of_necSuf`）、`NecSuf.vecNormSq_permMat_mulVec`、`NecSuf.vecNormSq_absVec` |
 | `εv = v`（`ε² = I`）、`v ≠ 0` | `permMat_mul_self`、`v ≥ u` から `‖v‖² ≥ ‖u‖² = 1` |
 | `‖v‖² = 2 + 2uᵀεu ≤ 4`（Cauchy–Schwarz） | 必要十分版 `NecSuf.psd_cauchy_schwarz` を内積の双線型形式 `NecSuf.dotProductBilin'` で |
 | `vᵀWv = 2uᵀWu + 2uᵀWεu ≥ 2uᵀWu`（`εᵀ = ε`, `εW = Wε`, `ε² = I`） | `NecSuf.mulVec_dotProduct_selfadjoint'`（`εᵀ = ε`）、仮定 `hcomm`、`NecSuf.bilin_nonneg_of_nonneg` |

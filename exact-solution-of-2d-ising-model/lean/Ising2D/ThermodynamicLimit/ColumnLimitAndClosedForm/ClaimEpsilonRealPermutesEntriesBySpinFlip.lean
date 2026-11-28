@@ -40,7 +40,9 @@
 
 必要十分版は置かない。`ε` の成分は具体的な行列 `σ^x` の成分と `{-1,1}` の場合分けの計算であり、並べ替えの主張は引いた主張
 （`ε` の成分、包含が和と積を保つこと、一つの項のほかが 0 の和）を 1 回ずつ当てることに尽きる。置換行列の一般の性質は
-`Ising2D/NecSuf/PermMatrix.lean` にあり、`epsilonR_mulVec_apply` はその系である（人手と 1 対 1 なのはこちら）。
+`Ising2D/NecSuf/PermMatrix.lean` にある。人手と 1 対 1 なのは本ファイルの `epsilon_real_permutes_entries_by_spin_flip` である。
+`M = 0` も含めて置いた `epsilonR_mulVec_apply` は `epsilonR` の成分表示から直接示し、置換行列の特殊化としての導出は
+`ClaimEpsilonIsRealSymmetricFromNecSuf.lean` にある。
 -/
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimTraceEpsilonVPlusMatrixEntries
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum

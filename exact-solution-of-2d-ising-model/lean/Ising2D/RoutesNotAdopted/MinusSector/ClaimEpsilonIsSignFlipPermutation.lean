@@ -14,7 +14,9 @@
 「`π` は不動点をもたない」と奇セクターの単位ベクトル `x_0` など、`(−)` セクターにだけ効く部分である。
 
 必要十分版は `Ising2D/NecSuf/PermSector.lean`（同じラベル）。
-本ファイルの (1)(3)(4) は必要十分版 `Ising2D.NecSuf.permMat_*` の**系として**導いてある。
+(1) の成分の `0/1` と行の和は、実行列 `epsilonR` の成分表示 `epsilonR_apply` から直接示す。`𝓡_± ≠ ∅` は
+必要十分版 `Ising2D.NecSuf.sectorSet_*_nonempty` の**系として**導いてある（`epsilonR` が `NecSuf.permMat flipConf` と
+成分ごとに等しいことを証明の中で示して渡す）。
 
 ## 人手証明との対応
 
@@ -62,12 +64,15 @@ theorem flipConf_ne_self (hM : 0 < M) (s : Conf M) : flipConf s ≠ s := by
 
 /-- **人手証明 (1) の「成分はすべて `0` か `1`」。** -/
 theorem epsilonR_entry_zero_or_one (l k : Conf M) :
-    epsilonR M l k = 0 ∨ epsilonR M l k = 1 :=
-  NecSuf.permMat_entry_zero_or_one _ l k
+    epsilonR M l k = 0 ∨ epsilonR M l k = 1 := by
+  rw [epsilonR_apply]
+  by_cases h : k = flipConf l
+  · exact Or.inr (if_pos h)
+  · exact Or.inl (if_neg h)
 
 /-- **人手証明 (1) の「各行にちょうど 1 個の `1`」。** -/
-theorem epsilonR_row_sum (l : Conf M) : ∑ k, epsilonR M l k = 1 :=
-  NecSuf.permMat_row_sum _ l
+theorem epsilonR_row_sum (l : Conf M) : ∑ k, epsilonR M l k = 1 := by
+  simp [epsilonR_apply]
 
 /-- **人手証明 (1) の「各列にちょうど 1 個の `1`」。** -/
 theorem epsilonR_col_sum (k : Conf M) : ∑ l, epsilonR M l k = 1 := by
@@ -116,13 +121,19 @@ theorem vecNormSq_oddUnit (hM : 0 < M) : vecNormSq (oddUnit M) = 1 := by
 /-- **人手証明 (4)**: `𝓕^{(-)} ∩ ℝ^{2^M}` は単位ベクトルを含む。
 したがって人手証明 `c_minus_le_c_plus` Step 1 の `𝓡_- ≠ ∅` が言える。 -/
 theorem sectorSet_neg_nonempty_epsilonR (hM : 0 < M) (W : Matrix (Conf M) (Conf M) ℝ) :
-    (sectorSet W (epsilonR M) (-1 : ℝ)).Nonempty :=
-  NecSuf.sectorSet_neg_nonempty W flipConf_involutive
+    (sectorSet W (epsilonR M) (-1 : ℝ)).Nonempty := by
+  have h : epsilonR M = NecSuf.permMat (flipConf (M := M)) :=
+    Matrix.ext fun l k => by rw [epsilonR_apply, NecSuf.permMat_apply]
+  rw [h]
+  exact NecSuf.sectorSet_neg_nonempty W flipConf_involutive
     (flipConf_ne_self hM (refConf M))
 
 /-- 人手証明 `c_minus_le_c_plus` Step 1 の `𝓡_+ ≠ ∅`。 -/
 theorem sectorSet_pos_nonempty_epsilonR (W : Matrix (Conf M) (Conf M) ℝ) :
-    (sectorSet W (epsilonR M) (1 : ℝ)).Nonempty :=
-  NecSuf.sectorSet_pos_nonempty W flipConf_involutive
+    (sectorSet W (epsilonR M) (1 : ℝ)).Nonempty := by
+  have h : epsilonR M = NecSuf.permMat (flipConf (M := M)) :=
+    Matrix.ext fun l k => by rw [epsilonR_apply, NecSuf.permMat_apply]
+  rw [h]
+  exact NecSuf.sectorSet_pos_nonempty W flipConf_involutive
 
 end Ising2D

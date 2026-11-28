@@ -17,19 +17,23 @@
 ## 実行列としての `ε`（`epsilonR`）を置く理由
 
 章 011 の Rayleigh 商（`Ising2D.rayleighSup` / `evenSectorRayleighSup`）は実行列と実ベクトルの上で
-述べる（人手 `def_rayleigh_sup` が実ベクトルで上限を取っているため）。そこで `ε` の成分が実数である
-ことを、実行列 `epsilonR M` を置いて `ε` がその成分の埋め込みであること（`epsilon_eq_ofReal_epsilonR`）
-として述べる。`epsilonR M` は符号反転 `π`（`flipConf`）の置換行列として定義してある。これは人手
-`trace_of_epsilon_V_plus` の証明 Step 3 の (b)（`ε` は各基底ベクトルを別の基底ベクトルへ写す置換行列）
-であり、`c_between_Lambda_half_and_twice_Lambda_half` の Step 2 が使う（`epsilonR_mulVec_apply`）。
+述べる（人手 `def_rayleigh_sup` が実ベクトルで上限を取っているため）。`epsilonR M` は人手 `def_epsilon_real` の
+`ε_ℝ := ϱ_{ℂ→ℝ}(ε)`（`realMatrixOfRealEntries`）を、人手の範囲外の `M = 0` も含む全ての `M` で置いたものである
+（`evenSectorSet` が `M = 0` も受け取るため。`M ≥ 1` で人手の `epsilonReal` と同じ行列であることは
+`epsilonR_eq_epsilonReal`）。成分の実性は `ε` の成分表示 `epsilon_apply`（成分は `0` か `1`）から全ての `M` で示す
+（`epsilon_hasRealEntries_allSizes`）。成分は `δ_{k, π(l)}`（`epsilonR_apply`）で、`epsilonR_mulVec_apply` などの
+置換行列としての性質はこの成分表示から直接示す。これは人手 `trace_of_epsilon_V_plus` の証明 Step 3 の (b)
+（`ε` は各基底ベクトルを別の基底ベクトルへ写す置換行列）であり、`M = 0` の `ε_ℝx^{(+)} = x^{(+)}`
+（`epsilonR_zero_mulVec_evenUnit`）が使う。
 
-以上の内容（`flipConf` から `epsilon_eq_ofReal_epsilonR` まで）は、もと
+`flipConf`・`epsilon_apply`・`epsilonR` とその置換行列としての性質は、もと
 `RoutesNotAdopted/MinusSector/ClaimEpsilonIsSignFlipPermutation.lean`（章 019 ごとノートへ退避）にあった。
 
 必要十分版は置かない。置換行列の一般的な性質（対称性・対合性）は `Ising2D/NecSuf/PermMatrix.lean`
-にあり、`epsilonR_isSymm` / `epsilonR_mul_self` はその系である。
+にあり、`epsilonR_isSymm`・`epsilonR_mul_self`・`epsilonR_mulVec_apply`・`epsilonR_mulVec_single` がその特殊化として
+得られることは導出 `ClaimEpsilonIsRealSymmetricFromNecSuf.lean` に書く。
 -/
-import Ising2D.NecSuf.PermMatrix
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonCommutes
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimPositiveDefinite
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
@@ -76,30 +80,6 @@ theorem sgn_flipConf (s : Conf M) (m : Fin M) : sgn (flipConf s m) = -sgn (s m) 
   generalize s m = i
   fin_cases i <;> simp [flipIdx, sgn]
 
-/-! ## 実行列としての `ε` -/
-
-/-- **実行列版の `ε`**: 符号反転 `π` の置換行列。 -/
-noncomputable def epsilonR (M : ℕ) : Matrix (Conf M) (Conf M) ℝ :=
-  NecSuf.permMat (flipConf (M := M))
-
-theorem epsilonR_apply (l k : Conf M) :
-    epsilonR M l k = if k = flipConf l then 1 else 0 := rfl
-
-theorem epsilonR_isSymm : (epsilonR M).IsSymm := NecSuf.permMat_isSymm flipConf_involutive
-
-theorem epsilonR_mul_self : epsilonR M * epsilonR M = 1 :=
-  NecSuf.permMat_mul_self flipConf_involutive
-
-/-- **人手証明 (3) `(εx)_k = x_{π(k)}`。** -/
-theorem epsilonR_mulVec_apply (x : Conf M → ℝ) (k : Conf M) :
-    (epsilonR M *ᵥ x) k = x (flipConf k) :=
-  NecSuf.permMat_mulVec _ x k
-
-/-- **人手証明 (1) `ε e_k = e_{π(k)}` の実行列版。** -/
-theorem epsilonR_mulVec_single (k : Conf M) :
-    epsilonR M *ᵥ (Pi.single k (1 : ℝ)) = Pi.single (flipConf k) 1 :=
-  NecSuf.permMat_mulVec_single _ flipConf_involutive k
-
 /-! ## 複素行列 `ε` との一致（成分が実数であること） -/
 
 /-- `σ^x` の成分は `1` サイトの符号反転の置換行列である。 -/
@@ -127,11 +107,76 @@ theorem epsilon_apply (l k : Conf M) :
     refine Finset.prod_eq_zero (Finset.mem_univ m) ?_
     rw [pauliX_apply_eq_ite, if_neg hmne]
 
-/-- **複素行列 `ε` と実行列 `ε` の成分の一致。** -/
+/-- `ε` の成分はすべて実数（人手の範囲外の `M = 0` も含む全ての `M`）。成分表示 `epsilon_apply` の
+`1_ℂ = (1_ℝ)_ℂ`・`0_ℂ = (0_ℝ)_ℂ` による。 -/
+theorem epsilon_hasRealEntries_allSizes (M : ℕ) : MatrixHasRealEntries (epsilon M) := by
+  intro l k
+  by_cases h : k = flipConf l
+  · exact ⟨1, by rw [epsilon_apply, if_pos h, Complex.ofReal_one]⟩
+  · exact ⟨0, by rw [epsilon_apply, if_neg h, Complex.ofReal_zero]⟩
+
+/-! ## 実行列としての `ε` -/
+
+/-- **人手 `def_epsilon_real` の `ε_ℝ := ϱ_{ℂ→ℝ}(ε)`** を、人手の範囲外の `M = 0` も含む全ての `M` で置いたもの
+（`M ≥ 1` で `epsilonReal` と同じ行列であることは `epsilonR_eq_epsilonReal`）。成分の実性は、本文の
+`epsilon_is_real_symmetric`（クロネッカー積の経路。`M_col ≥ 1`）ではなく、`M = 0` を含めるため成分表示 `epsilon_apply` から示す
+（`epsilon_hasRealEntries_allSizes`）。人手と 1 対 1 なのは `epsilonReal`。 -/
+noncomputable def epsilonR (M : ℕ) : Matrix (Conf M) (Conf M) ℝ :=
+  realMatrixOfRealEntries (epsilon M) (epsilon_hasRealEntries_allSizes M)
+
+/-- **複素行列 `ε` と実行列 `ε` の成分の一致**（`def_real_matrix_of_real_entry_matrix` の `((B_ℝ)_pq)_ℂ = B_pq`）。 -/
 theorem epsilon_eq_ofReal_epsilonR (l k : Conf M) :
-    epsilon M l k = ((epsilonR M l k : ℝ) : ℂ) := by
-  rw [epsilon_apply, epsilonR_apply]
-  by_cases h : k = flipConf l <;> simp [h]
+    epsilon M l k = ((epsilonR M l k : ℝ) : ℂ) :=
+  (ofReal_realMatrixOfRealEntries_apply _ _ l k).symm
+
+/-- 実行列 `ε` の成分表示 `(ε_ℝ)_{lk} = δ_{k, π(l)}`（`def_real_matrix_of_real_entry_matrix` の一意性の段に
+`epsilon_apply` を当てる）。 -/
+theorem epsilonR_apply (l k : Conf M) :
+    epsilonR M l k = if k = flipConf l then 1 else 0 := by
+  by_cases h : k = flipConf l
+  · rw [if_pos h]
+    exact realMatrixOfRealEntries_apply_eq _ _ (by rw [epsilon_apply, if_pos h, Complex.ofReal_one])
+  · rw [if_neg h]
+    exact realMatrixOfRealEntries_apply_eq _ _ (by rw [epsilon_apply, if_neg h, Complex.ofReal_zero])
+
+/-- **人手証明 (3) `(εx)_k = x_{π(k)}`**（和のうち `l = π(k)` の項だけが残る）。 -/
+theorem epsilonR_mulVec_apply (x : Conf M → ℝ) (k : Conf M) :
+    (epsilonR M *ᵥ x) k = x (flipConf k) := by
+  rw [Matrix.mulVec, dotProduct, Finset.sum_eq_single (flipConf k)]
+  · rw [epsilonR_apply, if_pos rfl, one_mul]
+  · intro l _ hl
+    rw [epsilonR_apply, if_neg hl, zero_mul]
+  · intro h
+    exact absurd (Finset.mem_univ _) h
+
+/-- **人手証明 (1) `ε e_k = e_{π(k)}` の実行列版。** -/
+theorem epsilonR_mulVec_single (k : Conf M) :
+    epsilonR M *ᵥ (Pi.single k (1 : ℝ)) = Pi.single (flipConf k) 1 := by
+  funext l
+  rw [epsilonR_mulVec_apply]
+  by_cases h : l = flipConf k
+  · rw [h, flipConf_involutive k, Pi.single_eq_same, Pi.single_eq_same]
+  · rw [Pi.single_eq_of_ne (fun hc => h (by rw [← hc, flipConf_involutive])), Pi.single_eq_of_ne h]
+
+/-- 実行列 `ε` は対称（`π` が対合なので `δ_{k, π(l)} = δ_{l, π(k)}`）。 -/
+theorem epsilonR_isSymm : (epsilonR M).IsSymm := by
+  ext l k
+  show epsilonR M k l = epsilonR M l k
+  rw [epsilonR_apply, epsilonR_apply]
+  by_cases h : k = flipConf l
+  · rw [if_pos h, if_pos (by rw [h, flipConf_involutive])]
+  · rw [if_neg h, if_neg (fun hc => h (by rw [hc, flipConf_involutive]))]
+
+/-- 実行列 `ε` の 2 乗は単位行列（`π` が対合）。 -/
+theorem epsilonR_mul_self : epsilonR M * epsilonR M = 1 := by
+  ext l k
+  rw [Matrix.mul_apply, Finset.sum_eq_single (flipConf l)]
+  · rw [epsilonR_apply, if_pos rfl, one_mul, epsilonR_apply, flipConf_involutive, Matrix.one_apply]
+    simp [eq_comm]
+  · intro j _ hj
+    rw [epsilonR_apply, if_neg hj, zero_mul]
+  · intro h
+    exact absurd (Finset.mem_univ _) h
 
 /-- **人手証明 (1) `ε e_k = e_{π(k)}`**（`def_config_basis_iso` の標準基底 `f_I` で述べた版）。 -/
 theorem epsilon_mulVec_basisVec (I : Conf M) :

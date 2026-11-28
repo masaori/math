@@ -44,8 +44,11 @@ variable {M : ℕ}
 /-- **人手証明 (1) `εu = u`**（`x ∈ 𝓕^{(-)} ⇒ u = (|x_k|)_k ∈ 𝓕^{(+)}`）。 -/
 theorem epsilonR_mulVec_absVec {x : Conf M → ℝ}
     (hx : epsilonR M *ᵥ x = (-1 : ℝ) • x) :
-    epsilonR M *ᵥ NecSuf.absVec x = (1 : ℝ) • NecSuf.absVec x :=
-  NecSuf.permMat_mulVec_absVec hx
+    epsilonR M *ᵥ NecSuf.absVec x = (1 : ℝ) • NecSuf.absVec x := by
+  have h : epsilonR M = NecSuf.permMat (flipConf (M := M)) :=
+    Matrix.ext fun l k => by rw [epsilonR_apply, NecSuf.permMat_apply]
+  rw [h] at hx ⊢
+  exact NecSuf.permMat_mulVec_absVec hx
 
 /-- **人手証明 (2) `‖u‖ = ‖x‖`**（`‖·‖²` の形）。 -/
 theorem vecNormSq_absVec_eq (x : Conf M → ℝ) :

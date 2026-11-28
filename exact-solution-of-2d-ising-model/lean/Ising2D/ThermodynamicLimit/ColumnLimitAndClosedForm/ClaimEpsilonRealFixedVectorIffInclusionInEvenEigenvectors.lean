@@ -20,7 +20,7 @@
 
 - 人手の `ℝ^{2^{M_col}}`・`ℂ^{2^{M_col}}` は Lean の `Conf (n + 1) → ℝ`・`Conf (n + 1) → ℂ`、`ι^{2^{M_col}}_{ℝ→ℂ}` は `cvec`、
   `𝓕^{(+)}` は `evenEigenvectors (n + 1) hM`（`EvenEigenvectors.lean`）である。
-- `def_sector_rayleigh_sup` の Lean の `evenSectorSet` は、`ε` の実数の行列として符号反転の置換行列 `epsilonR`
+- `def_sector_rayleigh_sup` の Lean の `evenSectorSet` は、`ε` の実数の行列として `epsilonR`（同じ `ϱ(ε)` を `M = 0` も含む全ての `M` で置いたもの）
   （`ClaimEpsilonIsRealSymmetric.lean`）を受け取る。`epsilonR (n + 1) = ε_ℝ` を `epsilonR_eq_epsilonReal` で示し、
   主張を `epsilonR` の形へ移したもの `epsilonR_mulVec_eq_self_iff_cvec_mem_evenEigenvectors` を置く（人手の対応する行は無い。
   人手の `ε_ℝ` と Lean の `epsilonR` が同じ行列であることを述べるだけの橋である）。
@@ -72,7 +72,7 @@ theorem epsilon_real_fixed_vector_iff_inclusion_in_even_eigenvectors (n : ℕ) (
                                                               -- `real_vector_inclusion_intertwines_matrix_vector_product`
       _ = cvec x := hε                                        -- 仮定から得た `ει(x) = ι(x)`
 
-/-- 人手の `ε_ℝ` と、`evenSectorSet` が受け取る符号反転の置換行列 `epsilonR` は同じ行列である
+/-- 人手の `ε_ℝ` と、`evenSectorSet` が受け取る `epsilonR` は同じ行列である
 （成分ごとに `epsilon_eq_ofReal_epsilonR` と `def_real_matrix_of_real_entry_matrix` の一意性の段）。 -/
 theorem epsilonR_eq_epsilonReal (n : ℕ) : epsilonR (n + 1) = epsilonReal n := by
   -- 行列の等号は、`ν^{-1}` で番号へ移した成分ごとの等号（`def_real_matrices`）

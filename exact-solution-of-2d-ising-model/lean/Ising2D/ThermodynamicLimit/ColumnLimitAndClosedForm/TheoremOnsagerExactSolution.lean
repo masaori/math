@@ -76,13 +76,16 @@ variable {M : ℕ}
 
 /-- 人手 `c_between_Lambda_half_and_twice_Lambda_half` Step 2 の主張を、成分が正で `ε` と可換な実対称行列 `W` 一般について
 記録 `NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup`（Step 2 の前の形の形式化。今の Step 2 の必要十分版ではない）から
-`ε = epsilonR M = permMat flipConf` で特殊化したもの（形式化の記録）。
+`ε = epsilonR M`（成分ごとに `permMat flipConf` に等しい）で特殊化したもの（形式化の記録）。
 人手の鎖と 1 対 1 の具体版は `c_le_twice_c_plus_physical`（下）で、通しの定理はそちらを引く。 -/
 theorem onsager_step3_c_le_two_c_plus {W : Matrix (Conf M) (Conf M) ℝ} (hW : W.IsSymm)
     (hpos : ∀ k l, 0 < W k l)
     (hcomm : epsilonR M * W = W * epsilonR M) :
-    rayleighSup W ≤ 2 * evenSectorRayleighSup W (epsilonR M) :=
-  NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup hW (fun k l => (hpos k l).le)
+    rayleighSup W ≤ 2 * evenSectorRayleighSup W (epsilonR M) := by
+  have h : epsilonR M = NecSuf.permMat (flipConf (M := M)) :=
+    Matrix.ext fun l k => by rw [epsilonR_apply, NecSuf.permMat_apply]
+  rw [h] at hcomm ⊢
+  exact NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup hW (fun k l => (hpos k l).le)
     flipConf_involutive hcomm
 
 /-- **人手証明 `c_between_Lambda_half_and_twice_Lambda_half` Step 2 の具体版**（人手の準備と 3 つの鎖と 1 対 1）:

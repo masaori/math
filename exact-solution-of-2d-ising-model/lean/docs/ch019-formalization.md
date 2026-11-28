@@ -50,7 +50,7 @@
 | --- | --- | --- |
 | `Ising2D.flipIdx` / `Ising2D.flipConf` | 1 サイトの符号反転と、配置全体の符号反転 `π` | `π(k) =`（配置 `-s_k` の番号） |
 | `Ising2D.sgn_flipConf` | `ι` の同一視のもとで `flipConf` が `μ ↦ -μ` であること | `(-s_k)(m) = -s_k(m)` |
-| `Ising2D.epsilonR` | 実行列版の `ε`（`π` の置換行列） | (1) |
+| `Ising2D.epsilonR` | 実行列版の `ε`（本文 `def_epsilon_real` の `ϱ(ε)` を `M = 0` も含めて置いたもの。成分は `δ_{k, π(l)}`（`epsilonR_apply`）） | (1) |
 | `Ising2D.epsilon_apply` | **`ε_{l,k} = δ_{k, π(l)}`**（複素側の成分表示） | (1) |
 | `Ising2D.epsilon_eq_ofReal_epsilonR` | 複素の `ε` と実行列 `ε` の成分の一致 | (1)（新規。実／複素の橋渡し） |
 | `Ising2D.epsilon_mulVec_basisVec` | **`ε f_I = f_{π(I)}`** | (1) |
@@ -129,7 +129,7 @@
 
 | 人手証明のラベル | 具体版 | 必要十分版 | 具体版は必要十分版の系か |
 | --- | --- | --- | --- |
-| `epsilon_is_sign_flip_permutation` | `Ising2D.epsilon_apply` / `epsilonR_*` / `oddUnit` 系（`Conf M` 上の `ε = σ^x_1⋯σ^x_M`） | `NecSuf.permMat_*`（任意の有限型 `n` と任意の対合 `π`） | (1) の成分計算（`σ^x` のクロネッカー積）以外は**すべて系** |
+| `epsilon_is_sign_flip_permutation` | `Ising2D.epsilon_apply` / `epsilonR_*` / `oddUnit` 系（`Conf M` 上の `ε = σ^x_1⋯σ^x_M`） | `NecSuf.permMat_*`（任意の有限型 `n` と任意の対合 `π`） | `epsilonR_*`（成分の `0/1`・行の和・対称・`ε² = I`・`(εx)_k = x_{π(k)}`・`ε e_k = e_{π(k)}`）は成分表示 `epsilonR_apply` から直接示し、系ではない（特殊化としての導出は `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonIsRealSymmetricFromNecSuf.lean`）。`sectorSet_*_nonempty_epsilonR` は、証明の中で `epsilonR M` が `NecSuf.permMat flipConf` に等しいことを示して渡す**系** |
 | `abs_vector_moves_to_even_sector` | `Ising2D.epsilonR_mulVec_absVec` / `vecNormSq_absVec_eq` / `quad_le_quad_absVec_epsilonR` | `NecSuf.permMat_mulVec_absVec` / `vecNormSq_absVec` / `quad_le_quad_absVec` | **すべて系** |
 | `c_minus_le_c_plus` | `Ising2D.c_minus_le_c_plus`（`ε = epsilonR M`） | `NecSuf.sectorRayleighSup_neg_le_pos` | **系** |
 | `c_equals_c_plus` | `Ising2D.c_equals_c_plus` | `NecSuf.rayleighSup_eq_sectorRayleighSup_pos` | **系** |

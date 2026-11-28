@@ -63,8 +63,11 @@ variable {M : ℕ}
 theorem c_equals_c_plus {W : Matrix (Conf M) (Conf M) ℝ}
     (hpsd : ∀ x : Conf M → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (hpos : ∀ k l, 0 < W k l)
     (hcomm : epsilonR M * W = W * epsilonR M) :
-    rayleighSup W = sectorRayleighSup W (epsilonR M) 1 :=
-  NecSuf.rayleighSup_eq_sectorRayleighSup_pos hpsd (fun k l => (hpos k l).le)
+    rayleighSup W = sectorRayleighSup W (epsilonR M) 1 := by
+  have h : epsilonR M = NecSuf.permMat (flipConf (M := M)) :=
+    Matrix.ext fun l k => by rw [epsilonR_apply, NecSuf.permMat_apply]
+  rw [h] at hcomm ⊢
+  exact NecSuf.rayleighSup_eq_sectorRayleighSup_pos hpsd (fun k l => (hpos k l).le)
     flipConf_involutive hcomm
 
 /-- 章 011 の対称化転送行列 `W = V_1^{1/2} V_2 V_1^{1/2}` への特殊化。 -/
