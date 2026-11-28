@@ -60,15 +60,18 @@ theorem trace_linear (α β : ℂ) (A B : Matrix n n ℂ) :
 theorem trace_cyclic (A B : Matrix n n ℂ) : (A * B).trace = (B * A).trace :=
   Matrix.trace_mul_comm A B
 
-/-- **人手 `trace_basic_properties` (3)**: `tr(I_n) = Σ_{k=1}^{n} 1_ℂ`。人手の 3 行と 1 対 1 の `calc`。 -/
-theorem trace_identity_eq_sum_one : (1 : Matrix n n ℂ).trace = ∑ _k : n, (1 : ℂ) :=
-  calc (1 : Matrix n n ℂ).trace
-      = ∑ k, (1 : Matrix n n ℂ) k k := rfl                               -- `def_trace`
-    _ = ∑ k, (if k = k then (1 : ℂ) else 0) :=
-        Finset.sum_congr rfl fun _ _ => Matrix.one_apply              -- `def_identity_matrix`（成分は `δ_{kk}`）
-    _ = ∑ _k : n, (1 : ℂ) := Finset.sum_congr rfl fun _ _ => if_pos rfl   -- `def_kronecker_delta` の `i = j` の場合
-
 end TraceBasic
+
+/-- **人手 `trace_basic_properties` (3)**（`Mat(n, ℂ)`。本文の添字 `1,…,n` を Lean の `Fin n` で受ける）:
+`tr(I_{Mat(n,ℂ)}) = Σ_{k=1}^{n} 1_ℂ`。人手の 3 行と 1 対 1 の `calc`。`Mat(2^M, ℂ)`（Lean の `TensorPow M`）の場合は
+`ClaimTensorPowTraceOfIdentity.lean` の `tensorPow_trace_identity_eq_sum_one` が、`ν^{-1}` で番号へ移してこの主張から導く。 -/
+theorem trace_identity_eq_sum_one (n : ℕ) : (1 : Matrix (Fin n) (Fin n) ℂ).trace = ∑ _k : Fin n, (1 : ℂ) :=
+  calc (1 : Matrix (Fin n) (Fin n) ℂ).trace
+      = ∑ k, (1 : Matrix (Fin n) (Fin n) ℂ) k k := trace_eq_sum_diag _      -- `def_trace`
+    _ = ∑ k, kroneckerDelta k k :=
+        Finset.sum_congr rfl fun k _ => identity_matrix_apply k k        -- `def_identity_matrix`
+    _ = ∑ _k : Fin n, (1 : ℂ) :=
+        Finset.sum_congr rfl fun k _ => kroneckerDelta_self k            -- `def_kronecker_delta` の `i = j` の場合
 
 /-! ## 冪等行列のトレースは像の次元（原文 `trace_of_idempotent`） -/
 

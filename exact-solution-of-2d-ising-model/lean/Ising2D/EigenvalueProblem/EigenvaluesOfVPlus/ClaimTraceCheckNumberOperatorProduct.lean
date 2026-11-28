@@ -29,6 +29,7 @@
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionCheckNumberOperator
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.DefinitionTrace
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceOfIdentity
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesPower
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
@@ -137,7 +138,7 @@ theorem trace_identity_base_case : (1 : TensorPow M).trace = (2 : ℂ) ^ (M - 0)
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, card_conf_nat, nsmul_eq_mul, mul_one] at h
     exact_mod_cast h.symm
   calc (1 : TensorPow M).trace
-      = ∑ _l : Conf M, (1 : ℂ) := trace_identity_eq_sum_one        -- `trace_basic_properties` (3)（`n → 2_ℤ^{M_col}`、添字 `k → l`）
+      = ∑ _l : Conf M, (1 : ℂ) := tensorPow_trace_identity_eq_sum_one M  -- `trace_basic_properties` (3)（`n → 2_ℤ^{M_col}`、添字 `k → l`）
     _ = ∑ _l : Conf M, ((1 : ℝ) : ℂ) :=
         Finset.sum_congr rfl fun _ _ => Complex.ofReal_one.symm      -- `1_ℂ` は `(1_ℝ)_ℂ` の略記を `2_ℤ^{M_col}` 個の項へ同時に
     _ = ((∑ _l : Conf M, (1 : ℝ) : ℝ) : ℂ) := real_inclusion_of_finite_sum_over_multi_indices _

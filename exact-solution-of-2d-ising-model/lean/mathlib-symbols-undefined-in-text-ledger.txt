@@ -5017,13 +5017,6 @@ Ising2D.trace_eq_sum_diag	Finset.univ@?@?
 Ising2D.trace_eq_sum_diag	Fintype
 Ising2D.trace_eq_sum_diag	Matrix.trace@?,Complex@?,Complex.instAddCommMonoid
 Ising2D.trace_eq_sum_diag	Matrix@?,?,Complex
-Ising2D.trace_identity_eq_sum_one	DecidableEq
-Ising2D.trace_identity_eq_sum_one	Finset.sum@?,Complex@Complex.instAddCommMonoid
-Ising2D.trace_identity_eq_sum_one	Finset.univ@?@?
-Ising2D.trace_identity_eq_sum_one	Fintype
-Ising2D.trace_identity_eq_sum_one	Matrix.trace@?,Complex@?,Complex.instAddCommMonoid
-Ising2D.trace_identity_eq_sum_one	Matrix@?,?,Complex
-Ising2D.trace_identity_eq_sum_one	OfNat.ofNat@Matrix[?,?,Complex],1@One.toOfNat1
 Ising2D.trace_linear	DecidableEq
 Ising2D.trace_linear	Fintype
 Ising2D.trace_linear	HAdd.hAdd@Matrix[?,?,Complex],Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.add
