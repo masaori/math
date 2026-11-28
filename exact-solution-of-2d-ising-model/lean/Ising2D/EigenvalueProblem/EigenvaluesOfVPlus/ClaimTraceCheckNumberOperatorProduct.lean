@@ -55,7 +55,7 @@ variable {M : ℕ} (F : CheckFermiSetup M)
 
 /-- 相異なる添字の集合 `S` にわたる `ň_μ` の積（人手証明の `ň_{μ_1}⋯ň_{μ_k}`）。 -/
 noncomputable def nOpProd (S : Finset (CheckIdx M)) : TensorPow M :=
-  S.noncommProd (NecSuf.num F.cre F.ann) fun i _ j _ _ => F.commute_nOp_nOp i j
+  S.noncommProd F.nOp fun i _ j _ _ => F.commute_nOp_nOp i j
 
 theorem nOpProd_eq (S : Finset (CheckIdx M)) :
     F.nOpProd S = S.noncommProd F.nOp fun i _ j _ _ => F.commute_nOp_nOp i j := rfl

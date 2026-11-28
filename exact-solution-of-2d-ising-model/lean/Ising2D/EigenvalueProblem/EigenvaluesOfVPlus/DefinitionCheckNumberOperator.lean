@@ -15,8 +15,8 @@
 
 ## 章 009 との関係（本章の要点）
 
-章 009 の `n_μ = ψ_μ^† ψ_{-μ}` と本章の `ň_μ = ψ̌_μ^† ψ̌_{M+1-μ}` は、
-**同じ必要十分版（`NecSuf.num`）の別の特殊化**である。違いは
+章 009 の `n_μ = ψ_μ^† ψ_{-μ}` と本章の `ň_μ = ψ̌_μ^† ψ̌_{M+1-μ}` は、どちらも本文どおりに定義し、
+**同じ必要十分版 `NecSuf.numPaired` に等しい**（本章の側は導出 `nOp_eq_numPaired_of_necSuf`）。違いは
 「対をなす添字を与える単射 `σ`」だけで、章 009 では `σ(μ) = -μ`、
 本章では `σ(μ) = M+1-μ` である（`Ising2D/NecSuf/PairedFermion.lean` 冒頭）。
 
@@ -116,13 +116,6 @@ def conjIdx (M : ℕ) (i : CheckIdx M) : CheckIdx M :=
 @[simp]
 theorem conjIdx_val {M : ℕ} (i : CheckIdx M) : (conjIdx M i).1 = (M : ℤ) + 1 - i.1 := rfl
 
-/-- `j = M+1-i` を成分の等式として書き直したもの（`if` の条件の突き合わせに使う）。 -/
-theorem conjIdx_eq_iff {M : ℕ} (i j : CheckIdx M) :
-    j = conjIdx M i ↔ j.1 = (M : ℤ) + 1 - i.1 := by
-  constructor
-  · intro h; rw [h]; rfl
-  · intro h; exact Subtype.ext h
-
 /-- **原文 `def_check_number_operator` (1)**: `μ ↦ M+1-μ` は `𝓜̌` 上の対合
 （人手の `σ(σ(μ)) = μ` の 13 行の鎖と 1 対 1 の `calc`）。 -/
 theorem conjIdx_involutive (M : ℕ) : Function.Involutive (conjIdx M) := by
@@ -188,14 +181,13 @@ noncomputable def cre (i : CheckIdx M) : TensorPow M := F.psiDag i.1
 /-- `𝓜̌` へ制限した消滅演算子（付け替え前）。 -/
 noncomputable def annRaw (i : CheckIdx M) : TensorPow M := F.psi i.1
 
-/-- 共役添字で付け替えた消滅演算子 `ψ̌_{M+1-μ}`（必要十分版 `NecSuf.annPaired` の特殊化）。 -/
-noncomputable def ann (i : CheckIdx M) : TensorPow M :=
-  NecSuf.annPaired F.annRaw (conjIdx M) i
+/-- 共役添字で付け替えた消滅演算子 `ψ̌_{M+1-μ}`（`def_check_number_operator` の右の因子。`μ ↦ M+1-μ` は `conjIdx`）。 -/
+noncomputable def ann (i : CheckIdx M) : TensorPow M := F.annRaw (conjIdx M i)
 
 theorem ann_def (i : CheckIdx M) : F.ann i = F.psi ((M : ℤ) + 1 - i.1) := rfl
 
 /-- **原文 `def_check_number_operator` の形式化**: `ň_μ := ψ̌_μ^† ψ̌_{M+1-μ}`。 -/
-noncomputable def nOp (i : CheckIdx M) : TensorPow M := NecSuf.num F.cre F.ann i
+noncomputable def nOp (i : CheckIdx M) : TensorPow M := F.cre i * F.ann i
 
 theorem nOp_def (i : CheckIdx M) : F.nOp i = F.cre i * F.ann i := rfl
 
@@ -203,7 +195,7 @@ theorem nOp_def (i : CheckIdx M) : F.nOp i = F.cre i * F.ann i := rfl
 theorem nOp_eq (i : CheckIdx M) : F.nOp i = F.psiDag i.1 * F.psi ((M : ℤ) + 1 - i.1) := rfl
 
 /-- `ň_μ` が必要十分版 `NecSuf.numPaired`（対合 `σ` で対をなす個数演算子）の特殊化であること。 -/
-theorem nOp_eq_numPaired (i : CheckIdx M) :
+theorem nOp_eq_numPaired_of_necSuf (i : CheckIdx M) :
     F.nOp i = NecSuf.numPaired F.cre F.annRaw (conjIdx M) i := rfl
 
 /-! ## 正準反交換関係（原文 `anticommutator_of_check_psi` の `𝓜̌` への制限） -/
@@ -221,24 +213,20 @@ theorem acomm_ann_ann (i j : CheckIdx M) : F.ann i * F.ann j + F.ann j * F.ann i
 Kronecker のデルタ `δ_{μν}` になる。**合同式の書き換えは要らない。** -/
 theorem acomm_cre_ann (i j : CheckIdx M) :
     F.cre i * F.ann j + F.ann j * F.cre i = if i = j then (1 : TensorPow M) else 0 := by
-  have hca : ∀ i j : CheckIdx M,
-      F.cre i * F.annRaw j + F.annRaw j * F.cre i
-        = if j = conjIdx M i then (1 : TensorPow M) else 0 := by
-    intro i j
-    have h : F.cre i * F.annRaw j + F.annRaw j * F.cre i
-        = if j.1 = (M : ℤ) + 1 - i.1 then (1 : TensorPow M) else 0 :=
-      F.hca i.1 j.1 (CheckIdx.prop' i) (CheckIdx.prop' j)
-    rw [h]
-    by_cases hj : j.1 = (M : ℤ) + 1 - i.1
-    · rw [if_pos hj, if_pos ((conjIdx_eq_iff i j).2 hj)]
-    · rw [if_neg hj, if_neg (fun hc => hj ((conjIdx_eq_iff i j).1 hc))]
-  have h := NecSuf.acomm_cre_ann_comp F.cre F.annRaw (conjIdx_injective M) hca i j
-  show F.cre i * NecSuf.annPaired F.annRaw (conjIdx M) j
-      + NecSuf.annPaired F.annRaw (conjIdx M) j * F.cre i = _
+  have h : F.cre i * F.ann j + F.ann j * F.cre i
+      = if (conjIdx M j).1 = (M : ℤ) + 1 - i.1 then (1 : TensorPow M) else 0 :=
+    F.hca i.1 (conjIdx M j).1 (CheckIdx.prop' i) (CheckIdx.prop' (conjIdx M j))
+                                                  -- `anticommutator_of_check_psi` の第 2 式（`ν → M+1-ν`）
+  have hiff : (conjIdx M j).1 = (M : ℤ) + 1 - i.1 ↔ i = j := by
+    -- `M+1-ν = M+1-μ ⟺ μ = ν`。`⟹` は `μ ↦ M+1-μ` の単射性（`def_check_number_operator` (1) の対合）
+    constructor
+    · intro hh
+      exact (conjIdx_injective M (Subtype.ext (hh.trans (conjIdx_val i).symm))).symm
+    · intro hh; rw [hh]; rfl
   rw [h]
   by_cases hij : i = j
-  · rw [if_pos hij, if_pos hij.symm]
-  · rw [if_neg hij, if_neg (Ne.symm hij)]
+  · rw [if_pos (hiff.2 hij), if_pos hij]
+  · rw [if_neg (fun hc => hij (hiff.1 hc)), if_neg hij]
 
 theorem acomm_cre_ann_self (i : CheckIdx M) : F.cre i * F.ann i + F.ann i * F.cre i = 1 := by
   simpa using F.acomm_cre_ann i i

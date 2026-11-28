@@ -88,7 +88,6 @@ Ising2D.CheckFermiSetup.nOpProd
 Ising2D.CheckFermiSetup.nOpProd_empty
 Ising2D.CheckFermiSetup.nOpProd_eq
 Ising2D.CheckFermiSetup.nOp_eq
-Ising2D.CheckFermiSetup.nOp_eq_numPaired
 Ising2D.CheckFermiSetup.nOp_mul_Qproj
 Ising2D.CheckFermiSetup.nOp_mul_Qproj_step3
 Ising2D.CheckFermiSetup.nOp_mul_projFactor_step3

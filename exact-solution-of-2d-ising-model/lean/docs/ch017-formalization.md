@@ -80,7 +80,7 @@
 | `tensorPow_two_torsion_free` | `x+x=0 → x=0`（`Mat(2^M,ℂ)`。`x = ½·2x = ½·0 = 0`） | `check_number_operator_idempotent` (1) の「`2≠0` なので両辺を 2 で割る」 |
 | `CheckFermiSetup` | `ψ̌^†, ψ̌` と CAR（章 015 の内容を仮定として受け取る） | `def_check_fermi`, `anticommutator_of_check_psi` |
 | `CheckFermiSetup.nOp` | `ň_μ = ψ̌_μ^† ψ̌_{M+1-μ}` | `def_check_number_operator` |
-| `CheckFermiSetup.nOp_eq_numPaired` | `ň_μ` が必要十分版 `numPaired` の特殊化であることの確認 | 同上 |
+| `CheckFermiSetup.nOp_eq_numPaired_of_necSuf` | `ň_μ` が必要十分版 `numPaired` の特殊化であることの確認 | 同上 |
 | `CheckFermiSetup.acomm_cre_ann` | `[ψ̌_μ^†, ψ̌_{M+1-ν}]_+ = δ_{μν} I`（**合同式の書き換え不要**） | `anticommutator_of_check_psi` の制限 |
 | `CheckFermiSetup.cre_add_self_eq_zero` / `cre_sq` / `ann_add_self_eq_zero` / `ann_sq` / `cre_ann_add_ann_cre_eq_one` / `ann_mul_cre` / `nOp_sq` / `nOp_mul_self` | (1)(2)(3)。(1) は反交換子の 2 行の鎖と `matrix_sum_with_itself_zero_implies_zero`、(2) は反交換子の鎖と `matrix_summand_from_sum_equation`、(3) は `nOp_sq`（冪を積へ運ぶ 4 行）と `nOp_mul_self`（続く 19 行）で、人手の鎖と 1 対 1（`*_of_necSuf` は必要十分版の特殊化） | `check_number_operator_idempotent` |
 | `CheckFermiSetup.ite_one_zero_eq_delta_smul` / `anticomm_cre_cre_eq_zero` / `anticomm_cre_ann_eq_zero` / `anticomm_ann_cre_eq_zero` / `anticomm_ann_ann_eq_zero` / `mul_eq_neg_of_anticomm_eq_zero` | 場の `if c then I else O` を人手の `δI` へ読み替える段、Step 1 の 4 式（第 2 式は 3 行、第 3 式は 7 行の鎖と 1 対 1 の calc）と、`XW + WX = [X, W]_+ = O` の 2 行の鎖と `matrix_equals_negation_if_sum_is_zero` による `XW = -(WX)` | `check_number_operators_commute` Step 1 |

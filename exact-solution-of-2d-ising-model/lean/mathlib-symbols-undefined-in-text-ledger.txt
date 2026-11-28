@@ -1883,9 +1883,6 @@ Ising2D.conjIdx	Finset
 Ising2D.conjIdx	Membership.mem@Int,Finset@SetLike.instMembership
 Ising2D.conjIdx	Subtype.mk
 Ising2D.conjIdx	Subtype.val
-Ising2D.conjIdx_eq_iff	Finset
-Ising2D.conjIdx_eq_iff	Membership.mem@Int,Finset@SetLike.instMembership
-Ising2D.conjIdx_eq_iff	Subtype.val
 Ising2D.conjIdx_injective	Function.Injective
 Ising2D.conjIdx_involutive	Function.Involutive
 Ising2D.conjIdx_val	Finset

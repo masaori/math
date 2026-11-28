@@ -48,8 +48,6 @@ DEP	concrete	Ising2D.CheckFermiSetup.Qproj_mul_self
 DEP	concrete	Ising2D.CheckFermiSetup.Qproj_mul_self_step1
 DEP	concrete	Ising2D.CheckFermiSetup.Vprime_mul_Qproj
 DEP	concrete	Ising2D.CheckFermiSetup.Xop_mul_Qproj_step1
-DEP	concrete	Ising2D.CheckFermiSetup.acomm_cre_ann
-DEP	concrete	Ising2D.CheckFermiSetup.ann
 DEP	concrete	Ising2D.CheckFermiSetup.ann_mul_projFactor_prep2
 DEP	concrete	Ising2D.CheckFermiSetup.colVec_eq_sum_Qproj_mul_step5
 DEP	concrete	Ising2D.CheckFermiSetup.commute_nOp_Qproj
@@ -58,10 +56,6 @@ DEP	concrete	Ising2D.CheckFermiSetup.exists_eigenBasis_Vprime
 DEP	concrete	Ising2D.CheckFermiSetup.iSupIndep_range_Qproj
 DEP	concrete	Ising2D.CheckFermiSetup.iSup_range_Qproj_eq_top
 DEP	concrete	Ising2D.CheckFermiSetup.isInternal_range_Qproj
-DEP	concrete	Ising2D.CheckFermiSetup.nOp
-DEP	concrete	Ising2D.CheckFermiSetup.nOpProd
-DEP	concrete	Ising2D.CheckFermiSetup.nOpProd_empty
-DEP	concrete	Ising2D.CheckFermiSetup.nOp_eq_numPaired
 DEP	concrete	Ising2D.CheckFermiSetup.nOp_mul_Qproj_common_step3
 DEP	concrete	Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_mem
 DEP	concrete	Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_mem_step3
@@ -85,7 +79,6 @@ DEP	concrete	Ising2D.CheckFermiSetup.trace_Qproj_step4
 DEP	concrete	Ising2D.CheckFermiSetup.trace_Vprime_inv_step3
 DEP	concrete	Ising2D.CheckFermiSetup.trace_Vprime_step1
 DEP	concrete	Ising2D.CheckFermiSetup.trace_mul_projFactor_eq_half
-DEP	concrete	Ising2D.CheckFermiSetup.trace_nOp
 DEP	concrete	Ising2D.CheckFermiSetup.trace_nOpProd
 DEP	concrete	Ising2D.CheckFermiSetup.trace_projFactorProd
 DEP	concrete	Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft
