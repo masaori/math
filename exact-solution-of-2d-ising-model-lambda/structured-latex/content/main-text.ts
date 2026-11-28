@@ -92562,9 +92562,9 @@ s(i_r)-s(i_{r'})
                           "（", ref("def_closed_nonbacktracking_walk"), "）の整数巻き付き数を ",
                           math(String.raw`w_{\mathrm h}(\gamma),w_{\mathrm v}(\gamma)\in\mathbb Z`),
                           "（", ref("def_directed_winding_numbers"), "）とする。写像 ",
-                          math(String.raw`\pi_{\gamma}:\mathbb Z\times\mathbb Z\to\mathbb Z`), " を",
+                          math(String.raw`\operatorname{par}_{\gamma}:\mathbb Z\times\mathbb Z\to\mathbb Z`), " を",
                         ]),
-                        displayMath(String.raw`\pi_{\gamma}(a,b):=w_{\mathrm v}(\gamma)a+w_{\mathrm h}(\gamma)b`),
+                        displayMath(String.raw`\operatorname{par}_{\gamma}(a,b):=w_{\mathrm v}(\gamma)a+w_{\mathrm h}(\gamma)b`),
                         paragraph([
                           "で定め、これを巻き付きベクトルに平行な整数座標と呼ぶ。右辺は整数の積と和なので整数に属する。",
                           "横断座標 ", math(String.raw`\kappa_{\gamma}`), "（",
@@ -93133,7 +93133,7 @@ K_{\max}(\gamma):=\max_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z`),
                         "）について、任意の ", math(String.raw`s\in\{0,\ldots,t\,n_{\perp}\}`),
                         " に対し平行座標（", ref("def_winding_parallel_coordinate"), "）は",
                       ]),
-                      displayMath(String.raw`\min\{0,A\}\ \le\ \pi_{\gamma}(D^{\gamma,Q,t}_s)-\pi_{\gamma}(Q)\ \le\ \max\{0,A\}`),
+                      displayMath(String.raw`\min\{0,A\}\ \le\ \operatorname{par}_{\gamma}(D^{\gamma,Q,t}_s)-\operatorname{par}_{\gamma}(Q)\ \le\ \max\{0,A\}`),
                       paragraph(["を満たす。"]),
                     ],
                     proof: [
@@ -93142,7 +93142,7 @@ K_{\max}(\gamma):=\max_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z`),
                         math(String.raw`r\in\{0,\ldots,n_{\perp}-1\}`), "）を整数の除法の表示とする。横断移動ベクトルの平行座標は",
                       ]),
                       displayMath(String.raw`\begin{aligned}
-\pi_{\gamma}\bigl(w_{\mathrm h}(\gamma),-w_{\mathrm v}(\gamma)\bigr)
+\operatorname{par}_{\gamma}\bigl(w_{\mathrm h}(\gamma),-w_{\mathrm v}(\gamma)\bigr)
 &=w_{\mathrm v}(\gamma)w_{\mathrm h}(\gamma)-w_{\mathrm h}(\gamma)w_{\mathrm v}(\gamma)
 &&\bigl(\because\ \blkref{def_winding_parallel_coordinate}\bigr)\\
 &=0
@@ -93150,8 +93150,8 @@ K_{\max}(\gamma):=\max_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z`),
 \end{aligned}`),
                       paragraph(["したがって反復横断階段の平行座標は"]),
                       displayMath(String.raw`\begin{aligned}
-\pi_{\gamma}(D^{\gamma,Q,t}_s)-\pi_{\gamma}(Q)
-&=\pi_{\gamma}(C^{\gamma}_r)
+\operatorname{par}_{\gamma}(D^{\gamma,Q,t}_s)-\operatorname{par}_{\gamma}(Q)
+&=\operatorname{par}_{\gamma}(C^{\gamma}_r)
 &&\bigl(\because\ \blkref{def_iterated_transverse_staircase}\text{、直前の等式と }\blkref{def_winding_parallel_coordinate}\bigr)
 \end{aligned}`),
                       paragraph([
@@ -93159,10 +93159,10 @@ K_{\max}(\gamma):=\max_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z`),
                         " の場合に横断階段の定義を読むと、それぞれ",
                       ]),
                       displayMath(String.raw`\begin{aligned}
-\pi_{\gamma}(C^{\gamma}_r)
+\operatorname{par}_{\gamma}(C^{\gamma}_r)
 &=w_{\mathrm v}(\gamma)\varepsilon(w_{\mathrm h}(\gamma))r
 &&\bigl(\because\ 0\le r\le H\text{ と }\blkref{def_winding_transverse_staircase}\text{、}\blkref{def_winding_parallel_coordinate}\bigr),\\
-\pi_{\gamma}(C^{\gamma}_r)
+\operatorname{par}_{\gamma}(C^{\gamma}_r)
 &=A-w_{\mathrm h}(\gamma)\varepsilon(w_{\mathrm v}(\gamma))(r-H)
 &&\bigl(\because\ H<r\le H+V\text{ と }\blkref{def_winding_transverse_staircase}\text{、}\blkref{def_winding_parallel_coordinate}\bigr)
 \end{aligned}`),
@@ -93173,11 +93173,11 @@ K_{\max}(\gamma):=\max_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z`),
                         math(String.raw`r=H+V`), " で ", math(String.raw`0`), " となり、その間を整数の一定符号の増分で進む。よって二場合のいずれでも",
                       ]),
                       displayMath(String.raw`\begin{aligned}
-\min\{0,A\}\ \le\ \pi_{\gamma}(C^{\gamma}_r)\ \le\ \max\{0,A\}
+\min\{0,A\}\ \le\ \operatorname{par}_{\gamma}(C^{\gamma}_r)\ \le\ \max\{0,A\}
 &&\bigl(\because\ \text{直前の二表示と }\varepsilon\text{ の三場合の定義、}\mathbb Z\text{ の順序}\bigr).
 \end{aligned}`),
                       paragraph([
-                        "であり、先の等式 ", math(String.raw`\pi_{\gamma}(D^{\gamma,Q,t}_s)-\pi_{\gamma}(Q)=\pi_{\gamma}(C^{\gamma}_r)`),
+                        "であり、先の等式 ", math(String.raw`\operatorname{par}_{\gamma}(D^{\gamma,Q,t}_s)-\operatorname{par}_{\gamma}(Q)=\operatorname{par}_{\gamma}(C^{\gamma}_r)`),
                         " と合わせて主張の不等式を得る。全過程は整数の除法・四則・順序と有限列だけで閉じ、実数体も複素数体も現れない。",
                       ]),
                     ],
@@ -93222,7 +93222,7 @@ K_{\max}(\gamma):=\max_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z`),
                         math(String.raw`t\ge1`), "、", math(String.raw`t'\ge1`),
                         " が、平行座標（", ref("def_winding_parallel_coordinate"), "）について",
                       ]),
-                      displayMath(String.raw`\left|\pi_{\gamma}(Q)-\pi_{\gamma}(Q')\right|\ >\ |A|`),
+                      displayMath(String.raw`\left|\operatorname{par}_{\gamma}(Q)-\operatorname{par}_{\gamma}(Q')\right|\ >\ |A|`),
                       paragraph([
                         "を満たすとする。このとき、任意の ",
                         math(String.raw`s\in\{0,\ldots,t\,n_{\perp}\}`), " と任意の ",
@@ -93243,8 +93243,8 @@ K_{\max}(\gamma):=\max_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z`),
                         " と ", math(String.raw`\max\{0,A\}`), " の間に入る。",
                       ]),
                       displayMath(String.raw`\begin{aligned}
-\left|\pi_{\gamma}(Q)-\pi_{\gamma}(Q')\right|
-&=\left|\bigl(\pi_{\gamma}(D^{\gamma,Q',t'}_{s'})-\pi_{\gamma}(Q')\bigr)-\bigl(\pi_{\gamma}(D^{\gamma,Q,t}_s)-\pi_{\gamma}(Q)\bigr)\right|
+\left|\operatorname{par}_{\gamma}(Q)-\operatorname{par}_{\gamma}(Q')\right|
+&=\left|\bigl(\operatorname{par}_{\gamma}(D^{\gamma,Q',t'}_{s'})-\operatorname{par}_{\gamma}(Q')\bigr)-\bigl(\operatorname{par}_{\gamma}(D^{\gamma,Q,t}_s)-\operatorname{par}_{\gamma}(Q)\bigr)\right|
 &&\bigl(\because\ \text{仮定した点の等式と }\mathbb Z\text{ の四則}\bigr)\\
 &\le \max\{0,A\}-\min\{0,A\}
 &&\bigl(\because\ \blkref{claim_iterated_staircase_parallel_width_bound}\text{ と }\mathbb Z\text{ の順序}\bigr)\\
@@ -93253,7 +93253,7 @@ K_{\max}(\gamma):=\max_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z`),
 \end{aligned}`),
                       paragraph([
                         "となり、仮定した分離 ",
-                        math(String.raw`\left|\pi_{\gamma}(Q)-\pi_{\gamma}(Q')\right|>|A|`),
+                        math(String.raw`\left|\operatorname{par}_{\gamma}(Q)-\operatorname{par}_{\gamma}(Q')\right|>|A|`),
                         " に反する。したがって二点は異なる。",
                         "全過程は整数の四則・絶対値・順序と有限列だけで閉じ、実数体も複素数体も現れない。",
                       ]),
@@ -93608,8 +93608,8 @@ E^{\gamma,k_0,u}_{2h+cm-j}+c\,B_{\gamma},&h+cm\le j\le 2h+cm,\\
                         math(String.raw`(1,0),(-1,0),(0,1),(0,-1)`),
                         " のいずれかであり、平行座標（", ref("def_winding_parallel_coordinate"), "）は",
                       ]),
-                      displayMath(String.raw`\pi_{\gamma}(G^{\gamma}_{s+1})>
-\pi_{\gamma}(G^{\gamma}_s)`),
+                      displayMath(String.raw`\operatorname{par}_{\gamma}(G^{\gamma}_{s+1})>
+\operatorname{par}_{\gamma}(G^{\gamma}_s)`),
                       paragraph([
                         "を満たす。したがってこの階段の頂点はすべて相異なり、平面格子上の単純な辺列になる。",
                       ]),
@@ -93626,7 +93626,7 @@ E^{\gamma,k_0,u}_{2h+cm-j}+c\,B_{\gamma},&h+cm\le j\le 2h+cm,\\
 G^{\gamma}_{s+1}-G^{\gamma}_s
 &=\bigl(\varepsilon(w_{\mathrm v}(\gamma)),0\bigr)
 &&\bigl(\because\ \blkref{def_winding_parallel_staircase}\bigr),\\
-\pi_{\gamma}(G^{\gamma}_{s+1})-\pi_{\gamma}(G^{\gamma}_s)
+\operatorname{par}_{\gamma}(G^{\gamma}_{s+1})-\operatorname{par}_{\gamma}(G^{\gamma}_s)
 &=w_{\mathrm v}(\gamma)\varepsilon(w_{\mathrm v}(\gamma))
 &&\bigl(\because\ \blkref{def_winding_parallel_coordinate}\text{ と直前の差}\bigr)\\
 &=|w_{\mathrm v}(\gamma)|
@@ -93642,7 +93642,7 @@ G^{\gamma}_{s+1}-G^{\gamma}_s
 G^{\gamma}_{s+1}-G^{\gamma}_s
 &=\bigl(0,\varepsilon(w_{\mathrm h}(\gamma))\bigr)
 &&\bigl(\because\ \blkref{def_winding_parallel_staircase}\bigr),\\
-\pi_{\gamma}(G^{\gamma}_{s+1})-\pi_{\gamma}(G^{\gamma}_s)
+\operatorname{par}_{\gamma}(G^{\gamma}_{s+1})-\operatorname{par}_{\gamma}(G^{\gamma}_s)
 &=w_{\mathrm h}(\gamma)\varepsilon(w_{\mathrm h}(\gamma))
 &&\bigl(\because\ \blkref{def_winding_parallel_coordinate}\text{ と直前の差}\bigr)\\
 &=|w_{\mathrm h}(\gamma)|
@@ -94627,8 +94627,8 @@ u_s
                         math(String.raw`0\le s<n`), " に対し、",
                       ]),
                       displayMath(String.raw`\begin{aligned}
-\pi_{\gamma}(u_s)
-&=\pi_{\gamma}(G^{\gamma}_{n-1-s})-\pi_{\gamma}(G^{\gamma}_{n-s})
+\operatorname{par}_{\gamma}(u_s)
+&=\operatorname{par}_{\gamma}(G^{\gamma}_{n-1-s})-\operatorname{par}_{\gamma}(G^{\gamma}_{n-s})
 &&\bigl(\because\ \blkref{def_winding_parallel_coordinate}\text{ の加法性}\bigr)\\
 &<0&&\bigl(\because\ \blkref{claim_winding_parallel_staircase_step_increase}\bigr).
 \end{aligned}`),
@@ -94636,11 +94636,11 @@ u_s
                         "二つの反転歩が ", math(String.raw`u_t=-u_s`), " を満たすと仮定すると、",
                       ]),
                       displayMath(String.raw`\begin{aligned}
-\pi_{\gamma}(u_t)&=\pi_{\gamma}(-u_s)
+\operatorname{par}_{\gamma}(u_t)&=\operatorname{par}_{\gamma}(-u_s)
 &&\bigl(\because\ u_t=-u_s\text{ を代入}\bigr)\\
-&=-\pi_{\gamma}(u_s)
+&=-\operatorname{par}_{\gamma}(u_s)
 &&\bigl(\because\ \blkref{def_winding_parallel_coordinate}\text{ の加法性}\bigr)\\
-&>0&&\bigl(\because\ \pi_{\gamma}(u_s)<0\text{ と整数の順序}\bigr)
+&>0&&\bigl(\because\ \operatorname{par}_{\gamma}(u_s)<0\text{ と整数の順序}\bigr)
 \end{aligned}`),
                       paragraph([
                         "となり、直前の負値に反する。従って内部の隣接歩も末歩と始歩も逆向きではない。",
@@ -95335,10 +95335,10 @@ v_s&=(-G^{\gamma}_{s+1})-(-G^{\gamma}_s)
                         " の四つの単位歩の符号を反転）。平行座標について、",
                       ]),
                       displayMath(String.raw`\begin{aligned}
-\pi_{\gamma}(v_s)
-&=\pi_{\gamma}\bigl(-(G^{\gamma}_{s+1}-G^{\gamma}_s)\bigr)
+\operatorname{par}_{\gamma}(v_s)
+&=\operatorname{par}_{\gamma}\bigl(-(G^{\gamma}_{s+1}-G^{\gamma}_s)\bigr)
 &&\bigl(\because\ v_s\text{ の隣接差表示}\bigr)\\
-&=-\bigl(\pi_{\gamma}(G^{\gamma}_{s+1})-\pi_{\gamma}(G^{\gamma}_s)\bigr)
+&=-\bigl(\operatorname{par}_{\gamma}(G^{\gamma}_{s+1})-\operatorname{par}_{\gamma}(G^{\gamma}_s)\bigr)
 &&\bigl(\because\ \blkref{def_winding_parallel_coordinate}\text{ の加法性}\bigr)\\
 &<0&&\bigl(\because\ \blkref{claim_winding_parallel_staircase_step_increase}\bigr)
 \end{aligned}`),
@@ -95347,9 +95347,9 @@ v_s&=(-G^{\gamma}_{s+1})-(-G^{\gamma}_s)
                         " について ", math(String.raw`v_t=-v_s`), " と仮定すると、",
                       ]),
                       displayMath(String.raw`\begin{aligned}
-\pi_{\gamma}(v_t)&=\pi_{\gamma}(-v_s)&&\bigl(\because\ v_t=-v_s\bigr)\\
-&=-\pi_{\gamma}(v_s)&&\bigl(\because\ \blkref{def_winding_parallel_coordinate}\text{ の加法性}\bigr)\\
-&>0&&\bigl(\because\ \pi_{\gamma}(v_s)<0\bigr)
+\operatorname{par}_{\gamma}(v_t)&=\operatorname{par}_{\gamma}(-v_s)&&\bigl(\because\ v_t=-v_s\bigr)\\
+&=-\operatorname{par}_{\gamma}(v_s)&&\bigl(\because\ \blkref{def_winding_parallel_coordinate}\text{ の加法性}\bigr)\\
+&>0&&\bigl(\because\ \operatorname{par}_{\gamma}(v_s)<0\bigr)
 \end{aligned}`),
                       paragraph([
                         "となり負値に反する。よって末歩と始歩を含めて非後退である。端点の差は、",
@@ -96619,15 +96619,15 @@ w^{(c)}_j
                         math(String.raw`u((j+1)\bmod m)\ne-u(j)`), " となる。",
                         "平行帰路の内部と反復境界は、隣接対 ",
                         math(String.raw`(r(s),r((s+1)\bmod n))\ (0\le s<n)`),
-                        " である。平行座標 ", math(String.raw`\pi_\gamma`), "（",
+                        " である。平行座標 ", math(String.raw`\operatorname{par}_{\gamma}`), "（",
                         ref("def_winding_parallel_coordinate"), "）は加法的なので、任意の ",
                         math(String.raw`s\in\{0,\ldots,n-1\}`), " について",
                       ]),
                       displayMath(String.raw`\begin{aligned}
-\pi_\gamma(r(s))&=\pi_\gamma(-(G_{s+1}-G_s))
+\operatorname{par}_{\gamma}(r(s))&=\operatorname{par}_{\gamma}(-(G_{s+1}-G_s))
 &&\bigl(\because\ r\text{ の定義}\bigr)\\
-&=-\bigl(\pi_\gamma(G_{s+1})-\pi_\gamma(G_s)\bigr)
-&&\bigl(\because\ \pi_\gamma\text{ の加法性}\bigr)\\
+&=-\bigl(\operatorname{par}_{\gamma}(G_{s+1})-\operatorname{par}_{\gamma}(G_s)\bigr)
+&&\bigl(\because\ \operatorname{par}_{\gamma}\text{ の加法性}\bigr)\\
 &<0
 &&\bigl(\because\ \blkref{claim_winding_parallel_staircase_step_increase}\bigr)
 \end{aligned}`),

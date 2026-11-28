@@ -6,7 +6,7 @@ $L=1,\ldots,5$ と $-L\le w_{\mathrm h},w_{\mathrm v}\le L$ の非零巻き付�
 基点 $(0,0)$ と、平行座標の差が $w_{\mathrm h}^2+w_{\mathrm v}^2>|w_{\mathrm h}w_{\mathrm v}|$
 になる基点 $\pm(w_{\mathrm v},w_{\mathrm h})$ およびそれへ横断移動ベクトル
 $(w_{\mathrm h},-w_{\mathrm v})$（平行座標 $0$）を足した基点の計 4 通りを取り、
-分離の仮定 $|\pi_{\gamma}(Q)-\pi_{\gamma}(Q')|>|w_{\mathrm h}w_{\mathrm v}|$ を確かめたうえで、
+分離の仮定 $|\operatorname{par}_{\gamma}(Q)-\operatorname{par}_{\gamma}(Q')|>|w_{\mathrm h}w_{\mathrm v}|$ を確かめたうえで、
 反復回数 $t,t'\in\{1,2\}$ の二つの反復横断階段の頂点どうしが一つも一致しないことを
 `ZZ` 上で全比較する。
 

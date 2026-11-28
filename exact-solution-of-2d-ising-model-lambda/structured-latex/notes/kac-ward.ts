@@ -107,7 +107,7 @@ export default defineNotes([
     title: { text: "参照用: 周期並進による平行座標の増分" },
     body: [
       paragraph(["旧主張。非零巻き付きの閉じた非後退辺列について、周期延長した持ち上げ（", ref("def_periodic_plane_lift"), "）の平行座標（", ref("def_winding_parallel_coordinate"), "）は、一周期ごとに正の整数だけ増える。"]),
-      displayMath(String.raw`\pi_{\gamma}(\widetilde P_{k+m}(\gamma))=\pi_{\gamma}(\widetilde P_k(\gamma))+L(w_{\mathrm v}(\gamma)^2+w_{\mathrm h}(\gamma)^2),\qquad L(w_{\mathrm v}(\gamma)^2+w_{\mathrm h}(\gamma)^2)\ge1.`),
+      displayMath(String.raw`\operatorname{par}_{\gamma}(\widetilde P_{k+m}(\gamma))=\operatorname{par}_{\gamma}(\widetilde P_k(\gamma))+L(w_{\mathrm v}(\gamma)^2+w_{\mathrm h}(\gamma)^2),\qquad L(w_{\mathrm v}(\gamma)^2+w_{\mathrm h}(\gamma)^2)\ge1.`),
       paragraph(["旧証明では、整数の除法で ", math(String.raw`k=qm+r`), " と書き、", math(String.raw`k+m=(q+1)m+r`), " を周期持ち上げの定義へ代入する。平行座標の定義と整数の分配法則で増分を得る。非零巻き付きから二つの平方の和が一以上となり、", math(String.raw`L\ge1`), " から増分の正値性が従う。"]),
       paragraph(["この主張は後続の本文から引用されず、周期数の差から回転数を得る旧経路の部品である。採用した一側閉包と有限トーラス公式はこの増分を使わないため、本文から退避した。平行座標の定義は後続で使うため残した。有限検算と Lean の対応物は保管した。"]),
     ],
@@ -120,7 +120,7 @@ export default defineNotes([
       paragraph(["旧主張は、非零巻き付き数を持つ閉じた非後退辺列の反復横断階段について、任意の二つの頂点と任意の非零整数 ", math(String.raw`z\in\mathbb Z\setminus\{0\}`), " に対し次の不等式が成り立つというものである（", ref("def_iterated_transverse_staircase"), "）。"]),
       displayMath(String.raw`D^{\gamma,Q,t}_s\ne D^{\gamma,Q,t}_{s'}+z\cdot(Lw_{\mathrm v}(\gamma),Lw_{\mathrm h}(\gamma)).`),
       paragraph(["旧証明では、平行座標の幅の上界（", ref("claim_iterated_staircase_parallel_width_bound"), "）から階段内の二頂点の平行座標差の絶対値を ", math(String.raw`|A|`), " 以下に抑える。ただし ", math(String.raw`A=w_{\mathrm h}(\gamma)w_{\mathrm v}(\gamma)`), " である。"]),
-      displayMath(String.raw`|\pi_\gamma(D^{\gamma,Q,t}_s)-\pi_\gamma(D^{\gamma,Q,t}_{s'})|\le |A|.`),
+      displayMath(String.raw`|\operatorname{par}_{\gamma}(D^{\gamma,Q,t}_s)-\operatorname{par}_{\gamma}(D^{\gamma,Q,t}_{s'})|\le |A|.`),
       paragraph(["周期並進一回の平行座標増分 ", math(String.raw`B=L(w_{\mathrm v}(\gamma)^2+w_{\mathrm h}(\gamma)^2)`), " は、巻き付き数が非零で ", math(String.raw`L\ge1`), " なので ", math(String.raw`B\ge w_{\mathrm v}(\gamma)^2+w_{\mathrm h}(\gamma)^2>|A|`), " を満たす。二点が等しいと仮定して平行座標を取ると、左辺が ", math(String.raw`|z|B\ge B>|A|`), " となり、幅の上界に反する。"]),
       paragraph(["この非零周期並進との分離は後続の本文から引用されない。一側閉包は二つの反復横断階段の交点を別の分離の主張（", ref("claim_parallel_separated_staircases_disjoint"), "）で排除するため、旧主張を参照用へ退避した。有限検算と Lean 二版は保管した。"]),
     ],

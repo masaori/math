@@ -31,11 +31,11 @@
 | `check_step_positive_second.sage` | $A>0$ の残りの $LH$ 歩を座標式から直接確認 | PASS | 2,250 |
 | `check_step_nonpositive_first.sage` | $A\le0$ の最初の $LH$ 歩を座標式から直接確認 | PASS | 2,700 |
 | `check_step_nonpositive_second.sage` | $A\le0$ の残りの $LV$ 歩を座標式から直接確認 | PASS | 2,700 |
-| `check_parallel_coordinate_difference.sage` | $\pi_\gamma(u_s)=\pi_\gamma(G_{n-1-s})-\pi_\gamma(G_{n-s})$ | PASS | 9,900 |
-| `check_parallel_coordinate_negative.sage` | $\pi_\gamma(G_{n-1-s})-\pi_\gamma(G_{n-s})<0$ | PASS | 9,900 |
-| `check_opposite_coordinate_substitution.sage` | 仮定 $u_t=-u_s$ から $\pi_\gamma(u_t)=\pi_\gamma(-u_s)$ への代入だけを検査 | PASS | 9,900 |
-| `check_opposite_coordinate_negation.sage` | $\pi_\gamma(-u_s)=-\pi_\gamma(u_s)$ | PASS | 9,900 |
-| `check_opposite_coordinate_positive.sage` | $-\pi_\gamma(u_s)>0$ | PASS | 9,900 |
+| `check_parallel_coordinate_difference.sage` | $\operatorname{par}_{\gamma}(u_s)=\operatorname{par}_{\gamma}(G_{n-1-s})-\operatorname{par}_{\gamma}(G_{n-s})$ | PASS | 9,900 |
+| `check_parallel_coordinate_negative.sage` | $\operatorname{par}_{\gamma}(G_{n-1-s})-\operatorname{par}_{\gamma}(G_{n-s})<0$ | PASS | 9,900 |
+| `check_opposite_coordinate_substitution.sage` | 仮定 $u_t=-u_s$ から $\operatorname{par}_{\gamma}(u_t)=\operatorname{par}_{\gamma}(-u_s)$ への代入だけを検査 | PASS | 9,900 |
+| `check_opposite_coordinate_negation.sage` | $\operatorname{par}_{\gamma}(-u_s)=-\operatorname{par}_{\gamma}(u_s)$ | PASS | 9,900 |
+| `check_opposite_coordinate_positive.sage` | $-\operatorname{par}_{\gamma}(u_s)>0$ | PASS | 9,900 |
 | `check_turn_case_straight.sage` | $\vartheta(u,u)=0$ の有限方向照合 | PASS | 4 |
 | `check_turn_case_positive.sage` | $\vartheta(u,(u_2,-u_1))=1$ の有限方向照合 | PASS | 4 |
 | `check_turn_case_negative.sage` | $\vartheta(u,(-u_2,u_1))=-1$ の有限方向照合 | PASS | 4 |
