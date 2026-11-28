@@ -22266,7 +22266,7 @@ F_i&=F_{i-1}\cup\{e\}\quad\bigl(\because\ \text{辺選択の規則}\bigr)\\
                         paragraph([
                           "頂点集合 ", math(String.raw`V`), " は有限なので、順序付き頂点対の全列挙も有限である。",
                         ]),
-                        displayMath(String.raw`F_m\subseteq E\quad\bigl(\because\ \blkref{claim_forest_edge_scan_invariant}\bigr)`),
+                        displayMath(String.raw`F_m\subseteq E\qquad\bigl(\because\ \blkref{claim_forest_edge_scan_invariant}\bigr)`),
                         paragraph([
                           ref("claim_forest_edge_scan_invariant"), " より ", math(String.raw`(V,F_m)`),
                           " に閉路は無い。",

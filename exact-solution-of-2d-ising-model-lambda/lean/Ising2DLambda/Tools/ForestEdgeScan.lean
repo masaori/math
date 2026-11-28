@@ -111,12 +111,13 @@ theorem forestEdgeScan_inspected_reachable {n : ℕ} (G : FiniteSimpleGraph n)
           hstep_reachable (forestEdgeScan G prior) uv hadj
 
 /-- If every graph edge is inspected, the scan connects its two endpoints. -/
-theorem forestEdgeScan_allEdges_reachable {n : ℕ} (G : FiniteSimpleGraph n)
+theorem forestEdgeScan_allEdges_reachable {n : ℕ} (G : FiniteSimpleGraphEdgeData n)
     (pairs : List (Fin n × Fin n))
-    (hcover : ∀ u v, G.Adj u v → (u, v) ∈ pairs)
-    {u v : Fin n} (hadj : G.Adj u v) :
-    (forestEdgeScan G pairs).Reachable u v :=
-  forestEdgeScan_inspected_reachable G pairs (u, v) (hcover u v hadj) hadj
+    (hcover : ∀ u v, s(u, v) ∈ G.edges → (u, v) ∈ pairs)
+    {u v : Fin n} (hadj : s(u, v) ∈ G.edges) :
+    (forestEdgeScan G.toSimpleGraph pairs).Reachable u v :=
+  forestEdgeScan_inspected_reachable G.toSimpleGraph pairs (u, v)
+    (hcover u v hadj) hadj
 
 /-- Scanning every ordered vertex pair produces a spanning tree of a connected finite graph. -/
 theorem finiteGraphConnected_has_spanningTree {n : ℕ} (G : FiniteSimpleGraph n)
@@ -125,12 +126,17 @@ theorem finiteGraphConnected_has_spanningTree {n : ℕ} (G : FiniteSimpleGraph n
   classical
   let pairs : List (Fin n × Fin n) := (Finset.univ : Finset (Fin n × Fin n)).toList
   let T := forestEdgeScan G pairs
-  have hcover : ∀ u v, G.Adj u v → (u, v) ∈ pairs := by
+  let Gd := FiniteSimpleGraphEdgeData.ofSimpleGraph G
+  have hGd : Gd.toSimpleGraph = G :=
+    FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph G
+  have hcover : ∀ u v, s(u, v) ∈ Gd.edges → (u, v) ∈ pairs := by
     intro u v _
     simp [pairs]
   have hedge : ∀ u v, G.Adj u v → T.Reachable u v := by
     intro u v huv
-    exact forestEdgeScan_allEdges_reachable G pairs hcover huv
+    have he : s(u, v) ∈ Gd.edges := SimpleGraph.mem_edgeFinset.mpr huv
+    have hr := forestEdgeScan_allEdges_reachable Gd pairs hcover he
+    simpa only [hGd] using hr
   have hreach : ∀ u v, G.Reachable u v → T.Reachable u v := by
     -- Replace each edge of the original walk by its path in the final forest.
     intro u v huv
@@ -145,9 +151,6 @@ theorem finiteGraphConnected_has_spanningTree {n : ℕ} (G : FiniteSimpleGraph n
     have hr : T.Reachable u v := hreach u v (hG.2 u v).some.1.reachable
     -- Erasing repeated vertices gives the simple path required by the paper's definition.
     exact ⟨hr.some.toPath⟩
-  let Gd := FiniteSimpleGraphEdgeData.ofSimpleGraph G
-  have hGd : Gd.toSimpleGraph = G :=
-    FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph G
   have hinvariant := forestEdgeScan_invariant Gd pairs
   rw [hGd] at hinvariant
   have hTG : T ≤ G := by
