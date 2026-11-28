@@ -129,6 +129,40 @@ theorem vertexSimplePathSequence_exists_walk {n m : ℕ} (G : FiniteSimpleGraph 
 abbrev FiniteSimplePath {n : ℕ} (G : FiniteSimpleGraph n) (u v : Fin n) :=
   {p : G.Walk u v // p.IsPath}
 
+/-- The paper's cycle condition on a list of `m + 1` vertices. -/
+def VertexSimpleCycleSequence {n : ℕ} (G : FiniteSimpleGraph n)
+    (m : ℕ) (vertices : List (Fin n)) : Prop :=
+  3 ≤ m ∧ vertices.length = m + 1 ∧ vertices.IsChain G.Adj ∧
+    vertices.dropLast.Nodup ∧ vertices.head? = vertices.reverse.head?
+
+/-- A closed walk satisfies the vertex-list definition exactly when it is a cycle. -/
+theorem vertexSimpleCycleSequence_iff_isCycle {n : ℕ} (G : FiniteSimpleGraph n)
+    {u : Fin n} (p : G.Walk u u) :
+    VertexSimpleCycleSequence G p.length p.support ↔ p.IsCycle := by
+  simp only [VertexSimpleCycleSequence, p.length_support, p.isChain_adj_support,
+    true_and]
+  have hclosed : p.support.head? = p.support.reverse.head? := by
+    rw [List.head?_reverse]
+    simp [List.head?_eq_some_head, List.getLast?_eq_getLast_of_ne_nil,
+      p.head_support, p.getLast_support]
+  simp only [p.isCycle_iff_isPath_tail_and_le_length]
+  constructor
+  · rintro ⟨hlen, hnodup, _⟩
+    exact ⟨SimpleGraph.Walk.IsPath.mk' (by
+      rw [p.support_tail_of_not_nil (by
+        intro hnil
+        have : p.length = 0 := by simpa [hnil]
+        omega)]
+      exact p.tail_support_perm_dropLast_support.nodup_iff.mpr hnodup), hlen⟩
+  · rintro ⟨hpath, hlen⟩
+    exact ⟨hlen, by
+      have ht := hpath.support_nodup
+      exact p.tail_support_perm_dropLast_support.nodup_iff.mp (by
+        rwa [p.support_tail_of_not_nil (by
+          intro hnil
+          have : p.length = 0 := by simpa [hnil]
+          omega)] at ht), hclosed⟩
+
 /-- A graph is connected when it has a vertex and every ordered pair has a simple path. -/
 def FiniteGraphConnected {n : ℕ} (G : FiniteSimpleGraph n) : Prop :=
   Nonempty (Fin n) ∧ ∀ u v : Fin n, Nonempty (FiniteSimplePath G u v)

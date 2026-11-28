@@ -21961,7 +21961,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                       title: { text: "有限単純グラフの閉路" },
                       labels: ["def_finite_graph_cycle"],
                       habitat: "N",
-                      lean: ["Ising2DLambda.Tools.FiniteSimpleCycle"],
+                      lean: ["Ising2DLambda.Tools.VertexSimpleCycleSequence", "Ising2DLambda.Tools.vertexSimpleCycleSequence_iff_isCycle", "Ising2DLambda.Tools.FiniteSimpleCycle"],
                       statement: [
                         paragraph([
                           ref("def_finite_simple_graph"), " のグラフ ", math(String.raw`G=(V,E)`),
@@ -25119,9 +25119,9 @@ r\cdot r
                               ]),
                               displayMath(String.raw`\begin{aligned}
 0&\le-a
-&&\bigl(\because\ a\le0\ \text{と有理数の順序における加法の逆元}\bigr),\\
+&&\bigl(\because\ a\le0\ \text{と有理数の順序における加法の逆元}\bigr)\\
 0&\le-b
-&&\bigl(\because\ b\le0\ \text{と有理数の順序における加法の逆元}\bigr).
+&&\bigl(\because\ b\le0\ \text{と有理数の順序における加法の逆元}\bigr)
 \end{aligned}`),
                               paragraph([
                                 "さらに ",
