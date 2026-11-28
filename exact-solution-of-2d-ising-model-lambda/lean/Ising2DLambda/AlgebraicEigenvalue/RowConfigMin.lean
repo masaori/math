@@ -117,8 +117,9 @@ theorem rowConfigMin_orbit_ne {O O' : Finset (RowConfig L)} (hO : O ∈ rowShift
     (hOne : O.Nonempty) (hO'ne : O'.Nonempty) :
     rowConfigMin L hOne ≠ rowConfigMin L hO'ne := by
   intro hcon
-  -- 一致すると、その行配位が O ∩ O' の元になってしまう。
-  exact disjoint_of_ne_of_mem_orbitSet hO hO' hOO' (rowConfigMin_mem hOne)
-    (hcon ▸ rowConfigMin_mem hO'ne)
+  -- 一致すると、その行配位が O ∩ O' の元になり、
+  -- `claim_row_config_orbit_partition` の「相異なる 2 元は互いに素」に反する。
+  exact Finset.disjoint_left.mp ((rowShiftOrbitSet_partition L).2.1 O hO O' hO' hOO')
+    (rowConfigMin_mem hOne) (hcon ▸ rowConfigMin_mem hO'ne)
 
 end Ising2DLambda.AlgebraicEigenvalue

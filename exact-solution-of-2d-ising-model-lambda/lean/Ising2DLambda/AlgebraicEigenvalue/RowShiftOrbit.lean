@@ -118,7 +118,8 @@ theorem card_rowShiftOrbit (τ : RowConfig L) :
           = rowShiftIterate L (k % rowShiftMinimalPeriod L τ)
               (rowShiftIterate L
                 (rowShiftMinimalPeriod L τ * (k / rowShiftMinimalPeriod L τ)) τ) := by
-            rw [rowShiftIterate_mul τ (rowShiftIterate_minimalPeriod τ)]
+            -- `claim_row_config_shift_period_divides` の e | e·q の場合
+            rw [(rowShiftIterate_eq_self_iff τ _).mpr (Dvd.intro _ rfl)]
         _ = rowShiftIterate L
               (k % rowShiftMinimalPeriod L τ
                 + rowShiftMinimalPeriod L τ * (k / rowShiftMinimalPeriod L τ)) τ :=

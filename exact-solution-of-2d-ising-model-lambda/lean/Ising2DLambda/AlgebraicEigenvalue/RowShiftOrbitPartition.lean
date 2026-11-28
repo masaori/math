@@ -62,7 +62,8 @@ theorem rowShiftOrbit_eq_of_mem (τ : RowConfig L) {τ' : RowConfig L}
   have hττ' : τ ∈ rowShiftOrbit L τ' := by
     refine mem_rowShiftOrbit.mpr ⟨(e - 1) * m, ?_⟩
     calc τ = rowShiftIterate L (e * m) τ :=
-          (rowShiftIterate_mul τ (rowShiftIterate_minimalPeriod τ) m).symm
+          -- `claim_row_config_shift_period_divides` の e | e·m の場合
+          ((rowShiftIterate_eq_self_iff τ (e * m)).mpr (Dvd.intro m rfl)).symm
       _ = rowShiftIterate L ((e - 1) * m + m) τ := by rw [hem]
       _ = rowShiftIterate L ((e - 1) * m) (rowShiftIterate L m τ) :=
           rowShiftIterate_add _ m τ
