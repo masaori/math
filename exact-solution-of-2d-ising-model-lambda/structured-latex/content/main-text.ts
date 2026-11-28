@@ -21905,7 +21905,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                       title: { text: "頂点重複のない路" },
                       labels: ["def_vertex_simple_path"],
                       habitat: "N",
-                      lean: ["Ising2DLambda.Tools.FiniteSimplePath"],
+                      lean: ["Ising2DLambda.Tools.VertexSimplePathSequence", "Ising2DLambda.Tools.vertexSimplePathSequence_iff_isPath", "Ising2DLambda.Tools.vertexSimplePathSequence_exists_walk", "Ising2DLambda.Tools.FiniteSimplePath"],
                       statement: [
                         paragraph([
                           ref("def_finite_simple_graph"), " のグラフ ", math(String.raw`G=(V,E)`),

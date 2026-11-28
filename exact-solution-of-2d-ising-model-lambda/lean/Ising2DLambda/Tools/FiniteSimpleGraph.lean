@@ -98,6 +98,33 @@ theorem FiniteSimpleGraphEdgeData.toSimpleGraph_le_iff {n : ℕ}
   · intro h u v huv
     exact h huv
 
+/-- The paper's path condition on a list of `m + 1` vertices. -/
+def VertexSimplePathSequence {n : ℕ} (G : FiniteSimpleGraph n)
+    (m : ℕ) (vertices : List (Fin n)) : Prop :=
+  vertices.length = m + 1 ∧ vertices.IsChain G.Adj ∧ vertices.Nodup
+
+/-- A walk satisfies the vertex-list definition exactly when it is a simple path. -/
+theorem vertexSimplePathSequence_iff_isPath {n : ℕ} (G : FiniteSimpleGraph n)
+    {u v : Fin n} (p : G.Walk u v) :
+    VertexSimplePathSequence G p.length p.support ↔ p.IsPath := by
+  simp only [VertexSimplePathSequence, p.length_support, p.isChain_adj_support,
+    true_and, p.isPath_def]
+
+/-- Every vertex list satisfying the paper's condition gives a simple walk. -/
+theorem vertexSimplePathSequence_exists_walk {n m : ℕ} (G : FiniteSimpleGraph n)
+    (vertices : List (Fin n)) (h : VertexSimplePathSequence G m vertices) :
+    ∃ (u v : Fin n) (p : G.Walk u v),
+      p.length = m ∧ p.support = vertices ∧ p.IsPath := by
+  have hne : vertices ≠ [] := by
+    intro he
+    simp [VertexSimplePathSequence, he] at h
+  let p := SimpleGraph.Walk.ofSupport vertices hne h.2.1
+  refine ⟨vertices.head hne, vertices.getLast hne, p, ?_, ?_, ?_⟩
+  · simp [p, SimpleGraph.Walk.length_ofSupport, h.1]
+  · exact SimpleGraph.Walk.support_ofSupport hne h.2.1
+  · apply p.isPath_def.mpr
+    simpa [p] using h.2.2
+
 /-- A nonempty vertex walk with no repeated vertices; a singleton is allowed. -/
 abbrev FiniteSimplePath {n : ℕ} (G : FiniteSimpleGraph n) (u v : Fin n) :=
   {p : G.Walk u v // p.IsPath}
