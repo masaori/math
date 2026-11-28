@@ -5000,8 +5000,6 @@ Ising2D.toMatrixAlgHom_tprod	PiTensorProduct.tprod@Fin,Complex@Complex.instCommS
 Ising2D.toMatrixAlgHom_tprod	PiTensorProduct@Fin,Complex@Complex.instCommSemiring,?,?
 Ising2D.trace_VPlusInv_eq_tauPlusPrime	HPow.hPow@Real,Real,Real@Real.instPow
 Ising2D.trace_VPlus_eq_tauPlus	HPow.hPow@Real,Real,Real@Real.instPow
-Ising2D.trace_add_matrix	Matrix.trace@Fin,Complex@Fin.fintype,Complex.instAddCommMonoid
-Ising2D.trace_binaryWordMatrixSum	Matrix.trace@Fin,Complex@Fin.fintype,Complex.instAddCommMonoid
 Ising2D.trace_conj	DecidableEq
 Ising2D.trace_conj	Fintype
 Ising2D.trace_conj	HMul.hMul@Matrix[?,?,Complex],Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
@@ -5068,10 +5066,8 @@ Ising2D.trace_of_idempotent	Module.finrank@Complex,Subtype@Complex.instSemiring,
 Ising2D.trace_of_idempotent	RingHom.id@Complex@Semiring.toNonAssocSemiring
 Ising2D.trace_of_idempotent	Submodule@Complex,→[?,Complex]@Complex.instCommSemiring,Pi.addCommMonoid,Pi.Function.module
 Ising2D.trace_of_idempotent	Subtype
-Ising2D.trace_of_positive_definite_is_positive	Matrix.trace@Fin,Complex@Fin.fintype,Complex.instAddCommMonoid
 Ising2D.trace_of_power_pos	Matrix.IsSymm
 Ising2D.trace_of_power_pos	OfNat.ofNat@→[Ising2D.Conf,Real],0@Zero.toOfNat0
-Ising2D.trace_of_scalar_multiple	Matrix.trace@Fin,Complex@Fin.fintype,Complex.instAddCommMonoid
 Ising2D.trace_one_eq_card	DecidableEq
 Ising2D.trace_one_eq_card	Fintype
 Ising2D.trace_one_eq_card	Fintype.card@?@?
