@@ -4373,13 +4373,13 @@ a+2b&=(a+b)+b
                                 math(String.raw`\mathbb{Z}/L\mathbb{Z}`),
                                 " を行き来する写像に名前を与える。一方は自然な射影",
                               ]),
-                              displayMath(String.raw`\pi:\mathbb{Z}\to\mathbb{Z}/L\mathbb{Z},\qquad \pi(n):=n+L\mathbb{Z}`),
+                              displayMath(String.raw`\operatorname{red}:\mathbb{Z}\to\mathbb{Z}/L\mathbb{Z},\qquad \operatorname{red}(n):=n+L\mathbb{Z}`),
                               paragraph([
                                 "であり、もう一方は代表を取る写像",
                               ]),
                               displayMath(
                                 String.raw`s:\mathbb{Z}/L\mathbb{Z}\to\mathbb{Z},\qquad
-0\le s(y)\le L-1\ \text{かつ}\ \pi(s(y))=y`,
+0\le s(y)\le L-1\ \text{かつ}\ \operatorname{red}(s(y))=y`,
                               ),
                               paragraph([
                                 "である。各 ",
@@ -4418,9 +4418,9 @@ a+2b&=(a+b)+b
                             " の加法 ",
                             math(String.raw`+`),
                             " と区別する。また ",
-                            math(String.raw`\bar1:=\pi(1)\in\mathbb{Z}/L\mathbb{Z}`),
+                            math(String.raw`\bar1:=\operatorname{red}(1)\in\mathbb{Z}/L\mathbb{Z}`),
                             " と置く（",
-                            math(String.raw`\pi`),
+                            math(String.raw`\operatorname{red}`),
                             " は ",
                             ref("def_residue_maps"),
                             "）。",
@@ -4481,7 +4481,7 @@ a+2b&=(a+b)+b
                             ref("def_residue_maps"), " により、",
                             math(String.raw`s\bigl(y+_{\mathbb{Z}/L\mathbb{Z}}\bar1\bigr)`),
                             " は「", math(String.raw`0\le r\le L-1`), " かつ ",
-                            math(String.raw`\pi(r)=y+_{\mathbb{Z}/L\mathbb{Z}}\bar1`),
+                            math(String.raw`\operatorname{red}(r)=y+_{\mathbb{Z}/L\mathbb{Z}}\bar1`),
                             "」を満たす唯一の整数 ", math(String.raw`r`),
                             " である。各場合の右辺がこの二条件を満たすことを確かめる。",
                           ]),
@@ -4493,13 +4493,13 @@ a+2b&=(a+b)+b
                             " である（", math(String.raw`\mathbb Z`), " の順序と加法）。また",
                           ]),
                           displayMath(String.raw`\begin{aligned}
-\pi(r)
-&=\pi(s(y)+1)
+\operatorname{red}(r)
+&=\operatorname{red}(s(y)+1)
 &&\bigl(\because\ r\text{ の定義}\bigr)\\
-&=\pi(s(y))+_{\mathbb{Z}/L\mathbb{Z}}\pi(1)
-&&\bigl(\because\ \text{剰余類の加法の定義: }\pi(a)+_{\mathbb{Z}/L\mathbb{Z}}\pi(b)=\pi(a+b)\bigr)\\
+&=\operatorname{red}(s(y))+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(1)
+&&\bigl(\because\ \text{剰余類の加法の定義: }\operatorname{red}(a)+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(b)=\operatorname{red}(a+b)\bigr)\\
 &=y+_{\mathbb{Z}/L\mathbb{Z}}\bar1
-&&\bigl(\because\ \pi(s(y))=y\ \text{（}\blkref{def_residue_maps}\text{）と}\ \bar1=\pi(1)\ \text{（}\blkref{def_residue_addition_notation}\text{）}\bigr)
+&&\bigl(\because\ \operatorname{red}(s(y))=y\ \text{（}\blkref{def_residue_maps}\text{）と}\ \bar1=\operatorname{red}(1)\ \text{（}\blkref{def_residue_addition_notation}\text{）}\bigr)
 \end{aligned}`),
                           paragraph([
                             "なので二条件が成り立つ。",
@@ -4511,17 +4511,17 @@ a+2b&=(a+b)+b
                           ]),
                           displayMath(String.raw`\begin{aligned}
 y+_{\mathbb{Z}/L\mathbb{Z}}\bar1
-&=\pi(s(y))+_{\mathbb{Z}/L\mathbb{Z}}\pi(1)
-&&\bigl(\because\ \pi(s(y))=y\ \text{（}\blkref{def_residue_maps}\text{）と}\ \bar1=\pi(1)\ \text{（}\blkref{def_residue_addition_notation}\text{）}\bigr)\\
-&=\pi(s(y)+1)
+&=\operatorname{red}(s(y))+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(1)
+&&\bigl(\because\ \operatorname{red}(s(y))=y\ \text{（}\blkref{def_residue_maps}\text{）と}\ \bar1=\operatorname{red}(1)\ \text{（}\blkref{def_residue_addition_notation}\text{）}\bigr)\\
+&=\operatorname{red}(s(y)+1)
 &&\bigl(\because\ \text{剰余類の加法の定義}\bigr)\\
-&=\pi(L)
+&=\operatorname{red}(L)
 &&\bigl(\because\ s(y)=L-1\text{ と }\mathbb Z\text{ の加法}\bigr)\\
-&=\pi(0)
+&=\operatorname{red}(0)
 &&\bigl(\because\ L-0=L\in L\mathbb Z\text{ なので }L\text{ と }0\text{ は同じ剰余類に属する}\bigr)
 \end{aligned}`),
                           paragraph([
-                            "なので ", math(String.raw`\pi(r)=y+_{\mathbb{Z}/L\mathbb{Z}}\bar1`),
+                            "なので ", math(String.raw`\operatorname{red}(r)=y+_{\mathbb{Z}/L\mathbb{Z}}\bar1`),
                             " が成り立つ。どちらの場合も全過程は整数と剰余類の加法だけで閉じ、実数体も複素数体も現れない。",
                           ]),
                         ],
@@ -17027,7 +17027,7 @@ w_\varphi+w_{\Theta(\varphi)}&=w_\varphi+(-w_\varphi)&&\bigl(\because\ \text{直
                       paragraph(["行列式は ", ref("def_qbar_polynomial_determinant"), " の行指定の置換展開である。"]),
                     ],
                     proof: [
-                      paragraph(["有限集合 ", math(String.raw`\mathcal F:=\{f\mid f:\mathcal J\to\mathcal J\}`), " と、その部分集合 ", math(String.raw`\mathcal U:=\{f\in\mathcal F\mid f\text{ は全単射}\}`), " を使う。以下、", math(String.raw`i,j\in\mathcal J`), "、", math(String.raw`\sigma,\pi,\tau\in\operatorname{Perm}(\mathcal J)`), " とする。整数の包含 ", math(String.raw`\iota_{\mathbb Z}:\mathbb Z\hookrightarrow\overline{\mathbb Q}`), " と ", ref("def_qbar_constant_embedding"), " により、"]),
+                      paragraph(["有限集合 ", math(String.raw`\mathcal F:=\{f\mid f:\mathcal J\to\mathcal J\}`), " と、その部分集合 ", math(String.raw`\mathcal U:=\{f\in\mathcal F\mid f\text{ は全単射}\}`), " を使う。以下、", math(String.raw`i,j\in\mathcal J`), "、", math(String.raw`\sigma,\varphi,\tau\in\operatorname{Perm}(\mathcal J)`), " とする。整数の包含 ", math(String.raw`\iota_{\mathbb Z}:\mathbb Z\hookrightarrow\overline{\mathbb Q}`), " と ", ref("def_qbar_constant_embedding"), " により、"]),
                       displayMath(String.raw`c_\sigma:=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\sigma))}\in\overline{\mathbb Q}[x],\qquad P(f):=\prod_i A_{i,f(i)}\in\overline{\mathbb Q}[x]`),
                       displayMath(String.raw`I(f):=\sum_\sigma c_\sigma\prod_i B_{f(i),\sigma(i)}\in\overline{\mathbb Q}[x]\qquad(f\in\mathcal F)`),
                       paragraph(["と置く。符号は ", ref("def_permutation_sign"), " の整数値であり、和と積の省略した範囲は直前に宣言した有限集合とする。"]),
@@ -17070,14 +17070,14 @@ P(f)I(f)
 &&\bigl(\because\ \beta\text{ の定義}\bigr)
 \end{aligned}`),
                       paragraph(["全点で一致するので両合成は恒等写像となり、", math(String.raw`\alpha`), " と ", math(String.raw`\beta`), " は互いに逆の全単射である。"]),
-                      paragraph(["固定した ", math(String.raw`\tau`), " について、置換の集合から自身への写像 ", math(String.raw`T_\tau(\pi):=\pi\circ\tau`), " と ", math(String.raw`S_\tau(\sigma):=\sigma\circ\tau^{-1}`), " を定める。合成は右側から作用させる。各 ", math(String.raw`i`), " で、"]),
+                      paragraph(["固定した ", math(String.raw`\tau`), " について、置換の集合から自身への写像 ", math(String.raw`T_\tau(\varphi):=\varphi\circ\tau`), " と ", math(String.raw`S_\tau(\sigma):=\sigma\circ\tau^{-1}`), " を定める。合成は右側から作用させる。各 ", math(String.raw`i`), " で、"]),
                       displayMath(String.raw`\begin{aligned}
-S_\tau(T_\tau(\pi))(i)
-&=T_\tau(\pi)(\tau^{-1}(i))
+S_\tau(T_\tau(\varphi))(i)
+&=T_\tau(\varphi)(\tau^{-1}(i))
 &&\bigl(\because\ S_\tau\text{ の定義}\bigr)\\
-&=\pi(\tau(\tau^{-1}(i)))
+&=\varphi(\tau(\tau^{-1}(i)))
 &&\bigl(\because\ T_\tau\text{ の定義}\bigr)\\
-&=\pi(i)
+&=\varphi(i)
 &&\bigl(\because\ \tau\circ\tau^{-1}\text{ は恒等写像}\bigr)
 \end{aligned}`),
                       displayMath(String.raw`\begin{aligned}
@@ -17091,24 +17091,24 @@ T_\tau(S_\tau(\sigma))(i)
 \end{aligned}`),
                       paragraph(["従って ", math(String.raw`T_\tau`), " と ", math(String.raw`S_\tau`), " も互いに逆の全単射である。係数は ", ref("claim_permutation_sign_mul"), " と定数多項式への埋め込みにより、"]),
                       displayMath(String.raw`\begin{aligned}
-c_{\pi\circ\tau}
-&=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\pi\circ\tau))}
+c_{\varphi\circ\tau}
+&=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\varphi\circ\tau))}
 &&\bigl(\because\ c\text{ の定義}\bigr)\\
-&=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\pi)\operatorname{sgn}(\tau))}
+&=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\varphi)\operatorname{sgn}(\tau))}
 &&\bigl(\because\ \blkref{claim_permutation_sign_mul}\bigr)\\
-&=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\pi))\,\iota_{\mathbb Z}(\operatorname{sgn}(\tau))}
+&=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\varphi))\,\iota_{\mathbb Z}(\operatorname{sgn}(\tau))}
 &&\bigl(\because\ \iota_{\mathbb Z}\text{ は積を保つ}\bigr)\\
-&=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\pi))}\,\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\tau))}
+&=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\varphi))}\,\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\tau))}
 &&\bigl(\because\ \blkref{def_qbar_constant_embedding}\bigr)\\
-&=c_\pi c_\tau
+&=c_\varphi c_\tau
 &&\bigl(\because\ c\text{ の定義}\bigr)
 \end{aligned}`),
                       paragraph(["また ", math(String.raw`j=\tau(i)`), " は ", math(String.raw`\mathcal J`), " の全点を重複なく走るから、"]),
                       displayMath(String.raw`\begin{aligned}
-\prod_i B_{\tau(i),(\pi\circ\tau)(i)}
-&=\prod_i B_{\tau(i),\pi(\tau(i))}
+\prod_i B_{\tau(i),(\varphi\circ\tau)(i)}
+&=\prod_i B_{\tau(i),\varphi(\tau(i))}
 &&\bigl(\because\ \text{合成の定義}\bigr)\\
-&=\prod_j B_{j,\pi(j)}
+&=\prod_j B_{j,\varphi(j)}
 &&\bigl(\because\ \tau\text{ による有限積の再添字付け}\bigr)
 \end{aligned}`),
                       paragraph(["これらを内側の和へ順に代入する。", ref("def_qbar_polynomial_determinant"), " と ", ref("def_qbar_polynomial_ring"), " を使い、"]),
@@ -17118,21 +17118,21 @@ I(\alpha(\tau))
 &&\bigl(\because\ I\text{ の定義}\bigr)\\
 &=\sum_\sigma c_\sigma\prod_i B_{\tau(i),\sigma(i)}
 &&\bigl(\because\ \alpha\text{ の定義}\bigr)\\
-&=\sum_\pi c_{T_\tau(\pi)}\prod_i B_{\tau(i),T_\tau(\pi)(i)}
+&=\sum_\varphi c_{T_\tau(\varphi)}\prod_i B_{\tau(i),T_\tau(\varphi)(i)}
 &&\bigl(\because\ T_\tau\text{ による有限和の再添字付け}\bigr)\\
-&=\sum_\pi c_{\pi\circ\tau}\prod_i B_{\tau(i),(\pi\circ\tau)(i)}
+&=\sum_\varphi c_{\varphi\circ\tau}\prod_i B_{\tau(i),(\varphi\circ\tau)(i)}
 &&\bigl(\because\ T_\tau\text{ の定義}\bigr)\\
-&=\sum_\pi c_{\pi\circ\tau}\prod_i B_{\tau(i),\pi(\tau(i))}
+&=\sum_\varphi c_{\varphi\circ\tau}\prod_i B_{\tau(i),\varphi(\tau(i))}
 &&\bigl(\because\ \text{合成の定義}\bigr)\\
-&=\sum_\pi(c_\pi c_\tau)\prod_i B_{\tau(i),\pi(\tau(i))}
+&=\sum_\varphi(c_\varphi c_\tau)\prod_i B_{\tau(i),\varphi(\tau(i))}
 &&\bigl(\because\ \text{直前の係数の積の等式}\bigr)\\
-&=\sum_\pi(c_\pi c_\tau)\prod_j B_{j,\pi(j)}
+&=\sum_\varphi(c_\varphi c_\tau)\prod_j B_{j,\varphi(j)}
 &&\bigl(\because\ \text{直前の有限積の再添字付け}\bigr)\\
-&=\sum_\pi(c_\tau c_\pi)\prod_j B_{j,\pi(j)}
+&=\sum_\varphi(c_\tau c_\varphi)\prod_j B_{j,\varphi(j)}
 &&\bigl(\because\ \text{交換則、}\blkref{def_qbar_polynomial_ring}\bigr)\\
-&=\sum_\pi c_\tau\left(c_\pi\prod_j B_{j,\pi(j)}\right)
+&=\sum_\varphi c_\tau\left(c_\varphi\prod_j B_{j,\varphi(j)}\right)
 &&\bigl(\because\ \text{結合則、}\blkref{def_qbar_polynomial_ring}\bigr)\\
-&=c_\tau\sum_\pi c_\pi\prod_j B_{j,\pi(j)}
+&=c_\tau\sum_\varphi c_\varphi\prod_j B_{j,\varphi(j)}
 &&\bigl(\because\ \text{分配則、}\blkref{def_qbar_polynomial_ring}\bigr)\\
 &=c_\tau\det_x(B)
 &&\bigl(\because\ \blkref{def_qbar_polynomial_determinant}\bigr)
@@ -17479,9 +17479,9 @@ p&\in\mathcal D_{m_{\mathcal D}}&&\bigl(\because\ \blkref{def_fixed_point_free_i
                         verification: ["sagemath/check/perfect-matching-sign"],
                         statement: [
                           paragraph([math(String.raw`n:=|\mathcal J|\in\mathbb N`), " とし、昇順の完全列挙を ", math(String.raw`[j_1,\ldots,j_n]`), " と書く。これは最小元を取り除く操作を繰り返して得られる。有限な非空の線型順序集合に最小元があることは、元を一つ追加するたびに既に選んだ最小元と比較する帰納法で分かる。任意の完全列挙 ", math(String.raw`w=[w_1,\ldots,w_n]`), " に対し、"]),
-                          displayMath(String.raw`\pi_w(j_k):=w_k\qquad(1\le k\le n)`),
-                          paragraph(["と定める。両列とも各元をちょうど一度含むので、逆写像は ", math(String.raw`w_k\mapsto j_k`), " で与えられる。したがって ", math(String.raw`\pi_w\in\operatorname{Perm}(\mathcal J)`), " である。", ref("def_permutation_sign"), " の転倒数による符号を用いて"]),
-                          displayMath(String.raw`\varepsilon(w):=\operatorname{sgn}(\pi_w)\in\{-1,1\}\subset\mathbb Z`),
+                          displayMath(String.raw`\varphi_w(j_k):=w_k\qquad(1\le k\le n)`),
+                          paragraph(["と定める。両列とも各元をちょうど一度含むので、逆写像は ", math(String.raw`w_k\mapsto j_k`), " で与えられる。したがって ", math(String.raw`\varphi_w\in\operatorname{Perm}(\mathcal J)`), " である。", ref("def_permutation_sign"), " の転倒数による符号を用いて"]),
+                          displayMath(String.raw`\varepsilon(w):=\operatorname{sgn}(\varphi_w)\in\{-1,1\}\subset\mathbb Z`),
                           paragraph(["と定める。", ref("claim_perfect_matching_enumeration_complete"), " によって昇順対の列挙 ", math(String.raw`\mathcal L_0`), " を一つ取り、完全マッチングの符号を"]),
                           displayMath(String.raw`\operatorname{sgn}(\mathcal D):=\varepsilon(W(\mathcal L_0))\in\{-1,1\}\subset\mathbb Z`),
                           paragraph(["と置く。後の主張で、この値が ", math(String.raw`\mathcal L_0`), " の選び方に依存しないことを示す。"]),
@@ -17511,19 +17511,19 @@ p&\in\mathcal D_{m_{\mathcal D}}&&\bigl(\because\ \blkref{def_fixed_point_free_i
                         proof: [
                           paragraph(["交換は各元の出現回数を変えないため、", math(String.raw`w'`), " も完全列挙である。重複がないため ", math(String.raw`a\ne b`), " で、", math(String.raw`U,V`), " に ", math(String.raw`a,b`), " は現れない。", ref("claim_transposition_sign_on_finite_ordered_set"), " の ", math(String.raw`a,b`), " を交換する置換を ", math(String.raw`t_{a,b}\in\operatorname{Perm}(\mathcal J)`), " と書く。この置換は ", math(String.raw`U,V`), " の元を固定し、", math(String.raw`a,b`), " を交換するので、各位置 ", math(String.raw`k`), " で ", math(String.raw`w'_k=t_{a,b}(w_k)`), " である。", ref("def_matching_word_sign"), " の基準列の各 ", math(String.raw`j_k`), " において、"]),
                           displayMath(String.raw`\begin{aligned}
-\pi_{w'}(j_k)&=w'_k&&\bigl(\because\ \blkref{def_matching_word_sign}\bigr)\\
+\varphi_{w'}(j_k)&=w'_k&&\bigl(\because\ \blkref{def_matching_word_sign}\bigr)\\
  &=t_{a,b}(w_k)&&\bigl(\because\ \text{各位置での値の交換}\bigr)\\
- &=t_{a,b}(\pi_w(j_k))&&\bigl(\because\ \blkref{def_matching_word_sign}\bigr)
+ &=t_{a,b}(\varphi_w(j_k))&&\bigl(\because\ \blkref{def_matching_word_sign}\bigr)
 \end{aligned}`),
                           paragraph(["基準列が全元を含むので、置換の外延性から次の等号を得る。"]),
-                          displayMath(String.raw`\pi_{w'}=t_{a,b}\circ\pi_w\qquad\bigl(\because\ \text{全ての }j_k\text{ での上記等号と基準列の完全性}\bigr)`),
+                          displayMath(String.raw`\varphi_{w'}=t_{a,b}\circ\varphi_w\qquad\bigl(\because\ \text{全ての }j_k\text{ での上記等号と基準列の完全性}\bigr)`),
                           paragraph(["したがって、"]),
                           displayMath(String.raw`\begin{aligned}
-\varepsilon(w')&=\operatorname{sgn}(\pi_{w'})&&\bigl(\because\ \blkref{def_matching_word_sign}\bigr)\\
- &=\operatorname{sgn}(t_{a,b}\circ\pi_w)&&\bigl(\because\ \text{上で得た置換の等号}\bigr)\\
- &=\operatorname{sgn}(t_{a,b})\operatorname{sgn}(\pi_w)&&\bigl(\because\ \blkref{claim_permutation_sign_mul}\bigr)\\
- &=(-1)\operatorname{sgn}(\pi_w)&&\bigl(\because\ \blkref{claim_transposition_sign_on_finite_ordered_set},\ a\ne b\bigr)\\
- &=-\operatorname{sgn}(\pi_w)&&\bigl(\because\ \text{整数の }-1\text{ 倍}\bigr)\\
+\varepsilon(w')&=\operatorname{sgn}(\varphi_{w'})&&\bigl(\because\ \blkref{def_matching_word_sign}\bigr)\\
+ &=\operatorname{sgn}(t_{a,b}\circ\varphi_w)&&\bigl(\because\ \text{上で得た置換の等号}\bigr)\\
+ &=\operatorname{sgn}(t_{a,b})\operatorname{sgn}(\varphi_w)&&\bigl(\because\ \blkref{claim_permutation_sign_mul}\bigr)\\
+ &=(-1)\operatorname{sgn}(\varphi_w)&&\bigl(\because\ \blkref{claim_transposition_sign_on_finite_ordered_set},\ a\ne b\bigr)\\
+ &=-\operatorname{sgn}(\varphi_w)&&\bigl(\because\ \text{整数の }-1\text{ 倍}\bigr)\\
  &=-\varepsilon(w)&&\bigl(\because\ \blkref{def_matching_word_sign}\bigr)
 \end{aligned}`),
                         ],
@@ -17574,11 +17574,11 @@ p&\in\mathcal D_{m_{\mathcal D}}&&\bigl(\because\ \blkref{def_fixed_point_free_i
  &=\varepsilon[a,b,c,d]&&\bigl(\because\ \text{整数の二重符号反転}\bigr)
 \end{aligned}`),
                       paragraph(["これで隣り合う二対の交換は符号を保つ。一般の二つの列挙は ", ref("claim_perfect_matching_enumeration_complete"), " の先頭を合わせる帰納法で移り合う。帰納法では、既に一致させた対の端点を前置列 ", math(String.raw`U`), " として残し、", math(String.raw`U\mathbin{+\!+}W(\mathcal L)`), " 全体を完全列挙とする。尾の ", math(String.raw`W(\mathcal L)`), " だけを完全列挙とはしない。交換を一回追加するたび上の等号を適用し、交換列をつなぐときは等号の推移律を使う。交換零回の等号からの帰納法により、すべての列挙で符号は一致する。", ref("def_perfect_matching_sign"), " で選んだ ", math(String.raw`\mathcal L_0`), " と比較すれば主張の等号を得る。"]),
-                      paragraph(["符号の値が ", math(String.raw`\{-1,1\}`), " に属することは、", math(String.raw`\pi:=\pi_{W(\mathcal L_0)}\in\operatorname{Perm}(\mathcal J)`), " と置いて次のとおりである。"]),
+                      paragraph(["符号の値が ", math(String.raw`\{-1,1\}`), " に属することは、", math(String.raw`\varphi:=\varphi_{W(\mathcal L_0)}\in\operatorname{Perm}(\mathcal J)`), " と置いて次のとおりである。"]),
                       displayMath(String.raw`\begin{aligned}
 \operatorname{sgn}(\mathcal D)&=\varepsilon(W(\mathcal L_0))&&\bigl(\because\ \blkref{def_perfect_matching_sign}\bigr)\\
- &=\operatorname{sgn}(\pi)&&\bigl(\because\ \blkref{def_matching_word_sign}\bigr)\\
- &=(-1)^{\operatorname{inv}(\pi)}&&\bigl(\because\ \blkref{def_permutation_sign}\bigr)\\
+ &=\operatorname{sgn}(\varphi)&&\bigl(\because\ \blkref{def_matching_word_sign}\bigr)\\
+ &=(-1)^{\operatorname{inv}(\varphi)}&&\bigl(\because\ \blkref{def_permutation_sign}\bigr)\\
  &\in\{-1,1\}&&\bigl(\because\ \text{整数 }(-1)^k\text{ は }k\in\mathbb N\text{ が偶数なら }1\text{、奇数なら }-1\bigr)
 \end{aligned}`),
                       paragraph(["空集合では対の列挙も端点の列も空である。", ref("def_matching_word_sign"), " の置換は空集合上の恒等置換で、転倒対は存在しない。したがって"]),
@@ -19353,8 +19353,8 @@ q(p(i))&=q(i)&&\bigl(\because\ p\text{ の定義},\ i\notin C\bigr)\\
                     statement: [
                       paragraph(["有限集合 ", math(String.raw`\mathcal J`), " と線型順序 ", math(String.raw`\prec`), " を固定する。空集合も許す。多項式を成分とする行列 ", math(String.raw`A:\mathcal J\times\mathcal J\to\overline{\mathbb Q}[x]`), " が、任意の ", math(String.raw`i,j\in\mathcal J`), " に対して反対称性"]),
                       displayMath(String.raw`A_{j,i}=-A_{i,j}\qquad(i,j\in\mathcal J)`),
-                      paragraph(["を満たすとする。符号と定数多項式は ", ref("def_qbar_polynomial_determinant"), " の記法を用い、各 ", math(String.raw`\pi\in\operatorname{Perm}(\mathcal J)`), " に対して"]),
-                      displayMath(String.raw`c_\pi:=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\pi))}
+                      paragraph(["を満たすとする。符号と定数多項式は ", ref("def_qbar_polynomial_determinant"), " の記法を用い、各 ", math(String.raw`\varphi\in\operatorname{Perm}(\mathcal J)`), " に対して"]),
+                      displayMath(String.raw`c_\varphi:=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\varphi))}
 \in\overline{\mathbb Q}[x]`),
                       paragraph(["と置く。", ref("def_odd_orbit_derangements"), " の任意の ", math(String.raw`\sigma\in\operatorname{DerOdd}(\mathcal J)`), " について、", ref("def_selected_odd_orbit_reversal"), " の ", math(String.raw`\tau:=R_{\mathrm{odd}}(\sigma)\in\operatorname{Perm}(\mathcal J)`), " は"]),
                       displayMath(String.raw`\begin{gathered}
@@ -19419,9 +19419,9 @@ c_\tau\prod_{i\in\mathcal J}A_{i,\tau(i)}
                       displayMath(String.raw`\prod_{i\in\mathcal J\setminus C}A_{i,\tau(i)}
 =\prod_{i\in\mathcal J\setminus C}A_{i,\sigma(i)}
 \qquad\bigl(\because\ \blkref{def_invariant_subset_reversal}\bigr)`),
-                      paragraph(["内側と外側の積を、各 ", math(String.raw`\pi\in\operatorname{Perm}(\mathcal J)`), " について"]),
-                      displayMath(String.raw`P_\pi:=\prod_{i\in C}A_{i,\pi(i)},\qquad
-Q_\pi:=\prod_{i\in\mathcal J\setminus C}A_{i,\pi(i)}
+                      paragraph(["内側と外側の積を、各 ", math(String.raw`\varphi\in\operatorname{Perm}(\mathcal J)`), " について"]),
+                      displayMath(String.raw`P_\varphi:=\prod_{i\in C}A_{i,\varphi(i)},\qquad
+Q_\varphi:=\prod_{i\in\mathcal J\setminus C}A_{i,\varphi(i)}
 \quad\in\overline{\mathbb Q}[x]`),
                       paragraph(["と略す。上で示した等式は ", math(String.raw`P_\tau=-P_\sigma`), " と ", math(String.raw`Q_\tau=Q_\sigma`), " である。互いに交わらない内側と外側へ積を分けると、"]),
                       displayMath(String.raw`\begin{aligned}
@@ -19436,10 +19436,10 @@ Q_\pi:=\prod_{i\in\mathcal J\setminus C}A_{i,\pi(i)}
                       paragraph(["これが第一の等号である。置換の符号自体は変わらず、"]),
                       displayMath(String.raw`\begin{aligned}
 c_\tau&=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\tau))}
-&&\bigl(\because\ c_\pi\text{ の定義}\bigr)\\
+&&\bigl(\because\ c_\varphi\text{ の定義}\bigr)\\
 &=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\sigma))}
 &&\bigl(\because\ \blkref{claim_invariant_subset_reversal_sign}\bigr)\\
-&=c_\sigma&&\bigl(\because\ c_\pi\text{ の定義}\bigr)
+&=c_\sigma&&\bigl(\because\ c_\varphi\text{ の定義}\bigr)
 \end{aligned}`),
                       paragraph(["したがって符号付き項についても、"]),
                       displayMath(String.raw`\begin{aligned}
@@ -19483,8 +19483,8 @@ c_\tau\prod_{i\in\mathcal J}A_{i,\tau(i)}
                     ],
                     verification: ["sagemath/check/odd-orbit-signed-sum-zero"],
                     statement: [
-                      paragraph(["有限集合 ", math(String.raw`\mathcal J`), " と線型順序 ", math(String.raw`\prec`), " を固定する。空集合も許す。行列 ", math(String.raw`A:\mathcal J\times\mathcal J\to\overline{\mathbb Q}[x]`), " が任意の ", math(String.raw`i,j\in\mathcal J`), " に対して ", math(String.raw`A_{j,i}=-A_{i,j}`), " を満たすとする。", ref("claim_selected_odd_orbit_skew_product_neg"), " の係数 ", math(String.raw`c_\pi\in\overline{\mathbb Q}[x]`), " を使い、各 ", math(String.raw`\pi\in\operatorname{Perm}(\mathcal J)`), " の符号付き項を"]),
-                      displayMath(String.raw`w_A(\pi):=c_\pi\prod_{i\in\mathcal J}A_{i,\pi(i)}
+                      paragraph(["有限集合 ", math(String.raw`\mathcal J`), " と線型順序 ", math(String.raw`\prec`), " を固定する。空集合も許す。行列 ", math(String.raw`A:\mathcal J\times\mathcal J\to\overline{\mathbb Q}[x]`), " が任意の ", math(String.raw`i,j\in\mathcal J`), " に対して ", math(String.raw`A_{j,i}=-A_{i,j}`), " を満たすとする。", ref("claim_selected_odd_orbit_skew_product_neg"), " の係数 ", math(String.raw`c_\varphi\in\overline{\mathbb Q}[x]`), " を使い、各 ", math(String.raw`\varphi\in\operatorname{Perm}(\mathcal J)`), " の符号付き項を"]),
+                      displayMath(String.raw`w_A(\varphi):=c_\varphi\prod_{i\in\mathcal J}A_{i,\varphi(i)}
 \quad\in\overline{\mathbb Q}[x]`),
                       paragraph(["と書く。", ref("def_odd_orbit_derangements"), " の集合にわたる和は"]),
                       displayMath(String.raw`\sum_{\sigma\in\operatorname{DerOdd}(\mathcal J)}w_A(\sigma)=0`),
@@ -21360,19 +21360,19 @@ W_{\upsilon}(w)&:=[\tau(c_1),\upsilon(\tau(c_1)),\ldots,\tau(c_m),\upsilon(\tau(
                     ],
                     proof: [
                       paragraph([ref("claim_matching_pair_word_map"), " により、", math(String.raw`W_\upsilon(w)=\sigma(W_\tau(w))`), " である。", ref("def_matching_word_sign"), " の昇順基準列の各元 ", math(String.raw`j_k\in\mathcal J`), " について"]),
-                      displayMath(String.raw`\pi_{\sigma(W_\tau(w))}(j_k)=\sigma(\pi_{W_\tau(w)}(j_k))\quad\bigl(\because\ \text{列の各元への写像の定義}\bigr)`),
+                      displayMath(String.raw`\varphi_{\sigma(W_\tau(w))}(j_k)=\sigma(\varphi_{W_\tau(w)}(j_k))\quad\bigl(\because\ \text{列の各元への写像の定義}\bigr)`),
                       paragraph(["が成り立つ。すべての ", math(String.raw`j_k\in\mathcal J`), " で値が等しいので"]),
-                      displayMath(String.raw`\pi_{\sigma(W_\tau(w))}=\sigma\circ\pi_{W_\tau(w)}\quad\bigl(\because\ \text{写像は各元での値が等しければ等しい}\bigr)`),
+                      displayMath(String.raw`\varphi_{\sigma(W_\tau(w))}=\sigma\circ\varphi_{W_\tau(w)}\quad\bigl(\because\ \text{写像は各元での値が等しければ等しい}\bigr)`),
                       paragraph(["を得る。よって"]),
                       displayMath(String.raw`\begin{aligned}
 \varepsilon(W_\upsilon(w))
 &=\varepsilon(\sigma(W_\tau(w)))
 &&\bigl(\because\ \blkref{claim_matching_pair_word_map}\bigr)\\
-&=\operatorname{sgn}(\pi_{\sigma(W_\tau(w))})
+&=\operatorname{sgn}(\varphi_{\sigma(W_\tau(w))})
 &&\bigl(\because\ \blkref{def_matching_word_sign}\bigr)\\
-&=\operatorname{sgn}(\sigma\circ\pi_{W_\tau(w)})
+&=\operatorname{sgn}(\sigma\circ\varphi_{W_\tau(w)})
 &&\bigl(\because\ \text{上で得た置換の等号}\bigr)\\
-&=\operatorname{sgn}(\sigma)\operatorname{sgn}(\pi_{W_\tau(w)})
+&=\operatorname{sgn}(\sigma)\operatorname{sgn}(\varphi_{W_\tau(w)})
 &&\bigl(\because\ \blkref{claim_permutation_sign_mul}\bigr)\\
 &=\operatorname{sgn}(\sigma)\,\varepsilon(W_\tau(w))
 &&\bigl(\because\ \blkref{def_matching_word_sign}\bigr)
@@ -50204,7 +50204,7 @@ const chapter_transfer_matrix = defineSection({
                       " の ",
                       math(String.raw`\mathbb{Z}/L\mathbb{Z}`),
                       " の加法と ",
-                      math(String.raw`\pi(1)`),
+                      math(String.raw`\operatorname{red}(1)`),
                       " である）。また 2 つの行配位 ",
                       math(String.raw`\tau,\tau'\in R_L`),
                       " に対し、行間破れ数 ",
@@ -50374,17 +50374,17 @@ E_{L,\mathrm{v},i}:=\bigl\{\,n_{\mathrm{v}}(i,j) \;\bigm|\; j\in\mathbb{Z}/L\mat
                           " から ",
                           math(String.raw`\{0,1,\dots,L-1\}`),
                           " への全単射である。実際 ",
-                          math(String.raw`\pi\circ s=\mathrm{id}`),
+                          math(String.raw`\operatorname{red}\circ s=\mathrm{id}`),
                           " なので単射であり、",
                           math(String.raw`a\in\{0,1,\dots,L-1\}`),
                           " に対し ",
-                          math(String.raw`s(\pi(a))=a`),
+                          math(String.raw`s(\operatorname{red}(a))=a`),
                           " なので全射である（",
-                          math(String.raw`s(\pi(a))`),
+                          math(String.raw`s(\operatorname{red}(a))`),
                           " と ",
                           math(String.raw`a`),
                           " はどちらも ",
-                          math(String.raw`\pi(a)`),
+                          math(String.raw`\operatorname{red}(a)`),
                           " の代表であり、代表は一意）。",
                         ]),
                         paragraph([
@@ -50916,7 +50916,7 @@ b(\sigma)
                           " の添字（行番号）としては ",
                           ref("def_lattice"),
                           " の射影 ",
-                          math(String.raw`\pi(i)`),
+                          math(String.raw`\operatorname{red}(i)`),
                           " を用いる（",
                           ref("claim_broken_bond_row_decomposition"),
                           " と同じ約束）。",
@@ -50938,9 +50938,9 @@ b(\sigma)
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \prod_{i\in\mathbb{Z}/L\mathbb{Z}}T_{\rho_i(\sigma),\,\rho_{i+_{\mathbb{Z}/L\mathbb{Z}}\bar1}(\sigma)}
-&=\prod_{i=0}^{L-1}T_{\rho_{\pi(i)}(\sigma),\,\rho_{\pi(i)+_{\mathbb{Z}/L\mathbb{Z}}\bar1}(\sigma)}
+&=\prod_{i=0}^{L-1}T_{\rho_{\operatorname{red}(i)}(\sigma),\,\rho_{\operatorname{red}(i)+_{\mathbb{Z}/L\mathbb{Z}}\bar1}(\sigma)}
 &&(\because\ \{0,1,\dots,L-1\}\ \text{を剰余類の代表に取る})\\
-&=\prod_{i=0}^{L-1}x^{\,b_{\mathrm{h}}(\rho_{\pi(i)}(\sigma))+b_{\mathrm{v}}(\rho_{\pi(i)}(\sigma),\,\rho_{\pi(i)+_{\mathbb{Z}/L\mathbb{Z}}\bar1}(\sigma))}
+&=\prod_{i=0}^{L-1}x^{\,b_{\mathrm{h}}(\rho_{\operatorname{red}(i)}(\sigma))+b_{\mathrm{v}}(\rho_{\operatorname{red}(i)}(\sigma),\,\rho_{\operatorname{red}(i)+_{\mathbb{Z}/L\mathbb{Z}}\bar1}(\sigma))}
 &&(\because\ \blkref{def_transfer_matrix})\\
 &=\prod_{i\in\mathbb{Z}/L\mathbb{Z}}x^{\,b_{\mathrm{h}}(\rho_i(\sigma))+b_{\mathrm{v}}(\rho_i(\sigma),\,\rho_{i+_{\mathbb{Z}/L\mathbb{Z}}\bar1}(\sigma))}
 &&(\because\ \{0,1,\dots,L-1\}\ \text{を剰余類の代表に取る})\\
@@ -51349,7 +51349,7 @@ w_A(q)
                           "以下、整数から剰余類へ移るときは ",
                           ref("def_lattice"),
                           " の射影 ",
-                          math(String.raw`\pi`),
+                          math(String.raw`\operatorname{red}`),
                           " を、剰余類から整数へ移るときは同じ定義の代表を取る写像 ",
                           math(String.raw`s`),
                           " を用いる。この 2 本以外の経路は使わない。",
@@ -51363,7 +51363,7 @@ w_A(q)
                           " を",
                         ]),
                         displayMath(
-                          String.raw`\bigl(\Theta(c)\bigr)(i):=c\bigl(\pi(i)\bigr)\qquad(i\in\{0,1,\dots,L\})`,
+                          String.raw`\bigl(\Theta(c)\bigr)(i):=c\bigl(\operatorname{red}(i)\bigr)\qquad(i\in\{0,1,\dots,L\})`,
                         ),
                         paragraph([
                           "で定める。右辺は ",
@@ -51373,10 +51373,10 @@ w_A(q)
                           " は ",
                           math(String.raw`W_{L,L}`),
                           " の元であり、",
-                          math(String.raw`\pi(L)=\pi(0)`),
+                          math(String.raw`\operatorname{red}(L)=\operatorname{red}(0)`),
                           " より ",
                           math(
-                            String.raw`\bigl(\Theta(c)\bigr)(L)=c\bigl(\pi(0)\bigr)=\bigl(\Theta(c)\bigr)(0)`,
+                            String.raw`\bigl(\Theta(c)\bigr)(L)=c\bigl(\operatorname{red}(0)\bigr)=\bigl(\Theta(c)\bigr)(0)`,
                           ),
                           " なので閉じている。すなわち右辺は ",
                           math(String.raw`W^{\mathrm{cl}}_{L}`),
@@ -51473,10 +51473,10 @@ w_A(q)
 \Bigl(\Xi\bigl(\Theta(c)\bigr)\Bigr)(y)
 &=\bigl(\Theta(c)\bigr)\bigl(s(y)\bigr)
 &&(\because\ \Xi\ \text{の定義})\\
-&=c\Bigl(\pi\bigl(s(y)\bigr)\Bigr)
+&=c\Bigl(\operatorname{red}\bigl(s(y)\bigr)\Bigr)
 &&(\because\ \Theta\ \text{の定義})\\
 &=c(y)
-&&(\because\ s\ \text{の定義（}\pi(s(y))=y\text{）})
+&&(\because\ s\ \text{の定義（}\operatorname{red}(s(y))=y\text{）})
 \end{aligned}`),
                         paragraph([
                           "である。取った元は任意だったので、写像として ",
@@ -51494,7 +51494,7 @@ w_A(q)
                           " か ",
                           math(String.raw`i=L`),
                           " のいずれかであるから、場合を分ける（この 2 つの場合で ",
-                          math(String.raw`s\bigl(\pi(i)\bigr)`),
+                          math(String.raw`s\bigl(\operatorname{red}(i)\bigr)`),
                           " が ",
                           math(String.raw`i`),
                           " に等しいかどうかが違うので、一続きの式にはしない）。",
@@ -51504,21 +51504,21 @@ w_A(q)
                           " の場合。このとき ",
                           math(String.raw`0\le i\le L-1`),
                           " かつ ",
-                          math(String.raw`\pi(i)=\pi(i)`),
+                          math(String.raw`\operatorname{red}(i)=\operatorname{red}(i)`),
                           " であり、この 2 条件を満たす整数はちょうど 1 つなので（",
                           ref("def_lattice"),
                           "）",
-                          math(String.raw`s\bigl(\pi(i)\bigr)=i`),
+                          math(String.raw`s\bigl(\operatorname{red}(i)\bigr)=i`),
                           " である。ゆえに",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \Bigl(\Theta\bigl(\Xi(p)\bigr)\Bigr)(i)
-&=\bigl(\Xi(p)\bigr)\bigl(\pi(i)\bigr)
+&=\bigl(\Xi(p)\bigr)\bigl(\operatorname{red}(i)\bigr)
 &&(\because\ \Theta\ \text{の定義})\\
-&=p\Bigl(s\bigl(\pi(i)\bigr)\Bigr)
+&=p\Bigl(s\bigl(\operatorname{red}(i)\bigr)\Bigr)
 &&(\because\ \Xi\ \text{の定義})\\
 &=p(i)
-&&(\because\ s(\pi(i))=i)
+&&(\because\ s(\operatorname{red}(i))=i)
 \end{aligned}`),
                         paragraph([
                           "である。",
@@ -51528,21 +51528,21 @@ w_A(q)
                           " の場合。このとき ",
                           math(String.raw`0\le 0\le L-1`),
                           " かつ ",
-                          math(String.raw`\pi(0)=\pi(0)`),
+                          math(String.raw`\operatorname{red}(0)=\operatorname{red}(0)`),
                           " なので、上と同じ理由で ",
-                          math(String.raw`s\bigl(\pi(0)\bigr)=0`),
+                          math(String.raw`s\bigl(\operatorname{red}(0)\bigr)=0`),
                           " である。ゆえに",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \Bigl(\Theta\bigl(\Xi(p)\bigr)\Bigr)(L)
-&=\bigl(\Xi(p)\bigr)\bigl(\pi(L)\bigr)
+&=\bigl(\Xi(p)\bigr)\bigl(\operatorname{red}(L)\bigr)
 &&(\because\ \Theta\ \text{の定義})\\
-&=\bigl(\Xi(p)\bigr)\bigl(\pi(0)\bigr)
-&&(\because\ \pi(L)=\pi(0))\\
-&=p\Bigl(s\bigl(\pi(0)\bigr)\Bigr)
+&=\bigl(\Xi(p)\bigr)\bigl(\operatorname{red}(0)\bigr)
+&&(\because\ \operatorname{red}(L)=\operatorname{red}(0))\\
+&=p\Bigl(s\bigl(\operatorname{red}(0)\bigr)\Bigr)
 &&(\because\ \Xi\ \text{の定義})\\
 &=p(0)
-&&(\because\ s(\pi(0))=0)\\
+&&(\because\ s(\operatorname{red}(0))=0)\\
 &=p(L)
 &&(\because\ p\ \text{が閉じた道であること})
 \end{aligned}`),
@@ -51560,7 +51560,7 @@ w_A(q)
                           math(String.raw`\Xi`),
                           " を逆写像に持つ。逆写像を持つ写像は全単射である。",
                           "以上は写像の値の計算と、射影 ",
-                          math(String.raw`\pi`),
+                          math(String.raw`\operatorname{red}`),
                           " と代表を取る写像 ",
                           math(String.raw`s`),
                           " の性質だけからなり、実数体も複素数体も現れない。",
@@ -51669,12 +51669,12 @@ w_A(q)
 w_T\bigl(\Theta(\mathrm{rows}(\sigma))\bigr)
 &=\prod_{i=0}^{L-1}T_{\bigl(\Theta(\mathrm{rows}(\sigma))\bigr)(i),\,\bigl(\Theta(\mathrm{rows}(\sigma))\bigr)(i+1)}
 &&(\because\ \text{道に沿った成分の積の定義})\\
-&=\prod_{i=0}^{L-1}T_{\bigl(\mathrm{rows}(\sigma)\bigr)(\pi(i)),\,\bigl(\mathrm{rows}(\sigma)\bigr)(\pi(i+1))}
+&=\prod_{i=0}^{L-1}T_{\bigl(\mathrm{rows}(\sigma)\bigr)(\operatorname{red}(i)),\,\bigl(\mathrm{rows}(\sigma)\bigr)(\operatorname{red}(i+1))}
 &&(\because\ \Theta\ \text{の定義})\\
-&=\prod_{i=0}^{L-1}T_{\bigl(\mathrm{rows}(\sigma)\bigr)(\pi(i)),\,\bigl(\mathrm{rows}(\sigma)\bigr)(\pi(i)+_{\mathbb{Z}/L\mathbb{Z}}\bar1)}
-&&(\because\ \pi(i+1)=\pi(i)+_{\mathbb{Z}/L\mathbb{Z}}\pi(1)\ \text{と}\ \bar1=\pi(1))\\
+&=\prod_{i=0}^{L-1}T_{\bigl(\mathrm{rows}(\sigma)\bigr)(\operatorname{red}(i)),\,\bigl(\mathrm{rows}(\sigma)\bigr)(\operatorname{red}(i)+_{\mathbb{Z}/L\mathbb{Z}}\bar1)}
+&&(\because\ \operatorname{red}(i+1)=\operatorname{red}(i)+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(1)\ \text{と}\ \bar1=\operatorname{red}(1))\\
 &=\prod_{y\in\mathbb{Z}/L\mathbb{Z}}T_{\bigl(\mathrm{rows}(\sigma)\bigr)(y),\,\bigl(\mathrm{rows}(\sigma)\bigr)(y+_{\mathbb{Z}/L\mathbb{Z}}\bar1)}
-&&(\because\ \pi\ \text{の}\ \{0,1,\dots,L-1\}\ \text{への制限が}\ \mathbb{Z}/L\mathbb{Z}\ \text{への全単射})\\
+&&(\because\ \operatorname{red}\ \text{の}\ \{0,1,\dots,L-1\}\ \text{への制限が}\ \mathbb{Z}/L\mathbb{Z}\ \text{への全単射})\\
 &=\prod_{y\in\mathbb{Z}/L\mathbb{Z}}T_{\rho_y(\sigma),\,\rho_{y+_{\mathbb{Z}/L\mathbb{Z}}\bar1}(\sigma)}
 &&(\because\ \mathrm{rows}\ \text{の定義})\\
 &=x^{\,b(\sigma)}
@@ -51794,11 +51794,11 @@ const chapter_shift_symmetry = defineSection({
                       " に対し、値の異なる列番号の集合を",
                     ]),
                     displayMath(
-                      String.raw`D(\tau,\tau'):=\bigl\{\,k\in\{0,1,\dots,L-1\} \;\bigm|\; \tau\bigl(\pi(k)\bigr)\ne\tau'\bigl(\pi(k)\bigr)\,\bigr\}\subset\mathbb{N}`,
+                      String.raw`D(\tau,\tau'):=\bigl\{\,k\in\{0,1,\dots,L-1\} \;\bigm|\; \tau\bigl(\operatorname{red}(k)\bigr)\ne\tau'\bigl(\operatorname{red}(k)\bigr)\,\bigr\}\subset\mathbb{N}`,
                     ),
                     paragraph([
                       "と置く（",
-                      math(String.raw`\pi`),
+                      math(String.raw`\operatorname{red}`),
                       " は ",
                       ref("def_lattice"),
                       " の射影）。定義から ",
@@ -51820,7 +51820,7 @@ const chapter_shift_symmetry = defineSection({
                       " と置けば ",
                       math(String.raw`0\le k\le L-1`),
                       " かつ ",
-                      math(String.raw`\pi(k)=\pi(s(y))=y`),
+                      math(String.raw`\operatorname{red}(k)=\operatorname{red}(s(y))=y`),
                       " なので ",
                       math(String.raw`k\in D(\tau,\tau')`),
                       " である（",
@@ -51848,7 +51848,7 @@ const chapter_shift_symmetry = defineSection({
                       " を",
                     ]),
                     displayMath(
-                      String.raw`\tau\prec\tau'\ :\Longleftrightarrow\ \tau\ne\tau'\ \text{かつ}\ \varepsilon\Bigl(\tau\bigl(\pi(k_0(\tau,\tau'))\bigr)\Bigr)<\varepsilon\Bigl(\tau'\bigl(\pi(k_0(\tau,\tau'))\bigr)\Bigr)`,
+                      String.raw`\tau\prec\tau'\ :\Longleftrightarrow\ \tau\ne\tau'\ \text{かつ}\ \varepsilon\Bigl(\tau\bigl(\operatorname{red}(k_0(\tau,\tau'))\bigr)\Bigr)<\varepsilon\Bigl(\tau'\bigl(\operatorname{red}(k_0(\tau,\tau'))\bigr)\Bigr)`,
                     ),
                     paragraph([
                       "で定め、これを行配位の辞書式順序と呼ぶ。右辺の不等号は ",
@@ -51935,13 +51935,13 @@ const chapter_shift_symmetry = defineSection({
                       " の最小元なので、次の 2 つが成り立つ（",
                       ref("def_row_config_order"),
                       "）。第一に ",
-                      math(String.raw`\tau(\pi(k_0))\ne\tau'(\pi(k_0))`),
+                      math(String.raw`\tau(\operatorname{red}(k_0))\ne\tau'(\operatorname{red}(k_0))`),
                       "。第二に ",
                       math(String.raw`k<k_0`),
                       " なる ",
                       math(String.raw`k\in\{0,1,\dots,L-1\}`),
                       " については ",
-                      math(String.raw`\tau(\pi(k))=\tau'(\pi(k))`),
+                      math(String.raw`\tau(\operatorname{red}(k))=\tau'(\operatorname{red}(k))`),
                       "。",
                     ]),
                     paragraph([
@@ -51962,15 +51962,15 @@ const chapter_shift_symmetry = defineSection({
                       " の場合、",
                       math(String.raw`k_0:=k_0(\tau,\tau')`),
                       " が定まり、準備の第一により ",
-                      math(String.raw`\tau(\pi(k_0))\ne\tau'(\pi(k_0))`),
+                      math(String.raw`\tau(\operatorname{red}(k_0))\ne\tau'(\operatorname{red}(k_0))`),
                       " である。",
                       math(String.raw`\varepsilon`),
                       " は全単射なので",
                     ]),
                     displayMath(String.raw`\begin{aligned}
-\varepsilon\bigl(\tau(\pi(k_0))\bigr)
-&\ne\varepsilon\bigl(\tau'(\pi(k_0))\bigr)
-&&(\because\ \varepsilon\ \text{が単射で}\ \tau(\pi(k_0))\ne\tau'(\pi(k_0)))
+\varepsilon\bigl(\tau(\operatorname{red}(k_0))\bigr)
+&\ne\varepsilon\bigl(\tau'(\operatorname{red}(k_0))\bigr)
+&&(\because\ \varepsilon\ \text{が単射で}\ \tau(\operatorname{red}(k_0))\ne\tau'(\operatorname{red}(k_0)))
 \end{aligned}`),
                     paragraph([
                       "であり、相異なる 2 つの自然数についてはちょうど一方が他方より小さい。",
@@ -51998,11 +51998,11 @@ const chapter_shift_symmetry = defineSection({
                         " 未満のすべての ",
                         math(String.raw`j\in\{0,1,\dots,L-1\}`),
                         " について ",
-                        math(String.raw`\tau(\pi(j))=\tau''(\pi(j))`),
+                        math(String.raw`\tau(\operatorname{red}(j))=\tau''(\operatorname{red}(j))`),
                         " である。",
                       ],
                       [
-                        math(String.raw`\varepsilon\bigl(\tau(\pi(k))\bigr)<\varepsilon\bigl(\tau''(\pi(k))\bigr)`),
+                        math(String.raw`\varepsilon\bigl(\tau(\operatorname{red}(k))\bigr)<\varepsilon\bigl(\tau''(\operatorname{red}(k))\bigr)`),
                         " である。",
                       ],
                     ]),
@@ -52010,7 +52010,7 @@ const chapter_shift_symmetry = defineSection({
                       "実際、第二の条件の両辺は相異なるので ",
                       math(String.raw`\varepsilon`),
                       " が単射であることから ",
-                      math(String.raw`\tau(\pi(k))\ne\tau''(\pi(k))`),
+                      math(String.raw`\tau(\operatorname{red}(k))\ne\tau''(\operatorname{red}(k))`),
                       " であり、したがって ",
                       math(String.raw`\tau\ne\tau''`),
                       " かつ ",
@@ -52058,21 +52058,21 @@ const chapter_shift_symmetry = defineSection({
                       " について ",
                       math(String.raw`j<k_0<k_1`),
                       " なので準備の第二を 2 回用いて ",
-                      math(String.raw`\tau(\pi(j))=\tau'(\pi(j))=\tau''(\pi(j))`),
+                      math(String.raw`\tau(\operatorname{red}(j))=\tau'(\operatorname{red}(j))=\tau''(\operatorname{red}(j))`),
                       " から従う。第二の条件は、",
                       math(String.raw`k_0<k_1`),
                       " より準備の第二を ",
                       math(String.raw`\tau',\tau''`),
                       " に用いて得られる ",
-                      math(String.raw`\tau'(\pi(k_0))=\tau''(\pi(k_0))`),
+                      math(String.raw`\tau'(\operatorname{red}(k_0))=\tau''(\operatorname{red}(k_0))`),
                       " を使って",
                     ]),
                     displayMath(String.raw`\begin{aligned}
-\varepsilon\bigl(\tau(\pi(k_0))\bigr)
-&<\varepsilon\bigl(\tau'(\pi(k_0))\bigr)
+\varepsilon\bigl(\tau(\operatorname{red}(k_0))\bigr)
+&<\varepsilon\bigl(\tau'(\operatorname{red}(k_0))\bigr)
 &&(\because\ \tau\prec\tau'\ \text{と}\ k_0=k_0(\tau,\tau'))\\
-&=\varepsilon\bigl(\tau''(\pi(k_0))\bigr)
-&&(\because\ \tau'(\pi(k_0))=\tau''(\pi(k_0)))
+&=\varepsilon\bigl(\tau''(\operatorname{red}(k_0))\bigr)
+&&(\because\ \tau'(\operatorname{red}(k_0))=\tau''(\operatorname{red}(k_0)))
 \end{aligned}`),
                     paragraph([
                       "から従う。よって準備の第三により ",
@@ -52090,20 +52090,20 @@ const chapter_shift_symmetry = defineSection({
                       " について ",
                       math(String.raw`j<k_1<k_0`),
                       " なので準備の第二を 2 回用いて ",
-                      math(String.raw`\tau(\pi(j))=\tau'(\pi(j))=\tau''(\pi(j))`),
+                      math(String.raw`\tau(\operatorname{red}(j))=\tau'(\operatorname{red}(j))=\tau''(\operatorname{red}(j))`),
                       " から従う。第二の条件は、",
                       math(String.raw`k_1<k_0`),
                       " より準備の第二を ",
                       math(String.raw`\tau,\tau'`),
                       " に用いて得られる ",
-                      math(String.raw`\tau(\pi(k_1))=\tau'(\pi(k_1))`),
+                      math(String.raw`\tau(\operatorname{red}(k_1))=\tau'(\operatorname{red}(k_1))`),
                       " を使って",
                     ]),
                     displayMath(String.raw`\begin{aligned}
-\varepsilon\bigl(\tau(\pi(k_1))\bigr)
-&=\varepsilon\bigl(\tau'(\pi(k_1))\bigr)
-&&(\because\ \tau(\pi(k_1))=\tau'(\pi(k_1)))\\
-&<\varepsilon\bigl(\tau''(\pi(k_1))\bigr)
+\varepsilon\bigl(\tau(\operatorname{red}(k_1))\bigr)
+&=\varepsilon\bigl(\tau'(\operatorname{red}(k_1))\bigr)
+&&(\because\ \tau(\operatorname{red}(k_1))=\tau'(\operatorname{red}(k_1)))\\
+&<\varepsilon\bigl(\tau''(\operatorname{red}(k_1))\bigr)
 &&(\because\ \tau'\prec\tau''\ \text{と}\ k_1=k_0(\tau',\tau''))
 \end{aligned}`),
                     paragraph([
@@ -52124,14 +52124,14 @@ const chapter_shift_symmetry = defineSection({
                       " と ",
                       math(String.raw`j<k_1`),
                       " の両方が成り立つので準備の第二を 2 回用いて ",
-                      math(String.raw`\tau(\pi(j))=\tau'(\pi(j))=\tau''(\pi(j))`),
+                      math(String.raw`\tau(\operatorname{red}(j))=\tau'(\operatorname{red}(j))=\tau''(\operatorname{red}(j))`),
                       " から従う。第二の条件は",
                     ]),
                     displayMath(String.raw`\begin{aligned}
-\varepsilon\bigl(\tau(\pi(k_0))\bigr)
-&<\varepsilon\bigl(\tau'(\pi(k_0))\bigr)
+\varepsilon\bigl(\tau(\operatorname{red}(k_0))\bigr)
+&<\varepsilon\bigl(\tau'(\operatorname{red}(k_0))\bigr)
 &&(\because\ \tau\prec\tau'\ \text{と}\ k_0=k_0(\tau,\tau'))\\
-&<\varepsilon\bigl(\tau''(\pi(k_0))\bigr)
+&<\varepsilon\bigl(\tau''(\operatorname{red}(k_0))\bigr)
 &&(\because\ \tau'\prec\tau''\ \text{と}\ k_0=k_1=k_0(\tau',\tau''))
 \end{aligned}`),
                     paragraph([
@@ -53079,14 +53079,14 @@ T_{S(\tau),S(\tau')}
                           math(String.raw`y\in\mathbb{Z}/L\mathbb{Z}`),
                           " について",
                         ]),
-                        displayMath(String.raw`\gamma^{[k]}(y)=y+_{\mathbb{Z}/L\mathbb{Z}}\pi(k)`),
+                        displayMath(String.raw`\gamma^{[k]}(y)=y+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(k)`),
                         paragraph([
                           "が成り立つ（",
                           math(String.raw`\gamma^{[k]}`),
                           " は ",
                           ref("def_column_translation_iterate"),
                           "、",
-                          math(String.raw`\pi`),
+                          math(String.raw`\operatorname{red}`),
                           " と ",
                           math(String.raw`+_{\mathbb{Z}/L\mathbb{Z}}`),
                           " は ",
@@ -53111,8 +53111,8 @@ T_{S(\tau),S(\tau')}
 &&(\because\ \blkref{def_column_translation_iterate}\ \text{の}\ \gamma^{[0]}=\mathrm{id}_{\mathbb{Z}/L\mathbb{Z}})\\
 &=y+_{\mathbb{Z}/L\mathbb{Z}}0
 &&(\because\ 0\ \text{は}\ \mathbb{Z}/L\mathbb{Z}\ \text{の加法の単位元})\\
-&=y+_{\mathbb{Z}/L\mathbb{Z}}\pi(0)
-&&(\because\ \blkref{def_lattice}\ \text{の}\ \pi\ \text{について}\ \pi(0)=0+L\mathbb{Z}=L\mathbb{Z}=0)
+&=y+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(0)
+&&(\because\ \blkref{def_lattice}\ \text{の}\ \operatorname{red}\ \text{について}\ \operatorname{red}(0)=0+L\mathbb{Z}=L\mathbb{Z}=0)
 \end{aligned}`),
                         paragraph([
                           "である。",
@@ -53127,17 +53127,17 @@ T_{S(\tau),S(\tau')}
 \gamma^{[k+1]}(y)
 &=\gamma^{[k]}\bigl(\gamma(y)\bigr)
 &&(\because\ \blkref{def_column_translation_iterate}\ \text{の}\ \gamma^{[k+1]}=\gamma^{[k]}\circ\gamma)\\
-&=\gamma(y)+_{\mathbb{Z}/L\mathbb{Z}}\pi(k)
+&=\gamma(y)+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(k)
 &&(\because\ \text{帰納法の仮定を}\ \gamma(y)\ \text{へ適用})\\
-&=\bigl(y+_{\mathbb{Z}/L\mathbb{Z}}\bar1\bigr)+_{\mathbb{Z}/L\mathbb{Z}}\pi(k)
+&=\bigl(y+_{\mathbb{Z}/L\mathbb{Z}}\bar1\bigr)+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(k)
 &&(\because\ \blkref{def_column_translation})\\
-&=y+_{\mathbb{Z}/L\mathbb{Z}}\bigl(\bar1+_{\mathbb{Z}/L\mathbb{Z}}\pi(k)\bigr)
+&=y+_{\mathbb{Z}/L\mathbb{Z}}\bigl(\bar1+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(k)\bigr)
 &&(\because\ \mathbb{Z}/L\mathbb{Z}\ \text{の加法の結合則})\\
-&=y+_{\mathbb{Z}/L\mathbb{Z}}\bigl(\pi(1)+_{\mathbb{Z}/L\mathbb{Z}}\pi(k)\bigr)
-&&(\because\ \blkref{def_lattice}\ \text{の}\ \bar1=\pi(1))\\
-&=y+_{\mathbb{Z}/L\mathbb{Z}}\pi(1+k)
-&&(\because\ \pi\ \text{は加法を保つ})\\
-&=y+_{\mathbb{Z}/L\mathbb{Z}}\pi(k+1)
+&=y+_{\mathbb{Z}/L\mathbb{Z}}\bigl(\operatorname{red}(1)+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(k)\bigr)
+&&(\because\ \blkref{def_lattice}\ \text{の}\ \bar1=\operatorname{red}(1))\\
+&=y+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(1+k)
+&&(\because\ \operatorname{red}\ \text{は加法を保つ})\\
+&=y+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(k+1)
 &&(\because\ \mathbb{Z}\ \text{の加法の可換性})
 \end{aligned}`),
                         paragraph([
@@ -53147,11 +53147,11 @@ T_{S(\tau),S(\tau')}
                         ]),
                         paragraph([
                           "第 6 の等号で使った「",
-                          math(String.raw`\pi`),
+                          math(String.raw`\operatorname{red}`),
                           " は加法を保つ」は、",
                           ref("def_lattice"),
                           " の ",
-                          math(String.raw`\pi(n)=n+L\mathbb{Z}`),
+                          math(String.raw`\operatorname{red}(n)=n+L\mathbb{Z}`),
                           " と剰余類の加法の定め方 ",
                           math(String.raw`(a+L\mathbb{Z})+_{\mathbb{Z}/L\mathbb{Z}}(b+L\mathbb{Z})=(a+b)+L\mathbb{Z}`),
                           " から直ちに従う。",
@@ -53200,10 +53200,10 @@ T_{S(\tau),S(\tau')}
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \gamma^{[L]}(y)
-&=y+_{\mathbb{Z}/L\mathbb{Z}}\pi(L)
+&=y+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(L)
 &&(\because\ \blkref{claim_column_translation_iterate_apply})\\
 &=y+_{\mathbb{Z}/L\mathbb{Z}}0
-&&(\because\ \blkref{def_lattice}\ \text{の}\ \pi\ \text{について}\ \pi(L)=L+L\mathbb{Z}=L\mathbb{Z}=0)\\
+&&(\because\ \blkref{def_lattice}\ \text{の}\ \operatorname{red}\ \text{について}\ \operatorname{red}(L)=L+L\mathbb{Z}=L\mathbb{Z}=0)\\
 &=y
 &&(\because\ 0\ \text{は}\ \mathbb{Z}/L\mathbb{Z}\ \text{の加法の単位元})
 \end{aligned}`),
@@ -66978,12 +66978,12 @@ S_L(A)
                           math(String.raw`L\ge1`), " とし、辺の部分集合 ", math(String.raw`A\subseteq E_L`),
                           " を取る。横向きの周期境界をまたぐ辺と縦向きの周期境界をまたぐ辺の集合を、それぞれ",
                         ]),
-                        displayMath(String.raw`C_{L,\mathrm{h}}:=\{n_{\mathrm{h}}(i,\pi(-1))\mid i\in\mathbb{Z}/L\mathbb{Z}\},\qquad
-C_{L,\mathrm{v}}:=\{n_{\mathrm{v}}(\pi(-1),j)\mid j\in\mathbb{Z}/L\mathbb{Z}\}`),
+                        displayMath(String.raw`C_{L,\mathrm{h}}:=\{n_{\mathrm{h}}(i,\operatorname{red}(-1))\mid i\in\mathbb{Z}/L\mathbb{Z}\},\qquad
+C_{L,\mathrm{v}}:=\{n_{\mathrm{v}}(\operatorname{red}(-1),j)\mid j\in\mathbb{Z}/L\mathbb{Z}\}`),
                         paragraph([
-                          "で定める。", math(String.raw`\pi`), " と ", math(String.raw`n_{\mathrm{h}},n_{\mathrm{v}}`),
+                          "で定める。", math(String.raw`\operatorname{red}`), " と ", math(String.raw`n_{\mathrm{h}},n_{\mathrm{v}}`),
                           " はそれぞれ ", ref("def_residue_maps"), " と ", ref("def_edge_numbering"),
-                          " で定めた写像であり、整数 ", math(String.raw`-1`), " と剰余類 ", math(String.raw`\pi(-1)`),
+                          " で定めた写像であり、整数 ", math(String.raw`-1`), " と剰余類 ", math(String.raw`\operatorname{red}(-1)`),
                           " を同一視していない。二つの巻き付き偶奇を",
                         ]),
                         displayMath(String.raw`\varepsilon_{L,\mathrm{h}}(A):=|A\cap C_{L,\mathrm{h}}|\bmod 2,\qquad
@@ -67328,59 +67328,59 @@ s_0,s_1,s_2,s_3\in\{+1,-1\}\subset\mathbb Z
 \quad\bigl(\because\ \blkref{def_broken_edge_set}\text{ と二値の符号化の定義}\bigr)`),
                         paragraph([
                           "である。双対辺写像の定義を開くと、横向き境界を横切る双対辺の唯一の原像は、",
-                          "列 ", math(String.raw`\pi(-1)`), " に並ぶ縦向き辺である。",
+                          "列 ", math(String.raw`\operatorname{red}(-1)`), " に並ぶ縦向き辺である。",
                           "以下の ", math(String.raw`i,j`), " は ", math(String.raw`\mathbb Z/L\mathbb Z`),
                           " 全体を走り、頂点座標の加減法はこの剰余類の加減法を表す。",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \varepsilon_{L,\mathrm h}(A_\sigma)
-&=\left(\sum_i \boldsymbol 1_{A_\sigma}(n_{\mathrm h}(i,\pi(-1)))\right)\bmod2
+&=\left(\sum_i \boldsymbol 1_{A_\sigma}(n_{\mathrm h}(i,\operatorname{red}(-1)))\right)\bmod2
 &&\bigl(\because\ \blkref{def_torus_winding_parities}\bigr)\\
-&=\left(\sum_i q_\sigma\bigl(\delta_L^{-1}(n_{\mathrm h}(i,\pi(-1)))\bigr)\right)\bmod2
+&=\left(\sum_i q_\sigma\bigl(\delta_L^{-1}(n_{\mathrm h}(i,\operatorname{red}(-1)))\bigr)\right)\bmod2
 &&\bigl(\because\ A_\sigma=\delta_L(\mathcal B_L(\sigma)),\ \blkref{claim_dual_edge_map_bijective}\bigr)\\
-&=\left(\sum_i q_\sigma(n_{\mathrm v}(i-\bar1,\pi(-1)))\right)\bmod2
+&=\left(\sum_i q_\sigma(n_{\mathrm v}(i-\bar1,\operatorname{red}(-1)))\right)\bmod2
 &&\bigl(\because\ \blkref{def_dual_edge_map},\ \blkref{claim_edge_row_partition}\bigr)\\
-&=\left(\sum_i q_\sigma(n_{\mathrm v}(i,\pi(-1)))\right)\bmod2
+&=\left(\sum_i q_\sigma(n_{\mathrm v}(i,\operatorname{red}(-1)))\right)\bmod2
 &&\bigl(\because\ i\mapsto i-\bar1\ \text{は全単射}\bigr)\\
-&=\left(\sum_i\left[\bigl(c(\sigma(\partial_0(n_{\mathrm v}(i,\pi(-1)))))+c(\sigma(\partial_1(n_{\mathrm v}(i,\pi(-1)))))\bigr)\bmod2\right]\right)\bmod2
+&=\left(\sum_i\left[\bigl(c(\sigma(\partial_0(n_{\mathrm v}(i,\operatorname{red}(-1)))))+c(\sigma(\partial_1(n_{\mathrm v}(i,\operatorname{red}(-1)))))\bigr)\bmod2\right]\right)\bmod2
 &&\bigl(\because\ \text{上で示した指示関数の等式}\bigr)\\
-&=\left(\sum_i\left[\bigl(c(\sigma(i,\pi(-1)))+c(\sigma(i+\bar1,\pi(-1)))\bigr)\bmod2\right]\right)\bmod2
+&=\left(\sum_i\left[\bigl(c(\sigma(i,\operatorname{red}(-1)))+c(\sigma(i+\bar1,\operatorname{red}(-1)))\bigr)\bmod2\right]\right)\bmod2
 &&\bigl(\because\ \blkref{def_boundary_maps}\bigr)\\
-&=\left(\sum_i\bigl(c(\sigma(i,\pi(-1)))+c(\sigma(i+\bar1,\pi(-1)))\bigr)\right)\bmod2
+&=\left(\sum_i\bigl(c(\sigma(i,\operatorname{red}(-1)))+c(\sigma(i+\bar1,\operatorname{red}(-1)))\bigr)\right)\bmod2
 &&\bigl(\because\ \text{有限和の余りは各項の余りの和の余りに等しい}\bigr)\\
-&=\left(\sum_i c(\sigma(i,\pi(-1)))+\sum_i c(\sigma(i+\bar1,\pi(-1)))\right)\bmod2
+&=\left(\sum_i c(\sigma(i,\operatorname{red}(-1)))+\sum_i c(\sigma(i+\bar1,\operatorname{red}(-1)))\right)\bmod2
 &&\bigl(\because\ \text{有限和の分配}\bigr)\\
-&=\left(\sum_i c(\sigma(i,\pi(-1)))+\sum_i c(\sigma(i,\pi(-1)))\right)\bmod2
+&=\left(\sum_i c(\sigma(i,\operatorname{red}(-1)))+\sum_i c(\sigma(i,\operatorname{red}(-1)))\right)\bmod2
 &&\bigl(\because\ i\mapsto i+\bar1\ \text{は全単射}\bigr)\\
-&=\left(2\sum_i c(\sigma(i,\pi(-1)))\right)\bmod2
+&=\left(2\sum_i c(\sigma(i,\operatorname{red}(-1)))\right)\bmod2
 &&\bigl(\because\ \mathbb N\text{ の四則}\bigr)\\
 &=0
 &&\bigl(\because\ \text{二の倍数の二で割った余りは零}\bigr).
 \end{aligned}`),
                         paragraph([
-                          "縦向き境界の唯一の原像は行 ", math(String.raw`\pi(-1)`), " に並ぶ横向き辺なので、同様に",
+                          "縦向き境界の唯一の原像は行 ", math(String.raw`\operatorname{red}(-1)`), " に並ぶ横向き辺なので、同様に",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \varepsilon_{L,\mathrm v}(A_\sigma)
-&=\left(\sum_j \boldsymbol 1_{A_\sigma}(n_{\mathrm v}(\pi(-1),j))\right)\bmod2
+&=\left(\sum_j \boldsymbol 1_{A_\sigma}(n_{\mathrm v}(\operatorname{red}(-1),j))\right)\bmod2
 &&\bigl(\because\ \blkref{def_torus_winding_parities}\bigr)\\
-&=\left(\sum_j q_\sigma\bigl(\delta_L^{-1}(n_{\mathrm v}(\pi(-1),j))\bigr)\right)\bmod2
+&=\left(\sum_j q_\sigma\bigl(\delta_L^{-1}(n_{\mathrm v}(\operatorname{red}(-1),j))\bigr)\right)\bmod2
 &&\bigl(\because\ A_\sigma=\delta_L(\mathcal B_L(\sigma)),\ \blkref{claim_dual_edge_map_bijective}\bigr)\\
-&=\left(\sum_j q_\sigma(n_{\mathrm h}(\pi(-1),j-\bar1))\right)\bmod2
+&=\left(\sum_j q_\sigma(n_{\mathrm h}(\operatorname{red}(-1),j-\bar1))\right)\bmod2
 &&\bigl(\because\ \blkref{def_dual_edge_map},\ \blkref{claim_edge_row_partition}\bigr)\\
-&=\left(\sum_j q_\sigma(n_{\mathrm h}(\pi(-1),j))\right)\bmod2
+&=\left(\sum_j q_\sigma(n_{\mathrm h}(\operatorname{red}(-1),j))\right)\bmod2
 &&\bigl(\because\ j\mapsto j-\bar1\ \text{は全単射}\bigr)\\
-&=\left(\sum_j\left[\bigl(c(\sigma(\partial_0(n_{\mathrm h}(\pi(-1),j))))+c(\sigma(\partial_1(n_{\mathrm h}(\pi(-1),j))))\bigr)\bmod2\right]\right)\bmod2
+&=\left(\sum_j\left[\bigl(c(\sigma(\partial_0(n_{\mathrm h}(\operatorname{red}(-1),j))))+c(\sigma(\partial_1(n_{\mathrm h}(\operatorname{red}(-1),j))))\bigr)\bmod2\right]\right)\bmod2
 &&\bigl(\because\ \text{上で示した指示関数の等式}\bigr)\\
-&=\left(\sum_j\left[\bigl(c(\sigma(\pi(-1),j))+c(\sigma(\pi(-1),j+\bar1))\bigr)\bmod2\right]\right)\bmod2
+&=\left(\sum_j\left[\bigl(c(\sigma(\operatorname{red}(-1),j))+c(\sigma(\operatorname{red}(-1),j+\bar1))\bigr)\bmod2\right]\right)\bmod2
 &&\bigl(\because\ \blkref{def_boundary_maps}\bigr)\\
-&=\left(\sum_j\bigl(c(\sigma(\pi(-1),j))+c(\sigma(\pi(-1),j+\bar1))\bigr)\right)\bmod2
+&=\left(\sum_j\bigl(c(\sigma(\operatorname{red}(-1),j))+c(\sigma(\operatorname{red}(-1),j+\bar1))\bigr)\right)\bmod2
 &&\bigl(\because\ \text{有限和の余りは各項の余りの和の余りに等しい}\bigr)\\
-&=\left(\sum_j c(\sigma(\pi(-1),j))+\sum_j c(\sigma(\pi(-1),j+\bar1))\right)\bmod2
+&=\left(\sum_j c(\sigma(\operatorname{red}(-1),j))+\sum_j c(\sigma(\operatorname{red}(-1),j+\bar1))\right)\bmod2
 &&\bigl(\because\ \text{有限和の分配}\bigr)\\
-&=\left(\sum_j c(\sigma(\pi(-1),j))+\sum_j c(\sigma(\pi(-1),j))\right)\bmod2
+&=\left(\sum_j c(\sigma(\operatorname{red}(-1),j))+\sum_j c(\sigma(\operatorname{red}(-1),j))\right)\bmod2
 &&\bigl(\because\ j\mapsto j+\bar1\ \text{は全単射}\bigr)\\
-&=\left(2\sum_j c(\sigma(\pi(-1),j))\right)\bmod2
+&=\left(2\sum_j c(\sigma(\operatorname{red}(-1),j))\right)\bmod2
 &&\bigl(\because\ \mathbb N\text{ の四則}\bigr)\\
 &=0
 &&\bigl(\because\ \text{二の倍数の二で割った余りは零}\bigr).
@@ -67486,12 +67486,12 @@ s_0,s_1,s_2,s_3\in\{+1,-1\}\subset\mathbb Z
                         paragraph([
                           ref("claim_dual_edge_map_bijective"), " の逆写像を用いて ",
                           math(String.raw`B:=\delta_L^{-1}(A)\subseteq E_L`), " と置く。",
-                          "自然数を二で割った剰余類へ移す写像を ", math(String.raw`\pi_2:\mathbb N\to\mathbb Z/2\mathbb Z`),
+                          "自然数を二で割った剰余類へ移す写像を ", math(String.raw`\operatorname{red}_2:\mathbb N\to\mathbb Z/2\mathbb Z`),
                           " と書き、指示関数 ", math(String.raw`\boldsymbol 1_B:E_L\to\{0,1\}\subset\mathbb N`),
                           " を用いる。座標 ", math(String.raw`i,j\in\mathbb Z/L\mathbb Z`), " に対して辺の所属を表す剰余類を",
                         ]),
-                        displayMath(String.raw`b_{\mathrm h}(i,j):=\pi_2\!\left(\boldsymbol 1_{B}\bigl(n_{\mathrm h}(i,j)\bigr)\right),\qquad
-b_{\mathrm v}(i,j):=\pi_2\!\left(\boldsymbol 1_{B}\bigl(n_{\mathrm v}(i,j)\bigr)\right)
+                        displayMath(String.raw`b_{\mathrm h}(i,j):=\operatorname{red}_2\!\left(\boldsymbol 1_{B}\bigl(n_{\mathrm h}(i,j)\bigr)\right),\qquad
+b_{\mathrm v}(i,j):=\operatorname{red}_2\!\left(\boldsymbol 1_{B}\bigl(n_{\mathrm v}(i,j)\bigr)\right)
 \qquad\bigl(b_{\mathrm h}(i,j),b_{\mathrm v}(i,j)\in\mathbb Z/2\mathbb Z\bigr)`),
                         paragraph([
                           "で定める。自然数値の指示関数を ", math(String.raw`a(e):=\boldsymbol1_A(e),\ q(e):=\boldsymbol1_B(e)`),
@@ -67537,73 +67537,73 @@ d_A(v)
                         displayMath(String.raw`\begin{aligned}
 b_{\mathrm v}(i,j)+b_{\mathrm h}(i,j)+b_{\mathrm v}(i,j+\bar1)+b_{\mathrm h}(i+\bar1,j)
 &=\begin{aligned}[t]
-&\pi_2(q(n_{\mathrm v}(i,j)))+\pi_2(q(n_{\mathrm h}(i,j)))\\
-&\quad+\pi_2(q(n_{\mathrm v}(i,j+\bar1)))+\pi_2(q(n_{\mathrm h}(i+\bar1,j)))
+&\operatorname{red}_2(q(n_{\mathrm v}(i,j)))+\operatorname{red}_2(q(n_{\mathrm h}(i,j)))\\
+&\quad+\operatorname{red}_2(q(n_{\mathrm v}(i,j+\bar1)))+\operatorname{red}_2(q(n_{\mathrm h}(i+\bar1,j)))
 \end{aligned}
 &&\bigl(\because\ b_{\mathrm h},b_{\mathrm v}\text{ の定義}\bigr)\\
-&=\pi_2\!\left(\begin{aligned}
+&=\operatorname{red}_2\!\left(\begin{aligned}
 &q(n_{\mathrm v}(i,j))+q(n_{\mathrm h}(i,j))\\
 &\quad+q(n_{\mathrm v}(i,j+\bar1))+q(n_{\mathrm h}(i+\bar1,j))
 \end{aligned}\right)
-&&\bigl(\because\ \pi_2\text{ は加法を保つ}\bigr)\\
-&=\pi_2(d_A(v))
+&&\bigl(\because\ \operatorname{red}_2\text{ は加法を保つ}\bigr)\\
+&=\operatorname{red}_2(d_A(v))
 &&\bigl(\because\ \text{直前の端点数の計算}\bigr)\\
-&=\pi_2(2k_v)
+&=\operatorname{red}_2(2k_v)
 &&\bigl(\because\ d_A(v)=2k_v\bigr)\\
 &=0
 &&\bigl(\because\ 2k_v\text{ の二で割った剰余類は零}\bigr).
 \end{aligned}`),
                         paragraph([
-                          "基準の列 ", math(String.raw`\pi(-1)\in\mathbb Z/L\mathbb Z`),
+                          "基準の列 ", math(String.raw`\operatorname{red}(-1)\in\mathbb Z/L\mathbb Z`),
                           " に沿う縦向き辺の和は、横向き境界の巻き付き偶奇へ戻せる。和の添字はすべて ",
                           math(String.raw`\mathbb Z/L\mathbb Z`), " を走る。",
                         ]),
                         displayMath(String.raw`\begin{aligned}
-\sum_i b_{\mathrm v}(i,\pi(-1))
-&=\sum_i\pi_2(q(n_{\mathrm v}(i,\pi(-1))))
+\sum_i b_{\mathrm v}(i,\operatorname{red}(-1))
+&=\sum_i\operatorname{red}_2(q(n_{\mathrm v}(i,\operatorname{red}(-1))))
 &&\bigl(\because\ b_{\mathrm v}\text{ の定義}\bigr)\\
-&=\pi_2\!\left(\sum_i q(n_{\mathrm v}(i,\pi(-1)))\right)
-&&\bigl(\because\ \pi_2\text{ は有限和を保つ}\bigr)\\
-&=\pi_2\!\left(\sum_i q(n_{\mathrm v}(i-\bar1,\pi(-1)))\right)
+&=\operatorname{red}_2\!\left(\sum_i q(n_{\mathrm v}(i,\operatorname{red}(-1)))\right)
+&&\bigl(\because\ \operatorname{red}_2\text{ は有限和を保つ}\bigr)\\
+&=\operatorname{red}_2\!\left(\sum_i q(n_{\mathrm v}(i-\bar1,\operatorname{red}(-1)))\right)
 &&\bigl(\because\ i\mapsto i-\bar1\text{ は全単射}\bigr)\\
-&=\pi_2\!\left(\sum_i q(\delta_L^{-1}(n_{\mathrm h}(i,\pi(-1))))\right)
+&=\operatorname{red}_2\!\left(\sum_i q(\delta_L^{-1}(n_{\mathrm h}(i,\operatorname{red}(-1))))\right)
 &&\bigl(\because\ \blkref{claim_dual_edge_map_bijective}\text{ の逆写像の式}\bigr)\\
-&=\pi_2\!\left(\sum_i a(n_{\mathrm h}(i,\pi(-1)))\right)
+&=\operatorname{red}_2\!\left(\sum_i a(n_{\mathrm h}(i,\operatorname{red}(-1)))\right)
 &&\bigl(\because\ a(e)=q(\delta_L^{-1}(e))\bigr)\\
-&=\pi_2\!\left(|A\cap C_{L,\mathrm h}|\right)
+&=\operatorname{red}_2\!\left(|A\cap C_{L,\mathrm h}|\right)
 &&\bigl(\because\ \blkref{def_torus_winding_parities}\text{ の境界集合と辺番号の単射性}\bigr)\\
-&=\pi_2\!\left(|A\cap C_{L,\mathrm h}|\bmod2\right)
-&&\bigl(\because\ \pi_2(n)=\pi_2(n\bmod2)\ (n\in\mathbb N)\bigr)\\
-&=\pi_2(\varepsilon_{L,\mathrm h}(A))
+&=\operatorname{red}_2\!\left(|A\cap C_{L,\mathrm h}|\bmod2\right)
+&&\bigl(\because\ \operatorname{red}_2(n)=\operatorname{red}_2(n\bmod2)\ (n\in\mathbb N)\bigr)\\
+&=\operatorname{red}_2(\varepsilon_{L,\mathrm h}(A))
 &&\bigl(\because\ \blkref{def_torus_winding_parities}\bigr)\\
-&=\pi_2(0)
+&=\operatorname{red}_2(0)
 &&\bigl(\because\ A\in\mathcal E_L^{0,0},\ \blkref{def_torus_homology_sector}\bigr)\\
 &=0
-&&\bigl(\because\ \pi_2\text{ は零を保つ}\bigr).
+&&\bigl(\because\ \operatorname{red}_2\text{ は零を保つ}\bigr).
 \end{aligned}`),
                         paragraph(["基準の行の横向き辺の和も、縦向き境界の巻き付き偶奇へ戻せる。"]),
                         displayMath(String.raw`\begin{aligned}
-\sum_j b_{\mathrm h}(\pi(-1),j)
-&=\sum_j\pi_2(q(n_{\mathrm h}(\pi(-1),j)))
+\sum_j b_{\mathrm h}(\operatorname{red}(-1),j)
+&=\sum_j\operatorname{red}_2(q(n_{\mathrm h}(\operatorname{red}(-1),j)))
 &&\bigl(\because\ b_{\mathrm h}\text{ の定義}\bigr)\\
-&=\pi_2\!\left(\sum_j q(n_{\mathrm h}(\pi(-1),j))\right)
-&&\bigl(\because\ \pi_2\text{ は有限和を保つ}\bigr)\\
-&=\pi_2\!\left(\sum_j q(n_{\mathrm h}(\pi(-1),j-\bar1))\right)
+&=\operatorname{red}_2\!\left(\sum_j q(n_{\mathrm h}(\operatorname{red}(-1),j))\right)
+&&\bigl(\because\ \operatorname{red}_2\text{ は有限和を保つ}\bigr)\\
+&=\operatorname{red}_2\!\left(\sum_j q(n_{\mathrm h}(\operatorname{red}(-1),j-\bar1))\right)
 &&\bigl(\because\ j\mapsto j-\bar1\text{ は全単射}\bigr)\\
-&=\pi_2\!\left(\sum_j q(\delta_L^{-1}(n_{\mathrm v}(\pi(-1),j)))\right)
+&=\operatorname{red}_2\!\left(\sum_j q(\delta_L^{-1}(n_{\mathrm v}(\operatorname{red}(-1),j)))\right)
 &&\bigl(\because\ \blkref{claim_dual_edge_map_bijective}\text{ の逆写像の式}\bigr)\\
-&=\pi_2\!\left(\sum_j a(n_{\mathrm v}(\pi(-1),j))\right)
+&=\operatorname{red}_2\!\left(\sum_j a(n_{\mathrm v}(\operatorname{red}(-1),j))\right)
 &&\bigl(\because\ a(e)=q(\delta_L^{-1}(e))\bigr)\\
-&=\pi_2\!\left(|A\cap C_{L,\mathrm v}|\right)
+&=\operatorname{red}_2\!\left(|A\cap C_{L,\mathrm v}|\right)
 &&\bigl(\because\ \blkref{def_torus_winding_parities}\text{ の境界集合と辺番号の単射性}\bigr)\\
-&=\pi_2\!\left(|A\cap C_{L,\mathrm v}|\bmod2\right)
-&&\bigl(\because\ \pi_2(n)=\pi_2(n\bmod2)\ (n\in\mathbb N)\bigr)\\
-&=\pi_2(\varepsilon_{L,\mathrm v}(A))
+&=\operatorname{red}_2\!\left(|A\cap C_{L,\mathrm v}|\bmod2\right)
+&&\bigl(\because\ \operatorname{red}_2(n)=\operatorname{red}_2(n\bmod2)\ (n\in\mathbb N)\bigr)\\
+&=\operatorname{red}_2(\varepsilon_{L,\mathrm v}(A))
 &&\bigl(\because\ \blkref{def_torus_winding_parities}\bigr)\\
-&=\pi_2(0)
+&=\operatorname{red}_2(0)
 &&\bigl(\because\ A\in\mathcal E_L^{0,0},\ \blkref{def_torus_homology_sector}\bigr)\\
 &=0
-&&\bigl(\because\ \pi_2\text{ は零を保つ}\bigr).
+&&\bigl(\because\ \operatorname{red}_2\text{ は零を保つ}\bigr).
 \end{aligned}`),
                         paragraph(["行和と列和の不変性を示す準備として、任意の ", math(String.raw`i,j\in\mathbb Z/L\mathbb Z`), " を固定する。次の二つの計算鎖だけで使う記号を、"]),
                         displayMath(String.raw`\alpha:=b_{\mathrm v}(i,j),\quad\beta:=b_{\mathrm h}(i,j),\quad\gamma:=b_{\mathrm v}(i,j+\bar1),\quad\delta:=b_{\mathrm h}(i+\bar1,j)\qquad(\alpha,\beta,\gamma,\delta\in\mathbb Z/2\mathbb Z)`),
@@ -67691,28 +67691,28 @@ b_{\mathrm v}(i,j+\bar1)
                         paragraph([
                           "である。これらの不変性と基準の二周期和から、すべての行・列の和が零であることを示す。",
                           "自然数は整数の部分集合とみなし、まず任意の ", math(String.raw`n\in\mathbb N`),
-                          " に対して、座標が ", math(String.raw`\pi(-1)+\pi(n)`), " の行・列の和が零になることを帰納法で示す。",
+                          " に対して、座標が ", math(String.raw`\operatorname{red}(-1)+\operatorname{red}(n)`), " の行・列の和が零になることを帰納法で示す。",
                         ]),
                         paragraph(["横向き辺の行和について、", math(String.raw`n=0`), " のときは"]),
                         displayMath(String.raw`\begin{aligned}
-\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\pi(-1)+\pi(0),j)
-&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\pi(-1)+0,j)
-&&\bigl(\because\ \pi(0)=0,\ \blkref{def_residue_maps}\bigr)\\
-&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\pi(-1),j)
+\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\operatorname{red}(-1)+\operatorname{red}(0),j)
+&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\operatorname{red}(-1)+0,j)
+&&\bigl(\because\ \operatorname{red}(0)=0,\ \blkref{def_residue_maps}\bigr)\\
+&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\operatorname{red}(-1),j)
 &&\bigl(\because\ \mathbb Z/L\mathbb Z\text{ の零元の性質}\bigr)\\
 &=0
 &&\bigl(\because\ \text{先に示した基準行の周期和}\bigr)\quad\text{in }\mathbb Z/2\mathbb Z.
 \end{aligned}`),
                         paragraph(["次に ", math(String.raw`k\in\mathbb N`), " でこの和が零であると仮定すると、"]),
                         displayMath(String.raw`\begin{aligned}
-\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\pi(-1)+\pi(k+1),j)
-&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\pi(-1)+(\pi(k)+\pi(1)),j)
-&&\bigl(\because\ \pi(k+1)=\pi(k)+\pi(1),\ \blkref{def_residue_maps}\bigr)\\
-&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\pi(-1)+(\pi(k)+\bar1),j)
-&&\bigl(\because\ \pi(1)=\bar1,\ \blkref{def_residue_maps}\bigr)\\
-&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}((\pi(-1)+\pi(k))+\bar1,j)
+\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\operatorname{red}(-1)+\operatorname{red}(k+1),j)
+&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\operatorname{red}(-1)+(\operatorname{red}(k)+\operatorname{red}(1)),j)
+&&\bigl(\because\ \operatorname{red}(k+1)=\operatorname{red}(k)+\operatorname{red}(1),\ \blkref{def_residue_maps}\bigr)\\
+&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\operatorname{red}(-1)+(\operatorname{red}(k)+\bar1),j)
+&&\bigl(\because\ \operatorname{red}(1)=\bar1,\ \blkref{def_residue_maps}\bigr)\\
+&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}((\operatorname{red}(-1)+\operatorname{red}(k))+\bar1,j)
 &&\bigl(\because\ \mathbb Z/L\mathbb Z\text{ の加法の結合則}\bigr)\\
-&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\pi(-1)+\pi(k),j)
+&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\operatorname{red}(-1)+\operatorname{red}(k),j)
 &&\bigl(\because\ \text{直前に示した行和の不変性}\bigr)\\
 &=0
 &&\bigl(\because\ \text{帰納法の仮定}\bigr)\quad\text{in }\mathbb Z/2\mathbb Z.
@@ -67726,37 +67726,37 @@ b_{\mathrm v}(i,j+\bar1)
 \sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(i,j)
 &=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(0+i,j)
 &&\bigl(\because\ \mathbb Z/L\mathbb Z\text{ の零元の性質}\bigr)\\
-&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}((\pi(-1)+\bar1)+i,j)
-&&\bigl(\because\ \pi(-1)+\bar1=0,\ \blkref{def_residue_maps}\bigr)\\
-&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\pi(-1)+(\bar1+i),j)
+&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}((\operatorname{red}(-1)+\bar1)+i,j)
+&&\bigl(\because\ \operatorname{red}(-1)+\bar1=0,\ \blkref{def_residue_maps}\bigr)\\
+&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\operatorname{red}(-1)+(\bar1+i),j)
 &&\bigl(\because\ \mathbb Z/L\mathbb Z\text{ の加法の結合則}\bigr)\\
-&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\pi(-1)+(i+\bar1),j)
+&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\operatorname{red}(-1)+(i+\bar1),j)
 &&\bigl(\because\ \mathbb Z/L\mathbb Z\text{ の加法の可換則}\bigr)\\
-&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\pi(-1)+\pi(s(i+\bar1)),j)
-&&\bigl(\because\ \pi(s(i+\bar1))=i+\bar1,\ \blkref{def_residue_maps}\bigr)\\
+&=\sum_{j\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(\operatorname{red}(-1)+\operatorname{red}(s(i+\bar1)),j)
+&&\bigl(\because\ \operatorname{red}(s(i+\bar1))=i+\bar1,\ \blkref{def_residue_maps}\bigr)\\
 &=0
 &&\bigl(\because\ \text{上の帰納法の結論を }n=s(i+\bar1)\text{ に適用}\bigr)\quad\text{in }\mathbb Z/2\mathbb Z.
 \end{aligned}`),
                         paragraph(["縦向き辺の列和について、", math(String.raw`n=0`), " のときは"]),
                         displayMath(String.raw`\begin{aligned}
-\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\pi(-1)+\pi(0))
-&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\pi(-1)+0)
-&&\bigl(\because\ \pi(0)=0,\ \blkref{def_residue_maps}\bigr)\\
-&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\pi(-1))
+\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\operatorname{red}(-1)+\operatorname{red}(0))
+&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\operatorname{red}(-1)+0)
+&&\bigl(\because\ \operatorname{red}(0)=0,\ \blkref{def_residue_maps}\bigr)\\
+&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\operatorname{red}(-1))
 &&\bigl(\because\ \mathbb Z/L\mathbb Z\text{ の零元の性質}\bigr)\\
 &=0
 &&\bigl(\because\ \text{先に示した基準列の周期和}\bigr)\quad\text{in }\mathbb Z/2\mathbb Z.
 \end{aligned}`),
                         paragraph(["次に ", math(String.raw`k\in\mathbb N`), " でこの和が零であると仮定すると、"]),
                         displayMath(String.raw`\begin{aligned}
-\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\pi(-1)+\pi(k+1))
-&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\pi(-1)+(\pi(k)+\pi(1)))
-&&\bigl(\because\ \pi(k+1)=\pi(k)+\pi(1),\ \blkref{def_residue_maps}\bigr)\\
-&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\pi(-1)+(\pi(k)+\bar1))
-&&\bigl(\because\ \pi(1)=\bar1,\ \blkref{def_residue_maps}\bigr)\\
-&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,(\pi(-1)+\pi(k))+\bar1)
+\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\operatorname{red}(-1)+\operatorname{red}(k+1))
+&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\operatorname{red}(-1)+(\operatorname{red}(k)+\operatorname{red}(1)))
+&&\bigl(\because\ \operatorname{red}(k+1)=\operatorname{red}(k)+\operatorname{red}(1),\ \blkref{def_residue_maps}\bigr)\\
+&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\operatorname{red}(-1)+(\operatorname{red}(k)+\bar1))
+&&\bigl(\because\ \operatorname{red}(1)=\bar1,\ \blkref{def_residue_maps}\bigr)\\
+&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,(\operatorname{red}(-1)+\operatorname{red}(k))+\bar1)
 &&\bigl(\because\ \mathbb Z/L\mathbb Z\text{ の加法の結合則}\bigr)\\
-&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\pi(-1)+\pi(k))
+&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\operatorname{red}(-1)+\operatorname{red}(k))
 &&\bigl(\because\ \text{直前に示した列和の不変性}\bigr)\\
 &=0
 &&\bigl(\because\ \text{帰納法の仮定}\bigr)\quad\text{in }\mathbb Z/2\mathbb Z.
@@ -67770,14 +67770,14 @@ b_{\mathrm v}(i,j+\bar1)
 \sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,j)
 &=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,0+j)
 &&\bigl(\because\ \mathbb Z/L\mathbb Z\text{ の零元の性質}\bigr)\\
-&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,(\pi(-1)+\bar1)+j)
-&&\bigl(\because\ \pi(-1)+\bar1=0,\ \blkref{def_residue_maps}\bigr)\\
-&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\pi(-1)+(\bar1+j))
+&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,(\operatorname{red}(-1)+\bar1)+j)
+&&\bigl(\because\ \operatorname{red}(-1)+\bar1=0,\ \blkref{def_residue_maps}\bigr)\\
+&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\operatorname{red}(-1)+(\bar1+j))
 &&\bigl(\because\ \mathbb Z/L\mathbb Z\text{ の加法の結合則}\bigr)\\
-&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\pi(-1)+(j+\bar1))
+&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\operatorname{red}(-1)+(j+\bar1))
 &&\bigl(\because\ \mathbb Z/L\mathbb Z\text{ の加法の可換則}\bigr)\\
-&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\pi(-1)+\pi(s(j+\bar1)))
-&&\bigl(\because\ \pi(s(j+\bar1))=j+\bar1,\ \blkref{def_residue_maps}\bigr)\\
+&=\sum_{i\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(i,\operatorname{red}(-1)+\operatorname{red}(s(j+\bar1)))
+&&\bigl(\because\ \operatorname{red}(s(j+\bar1))=j+\bar1,\ \blkref{def_residue_maps}\bigr)\\
 &=0
 &&\bigl(\because\ \text{上の帰納法の結論を }n=s(j+\bar1)\text{ に適用}\bigr)\quad\text{in }\mathbb Z/2\mathbb Z.
 \end{aligned}`),
@@ -67790,13 +67790,13 @@ b_{\mathrm v}(i,j+\bar1)
                           math(String.raw`(i,j)\in V_L`), " に対して基点から縦向き、次に横向きへ進む道の偶奇",
                         ]),
                         displayMath(String.raw`t(i,j):=
-\sum_{r=0}^{s(i)-1}b_{\mathrm v}(\pi(r),0)
-+\sum_{c=0}^{s(j)-1}b_{\mathrm h}(i,\pi(c))
+\sum_{r=0}^{s(i)-1}b_{\mathrm v}(\operatorname{red}(r),0)
++\sum_{c=0}^{s(j)-1}b_{\mathrm h}(i,\operatorname{red}(c))
 \quad\text{in }\mathbb Z/2\mathbb Z`),
                         paragraph([
                           "で定める。各和は有限個の剰余類の和なので値は指定した集合に属する。剰余類の自然数代表を ",
                           math(String.raw`s_2:\mathbb Z/2\mathbb Z\to\{0,1\}\subset\mathbb N`),
-                          "、", math(String.raw`\pi_2(s_2(u))=u\ (u\in\mathbb Z/2\mathbb Z)`),
+                          "、", math(String.raw`\operatorname{red}_2(s_2(u))=u\ (u\in\mathbb Z/2\mathbb Z)`),
                           " で定める。除法の原理によりこの代表はただ一つである。任意の ",
                           math(String.raw`u\in\mathbb Z/2\mathbb Z`), " について、",
                           math(String.raw`s_2(u)=0`), " の場合は",
@@ -67825,10 +67825,10 @@ b_{\mathrm v}(i,j+\bar1)
                           math(String.raw`\sigma_A\in\Sigma_L`), " である。横向き辺について、任意の ",
                           math(String.raw`i,j\in\mathbb Z/L\mathbb Z`), " を固定し、有限和を",
                         ]),
-                        displayMath(String.raw`P_i:=\sum_{r=0}^{s(i)-1}b_{\mathrm v}(\pi(r),0)
+                        displayMath(String.raw`P_i:=\sum_{r=0}^{s(i)-1}b_{\mathrm v}(\operatorname{red}(r),0)
 \in\mathbb Z/2\mathbb Z,\qquad
 H_i:\mathbb N\to\mathbb Z/2\mathbb Z,\quad
-H_i(m):=\sum_{c=0}^{m-1}b_{\mathrm h}(i,\pi(c))`),
+H_i(m):=\sum_{c=0}^{m-1}b_{\mathrm h}(i,\operatorname{red}(c))`),
                         paragraph([
                           "と書く。和の添字は上と同じく整数で、空和は零とする。各代表は ",
                           math(String.raw`\{0,\ldots,L-1\}\subseteq\mathbb N\subseteq\mathbb Z`),
@@ -67838,17 +67838,17 @@ H_i(m):=\sum_{c=0}^{m-1}b_{\mathrm h}(i,\pi(c))`),
                           " であり、",
                         ]),
                         displayMath(String.raw`\begin{aligned}
-\pi(s(j)+1)
-&=\pi(s(j))+\pi(1)
-&&\bigl(\because\ \pi\text{ は加法を保つ},\ \blkref{def_residue_maps}\bigr)\\
-&=j+\pi(1)
-&&\bigl(\because\ \pi(s(j))=j,\ \blkref{def_residue_maps}\bigr)\\
+\operatorname{red}(s(j)+1)
+&=\operatorname{red}(s(j))+\operatorname{red}(1)
+&&\bigl(\because\ \operatorname{red}\text{ は加法を保つ},\ \blkref{def_residue_maps}\bigr)\\
+&=j+\operatorname{red}(1)
+&&\bigl(\because\ \operatorname{red}(s(j))=j,\ \blkref{def_residue_maps}\bigr)\\
 &=j+\bar1
-&&\bigl(\because\ \pi(1)=\bar1,\ \blkref{def_residue_maps}\bigr),
+&&\bigl(\because\ \operatorname{red}(1)=\bar1,\ \blkref{def_residue_maps}\bigr),
 \end{aligned}`),
                         displayMath(String.raw`\begin{aligned}
 s(j+\bar1)
-&=s(\pi(s(j)+1))
+&=s(\operatorname{red}(s(j)+1))
 &&\bigl(\because\ \text{直前の射影の等式}\bigr)\\
 &=s(j)+1
 &&\bigl(\because\ 0\le s(j)+1<L,\ \blkref{def_residue_maps}\bigr).
@@ -67860,22 +67860,22 @@ t(i,j+\bar1)+t(i,j)
 &&\bigl(\because\ t,P_i,H_i\text{ の定義}\bigr)\\
 &=(P_i+H_i(s(j)+1))+(P_i+H_i(s(j)))
 &&\bigl(\because\ s(j+\bar1)=s(j)+1\bigr)\\
-&=\bigl(P_i+(H_i(s(j))+b_{\mathrm h}(i,\pi(s(j))))\bigr)+(P_i+H_i(s(j)))
+&=\bigl(P_i+(H_i(s(j))+b_{\mathrm h}(i,\operatorname{red}(s(j))))\bigr)+(P_i+H_i(s(j)))
 &&\bigl(\because\ \text{有限和の末尾の一項を分離}\bigr)\\
-&=\bigl((P_i+H_i(s(j)))+b_{\mathrm h}(i,\pi(s(j)))\bigr)+(P_i+H_i(s(j)))
+&=\bigl((P_i+H_i(s(j)))+b_{\mathrm h}(i,\operatorname{red}(s(j)))\bigr)+(P_i+H_i(s(j)))
 &&\bigl(\because\ \mathbb Z/2\mathbb Z\text{ の加法の結合則}\bigr)\\
-&=(P_i+H_i(s(j)))+\bigl(b_{\mathrm h}(i,\pi(s(j)))+(P_i+H_i(s(j)))\bigr)
+&=(P_i+H_i(s(j)))+\bigl(b_{\mathrm h}(i,\operatorname{red}(s(j)))+(P_i+H_i(s(j)))\bigr)
 &&\bigl(\because\ \mathbb Z/2\mathbb Z\text{ の加法の結合則}\bigr)\\
-&=(P_i+H_i(s(j)))+\bigl((P_i+H_i(s(j)))+b_{\mathrm h}(i,\pi(s(j)))\bigr)
+&=(P_i+H_i(s(j)))+\bigl((P_i+H_i(s(j)))+b_{\mathrm h}(i,\operatorname{red}(s(j)))\bigr)
 &&\bigl(\because\ \mathbb Z/2\mathbb Z\text{ の加法の可換則}\bigr)\\
-&=\bigl((P_i+H_i(s(j)))+(P_i+H_i(s(j)))\bigr)+b_{\mathrm h}(i,\pi(s(j)))
+&=\bigl((P_i+H_i(s(j)))+(P_i+H_i(s(j)))\bigr)+b_{\mathrm h}(i,\operatorname{red}(s(j)))
 &&\bigl(\because\ \mathbb Z/2\mathbb Z\text{ の加法の結合則}\bigr)\\
-&=0+b_{\mathrm h}(i,\pi(s(j)))
+&=0+b_{\mathrm h}(i,\operatorname{red}(s(j)))
 &&\bigl(\because\ \mathbb Z/2\mathbb Z\text{ では同じ項の和は零}\bigr)\\
-&=b_{\mathrm h}(i,\pi(s(j)))
+&=b_{\mathrm h}(i,\operatorname{red}(s(j)))
 &&\bigl(\because\ \mathbb Z/2\mathbb Z\text{ の零元の性質}\bigr)\\
 &=b_{\mathrm h}(i,j)
-&&\bigl(\because\ \pi(s(j))=j,\ \blkref{def_residue_maps}\bigr).
+&&\bigl(\because\ \operatorname{red}(s(j))=j,\ \blkref{def_residue_maps}\bigr).
 \end{aligned}`),
                         paragraph([
                           "周期境界の場合 ", math(String.raw`s(j)=L-1`), " は ",
@@ -67883,13 +67883,13 @@ t(i,j+\bar1)+t(i,j)
                         ]),
                         displayMath(String.raw`\begin{aligned}
 j+\bar1
-&=\pi(s(j))+\bar1
-&&\bigl(\because\ \pi(s(j))=j,\ \blkref{def_residue_maps}\bigr)\\
-&=\pi(s(j))+\pi(1)
-&&\bigl(\because\ \pi(1)=\bar1,\ \blkref{def_residue_maps}\bigr)\\
-&=\pi(s(j)+1)
-&&\bigl(\because\ \pi\text{ は加法を保つ},\ \blkref{def_residue_maps}\bigr)\\
-&=\pi(L)
+&=\operatorname{red}(s(j))+\bar1
+&&\bigl(\because\ \operatorname{red}(s(j))=j,\ \blkref{def_residue_maps}\bigr)\\
+&=\operatorname{red}(s(j))+\operatorname{red}(1)
+&&\bigl(\because\ \operatorname{red}(1)=\bar1,\ \blkref{def_residue_maps}\bigr)\\
+&=\operatorname{red}(s(j)+1)
+&&\bigl(\because\ \operatorname{red}\text{ は加法を保つ},\ \blkref{def_residue_maps}\bigr)\\
+&=\operatorname{red}(L)
 &&\bigl(\because\ s(j)+1=L\bigr)\\
 &=0
 &&\bigl(\because\ L\text{ の }L\text{ で割った剰余類は零},\ \blkref{def_residue_maps}\bigr),
@@ -67902,16 +67902,16 @@ s(j+\bar1)
 &&\bigl(\because\ 0\le0<L,\ \blkref{def_residue_maps}\bigr).
 \end{aligned}`),
                         paragraph([
-                          "また、", ref("def_residue_maps"), " の射影 ", math(String.raw`\pi`),
+                          "また、", ref("def_residue_maps"), " の射影 ", math(String.raw`\operatorname{red}`),
                           " を ", math(String.raw`\{0,\ldots,L-1\}`), " へ制限した写像は、",
                           math(String.raw`s`), " を逆写像とする全単射である。したがって行全体の和は",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 H_i(L)
-&=\sum_{c=0}^{L-1}b_{\mathrm h}(i,\pi(c))
+&=\sum_{c=0}^{L-1}b_{\mathrm h}(i,\operatorname{red}(c))
 &&\bigl(\because\ H_i\text{ の定義}\bigr)\\
 &=\sum_{k\in\mathbb Z/L\mathbb Z}b_{\mathrm h}(i,k)
-&&\bigl(\because\ \pi\text{ の制限による再添字付け},\ \blkref{def_residue_maps}\bigr)\\
+&&\bigl(\because\ \operatorname{red}\text{ の制限による再添字付け},\ \blkref{def_residue_maps}\bigr)\\
 &=0
 &&\bigl(\because\ \text{先に示した全行の周期和零}\bigr).
 \end{aligned}`),
@@ -67920,17 +67920,17 @@ H_i(L)
 H_i(s(j))
 &=H_i(s(j))+0
 &&\bigl(\because\ \text{零の加法}\bigr)\\
-&=H_i(s(j))+\bigl(b_{\mathrm h}(i,\pi(s(j)))+b_{\mathrm h}(i,\pi(s(j)))\bigr)
+&=H_i(s(j))+\bigl(b_{\mathrm h}(i,\operatorname{red}(s(j)))+b_{\mathrm h}(i,\operatorname{red}(s(j)))\bigr)
 &&\bigl(\because\ \mathbb Z/2\mathbb Z\text{ では自己和は零}\bigr)\\
-&=\bigl(H_i(s(j))+b_{\mathrm h}(i,\pi(s(j)))\bigr)+b_{\mathrm h}(i,\pi(s(j)))
+&=\bigl(H_i(s(j))+b_{\mathrm h}(i,\operatorname{red}(s(j)))\bigr)+b_{\mathrm h}(i,\operatorname{red}(s(j)))
 &&\bigl(\because\ \text{加法の結合則}\bigr)\\
-&=H_i(s(j)+1)+b_{\mathrm h}(i,\pi(s(j)))
+&=H_i(s(j)+1)+b_{\mathrm h}(i,\operatorname{red}(s(j)))
 &&\bigl(\because\ \text{有限和の末尾の一項を分離}\bigr)\\
-&=H_i(L)+b_{\mathrm h}(i,\pi(s(j)))
+&=H_i(L)+b_{\mathrm h}(i,\operatorname{red}(s(j)))
 &&\bigl(\because\ s(j)+1=L\bigr)\\
-&=0+b_{\mathrm h}(i,\pi(s(j)))
+&=0+b_{\mathrm h}(i,\operatorname{red}(s(j)))
 &&\bigl(\because\ H_i(L)=0\bigr)\\
-&=b_{\mathrm h}(i,\pi(s(j)))
+&=b_{\mathrm h}(i,\operatorname{red}(s(j)))
 &&\bigl(\because\ \text{零の加法}\bigr).
 \end{aligned}`),
                         paragraph(["周期境界での道和差は、"]),
@@ -67950,10 +67950,10 @@ t(i,j+\bar1)+t(i,j)
 &&\bigl(\because\ \mathbb Z/2\mathbb Z\text{ では自己和は零}\bigr)\\
 &=H_i(s(j))
 &&\bigl(\because\ \text{零の加法}\bigr)\\
-&=b_{\mathrm h}(i,\pi(s(j)))
+&=b_{\mathrm h}(i,\operatorname{red}(s(j)))
 &&\bigl(\because\ \text{直前の末尾の和の計算}\bigr)\\
 &=b_{\mathrm h}(i,j)
-&&\bigl(\because\ \pi(s(j))=j,\ \blkref{def_residue_maps}\bigr).
+&&\bigl(\because\ \operatorname{red}(s(j))=j,\ \blkref{def_residue_maps}\bigr).
 \end{aligned}`),
                         paragraph(["縦向き辺のうち ", math(String.raw`s(i)<L-1`), " の場合を示す。横辺で示した代表の増分を同じ代表写像の座標 ", math(String.raw`i`), " に適用すると、"]),
                         displayMath(String.raw`\begin{aligned}
@@ -67962,28 +67962,28 @@ s(i+\bar1)
 &&\bigl(\because\ \text{非境界での代表の増分の直前の計算}\bigr).
 \end{aligned}`),
                         paragraph(["となる。列零の道和を ", math(String.raw`V:\mathbb N\to\mathbb Z/2\mathbb Z`), "、行 ", math(String.raw`i`), " の縦辺の列を ", math(String.raw`f:\mathbb N\to\mathbb Z/2\mathbb Z`), " と書き、"]),
-                        displayMath(String.raw`V(n):=\sum_{r=0}^{n-1}b_{\mathrm v}(\pi(r),0),\qquad f(c):=b_{\mathrm v}(i,\pi(c))\qquad(n,c\in\mathbb N)`),
+                        displayMath(String.raw`V(n):=\sum_{r=0}^{n-1}b_{\mathrm v}(\operatorname{red}(r),0),\qquad f(c):=b_{\mathrm v}(i,\operatorname{red}(c))\qquad(n,c\in\mathbb N)`),
                         paragraph(["と定める。任意の ", math(String.raw`c\in\mathbb N`), " に対し、先に示した格子面の横辺一項の表示を使うと、"]),
                         displayMath(String.raw`\begin{aligned}
-b_{\mathrm h}(i+\bar1,\pi(c))+b_{\mathrm h}(i,\pi(c))
-&=((b_{\mathrm v}(i,\pi(c))+b_{\mathrm h}(i,\pi(c)))+b_{\mathrm v}(i,\pi(c)+\bar1))+b_{\mathrm h}(i,\pi(c))
+b_{\mathrm h}(i+\bar1,\operatorname{red}(c))+b_{\mathrm h}(i,\operatorname{red}(c))
+&=((b_{\mathrm v}(i,\operatorname{red}(c))+b_{\mathrm h}(i,\operatorname{red}(c)))+b_{\mathrm v}(i,\operatorname{red}(c)+\bar1))+b_{\mathrm h}(i,\operatorname{red}(c))
 &&\bigl(\because\ \text{先に示した格子面の横辺一項の表示}\bigr)\\
-&=(b_{\mathrm v}(i,\pi(c))+b_{\mathrm h}(i,\pi(c)))+(b_{\mathrm v}(i,\pi(c)+\bar1)+b_{\mathrm h}(i,\pi(c)))
+&=(b_{\mathrm v}(i,\operatorname{red}(c))+b_{\mathrm h}(i,\operatorname{red}(c)))+(b_{\mathrm v}(i,\operatorname{red}(c)+\bar1)+b_{\mathrm h}(i,\operatorname{red}(c)))
 &&\bigl(\because\ \text{加法の結合則}\bigr)\\
-&=(b_{\mathrm v}(i,\pi(c))+b_{\mathrm h}(i,\pi(c)))+(b_{\mathrm h}(i,\pi(c))+b_{\mathrm v}(i,\pi(c)+\bar1))
+&=(b_{\mathrm v}(i,\operatorname{red}(c))+b_{\mathrm h}(i,\operatorname{red}(c)))+(b_{\mathrm h}(i,\operatorname{red}(c))+b_{\mathrm v}(i,\operatorname{red}(c)+\bar1))
 &&\bigl(\because\ \text{加法の交換則}\bigr)\\
-&=((b_{\mathrm v}(i,\pi(c))+b_{\mathrm h}(i,\pi(c)))+b_{\mathrm h}(i,\pi(c)))+b_{\mathrm v}(i,\pi(c)+\bar1)
+&=((b_{\mathrm v}(i,\operatorname{red}(c))+b_{\mathrm h}(i,\operatorname{red}(c)))+b_{\mathrm h}(i,\operatorname{red}(c)))+b_{\mathrm v}(i,\operatorname{red}(c)+\bar1)
 &&\bigl(\because\ \text{加法の結合則}\bigr)\\
-&=(b_{\mathrm v}(i,\pi(c))+(b_{\mathrm h}(i,\pi(c))+b_{\mathrm h}(i,\pi(c))))+b_{\mathrm v}(i,\pi(c)+\bar1)
+&=(b_{\mathrm v}(i,\operatorname{red}(c))+(b_{\mathrm h}(i,\operatorname{red}(c))+b_{\mathrm h}(i,\operatorname{red}(c))))+b_{\mathrm v}(i,\operatorname{red}(c)+\bar1)
 &&\bigl(\because\ \text{加法の結合則}\bigr)\\
-&=(b_{\mathrm v}(i,\pi(c))+0)+b_{\mathrm v}(i,\pi(c)+\bar1)
+&=(b_{\mathrm v}(i,\operatorname{red}(c))+0)+b_{\mathrm v}(i,\operatorname{red}(c)+\bar1)
 &&\bigl(\because\ \mathbb Z/2\mathbb Z\text{ では自己和は零}\bigr)\\
-&=b_{\mathrm v}(i,\pi(c))+b_{\mathrm v}(i,\pi(c)+\bar1)
+&=b_{\mathrm v}(i,\operatorname{red}(c))+b_{\mathrm v}(i,\operatorname{red}(c)+\bar1)
 &&\bigl(\because\ \text{零の加法}\bigr)\\
-&=b_{\mathrm v}(i,\pi(c)+\bar1)+b_{\mathrm v}(i,\pi(c))
+&=b_{\mathrm v}(i,\operatorname{red}(c)+\bar1)+b_{\mathrm v}(i,\operatorname{red}(c))
 &&\bigl(\because\ \text{加法の交換則}\bigr)\\
-&=b_{\mathrm v}(i,\pi(c+1))+b_{\mathrm v}(i,\pi(c))
-&&\bigl(\because\ \pi(c+1)=\pi(c)+\bar1,\ \blkref{def_residue_maps}\bigr)\\
+&=b_{\mathrm v}(i,\operatorname{red}(c+1))+b_{\mathrm v}(i,\operatorname{red}(c))
+&&\bigl(\because\ \operatorname{red}(c+1)=\operatorname{red}(c)+\bar1,\ \blkref{def_residue_maps}\bigr)\\
 &=f(c+1)+f(c)
 &&\bigl(\because\ f\text{ の定義}\bigr).
 \end{aligned}`),
@@ -68024,10 +68024,10 @@ t(i+\bar1,j)+t(i,j)
 &&\bigl(\because\ t,V,H_i\text{ の定義}\bigr)\\
 &=(V(s(i)+1)+H_{i+\bar1}(s(j)))+(V(s(i))+H_i(s(j)))
 &&\bigl(\because\ s(i+\bar1)=s(i)+1\bigr)\\
-&=((V(s(i))+b_{\mathrm v}(\pi(s(i)),0))+H_{i+\bar1}(s(j)))+(V(s(i))+H_i(s(j)))
+&=((V(s(i))+b_{\mathrm v}(\operatorname{red}(s(i)),0))+H_{i+\bar1}(s(j)))+(V(s(i))+H_i(s(j)))
 &&\bigl(\because\ V\text{ の有限和の末尾の一項の分離}\bigr)\\
 &=((V(s(i))+b_{\mathrm v}(i,0))+H_{i+\bar1}(s(j)))+(V(s(i))+H_i(s(j)))
-&&\bigl(\because\ \pi(s(i))=i,\ \blkref{def_residue_maps}\bigr)\\
+&&\bigl(\because\ \operatorname{red}(s(i))=i,\ \blkref{def_residue_maps}\bigr)\\
 &=(V(s(i))+(b_{\mathrm v}(i,0)+H_{i+\bar1}(s(j))))+(V(s(i))+H_i(s(j)))
 &&\bigl(\because\ \text{加法の結合則}\bigr)\\
 &=V(s(i))+((b_{\mathrm v}(i,0)+H_{i+\bar1}(s(j)))+(V(s(i))+H_i(s(j))))
@@ -68046,16 +68046,16 @@ t(i+\bar1,j)+t(i,j)
 &&\bigl(\because\ \text{零の加法}\bigr)\\
 &=b_{\mathrm v}(i,0)+(H_{i+\bar1}(s(j))+H_i(s(j)))
 &&\bigl(\because\ \text{加法の結合則}\bigr)\\
-&=b_{\mathrm v}(i,0)+\sum_{c=0}^{s(j)-1}\bigl(b_{\mathrm h}(i+\bar1,\pi(c))+b_{\mathrm h}(i,\pi(c))\bigr)
+&=b_{\mathrm v}(i,0)+\sum_{c=0}^{s(j)-1}\bigl(b_{\mathrm h}(i+\bar1,\operatorname{red}(c))+b_{\mathrm h}(i,\operatorname{red}(c))\bigr)
 &&\bigl(\because\ \text{有限和の加法}\bigr)\\
 &=b_{\mathrm v}(i,0)+\sum_{c=0}^{s(j)-1}(f(c+1)+f(c))
 &&\bigl(\because\ \text{直前の横辺二項の式を各項へ代入}\bigr)\\
 &=b_{\mathrm v}(i,0)+(f(s(j))+f(0))
 &&\bigl(\because\ \text{直前の帰納法による望遠鏡和}\bigr)\\
 &=b_{\mathrm v}(i,0)+(b_{\mathrm v}(i,j)+f(0))
-&&\bigl(\because\ \pi(s(j))=j,\ \blkref{def_residue_maps}\bigr)\\
+&&\bigl(\because\ \operatorname{red}(s(j))=j,\ \blkref{def_residue_maps}\bigr)\\
 &=b_{\mathrm v}(i,0)+(b_{\mathrm v}(i,j)+b_{\mathrm v}(i,0))
-&&\bigl(\because\ \pi(0)=0,\ \blkref{def_residue_maps}\bigr)\\
+&&\bigl(\because\ \operatorname{red}(0)=0,\ \blkref{def_residue_maps}\bigr)\\
 &=b_{\mathrm v}(i,0)+(b_{\mathrm v}(i,0)+b_{\mathrm v}(i,j))
 &&\bigl(\because\ \text{加法の交換則}\bigr)\\
 &=(b_{\mathrm v}(i,0)+b_{\mathrm v}(i,0))+b_{\mathrm v}(i,j)
@@ -68077,15 +68077,15 @@ s(i+\bar1)
 \end{aligned}`),
                         paragraph([
                           "上で定めた ", math(String.raw`V,H_i,f`), " を同じく用いる。射影 ",
-                          math(String.raw`\pi`), " の ", math(String.raw`\{0,\ldots,L-1\}`),
+                          math(String.raw`\operatorname{red}`), " の ", math(String.raw`\{0,\ldots,L-1\}`),
                           " への制限による再添字付けで、列零の周期和は",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 V(L)
-&=\sum_{r=0}^{L-1}b_{\mathrm v}(\pi(r),0)
+&=\sum_{r=0}^{L-1}b_{\mathrm v}(\operatorname{red}(r),0)
 &&\bigl(\because\ V\text{ の定義}\bigr)\\
 &=\sum_{k\in\mathbb Z/L\mathbb Z}b_{\mathrm v}(k,0)
-&&\bigl(\because\ \pi\text{ の制限による再添字付け},\ \blkref{def_residue_maps}\bigr)\\
+&&\bigl(\because\ \operatorname{red}\text{ の制限による再添字付け},\ \blkref{def_residue_maps}\bigr)\\
 &=0
 &&\bigl(\because\ \text{先に示した全列の周期和零}\bigr).
 \end{aligned}`),
@@ -68094,20 +68094,20 @@ V(L)
 V(s(i))
 &=V(s(i))+0
 &&\bigl(\because\ \text{零の加法}\bigr)\\
-&=V(s(i))+\bigl(b_{\mathrm v}(\pi(s(i)),0)+b_{\mathrm v}(\pi(s(i)),0)\bigr)
+&=V(s(i))+\bigl(b_{\mathrm v}(\operatorname{red}(s(i)),0)+b_{\mathrm v}(\operatorname{red}(s(i)),0)\bigr)
 &&\bigl(\because\ \mathbb Z/2\mathbb Z\text{ では自己和は零}\bigr)\\
-&=\bigl(V(s(i))+b_{\mathrm v}(\pi(s(i)),0)\bigr)+b_{\mathrm v}(\pi(s(i)),0)
+&=\bigl(V(s(i))+b_{\mathrm v}(\operatorname{red}(s(i)),0)\bigr)+b_{\mathrm v}(\operatorname{red}(s(i)),0)
 &&\bigl(\because\ \text{加法の結合則}\bigr)\\
-&=V(s(i)+1)+b_{\mathrm v}(\pi(s(i)),0)
+&=V(s(i)+1)+b_{\mathrm v}(\operatorname{red}(s(i)),0)
 &&\bigl(\because\ \text{有限和の末尾の一項の分離}\bigr)\\
-&=V(L)+b_{\mathrm v}(\pi(s(i)),0)
+&=V(L)+b_{\mathrm v}(\operatorname{red}(s(i)),0)
 &&\bigl(\because\ s(i)+1=L\bigr)\\
-&=0+b_{\mathrm v}(\pi(s(i)),0)
+&=0+b_{\mathrm v}(\operatorname{red}(s(i)),0)
 &&\bigl(\because\ V(L)=0\bigr)\\
-&=b_{\mathrm v}(\pi(s(i)),0)
+&=b_{\mathrm v}(\operatorname{red}(s(i)),0)
 &&\bigl(\because\ \text{零の加法}\bigr)\\
 &=b_{\mathrm v}(i,0)
-&&\bigl(\because\ \pi(s(i))=i,\ \blkref{def_residue_maps}\bigr).
+&&\bigl(\because\ \operatorname{red}(s(i))=i,\ \blkref{def_residue_maps}\bigr).
 \end{aligned}`),
                         paragraph([
                           "格子面の横辺二項の式と望遠鏡和の帰納法は ", math(String.raw`s(i)<L-1`),
@@ -68131,16 +68131,16 @@ t(i+\bar1,j)+t(i,j)
 &&\bigl(\because\ \text{加法の交換則}\bigr)\\
 &=b_{\mathrm v}(i,0)+(H_{i+\bar1}(s(j))+H_i(s(j)))
 &&\bigl(\because\ \text{加法の結合則}\bigr)\\
-&=b_{\mathrm v}(i,0)+\sum_{c=0}^{s(j)-1}\bigl(b_{\mathrm h}(i+\bar1,\pi(c))+b_{\mathrm h}(i,\pi(c))\bigr)
+&=b_{\mathrm v}(i,0)+\sum_{c=0}^{s(j)-1}\bigl(b_{\mathrm h}(i+\bar1,\operatorname{red}(c))+b_{\mathrm h}(i,\operatorname{red}(c))\bigr)
 &&\bigl(\because\ \text{有限和の加法}\bigr)\\
 &=b_{\mathrm v}(i,0)+\sum_{c=0}^{s(j)-1}(f(c+1)+f(c))
 &&\bigl(\because\ \text{先に示した横辺二項の式を各項へ代入}\bigr)\\
 &=b_{\mathrm v}(i,0)+(f(s(j))+f(0))
 &&\bigl(\because\ \text{先に示した帰納法による望遠鏡和}\bigr)\\
 &=b_{\mathrm v}(i,0)+(b_{\mathrm v}(i,j)+f(0))
-&&\bigl(\because\ \pi(s(j))=j,\ \blkref{def_residue_maps}\bigr)\\
+&&\bigl(\because\ \operatorname{red}(s(j))=j,\ \blkref{def_residue_maps}\bigr)\\
 &=b_{\mathrm v}(i,0)+(b_{\mathrm v}(i,j)+b_{\mathrm v}(i,0))
-&&\bigl(\because\ \pi(0)=0,\ \blkref{def_residue_maps}\bigr)\\
+&&\bigl(\because\ \operatorname{red}(0)=0,\ \blkref{def_residue_maps}\bigr)\\
 &=b_{\mathrm v}(i,0)+(b_{\mathrm v}(i,0)+b_{\mathrm v}(i,j))
 &&\bigl(\because\ \text{加法の交換則}\bigr)\\
 &=(b_{\mathrm v}(i,0)+b_{\mathrm v}(i,0))+b_{\mathrm v}(i,j)
@@ -68158,7 +68158,7 @@ t(i+\bar1,j)+t(i,j)
 t(\partial_0(e))+t(\partial_1(e))
 &=t(\partial_1(e))+t(\partial_0(e))
 &&\bigl(\because\ \text{加法の交換則}\bigr)\\
-&=\pi_2\bigl(\boldsymbol1_B(e)\bigr)
+&=\operatorname{red}_2\bigl(\boldsymbol1_B(e)\bigr)
 &&\bigl(\because\ \blkref{def_boundary_maps},\ \text{直前の横辺差・縦辺差}\bigr).
 \end{aligned}`),
                         paragraph(["所属の同値を一行ずつ書くと、"]),
@@ -68170,10 +68170,10 @@ e\in\mathcal B_L(\sigma_A)
 &&\bigl(\because\ \sigma_A\text{ の定義}\bigr)\\
 &\Longleftrightarrow t(\partial_0(e))+t(\partial_1(e))=1
 &&\bigl(\because\ \mathbb Z/2\mathbb Z\text{ の二元の四通りを代入}\bigr)\\
-&\Longleftrightarrow\pi_2\bigl(\boldsymbol1_B(e)\bigr)=1
+&\Longleftrightarrow\operatorname{red}_2\bigl(\boldsymbol1_B(e)\bigr)=1
 &&\bigl(\because\ \text{直前の端点道和の等式}\bigr)\\
 &\Longleftrightarrow e\in B
-&&\bigl(\because\ \boldsymbol1_B(e)\in\{0,1\},\ \pi_2(0)=0\ne1=\pi_2(1)\bigr).
+&&\bigl(\because\ \boldsymbol1_B(e)\in\{0,1\},\ \operatorname{red}_2(0)=0\ne1=\operatorname{red}_2(1)\bigr).
 \end{aligned}`),
                         paragraph(["すべての辺について所属が一致するので、", math(String.raw`\mathcal B_L(\sigma_A)=B`), " である。ゆえに、"]),
                         displayMath(String.raw`\begin{aligned}
@@ -74602,15 +74602,15 @@ Z^{\mathrm{op}}_{L,L}(q)
                           " の整数 ",
                           math(String.raw`p`),
                           " について ",
-                          math(String.raw`s(\pi(p))=p`),
+                          math(String.raw`s(\operatorname{red}(p))=p`),
                           " であり（除法の原理の一意性）、任意の ",
                           math(String.raw`y\in\mathbb{Z}/L\mathbb{Z}`),
                           " について ",
-                          math(String.raw`\pi(s(y))=y`),
+                          math(String.raw`\operatorname{red}(s(y))=y`),
                           " なので（",
                           ref("def_residue_maps"),
                           "）、",
-                          math(String.raw`(p,p')\mapsto(\pi(p),\pi(p'))`),
+                          math(String.raw`(p,p')\mapsto(\operatorname{red}(p),\operatorname{red}(p'))`),
                           " が ",
                           math(String.raw`v_L`),
                           " の逆写像である。ゆえに ",
@@ -81852,13 +81852,13 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                               math(String.raw`\mathbb Z/4\mathbb Z`),
                               "（", ref("def_oriented_edge_direction"), "）を結ぶ自然な射影",
                             ]),
-                            displayMath(String.raw`\pi_4:\mathbb Z\to\mathbb Z/4\mathbb Z,\qquad
-\pi_4(n):=n+4\mathbb Z`),
+                            displayMath(String.raw`\operatorname{red}_4:\mathbb Z\to\mathbb Z/4\mathbb Z,\qquad
+\operatorname{red}_4(n):=n+4\mathbb Z`),
                             paragraph([
                               "を定める。剰余類の加法の定義により、すべての ",
                               math(String.raw`a,b\in\mathbb Z`), " について ",
-                              math(String.raw`\pi_4(a+b)=\pi_4(a)+\pi_4(b)`),
-                              " が成り立つ（以後これを ", math(String.raw`\pi_4`),
+                              math(String.raw`\operatorname{red}_4(a+b)=\operatorname{red}_4(a)+\operatorname{red}_4(b)`),
+                              " が成り立つ（以後これを ", math(String.raw`\operatorname{red}_4`),
                               " の加法性と呼ぶ）。以後、この写像以外の経路で ",
                               math(String.raw`\mathbb Z`), " と ",
                               math(String.raw`\mathbb Z/4\mathbb Z`),
@@ -81888,7 +81888,7 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                               math(String.raw`\mathbb Z/4\mathbb Z`), " の等式",
                             ]),
                             displayMath(String.raw`\operatorname{dir}(\vec f)
-=\operatorname{dir}(\vec e)+\pi_4(\tau(\vec e,\vec f))`),
+=\operatorname{dir}(\vec e)+\operatorname{red}_4(\tau(\vec e,\vec f))`),
                             paragraph([
                               "が成り立つ（", ref("def_oriented_edge_direction"), "、",
                               ref("def_step_turning"), "、",
@@ -81938,9 +81938,9 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
 &&\bigl(\because\ \blkref{def_step_turning}\text{ の直進の場合の条件}\bigr)\\
 &=\operatorname{dir}(\vec e)+0
 &&\bigl(\because\ \mathbb Z/4\mathbb Z\text{ の零元の加法}\bigr)\\
-&=\operatorname{dir}(\vec e)+\pi_4(0)
-&&\bigl(\because\ \pi_4(0)=0+4\mathbb Z\text{ は零元}\blkref{def_direction_residue_projection}\bigr)\\
-&=\operatorname{dir}(\vec e)+\pi_4(\tau(\vec e,\vec f))
+&=\operatorname{dir}(\vec e)+\operatorname{red}_4(0)
+&&\bigl(\because\ \operatorname{red}_4(0)=0+4\mathbb Z\text{ は零元}\blkref{def_direction_residue_projection}\bigr)\\
+&=\operatorname{dir}(\vec e)+\operatorname{red}_4(\tau(\vec e,\vec f))
 &&\bigl(\because\ \text{直進の場合 }\tau(\vec e,\vec f)=0\blkref{def_step_turning}\bigr)
 \end{aligned}`),
                             paragraph([
@@ -81952,9 +81952,9 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
 \operatorname{dir}(\vec f)
 &=\operatorname{dir}(\vec e)+1
 &&\bigl(\because\ \blkref{def_step_turning}\text{ の左回転の場合の条件}\bigr)\\
-&=\operatorname{dir}(\vec e)+\pi_4(1)
-&&\bigl(\because\ \pi_4(1)=1+4\mathbb Z\text{ は剰余類 }1\blkref{def_direction_residue_projection}\bigr)\\
-&=\operatorname{dir}(\vec e)+\pi_4(\tau(\vec e,\vec f))
+&=\operatorname{dir}(\vec e)+\operatorname{red}_4(1)
+&&\bigl(\because\ \operatorname{red}_4(1)=1+4\mathbb Z\text{ は剰余類 }1\blkref{def_direction_residue_projection}\bigr)\\
+&=\operatorname{dir}(\vec e)+\operatorname{red}_4(\tau(\vec e,\vec f))
 &&\bigl(\because\ \text{左回転の場合 }\tau(\vec e,\vec f)=1\blkref{def_step_turning}\bigr)
 \end{aligned}`),
                             paragraph([
@@ -81966,11 +81966,11 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
 \operatorname{dir}(\vec f)
 &=\operatorname{dir}(\vec e)-1
 &&\bigl(\because\ \blkref{def_step_turning}\text{ の右回転の場合の条件}\bigr)\\
-&=\operatorname{dir}(\vec e)+(-\pi_4(1))
-&&\bigl(\because\ \mathbb Z/4\mathbb Z\text{ の減法の定義と }\pi_4(1)=1+4\mathbb Z\bigr)\\
-&=\operatorname{dir}(\vec e)+\pi_4(-1)
-&&\bigl(\because\ \pi_4(-1)+\pi_4(1)=\pi_4(0)=0\text{、}\pi_4\text{ の加法性、}\blkref{def_direction_residue_projection}\bigr)\\
-&=\operatorname{dir}(\vec e)+\pi_4(\tau(\vec e,\vec f))
+&=\operatorname{dir}(\vec e)+(-\operatorname{red}_4(1))
+&&\bigl(\because\ \mathbb Z/4\mathbb Z\text{ の減法の定義と }\operatorname{red}_4(1)=1+4\mathbb Z\bigr)\\
+&=\operatorname{dir}(\vec e)+\operatorname{red}_4(-1)
+&&\bigl(\because\ \operatorname{red}_4(-1)+\operatorname{red}_4(1)=\operatorname{red}_4(0)=0\text{、}\operatorname{red}_4\text{ の加法性、}\blkref{def_direction_residue_projection}\bigr)\\
+&=\operatorname{dir}(\vec e)+\operatorname{red}_4(\tau(\vec e,\vec f))
 &&\bigl(\because\ \text{右回転の場合 }\tau(\vec e,\vec f)=-1\blkref{def_step_turning}\bigr)
 \end{aligned}`),
                             paragraph([
@@ -82002,7 +82002,7 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                               math(String.raw`\mathbb Z/4\mathbb Z`), " の等式",
                             ]),
                             displayMath(String.raw`\operatorname{dir}(\vec e_m)
-=\operatorname{dir}(\vec e_1)+\pi_4(t(\gamma))`),
+=\operatorname{dir}(\vec e_1)+\operatorname{red}_4(t(\gamma))`),
                             paragraph([
                               "が成り立つ。指数の中は総回転数 ",
                               math(String.raw`t(\gamma)\in\mathbb Z`),
@@ -82018,9 +82018,9 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
 \operatorname{dir}(\vec e_1)
 &=\operatorname{dir}(\vec e_1)+0
 &&\bigl(\because\ \mathbb Z/4\mathbb Z\text{ の零元の加法}\bigr)\\
-&=\operatorname{dir}(\vec e_1)+\pi_4(0)
-&&\bigl(\because\ \pi_4(0)=0+4\mathbb Z\text{ は零元}\ \blkref{def_direction_residue_projection}\bigr)\\
-&=\operatorname{dir}(\vec e_1)+\pi_4(t(\gamma))
+&=\operatorname{dir}(\vec e_1)+\operatorname{red}_4(0)
+&&\bigl(\because\ \operatorname{red}_4(0)=0+4\mathbb Z\text{ は零元}\ \blkref{def_direction_residue_projection}\bigr)\\
+&=\operatorname{dir}(\vec e_1)+\operatorname{red}_4(t(\gamma))
 &&\bigl(\because\ \blkref{def_total_turning}\text{ の空和の約束}\bigr)
 \end{aligned}`),
                             paragraph([
@@ -82033,13 +82033,13 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                             ]),
                             displayMath(String.raw`\begin{aligned}
 \operatorname{dir}(\vec e_m)
-&=\operatorname{dir}(\vec e_{m-1})+\pi_4(\tau(\vec e_{m-1},\vec e_m))
+&=\operatorname{dir}(\vec e_{m-1})+\operatorname{red}_4(\tau(\vec e_{m-1},\vec e_m))
 &&\bigl(\because\ \blkref{claim_step_advances_direction}\bigr)\\
-&=\operatorname{dir}(\vec e_1)+\pi_4(t(\gamma'))+\pi_4(\tau(\vec e_{m-1},\vec e_m))
+&=\operatorname{dir}(\vec e_1)+\operatorname{red}_4(t(\gamma'))+\operatorname{red}_4(\tau(\vec e_{m-1},\vec e_m))
 &&\bigl(\because\ \text{帰納法の仮定}\bigr)\\
-&=\operatorname{dir}(\vec e_1)+\pi_4(t(\gamma')+\tau(\vec e_{m-1},\vec e_m))
-&&\bigl(\because\ \pi_4\text{ の加法性}\ \blkref{def_direction_residue_projection}\bigr)\\
-&=\operatorname{dir}(\vec e_1)+\pi_4(t(\gamma))
+&=\operatorname{dir}(\vec e_1)+\operatorname{red}_4(t(\gamma')+\tau(\vec e_{m-1},\vec e_m))
+&&\bigl(\because\ \operatorname{red}_4\text{ の加法性}\ \blkref{def_direction_residue_projection}\bigr)\\
+&=\operatorname{dir}(\vec e_1)+\operatorname{red}_4(t(\gamma))
 &&\bigl(\because\ \blkref{def_total_turning}\text{ の有限和から末尾の項を分離}\bigr)
 \end{aligned}`),
                             paragraph([
@@ -82073,7 +82073,7 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                           "（", ref("def_closed_nonbacktracking_walk"), "）について、",
                           math(String.raw`\mathbb Z/4\mathbb Z`), " の等式",
                         ]),
-                        displayMath(String.raw`\pi_4(t_{\circ}(\gamma))=0`),
+                        displayMath(String.raw`\operatorname{red}_4(t_{\circ}(\gamma))=0`),
                         paragraph([
                           "が成り立つ。すなわち、射影の定義（",
                           ref("def_direction_residue_projection"),
@@ -82091,18 +82091,18 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \operatorname{dir}(\vec e_1)
-&=\operatorname{dir}(\vec e_m)+\pi_4(\tau(\vec e_m,\vec e_1))
+&=\operatorname{dir}(\vec e_m)+\operatorname{red}_4(\tau(\vec e_m,\vec e_1))
 &&\bigl(\because\ \blkref{claim_step_advances_direction}\bigr)\\
-&=\operatorname{dir}(\vec e_1)+\pi_4(t(\gamma))+\pi_4(\tau(\vec e_m,\vec e_1))
+&=\operatorname{dir}(\vec e_1)+\operatorname{red}_4(t(\gamma))+\operatorname{red}_4(\tau(\vec e_m,\vec e_1))
 &&\bigl(\because\ \blkref{claim_walk_direction_difference}\bigr)\\
-&=\operatorname{dir}(\vec e_1)+\pi_4(t(\gamma)+\tau(\vec e_m,\vec e_1))
-&&\bigl(\because\ \pi_4\text{ の加法性、}\blkref{def_direction_residue_projection}\bigr)\\
-&=\operatorname{dir}(\vec e_1)+\pi_4(t_{\circ}(\gamma))
+&=\operatorname{dir}(\vec e_1)+\operatorname{red}_4(t(\gamma)+\tau(\vec e_m,\vec e_1))
+&&\bigl(\because\ \operatorname{red}_4\text{ の加法性、}\blkref{def_direction_residue_projection}\bigr)\\
+&=\operatorname{dir}(\vec e_1)+\operatorname{red}_4(t_{\circ}(\gamma))
 &&\bigl(\because\ \blkref{def_cyclic_total_turning}\bigr)
 \end{aligned}`),
                         displayMath(String.raw`\begin{aligned}
 0
-&=\pi_4(t_{\circ}(\gamma))
+&=\operatorname{red}_4(t_{\circ}(\gamma))
 &&\bigl(\because\ \mathbb Z/4\mathbb Z\text{ の加法群で両辺から }\operatorname{dir}(\vec e_1)\text{ を引く}\bigr)\\
 &=t_{\circ}(\gamma)+4\mathbb Z
 &&\bigl(\because\ \blkref{def_direction_residue_projection}\bigr)
@@ -82269,16 +82269,16 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \operatorname{dir}(\vec f)+\operatorname{dir}(\vec f')
-&=\bigl(\operatorname{dir}(\vec e)+\pi_4(\tau(\vec e,\vec f))\bigr)
-  +\bigl(\operatorname{dir}(\vec e')+\pi_4(\tau(\vec e',\vec f'))\bigr)
+&=\bigl(\operatorname{dir}(\vec e)+\operatorname{red}_4(\tau(\vec e,\vec f))\bigr)
+  +\bigl(\operatorname{dir}(\vec e')+\operatorname{red}_4(\tau(\vec e',\vec f'))\bigr)
 &&\bigl(\because\ \blkref{claim_step_advances_direction}\text{ を二つの接続へ同時適用}\bigr)\\
 &=\bigl(\operatorname{dir}(\vec e)+\operatorname{dir}(\vec e')\bigr)
-  +\bigl(\pi_4(\tau(\vec e,\vec f))+\pi_4(\tau(\vec e',\vec f'))\bigr)
+  +\bigl(\operatorname{red}_4(\tau(\vec e,\vec f))+\operatorname{red}_4(\tau(\vec e',\vec f'))\bigr)
 &&\bigl(\because\ \mathbb Z/4\mathbb Z\text{ の加法の可換性と結合性}\bigr)\\
 &=\bigl(\operatorname{dir}(\vec e)+\operatorname{dir}(\vec e')\bigr)
-  +\pi_4\bigl(\tau(\vec e,\vec f)+\tau(\vec e',\vec f')\bigr)
-&&\bigl(\because\ \pi_4\text{ の加法性（}\blkref{def_direction_residue_projection}\text{）}\bigr)\\
-&=\bigl(\operatorname{dir}(\vec e)+\operatorname{dir}(\vec e')\bigr)+\pi_4(S_1)
+  +\operatorname{red}_4\bigl(\tau(\vec e,\vec f)+\tau(\vec e',\vec f')\bigr)
+&&\bigl(\because\ \operatorname{red}_4\text{ の加法性（}\blkref{def_direction_residue_projection}\text{）}\bigr)\\
+&=\bigl(\operatorname{dir}(\vec e)+\operatorname{dir}(\vec e')\bigr)+\operatorname{red}_4(S_1)
 &&\bigl(\because\ S_1\text{ の置き方}\bigr)
 \end{aligned}`),
                         paragraph([
@@ -82288,24 +82288,24 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \operatorname{dir}(\vec f)+\operatorname{dir}(\vec f')
-&=\bigl(\operatorname{dir}(\vec e')+\pi_4(\tau(\vec e',\vec f))\bigr)
-  +\bigl(\operatorname{dir}(\vec e)+\pi_4(\tau(\vec e,\vec f'))\bigr)
+&=\bigl(\operatorname{dir}(\vec e')+\operatorname{red}_4(\tau(\vec e',\vec f))\bigr)
+  +\bigl(\operatorname{dir}(\vec e)+\operatorname{red}_4(\tau(\vec e,\vec f'))\bigr)
 &&\bigl(\because\ \blkref{claim_step_advances_direction}\text{ を二つの接続へ同時適用}\bigr)\\
 &=\bigl(\operatorname{dir}(\vec e)+\operatorname{dir}(\vec e')\bigr)
-  +\bigl(\pi_4(\tau(\vec e,\vec f'))+\pi_4(\tau(\vec e',\vec f))\bigr)
+  +\bigl(\operatorname{red}_4(\tau(\vec e,\vec f'))+\operatorname{red}_4(\tau(\vec e',\vec f))\bigr)
 &&\bigl(\because\ \mathbb Z/4\mathbb Z\text{ の加法の可換性と結合性}\bigr)\\
 &=\bigl(\operatorname{dir}(\vec e)+\operatorname{dir}(\vec e')\bigr)
-  +\pi_4\bigl(\tau(\vec e,\vec f')+\tau(\vec e',\vec f)\bigr)
-&&\bigl(\because\ \pi_4\text{ の加法性（}\blkref{def_direction_residue_projection}\text{）}\bigr)\\
-&=\bigl(\operatorname{dir}(\vec e)+\operatorname{dir}(\vec e')\bigr)+\pi_4(S_2)
+  +\operatorname{red}_4\bigl(\tau(\vec e,\vec f')+\tau(\vec e',\vec f)\bigr)
+&&\bigl(\because\ \operatorname{red}_4\text{ の加法性（}\blkref{def_direction_residue_projection}\text{）}\bigr)\\
+&=\bigl(\operatorname{dir}(\vec e)+\operatorname{dir}(\vec e')\bigr)+\operatorname{red}_4(S_2)
 &&\bigl(\because\ S_2\text{ の置き方}\bigr)
 \end{aligned}`),
                         paragraph([
                           "である。二つの鎖の左辺は同じ値なので、",
                         ]),
                         displayMath(String.raw`\begin{aligned}
-\bigl(\operatorname{dir}(\vec e)+\operatorname{dir}(\vec e')\bigr)+\pi_4(S_1)
-&=\bigl(\operatorname{dir}(\vec e)+\operatorname{dir}(\vec e')\bigr)+\pi_4(S_2)
+\bigl(\operatorname{dir}(\vec e)+\operatorname{dir}(\vec e')\bigr)+\operatorname{red}_4(S_1)
+&=\bigl(\operatorname{dir}(\vec e)+\operatorname{dir}(\vec e')\bigr)+\operatorname{red}_4(S_2)
 &&\bigl(\because\ \text{直前の二つの式鎖の左辺が一致する}\bigr)
 \end{aligned}`),
                         paragraph([
@@ -82315,27 +82315,27 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                           math(String.raw`\mathbb Z/4\mathbb Z`), " は加法群）、",
                         ]),
                         displayMath(String.raw`\begin{aligned}
-\pi_4(S_1)
-&=\pi_4(S_2)
+\operatorname{red}_4(S_1)
+&=\operatorname{red}_4(S_2)
 &&\bigl(\because\ \mathbb Z/4\mathbb Z\text{ の加法群で共通の項を打ち消す}\bigr)
 \end{aligned}`),
                         paragraph(["を得る。このとき"]),
                         displayMath(String.raw`\begin{aligned}
-\pi_4(S_2)+\pi_4(D)
-&=\pi_4(S_2+D)
-&&\bigl(\because\ \pi_4\text{ の加法性（}\blkref{def_direction_residue_projection}\text{）}\bigr)\\
-&=\pi_4(S_1)
+\operatorname{red}_4(S_2)+\operatorname{red}_4(D)
+&=\operatorname{red}_4(S_2+D)
+&&\bigl(\because\ \operatorname{red}_4\text{ の加法性（}\blkref{def_direction_residue_projection}\text{）}\bigr)\\
+&=\operatorname{red}_4(S_1)
 &&\bigl(\because\ S_2+D=S_1\text{（}D\text{ の置き方と }\mathbb Z\text{ の加法）}\bigr)\\
-&=\pi_4(S_2)
-&&\bigl(\because\ \text{上で得た }\pi_4(S_1)=\pi_4(S_2)\bigr)\\
-&=\pi_4(S_2)+0
+&=\operatorname{red}_4(S_2)
+&&\bigl(\because\ \text{上で得た }\operatorname{red}_4(S_1)=\operatorname{red}_4(S_2)\bigr)\\
+&=\operatorname{red}_4(S_2)+0
 &&\bigl(\because\ \mathbb Z/4\mathbb Z\text{ の零元の加法}\bigr)
 \end{aligned}`),
                         paragraph([
-                          "となる。両辺に ", math(String.raw`\pi_4(S_2)`),
+                          "となる。両辺に ", math(String.raw`\operatorname{red}_4(S_2)`),
                           " の加法逆元を左から加えると（",
                           math(String.raw`\mathbb Z/4\mathbb Z`), " は加法群）、",
-                          math(String.raw`\pi_4(D)=0`),
+                          math(String.raw`\operatorname{red}_4(D)=0`),
                           " を得る。射影の定義（", ref("def_direction_residue_projection"),
                           "）により ", math(String.raw`D\in4\mathbb Z`),
                           " である。一方、一歩の回転数は四つとも部分集合 ",
@@ -83439,12 +83439,12 @@ c(\gamma)+1
 &&\bigl(\because\ \blkref{claim_reversal_direction_shift}\bigr)\\
 &=\operatorname{ax}(\operatorname{dir}(\vec e_{\sigma(l)}))
 &&\bigl(\because\ \text{背理法の仮定 }\vec e_{\sigma(l)}=\iota(\vec e_k)\bigr)\\
-&=\operatorname{ax}\bigl(\operatorname{dir}(\vec e_l)+\pi_4(\tau(\vec e_l,\vec e_{\sigma(l)}))\bigr)
+&=\operatorname{ax}\bigl(\operatorname{dir}(\vec e_l)+\operatorname{red}_4(\tau(\vec e_l,\vec e_{\sigma(l)}))\bigr)
 &&\bigl(\because\ \blkref{claim_step_advances_direction}\text{ と }\vec e_{\sigma(l)}\in\operatorname{Next}(\vec e_l)\bigr)\\
-&=\operatorname{ax}\bigl(\operatorname{dir}(\vec e_l)+\pi_4(0)\bigr)
+&=\operatorname{ax}\bigl(\operatorname{dir}(\vec e_l)+\operatorname{red}_4(0)\bigr)
 &&\bigl(\because\ \text{横断の直進性 }\tau(\vec e_l,\vec e_{\sigma(l)})=0\text{、}\blkref{def_transverse_crossing}\bigr)\\
 &=\operatorname{ax}(\operatorname{dir}(\vec e_l))
-&&\bigl(\because\ \blkref{def_direction_residue_projection}\text{ で }\pi_4(0)=0\bigr)
+&&\bigl(\because\ \blkref{def_direction_residue_projection}\text{ で }\operatorname{red}_4(0)=0\bigr)
 \end{aligned}`),
                         paragraph([
                           "となり、横断の軸の相違 ",
@@ -85730,7 +85730,7 @@ N_\gamma(n_{\mathrm h}(i,j))\right)\bmod2=0`),
                         " と置く（", ref("claim_closed_walk_horizontal_column_parity_invariant"), "）。",
                         ref("claim_horizontal_seam_parity_equals_column"), " より、最後の列では"]),
                       displayMath(String.raw`\begin{aligned}
-A_\gamma(\pi(L-1))
+A_\gamma(\operatorname{red}(L-1))
 &=h(\gamma)
 &&\bigl(\because\ \blkref{claim_horizontal_seam_parity_equals_column}\bigr)\\
 &=0
@@ -85738,38 +85738,38 @@ A_\gamma(\pi(L-1))
 \end{aligned}`),
                       paragraph(["列の加算は ", ref("def_residue_addition_notation"),
                         " に従う。", ref("def_residue_maps"), " より"]),
-                      displayMath(String.raw`\pi(L-1)+_{\mathbb Z/L\mathbb Z}\bar1=\pi(0)
+                      displayMath(String.raw`\operatorname{red}(L-1)+_{\mathbb Z/L\mathbb Z}\bar1=\operatorname{red}(0)
 \quad\bigl(\because\ \blkref{def_residue_maps}\text{ と }\blkref{def_residue_addition_notation}\bigr)`),
                       paragraph([ref("claim_closed_walk_horizontal_column_parity_invariant"), " より"]),
                       displayMath(String.raw`\begin{aligned}
-A_\gamma(\pi(0))
-&=A_\gamma(\pi(L-1)+_{\mathbb Z/L\mathbb Z}\bar1)
-&&\bigl(\because\ \pi(L-1)+_{\mathbb Z/L\mathbb Z}\bar1=\pi(0)\bigr)\\
-&=A_\gamma(\pi(L-1))
+A_\gamma(\operatorname{red}(0))
+&=A_\gamma(\operatorname{red}(L-1)+_{\mathbb Z/L\mathbb Z}\bar1)
+&&\bigl(\because\ \operatorname{red}(L-1)+_{\mathbb Z/L\mathbb Z}\bar1=\operatorname{red}(0)\bigr)\\
+&=A_\gamma(\operatorname{red}(L-1))
 &&\bigl(\because\ \blkref{claim_closed_walk_horizontal_column_parity_invariant}\bigr)\\
 &=0
 &&\bigl(\because\ \text{最後の列の等式}\bigr)
 \end{aligned}`),
                       paragraph(["任意の ", math(String.raw`n\in\mathbb N`),
-                        " について、", math(String.raw`A_\gamma(\pi(n))=0`),
+                        " について、", math(String.raw`A_\gamma(\operatorname{red}(n))=0`),
                         " を帰納法で示す。零は上の等式である。", ref("claim_closed_walk_horizontal_column_parity_invariant"),
-                        " により、", math(String.raw`A_\gamma(\pi(n))=0`), " ならば"]),
+                        " により、", math(String.raw`A_\gamma(\operatorname{red}(n))=0`), " ならば"]),
                       displayMath(String.raw`\begin{aligned}
-A_\gamma(\pi(n+1))
-&=A_\gamma(\pi(n)+_{\mathbb Z/L\mathbb Z}\bar1)
+A_\gamma(\operatorname{red}(n+1))
+&=A_\gamma(\operatorname{red}(n)+_{\mathbb Z/L\mathbb Z}\bar1)
 &&\bigl(\because\ \blkref{def_residue_maps}\text{ と }\blkref{def_residue_addition_notation}\bigr)\\
-&=A_\gamma(\pi(n))
+&=A_\gamma(\operatorname{red}(n))
 &&\bigl(\because\ \blkref{claim_closed_walk_horizontal_column_parity_invariant}\bigr)\\
 &=0
 &&\bigl(\because\ \text{帰納法の仮定}\bigr)
 \end{aligned}`),
                       paragraph(["任意の列 ", math(String.raw`j\in\mathbb Z/L\mathbb Z`),
                         " には代表 ", math(String.raw`s(j)\in\{0,\ldots,L-1\}`),
-                        " があり、", math(String.raw`\pi(s(j))=j`), " である（",
+                        " があり、", math(String.raw`\operatorname{red}(s(j))=j`), " である（",
                         ref("def_residue_maps"), "）。したがって"]),
                       displayMath(String.raw`\begin{aligned}
 A_\gamma(j)
-&=A_\gamma(\pi(s(j)))
+&=A_\gamma(\operatorname{red}(s(j)))
 &&\bigl(\because\ \blkref{def_residue_maps}\bigr)\\
 &=0
 &&\bigl(\because\ \text{自然数に関する帰納法の結論}\bigr)
@@ -85810,7 +85810,7 @@ N_\gamma(n_{\mathrm v}(i,j))\right)\bmod2=0`),
                         " と置く（", ref("claim_closed_walk_vertical_row_parity_invariant"), "）。",
                         ref("claim_vertical_seam_parity_equals_row"), " より、最後の行では"]),
                       displayMath(String.raw`\begin{aligned}
-B_\gamma(\pi(L-1))
+B_\gamma(\operatorname{red}(L-1))
 &=v(\gamma)
 &&\bigl(\because\ \blkref{claim_vertical_seam_parity_equals_row}\bigr)\\
 &=0
@@ -85818,38 +85818,38 @@ B_\gamma(\pi(L-1))
 \end{aligned}`),
                       paragraph(["行の加算は ", ref("def_residue_addition_notation"),
                         " に従う。", ref("def_residue_maps"), " より"]),
-                      displayMath(String.raw`\pi(L-1)+_{\mathbb Z/L\mathbb Z}\bar1=\pi(0)
+                      displayMath(String.raw`\operatorname{red}(L-1)+_{\mathbb Z/L\mathbb Z}\bar1=\operatorname{red}(0)
 \quad\bigl(\because\ \blkref{def_residue_maps}\text{ と }\blkref{def_residue_addition_notation}\bigr)`),
                       paragraph([ref("claim_closed_walk_vertical_row_parity_invariant"), " より"]),
                       displayMath(String.raw`\begin{aligned}
-B_\gamma(\pi(0))
-&=B_\gamma(\pi(L-1)+_{\mathbb Z/L\mathbb Z}\bar1)
-&&\bigl(\because\ \pi(L-1)+_{\mathbb Z/L\mathbb Z}\bar1=\pi(0)\bigr)\\
-&=B_\gamma(\pi(L-1))
+B_\gamma(\operatorname{red}(0))
+&=B_\gamma(\operatorname{red}(L-1)+_{\mathbb Z/L\mathbb Z}\bar1)
+&&\bigl(\because\ \operatorname{red}(L-1)+_{\mathbb Z/L\mathbb Z}\bar1=\operatorname{red}(0)\bigr)\\
+&=B_\gamma(\operatorname{red}(L-1))
 &&\bigl(\because\ \blkref{claim_closed_walk_vertical_row_parity_invariant}\bigr)\\
 &=0
 &&\bigl(\because\ \text{最後の行の等式}\bigr)
 \end{aligned}`),
                       paragraph(["任意の ", math(String.raw`n\in\mathbb N`),
-                        " について、", math(String.raw`B_\gamma(\pi(n))=0`),
+                        " について、", math(String.raw`B_\gamma(\operatorname{red}(n))=0`),
                         " を帰納法で示す。零は上の等式である。", ref("claim_closed_walk_vertical_row_parity_invariant"),
-                        " により、", math(String.raw`B_\gamma(\pi(n))=0`), " ならば"]),
+                        " により、", math(String.raw`B_\gamma(\operatorname{red}(n))=0`), " ならば"]),
                       displayMath(String.raw`\begin{aligned}
-B_\gamma(\pi(n+1))
-&=B_\gamma(\pi(n)+_{\mathbb Z/L\mathbb Z}\bar1)
+B_\gamma(\operatorname{red}(n+1))
+&=B_\gamma(\operatorname{red}(n)+_{\mathbb Z/L\mathbb Z}\bar1)
 &&\bigl(\because\ \blkref{def_residue_maps}\text{ と }\blkref{def_residue_addition_notation}\bigr)\\
-&=B_\gamma(\pi(n))
+&=B_\gamma(\operatorname{red}(n))
 &&\bigl(\because\ \blkref{claim_closed_walk_vertical_row_parity_invariant}\bigr)\\
 &=0
 &&\bigl(\because\ \text{帰納法の仮定}\bigr)
 \end{aligned}`),
                       paragraph(["任意の行 ", math(String.raw`i\in\mathbb Z/L\mathbb Z`),
                         " には代表 ", math(String.raw`s(i)\in\{0,\ldots,L-1\}`),
-                        " があり、", math(String.raw`\pi(s(i))=i`), " である（",
+                        " があり、", math(String.raw`\operatorname{red}(s(i))=i`), " である（",
                         ref("def_residue_maps"), "）。したがって"]),
                       displayMath(String.raw`\begin{aligned}
 B_\gamma(i)
-&=B_\gamma(\pi(s(i)))
+&=B_\gamma(\operatorname{red}(s(i)))
 &&\bigl(\because\ \blkref{def_residue_maps}\bigr)\\
 &=0
 &&\bigl(\because\ \text{自然数に関する帰納法の結論}\bigr)
@@ -86200,7 +86200,7 @@ f_\gamma(i,j+1)
                     ],
                     proof: [
                       paragraph([ref("claim_closed_walk_horizontal_column_parity_zero"),
-                        " を列 ", math(String.raw`\pi(j)\in\mathbb Z/L\mathbb Z`), " に適用する。",
+                        " を列 ", math(String.raw`\operatorname{red}(j)\in\mathbb Z/L\mathbb Z`), " に適用する。",
                         "全行和から ", math(String.raw`r=0`), " の項を分けると"]),
                       displayMath(String.raw`\begin{aligned}
 0
@@ -86245,7 +86245,7 @@ f_\gamma(i,j+1)
                     ],
                     proof: [
                       paragraph([ref("claim_closed_walk_vertical_row_parity_zero"),
-                        " を行 ", math(String.raw`\pi(i)\in\mathbb Z/L\mathbb Z`), " に適用する。",
+                        " を行 ", math(String.raw`\operatorname{red}(i)\in\mathbb Z/L\mathbb Z`), " に適用する。",
                         "全列和から ", math(String.raw`c=0`), " の項を分けると"]),
                       displayMath(String.raw`\begin{aligned}
 0
@@ -87827,15 +87827,15 @@ c_{k+1}&=c_k&&\bigl(\because\ \blkref{claim_vertex_simple_boundary_distinct_pass
                           "写像 ", math(String.raw`u:\mathbb Z/4\mathbb Z\to\mathbb Z\times\mathbb Z`),
                           " を",
                         ]),
-                        displayMath(String.raw`u(\pi_4(0)):=(0,1),\qquad
-u(\pi_4(1)):=(1,0),\qquad
-u(\pi_4(2)):=(0,-1),\qquad
-u(\pi_4(3)):=(-1,0)`),
+                        displayMath(String.raw`u(\operatorname{red}_4(0)):=(0,1),\qquad
+u(\operatorname{red}_4(1)):=(1,0),\qquad
+u(\operatorname{red}_4(2)):=(0,-1),\qquad
+u(\operatorname{red}_4(3)):=(-1,0)`),
                         paragraph([
-                          "で定める（射影 ", math(String.raw`\pi_4`), " は ",
+                          "で定める（射影 ", math(String.raw`\operatorname{red}_4`), " は ",
                           ref("def_direction_residue_projection"), "）。",
                           math(String.raw`\mathbb Z/4\mathbb Z`), " の元は ",
-                          math(String.raw`\pi_4(0),\pi_4(1),\pi_4(2),\pi_4(3)`),
+                          math(String.raw`\operatorname{red}_4(0),\operatorname{red}_4(1),\operatorname{red}_4(2),\operatorname{red}_4(3)`),
                           " で尽くされ、これらは相異なる（整数 ", math(String.raw`0,1,2,3`),
                           " の差はどれも ", math(String.raw`4`),
                           " の倍数でない）ので、", math(String.raw`u`),
@@ -87885,7 +87885,7 @@ u(\pi_4(3)):=(-1,0)`),
 &&\bigl(\because\ \blkref{def_plane_displacement}\text{ の横向きの場合}\bigr)\\
 &=(0,1)
 &&\bigl(\because\ \mathbb Z\text{ の四則}\bigr)\\
-&=u(\pi_4(0))
+&=u(\operatorname{red}_4(0))
 &&\bigl(\because\ \blkref{def_direction_unit_vector}\text{ の右の場合}\bigr)\\
 &=u\bigl(\operatorname{dir}(e,0)\bigr)
 &&\bigl(\because\ \blkref{def_oriented_edge_direction}\text{ の横向き正向きの場合}\bigr)
@@ -87900,7 +87900,7 @@ u(\pi_4(3)):=(-1,0)`),
 &&\bigl(\because\ \blkref{def_plane_displacement}\text{ の縦向きの場合}\bigr)\\
 &=(1,0)
 &&\bigl(\because\ \mathbb Z\text{ の四則}\bigr)\\
-&=u(\pi_4(1))
+&=u(\operatorname{red}_4(1))
 &&\bigl(\because\ \blkref{def_direction_unit_vector}\text{ の下の場合}\bigr)\\
 &=u\bigl(\operatorname{dir}(e,0)\bigr)
 &&\bigl(\because\ \blkref{def_oriented_edge_direction}\text{ の縦向き正向きの場合}\bigr)
@@ -87915,7 +87915,7 @@ u(\pi_4(3)):=(-1,0)`),
 &&\bigl(\because\ \blkref{def_plane_displacement}\text{ の横向きの場合}\bigr)\\
 &=(0,-1)
 &&\bigl(\because\ \mathbb Z\text{ の四則}\bigr)\\
-&=u(\pi_4(2))
+&=u(\operatorname{red}_4(2))
 &&\bigl(\because\ \blkref{def_direction_unit_vector}\text{ の左の場合}\bigr)\\
 &=u\bigl(\operatorname{dir}(e,1)\bigr)
 &&\bigl(\because\ \blkref{def_oriented_edge_direction}\text{ の横向き逆向きの場合}\bigr)
@@ -87930,7 +87930,7 @@ u(\pi_4(3)):=(-1,0)`),
 &&\bigl(\because\ \blkref{def_plane_displacement}\text{ の縦向きの場合}\bigr)\\
 &=(-1,0)
 &&\bigl(\because\ \mathbb Z\text{ の四則}\bigr)\\
-&=u(\pi_4(3))
+&=u(\operatorname{red}_4(3))
 &&\bigl(\because\ \blkref{def_direction_unit_vector}\text{ の上の場合}\bigr)\\
 &=u\bigl(\operatorname{dir}(e,1)\bigr)
 &&\bigl(\because\ \blkref{def_oriented_edge_direction}\text{ の縦向き逆向きの場合}\bigr)
@@ -87992,7 +87992,7 @@ u(\pi_4(3)):=(-1,0)`),
                       displayMath(String.raw`-u(q)=u(q+2)
 \qquad\bigl(\because\ \blkref{def_direction_unit_vector}\text{ の四方向の値を順に比較}\bigr)`),
                       paragraph([
-                        "である（", math(String.raw`q=\pi_4(0),\pi_4(1),\pi_4(2),\pi_4(3)`),
+                        "である（", math(String.raw`q=\operatorname{red}_4(0),\operatorname{red}_4(1),\operatorname{red}_4(2),\operatorname{red}_4(3)`),
                         " の順に、", math(String.raw`-(0,1)=(0,-1)`), "、",
                         math(String.raw`-(1,0)=(-1,0)`), "、",
                         math(String.raw`-(0,-1)=(0,1)`), "、",
@@ -94123,10 +94123,10 @@ cL W_{\perp}(\gamma)
                       statement: [
                         paragraph([
                           "頂点射影 ", math(String.raw`\operatorname{vt}:\mathbb Z\times\mathbb Z\to V_L`),
-                          " を、成分ごとの自然な射影 ", math(String.raw`\pi`),
+                          " を、成分ごとの自然な射影 ", math(String.raw`\operatorname{red}`),
                           "（", ref("def_residue_maps"), "）で",
                         ]),
-                        displayMath(String.raw`\operatorname{vt}(a,b):=\bigl(\pi(a),\,\pi(b)\bigr)`),
+                        displayMath(String.raw`\operatorname{vt}(a,b):=\bigl(\operatorname{red}(a),\,\operatorname{red}(b)\bigr)`),
                         paragraph([
                           "と定める（頂点集合 ", math(String.raw`V_L`), " は ", ref("def_lattice"),
                           "）。次に、", math(String.raw`n\in\mathbb N`), "、", math(String.raw`n\ge1`),
@@ -94212,7 +94212,7 @@ cL W_{\perp}(\gamma)
 &=\bigl(i,\ k+_{\mathbb{Z}/L\mathbb{Z}}\bar1\bigr)
 &&\bigl(\because\ \blkref{claim_edge_row_partition}\text{ の端点の項の横向きの場合}\bigr)\\
 &=\operatorname{vt}(W_{j+1})
-&&\bigl(\because\ W_{j+1}=W_j+(0,1)\text{ と }\pi(b+1)=\pi(b)+_{\mathbb{Z}/L\mathbb{Z}}\bar1\text{（}\blkref{def_residue_maps}\text{ の射影と剰余類の加法）}\bigr)
+&&\bigl(\because\ W_{j+1}=W_j+(0,1)\text{ と }\operatorname{red}(b+1)=\operatorname{red}(b)+_{\mathbb{Z}/L\mathbb{Z}}\bar1\text{（}\blkref{def_residue_maps}\text{ の射影と剰余類の加法）}\bigr)
 \end{aligned}`),
                       paragraph([
                         "差が ", math(String.raw`(1,0)`), " の場合は縦向きの番号 ",
@@ -94227,7 +94227,7 @@ cL W_{\perp}(\gamma)
 &=\bigl(i,\ k+_{\mathbb{Z}/L\mathbb{Z}}\bar1\bigr)
 &&\bigl(\because\ \blkref{claim_edge_row_partition}\text{ の端点の項の横向きの場合}\bigr)\\
 &=\operatorname{vt}(W_j)
-&&\bigl(\because\ W_j=W_{j+1}+(0,1)\text{ と }\pi(b+1)=\pi(b)+_{\mathbb{Z}/L\mathbb{Z}}\bar1\text{（}\blkref{def_residue_maps}\text{）}\bigr),\\
+&&\bigl(\because\ W_j=W_{j+1}+(0,1)\text{ と }\operatorname{red}(b+1)=\operatorname{red}(b)+_{\mathbb{Z}/L\mathbb{Z}}\bar1\text{（}\blkref{def_residue_maps}\text{）}\bigr),\\
 \operatorname{tgt}\bigl(p_j(W)\bigr)
 &=\partial_0\bigl(n_{\mathrm h}(i,k)\bigr)
 &&\bigl(\because\ \blkref{def_plane_unit_path_torus_projection}\text{ と }\blkref{def_oriented_edge_endpoints}\text{ の }d=1\text{ の場合}\bigr)\\
@@ -100209,48 +100209,48 @@ w_{r+1}
                       "Ising2DLambda.KacWard.projectedCycleSupportUnion_eq_complement_from_necSuf",
                     ],
                     statement: [
-                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " と ", ref("claim_tagged_matching_expansion"), " の非零項 ", math(String.raw`(D,T)`), " を取る。", ref("claim_tagged_difference_alternating_cycle"), " の交互閉路の集合を ", math(String.raw`\mathcal C(D,T)`), " とする。各閉路 ", math(String.raw`C\in\mathcal C(D,T)`), " について、", ref("claim_tagged_difference_alternating_cycle"), " の一周期の列挙を ", math(String.raw`c_C(s)\ (0\le s<n_C)`), "、偶数の周期 ", math(String.raw`n_C\in\mathbb N_{\ge1}`), " の半分を ", math(String.raw`k_C:=n_C/2\in\mathbb N_{\ge1}`), "、", ref("claim_projected_edge_cycle_nonbacktracking"), " の閉辺列を ", math(String.raw`w_{C,r}=\iota(c_C(2r))\ (0\le r<k_C)`), " と置く。このとき"]),
-                      displayMath(String.raw`P(D,T)=\bigcup_{C\in\mathcal C(D,T)}\{p(w_{C,r})\mid 0\le r<k_C\}.`),
+                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " と ", ref("claim_tagged_matching_expansion"), " の非零項 ", math(String.raw`(D,T)`), " を取る。", ref("claim_tagged_difference_alternating_cycle"), " の交互閉路の集合を ", math(String.raw`\mathcal C(D,T)`), " とする。各閉路 ", math(String.raw`Y\in\mathcal C(D,T)`), " について、", ref("claim_tagged_difference_alternating_cycle"), " の一周期の列挙を ", math(String.raw`c_Y(s)\ (0\le s<n_Y)`), "、偶数の周期 ", math(String.raw`n_Y\in\mathbb N_{\ge1}`), " の半分を ", math(String.raw`k_Y:=n_Y/2\in\mathbb N_{\ge1}`), "、", ref("claim_projected_edge_cycle_nonbacktracking"), " の閉辺列を ", math(String.raw`w_{Y,r}=\iota(c_Y(2r))\ (0\le r<k_Y)`), " と置く。このとき"]),
+                      displayMath(String.raw`P(D,T)=\bigcup_{Y\in\mathcal C(D,T)}\{p(w_{Y,r})\mid 0\le r<k_Y\}.`),
                       paragraph(["辺長一の一歩閉路も含む。両辺は有限集合であり、実数体と複素数体は現れない。"]),
                     ],
                     proof: [
-                      paragraph(["準備として、各閉路 ", math(String.raw`C\in\mathcal C(D,T)`), " の第一色の点が ", math(String.raw`c_C(2r)\ (0\le r<k_C)`), " で尽くされることを示す。", math(String.raw`C`), " は ", ref("def_matching_pair_component_minimum"), " の最小元 ", math(String.raw`\mu_C=c_C(0)`), " を含む二歩軌道の合併で、", ref("claim_matching_pair_component_basepoint"), " により ", math(String.raw`\mu_C`), " を含む二歩軌道の合併も ", math(String.raw`C`), " に等しい。従ってその最小元は ", math(String.raw`\mu_C`), " 自身である。", math(String.raw`\mu_C`), " は ", ref("def_finite_permutation_orbit"), " の零回の反復で自分の二歩軌道に属するので、", ref("def_matching_pair_coloring"), " により ", math(String.raw`c_C(0)`), " は第一色である。", ref("claim_matching_pair_permutation"), " により後続置換 ", math(String.raw`\sigma`), " は置換であり、", ref("claim_matching_pair_successor_color"), " により一歩ごとに色を反転させるので、", math(String.raw`s\in\mathbb N`), " についての帰納法により、任意の ", math(String.raw`s\in\mathbb N`), " について「", math(String.raw`\sigma^{[s]}(\mu_C)`), " が第一色であること」と「", math(String.raw`s`), " が偶数であること」は同値である。"]),
-                      paragraph(["第一色の点 ", math(String.raw`\vec a\in C`), " を取る。", ref("claim_tagged_difference_alternating_cycle"), " により ", math(String.raw`C`), " は ", math(String.raw`\sigma`), " の ", math(String.raw`\mu_C`), " を通る軌道に等しく、", ref("claim_finite_permutation_orbit_enumeration"), " によりその軌道の点は一周期の列挙 ", math(String.raw`c_C(s)\ (0\le s<n_C)`), " で尽くされるので、", math(String.raw`\vec a=c_C(s)`), " となる ", math(String.raw`0\le s<n_C`), " がある。", math(String.raw`\vec a`), " は第一色なので ", math(String.raw`s`), " は偶数であり、", math(String.raw`s=2r`), " と書ける。", math(String.raw`n_C=2k_C`), " なので ", math(String.raw`0\le r<k_C`), " である。"]),
-                      paragraph(["右辺の元 ", math(String.raw`e=p(w_{C,r})`), " を取る。このとき"]),
+                      paragraph(["準備として、各閉路 ", math(String.raw`Y\in\mathcal C(D,T)`), " の第一色の点が ", math(String.raw`c_Y(2r)\ (0\le r<k_Y)`), " で尽くされることを示す。", math(String.raw`Y`), " は ", ref("def_matching_pair_component_minimum"), " の最小元 ", math(String.raw`\mu_Y=c_Y(0)`), " を含む二歩軌道の合併で、", ref("claim_matching_pair_component_basepoint"), " により ", math(String.raw`\mu_Y`), " を含む二歩軌道の合併も ", math(String.raw`Y`), " に等しい。従ってその最小元は ", math(String.raw`\mu_Y`), " 自身である。", math(String.raw`\mu_Y`), " は ", ref("def_finite_permutation_orbit"), " の零回の反復で自分の二歩軌道に属するので、", ref("def_matching_pair_coloring"), " により ", math(String.raw`c_Y(0)`), " は第一色である。", ref("claim_matching_pair_permutation"), " により後続置換 ", math(String.raw`\sigma`), " は置換であり、", ref("claim_matching_pair_successor_color"), " により一歩ごとに色を反転させるので、", math(String.raw`s\in\mathbb N`), " についての帰納法により、任意の ", math(String.raw`s\in\mathbb N`), " について「", math(String.raw`\sigma^{[s]}(\mu_Y)`), " が第一色であること」と「", math(String.raw`s`), " が偶数であること」は同値である。"]),
+                      paragraph(["第一色の点 ", math(String.raw`\vec a\in Y`), " を取る。", ref("claim_tagged_difference_alternating_cycle"), " により ", math(String.raw`Y`), " は ", math(String.raw`\sigma`), " の ", math(String.raw`\mu_Y`), " を通る軌道に等しく、", ref("claim_finite_permutation_orbit_enumeration"), " によりその軌道の点は一周期の列挙 ", math(String.raw`c_Y(s)\ (0\le s<n_Y)`), " で尽くされるので、", math(String.raw`\vec a=c_Y(s)`), " となる ", math(String.raw`0\le s<n_Y`), " がある。", math(String.raw`\vec a`), " は第一色なので ", math(String.raw`s`), " は偶数であり、", math(String.raw`s=2r`), " と書ける。", math(String.raw`n_Y=2k_Y`), " なので ", math(String.raw`0\le r<k_Y`), " である。"]),
+                      paragraph(["右辺の元 ", math(String.raw`e=p(w_{Y,r})`), " を取る。このとき"]),
                       displayMath(String.raw`\begin{aligned}
 e
-&=p(w_{C,r})
+&=p(w_{Y,r})
 &&\bigl(\because\ e\text{ の取り方}\bigr)\\
-&=p(\iota(c_C(2r)))
-&&\bigl(\because\ w_{C,r}\text{ の定義}\bigr)\\
-&=p(c_C(2r))
+&=p(\iota(c_Y(2r)))
+&&\bigl(\because\ w_{Y,r}\text{ の定義}\bigr)\\
+&=p(c_Y(2r))
 &&\bigl(\because\ \blkref{def_edge_reversal}\bigr).
 \end{aligned}`),
-                      paragraph([ref("claim_tagged_difference_alternating_cycle"), " により ", math(String.raw`c_C(2r)`), " は活動点なので、", ref("claim_tagged_complement_active_vertices"), " より ", math(String.raw`e\in P(D,T)`), " である。"]),
-                      paragraph(["逆に ", math(String.raw`e\in P(D,T)`), " を取る。", ref("def_oriented_edges"), " の二方向のうち一つを ", math(String.raw`\vec e`), " とする。", ref("claim_tagged_complement_active_vertices"), " より ", math(String.raw`\vec e`), " は活動点である。", ref("claim_tagged_difference_cycle_cover"), " により ", math(String.raw`\vec e`), " はある交互閉路 ", math(String.raw`C`), " に属する。"]),
-                      paragraph(["もし ", math(String.raw`\vec e`), " が第一色なら、準備により ", math(String.raw`\vec e=c_C(2r)`), " となる ", math(String.raw`0\le r<k_C`), " がある。このとき"]),
+                      paragraph([ref("claim_tagged_difference_alternating_cycle"), " により ", math(String.raw`c_Y(2r)`), " は活動点なので、", ref("claim_tagged_complement_active_vertices"), " より ", math(String.raw`e\in P(D,T)`), " である。"]),
+                      paragraph(["逆に ", math(String.raw`e\in P(D,T)`), " を取る。", ref("def_oriented_edges"), " の二方向のうち一つを ", math(String.raw`\vec e`), " とする。", ref("claim_tagged_complement_active_vertices"), " より ", math(String.raw`\vec e`), " は活動点である。", ref("claim_tagged_difference_cycle_cover"), " により ", math(String.raw`\vec e`), " はある交互閉路 ", math(String.raw`Y`), " に属する。"]),
+                      paragraph(["もし ", math(String.raw`\vec e`), " が第一色なら、準備により ", math(String.raw`\vec e=c_Y(2r)`), " となる ", math(String.raw`0\le r<k_Y`), " がある。このとき"]),
                       displayMath(String.raw`\begin{aligned}
 e
 &=p(\vec e)
 &&\bigl(\because\ \vec e\text{ の台の定義}\bigr)\\
-&=p(c_C(2r))
-&&\bigl(\because\ \vec e=c_C(2r)\bigr)\\
-&=p(\iota(c_C(2r)))
+&=p(c_Y(2r))
+&&\bigl(\because\ \vec e=c_Y(2r)\bigr)\\
+&=p(\iota(c_Y(2r)))
 &&\bigl(\because\ \blkref{def_edge_reversal}\bigr)\\
-&=p(w_{C,r})
-&&\bigl(\because\ w_{C,r}\text{ の定義}\bigr).
+&=p(w_{Y,r})
+&&\bigl(\because\ w_{Y,r}\text{ の定義}\bigr).
 \end{aligned}`),
-                      paragraph(["もし ", math(String.raw`\vec e`), " が第二色なら、", ref("claim_reference_long_matching"), " の基準完全マッチング ", math(String.raw`\mathcal D_0`), " での長い相手 ", math(String.raw`\upsilon(\vec e)=m_{\mathcal D_0}(\vec e)`), " は、", ref("claim_matching_pair_second_coloring_alternates"), " により第一色である。短い相手を ", math(String.raw`\tau(\vec e)`), " と書くと、", ref("claim_perfect_matching_involution"), " により ", math(String.raw`\tau(\tau(\vec e))=\vec e`), " なので、", math(String.raw`\upsilon(\vec e)=\upsilon(\tau(\tau(\vec e)))`), " は ", math(String.raw`\tau(\vec e)`), " を ", ref("def_matching_pair_step"), " の二歩置換で一歩進めた点である。", math(String.raw`\tau(\vec e)`), " は ", ref("def_finite_permutation_orbit"), " の零回の反復で自分の二歩軌道に属し、", ref("claim_finite_permutation_orbit_invariant"), " により ", math(String.raw`\upsilon(\vec e)`), " も同じ二歩軌道に属する。", ref("def_matching_pair_component"), " により ", math(String.raw`\upsilon(\vec e)`), " は ", math(String.raw`\vec e`), " と同じ閉路 ", math(String.raw`C`), " に属する。", ref("claim_reference_long_mate_reversal"), " によりこの相手は ", math(String.raw`\iota(\vec e)`), " である。", "これは第一色なので、準備により ", math(String.raw`\iota(\vec e)=c_C(2r)`), " となる ", math(String.raw`0\le r<k_C`), " がある。このとき"]),
+                      paragraph(["もし ", math(String.raw`\vec e`), " が第二色なら、", ref("claim_reference_long_matching"), " の基準完全マッチング ", math(String.raw`\mathcal D_0`), " での長い相手 ", math(String.raw`\upsilon(\vec e)=m_{\mathcal D_0}(\vec e)`), " は、", ref("claim_matching_pair_second_coloring_alternates"), " により第一色である。短い相手を ", math(String.raw`\tau(\vec e)`), " と書くと、", ref("claim_perfect_matching_involution"), " により ", math(String.raw`\tau(\tau(\vec e))=\vec e`), " なので、", math(String.raw`\upsilon(\vec e)=\upsilon(\tau(\tau(\vec e)))`), " は ", math(String.raw`\tau(\vec e)`), " を ", ref("def_matching_pair_step"), " の二歩置換で一歩進めた点である。", math(String.raw`\tau(\vec e)`), " は ", ref("def_finite_permutation_orbit"), " の零回の反復で自分の二歩軌道に属し、", ref("claim_finite_permutation_orbit_invariant"), " により ", math(String.raw`\upsilon(\vec e)`), " も同じ二歩軌道に属する。", ref("def_matching_pair_component"), " により ", math(String.raw`\upsilon(\vec e)`), " は ", math(String.raw`\vec e`), " と同じ閉路 ", math(String.raw`Y`), " に属する。", ref("claim_reference_long_mate_reversal"), " によりこの相手は ", math(String.raw`\iota(\vec e)`), " である。", "これは第一色なので、準備により ", math(String.raw`\iota(\vec e)=c_Y(2r)`), " となる ", math(String.raw`0\le r<k_Y`), " がある。このとき"]),
                       displayMath(String.raw`\begin{aligned}
 e
 &=p(\vec e)
 &&\bigl(\because\ \vec e\text{ の台の定義}\bigr)\\
 &=p(\iota(\iota(\vec e)))
 &&\bigl(\because\ \blkref{claim_reversal_is_involution}\bigr)\\
-&=p(\iota(c_C(2r)))
-&&\bigl(\because\ \iota(\vec e)=c_C(2r)\bigr)\\
-&=p(w_{C,r})
-&&\bigl(\because\ w_{C,r}\text{ の定義}\bigr).
+&=p(\iota(c_Y(2r)))
+&&\bigl(\because\ \iota(\vec e)=c_Y(2r)\bigr)\\
+&=p(w_{Y,r})
+&&\bigl(\because\ w_{Y,r}\text{ の定義}\bigr).
 \end{aligned}`),
                       paragraph(["従って逆の包含も成り立つ。"]),
                     ],
@@ -102081,10 +102081,10 @@ t(D,T)
                       paragraph(["が成り立つ。実数体・複素数体は使わない。"]),
                     ],
                     proof: [
-                      paragraph([math(String.raw`y\in\mathbb Z/L\mathbb Z`), " について ", math(String.raw`s(y)=L-1`), " と ", math(String.raw`y=\pi(-1)`), " は同値である。実際、", ref("def_residue_maps"), " の ", math(String.raw`\pi(s(y))=y`), " から ", math(String.raw`s(y)=L-1`), " なら ", math(String.raw`y=\pi(L-1)=\pi(-1)`), "、逆に ", math(String.raw`0\le L-1\le L-1`), " と ", math(String.raw`\pi(L-1)=\pi(-1)`), " から ", math(String.raw`s(\pi(-1))=L-1`), " である（", ref("def_residue_maps"), " の代表の一意性）。これと ", ref("claim_edge_row_partition"), " の一意な辺番号の分解により、任意の ", math(String.raw`e\in E_L`), " について"]),
+                      paragraph([math(String.raw`y\in\mathbb Z/L\mathbb Z`), " について ", math(String.raw`s(y)=L-1`), " と ", math(String.raw`y=\operatorname{red}(-1)`), " は同値である。実際、", ref("def_residue_maps"), " の ", math(String.raw`\operatorname{red}(s(y))=y`), " から ", math(String.raw`s(y)=L-1`), " なら ", math(String.raw`y=\operatorname{red}(L-1)=\operatorname{red}(-1)`), "、逆に ", math(String.raw`0\le L-1\le L-1`), " と ", math(String.raw`\operatorname{red}(L-1)=\operatorname{red}(-1)`), " から ", math(String.raw`s(\operatorname{red}(-1))=L-1`), " である（", ref("def_residue_maps"), " の代表の一意性）。これと ", ref("claim_edge_row_partition"), " の一意な辺番号の分解により、任意の ", math(String.raw`e\in E_L`), " について"]),
                       displayMath(String.raw`\begin{aligned}
-\sum_{i\in\mathbb Z/L\mathbb Z}\mathbf 1_{e=n_{\mathrm h}(i,\pi(-1))}
-&=\mathbf 1_{\exists r,j\in\mathbb Z/L\mathbb Z:\ e=n_{\mathrm h}(r,j)\text{ かつ }j=\pi(-1)}
+\sum_{i\in\mathbb Z/L\mathbb Z}\mathbf 1_{e=n_{\mathrm h}(i,\operatorname{red}(-1))}
+&=\mathbf 1_{\exists r,j\in\mathbb Z/L\mathbb Z:\ e=n_{\mathrm h}(r,j)\text{ かつ }j=\operatorname{red}(-1)}
 &&\bigl(\because\ \blkref{claim_edge_row_partition}\text{ の一意な辺番号の分解}\bigr)\\
 &=\mathbf 1_{\exists r,j\in\mathbb Z/L\mathbb Z:\ e=n_{\mathrm h}(r,j)\text{ かつ }s(j)=L-1}
 &&\bigl(\because\ \blkref{def_residue_maps}\text{ による上の同値}\bigr)\\
@@ -102094,14 +102094,14 @@ t(D,T)
                       paragraph(["である。これを ", math(String.raw`A`), " の各辺に適用して"]),
                       displayMath(String.raw`\begin{aligned}
 \Bigl(\sum_{e\in A}c_{\mathrm h}(e,0)\Bigr)\bmod 2
-&=\Bigl(\sum_{e\in A}\sum_{i\in\mathbb Z/L\mathbb Z}\mathbf 1_{e=n_{\mathrm h}(i,\pi(-1))}\Bigr)\bmod 2
+&=\Bigl(\sum_{e\in A}\sum_{i\in\mathbb Z/L\mathbb Z}\mathbf 1_{e=n_{\mathrm h}(i,\operatorname{red}(-1))}\Bigr)\bmod 2
 &&\bigl(\because\ \text{上の一辺ごとの等式}\bigr)\\
-&=\Bigl(\sum_{i\in\mathbb Z/L\mathbb Z}\sum_{e\in A}\mathbf 1_{e=n_{\mathrm h}(i,\pi(-1))}\Bigr)\bmod 2
+&=\Bigl(\sum_{i\in\mathbb Z/L\mathbb Z}\sum_{e\in A}\mathbf 1_{e=n_{\mathrm h}(i,\operatorname{red}(-1))}\Bigr)\bmod 2
 &&\bigl(\because\ \text{有限和の交換}\bigr)\\
-&=\Bigl(\sum_{i\in\mathbb Z/L\mathbb Z}\mathbf 1_{n_{\mathrm h}(i,\pi(-1))\in A}\Bigr)\bmod 2
+&=\Bigl(\sum_{i\in\mathbb Z/L\mathbb Z}\mathbf 1_{n_{\mathrm h}(i,\operatorname{red}(-1))\in A}\Bigr)\bmod 2
 &&\bigl(\because\ \text{一点の指示子の有限和}\bigr)\\
 &=|A\cap C_{L,\mathrm{h}}|\bmod 2
-&&\bigl(\because\ \blkref{claim_edge_row_partition}\text{ により }i\mapsto n_{\mathrm h}(i,\pi(-1))\text{ は単射で像は }C_{L,\mathrm{h}}\bigr)\\
+&&\bigl(\because\ \blkref{claim_edge_row_partition}\text{ により }i\mapsto n_{\mathrm h}(i,\operatorname{red}(-1))\text{ は単射で像は }C_{L,\mathrm{h}}\bigr)\\
 &=\varepsilon_{L,\mathrm{h}}(A)
 &&\bigl(\because\ \blkref{def_torus_winding_parities}\bigr)
 \end{aligned}`),
@@ -102127,10 +102127,10 @@ t(D,T)
                       paragraph(["が成り立つ。実数体・複素数体は使わない。"]),
                     ],
                     proof: [
-                      paragraph([math(String.raw`y\in\mathbb Z/L\mathbb Z`), " について ", math(String.raw`s(y)=L-1`), " と ", math(String.raw`y=\pi(-1)`), " は同値である。実際、", ref("def_residue_maps"), " の ", math(String.raw`\pi(s(y))=y`), " から ", math(String.raw`s(y)=L-1`), " なら ", math(String.raw`y=\pi(L-1)=\pi(-1)`), "、逆に ", math(String.raw`0\le L-1\le L-1`), " と ", math(String.raw`\pi(L-1)=\pi(-1)`), " から ", math(String.raw`s(\pi(-1))=L-1`), " である（", ref("def_residue_maps"), " の代表の一意性）。これと ", ref("claim_edge_row_partition"), " の一意な辺番号の分解により、任意の ", math(String.raw`e\in E_L`), " について"]),
+                      paragraph([math(String.raw`y\in\mathbb Z/L\mathbb Z`), " について ", math(String.raw`s(y)=L-1`), " と ", math(String.raw`y=\operatorname{red}(-1)`), " は同値である。実際、", ref("def_residue_maps"), " の ", math(String.raw`\operatorname{red}(s(y))=y`), " から ", math(String.raw`s(y)=L-1`), " なら ", math(String.raw`y=\operatorname{red}(L-1)=\operatorname{red}(-1)`), "、逆に ", math(String.raw`0\le L-1\le L-1`), " と ", math(String.raw`\operatorname{red}(L-1)=\operatorname{red}(-1)`), " から ", math(String.raw`s(\operatorname{red}(-1))=L-1`), " である（", ref("def_residue_maps"), " の代表の一意性）。これと ", ref("claim_edge_row_partition"), " の一意な辺番号の分解により、任意の ", math(String.raw`e\in E_L`), " について"]),
                       displayMath(String.raw`\begin{aligned}
-\sum_{j\in\mathbb Z/L\mathbb Z}\mathbf 1_{e=n_{\mathrm v}(\pi(-1),j)}
-&=\mathbf 1_{\exists i,r\in\mathbb Z/L\mathbb Z:\ e=n_{\mathrm v}(i,r)\text{ かつ }i=\pi(-1)}
+\sum_{j\in\mathbb Z/L\mathbb Z}\mathbf 1_{e=n_{\mathrm v}(\operatorname{red}(-1),j)}
+&=\mathbf 1_{\exists i,r\in\mathbb Z/L\mathbb Z:\ e=n_{\mathrm v}(i,r)\text{ かつ }i=\operatorname{red}(-1)}
 &&\bigl(\because\ \blkref{claim_edge_row_partition}\text{ の一意な辺番号の分解}\bigr)\\
 &=\mathbf 1_{\exists i,r\in\mathbb Z/L\mathbb Z:\ e=n_{\mathrm v}(i,r)\text{ かつ }s(i)=L-1}
 &&\bigl(\because\ \blkref{def_residue_maps}\text{ による上の同値}\bigr)\\
@@ -102140,14 +102140,14 @@ t(D,T)
                       paragraph(["である。これを ", math(String.raw`A`), " の各辺に適用して"]),
                       displayMath(String.raw`\begin{aligned}
 \Bigl(\sum_{e\in A}c_{\mathrm v}(e,0)\Bigr)\bmod 2
-&=\Bigl(\sum_{e\in A}\sum_{j\in\mathbb Z/L\mathbb Z}\mathbf 1_{e=n_{\mathrm v}(\pi(-1),j)}\Bigr)\bmod 2
+&=\Bigl(\sum_{e\in A}\sum_{j\in\mathbb Z/L\mathbb Z}\mathbf 1_{e=n_{\mathrm v}(\operatorname{red}(-1),j)}\Bigr)\bmod 2
 &&\bigl(\because\ \text{上の一辺ごとの等式}\bigr)\\
-&=\Bigl(\sum_{j\in\mathbb Z/L\mathbb Z}\sum_{e\in A}\mathbf 1_{e=n_{\mathrm v}(\pi(-1),j)}\Bigr)\bmod 2
+&=\Bigl(\sum_{j\in\mathbb Z/L\mathbb Z}\sum_{e\in A}\mathbf 1_{e=n_{\mathrm v}(\operatorname{red}(-1),j)}\Bigr)\bmod 2
 &&\bigl(\because\ \text{有限和の交換}\bigr)\\
-&=\Bigl(\sum_{j\in\mathbb Z/L\mathbb Z}\mathbf 1_{n_{\mathrm v}(\pi(-1),j)\in A}\Bigr)\bmod 2
+&=\Bigl(\sum_{j\in\mathbb Z/L\mathbb Z}\mathbf 1_{n_{\mathrm v}(\operatorname{red}(-1),j)\in A}\Bigr)\bmod 2
 &&\bigl(\because\ \text{一点の指示子の有限和}\bigr)\\
 &=|A\cap C_{L,\mathrm{v}}|\bmod 2
-&&\bigl(\because\ \blkref{claim_edge_row_partition}\text{ により }j\mapsto n_{\mathrm v}(\pi(-1),j)\text{ は単射で像は }C_{L,\mathrm{v}}\bigr)\\
+&&\bigl(\because\ \blkref{claim_edge_row_partition}\text{ により }j\mapsto n_{\mathrm v}(\operatorname{red}(-1),j)\text{ は単射で像は }C_{L,\mathrm{v}}\bigr)\\
 &=\varepsilon_{L,\mathrm{v}}(A)
 &&\bigl(\because\ \blkref{def_torus_winding_parities}\bigr)
 \end{aligned}`),

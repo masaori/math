@@ -21,7 +21,7 @@
 であることを言うための足場である。この検証は、そこへ至る 6 つの主張を小さい $L$ で
 総当たりに固定する。
 
-1. `claim_column_translation_iterate_apply`。$\gamma^{[k]}(y)=y+_{\mathbb{Z}/L\mathbb{Z}}\pi(k)$。
+1. `claim_column_translation_iterate_apply`。$\gamma^{[k]}(y)=y+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(k)$。
    左辺は本文の定め方（$\gamma^{[k+1]}=\gamma^{[k]}\circ\gamma$）をそのまま再帰で実装し、
    右辺は剰余類の加法から独立に作る。
 2. `claim_column_translation_period`。$\gamma^{[L]}=\mathrm{id}$。
