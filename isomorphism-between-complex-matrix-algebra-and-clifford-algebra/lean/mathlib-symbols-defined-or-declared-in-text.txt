@@ -1,0 +1,6 @@
+# 具体版の定義と主張に使ってよい mathlib・Lean 本体の記号の一覧。scripts/mathlib-symbols-undefined-in-text/check.sh が読む。
+# 一行に「記号<TAB>ラベル」。ラベルは、その記号を本文で定義するか、外から持ち込むと宣言する本文の定義のブロックである。
+# 載せてよいのは、本文が定義し具体版がそれを本文の定義どおりに定めている記号（mathlib の構成の別名ではない）か、
+# 本文が外から持ち込み、使う性質を列挙している記号だけである。型クラスの演算は「演算@型@インスタンス」で書く（UndefinedSymbols.lean）。
+# 書き方の手本は複素行列版イジングの論文の lean/mathlib-symbols-defined-or-declared-in-text.txt（本文の定義 set_and_algebra_notation が
+# ℕ・ℤ・ℝ・論理の記号を外から持ち込み、使う性質を列挙している）。

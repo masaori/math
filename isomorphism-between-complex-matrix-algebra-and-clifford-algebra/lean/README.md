@@ -84,6 +84,24 @@ import されていること、字面に `sorry`・`admit` が無いこと、名
 - 本文のラベルを持たない Lean の中だけの途中の補題（`partialOrderedSum_eq_zero_of_terms_eq_zero`・`splitFamily_first` など）には、導出版を置かない。
   検査も本文のラベルだけを見る。
 
+## 繋がり・一対一・未定義の記号の検査
+
+複素行列版イジングの論文の同じ三つの検査を写したもので、`lake build` の後に `lean/` で打つ。どれも、ビルド後の Lean の環境を書き出し、
+既知の違反を載せた台帳と一致すれば通る。台帳の行は減らすだけにし、直した行は同じ回に消す（`write-ledger.sh` は台帳を初めて置くときと、
+数え方の規則を変えたときにだけ使う）。具体版の宣言と本文のブロックの対応は、宣言の docstring に最初に現れる本文のラベルで取る
+（`scripts/text-blocks.ts`）。数える具体版の宣言は、分離の検査と同じ分類で必要十分版と導出を除き、本文から退避した経路の置き場
+`CliffordMatrixIsomorphism/RoutesNotAdopted/` も除く。
+
+- **繋がり** `bash scripts/connection-to-theorems/check.sh`: 具体版の宣言が全て、本文の定理（主定理と系の定理。kind が theorem のブロック）に
+  対応する具体版の宣言のどれかから、主張・本体・構成子を推移的にたどって届くこと。台帳は `unconnected-concrete-declarations-ledger.txt`。
+- **一対一** `bash scripts/text-and-concrete-one-to-one/check.sh`: 本文の定義・主張・定理の全てに具体版の宣言があり、本文の主張・定理が
+  証明と主張で引く主張・定理と、具体版の証明が使う主張・定理が一致すること。たどり方は `scripts/text-and-concrete-one-to-one/compare.ts`。
+  台帳は `text-and-concrete-one-to-one-ledger.txt`。
+- **未定義の記号** `bash scripts/mathlib-symbols-undefined-in-text/check.sh`: 具体版の定義と主張に出る mathlib・Lean 本体の記号が、
+  許可の一覧 `mathlib-symbols-defined-or-declared-in-text.txt` に載るものだけであること。載せてよいのは、本文が定義して具体版が本文の定義どおりに
+  定めている記号か、本文の定義のブロックが外から持ち込むと宣言し、使う性質を列挙した記号だけで、行にそのブロックのラベルを書く。
+  台帳は `mathlib-symbols-undefined-in-text-ledger.txt`。
+
 ## 表し方の約束
 
 - 番号付けた族 `b:{1,…,n}→V` は `ℕ → V` で表し、1,…,n の外の値は使わない。線型結合・一次独立・

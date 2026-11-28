@@ -1,5 +1,10 @@
 # MEMORY — 複素行列環とクリフォード代数の同型
 
+## Lean の点検の四つの観点（2026-11-28、代表の指示「直して」）
+
+- 複素行列版イジングの論文の Lean の点検の四つの観点（分離・繋がり・一対一・未定義の記号）を、この論文のゴールラインに入れた（docs/tasks/proof-runbook.md の「Lean の点検の四つの観点」）。分離は済み。残る三つは lean/ で lake build の後に `bash scripts/connection-to-theorems/check.sh`・`bash scripts/text-and-concrete-one-to-one/check.sh`・`bash scripts/mathlib-symbols-undefined-in-text/check.sh`（それぞれ台帳と一致すれば通る）で測り、三つの台帳が空になれば済む。2026-11-28 の台帳は 140 行・246 行・4,363 行。
+- 直す十行は状態台帳の「次の一歩」の末尾にある。証明の積み上げの連続実行がこの行を上から進める。Lean の行では、この三つの検査を分離の検査と同じく検証に含める。
+
 ## 具体版の一般論の使用の検査（2026-11-21、代表の承認「論文の方で一般論として定義せずに用いることを明示するならば使って良い」）
 
 - `lake build` の後にリポジトリ直下から `bash scripts/lean-concrete-general-theory/check.sh isomorphism-between-complex-matrix-algebra-and-clifford-algebra/lean` を通す（リポジトリ直下 CLAUDE.md「検証」）。具体版が mathlib の線型代数の一般論（基底・次元・部分加群・線型独立・直和など）を直接使っていないことを、ビルド後の Lean の環境で確かめる。
@@ -12,7 +17,7 @@
 
 ## 次回やること
 
-- 状態台帳の「次の一歩」に未着手の行は無い（2026-11-22 に必要十分版の仮定の四行を済ませ、台帳 lean/necsuf-unused-assumptions-ledger.txt は空）。2026-11-23 の研究管理でゴールへの到達を確かめ、証明の積み上げの実行を止めた。次の行は研究管理が足し、そのとき再開する。Lean を変えたら、点検 `bash lean/scripts/necsuf-unused-assumptions/run.sh`（lake build の後。10 分ほど）が空の台帳と一致することを確かめる。欄を引数にすると暗黙の写像が推論できない呼び出しがあるので、そのときは使う欄だけの組を置く（ZeroVector.lean の PreservesSmul、TwoSidedIdeal.lean の IsLeftIdeal、HomomorphismToMatrixAlgebra.lean の MatrixValuedMapLaws）。準同型の仮定を線型写像に替えると、SA.add と SA.toVectorSpace.add の書き方の違いで rw が当たらないので congrArg で書く。
+- 状態台帳の「次の一歩」の末尾に、Lean の点検の三つの観点（繋がり・一対一・未定義の記号）を直す十行を 2026-11-28 に足し、止めていた証明の積み上げの連続実行を再開した。上の行から進める。Lean を変えたら、点検 `bash lean/scripts/necsuf-unused-assumptions/run.sh`（lake build の後。10 分ほど）が空の台帳と一致することを確かめる。欄を引数にすると暗黙の写像が推論できない呼び出しがあるので、そのときは使う欄だけの組を置く（ZeroVector.lean の PreservesSmul、TwoSidedIdeal.lean の IsLeftIdeal、HomomorphismToMatrixAlgebra.lean の MatrixValuedMapLaws）。準同型の仮定を線型写像に替えると、SA.add と SA.toVectorSpace.add の書き方の違いで rw が当たらないので congrArg で書く。
 - 二つの版に同じ形で別に置いた定義は、導出版で toNecSuf/ofNecSuf の写像を通して行き来する。再帰で定めた添字（2^M・個数など）を含む導出版は set_option smartUnfolding false を置く（lean/README.md の「置き場と名前空間」）。導出版の名前を eq_ で始めない。
 - Lean の対応の検査（`lean/scripts/verify-label-correspondence.ts`）は、導出版が対応する必要十分版の宣言を `NecSuf.…`・`….toNecSuf.…` の形で引くことを求める。導出版を足すときは、各段の導出版から組み立てず、必要十分版の主張を特殊化して T・S（`PointTransport`）で引き戻す。
 
