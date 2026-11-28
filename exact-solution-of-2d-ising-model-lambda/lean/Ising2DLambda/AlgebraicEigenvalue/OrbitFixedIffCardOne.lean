@@ -54,7 +54,12 @@ theorem rowShift_eq_self_iff_card_orbit_eq_one {O : Finset (RowConfig L)}
     have h1 : rowShiftIterate L 1 τ = τ := by rw [rowShiftIterate_one]; exact hfix
     have hdvd : rowShiftMinimalPeriod L τ ∣ 1 := (rowShiftIterate_eq_self_iff τ 1).mp h1
     obtain ⟨q, hq⟩ := hdvd
-    have hpos : 1 ≤ rowShiftMinimalPeriod L τ := rowShiftMinimalPeriod_pos τ
+    -- 人手証明どおり、e(τ) ≥ 1 は 1 = e(τ) q から出す（e(τ) = 0 なら積が 0 になる）。
+    have hpos : 1 ≤ rowShiftMinimalPeriod L τ := by
+      rcases Nat.eq_zero_or_pos (rowShiftMinimalPeriod L τ) with h0 | h
+      · rw [h0, Nat.zero_mul] at hq
+        exact absurd hq Nat.one_ne_zero
+      · exact h
     rcases Nat.lt_or_ge (rowShiftMinimalPeriod L τ) 2 with hlt | hge
     · omega
     · exfalso

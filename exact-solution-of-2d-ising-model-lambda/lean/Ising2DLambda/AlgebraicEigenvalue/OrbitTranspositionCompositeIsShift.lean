@@ -51,7 +51,9 @@ theorem orbitTranspositionComposite_eq_rowShiftRestriction {O : Finset (RowConfi
   obtain ⟨k, hk⟩ := mem_rowShiftOrbit.mp hτmem
   -- 自然数の除法で k = e q + r（r < e）と書き直す。
   have hmul : rowShiftIterate L (rowShiftMinimalPeriod L τ₀ * (k / rowShiftMinimalPeriod L τ₀)) τ₀
-      = τ₀ := rowShiftIterate_mul τ₀ (rowShiftIterate_minimalPeriod τ₀) _
+      = τ₀ :=
+    -- `claim_row_config_shift_period_divides` の e | e·q の場合
+    (rowShiftIterate_eq_self_iff τ₀ _).mpr (Dvd.intro _ rfl)
   have hr : k % rowShiftMinimalPeriod L τ₀ < rowShiftMinimalPeriod L τ₀ :=
     Nat.mod_lt k hepos
   have hkr : rowShiftIterate L (k % rowShiftMinimalPeriod L τ₀) τ₀ = rowShiftIterate L k τ₀ := by
@@ -73,6 +75,8 @@ theorem orbitTranspositionComposite_eq_rowShiftRestriction {O : Finset (RowConfi
   · -- r = e-1 の場合。τ₀ = S^[e](τ₀) = S^[r+1](τ₀) である。
     have hrn : k % rowShiftMinimalPeriod L τ₀ = rowShiftMinimalPeriod L τ₀ - 1 := by omega
     have hsucc : k % rowShiftMinimalPeriod L τ₀ + 1 = rowShiftMinimalPeriod L τ₀ := by omega
-    rw [if_neg (Nat.not_lt.mpr hge), if_pos hrn, hsucc, rowShiftIterate_minimalPeriod]
+    rw [if_neg (Nat.not_lt.mpr hge), if_pos hrn, hsucc]
+    -- `claim_row_config_shift_period_divides` の e | e の場合
+    exact ((rowShiftIterate_eq_self_iff τ₀ _).mpr dvd_rfl).symm
 
 end Ising2DLambda.AlgebraicEigenvalue

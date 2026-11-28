@@ -16,8 +16,9 @@
 `orbitPermSign` は ambient の写像を受けるので、人手証明の `Ψ^{O,τ₀}_k : O → O` を
 ambient の写像 `ambientComposite` として持ち直す（`O` の上では
 `orbitTranspositionComposite` と同じ値を取ることを `ambientComposite_val` で確かめる）。
-乗法性 `orbitPermSign_comp` が第 2 引数の逆写像を要求するので、逆向きの反復合成
-`ambientCompositeInv` も置く（互換が自分自身を逆写像に持つことから、合成の順を逆にするだけでよい）。
+乗法性 `orbitPermSign_comp` が第 2 引数の逆写像を要求するので、人手証明どおり
+`Ψ^{O,τ₀}_k ∈ 𝔅_O`（`claim_orbit_transposition_composite_bijective`）から逆写像
+`ambientCompositeInv` を取る。
 
 mathlib の `Equiv.Perm.sign` は引いていない（引くと転倒数で定めるという人手証明の定義が消える）。
 
@@ -86,13 +87,6 @@ noncomputable def ambientComposite (τ₀ : RowConfig L) :
   | (k + 1) => fun τ =>
       orbitTransposition L τ₀ (rowShiftIterate L (k + 1) τ₀) (ambientComposite τ₀ k τ)
 
-/-- 上の逆向きの反復合成（互換の合成の順を逆にしたもの）。 -/
-noncomputable def ambientCompositeInv (τ₀ : RowConfig L) :
-    ℕ → (RowConfig L → RowConfig L)
-  | 0 => id
-  | (k + 1) => fun τ =>
-      ambientCompositeInv τ₀ k
-        (orbitTransposition L τ₀ (rowShiftIterate L (k + 1) τ₀) τ)
 
 variable {L}
 
@@ -109,58 +103,52 @@ theorem ambientComposite_val {O : Finset (RowConfig L)}
         = orbitTransposition L τ₀ (rowShiftIterate L (k + 1) τ₀) (ambientComposite L τ₀ k τ.1)
       rw [ih]
 
-/-- ambient の反復合成は `O` を保つ。 -/
+/-- `Ψ^{O,τ₀}_k ∈ 𝔅_O`（`claim_orbit_transposition_composite_bijective`）の逆写像を、
+`O` の外では恒等な ambient の写像として持ち直したもの。 -/
+noncomputable def ambientCompositeInv {O : Finset (RowConfig L)}
+    (hO : O ∈ rowShiftOrbitSet L) {τ₀ : RowConfig L} (hτ₀ : τ₀ ∈ O) (k : ℕ) :
+    RowConfig L → RowConfig L :=
+  fun τ => if h : τ ∈ O then ((orbitTranspositionCompositeBij hO hτ₀ k).symm ⟨τ, h⟩).1 else τ
+
+/-- ambient の反復合成は `O` を保つ（`Ψ^{O,τ₀}_k` が `O` から `O` への写像であることによる）。 -/
 theorem ambientComposite_mem {O : Finset (RowConfig L)}
     (hO : O ∈ rowShiftOrbitSet L) {τ₀ : RowConfig L} (hτ₀ : τ₀ ∈ O) (k : ℕ) :
     ∀ τ ∈ O, ambientComposite L τ₀ k τ ∈ O := by
-  induction k with
-  | zero => intro τ hτ; exact hτ
-  | succ k ih =>
-      intro τ hτ
-      exact orbitTransposition_mem hτ₀ (rowShiftIterate_mem_of_mem_orbitSet hO hτ₀ (k + 1))
-        (ih τ hτ)
+  intro τ hτ
+  rw [← ambientComposite_val hO hτ₀ k ⟨τ, hτ⟩]
+  exact (orbitTranspositionComposite hO hτ₀ k ⟨τ, hτ⟩).2
 
-/-- 逆向きの反復合成も `O` を保つ。 -/
+/-- 逆写像も `O` を保つ。 -/
 theorem ambientCompositeInv_mem {O : Finset (RowConfig L)}
     (hO : O ∈ rowShiftOrbitSet L) {τ₀ : RowConfig L} (hτ₀ : τ₀ ∈ O) (k : ℕ) :
-    ∀ τ ∈ O, ambientCompositeInv L τ₀ k τ ∈ O := by
-  induction k with
-  | zero => intro τ hτ; exact hτ
-  | succ k ih =>
-      intro τ hτ
-      exact ih _ (orbitTransposition_mem hτ₀
-        (rowShiftIterate_mem_of_mem_orbitSet hO hτ₀ (k + 1)) hτ)
+    ∀ τ ∈ O, ambientCompositeInv hO hτ₀ k τ ∈ O := by
+  intro τ hτ
+  simp only [ambientCompositeInv, dif_pos hτ]
+  exact ((orbitTranspositionCompositeBij hO hτ₀ k).symm ⟨τ, hτ⟩).2
 
-/-- 逆向きの反復合成が左逆写像であること（`O` の上で往復すると恒等写像）。 -/
+/-- 逆写像が左逆写像であること（`O` の上で往復すると恒等写像）。 -/
 theorem ambientCompositeInv_left {O : Finset (RowConfig L)}
     (hO : O ∈ rowShiftOrbitSet L) {τ₀ : RowConfig L} (hτ₀ : τ₀ ∈ O) (k : ℕ) :
-    ∀ τ ∈ O, ambientCompositeInv L τ₀ k (ambientComposite L τ₀ k τ) = τ := by
-  induction k with
-  | zero => intro τ _; rfl
-  | succ k ih =>
-      intro τ hτ
-      show ambientCompositeInv L τ₀ k
-          (orbitTransposition L τ₀ (rowShiftIterate L (k + 1) τ₀)
-            (orbitTransposition L τ₀ (rowShiftIterate L (k + 1) τ₀)
-              (ambientComposite L τ₀ k τ))) = τ
-      rw [orbitTransposition_involutive]
-      exact ih τ hτ
+    ∀ τ ∈ O, ambientCompositeInv hO hτ₀ k (ambientComposite L τ₀ k τ) = τ := by
+  intro τ hτ
+  have hval : ambientComposite L τ₀ k τ = (orbitTranspositionCompositeBij hO hτ₀ k ⟨τ, hτ⟩).1 :=
+    (ambientComposite_val hO hτ₀ k ⟨τ, hτ⟩).symm
+  have hmem : ambientComposite L τ₀ k τ ∈ O := ambientComposite_mem hO hτ₀ k τ hτ
+  simp only [ambientCompositeInv, dif_pos hmem]
+  have hsub : (⟨ambientComposite L τ₀ k τ, hmem⟩ : {τ : RowConfig L // τ ∈ O})
+      = orbitTranspositionCompositeBij hO hτ₀ k ⟨τ, hτ⟩ := Subtype.ext hval
+  rw [hsub, Equiv.symm_apply_apply]
 
-/-- 逆向きの反復合成が右逆写像であること（`O` の上で逆向きから往復しても恒等写像）。 -/
+/-- 逆写像が右逆写像であること（`O` の上で逆写像から往復しても恒等写像）。 -/
 theorem ambientCompositeInv_right {O : Finset (RowConfig L)}
     (hO : O ∈ rowShiftOrbitSet L) {τ₀ : RowConfig L} (hτ₀ : τ₀ ∈ O) (k : ℕ) :
-    ∀ τ ∈ O, ambientComposite L τ₀ k (ambientCompositeInv L τ₀ k τ) = τ := by
-  induction k with
-  | zero => intro τ _; rfl
-  | succ k ih =>
-      intro τ hτ
-      show orbitTransposition L τ₀ (rowShiftIterate L (k + 1) τ₀)
-          (ambientComposite L τ₀ k
-            (ambientCompositeInv L τ₀ k
-              (orbitTransposition L τ₀ (rowShiftIterate L (k + 1) τ₀) τ))) = τ
-      rw [ih _ (orbitTransposition_mem hτ₀
-        (rowShiftIterate_mem_of_mem_orbitSet hO hτ₀ (k + 1)) hτ)]
-      exact orbitTransposition_involutive _ _ τ
+    ∀ τ ∈ O, ambientComposite L τ₀ k (ambientCompositeInv hO hτ₀ k τ) = τ := by
+  intro τ hτ
+  simp only [ambientCompositeInv, dif_pos hτ]
+  rw [← ambientComposite_val hO hτ₀ k ((orbitTranspositionCompositeBij hO hτ₀ k).symm ⟨τ, hτ⟩)]
+  show ((orbitTranspositionCompositeBij hO hτ₀ k)
+      ((orbitTranspositionCompositeBij hO hτ₀ k).symm ⟨τ, hτ⟩)).1 = τ
+  rw [Equiv.apply_symm_apply]
 
 /-- 人手証明の主張。`k < e(τ₀)` ならば `sgn_O(Ψ^{O,τ₀}_k) = (-1)^k` である。
 

@@ -8,7 +8,8 @@
 
   人手証明                                        このファイル
   S ∈ 𝔖^𝒪_L                                      rowShift_orbitPreserving
-  S↾_O ∈ 𝔅_O                                     shiftOrbitRestriction
+  S↾_O ∈ 𝔅_O                                     rowShift_orbitRestriction_bijective
+                                                  shiftOrbitRestriction
   F = { τ ∈ O | ψ(τ) = τ }                        Fixed
   F が 1 つ前の行配位について閉じること             証明中の hclosed
   j ≤ e で S^[e-j](τ₀) ∈ F（j についての帰納法）   証明中の hind
@@ -41,6 +42,15 @@ theorem rowShift_orbitPreserving : OrbitPreserving L (rowShiftEquiv L) := by
   refine mem_rowShiftOrbit.mpr ⟨1, ?_⟩
   -- S(τ) = S(S^[0](τ)) = S^[1](τ)
   rfl
+
+/-- 人手証明の主張の後半「任意の `O ∈ 𝒪_L` について `S↾_O ∈ 𝔅_O`」。
+
+人手証明どおり、`S↾_O` が `O` から `O` への写像であること（`def_orbit_restriction`）に
+`claim_orbit_restriction_bijective` を当てる。 -/
+theorem rowShift_orbitRestriction_bijective {O : Finset (RowConfig L)}
+    (hO : O ∈ rowShiftOrbitSet L) :
+    Function.Bijective (orbitRestriction rowShift_orbitPreserving hO) :=
+  orbitRestriction_bijective rowShift_orbitPreserving hO
 
 /-- 人手証明の `S↾_O`（巡回シフトの軌道への制限。`𝔅_O` の元）。
 
@@ -128,7 +138,9 @@ theorem orbitBij_eq_id_or_shift {O : Finset (RowConfig L)} (hO : O ∈ rowShiftO
         intro _
         -- e - 0 = e、S^[e](t₀) = t₀
         have : rowShiftIterate L (e - 0) t₀ = t₀ := by
-          rw [Nat.sub_zero, hedef, rowShiftIterate_minimalPeriod t₀]
+          -- `claim_row_config_shift_period_divides` の e(t₀) | e の場合
+          rw [Nat.sub_zero, hedef]
+          exact (rowShiftIterate_eq_self_iff t₀ _).mpr dvd_rfl
         rw [this]
         exact ht₀
       | succ j ih =>
@@ -156,15 +168,14 @@ theorem orbitBij_eq_id_or_shift {O : Finset (RowConfig L)} (hO : O ∈ rowShiftO
       have hdm : e * (k / e) + k % e = k := Nat.div_add_mod k e
       have hrlt : k % e < e := Nat.mod_lt _ (by omega)
       have hcomm : k = k % e + e * (k / e) := by omega
-      have hperiod : rowShiftIterate L e t₀ = t₀ := by
-        rw [hedef]; exact rowShiftIterate_minimalPeriod t₀
       have hstep : rowShiftIterate L k t₀ = rowShiftIterate L (k % e) t₀ := by
         calc rowShiftIterate L k t₀
             = rowShiftIterate L (k % e + e * (k / e)) t₀ := by rw [← hcomm]
           _ = rowShiftIterate L (k % e) (rowShiftIterate L (e * (k / e)) t₀) :=
               rowShiftIterate_add _ _ _
           _ = rowShiftIterate L (k % e) t₀ := by
-              rw [rowShiftIterate_mul t₀ hperiod (k / e)]
+              -- `claim_row_config_shift_period_divides` の e(t₀) | e q の場合
+              rw [(rowShiftIterate_eq_self_iff t₀ (e * (k / e))).mpr (Dvd.intro _ rfl)]
       have hback : e - (e - k % e) = k % e := by omega
       have hteq : t = rowShiftIterate L (e - (e - k % e)) t₀ := by
         rw [hback, hk, hstep]
