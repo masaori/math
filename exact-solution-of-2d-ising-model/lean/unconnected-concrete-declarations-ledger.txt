@@ -854,11 +854,8 @@ Ising2D.toMatrixAlgHom_basis
 Ising2D.toMatrixAlgHom_tprod
 Ising2D.trace_add_matrix
 Ising2D.trace_binaryWordMatrixSum
-Ising2D.trace_conj
 Ising2D.trace_of_scalar_multiple
-Ising2D.trace_one_eq_card
 Ising2D.trace_power_upper_bound_physical
-Ising2D.trace_units_conj
 Ising2D.two_Kc_sub_fifth_pos
 Ising2D.two_pi_mul_Gsecond
 Ising2D.two_real_inclusion_sub_one

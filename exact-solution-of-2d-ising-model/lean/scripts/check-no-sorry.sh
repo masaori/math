@@ -757,7 +757,6 @@ targets=(
   Ising2D.trace_eq_sum_diag
   Ising2D.trace_linear
   Ising2D.trace_cyclic
-  Ising2D.trace_one_eq_card
   Ising2D.trace_identity_eq_sum_one
   Ising2D.real_inclusion_of_power
   Ising2D.real_inclusion_of_power_of_necSuf
@@ -769,7 +768,6 @@ targets=(
   Ising2D.real_inclusion_of_finite_sum_succ_of_necSuf
   Ising2D.complex_finset_sum_eq_finSumLeft
   "Ising2D.NecSuf.map_finSumLeft_of_map_add'"
-  Ising2D.trace_conj
   Ising2D.trace_similarity_invariant_tensorPow
   Ising2D.trace_of_idempotent
   Ising2D.isCompl_range_ker_of_idempotent
