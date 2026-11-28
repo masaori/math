@@ -14,7 +14,7 @@
 - 宣言は `GlobalIdentities.lean` と同じく名前空間 `Clifford.SplitData` に置く。A := Cl(V,q) は `D.space.cliffordAlgebra`、
   B := Mat_{P_M}(ℂ) は `D.matrixAlgebra`、P_M が有限集合であることは `isFiniteSet_powerSet D.M`（証明の中では hX）。
 - B の線型空間 U_vec(B) は `D.matrixAlgebra.toComplexVectorSpace` で、本文 claim_matrices_indexed_by_finite_set_form_complex_vector_space の
-  `matricesVectorSpace` と定義どおりに一致する（`matricesComplexAlgebra_toComplexVectorSpace`、rfl）。
+  `matricesVectorSpace` と定義どおりに一致する。
 - 本文が「行列の和・スカラー倍・単位行列の定義」と項ごとの比較を引く行は、項ごとの等式が `rfl` の
   `sumOverFiniteSet_double_congr` の行である。
 
@@ -281,7 +281,10 @@ theorem homomorphismFromMatrix_isHom :
             (fun S => sumOverFiniteSet Bv hX (fun T => Mat.entry F S T) (fun T => matrixUnit S T)))) (Ψ G) := by
           rw [hΨ.map_double_sumOverFiniteSet hX hX]
       _ = A.mul (Ψ F) (Ψ G) := by rw [← hdecomp F]
-  exact ⟨⟨hΨ.map_add, hmul, hone⟩, hΨ⟩
+  -- 加法を保つことと（ハ）と（イ）により、Ψ は U_ring(B) から U_ring(A) への環の準同型
+  -- （def_underlying_ring_and_vector_space_of_algebra・def_ring_homomorphism）
+  have hring : IsRingHomomorphism (underlyingRing B) (underlyingRing A) Ψ := ⟨hΨ.map_add, hmul, hone⟩
+  exact ⟨hring, hΨ⟩
 
 end
 

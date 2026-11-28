@@ -5,8 +5,6 @@ K := ℂ、n := -1_ℂ への特殊化から得られることを示す導出版
   具体版の主張                                                     必要十分版の主張（NecSuf.Clifford.SplitData.…）
   annihilation_commute_vacuumFactor                                annihilation_commute_vacuumFactor
   creation_commute_vacuumFactor                                    creation_commute_vacuumFactor
-  annihilation_mul_vacuumElement                                   annihilation_mul_vacuumElement
-  vacuumElement_mul_creation                                       vacuumElement_mul_creation
   creation_mul_initialCreationProduct                              creation_mul_initialCreationProduct
   creation_mul_orderedCreationProduct_of_not_mem                   creation_mul_orderedCreationProduct_of_not_mem
   creation_mul_orderedCreationProduct_of_mem                       creation_mul_orderedCreationProduct_of_mem
@@ -157,22 +155,6 @@ theorem creation_commute_vacuumFactor_of_necSuf {i j : ℕ} (hi : 1 ≤ i ∧ i 
   intro Φ hΦ hΦγ
   rw [hΦ.map_mul, hΦ.map_mul, toN_creation hΦγ, toN_vacuumFactor hΦ hΦγ]
   exact D.toNecSuf.creation_commute_vacuumFactor complexCliffordLaws add_neg_cancel hi hj hij
-
-/-- 本文 `claim_annihilation_generator_times_vacuum_element_is_zero` を必要十分版から得る。 -/
-theorem annihilation_mul_vacuumElement_of_necSuf {i : ℕ} (hi : 1 ≤ i ∧ i ≤ D.M) :
-    D.space.cliffordAlgebra.mul (D.annihilation i) D.vacuumElement = D.space.cliffordAlgebra.zero := by
-  apply D.equal_of_toN_eq
-  intro Φ hΦ hΦγ
-  rw [hΦ.map_mul, toN_annihilation hΦγ, toN_vacuumElement hΦ hΦγ, toN_zero hΦ]
-  exact D.toNecSuf.annihilation_mul_vacuumElement complexCliffordLaws add_neg_cancel hi
-
-/-- 本文 `claim_vacuum_element_times_creation_generator_is_zero` を必要十分版から得る。 -/
-theorem vacuumElement_mul_creation_of_necSuf {i : ℕ} (hi : 1 ≤ i ∧ i ≤ D.M) :
-    D.space.cliffordAlgebra.mul D.vacuumElement (D.creation i) = D.space.cliffordAlgebra.zero := by
-  apply D.equal_of_toN_eq
-  intro Φ hΦ hΦγ
-  rw [hΦ.map_mul, toN_creation hΦγ, toN_vacuumElement hΦ hΦγ, toN_zero hΦ]
-  exact D.toNecSuf.vacuumElement_mul_creation complexCliffordLaws add_neg_cancel hi
 
 /-- 本文 `claim_creation_generator_passes_initial_creation_factors_with_sign` を必要十分版から得る。 -/
 theorem creation_mul_initialCreationProduct_of_necSuf {i : ℕ} (T : PowerSet D.M) :

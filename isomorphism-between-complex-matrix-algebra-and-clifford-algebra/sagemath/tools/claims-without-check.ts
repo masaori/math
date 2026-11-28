@@ -58,7 +58,6 @@ export const excludedLabels: readonly ExcludedLabels[] = [
     reason:
       "整数・番号・ℂ の元についての主張で、行列を含まない（個数 N_i(T)・符号 ς(n) の性質は、それを使う生成作用素の行列の検算が成分ごとに確かめる）",
     labels: [
-      "claim_number_of_pairs_of_subsets_is_at_least_one",
       "claim_two_element_set_is_finite_set",
       "claim_ordered_sums_of_integers_with_equal_terms_are_equal",
       "claim_count_below_index_after_adding_one_element",

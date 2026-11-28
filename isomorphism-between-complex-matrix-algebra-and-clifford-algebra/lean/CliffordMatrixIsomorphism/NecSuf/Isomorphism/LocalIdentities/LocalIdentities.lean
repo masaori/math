@@ -13,8 +13,6 @@
   def_vacuum_element_of_split_clifford_algebra                                              vacuumElement（P）
   claim_annihilation_generator_commutes_with_other_number_pair                              annihilation_commute_vacuumFactor
   claim_creation_generator_commutes_with_other_number_pair                                  creation_commute_vacuumFactor
-  claim_annihilation_generator_times_vacuum_element_is_zero                                 annihilation_mul_vacuumElement
-  claim_vacuum_element_times_creation_generator_is_zero                                     vacuumElement_mul_creation
   claim_creation_generator_passes_initial_creation_factors_with_sign                        creation_mul_initialCreationProduct
   claim_creation_generator_times_ordered_creation_product_without_index                     creation_mul_orderedCreationProduct_of_not_mem
   claim_creation_generator_times_ordered_creation_product_with_index_is_zero                creation_mul_orderedCreationProduct_of_mem
@@ -195,63 +193,6 @@ theorem creation_commute_vacuumFactor (hneg : ∀ a : K, a + -a = 0) {i j : ℕ}
     _ = A.mul (D.vacuumFactor C j) (D.creation C i) := rfl
 
 /-! ### 真空への射影にあたる元と生成元の積 -/
-
-/-- 本文 `claim_annihilation_generator_times_vacuum_element_is_zero` の必要十分版：a_i ·_{Cl} P = 0_{Cl}。 -/
-theorem annihilation_mul_vacuumElement (hneg : ∀ a : K, a + -a = 0) {i : ℕ} (hi : 1 ≤ i ∧ i ≤ D.M) :
-    ((D.space C).cliffordAlgebra C).mul (D.annihilation C i) (D.vacuumElement C)
-      = ((D.space C).cliffordAlgebra C).zero := by
-  let A := (D.space C).cliffordAlgebra C
-  have h00 : (0 : K) + 0 = 0 := C.congruence.zero_add_zero
-  let x := D.vacuumFactor C
-  let L := AlgebraOver.orderedProduct A (i - 1) x
-  let R := AlgebraOver.orderedProduct A (D.M - i) (fun r => x (i + r))
-  -- 準備：a_i ·_A L = L ·_A a_i
-  have hprep : A.mul (D.annihilation C i) L = A.mul L (D.annihilation C i) :=
-    commute_orderedProduct A (D.annihilation C i) (i - 1) x fun k hk1 hk =>
-      D.annihilation_commute_vacuumFactor C hneg hi ⟨hk1, by omega⟩ (by omega)
-  calc A.mul (D.annihilation C i) (D.vacuumElement C)
-      = A.mul (D.annihilation C i) (A.mul L (A.mul (x i) R)) := by
-        rw [vacuumElement, orderedProduct_singleOut A D.M i hi.1 hi.2 x]
-    _ = A.mul (A.mul (D.annihilation C i) L) (A.mul (x i) R) := (A.mul_assoc _ _ _).symm
-    _ = A.mul (A.mul L (D.annihilation C i)) (A.mul (x i) R) := by rw [hprep]
-    _ = A.mul L (A.mul (D.annihilation C i) (A.mul (x i) R)) := A.mul_assoc _ _ _
-    _ = A.mul L (A.mul (A.mul (D.annihilation C i) (x i)) R) := by
-        rw [A.mul_assoc (D.annihilation C i) (x i) R]
-    _ = A.mul L (A.mul (A.mul (D.annihilation C i) (A.mul (D.annihilation C i) (D.creation C i))) R) := rfl
-    _ = A.mul L (A.mul (A.mul (A.mul (D.annihilation C i) (D.annihilation C i)) (D.creation C i)) R) := by
-        rw [A.mul_assoc (D.annihilation C i) (D.annihilation C i) (D.creation C i)]
-    _ = A.mul L (A.mul (A.mul A.zero (D.creation C i)) R) := by rw [D.annihilation_mul_self C hneg i]
-    _ = A.mul L (A.mul A.zero R) := by rw [zero_mul_eq_zero h00 A (D.creation C i)]
-    _ = A.mul L A.zero := by rw [zero_mul_eq_zero h00 A R]
-    _ = A.zero := mul_zero_eq_zero h00 A L
-
-/-- 本文 `claim_vacuum_element_times_creation_generator_is_zero` の必要十分版：P ·_{Cl} a†_i = 0_{Cl}。 -/
-theorem vacuumElement_mul_creation (hneg : ∀ a : K, a + -a = 0) {i : ℕ} (hi : 1 ≤ i ∧ i ≤ D.M) :
-    ((D.space C).cliffordAlgebra C).mul (D.vacuumElement C) (D.creation C i)
-      = ((D.space C).cliffordAlgebra C).zero := by
-  let A := (D.space C).cliffordAlgebra C
-  have h00 : (0 : K) + 0 = 0 := C.congruence.zero_add_zero
-  let x := D.vacuumFactor C
-  let L := AlgebraOver.orderedProduct A (i - 1) x
-  let R := AlgebraOver.orderedProduct A (D.M - i) (fun r => x (i + r))
-  -- 準備：a†_i ·_A R = R ·_A a†_i
-  have hprep : A.mul (D.creation C i) R = A.mul R (D.creation C i) :=
-    commute_orderedProduct A (D.creation C i) (D.M - i) (fun r => x (i + r)) fun r hr1 hr =>
-      D.creation_commute_vacuumFactor C hneg hi ⟨by omega, by omega⟩ (by omega)
-  calc A.mul (D.vacuumElement C) (D.creation C i)
-      = A.mul (A.mul L (A.mul (x i) R)) (D.creation C i) := by
-        rw [vacuumElement, orderedProduct_singleOut A D.M i hi.1 hi.2 x]
-    _ = A.mul L (A.mul (A.mul (x i) R) (D.creation C i)) := A.mul_assoc _ _ _
-    _ = A.mul L (A.mul (x i) (A.mul R (D.creation C i))) := by rw [A.mul_assoc (x i) R (D.creation C i)]
-    _ = A.mul L (A.mul (x i) (A.mul (D.creation C i) R)) := by rw [hprep]
-    _ = A.mul L (A.mul (A.mul (x i) (D.creation C i)) R) := by rw [A.mul_assoc (x i) (D.creation C i) R]
-    _ = A.mul L (A.mul (A.mul (A.mul (D.annihilation C i) (D.creation C i)) (D.creation C i)) R) := rfl
-    _ = A.mul L (A.mul (A.mul (D.annihilation C i) (A.mul (D.creation C i) (D.creation C i))) R) := by
-        rw [A.mul_assoc (D.annihilation C i) (D.creation C i) (D.creation C i)]
-    _ = A.mul L (A.mul (A.mul (D.annihilation C i) A.zero) R) := by rw [D.creation_mul_self C hneg i]
-    _ = A.mul L (A.mul A.zero R) := by rw [mul_zero_eq_zero h00 A (D.annihilation C i)]
-    _ = A.mul L A.zero := by rw [zero_mul_eq_zero h00 A R]
-    _ = A.zero := mul_zero_eq_zero h00 A L
 
 /-! ### 生成の積に生成元を左から掛ける -/
 

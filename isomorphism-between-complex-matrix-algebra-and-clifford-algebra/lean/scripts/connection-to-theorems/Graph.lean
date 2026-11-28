@@ -42,7 +42,7 @@ def numberedGenerated (s : String) : Bool :=
 
 /-- 自動生成の定数・構成子・射影を、それを生んだ宣言へ戻す。
 ユーザーの宣言を畳まないよう、名前の形だけでなく親の種類も見る。帰納型の付属物（`rec` など）は親が帰納型のとき、
-`inj`・`injEq`・`sizeOf_spec`・`noConfusion` は親が構成子のときだけ畳む。`ext`・`ext_iff` は手で書いた定理と見分けられないので畳まない。 -/
+`inj`・`injEq`・`sizeOf_spec`・`noConfusion`・`elim`（構成子ごとに自動で作られる `PauliLabel.x.elim` の類）は親が構成子のときだけ畳む。`ext`・`ext_iff` は手で書いた定理と見分けられないので畳まない。 -/
 partial def rootDecl (env : Environment) (n : Name) : Name :=
   match env.find? n with
   | some (.ctorInfo c) => rootDecl env c.induct
@@ -65,7 +65,7 @@ partial def rootDecl (env : Environment) (n : Name) : Name :=
             | _ => false
           let generated := s.startsWith "_" || numberedGenerated s ||
             s == "eq_def" || s == "eq_unfold" || s == "splitter" || s == "congr_simp" ||
-            (parentIsCtor && (s == "inj" || s == "injEq" || s == "sizeOf_spec" || s == "noConfusion")) ||
+            (parentIsCtor && (s == "inj" || s == "injEq" || s == "sizeOf_spec" || s == "noConfusion" || s == "elim")) ||
             (parentIsInductive && ["casesOn", "recOn", "rec", "noConfusion", "noConfusionType",
               "ctorIdx", "below", "brecOn", "ibelow", "binductionOn",
               "ofNat", "toCtorIdx", "ctorElim", "ctorElimType", "ofNat_ctorIdx"].contains s)

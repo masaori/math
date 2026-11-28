@@ -3,10 +3,9 @@
 人手証明と 1 対 1 に対応させる。mathlib の `Matrix`・`Finset.sum` は使わない。
 
   本文のラベル                                                     このファイル
-  def_matrix_unit                                                  matrixUnit・entry_matrixUnit
+  def_matrix_unit                                                  matrixUnit
   claim_product_of_matrix_units                                    matrixUnit_mul_matrixUnit
   claim_matrix_entry_map_is_linear_map                             entryMap・entryMap_isComplexLinearMap
-  claim_decomposition_of_identity_matrix_into_matrix_units         sum_matrixUnit_diagonal_eq_one
   claim_matrix_is_double_sum_of_entries_times_matrix_units         eq_double_sum_entry_smul_matrixUnit
 
 本文が「i = j と j = i は同値なので、場合分けが一致する」（def_kronecker_delta）とする行は、
@@ -48,9 +47,6 @@ open MatrixUnits
 
 /-- 本文 `def_matrix_unit`：(E_{x,y})_{u,v} := δ_{x,u} ·_ℂ δ_{y,v}。 -/
 def matrixUnit [DecidableEq X] (x y : X) : Mat X := fun p => kroneckerDelta x p.1 * kroneckerDelta y p.2
-
-theorem entry_matrixUnit [DecidableEq X] (x y u v : X) :
-    Mat.entry (matrixUnit x y) u v = kroneckerDelta x u * kroneckerDelta y v := rfl
 
 /-- 本文 `claim_product_of_matrix_units`：E_{x,y} ·_{Mat_X} E_{z,w} = δ_{y,z} ∗_{Mat_X} E_{x,w}。 -/
 theorem matrixUnit_mul_matrixUnit (hX : IsFiniteSet X) [DecidableEq X] (x y z w : X) :
@@ -109,33 +105,6 @@ theorem entryMap_isComplexLinearMap (X : Type u) (p q : X) :
     _ = l * Mat.entry A p q := rfl
     _ = complexNumbersVectorSpace.smul l (Mat.entry A p q) := rfl
     _ = complexNumbersVectorSpace.smul l (entryMap p q A) := rfl
-
-/-- 本文 `claim_decomposition_of_identity_matrix_into_matrix_units`：Σ_{x∈X} 1_ℂ ∗_{Mat_X} E_{x,x} = 1_{Mat_X}。 -/
-theorem sum_matrixUnit_diagonal_eq_one (hX : IsFiniteSet X) [DecidableEq X] :
-    sumOverFiniteSet (matricesVectorSpace X) hX (fun _ => 1) (fun x => matrixUnit x x) = Mat.one :=
-  Mat.ext fun p q => by
-  let S := complexNumbersVectorSpace
-  -- （準備）1_ℂ ·_{ℂ^vec} ent_{p,q}(E_{x,x}) = δ_{p,x} ·_{ℂ^vec} δ_{q,x}
-  have hprep : ∀ x : X, S.smul 1 (entryMap p q (matrixUnit x x))
-      = S.smul (kroneckerDelta p x) (kroneckerDelta q x) := fun x => calc
-    S.smul 1 (entryMap p q (matrixUnit x x)) = S.smul 1 (Mat.entry (matrixUnit x x) p q) := rfl
-    _ = S.smul 1 (kroneckerDelta x p * kroneckerDelta x q) := rfl
-    _ = 1 * (kroneckerDelta x p * kroneckerDelta x q) := rfl
-    _ = kroneckerDelta x p * kroneckerDelta x q := by
-        rw [_root_.one_mul (kroneckerDelta x p * kroneckerDelta x q)]
-    _ = kroneckerDelta p x * kroneckerDelta q x := by
-        rw [kroneckerDelta_swap x p, kroneckerDelta_swap x q]
-    _ = S.smul (kroneckerDelta p x) (kroneckerDelta q x) := rfl
-  calc Mat.entry (sumOverFiniteSet (matricesVectorSpace X) hX (fun _ => 1) (fun x => matrixUnit x x)) p q
-      = entryMap p q
-          (sumOverFiniteSet (matricesVectorSpace X) hX (fun _ => 1) (fun x => matrixUnit x x)) := rfl
-    _ = sumOverFiniteSet S hX (fun _ => 1) (fun x => entryMap p q (matrixUnit x x)) :=
-        (entryMap_isComplexLinearMap X p q).map_sumOverFiniteSet hX _ _
-    _ = sumOverFiniteSet S hX (fun x => kroneckerDelta p x) (fun x => kroneckerDelta q x) :=
-        sumOverFiniteSet_congr S hX _ _ _ _ hprep
-    _ = kroneckerDelta q p := sumOverFiniteSet_kroneckerDelta S hX (fun x => kroneckerDelta q x) p
-    _ = kroneckerDelta p q := kroneckerDelta_swap q p
-    _ = Mat.entry (Mat.one : Mat X) p q := rfl
 
 /-- 本文 `claim_matrix_is_double_sum_of_entries_times_matrix_units`：
 F = Σ_{x∈X} 1_ℂ ∗_{Mat_X} (Σ_{y∈X} F_{x,y} ∗_{Mat_X} E_{x,y})。 -/

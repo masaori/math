@@ -170,14 +170,6 @@ theorem inducedHom_γ (Q : QuadraticSpaceWithBasis V) (Q' : QuadraticSpaceWithBa
     inducedHom Q Q' θ hθ (Q.γ v) = Q'.γ (θ v) :=
   (Classical.choose_spec (existsUnique_inducedHom Q Q' θ hθ)).1.2 v
 
-/-- 本文 `def_homomorphism_of_clifford_algebras_induced_by_isometry`：Cl(θ) は、Θ ∘ γ = γ' ∘ θ を満たす準同型のどれとも等しい
-（存在と一意性の主張の一意性）。 -/
-theorem inducedHom_unique (Q : QuadraticSpaceWithBasis V) (Q' : QuadraticSpaceWithBasis V') (θ : V → V')
-    (hθ : IsIsometry Q.space Q'.space Q.form Q'.form θ) (Θ' : Q.Cl → Q'.Cl)
-    (hΘ' : IsComplexAlgebraHomomorphism Q.cliffordAlgebra Q'.cliffordAlgebra Θ')
-    (hΘ'γ : ∀ v : V, Θ' (Q.γ v) = Q'.γ (θ v)) : Θ' = inducedHom Q Q' θ hθ :=
-  (Classical.choose_spec (existsUnique_inducedHom Q Q' θ hθ)).2 Θ' ⟨hΘ', hΘ'γ⟩
-
 /-- 本文 `claim_homomorphisms_induced_by_inverse_isometries_compose_to_identity`：σ : (V,q) → (V',q')、τ : (V',q') → (V,q) が
 等長写像で、すべての x で τ(σ(x)) = x なら、すべての a ∈ Cl(V,q) で Cl(τ)(Cl(σ)(a)) = a。
 Ξ := Cl(τ) ∘ Cl(σ) と id_A が γ の上で一致することを示し、普遍性の一意性（A := Cl(V,q)、線型写像 γ）で Ξ = id_A を得る。 -/

@@ -8,16 +8,14 @@
   map_eq_of_congruent                    n + 1 = 1 + n、1 + n = 0、0 + 0 = 0（準備の ((-1_ℂ) ∗_B y) +_B y = 0_B の五行）
   inducedMap の定義                       使わない
   inducedMap_eq・inducedMap_projection    `CongruenceLaws K n`（剰余類の同値と、上の主張を経由する）
-  inducedMap_isAlgebraHomomorphism・eq_inducedMap_of_comp_eq
+  inducedMap_isAlgebraHomomorphism
                                          `CongruenceLaws K n` と n · λ = λ · n（始域の商代数が K-代数であることに要る）
-  eq_inducedMap_of_comp_eq               `CongruenceLaws K n`（inducedMap_projection を経由する）
 
 各主張が使う φ・I・ψ の仮定:
 
-  map_eq_of_congruent・inducedMap_eq・inducedMap_projection・eq_inducedMap_of_comp_eq
+  map_eq_of_congruent・inducedMap_eq・inducedMap_projection
                                          φ は線型写像であること（加法とスカラー倍を保つことだけ。
                                          積と 1 を保つことは使わない）。I は零を含み、和と左からの積で閉じること（`IsLeftIdeal`）。
-                                         eq_inducedMap_of_comp_eq は、ψ が準同型であることを使わない（ψ ∘ π_I = φ と π_I の全射性だけで決まる）。
   inducedMap_isAlgebraHomomorphism       φ は代数の準同型、I は両側イデアル（積を保つことに要る）
 -/
 import CliffordMatrixIsomorphism.NecSuf.MathematicalToolkit.IdealAndQuotientAlgebra.QuotientAlgebra
@@ -124,18 +122,5 @@ theorem inducedMap_isAlgebraHomomorphism [Zero K] {SA : AlgebraOver K A} {SB : A
       _ = SB.smul l (φ a) := hφ.map_smul l a
       _ = SB.smul l (inducedMap SA n I φ (projection SA n I a)) := by rw [hcomp a]
   exact ⟨⟨hadd, hmul, hone⟩, ⟨hadd, hsmul⟩⟩
-
-/-- 本文 `claim_homomorphism_from_quotient_algebra_composing_with_projection_is_unique`：
-商代数からの準同型 ψ が ψ(π_I(a)) = φ(a) を満たすなら ψ = φ̄。X の代表 a を全射性でとる。
-本文の前提のうち「ψ は ℂ-代数の準同型」は証明で使わないので置かない（ψ は A/I から B への写像であればよい）。 -/
-theorem eq_inducedMap_of_comp_eq [Zero K] {SA : AlgebraOver K A} {SB : AlgebraOver K B} {n : K} {I : Set A}
-    {φ : A → B} (hI : IsLeftIdeal SA I) (hL : CongruenceLaws K n)
-    (hφ : VectorSpace.IsLinearMap SA.toVectorSpace SB.toVectorSpace φ)
-    (hφI : ∀ x ∈ I, φ x = SB.zero) (ψ : QuotientSet SA n I → B)
-    (hψφ : ∀ a : A, ψ (projection SA n I a) = φ a) (X : QuotientSet SA n I) :
-    ψ X = inducedMap SA n I φ X := by
-  obtain ⟨a, rfl⟩ := projection_surjective SA n I X
-  calc ψ (projection SA n I a) = φ a := hψφ a
-    _ = inducedMap SA n I φ (projection SA n I a) := (inducedMap_projection hI hL hφ hφI a).symm
 
 end CliffordMatrixIsomorphism.NecSuf.AlgebraOver

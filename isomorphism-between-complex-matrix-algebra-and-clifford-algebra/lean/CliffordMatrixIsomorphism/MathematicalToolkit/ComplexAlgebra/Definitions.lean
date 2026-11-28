@@ -7,7 +7,6 @@
   def_complex_algebra_homomorphism                   IsComplexAlgebraHomomorphism と、書き出した四つの条件
                                                      （map_add・map_mul・map_one・map_smul）
   def_underlying_ring_and_vector_space_of_algebra    underlyingRing（U_ring(A)）・underlyingVectorSpace（U_vec(A)）・
-                                                     IsComplexAlgebraHomomorphism.isRingHomomorphism_underlying・
                                                      IsComplexAlgebraHomomorphism.isLinearMap_underlying
   def_ordered_product_in_algebra                     partialOrderedProduct（Π_m）・orderedProduct（Π_n）
   def_subalgebra                                     IsSubalgebra
@@ -99,12 +98,6 @@ def underlyingRing (SA : ComplexAlgebra A) : UnitalRing A := SA.toUnitalRing
 
 /-- 本文 `def_underlying_ring_and_vector_space_of_algebra`：U_vec(A) := (A, +_A, ∗_A, 0_A)。 -/
 def underlyingVectorSpace (SA : ComplexAlgebra A) : ComplexVectorSpace A := SA.toComplexVectorSpace
-
-/-- 本文 `def_underlying_ring_and_vector_space_of_algebra`：ℂ-代数の準同型は U_ring(A) から U_ring(B) への環の準同型。 -/
-theorem IsComplexAlgebraHomomorphism.isRingHomomorphism_underlying {SA : ComplexAlgebra A}
-    {SB : ComplexAlgebra B} {φ : A → B} (h : IsComplexAlgebraHomomorphism SA SB φ) :
-    IsRingHomomorphism (underlyingRing SA) (underlyingRing SB) φ :=
-  h.isRingHomomorphism
 
 /-- 本文 `def_underlying_ring_and_vector_space_of_algebra`：ℂ-代数の準同型は U_vec(A) から U_vec(B) への線型写像。 -/
 theorem IsComplexAlgebraHomomorphism.isLinearMap_underlying {SA : ComplexAlgebra A}

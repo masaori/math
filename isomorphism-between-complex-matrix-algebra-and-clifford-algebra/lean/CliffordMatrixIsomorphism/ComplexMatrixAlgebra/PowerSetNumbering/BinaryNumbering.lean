@@ -4,7 +4,7 @@
 
   本文のラベル                                         このファイル
   def_binary_numbering_of_power_set                    twoPower（2^M）・twoPower_succ（2^M = 2^{M-1} + 2^{M-1}）・
-                                                       one_le_twoPower（2^M ≥ 1）・binaryNumbering（e_M）・
+                                                       binaryNumbering（e_M）・
                                                        binaryNumbering_succ_of_le・binaryNumbering_succ_of_gt（e_M の二つの場合）
   claim_binary_numbering_is_numbering_of_power_set     not_mem_binaryNumbering_succ_of_le（（ア））・
                                                        mem_binaryNumbering_succ_of_gt（（イ））・
@@ -30,14 +30,6 @@ def twoPower : ℕ → ℕ
 theorem twoPower_succ (M : ℕ) : twoPower (M + 1) = twoPower M + twoPower M := by
   show 2 * twoPower M = twoPower M + twoPower M
   omega
-
-/-- 本文 `def_binary_numbering_of_power_set`：2^M ∈ ℤ_{≥1}。 -/
-theorem one_le_twoPower : ∀ M : ℕ, 1 ≤ twoPower M
-  | 0 => le_refl 1
-  | M + 1 => by
-    have h := one_le_twoPower M
-    rw [twoPower_succ]
-    omega
 
 /-- 本文 `def_binary_numbering_of_power_set`：1 ≤ k ≤ 2^{M-1} なら e_{M-1}(k) ⊆ {1,…,M-1} ⊆ {1,…,M}。 -/
 theorem subset_of_powerSet_succ {M : ℕ} (S : PowerSet M) :

@@ -2,9 +2,8 @@
 章「複素行列環」の、有限集合で添字づけた行列の集合が ℂ-代数であることの具体版。人手証明と 1 対 1 に対応させる。
 
   本文のラベル                                                  このファイル
-  claim_matrices_indexed_by_finite_set_form_complex_algebra     matricesComplexAlgebra・
-                                                                matricesComplexAlgebra_toComplexVectorSpace（二つ目の条件の組は
-                                                                matricesVectorSpace そのものであること）
+  claim_matrices_indexed_by_finite_set_form_complex_algebra     matricesComplexAlgebra（二つ目の条件の組は定義により
+                                                                matricesVectorSpace そのもの）
 
 本文の四つの条件の根拠は、欄ごとに次のとおりである。
   環の加法の四つ（一つ目の条件）・スカラー倍の四つ（二つ目の条件）   matricesVectorSpace の欄
@@ -57,10 +56,5 @@ noncomputable def matricesComplexAlgebra (hX : IsFiniteSet X) [DecidableEq X] : 
   -- 三つ目・四つ目の条件
   smul_mul_left := mat_smul_mul_left hX
   smul_mul_right := mat_smul_mul_right hX
-
-/-- 本文 `claim_matrices_indexed_by_finite_set_form_complex_algebra` の二つ目の条件：
-二つ目の条件の組 (Mat_X(ℂ), +_{Mat_X}, ∗_{Mat_X}, 0_{Mat_X}) は `matricesVectorSpace X` である。 -/
-theorem matricesComplexAlgebra_toComplexVectorSpace (hX : IsFiniteSet X) [DecidableEq X] :
-    (matricesComplexAlgebra hX).toComplexVectorSpace = matricesVectorSpace X := rfl
 
 end CliffordMatrixIsomorphism.ComplexMatrixAlgebra

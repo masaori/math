@@ -4,11 +4,11 @@
 （calc の一行が本文の一行）。
 
   本文のラベル                                                                       このファイル
-  def_pauli_matrix_x                                                                 pauliX・pauliX_entries
-  def_pauli_matrix_y                                                                 pauliY・pauliY_entries
+  def_pauli_matrix_x                                                                 pauliX
+  def_pauli_matrix_y                                                                 pauliY
   def_pauli_matrix_z                                                                 pauliZ・pauliZ_entries
-  def_matrix_exchanging_pauli_z_and_x                                                exchangeMatrix・exchangeMatrix_entries
-  def_half_of_matrix_exchanging_pauli_z_and_x                                        halfExchangeMatrix・halfExchangeMatrix_entries
+  def_matrix_exchanging_pauli_z_and_x                                                exchangeMatrix
+  def_half_of_matrix_exchanging_pauli_z_and_x                                        halfExchangeMatrix
   claim_entries_of_combination_of_off_diagonal_matrix_units                          entries_offDiagonalCombination
   claim_matrix_exchanging_pauli_matrices_times_its_half_is_identity                  exchangeMatrix_mul_halfExchangeMatrix
   claim_half_times_matrix_exchanging_pauli_matrices_is_identity                      halfExchangeMatrix_mul_exchangeMatrix
@@ -93,37 +93,11 @@ def exchangeMatrix : Mat (Idx 2) := matrixOfEntries 1 1 1 (-1)
 noncomputable def halfExchangeMatrix : Mat (Idx 2) :=
   matrixOfEntries inverseOfTwo inverseOfTwo inverseOfTwo (-inverseOfTwo)
 
-/-- 本文 `def_pauli_matrix_x` の四つの成分。 -/
-theorem pauliX_entries :
-    Mat.entry pauliX idxOne idxOne = 0 ∧ Mat.entry pauliX idxOne idxTwo = 1
-      ∧ Mat.entry pauliX idxTwo idxOne = 1 ∧ Mat.entry pauliX idxTwo idxTwo = 0 :=
-  matrixOfEntries_entries 0 1 1 0
-
-/-- 本文 `def_pauli_matrix_y` の四つの成分。 -/
-theorem pauliY_entries :
-    Mat.entry pauliY idxOne idxOne = 0 ∧ Mat.entry pauliY idxOne idxTwo = -imaginaryUnit
-      ∧ Mat.entry pauliY idxTwo idxOne = imaginaryUnit ∧ Mat.entry pauliY idxTwo idxTwo = 0 :=
-  matrixOfEntries_entries 0 (-imaginaryUnit) imaginaryUnit 0
-
 /-- 本文 `def_pauli_matrix_z` の四つの成分。 -/
 theorem pauliZ_entries :
     Mat.entry pauliZ idxOne idxOne = 1 ∧ Mat.entry pauliZ idxOne idxTwo = 0
       ∧ Mat.entry pauliZ idxTwo idxOne = 0 ∧ Mat.entry pauliZ idxTwo idxTwo = -1 :=
   matrixOfEntries_entries 1 0 0 (-1)
-
-/-- 本文 `def_matrix_exchanging_pauli_z_and_x` の四つの成分。 -/
-theorem exchangeMatrix_entries :
-    Mat.entry exchangeMatrix idxOne idxOne = 1 ∧ Mat.entry exchangeMatrix idxOne idxTwo = 1
-      ∧ Mat.entry exchangeMatrix idxTwo idxOne = 1 ∧ Mat.entry exchangeMatrix idxTwo idxTwo = -1 :=
-  matrixOfEntries_entries 1 1 1 (-1)
-
-/-- 本文 `def_half_of_matrix_exchanging_pauli_z_and_x` の四つの成分。 -/
-theorem halfExchangeMatrix_entries :
-    Mat.entry halfExchangeMatrix idxOne idxOne = inverseOfTwo
-      ∧ Mat.entry halfExchangeMatrix idxOne idxTwo = inverseOfTwo
-      ∧ Mat.entry halfExchangeMatrix idxTwo idxOne = inverseOfTwo
-      ∧ Mat.entry halfExchangeMatrix idxTwo idxTwo = -inverseOfTwo :=
-  matrixOfEntries_entries inverseOfTwo inverseOfTwo inverseOfTwo (-inverseOfTwo)
 
 /-! ### 二つの非対角の行列単位の線型結合 -/
 

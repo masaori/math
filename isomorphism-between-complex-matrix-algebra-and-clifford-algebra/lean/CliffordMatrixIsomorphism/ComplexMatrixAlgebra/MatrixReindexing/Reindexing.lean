@@ -2,8 +2,8 @@
 章「複素行列環」の、番号付けによる行列の添字の付け替えとその逆の具体版。人手証明と 1 対 1 に対応させる。
 
   本文のラベル                                                              このファイル
-  def_reindexing_of_matrices_by_numbering                                   reindexMatrix（ν_e）・entry_reindexMatrix
-  def_reindexing_of_matrices_by_inverse_numbering                           inverseReindexMatrix（μ_e）・entry_inverseReindexMatrix
+  def_reindexing_of_matrices_by_numbering                                   reindexMatrix（ν_e）
+  def_reindexing_of_matrices_by_inverse_numbering                           inverseReindexMatrix（μ_e）
   claim_reindexing_of_matrices_by_numbering_is_algebra_homomorphism         reindexMatrix_add・reindexMatrix_mul・reindexMatrix_one・
                                                                             reindexMatrix_smul（書き出した四つの等式）・
                                                                             reindexMatrix_isComplexAlgebraHomomorphism
@@ -41,17 +41,10 @@ variable {X : Type u}
 def reindexMatrix {n : ℕ} (e : Idx n → X) (F : Mat X) : Mat (Idx n) := fun p =>
   Mat.entry F (e p.1) (e p.2)
 
-theorem entry_reindexMatrix {n : ℕ} (e : Idx n → X) (F : Mat X) (k l : Idx n) :
-    Mat.entry (reindexMatrix e F) k l = Mat.entry F (e k) (e l) := rfl
-
 /-- 本文 `def_reindexing_of_matrices_by_inverse_numbering`：μ_e(G)_{x,y} := G_{e^{-1}(x),e^{-1}(y)}。 -/
 noncomputable def inverseReindexMatrix {n : ℕ} {e : Idx n → X} (he : IsNumbering n e)
     (G : Mat (Idx n)) : Mat X := fun p =>
   Mat.entry G (he.inv p.1) (he.inv p.2)
-
-theorem entry_inverseReindexMatrix {n : ℕ} {e : Idx n → X} (he : IsNumbering n e)
-    (G : Mat (Idx n)) (x y : X) :
-    Mat.entry (inverseReindexMatrix he G) x y = Mat.entry G (he.inv x) (he.inv y) := rfl
 
 /-! ### ν_e は ℂ-代数の準同型である -/
 

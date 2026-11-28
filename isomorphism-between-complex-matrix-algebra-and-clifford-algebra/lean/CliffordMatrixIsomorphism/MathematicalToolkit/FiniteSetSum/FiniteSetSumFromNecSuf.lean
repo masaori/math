@@ -58,12 +58,6 @@ theorem sumOverFiniteSet_eq_of_necSuf (S : ComplexVectorSpace V) {X : Type w} (h
   rw [sumOverFiniteSet_eq_necSuf, linearCombination_eq_necSuf]
   exact NecSuf.VectorSpace.sumOverFiniteSet_eq S.toNecSuf hX.toNecSuf c v n' e' he'.toNecSuf
 
-theorem sumOverFiniteSet_of_isEmpty_of_necSuf (S : ComplexVectorSpace V) {X : Type w}
-    (hX : IsFiniteSet X) (hempty : X → False) (c : X → ℂ) (v : X → V) :
-    sumOverFiniteSet S hX c v = S.zero := by
-  rw [sumOverFiniteSet_eq_necSuf]
-  exact NecSuf.VectorSpace.sumOverFiniteSet_of_isEmpty S.toNecSuf hX.toNecSuf hempty c v
-
 theorem sumOverFiniteSet_add_of_same_family_of_necSuf (S : ComplexVectorSpace V) {X : Type w}
     (hX : IsFiniteSet X) (v : X → V) (c d : X → ℂ) :
     S.add (sumOverFiniteSet S hX c v) (sumOverFiniteSet S hX d v)

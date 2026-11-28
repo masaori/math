@@ -51,19 +51,6 @@ def zero : Mat X := fun _ => 0
 /-- 本文 `def_matrices_indexed_by_finite_set`：(1_{Mat_X})_{x,y} := δ_{x,y}。 -/
 def one [DecidableEq X] : Mat X := fun p => kroneckerDelta p.1 p.2
 
-theorem entry_add (A B : Mat X) (x y : X) : entry (add A B) x y = entry A x y + entry B x y := rfl
-
-theorem entry_mul (hX : IsFiniteSet X) (A B : Mat X) (x y : X) :
-    entry (mul hX A B) x y
-      = sumOverFiniteSet complexNumbersVectorSpace hX (fun z => entry A x z) (fun z => entry B z y) :=
-  rfl
-
-theorem entry_smul (l : ℂ) (A : Mat X) (x y : X) : entry (smul l A) x y = l * entry A x y := rfl
-
-theorem entry_zero (x y : X) : entry (zero : Mat X) x y = 0 := rfl
-
-theorem entry_one [DecidableEq X] (x y : X) : entry (one : Mat X) x y = kroneckerDelta x y := rfl
-
 end Mat
 
 end CliffordMatrixIsomorphism.ComplexMatrixAlgebra

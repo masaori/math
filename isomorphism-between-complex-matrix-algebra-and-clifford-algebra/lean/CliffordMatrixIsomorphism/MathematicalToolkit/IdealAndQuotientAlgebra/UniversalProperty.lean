@@ -8,7 +8,6 @@
                                                                                      代表のとり方によらないこと inducedMap_eq
   claim_induced_map_composed_with_projection_is_original_homomorphism                inducedMap_projection
   claim_induced_map_is_algebra_homomorphism                                          inducedMap_isComplexAlgebraHomomorphism
-  claim_homomorphism_from_quotient_algebra_composing_with_projection_is_unique eq_inducedMap_of_comp_eq
 
 φ̄(X) := φ(a)（π_I(a) = X）の代表は、商代数の演算と同じく `rep X` を選んで定め、任意の代表で開いてよいことを
 `inducedMap_eq` として示す（本文の定義の後半）。
@@ -119,17 +118,5 @@ theorem inducedMap_isComplexAlgebraHomomorphism {SA : ComplexAlgebra A} {SB : Co
       _ = SB.smul l (φ a) := hφ.map_smul l a
       _ = SB.smul l (inducedMap SA I φ (projection SA I a)) := by rw [hcomp a]
   exact ⟨⟨hadd, hmul, hone⟩, ⟨hadd, hsmul⟩⟩
-
-/-- 本文 `claim_homomorphism_from_quotient_algebra_composing_with_projection_is_unique`：
-商代数からの準同型 ψ が ψ(π_I(a)) = φ(a) を満たすなら ψ = φ̄。X の代表 a を全射性でとる。 -/
-theorem eq_inducedMap_of_comp_eq {SA : ComplexAlgebra A} {SB : ComplexAlgebra B} {I : Set A}
-    {φ : A → B} (hI : IsTwoSidedIdeal SA I) (hφ : IsComplexAlgebraHomomorphism SA SB φ)
-    (hφI : ∀ x ∈ I, φ x = SB.zero) (ψ : QuotientSet SA I → B)
-    (_hψ : IsComplexAlgebraHomomorphism (quotientAlgebra hI) SB ψ)
-    (hψφ : ∀ a : A, ψ (projection SA I a) = φ a) (X : QuotientSet SA I) :
-    ψ X = inducedMap SA I φ X := by
-  obtain ⟨a, rfl⟩ := projection_surjective SA I X
-  calc ψ (projection SA I a) = φ a := hψφ a
-    _ = inducedMap SA I φ (projection SA I a) := (inducedMap_projection hI hφ hφI a).symm
 
 end CliffordMatrixIsomorphism.ComplexAlgebra

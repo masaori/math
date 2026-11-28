@@ -7,7 +7,6 @@
   claim_product_of_matrix_units                                 matrixUnit_mul_matrixUnit              L（乗法の結合法則・0 + 0 = 0）・
                                                                                                        0 と 1 がどの元とも交換すること
   claim_matrix_entry_map_is_linear_map                          entryMap・entryMap_isLinearMap         なし（L は二つの線型空間を作るためだけ）
-  claim_decomposition_of_identity_matrix_into_matrix_units      sum_matrixUnit_diagonal_eq_one         L（1 · a = a・0 + 0 = 0）
   claim_matrix_is_double_sum_of_entries_times_matrix_units      eq_double_sum_entry_smul_matrixUnit    L（乗法の結合法則・1 · a = a・0 + 0 = 0）・
                                                                                                        0 と 1 がどの元とも交換すること
 
@@ -106,35 +105,6 @@ theorem entryMap_isLinearMap (L : ValuedMapsLaws K) (X : Type u) (p q : X) :
     _ = l * Mat.entry A p q := rfl
     _ = (coefficientsVec L).smul l (Mat.entry A p q) := rfl
     _ = (coefficientsVec L).smul l (entryMap p q A) := rfl
-
-/-- 本文 `claim_decomposition_of_identity_matrix_into_matrix_units` の必要十分版：Σ_{x∈X} 1 ∗ E_{x,x} = 1。 -/
-theorem sum_matrixUnit_diagonal_eq_one (L : ValuedMapsLaws K) (hX : IsFiniteSet X) [DecidableEq X] :
-    sumOverFiniteSet (matricesVectorSpace L X) hX (fun _ => 1) (fun x => matrixUnit x x) = Mat.one :=
-  Mat.ext fun p q => by
-  let S := coefficientsVec L
-  -- （準備）1 ·_{K^vec} ent_{p,q}(E_{x,x}) = δ_{p,x} ·_{K^vec} δ_{q,x}
-  have hprep : ∀ x : X, S.smul 1 (entryMap p q (matrixUnit x x : Mat K X))
-      = S.smul (kroneckerDelta p x) (kroneckerDelta q x) := fun x => calc
-    S.smul 1 (entryMap p q (matrixUnit x x : Mat K X))
-        = S.smul 1 (Mat.entry (matrixUnit x x : Mat K X) p q) := rfl
-    _ = S.smul 1 ((kroneckerDelta x p : K) * kroneckerDelta x q) := rfl
-    _ = 1 * ((kroneckerDelta x p : K) * kroneckerDelta x q) := rfl
-    _ = (kroneckerDelta x p : K) * kroneckerDelta x q := by
-        rw [L.one_mul ((kroneckerDelta x p : K) * kroneckerDelta x q)]
-    _ = (kroneckerDelta p x : K) * kroneckerDelta q x := by
-        rw [kroneckerDelta_swap x p, kroneckerDelta_swap x q]
-    _ = S.smul (kroneckerDelta p x) (kroneckerDelta q x) := rfl
-  calc Mat.entry (sumOverFiniteSet (matricesVectorSpace L X) hX (fun _ => 1) (fun x => matrixUnit x x)) p q
-      = entryMap p q
-          (sumOverFiniteSet (matricesVectorSpace L X) hX (fun _ => 1) (fun x => matrixUnit x x)) := rfl
-    _ = sumOverFiniteSet S hX (fun _ => 1) (fun x => entryMap p q (matrixUnit x x : Mat K X)) :=
-        (entryMap_isLinearMap L X p q).map_sumOverFiniteSet (L.add_zero 0) hX _ _
-    _ = sumOverFiniteSet S hX (fun x => (kroneckerDelta p x : K)) (fun x => (kroneckerDelta q x : K)) :=
-        sumOverFiniteSet_congr S hX _ _ _ _ hprep
-    _ = kroneckerDelta q p :=
-        sumOverFiniteSet_kroneckerDelta S (L.add_zero 0) hX (fun x => (kroneckerDelta q x : K)) p
-    _ = kroneckerDelta p q := kroneckerDelta_swap q p
-    _ = Mat.entry (Mat.one : Mat K X) p q := rfl
 
 /-- 本文 `claim_matrix_is_double_sum_of_entries_times_matrix_units` の必要十分版：
 F = Σ_{x∈X} 1 ∗ (Σ_{y∈X} F_{x,y} ∗ E_{x,y})。 -/

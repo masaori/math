@@ -33,7 +33,9 @@ import されていること、字面に `sorry`・`admit` が無いこと、名
 | 具体版 | `CliffordMatrixIsomorphism/<章>/<節>/` | `CliffordMatrixIsomorphism` |
 | 必要十分版 | `CliffordMatrixIsomorphism/NecSuf/<章>/<節>/` | `CliffordMatrixIsomorphism.NecSuf` |
 | 導出版 | 具体版と同じフォルダの `…FromNecSuf.lean` | 具体版と同じ |
+| 本文から退避した主張 | `CliffordMatrixIsomorphism/RoutesNotAdopted/`（具体版・導出版）と `CliffordMatrixIsomorphism/NecSuf/RoutesNotAdopted/`（必要十分版） | もとの宣言と同じ |
 
+- **本文から退避した主張**は、本文から参照用ノート（`structured-latex/notes/`）へ移した主張の形式化の記録である。docstring は本文のラベルを `` ` `` で囲まずに「もとの本文の主張 <ラベル>」と書く（本文に無いラベルを囲むと対応の検査が落ちる）。繋がり・一対一・未定義の記号の検査はこの置き場を数えない。
 - **具体版**は、本文が自分で定義した構造（環・ℂ-線型空間・線型写像・線型形式・双対空間など）を、
   本文の定義どおりの Lean の `structure` と `def` で書く。mathlib の `Module`・`LinearMap`・`Basis`・
   `DirectSum` などの一般論では置き換えない。ℂ の四則とその補題（`add_assoc`・`mul_add` など）は使う。

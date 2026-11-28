@@ -297,7 +297,10 @@ theorem homomorphismFromMatrix_isHom (hneg : ∀ a : K, a + -a = 0) :
             (fun S => sumOverFiniteSet Bv hX (fun T => Mat.entry F S T) (fun T => matrixUnit S T)))) (Ψ G) := by
           rw [hΨ.map_double_sumOverFiniteSet h00 hX hX]
       _ = A.mul (Ψ F) (Ψ G) := by rw [← hdecomp F]
-  exact ⟨⟨hΨ.map_add, hmul, hone⟩, hΨ⟩
+  -- 加法を保つことと（ハ）と（イ）により、Ψ は U_ring(B) から U_ring(A) への環の準同型
+  -- （def_underlying_ring_and_vector_space_of_algebra・def_ring_homomorphism）
+  have hring : IsRingHomomorphism (underlyingRing B) (underlyingRing A) Ψ := ⟨hΨ.map_add, hmul, hone⟩
+  exact ⟨hring, hΨ⟩
 
 end
 

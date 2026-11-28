@@ -4,8 +4,7 @@
 
   本文のラベル                                                           このファイル
   def_sum_over_finite_set                                                sumOverFiniteSet・
-                                                                         sumOverFiniteSet_eq（番号付けの取り方によらないこと）・
-                                                                         sumOverFiniteSet_of_isEmpty（X が空集合なら 0_V）
+                                                                         sumOverFiniteSet_eq（番号付けの取り方によらないこと）
   claim_sum_of_sums_over_finite_set_with_same_family                     sumOverFiniteSet_add_of_same_family
   claim_scalar_multiple_of_sum_over_finite_set                           smul_sumOverFiniteSet
   claim_sum_of_sums_over_finite_set_with_same_coefficients               sumOverFiniteSet_add_of_same_coefficients
@@ -98,19 +97,6 @@ theorem sumOverFiniteSet_eq (S : ComplexVectorSpace V) {X : Type w} (hX : IsFini
         linearCombination_eq_of_terms_eq S n _ _ _ _ hterms
     _ = linearCombination S n' (numberedFamily e' c 0) (numberedFamily e' v S.zero) :=
         linearCombination_reindex S n n' _ _ σ hσ
-
-/-- 本文 `def_sum_over_finite_set`：X が空集合なら、番号付けは n = 0 のものに限られ、和は 0_V。 -/
-theorem sumOverFiniteSet_of_isEmpty (S : ComplexVectorSpace V) {X : Type w} (hX : IsFiniteSet X)
-    (hempty : X → False) (c : X → ℂ) (v : X → V) : sumOverFiniteSet S hX c v = S.zero := by
-  set n := Classical.choose hX with hn
-  set e := Classical.choose (Classical.choose_spec hX) with he_def
-  have hn0 : n = 0 := by
-    rcases Nat.eq_zero_or_pos n with h | h
-    · exact h
-    · exact (hempty (e ⟨1, le_refl 1, h⟩)).elim
-  show linearCombination S n (numberedFamily e c 0) (numberedFamily e v S.zero) = S.zero
-  rw [hn0]
-  rfl
 
 /-- 本文 `claim_sum_of_sums_over_finite_set_with_same_family`：
 (Σ_{x∈X} λ_x ·_V v_x) +_V (Σ_{x∈X} μ_x ·_V v_x) = Σ_{x∈X} (λ_x +_ℂ μ_x) ·_V v_x。 -/

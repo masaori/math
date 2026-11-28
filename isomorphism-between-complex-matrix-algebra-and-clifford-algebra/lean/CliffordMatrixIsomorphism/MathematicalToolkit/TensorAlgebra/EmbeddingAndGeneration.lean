@@ -2,7 +2,7 @@
 節「テンソル代数」のうち、線型空間からテンソル代数への埋め込み ι と、その像がテンソル代数を生成することの具体版。人手証明と 1 対 1 に対応させる。
 
   本文のラベル                                                                        このファイル
-  def_one_element_tuple                                                               oneElementTuple（⟨v⟩）・eq_oneElementTuple・
+  def_one_element_tuple                                                               oneElementTuple（⟨v⟩）・
                                                                                       replaceComponent_oneElementTuple
   def_embedding_of_vector_space_into_tensor_algebra                                   TensorPowers.embedVector（ι）
   claim_embedding_of_vector_space_into_tensor_algebra_is_linear_map                   TensorPowers.tauOneElementTuple_isLinearMap（ω）・
@@ -37,10 +37,6 @@ theorem eq_oneIdx (s : Idx 1) : s = oneIdx := Subtype.ext (by have := s.2; show 
 
 /-- 本文 `def_one_element_tuple`：v だけからなる組 ⟨v⟩ ∈ V^{1}、⟨v⟩(1) := v。 -/
 def oneElementTuple (v : V) : Tuple V 1 := fun _ => v
-
-/-- 本文 `def_one_element_tuple`：u ∈ V^{1} について u = ⟨u(1)⟩。 -/
-theorem eq_oneElementTuple (u : Tuple V 1) : u = oneElementTuple (u oneIdx) :=
-  funext fun s => by rw [eq_oneIdx s]; rfl
 
 /-- 本文 `def_one_element_tuple`：⟨x⟩[1 ↦ y] = ⟨y⟩。 -/
 theorem replaceComponent_oneElementTuple (x y : V) :

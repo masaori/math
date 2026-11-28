@@ -6,7 +6,7 @@
   claim_entry_of_product_of_matrices_indexed_by_two_element_set         entry_mul_two（前提の isFiniteSet_two は
                                                                         `MembershipIndex.lean`）
   def_kronecker_product_indexed_by_power_set                            kroneckerFactor（(A_k)_{o_{M,S}(k),o_{M,T}(k)} の族）・
-                                                                        kroneckerProduct・kroneckerProduct_entry
+                                                                        kroneckerProduct
   claim_product_of_kronecker_products_is_kronecker_product_of_products  mul_kroneckerProduct
   claim_kronecker_product_of_identity_matrices_is_identity_matrix       kroneckerProduct_one
   claim_kronecker_product_is_linear_in_one_factor                       kroneckerProduct_linear_in_one_factor
@@ -69,9 +69,6 @@ noncomputable def kroneckerFactor {M : ℕ} (A : ℕ → Mat (Idx 2)) (S T : Pow
 /-- 本文 `def_kronecker_product_indexed_by_power_set`：(⊠_{k=1}^{M} A_k)_{S,T} := Π_{ℂ,k=1}^{M} (A_k)_{o_{M,S}(k),o_{M,T}(k)}。 -/
 noncomputable def kroneckerProduct (M : ℕ) (A : ℕ → Mat (Idx 2)) : Mat (PowerSet M) :=
   fun p => orderedProduct M (kroneckerFactor A p.1 p.2)
-
-theorem kroneckerProduct_entry (M : ℕ) (A : ℕ → Mat (Idx 2)) (S T : PowerSet M) :
-    Mat.entry (kroneckerProduct M A) S T = orderedProduct M (kroneckerFactor A S T) := rfl
 
 /-- 本文 `claim_product_of_kronecker_products_is_kronecker_product_of_products`：
 (⊠ A_k) ·_{Mat_{P_M}} (⊠ B_k) = ⊠ (A_k ·_{Mat_{1,2}} B_k)。 -/

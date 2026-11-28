@@ -8,7 +8,6 @@
   matrixUnit・entryMap                        matrixUnit_eq_necSuf・entryMap_eq_necSuf（同じ式。rfl）
   matrixUnit_mul_matrixUnit                   matrixUnit_mul_matrixUnit_of_necSuf
   entryMap_isComplexLinearMap                 entryMap_isComplexLinearMap_of_necSuf
-  sum_matrixUnit_diagonal_eq_one              sum_matrixUnit_diagonal_eq_one_of_necSuf
   eq_double_sum_entry_smul_matrixUnit         eq_double_sum_entry_smul_matrixUnit_of_necSuf
 
 Mat_X(ℂ) の中の和は `sumOverFiniteSet_eq_necSuf` で必要十分版の和へ移す。そのとき和をとる線型空間
@@ -65,12 +64,6 @@ theorem entryMap_isComplexLinearMap_of_necSuf (X : Type u) (p q : X) :
     IsComplexLinearMap (matricesVectorSpace X) complexNumbersVectorSpace (entryMap p q) :=
   (isComplexLinearMap_iff_necSuf _ _ _).2
     (NecSuf.ComplexMatrixAlgebra.entryMap_isLinearMap complexValuedMapsLaws X p q)
-
-/-- 本文 `claim_decomposition_of_identity_matrix_into_matrix_units` を必要十分版から得る。 -/
-theorem sum_matrixUnit_diagonal_eq_one_of_necSuf (hX : IsFiniteSet X) [DecidableEq X] :
-    sumOverFiniteSet (matricesVectorSpace X) hX (fun _ => 1) (fun x => matrixUnit x x) = Mat.one := by
-  rw [sumOverFiniteSet_eq_necSuf]
-  exact NecSuf.ComplexMatrixAlgebra.sum_matrixUnit_diagonal_eq_one complexValuedMapsLaws hX.toNecSuf
 
 /-- 本文 `claim_matrix_is_double_sum_of_entries_times_matrix_units` を必要十分版から得る。 -/
 theorem eq_double_sum_entry_smul_matrixUnit_of_necSuf (hX : IsFiniteSet X) [DecidableEq X] (F : Mat X) :

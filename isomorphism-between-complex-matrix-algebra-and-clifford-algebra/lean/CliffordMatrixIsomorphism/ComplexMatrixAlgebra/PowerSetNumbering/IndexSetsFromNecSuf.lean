@@ -21,11 +21,6 @@ theorem binaryNumbering_isNumbering_of_necSuf (M : ℕ) :
   IsNumbering.ofNecSuf (NecSuf.ComplexMatrixAlgebra.binaryNumbering_isNumbering M)
 
 set_option smartUnfolding false in
-/-- 本文 `claim_number_of_pairs_of_subsets_is_at_least_one` を、必要十分版から得たもの。 -/
-theorem one_le_pairCount_of_necSuf (M : ℕ) : 1 ≤ pairCount M :=
-  NecSuf.ComplexMatrixAlgebra.one_le_pairCount M
-
-set_option smartUnfolding false in
 /-- 本文 `claim_numbering_of_pairs_of_subsets_is_numbering` を、必要十分版から得たもの。 -/
 theorem pairNumbering_isNumbering_of_necSuf (M : ℕ) : IsNumbering (pairCount M) (pairNumbering M) :=
   IsNumbering.ofNecSuf (NecSuf.ComplexMatrixAlgebra.pairNumbering_isNumbering M)

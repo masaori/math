@@ -7,7 +7,7 @@
   def_product_of_two_complex_algebras                                       ProductAlgebra.add・ProductAlgebra.mul・
                                                                             ProductAlgebra.smul・ProductAlgebra.zero・
                                                                             ProductAlgebra.one（集合は A₁ × A₂）
-  claim_product_of_two_complex_algebras_is_complex_algebra                  productAlgebra・productAlgebra_toComplexVectorSpace
+  claim_product_of_two_complex_algebras_is_complex_algebra                  productAlgebra
   def_pair_of_maps_into_product_of_algebras                                 pairMap（⟨φ₁, φ₂⟩）
   claim_pair_of_algebra_homomorphisms_is_algebra_homomorphism               pairMap_isHom
   claim_square_of_sum_with_multiple_of_anticommuting_square_root_of_unity   square_of_add_smul_of_anticommuting
@@ -18,7 +18,7 @@
 
 直積が ℂ-代数であることの「線型空間の条件」は、本文どおり U_vec(A₁) と U_vec(A₂) の直和
 （`ComplexVectorSpace.directSumVectorSpace`）の欄をそのまま使う。本文の「この組は直和そのもの」は
-`productAlgebra_toComplexVectorSpace`（rfl）である。環の加法の四つは `ComplexAlgebra` が重ねて置かないので
+`productAlgebra` の定義による。環の加法の四つは `ComplexAlgebra` が重ねて置かないので
 （`ComplexAlgebra/Definitions.lean`）、直和の欄の最初の四つを当てる。
 
 ⟨φ₁, φ₂⟩ の定義は C・A₁・A₂ の代数の構造を使わないので、`pairMap` は写像 φ₁・φ₂ だけを引数に取る。
@@ -135,12 +135,6 @@ def productAlgebra (S₁ : ComplexAlgebra A₁) (S₂ : ComplexAlgebra A₂) : C
           rw [S₁.smul_mul_right l p.1 q.1, S₂.smul_mul_right l p.2 q.2]
     _ = ProductAlgebra.mul S₁ S₂ p (S₁.smul l q.1, S₂.smul l q.2) := rfl
     _ = ProductAlgebra.mul S₁ S₂ p (ProductAlgebra.smul S₁ S₂ l q) := rfl
-
-/-- 本文 `claim_product_of_two_complex_algebras_is_complex_algebra` の「線型空間の条件」：
-組 (A₁ × A₂, +_{A₁×A₂}, ∗_{A₁×A₂}, 0_{A₁×A₂}) は U_vec(A₁) と U_vec(A₂) の直和そのものである。 -/
-theorem productAlgebra_toComplexVectorSpace (S₁ : ComplexAlgebra A₁) (S₂ : ComplexAlgebra A₂) :
-    (productAlgebra S₁ S₂).toComplexVectorSpace
-      = directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace := rfl
 
 /-- 本文 `def_pair_of_maps_into_product_of_algebras`：⟨φ₁, φ₂⟩(c) := (φ₁(c), φ₂(c))。 -/
 def pairMap (φ₁ : C → A₁) (φ₂ : C → A₂) (c : C) : A₁ × A₂ := (φ₁ c, φ₂ c)

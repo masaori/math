@@ -17,7 +17,7 @@
 
 ## 次回やること
 
-- 2026-11-28: 繋がりの一行目（系「Jordan–Wigner 行列への接続」の像の二つの主張を系の定理に格上げ）は済んだ。繋がりの台帳は 33 行。次は台帳の「繋がり：どの定理にも至らない残りの宣言を無くし、繋がりの台帳を空にする」の行。
+- 2026-11-28: 繋がりの二行目も済み、繋がりの台帳は空（どの定理にも至らない具体版の宣言 0）。次は台帳の「未定義の記号：本文が外から持ち込む集合・数・論理の記号を…宣言し、許可の一覧に載せる」の行。本文から退避した主張は notes/ に、その Lean は RoutesNotAdopted/（具体版・導出版）と NecSuf/RoutesNotAdopted/（必要十分版）に、SageMath は sagemath/routes-not-adopted/ に置く。退避した宣言の docstring は本文のラベルを ` で囲まない（verify-label-correspondence が本文に無いラベルで落ちる）。退避や宣言の削除の後は、未定義の記号の台帳と一対一の台帳の消し忘れの行が出るので、同じ回に消す。
 - 状態台帳の「次の一歩」の末尾に、Lean の点検の三つの観点（繋がり・一対一・未定義の記号）を直す十行を 2026-11-28 に足し、止めていた証明の積み上げの連続実行を再開した。上の行から進める。Lean を変えたら、点検 `bash lean/scripts/necsuf-unused-assumptions/run.sh`（lake build の後。10 分ほど）が空の台帳と一致することを確かめる。欄を引数にすると暗黙の写像が推論できない呼び出しがあるので、そのときは使う欄だけの組を置く（ZeroVector.lean の PreservesSmul、TwoSidedIdeal.lean の IsLeftIdeal、HomomorphismToMatrixAlgebra.lean の MatrixValuedMapLaws）。準同型の仮定を線型写像に替えると、SA.add と SA.toVectorSpace.add の書き方の違いで rw が当たらないので congrArg で書く。
 - 二つの版に同じ形で別に置いた定義は、導出版で toNecSuf/ofNecSuf の写像を通して行き来する。再帰で定めた添字（2^M・個数など）を含む導出版は set_option smartUnfolding false を置く（lean/README.md の「置き場と名前空間」）。導出版の名前を eq_ で始めない。
 - Lean の対応の検査（`lean/scripts/verify-label-correspondence.ts`）は、導出版が対応する必要十分版の宣言を `NecSuf.…`・`….toNecSuf.…` の形で引くことを求める。導出版を足すときは、各段の導出版から組み立てず、必要十分版の主張を特殊化して T・S（`PointTransport`）で引き戻す。

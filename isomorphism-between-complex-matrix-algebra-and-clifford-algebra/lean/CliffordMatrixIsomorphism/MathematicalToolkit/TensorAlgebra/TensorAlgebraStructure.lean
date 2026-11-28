@@ -608,10 +608,6 @@ noncomputable def tensorAlgebra : ComplexAlgebra.{v} (DirectSumOfFamily P.space)
   smul_mul_left l x y := (P.tensorAlgebraMul_smul_left l x y).symm
   smul_mul_right l x y := (P.tensorAlgebraMul_smul_right x l y).symm
 
-/-- 本文 `def_tensor_algebra`：U_vec(T(V)) = (D, +_D, ∗_D, 0_D)。 -/
-theorem tensorAlgebra_toComplexVectorSpace :
-    P.tensorAlgebra.toComplexVectorSpace = directSumOfFamilyVectorSpace P.space := rfl
-
 end TensorPowers
 
 /-- 本文 `def_tensor_algebra` の T(V)：基底 b の座標による族（`coordinateTensorPowers`）の上のテンソル代数。 -/
