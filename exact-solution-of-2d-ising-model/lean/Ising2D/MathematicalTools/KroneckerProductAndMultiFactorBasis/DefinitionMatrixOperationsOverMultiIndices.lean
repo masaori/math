@@ -47,6 +47,10 @@ Lean の `A *ᵥ f`（`f : Conf M → ℂ` は `ℂ^{2^M}` の数ベクトルを
 `𝓘_M` の上の和）を `ν^{-1}` で番号へ移して書き（`tensorPow_trace_eq_def_trace`）、`𝓘_M` の上の和の形 `tensorPow_trace_apply` をそこから導く。
 符号反転（`def_matrix_negation`）と差（`def_matrix_difference`）もスカラー倍と同じく成分の式が各成分だけで閉じるので、`Conf M` の添字で
 一本ずつ書く（`matrix_conf_neg_apply`・`matrix_conf_sub_apply` を本体とし、`tensorPow_neg_apply`・`tensorPow_sub_apply` をそこから導く）。
+和と差は、左右の項の一方を `Matrix (Conf M) (Conf M) ℂ`、他方を `TensorPow M` と書いた形（積との和・差）も主張に現れるので、
+本体から両方を `TensorPow M` と書いた形へ至る間に、その書き方の補題を一本ずつ置いて順に導く
+（証明の段が積との和・差の成分を読む箇所は無いので、補題を最終定理の依存に入れるためにこの順に並べた。順に数学的な意味は無い）
+（和は `tensorPow_add_matrix_conf_apply`、差は `matrix_conf_sub_tensorPow_apply`・`matrix_conf_sub_tensorPow_apply_as_tensorPow`・`tensorPow_sub_matrix_conf_apply`）。
 冪（`def_matrix_power` の `K = ℂ`）は `A^0 := I`、`A^{m+1} := A^m A` の帰納法で定まる。mathlib の行列の冪も同じ帰納法 `npowRec` で
 定義されているので、二つの式を定義を開くだけで示す（`tensorPow_pow_zero_and_succ`）。
 
@@ -144,10 +148,16 @@ theorem matrix_conf_add_apply {M : ℕ} (A B : Matrix (Conf M) (Conf M) ℂ) (I 
     (A + B) I K = A I K + B I K :=
   rfl                                                     -- mathlib の行列の和は成分ごと
 
-/-- **`def_matrix_sum`**（`TensorPow M` と書いた形）: 上の補題を、`Matrix (Conf M) (Conf M) ℂ` の略記 `TensorPow M` で書いたもの。 -/
-theorem tensorPow_add_apply {M : ℕ} (A B : TensorPow M) (I K : Conf M) :
+/-- **`def_matrix_sum`**（左の項を略記 `TensorPow M`、右の項を `Matrix (Conf M) (Conf M) ℂ` で書いた形）: 上の補題の書き方を変えたもの
+（mathlib の行列の積の値の型は `Matrix (Conf M) (Conf M) ℂ` と書かれるので、右の項が積である和（`A + εG` など）がこの書き方になる）。 -/
+theorem tensorPow_add_matrix_conf_apply {M : ℕ} (A : TensorPow M) (B : Matrix (Conf M) (Conf M) ℂ) (I K : Conf M) :
     (A + B) I K = A I K + B I K :=
   matrix_conf_add_apply A B I K
+
+/-- **`def_matrix_sum`**（`TensorPow M` と書いた形）: 上の補題を、両方の項を略記 `TensorPow M` で書いたもの。 -/
+theorem tensorPow_add_apply {M : ℕ} (A B : TensorPow M) (I K : Conf M) :
+    (A + B) I K = A I K + B I K :=
+  tensorPow_add_matrix_conf_apply A B I K
 
 /-- **`def_zero_matrix`**: Lean の `Matrix (Conf M) (Conf M) ℂ`（本文の `Mat(2^M, ℂ)`）の零行列の成分は、本文の `O_{ik} := 0` を
 番号 `i = ν(I)`・`k = ν(K)` で読んだもの `O_{IK} = 0` である（Lean だけの段の補題。冒頭の説明を見よ）。 -/
@@ -195,10 +205,28 @@ theorem matrix_conf_sub_apply {M : ℕ} (A B : Matrix (Conf M) (Conf M) ℂ) (I 
     (A - B) I K = A I K - B I K :=
   rfl                                                     -- mathlib の行列の差は成分ごと
 
-/-- **`def_matrix_difference`**（`TensorPow M` と書いた形）: 上の補題を、`Matrix (Conf M) (Conf M) ℂ` の略記 `TensorPow M` で書いたもの。 -/
-theorem tensorPow_sub_apply {M : ℕ} (A B : TensorPow M) (I K : Conf M) :
+/-- **`def_matrix_difference`**（左の項を `Matrix (Conf M) (Conf M) ℂ`、右の項を略記 `TensorPow M` で書いた形）: 上の補題の書き方を変えたもの
+（mathlib の行列の積の値の型は `Matrix (Conf M) (Conf M) ℂ` と書かれるので、左の項が積である差（`AB - C` など）がこの書き方になる）。 -/
+theorem matrix_conf_sub_tensorPow_apply {M : ℕ} (A : Matrix (Conf M) (Conf M) ℂ) (B : TensorPow M) (I K : Conf M) :
     (A - B) I K = A I K - B I K :=
   matrix_conf_sub_apply A B I K
+
+/-- **`def_matrix_difference`**（上の補題の差の値を略記 `TensorPow M` と書いた形）: 差を `TensorPow M` の元として書く主張
+（`H = Σ … - YZ` の右辺など）がこの書き方になる。主張の `HSub.hSub (γ := TensorPow M) A B` は `A - B` の値の型をそう書いたものである。 -/
+theorem matrix_conf_sub_tensorPow_apply_as_tensorPow {M : ℕ} (A : Matrix (Conf M) (Conf M) ℂ) (B : TensorPow M) (I K : Conf M) :
+    (HSub.hSub (γ := TensorPow M) A B) I K = A I K - B I K :=
+  matrix_conf_sub_tensorPow_apply A B I K
+
+/-- **`def_matrix_difference`**（左の項を略記 `TensorPow M`、右の項を `Matrix (Conf M) (Conf M) ℂ` で書いた形）: 上の補題の左右の書き方を入れ替えたもの
+（右の項が積である差（`Q - 2(nQ)` など）がこの書き方になる）。 -/
+theorem tensorPow_sub_matrix_conf_apply {M : ℕ} (A : TensorPow M) (B : Matrix (Conf M) (Conf M) ℂ) (I K : Conf M) :
+    (A - B) I K = A I K - B I K :=
+  matrix_conf_sub_tensorPow_apply_as_tensorPow A B I K
+
+/-- **`def_matrix_difference`**（`TensorPow M` と書いた形）: 上の補題を、両方の項を略記 `TensorPow M` で書いたもの。 -/
+theorem tensorPow_sub_apply {M : ℕ} (A B : TensorPow M) (I K : Conf M) :
+    (A - B) I K = A I K - B I K :=
+  tensorPow_sub_matrix_conf_apply A B I K
 
 /-- **`mat_mult`**: Lean の `Matrix (Conf M) (Conf M) ℂ`（略記 `TensorPow M`）の積の成分を `ν^{-1}` で番号へ移すと、本文の `(AB)_{ik} := Σ_{j=1}^{n} A_{ij} B_{jk}`（`n = 2^M`）の
 右辺に等しい（Lean だけの段の補題。冒頭の説明を見よ）。mathlib の積の成分は `𝓘_M`（Lean の `Conf M`）の上の和で、それを番号の上の和へ移すのは

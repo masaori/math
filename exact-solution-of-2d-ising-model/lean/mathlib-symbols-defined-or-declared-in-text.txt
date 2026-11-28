@@ -267,12 +267,22 @@ HSub.hSub@Ising2D.TensorPow,Ising2D.TensorPow,Ising2D.TensorPow@Matrix.sub	def_m
 # 同じ五つの演算を Matrix (Conf M) (Conf M) ℂ と書いた形（主に、mathlib の積の値の型がこの書き方なので、-(ZY)・a • (AB)・AB - BA のように積に演算を施すとこの鍵になる）:
 # 一致の補題 matrix_conf_smul_apply・matrix_conf_add_apply・matrix_conf_zero_apply・matrix_conf_neg_apply・matrix_conf_sub_apply（rfl）を本体とし、
 # 上の 5 行の TensorPow M と書いた補題 tensorPow_*_apply をそこから導いて通しの定理に繋げた（DefinitionMatrixOperationsOverMultiIndices.lean。各定義のブロックの欄 lean）。
-# 根拠が def_kronecker の同一視に頼ることは上の 5 行と同じである。左右の書き方が違う和・差（HAdd.hAdd@Ising2D.TensorPow,Matrix[…] など）は別の鍵で、まだ載せていない。
+# 根拠が def_kronecker の同一視に頼ることは上の 5 行と同じである。左右の書き方が違う和・差は別の鍵で、下の 4 行に載せた。
 HSMul.hSMul@Complex,Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.smul	def_matrix_scalar_multiple
 HAdd.hAdd@Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.add	def_matrix_sum
 OfNat.ofNat@Matrix[Ising2D.Conf,Ising2D.Conf,Complex],0@Zero.toOfNat0	def_zero_matrix
 Neg.neg@Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.neg	def_matrix_negation
 HSub.hSub@Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.sub	def_matrix_difference
+# 左右の項の一方を Matrix (Conf M) (Conf M) ℂ、他方を略記 TensorPow M と書いた和・差（同じ型。mathlib の積の値の型が Matrix (Conf M) (Conf M) ℂ と書かれるので、
+# A + εG・Q - 2(nQ)・ψ^†ψ - ½I のように積との和・差がこの書き方になる）: 一致の補題 tensorPow_add_matrix_conf_apply（def_matrix_sum）と
+# matrix_conf_sub_tensorPow_apply・matrix_conf_sub_tensorPow_apply_as_tensorPow（差の値を TensorPow M と書いた形）・tensorPow_sub_matrix_conf_apply（def_matrix_difference）は
+# いずれも上の本体 matrix_conf_add_apply・matrix_conf_sub_apply を書き方を変えて述べたもので、本体から両方を TensorPow M と書いた tensorPow_add_apply・tensorPow_sub_apply へ
+# 至る間に順に導いて通しの定理に繋げた（DefinitionMatrixOperationsOverMultiIndices.lean。各定義のブロックの欄 lean）。証明の段が積との和・差の成分を読む箇所は、いまは無い。
+# 根拠が def_kronecker の同一視に頼ることは上の 5 行と同じである。
+HAdd.hAdd@Ising2D.TensorPow,Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Ising2D.TensorPow@Matrix.add	def_matrix_sum
+HSub.hSub@Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Ising2D.TensorPow,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.sub	def_matrix_difference
+HSub.hSub@Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Ising2D.TensorPow,Ising2D.TensorPow@Matrix.sub	def_matrix_difference
+HSub.hSub@Ising2D.TensorPow,Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Ising2D.TensorPow@Matrix.sub	def_matrix_difference
 # 行列の型: def_complex_matrices が Mat(m,n,ℂ) を添字の集合の直積 {1,…,m} × {1,…,n} から ℂ への写像の全体と定める。記号の鍵は、行列の型そのものを
 # 行と列の添字の型と成分の型の頭で分ける（UndefinedSymbols.lean）。
 # Matrix (Fin m) (Fin n) ℂ（Fin m → Fin n → ℂ）は、行と列の添字を写像 finIndexToZZ で送ると、成分が行列を定め、どの成分の割り当ても行列になることを

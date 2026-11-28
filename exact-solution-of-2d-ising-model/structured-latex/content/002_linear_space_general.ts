@@ -124,7 +124,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 1 },
     title: { text: "行列の和" },
     labels: ["def_matrix_sum"],
-    lean: ["Ising2D.matrix_sum_apply", "Ising2D.matrix_conf_add_apply", "Ising2D.tensorPow_add_apply"],
+    lean: ["Ising2D.matrix_sum_apply", "Ising2D.matrix_conf_add_apply", "Ising2D.tensorPow_add_matrix_conf_apply", "Ising2D.tensorPow_add_apply"],
     statement: [
       paragraph([
         math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
@@ -150,6 +150,7 @@ export default defineBlocks([
         "2026-11-01: 原文（Typst）に対応ブロックは無い。行列の和は本文全体で使われていたが、定めるブロックが無かった。" +
           "トレースの基本性質（trace_basic_properties）の検算で、線型性の行の根拠として欠けが見つかり、足した。",
         "2026-11-26（Lean の点検の直し、状態台帳の行「行列とその演算」の一単位目）: 欄 lean に、Lean の TensorPow M（添字が 𝓘_M の行列）の演算がこの定義の成分の式を ν を通して読んだものに等しいことを述べる補題 Ising2D.tensorPow_add_apply を足した（MathematicalTools/KroneckerProductAndMultiFactorBasis/DefinitionMatrixOperationsOverMultiIndices.lean）。本文は変えていない。",
+        "2026-11-28（Lean の点検の直し、状態台帳の行「行列とその演算」の四単位目）: 欄 lean に、左の項を TensorPow M、右の項を Matrix (Conf M) (Conf M) ℂ と書いた和の成分がこの定義の成分の式に等しいことを述べる補題 Ising2D.tensorPow_add_matrix_conf_apply を足した（同じファイル）。本文は変えていない。",
       ],
     },
   },

@@ -232,7 +232,6 @@ Ising2D.CheckFermi.omittingDefFactor_insert	Finset
 Ising2D.CheckFermi.omittingDefFactor_insert	Insert.insert@Fin,Finset@Finset.instInsert
 Ising2D.CheckFermi.omittingDefFactor_mulVec_generator	Finset
 Ising2D.CheckFermi.parityFactor_mul_Qproj	Finset
-Ising2D.CheckFermi.parityFactor_mul_Qproj	HSub.hSub@Ising2D.TensorPow,Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Ising2D.TensorPow@Matrix.sub
 Ising2D.CheckFermi.parityFactor_mul_Qproj_of_mem	Finset
 Ising2D.CheckFermi.parityFactor_mul_Qproj_of_mem	Membership.mem@Fin,Finset@SetLike.instMembership
 Ising2D.CheckFermi.parityFactor_mul_Qproj_of_notMem	Finset
@@ -294,7 +293,6 @@ Ising2D.CheckFermiSetup.Qproj_mul_nOp_step3	Membership.mem@Ising2D.CheckIdx,Fins
 Ising2D.CheckFermiSetup.Qproj_mul_nOp_step3	ite@Complex,Membership.mem@Finset.decidableMem
 Ising2D.CheckFermiSetup.Qproj_mul_nOp_sub_half	Finset
 Ising2D.CheckFermiSetup.Qproj_mul_nOp_sub_half_common	Finset
-Ising2D.CheckFermiSetup.Qproj_mul_nOp_sub_half_common	HSub.hSub@Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Ising2D.TensorPow,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.sub
 Ising2D.CheckFermiSetup.Qproj_mul_nOp_sub_half_of_mem	Finset
 Ising2D.CheckFermiSetup.Qproj_mul_nOp_sub_half_of_mem	Membership.mem@Ising2D.CheckIdx,Finset@SetLike.instMembership
 Ising2D.CheckFermiSetup.Qproj_mul_nOp_sub_half_of_not_mem	Finset
@@ -488,7 +486,6 @@ Ising2D.CheckFermiSetup.nOp_mul_projFactor_step3	Membership.mem@Ising2D.CheckIdx
 Ising2D.CheckFermiSetup.nOp_mul_projFactor_step3	ite@Complex,Membership.mem@Finset.decidableMem
 Ising2D.CheckFermiSetup.nOp_sub_half_mul_Qproj	Finset
 Ising2D.CheckFermiSetup.nOp_sub_half_mul_Qproj_common	Finset
-Ising2D.CheckFermiSetup.nOp_sub_half_mul_Qproj_common	HSub.hSub@Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Ising2D.TensorPow,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.sub
 Ising2D.CheckFermiSetup.nOp_sub_half_mul_Qproj_of_mem	Finset
 Ising2D.CheckFermiSetup.nOp_sub_half_mul_Qproj_of_mem	Membership.mem@Ising2D.CheckIdx,Finset@SetLike.instMembership
 Ising2D.CheckFermiSetup.nOp_sub_half_mul_Qproj_of_not_mem	Finset
@@ -792,7 +789,6 @@ Ising2D.Gsecond_ge	abs@Real@Real.lattice,Real.instAddGroup
 Ising2D.H1	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.H1JordanWigner	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.H1JordanWigner	ite@Ising2D.TensorPow,Eq@instDecidableEqNat
-Ising2D.H1_plus_in_sigma_z_form	HAdd.hAdd@Ising2D.TensorPow,Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Ising2D.TensorPow@Matrix.add
 Ising2D.H1_transpose	Matrix.transpose
 Ising2D.H1plus	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.H1plus_eq_bulk_sub_boundary	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
@@ -801,11 +797,9 @@ Ising2D.H1plus_eq_sub	Fin.last
 Ising2D.H1plus_eq_sub	Fin.succ
 Ising2D.H1plus_eq_sub	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
 Ising2D.H1plus_eq_sub	HMul.hMul@Ising2D.TensorPow,Ising2D.TensorPow,Ising2D.TensorPow@Matrix.instMulOfFintypeOfAddCommMonoid
-Ising2D.H1plus_eq_sub	HSub.hSub@Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Ising2D.TensorPow,Ising2D.TensorPow@Matrix.sub
 Ising2D.H2	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.H2_eq_neg_I_smul_sum_sigmaX	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.H2_transpose	Matrix.transpose
-Ising2D.I_mul_smul_H1plus	HAdd.hAdd@Ising2D.TensorPow,Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Ising2D.TensorPow@Matrix.add
 Ising2D.I_smul_H2_eq_sum_sigmaX	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.Iint	MeasureTheory.MeasureSpace.volume@Real@Real.measureSpace
 Ising2D.Iint	Real.pi
@@ -902,7 +896,6 @@ Ising2D.S1plus_eq_K1_smul_sub	DFunLike.coe@MultilinearMap,→[Fin,Matrix[Fin,Fin
 Ising2D.S1plus_eq_K1_smul_sub	Fin.castSucc
 Ising2D.S1plus_eq_K1_smul_sub	Fin.succ
 Ising2D.S1plus_eq_K1_smul_sub	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
-Ising2D.S1plus_eq_K1_smul_sub	HSub.hSub@Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Ising2D.TensorPow,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.sub
 Ising2D.S1plus_eq_K1_smul_sub	MultilinearMap@Complex,Fin,fun,Ising2D.TensorPow@Complex.instSemiring,?,Matrix.addCommMonoid,?,Matrix.module
 Ising2D.S1plus_transpose	Matrix.transpose
 Ising2D.S1plus_transpose_by_pauli_form	Matrix.transpose
@@ -1793,7 +1786,6 @@ Ising2D.checkVprimeUnits_val	Units.val@Ising2D.TensorPow@Matrix.semiring
 Ising2D.checkVprime_mul_Qproj	Finset
 Ising2D.checkVprime_mul_Qproj	Real.exp
 Ising2D.checkX	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
-Ising2D.checkX	HSub.hSub@Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Ising2D.TensorPow,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.sub
 Ising2D.checkX_eq_carHam	Fin.rev
 Ising2D.checkX_mul_Qproj	Finset
 Ising2D.checkY	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
@@ -2458,7 +2450,6 @@ Ising2D.exp_I_mul_int_mul_real	Int.cast@Complex@Complex.instIntCast
 Ising2D.exp_Kstar	Real.exp
 Ising2D.exp_Kstar	Real.sqrt
 Ising2D.exp_Kstar	Real.tanh
-Ising2D.exp_epsilon_mul_boundaryG	HAdd.hAdd@Ising2D.TensorPow,Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Ising2D.TensorPow@Matrix.add
 Ising2D.exp_epsilon_mul_boundaryG	Real.cosh
 Ising2D.exp_epsilon_mul_boundaryG	Real.sinh
 Ising2D.exp_neg_I_mul_real_eq_cos_sub_I_mul_sin	Complex.exp
