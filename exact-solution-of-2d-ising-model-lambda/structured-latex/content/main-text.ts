@@ -21936,7 +21936,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                       title: { text: "有限単純グラフの連結性" },
                       labels: ["def_finite_graph_connected"],
                       habitat: "N",
-                      lean: ["Ising2DLambda.Tools.FiniteGraphConnected"],
+                      lean: ["Ising2DLambda.Tools.FiniteGraphConnectedEdgeData", "Ising2DLambda.Tools.finiteGraphConnectedEdgeData_iff", "Ising2DLambda.Tools.FiniteGraphConnected"],
                       statement: [
                         paragraph([
                           ref("def_finite_simple_graph"), " のグラフ ", math(String.raw`G=(V,E)`),
@@ -111574,7 +111574,7 @@ f^{\mathrm{per}}(q)
                   displayMath(String.raw`\begin{aligned}
 f^{\mathrm{per}}(q)
 &=\sup\rho_{\mathbb R}(A^{\mathrm{per}}(q))
-&&\bigl(\because\ \blkref{def_periodic_free_energy_density_le_one}\text{。上限が定まることは上の三つの主張}\bigr)\\
+&&\bigl(\because\ \blkref{def_periodic_free_energy_density_le_one}\text{、上限が定まることは上の三つの主張}\bigr)\\
 &=\sup\rho_{\mathbb R}(A^{\mathrm{op}}(q))
 &&\bigl(\because\ \blkref{claim_periodic_density_lower_set_eq_open_square_le_one}\bigr)\\
 &=J_q

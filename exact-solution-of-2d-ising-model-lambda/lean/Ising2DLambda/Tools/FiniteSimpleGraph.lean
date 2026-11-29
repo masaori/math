@@ -167,6 +167,26 @@ theorem vertexSimpleCycleSequence_iff_isCycle {n : ℕ} (G : FiniteSimpleGraph n
 def FiniteGraphConnected {n : ℕ} (G : FiniteSimpleGraph n) : Prop :=
   Nonempty (Fin n) ∧ ∀ u v : Fin n, Nonempty (FiniteSimplePath G u v)
 
+/-- Connectedness on the paper's finite edge set, using its vertex-sequence path condition. -/
+def FiniteGraphConnectedEdgeData {n : ℕ} (G : FiniteSimpleGraphEdgeData n) : Prop :=
+  Nonempty (Fin n) ∧ ∀ u v : Fin n,
+    ∃ p : G.toSimpleGraph.Walk u v,
+      VertexSimplePathSequence G.toSimpleGraph p.length p.support
+
+theorem finiteGraphConnectedEdgeData_iff {n : ℕ} (G : FiniteSimpleGraphEdgeData n) :
+    FiniteGraphConnectedEdgeData G ↔ FiniteGraphConnected G.toSimpleGraph := by
+  constructor
+  · rintro ⟨hne, hpaths⟩
+    refine ⟨hne, ?_⟩
+    intro u v
+    obtain ⟨p, hp⟩ := hpaths u v
+    exact ⟨⟨p, (vertexSimplePathSequence_iff_isPath G.toSimpleGraph p).mp hp⟩⟩
+  · rintro ⟨hne, hpaths⟩
+    refine ⟨hne, ?_⟩
+    intro u v
+    obtain ⟨⟨p, hp⟩⟩ := hpaths u v
+    exact ⟨p, (vertexSimplePathSequence_iff_isPath G.toSimpleGraph p).mpr hp⟩
+
 /-- A closed walk with distinct vertices except for its common start and end. -/
 abbrev FiniteSimpleCycle {n : ℕ} (G : FiniteSimpleGraph n) (u : Fin n) :=
   {p : G.Walk u u // p.IsCycle}
