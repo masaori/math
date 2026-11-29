@@ -81,7 +81,7 @@
 
 - Step 3 の `scalar_multiple_factors_out_of_right_factor`・`scalar_multiple_factors_out_of_left_factor` は、添字が `Conf M` の行列なので
   `TensorPow M` の系 `mul_smul_matrix_tensorPow`・`smul_mul_matrix_tensorPow`（必要十分版の特殊化。具体版は添字 `Fin n` の
-  `mul_smul_matrix`・`smul_mul_matrix`）を引く。`mat_mult_associative` は具体版が無く、mathlib の `Matrix.mul_assoc` を引く。`exp_hermitian_is_positive_definite` の Lean（`posDef_exp_of_isHermitian`）は人手の段と一対一でない
+  `mul_smul_matrix`・`smul_mul_matrix`）を引く。`mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を引く。`exp_hermitian_is_positive_definite` の Lean（`posDef_exp_of_isHermitian`）は人手の段と一対一でない
   （`ClaimPositiveDefinite.lean` の注意）。`positive_real_multiple_preserves_positive_definite` は、添字が `Conf M` の行列なので
   `Mat(2^M, ℂ)` の場合の具体版 `positive_real_multiple_preserves_positive_definite_tensorPow`（番号で読んだ成分の行列について、人手の 13 行の鎖と
   1 対 1 の添字 `Fin n` の具体版を引く。`ClaimTensorPowPositiveDefiniteCongruenceRealMultipleAndTrace.lean`）を引く。
@@ -96,7 +96,7 @@
   添字が `𝓘_M`（Lean の `Conf M`。成分の番号 `{1,…,2^M}`）の和なので、本文の `𝓘_M` の上の和の定義で `{1,…,2^M}` の上の和へ開いて
   具体版 `real_inclusion_of_finite_sum` を当てる `real_inclusion_of_finite_sum_over_multi_indices` を引く。各項へ当てる行は `Finset.sum_congr` で項ごとに 1 回ずつ当てる。
 - Step 3 の `W^⊤ = W` の鎖の `transpose_of_matrix_product` は、添字が `Conf M` の行列なので `TensorPow M` の系 `transpose_mul_tensorPow` を引き、
-  `mat_mult_associative` は具体版が無いので mathlib の `Matrix.mul_assoc` を引く。
+  `mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を引く。
 - 可逆性の段の `matrix_double_negation`・`exp_of_negative_is_left_inverse`・`def_invertible_elements_of_R` (ii) は、添字が `Conf M` の行列なので
   `TensorPow M` の系 `neg_neg_tensorPow`（具体版。`ClaimTensorPowDoubleNegation.lean`）・`matExp_neg_mul_matExp_tensorPow`（具体版。`ClaimTensorPowExpOfNegativeIsLeftInverse.lean`）・`invertible_product_isUnit_tensorPow`（最後の 1 つは必要十分版の特殊化。
   (ii) の具体版（添字 `Fin n`、人手の 2 本の 6 行の鎖と 1 対 1）は `DefinitionInvertibleElementsProduct.lean`）を引く。
@@ -141,6 +141,7 @@ import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimOperatorBound
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimTracePowerUpperBound
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimMomentLogConvexity
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -449,7 +450,7 @@ theorem physicalSymTransferC_transpose (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
     _ = physicalV1halfC M K1 * (V2 M K2 * physicalV1halfC M K1) := by
         rw [V2_transpose hK2]                                                   -- 上で得た `V_2^⊤ = V_2`
     _ = (physicalV1halfC M K1 * V2 M K2) * physicalV1halfC M K1 :=
-        (Matrix.mul_assoc _ _ _).symm                                           -- `mat_mult_associative`（`m, n, p, q → d`, `A → B`, `B → V_2`, `C → B`）
+        (mat_mult_associative_tensorPow _ _ _).symm                             -- `mat_mult_associative`（`m, n, p, q → d`, `A → B`, `B → V_2`, `C → B`）
     _ = physicalSymTransferC M K1 K2 := rfl                                     -- `def_symmetrized_transfer_matrix`
 
 /-- 人手 Step 3: `V_2 = (2s_2)^{M_col/2}A` の成分は実（Step 2 の `A` の成分の実性と
@@ -553,7 +554,7 @@ theorem physicalSymTransferC_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
       (physicalV1halfInvC_mul_physicalV1halfC K1)                               -- `congruence_preserves_positive_definite`
   have hassoc : (physicalV1halfC M K1)ᴴ * expS2C M K2 * physicalV1halfC M K1
       = (physicalV1halfC M K1)ᴴ * (expS2C M K2 * physicalV1halfC M K1) :=
-    Matrix.mul_assoc _ _ _                                                       -- `mat_mult_associative`（`m, n, p, q → d`, `A → B^*`, `B → A`, `C → B`）
+    mat_mult_associative_tensorPow _ _ _                                         -- `mat_mult_associative`（`m, n, p, q → d`, `A → B^*`, `B → A`, `C → B`）
   rw [physicalSymTransferC_eq_smul_congruence K1 hK2, hassoc]
   exact positive_real_multiple_preserves_positive_definite_tensorPow hcong (twoS2Pow_pos hK2) -- `positive_real_multiple_preserves_positive_definite`
 

@@ -3810,11 +3810,6 @@ Ising2D.open_chain_endpoint_product_sum_pos	Subtype.val
 Ising2D.open_chain_partition_sum	Real.cosh
 Ising2D.open_chain_partition_sum	Real.exp
 Ising2D.open_chain_partition_sum_pos	Real.exp
-Ising2D.open_product_pow	DecidableEq
-Ising2D.open_product_pow	Fintype
-Ising2D.open_product_pow	HMul.hMul@Matrix[?,?,Complex],Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
-Ising2D.open_product_pow	HPow.hPow@Matrix[?,?,Complex],Nat,Matrix[?,?,Complex]@NPow.toPow
-Ising2D.open_product_pow	Matrix@?,?,Complex
 Ising2D.partitionFunction	Finset.sum@Prod,Real@Real.instAddCommMonoid
 Ising2D.partitionFunction	Finset.sum@→[Prod,Ising2D.SpinVal],Real@Real.instAddCommMonoid
 Ising2D.partitionFunction	Finset.univ@Prod@instFintypeProd
@@ -4865,11 +4860,6 @@ Ising2D.symTransfer_posDef	Matrix.mulVec@?,?,Real@NonUnitalNonAssocRing.toNonUni
 Ising2D.symTransfer_posDef	Matrix@?,?,Real
 Ising2D.symTransfer_posDef	OfNat.ofNat@→[?,Real],0@Zero.toOfNat0
 Ising2D.symTransfer_posDef	dotProduct[Matrix.mulVec]@?,Real@?,Real.instMul,Real.instAddCommMonoid
-Ising2D.symmetrized_pow_succ	DecidableEq
-Ising2D.symmetrized_pow_succ	Fintype
-Ising2D.symmetrized_pow_succ	HMul.hMul@Matrix[?,?,Complex],Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
-Ising2D.symmetrized_pow_succ	HPow.hPow@Matrix[?,?,Complex],Nat,Matrix[?,?,Complex]@NPow.toPow
-Ising2D.symmetrized_pow_succ	Matrix@?,?,Complex
 Ising2D.symmetrized_transfer_matrix_on_sector_exponential_form	Complex.ofRealHom
 Ising2D.symmetrized_transfer_matrix_on_sector_exponential_form	DFunLike.coe@RingHom,Real,fun@RingHom.instFunLike
 Ising2D.symmetrized_transfer_matrix_on_sector_exponential_form	HPow.hPow@Real,Real,Real@Real.instPow

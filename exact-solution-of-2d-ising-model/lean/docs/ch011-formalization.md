@@ -89,8 +89,8 @@
 | `Ising2D.trace_of_power_pos` / `pow_pred_pos_of_pos` / `rayleighSup_pow_le_trace_of_power` | `T ≥ m_n > 0`（`x = e_1`）/ `c^{n−1} > 0` / `c^n ≤ T`（背理法。`δ < c` の 7 行と `T > T` の 6 行） | `trace_power_sandwich` の【上限への移行】（人手と 1 対 1。極限・連続性・`n` 乗根を使わない） |
 | **`Ising2D.trace_power_sandwich`** / `trace_power_sandwich_physical`（`PhysicalPartitionFunctionSandwich.lean`） | 一般の `W : TensorPow M`（実対称、`W_ℝ := ϱ(W)` は対称で正定値）について `n ≥ 1` で `c(M)^n ≤ Σ_k ((W_ℝ)^n)_kk ≤ 2^M c(M)^n`（下は【上限への移行】、上は `trace_power_upper_bound`）/ 本文の `W` に当てたもの | **`trace_power_sandwich`** |
 | `Ising2D.symTransfer` | `W := B V₂ B`（`B = V₁^{1/2}`） | `def_symmetrized_transfer_matrix` |
-| `Ising2D.open_product_pow` | `X, Y ∈ Mat(n, ℂ)` で `(X(YX)^k)Y = (XY)^{k+1}` | `Z_equals_trace_of_W` の準備 2（`k = 0` の 5 行と帰納段階の 6 行） |
-| `Ising2D.symmetrized_pow_succ` | `BB = V₁` のもとで `((BV₂)B)^{k+1} = ((B(V₂V₁)^k)V₂)B` | 同 準備 3（`k = 0` の 6 行と帰納段階の 12 行） |
+| `Ising2D.open_product_pow` | `X, Y ∈ Mat(2^M, ℂ)`（Lean の `TensorPow M`）で `(X(YX)^k)Y = (XY)^{k+1}` | `Z_equals_trace_of_W` の準備 2（`k = 0` の 5 行と帰納段階の 6 行） |
+| `Ising2D.symmetrized_pow_succ` | `B, V₁, V₂, W ∈ Mat(2^M, ℂ)`（Lean の `TensorPow M`）で `BB = V₁` のもとで `((BV₂)B)^{k+1} = ((B(V₂V₁)^k)V₂)B` | 同 準備 3（`k = 0` の 6 行と帰納段階の 12 行） |
 | **`Ising2D.trace_mul_pow_eq_trace_symmetrized_pow`** | `Mat(2^{M_col}, ℂ)`（`TensorPow M`）の行列で、`n ≥ 1` なら `tr((V₁V₂)^n) = tr(((BV₂)B)^n)` | **`Z_equals_trace_of_W`** の本体（6 行） |
 | `Ising2D.partition_function_eq_trace_physicalSymTransferC`（`PhysicalPartitionFunctionSandwich.lean`） | 具体的な `(Z(K_1,K_2))_ℂ = tr(W^{N_row})`（`W` は `physicalSymTransferC`、`(·)_ℂ` は Lean の `((· : ℝ) : ℂ)`） | 同「とくに」（2 行） |
 | `Ising2D.physicalV1halfR` / `physicalV2R` / `physicalSymTransferR`（`PhysicalSymTransferBridge.lean`） | 章 011 の物理的な `V₁^{1/2}`, `V₂`, `W` を実数の行列で定義（`V₂` は実成分で、`V₁^{1/2}` は成分が実数の複素行列 `physicalV1halfC` を `def_real_matrix_of_real_entry_matrix` の `ϱ` で移して） | `def_transfer_matrix_square_root`, `def_symmetrized_transfer_matrix` |
