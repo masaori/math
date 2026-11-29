@@ -32,7 +32,7 @@ Lean では境界項の係数を引数 `η` に持たせた一般形 `Uflip_conj
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProductFromNecSuf
+import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTensorPowInvertibleElementsProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleOfNegatedMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
@@ -106,39 +106,25 @@ theorem Eflip_mul_self : Eflip M * Eflip M = 1 :=
     _ = 1 := siteProd_one M                             -- `kronecker_product_rule` (2)
 
 /-- 人手 Step 0 の `U` の可逆性の半分 `(EF)(FE) = I`。`def_invertible_elements_of_R` (ii) の証明の 1 本目の鎖
-（`(g_1g_2)h = I`）を `g_1 = E`、`g_2 = F`、`g_1^{-1} = E`、`g_2^{-1} = F` で書いたもの。
-人手の `F^{-1} = F`・`E^{-1} = E` は、Lean では `UflipInv` を `F E` と定義したうえで、ここで `FF = I`・`EE = I` を直接使う。 -/
+（`(g_1g_2)h = I`）を `g_1 = E`、`g_2 = F`、`g_1^{-1} = E`、`g_2^{-1} = F` で使ったもの（`Mat(2^M, ℂ)` の具体版
+`invertible_product_right_inverse_tensorPow`）。人手の `F^{-1} = F`・`E^{-1} = E` は、Lean では `UflipInv` を `F E` と定義したうえで、
+鎖の仮定 `g_1g_1^{-1} = I`・`g_2g_2^{-1} = I` に `EE = I`・`FF = I` を直接渡す。 -/
 theorem Uflip_mul_inv : Uflip M * UflipInv M = 1 :=
   calc Uflip M * UflipInv M
       = (Eflip M * Fflip M) * (Fflip M * Eflip M) := rfl
                                                         -- `U = EF` と `h = g_2^{-1}g_1^{-1} = FE` の代入
-    _ = ((Eflip M * Fflip M) * Fflip M) * Eflip M := (Matrix.mul_assoc _ _ _).symm
-                                                        -- `mat_mult_associative`（Lean の具体版は無く、mathlib の `Matrix.mul_assoc` を 1 回）
-    _ = (Eflip M * (Fflip M * Fflip M)) * Eflip M := by rw [Matrix.mul_assoc (Eflip M) (Fflip M) (Fflip M)]
-                                                        -- `mat_mult_associative`
-    _ = (Eflip M * 1) * Eflip M := by rw [Fflip_mul_self]
-                                                        -- `g_2g_2^{-1} = I`（`FF = I`）
-    _ = Eflip M * Eflip M := by rw [mul_identity_matrix_tensorPow_of_necSuf]
-                                                        -- 本文 `conjugation_commutes_with_matrix_exp`・`constant_c_value_even_sector` がこの単位律を引かないので導出を使う（状態台帳の分離の行の備考）
-                                                        -- `identity_matrix_is_right_unit_of_mat_mult`
-    _ = 1 := Eflip_mul_self                             -- `g_1g_1^{-1} = I`（`EE = I`）
+    _ = 1 := invertible_product_right_inverse_tensorPow Eflip_mul_self Fflip_mul_self
+                                                        -- `def_invertible_elements_of_R` (ii) の 1 本目の鎖（`g_1 → E`, `g_2 → F`）
 
 /-- 人手 Step 0 の `U` の可逆性の残り半分 `(FE)(EF) = I`。`def_invertible_elements_of_R` (ii) の証明の 2 本目の鎖
-（`h(g_1g_2) = I`）を `g_1 = E`、`g_2 = F` で書いたもの。 -/
+（`h(g_1g_2) = I`）を `g_1 = E`、`g_2 = F` で使ったもの（`Mat(2^M, ℂ)` の具体版 `invertible_product_left_inverse_tensorPow`）。
+鎖の仮定 `g_1^{-1}g_1 = I`・`g_2^{-1}g_2 = I` に `EE = I`・`FF = I` を直接渡す。 -/
 theorem UflipInv_mul : UflipInv M * Uflip M = 1 :=
   calc UflipInv M * Uflip M
       = (Fflip M * Eflip M) * (Eflip M * Fflip M) := rfl
                                                         -- `h = g_2^{-1}g_1^{-1} = FE` と `U = EF` の代入
-    _ = ((Fflip M * Eflip M) * Eflip M) * Fflip M := (Matrix.mul_assoc _ _ _).symm
-                                                        -- `mat_mult_associative`
-    _ = (Fflip M * (Eflip M * Eflip M)) * Fflip M := by rw [Matrix.mul_assoc (Fflip M) (Eflip M) (Eflip M)]
-                                                        -- `mat_mult_associative`
-    _ = (Fflip M * 1) * Fflip M := by rw [Eflip_mul_self]
-                                                        -- `g_1^{-1}g_1 = I`（`EE = I`）
-    _ = Fflip M * Fflip M := by rw [mul_identity_matrix_tensorPow_of_necSuf]
-                                                        -- 本文 `conjugation_commutes_with_matrix_exp`・`constant_c_value_even_sector` がこの単位律を引かないので導出を使う（状態台帳の分離の行の備考）
-                                                        -- `identity_matrix_is_right_unit_of_mat_mult`
-    _ = 1 := Fflip_mul_self                             -- `g_2^{-1}g_2 = I`（`FF = I`）
+    _ = 1 := invertible_product_left_inverse_tensorPow Eflip_mul_self Fflip_mul_self
+                                                        -- `def_invertible_elements_of_R` (ii) の 2 本目の鎖（`g_1 → E`, `g_2 → F`）
 
 /-! ## 人手 Step 0 の `σ_m^aσ_m^a = I_{Mat(2^{M_col},ℂ)}`（`a ∈ {x, z}`）
 
