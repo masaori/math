@@ -24,8 +24,8 @@ t+\iota(-\kappa(1)) & (\lvert O\rvert=1)
 
 確かめるのは次の 8 つで、人手証明の段に 1 対 1 で対応する。
 
-1. 準備。$O$ が空でないこと（$\lvert O\rvert\ge1$ なので 2 つの場合が場合を尽くす）と、
-   $\mathrm{id}_{O}$ が $O$ から $O$ への全単射であること。
+1. 主張の文の $O$ が空でないこと（$\lvert O\rvert\ge1$ なので 2 つの場合が場合を尽くす）と、
+   証明の準備の $\mathrm{id}_{O}$ が $O$ から $O$ への全単射であること。
 2. 共通の段の第 1 の等号。$W_{O}(\mathrm{ch}(U),\mathrm{id}_{O})$ が定義どおり
    $\iota(\kappa(\mathrm{sgn}_{O}(\mathrm{id}_{O})))\cdot\prod_{\tau\in O}\mathrm{ch}(U)_{\tau,\mathrm{id}_{O}(\tau)}$ であること。
 3. 共通の段の第 2 の等号。$\mathrm{sgn}_{O}(\mathrm{id}_{O})=+1$ であること。

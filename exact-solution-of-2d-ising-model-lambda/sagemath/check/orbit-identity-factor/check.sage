@@ -8,7 +8,7 @@
 # 浮動小数点は使わない。
 #
 # 何を確かめるか（人手証明の段に 1 対 1 で対応させる）:
-#   1. 準備。O は空でない（|O| >= 1）ので、|O| >= 2 と |O| = 1 が場合を尽くすこと。
+#   1. 主張の文。O は空でない（|O| >= 1）ので、|O| >= 2 と |O| = 1 が場合を尽くすこと。
 #      および id_O が O から O への全単射であること（id_O in B_O）。
 #   2. 共通の段の第 1 の等号。W_O(ch(U), id_O) が定義どおり
 #      iota(kappa(sgn_O(id_O))) * prod_{tau in O} ch(U)_{tau,id_O(tau)} であること。
@@ -164,7 +164,7 @@ def check_for_L(L):
     for o in orbits:
         identity = orbit_identity(o)
 
-        # 1: 準備。O は空でなく、id_O は O の上の全単射である。
+        # 1: 主張の文と準備。O は空でなく、id_O は O の上の全単射である。
         assert len(o) >= 1, (L, '軌道が空になった')
         assert is_bijection_on(o, identity), (L, 'id_O が O の上の全単射でない')
 

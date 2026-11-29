@@ -55661,17 +55661,6 @@ O(\tau)
                           " である。",
                         ]),
                         paragraph([
-                          "この主張が使っているのは、軌道の全体が ",
-                          math(String.raw`R_L`),
-                          " を覆うこと（どの ",
-                          math(String.raw`\tau`),
-                          " も自分の軌道に属すること）だけである。軌道どうしが互いに素であること（",
-                          ref("claim_row_config_orbit_disjoint_or_eq"),
-                          "）は、逆向きの構成（各軌道の上の置換の組から ",
-                          math(String.raw`R_L`),
-                          " の置換を貼り合わせること）で使う。",
-                        ]),
-                        paragraph([
                           "現れるのは有限集合 ",
                           math(String.raw`R_L`),
                           " とその部分集合、およびその上の写像だけであり、実数体も複素数体も現れない。",
@@ -58969,19 +58958,6 @@ J_2&:=\bigl\{\,(\tau,\tau')\in J_\varphi(O,O') \;\bigm|\; \tau\in O'\ \text{か�
                           " である。",
                         ]),
                         paragraph([
-                          "前の主張（",
-                          ref("claim_gluing_restriction_family"),
-                          "）と合わせて、",
-                          math(String.raw`\mathrm{res}`),
-                          " と ",
-                          math(String.raw`\mathrm{gl}`),
-                          " は互いに逆な写像であり、",
-                          math(String.raw`\mathfrak{S}^{\mathcal{O}}_L`),
-                          " と ",
-                          math(String.raw`\mathfrak{A}_L`),
-                          " は 1 対 1 に対応する。",
-                        ]),
-                        paragraph([
                           "現れるのは有限集合 ",
                           math(String.raw`R_L`),
                           " とその部分集合、およびその上の写像だけであり、実数体も複素数体も現れない。",
@@ -59066,7 +59042,7 @@ J_2&:=\bigl\{\,(\tau,\tau')\in J_\varphi(O,O') \;\bigm|\; \tau\in O'\ \text{か�
 &=\sum_{\varphi\in\mathfrak{S}^{\mathcal{O}}_L}\ \prod_{O\in\mathcal{O}_L}W_{O}\bigl(\mathrm{ch}(U),\varphi\!\restriction_{O}\bigr)
 &&(\because\ \blkref{claim_shift_char_sum_orbit_preserving})\\
 &=\sum_{\alpha\in\mathfrak{A}_L}\ \prod_{O\in\mathcal{O}_L}W_{O}\bigl(\mathrm{ch}(U),\mathrm{gl}(\alpha)\!\restriction_{O}\bigr)
-&&(\because\ \blkref{claim_gluing_restriction_family}\ \text{と}\ \blkref{claim_restriction_family_gluing})\\
+&&(\because\ \blkref{claim_gluing_restriction_family}\ \text{と}\ \blkref{claim_restriction_family_gluing},\ \mathrm{gl}(\alpha)\in\mathfrak{S}^{\mathcal{O}}_L\ (\blkref{claim_orbit_gluing_orbit_preserving}))\\
 &=\sum_{\alpha\in\mathfrak{A}_L}\ \prod_{O\in\mathcal{O}_L}W_{O}\bigl(\mathrm{ch}(U),\alpha(O)\bigr)
 &&(\because\ \blkref{claim_orbit_gluing_restriction})
 \end{aligned}`),
@@ -59358,7 +59334,7 @@ J_2&:=\bigl\{\,(\tau,\tau')\in J_\varphi(O,O') \;\bigm|\; \tau\in O'\ \text{か�
                         displayMath(String.raw`\begin{aligned}
 \gamma(O_0)
 &=\psi
-&&(\because\ \blkref{claim_orbit_family_insert_bijection}\ \text{の}\ \mathrm{ins}\ \text{の定義と}\ O_0=O_0)
+&&(\because\ \text{主張の}\ \mathrm{ins}\ \text{の定義と}\ O_0=O_0)
 \end{aligned}`),
                         paragraph([
                           "である。第 2 成分は、",
@@ -59372,7 +59348,7 @@ J_2&:=\bigl\{\,(\tau,\tau')\in J_\varphi(O,O') \;\bigm|\; \tau\in O'\ \text{か�
 &=\gamma(O)
 &&(\because\ \text{取り出しの定義})\\
 &=\alpha(O)
-&&(\because\ \blkref{claim_orbit_family_insert_bijection}\ \text{の}\ \mathrm{ins}\ \text{の定義と}\ O\in s,\ O\ne O_0)
+&&(\because\ \text{主張の}\ \mathrm{ins}\ \text{の定義と}\ O\in s,\ O\ne O_0)
 \end{aligned}`),
                         paragraph([
                           "である。ここで ",
@@ -59409,7 +59385,7 @@ J_2&:=\bigl\{\,(\tau,\tau')\in J_\varphi(O,O') \;\bigm|\; \tau\in O'\ \text{か�
                         displayMath(String.raw`\begin{aligned}
 \bigl(\mathrm{ins}(\mathrm{spl}(\beta))\bigr)(O_0)
 &=\beta(O_0)
-&&(\because\ \blkref{claim_orbit_family_insert_bijection}\ \text{の}\ \mathrm{ins}\ \text{と}\ \mathrm{spl}\ \text{の定義})
+&&(\because\ \text{主張の}\ \mathrm{ins}\ \text{と}\ \mathrm{spl}\ \text{の定義})
 \end{aligned}`),
                         paragraph([
                           math(String.raw`O\ne O_0`),
@@ -59422,7 +59398,7 @@ J_2&:=\bigl\{\,(\tau,\tau')\in J_\varphi(O,O') \;\bigm|\; \tau\in O'\ \text{か�
                         displayMath(String.raw`\begin{aligned}
 \bigl(\mathrm{ins}(\mathrm{spl}(\beta))\bigr)(O)
 &=\bigl(\beta\!\restriction_{s}\bigr)(O)
-&&(\because\ \blkref{claim_orbit_family_insert_bijection}\ \text{の}\ \mathrm{ins}\ \text{と}\ \mathrm{spl}\ \text{の定義と}\ O\ne O_0)\\
+&&(\because\ \text{主張の}\ \mathrm{ins}\ \text{と}\ \mathrm{spl}\ \text{の定義と}\ O\ne O_0)\\
 &=\beta(O)
 &&(\because\ \text{取り出しの定義})
 \end{aligned}`),
@@ -62954,26 +62930,6 @@ W_{O}\bigl(\mathrm{ch}(U),\psi\bigr)
                       " の任意の 2 元についてのものだからである。",
                     ]),
                     paragraph([
-                      "この主張の対偶により、軌道ごとの和のうち零元でありうるものを除いて残るのは、",
-                      "任意の ",
-                      math(String.raw`\tau\in O`),
-                      " について ",
-                      math(String.raw`\psi(\tau)=\tau`),
-                      " または ",
-                      math(String.raw`\psi(\tau)=S(\tau)`),
-                      " を満たす ",
-                      math(String.raw`\psi`),
-                      " の因子だけである。そのような ",
-                      math(String.raw`\psi`),
-                      " が ",
-                      math(String.raw`\mathrm{id}_{O}`),
-                      " と ",
-                      math(String.raw`S\!\restriction_{O}`),
-                      " の 2 つに限ることは ",
-                      ref("claim_orbit_bijection_id_or_shift"),
-                      " で既に示してある。",
-                    ]),
-                    paragraph([
                       "現れるのは ",
                       math(String.raw`\mathbb{Z}[x][t]`),
                       " の元と有限集合 ",
@@ -63371,6 +63327,12 @@ t+\iota\bigl(-\kappa(1)\bigr) & (\lvert O\rvert=1\ \text{のとき})
                           " の元 ",
                           math(String.raw`t`),
                           " の自然数冪である。",
+                          ref("claim_row_config_orbit_partition"),
+                          " の第一の主張より ",
+                          math(String.raw`O`),
+                          " は空でないので ",
+                          math(String.raw`\lvert O\rvert\ge1`),
+                          " であり、右辺の 2 つの場合はすべての場合を尽くしており、かつ重ならない。",
                         ]),
                         paragraph([
                           ref("claim_orbit_factor_zero"),
@@ -63388,17 +63350,6 @@ t+\iota\bigl(-\kappa(1)\bigr) & (\lvert O\rvert=1\ \text{のとき})
                       proof: [
                         paragraph([
                           "準備。",
-                          ref("claim_row_config_orbit_partition"),
-                          " の第一の主張より ",
-                          math(String.raw`O`),
-                          " は空でないので ",
-                          math(String.raw`\lvert O\rvert\ge1`),
-                          " であり、",
-                          math(String.raw`\lvert O\rvert\ge2`),
-                          " と ",
-                          math(String.raw`\lvert O\rvert=1`),
-                          " の 2 つの場合はすべての場合を尽くしており、かつ重ならない。",
-                          "また ",
                           math(String.raw`\mathrm{id}_{O}`),
                           " は ",
                           math(String.raw`O`),
@@ -63796,6 +63747,33 @@ W_{O}\bigl(\mathrm{ch}(U),S\!\restriction_{O}\bigr)
                           math(String.raw`\lvert O\rvert=1`),
                           " での右辺に一致する。",
                         ]),
+                        paragraph([
+                          "和の添字のうち ",
+                          math(String.raw`\mathrm{id}_{O}`),
+                          " と ",
+                          math(String.raw`S\!\restriction_{O}`),
+                          " はどちらも ",
+                          math(String.raw`\mathfrak{B}_{O}`),
+                          " の元である。",
+                          math(String.raw`\mathrm{id}_{O}`),
+                          " は ",
+                          math(String.raw`O`),
+                          " から ",
+                          math(String.raw`O`),
+                          " への全単射であり、",
+                          math(String.raw`S`),
+                          " は軌道を保つ置換なので（",
+                          ref("claim_shift_orbit_preserving"),
+                          "）その制限 ",
+                          math(String.raw`S\!\restriction_{O}`),
+                          " も ",
+                          math(String.raw`O`),
+                          " から ",
+                          math(String.raw`O`),
+                          " への全単射である（",
+                          ref("claim_orbit_restriction_bijective"),
+                          "）。",
+                        ]),
                       ],
                       proof: [
                         paragraph([
@@ -63808,27 +63786,13 @@ W_{O}\bigl(\mathrm{ch}(U),S\!\restriction_{O}\bigr)
                         paragraph([
                           "第一に、",
                           math(String.raw`\mathrm{id}_{O}`),
-                          " は ",
-                          math(String.raw`O`),
-                          " から ",
-                          math(String.raw`O`),
-                          " への全単射であり、",
-                          math(String.raw`S`),
-                          " は軌道を保つ置換なので（",
-                          math(String.raw`\because`),
-                          " ",
-                          ref("claim_shift_orbit_preserving"),
-                          "）その制限 ",
+                          " と ",
                           math(String.raw`S\!\restriction_{O}`),
-                          " も ",
+                          " が ",
                           math(String.raw`O`),
                           " から ",
                           math(String.raw`O`),
-                          " への全単射である（",
-                          math(String.raw`\because`),
-                          " ",
-                          ref("claim_orbit_restriction_bijective"),
-                          "）。したがって ",
+                          " への全単射であることは主張の文で見たので、",
                           math(String.raw`G\subset\mathfrak{B}_{O}`),
                           " である（",
                           math(String.raw`\because`),

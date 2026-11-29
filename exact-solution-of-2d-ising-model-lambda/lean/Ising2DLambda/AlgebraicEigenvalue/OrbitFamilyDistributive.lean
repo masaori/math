@@ -8,7 +8,7 @@
   人手証明                                              このファイル
   𝔄(s) が有限（和の添字にできること）                   orbitPermFamilyOnFintype
   𝔄(∅) がちょうど 1 元であること                        orbitPermFamilyOnEmptyUnique
-  一歩の 1 対 1 対応 ins / spl                          orbitInsertFamilyEquiv
+  一歩の 1 対 1 対応 ins / spl                          prod_sum_eq_sum_prod_orbitFamily の中で組み立てる
   一歩の第 1・最後の等号（積から O₀ の因子を分ける）     prod_attach_orbitInsertFamily
   主張そのもの                                          prod_sum_eq_sum_prod_orbitFamily
 
@@ -58,17 +58,6 @@ instance orbitPermFamilyOnEmptyUnique :
     Unique (OrbitPermFamilyOn (∅ : Finset (OrbitIndex L))) where
   default := fun _ hO => absurd hO (Finset.notMem_empty _)
   uniq _ := funext fun _ => funext fun hO => absurd hO (Finset.notMem_empty _)
-
-/-- 人手証明の一歩の 1 対 1 対応（`ins` と `spl` が互いに逆であること）を
-和の添字の取り替えに使える形にしたもの。 -/
-def orbitInsertFamilyEquiv {s : Finset (OrbitIndex L)} {O₀ : OrbitIndex L}
-    (hO₀ : O₀ ∉ s) :
-    OrbitBij O₀.1 × OrbitPermFamilyOn s ≃ OrbitPermFamilyOn (insert O₀ s) where
-  toFun p := orbitInsertFamily O₀ p.1 p.2
-  invFun β := orbitSplitFamily O₀ β
-  left_inv p := by
-    simpa using orbitFamilyInsert_leftInverse hO₀ p.1 p.2
-  right_inv β := orbitFamilyInsert_rightInverse β
 
 /-- 人手証明の一歩の第 1 の等号（と最後の等号）。
 
@@ -124,7 +113,14 @@ theorem prod_sum_eq_sum_prod_orbitFamily
       --   第 5（2 重の和を積集合にわたる和へ）       `Fintype.sum_prod_type`（右辺から）
       --   第 6・第 8（ins の値で書き換え、積へ戻す） `prod_attach_orbitInsertFamily`
       rw [Finset.prod_insert hO₀, ih, Fintype.sum_mul_sum]
-      rw [← Equiv.sum_comp (orbitInsertFamilyEquiv hO₀)]
+      -- 添字の取り替えの 1 対 1 対応は、人手証明どおり主張
+      -- `claim_orbit_family_insert_bijection` の 2 つの等式から組み立てる。
+      rw [← Equiv.sum_comp
+        ({ toFun := fun p => orbitInsertFamily O₀ p.1 p.2
+           invFun := fun β => orbitSplitFamily O₀ β
+           left_inv := fun p => by simpa using orbitFamilyInsert_leftInverse hO₀ p.1 p.2
+           right_inv := fun β => orbitFamilyInsert_rightInverse β } :
+          OrbitBij O₀.1 × OrbitPermFamilyOn s ≃ OrbitPermFamilyOn (insert O₀ s))]
       rw [Fintype.sum_prod_type]
       refine Finset.sum_congr rfl ?_
       rintro ψ -

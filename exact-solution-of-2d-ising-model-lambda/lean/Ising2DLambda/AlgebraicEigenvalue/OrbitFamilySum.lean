@@ -139,7 +139,8 @@ theorem glue_restrictionFamily {φ : Equiv.Perm (RowConfig L)} (hφ : OrbitPrese
 /-- 人手証明の主張「χ_U は軌道ごとの置換の組にわたる和である」。
 
 人手証明の式変形の 3 段をそのまま辿る（前セクションの主張 → 添字を 𝔄_L へ取り替える →
-`gl(α)↾_O` を `α(O)` へ置き換える）。 -/
+`gl(α)↾_O` を `α(O)` へ置き換える）。添字の取り替えと置き換えで `gl(α)` が軌道を保つこと
+（`claim_orbit_gluing_orbit_preserving`）を使うのも人手証明と同じである。 -/
 theorem charPoly_shiftMatrix_eq_sum_family (L : ℕ) [NeZero L] :
     charPoly L (shiftMatrix L)
       = ∑ α : OrbitPermFamily L,
@@ -178,10 +179,12 @@ theorem charPoly_shiftMatrix_eq_sum_family (L : ℕ) [NeZero L] :
         refine orbitFactor_congr _ ?_
         intro τ hτ
         rw [ambientOf_apply O.1 (α O) hτ]
-        have h : restrictionFamily (gluePermOf_orbitPreserving α) O = α O :=
-          congrFun (restrictionFamily_glue α) O
+        -- 人手証明どおり `claim_orbit_gluing_restriction`（`gl(α)↾_O = α(O)`）を当てる。
+        have h : orbitRestriction (gluePermOf_orbitPreserving α) O.2 = extendFamily α O.1 :=
+          orbitRestriction_gluePerm (extendFamily_bijective α) O.2
         calc gluePermOf α τ
-            = (restrictionFamily (gluePermOf_orbitPreserving α) O ⟨τ, hτ⟩).1 := rfl
-          _ = (α O ⟨τ, hτ⟩).1 := by rw [h]
+            = (orbitRestriction (gluePermOf_orbitPreserving α) O.2 ⟨τ, hτ⟩).1 := rfl
+          _ = (extendFamily α O.1 ⟨τ, hτ⟩).1 := by rw [h]
+          _ = (α O ⟨τ, hτ⟩).1 := by rw [extendFamily_apply α O.2]
 
 end Ising2DLambda.AlgebraicEigenvalue
