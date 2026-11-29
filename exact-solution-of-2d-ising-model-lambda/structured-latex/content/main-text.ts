@@ -25973,18 +25973,13 @@ j(c)+j(d)\cdot s
                                 " であると仮定する。次の鎖を得る。",
                               ]),
                               displayMath(String.raw`\begin{aligned}
-q\cdot q
+p\cdot p
+&<q\cdot q
+&&\bigl(\because\ \text{平方の大小の仮定}\bigr)\\
 &\le p\cdot q
 &&\bigl(\because\ q\le p,\ 0\le q;\ \text{右乗法の単調性}\bigr)\\
 &\le p\cdot p
 &&\bigl(\because\ q\le p,\ 0\le p;\ \text{左乗法の単調性}\bigr)
-\end{aligned}`),
-                              displayMath(String.raw`\begin{aligned}
-p\cdot p
-&<q\cdot q
-&&\bigl(\because\ \text{平方の大小の仮定}\bigr)\\
-&\le p\cdot p
-&&\bigl(\because\ \text{直前の鎖、推移律}\bigr).
 \end{aligned}`),
                               paragraph([
                                 "これは順序の非反射性（",
