@@ -22,11 +22,11 @@ $$W_{O}\bigl(\mathrm{ch}(U),S\!\restriction_{O}\bigr)=\iota\bigl(-\kappa(1)\bigr
 
 確かめるのは次の 10 で、人手証明の段に 1 対 1 で対応する。
 
-1. 準備の第一。$S\!\restriction_{O}$ が $O$ から $O$ への全単射であること。
-2. 準備の第二。$\iota(\kappa(-1))=u$ であること（$u:=\iota(-\kappa(1))$ と置く）。
-3. 準備の第三。$\lvert O\rvert\ge2$ のとき、任意の $\tau\in O$ について $S(\tau)\ne\tau$ であり、
+1. 主張の文（左辺が定まること）。$S\!\restriction_{O}$ が $O$ から $O$ への全単射であること。
+2. 準備の第一。$\iota(\kappa(-1))=u$ であること（$u:=\iota(-\kappa(1))$ と置く）。
+3. 準備の第二。$\lvert O\rvert\ge2$ のとき、任意の $\tau\in O$ について $S(\tau)\ne\tau$ であり、
    $\mathrm{ch}(U)_{\tau,S(\tau)}=u$ であること。
-4. 準備の第四。$u\cdot u=\iota(\kappa(1))$ であり、それが $\mathbb{Z}[x][t]$ の単位元であること。
+4. 準備の第三。$u\cdot u=\iota(\kappa(1))$ であり、それが $\mathbb{Z}[x][t]$ の単位元であること。
 5. 鎖の第 1・第 2 の等号。因子が定義どおりであることと、$\mathrm{sgn}_{O}(S\!\restriction_{O})=(-1)^{\lvert O\rvert-1}$ であること。
 6. 鎖の第 4・第 5 の等号。成分の有限積が $u^{\lvert O\rvert}$ であること。
 7. 鎖の第 6・第 7 の等号。$\iota(\kappa((-1)^{\lvert O\rvert-1}))=u^{\lvert O\rvert-1}$ であること。

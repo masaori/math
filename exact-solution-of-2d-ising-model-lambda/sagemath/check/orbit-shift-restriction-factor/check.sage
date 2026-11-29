@@ -7,11 +7,11 @@
 # 浮動小数点は使わない。
 #
 # 何を確かめるか（人手証明の段に 1 対 1 で対応させる）:
-#   1. 準備の第一。S↾_O が O から O への全単射であること（S↾_O in B_O）。
-#   2. 準備の第二。iota(kappa(-1)) = u であること（u := iota(-kappa(1))）。
-#   3. 準備の第三。|O| >= 2 のとき、任意の tau in O について S(tau) != tau であり、
+#   1. 主張の文（左辺が定まること）。S↾_O が O から O への全単射であること（S↾_O in B_O）。
+#   2. 準備の第一。iota(kappa(-1)) = u であること（u := iota(-kappa(1))）。
+#   3. 準備の第二。|O| >= 2 のとき、任意の tau in O について S(tau) != tau であり、
 #      ch(U)_{tau,S(tau)} = u であること。
-#   4. 準備の第四。u * u = iota(kappa(1)) が ZZ[x][t] の単位元であること。
+#   4. 準備の第三。u * u = iota(kappa(1)) が ZZ[x][t] の単位元であること。
 #   5. 鎖の第 1・第 2 の等号。W_O(ch(U), S↾_O) が定義どおりであり、
 #      sgn_O(S↾_O) = (-1)^{|O|-1} であること。
 #   6. 鎖の第 4・第 5 の等号。積が u^{|O|} であること。
@@ -156,10 +156,10 @@ def check_for_L(L):
     u = iota(-const_poly(1))
     unit = iota_kappa(1)
 
-    # 2: 準備の第二。iota(kappa(-1)) = u。
+    # 2: 準備の第一。iota(kappa(-1)) = u。
     assert iota_kappa(-1) == u, (L, 'iota(kappa(-1)) = iota(-kappa(1)) が破れた')
 
-    # 4: 準備の第四。u * u = iota(kappa(1)) であり、それが単位元である。
+    # 4: 準備の第三。u * u = iota(kappa(1)) であり、それが単位元である。
     assert u * u == unit, (L, 'u * u = iota(kappa(1)) が破れた')
     assert unit == SecondPolynomialRing(1), (L, 'iota(kappa(1)) が単位元でない')
 
@@ -168,7 +168,7 @@ def check_for_L(L):
     for o in orbits:
         restriction = orbit_shift_restriction(L, o)
 
-        # 1: 準備の第一。S↾_O は O の上の全単射である。
+        # 1: 主張の文（左辺が定まること）。S↾_O は O の上の全単射である。
         assert is_bijection_on(o, restriction), (L, 'S↾_O が O の上の全単射でない')
 
         factor = orbit_factor(L, ch_u, o, restriction)
@@ -184,7 +184,7 @@ def check_for_L(L):
             L, 'sgn_O(S↾_O) = (-1)^{|O|-1} が破れた')
 
         if len(o) >= 2:
-            # 3: 準備の第三。S(tau) != tau かつ ch(U)_{tau,S(tau)} = u。
+            # 3: 準備の第二。S(tau) != tau かつ ch(U)_{tau,S(tau)} = u。
             for key in sorted(o):
                 assert shift_key(L, key) != key, (L, '|O| >= 2 なのに S(tau) = tau')
                 assert ch_u[(key, shift_key(L, key))] == u, (

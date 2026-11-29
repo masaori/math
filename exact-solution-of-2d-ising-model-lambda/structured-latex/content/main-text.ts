@@ -56045,17 +56045,19 @@ O(\tau)
                           math(String.raw`\mathfrak{S}^{\mathcal{O}}_L`),
                           " は ",
                           ref("def_orbit_preserving_permutation"),
-                          "）。実数体は現れない。",
+                          "。",
+                          math(String.raw`\mathrm{gl}(\alpha)\in\mathfrak{S}_L`),
+                          " であることは ",
+                          ref("claim_orbit_gluing_bijective"),
+                          " による）。実数体は現れない。",
                         ]),
                       ],
                       proof: [
                         paragraph([
-                          ref("claim_orbit_gluing_bijective"),
-                          " より ",
                           math(String.raw`\mathrm{gl}(\alpha)\in\mathfrak{S}_L`),
-                          " である。",
+                          " は主張の文で見たので、",
                           ref("def_orbit_preserving_permutation"),
-                          " の条件を確かめる。",
+                          " の残りの条件を確かめる。",
                           math(String.raw`\tau\in R_L`),
                           " を任意に取ると",
                         ]),
@@ -56149,7 +56151,7 @@ O(\tau)
                     displayMath(String.raw`\begin{aligned}
 \bigl(\mathrm{gl}(\alpha)\!\restriction_{O}\bigr)(\tau)
 &=\bigl(\mathrm{gl}(\alpha)\bigr)(\tau)
-&&(\because\ \blkref{def_orbit_restriction})\\
+&&(\because\ \mathrm{gl}(\alpha)\in\mathfrak{S}^{\mathcal{O}}_L\ (\blkref{claim_orbit_gluing_orbit_preserving})\ \text{に}\ \blkref{def_orbit_restriction}\ \text{を当てる})\\
 &=\bigl(\alpha(O(\tau))\bigr)(\tau)
 &&(\because\ \blkref{def_orbit_gluing})\\
 &=\bigl(\alpha(O)\bigr)(\tau)
@@ -56161,41 +56163,6 @@ O(\tau)
                       " は任意だったので ",
                       math(String.raw`\mathrm{gl}(\alpha)\!\restriction_{O}=\alpha(O)`),
                       " である。",
-                    ]),
-                    paragraph([
-                      "この主張と ",
-                      ref("claim_orbit_restriction_bijective"),
-                      "、",
-                      ref("claim_orbit_restriction_determines"),
-                      " を合わせると、軌道を保つ置換 ",
-                      math(String.raw`\varphi\in\mathfrak{S}^{\mathcal{O}}_L`),
-                      " へその制限の組 ",
-                      math(String.raw`O\mapsto\varphi\!\restriction_{O}`),
-                      " を対応させる写像が ",
-                      math(String.raw`\mathfrak{S}^{\mathcal{O}}_L`),
-                      " から ",
-                      math(String.raw`\mathfrak{A}_L`),
-                      " への全単射であることが分かる。この対応が ",
-                      math(String.raw`\mathfrak{A}_L`),
-                      " に値を取ること（各 ",
-                      math(String.raw`O`),
-                      " で ",
-                      math(String.raw`\varphi\!\restriction_{O}`),
-                      " が ",
-                      math(String.raw`O`),
-                      " から ",
-                      math(String.raw`O`),
-                      " への全単射であること）は ",
-                      ref("claim_orbit_restriction_bijective"),
-                      " が、単射であることは ",
-                      ref("claim_orbit_restriction_determines"),
-                      " が、全射であることはこの主張が与える（",
-                      math(String.raw`\alpha\in\mathfrak{A}_L`),
-                      " に対して ",
-                      math(String.raw`\mathrm{gl}(\alpha)`),
-                      " が逆像である）。この 1 対 1 対応が、次のセクションで ",
-                      math(String.raw`\chi_U`),
-                      " の和を軌道ごとの積へ組み替えるときの土台になる。",
                     ]),
                     paragraph([
                       "現れるのは有限集合 ",
@@ -62864,7 +62831,11 @@ C&:=\bigl\{\,(\tau,\tau')\in F(O,O) \bigm| \psi_1\bigl(\mathrm{srt}_{\psi_2}(\ta
                           ref("claim_row_config_orbit_card"),
                           "）。",
                           ref("def_row_config_shift_minimal_period"),
-                          " より ",
+                          " より（",
+                          math(String.raw`K(\tau_0)`),
+                          " が空でないことは ",
+                          ref("claim_row_config_shift_period"),
+                          " による）",
                           math(String.raw`e(\tau_0)\ge1`),
                           " なので ",
                           math(String.raw`\lvert O\rvert-1<e(\tau_0)`),
@@ -63556,6 +63527,16 @@ W_{O}\bigl(\mathrm{ch}(U),\mathrm{id}_{O}\bigr)
                           " の制限で ",
                           ref("claim_shift_orbit_preserving"),
                           " により定まり、",
+                          ref("claim_orbit_restriction_bijective"),
+                          " により ",
+                          math(String.raw`O`),
+                          " から ",
+                          math(String.raw`O`),
+                          " への全単射なので ",
+                          math(String.raw`S\!\restriction_{O}\in\mathfrak{B}_{O}`),
+                          " であって（",
+                          ref("def_orbit_bijection_set"),
+                          "）左辺が定まる。",
                           math(String.raw`U`),
                           " は ",
                           ref("def_shift_matrix"),
@@ -63612,39 +63593,12 @@ W_{O}\bigl(\mathrm{ch}(U),\mathrm{id}_{O}\bigr)
                       ],
                       proof: [
                         paragraph([
-                          "準備を 4 つ置く。以下 ",
+                          "準備を 3 つ置く。以下 ",
                           math(String.raw`u:=\iota\bigl(-\kappa(1)\bigr)\in\mathbb{Z}[x][t]`),
                           " と書く。",
                         ]),
                         paragraph([
                           "第一に、",
-                          math(String.raw`S`),
-                          " は軌道を保つ置換なので（",
-                          math(String.raw`\because`),
-                          " ",
-                          ref("claim_shift_orbit_preserving"),
-                          "）その制限 ",
-                          math(String.raw`S\!\restriction_{O}`),
-                          " が定まり、それは ",
-                          math(String.raw`O`),
-                          " から ",
-                          math(String.raw`O`),
-                          " への全単射である（",
-                          math(String.raw`\because`),
-                          " ",
-                          ref("claim_orbit_restriction_bijective"),
-                          "）。したがって ",
-                          math(String.raw`S\!\restriction_{O}\in\mathfrak{B}_{O}`),
-                          " であり（",
-                          math(String.raw`\because`),
-                          " ",
-                          ref("def_orbit_bijection_set"),
-                          "）、",
-                          math(String.raw`W_{O}\bigl(\mathrm{ch}(U),S\!\restriction_{O}\bigr)`),
-                          " が定まっている。",
-                        ]),
-                        paragraph([
-                          "第二に、",
                           ref("def_constant_polynomial"),
                           " より ",
                           math(String.raw`\kappa`),
@@ -63658,7 +63612,7 @@ W_{O}\bigl(\mathrm{ch}(U),\mathrm{id}_{O}\bigr)
 &&(\because\ u\text{ の置き方})
 \end{aligned}`),
                         paragraph([
-                          "第三に、任意の ",
+                          "第二に、任意の ",
                           math(String.raw`\tau\in O`),
                           " について ",
                           math(String.raw`\lvert O\rvert\ne1`),
@@ -63683,7 +63637,7 @@ W_{O}\bigl(\mathrm{ch}(U),\mathrm{id}_{O}\bigr)
                           "である。",
                         ]),
                         paragraph([
-                          "第四に、",
+                          "第三に、",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 u\cdot u
@@ -63717,13 +63671,13 @@ W_{O}\bigl(\mathrm{ch}(U),S\!\restriction_{O}\bigr)
 &=\iota\Bigl(\kappa\bigl((-1)^{\lvert O\rvert-1}\bigr)\Bigr)\cdot\prod_{\tau\in O}\mathrm{ch}(U)_{\tau,S(\tau)}
 &&(\because\ \blkref{def_orbit_restriction}\ \text{より}\ (S\!\restriction_{O})(\tau)=S(\tau))\\
 &=\iota\Bigl(\kappa\bigl((-1)^{\lvert O\rvert-1}\bigr)\Bigr)\cdot\prod_{\tau\in O}u
-&&(\because\ \text{準備の第三})\\
+&&(\because\ \text{準備の第二})\\
 &=\iota\Bigl(\kappa\bigl((-1)^{\lvert O\rvert-1}\bigr)\Bigr)\cdot u^{\lvert O\rvert}
 &&(\because\ \text{等しい因子の有限積は、因子の個数を指数とする冪である})\\
 &=\Bigl(\iota\bigl(\kappa(-1)\bigr)\Bigr)^{\lvert O\rvert-1}\cdot u^{\lvert O\rvert}
 &&(\because\ \blkref{claim_const_embedding_prod}\ \text{を}\ \lvert O\rvert-1\ \text{個の添字それぞれに}\ n_i=-1\ \text{を取って当てる})\\
 &=u^{\lvert O\rvert-1}\cdot u^{\lvert O\rvert}
-&&(\because\ \text{準備の第二})\\
+&&(\because\ \text{準備の第一})\\
 &=u^{(\lvert O\rvert-1)+\lvert O\rvert}
 &&(\because\ \text{冪の指数法則})\\
 &=u^{2(\lvert O\rvert-1)+1}
@@ -63731,7 +63685,7 @@ W_{O}\bigl(\mathrm{ch}(U),S\!\restriction_{O}\bigr)
 &=(u\cdot u)^{\lvert O\rvert-1}\cdot u
 &&(\because\ \text{冪の指数法則})\\
 &=\Bigl(\iota\bigl(\kappa(1)\bigr)\Bigr)^{\lvert O\rvert-1}\cdot u
-&&(\because\ \text{準備の第四})\\
+&&(\because\ \text{準備の第三})\\
 &=u
 &&(\because\ \text{単位元の自然数冪は単位元であり、単位元を掛けても変わらない})
 \end{aligned}`),
