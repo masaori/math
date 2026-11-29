@@ -24,7 +24,7 @@
 `S_cosh`・`S_sinh` は Lean では名前を付けず、和 `∑ s : SpinConf M, …` をそのまま書く。
 二つのトレースの鎖の 3 行目・4 行目は、𝔐 の上の和を定義の一致の補題
 （`DefinitionFiniteSumOverRowConfigurations.lean`）で `{1,…,2^{M_col}}` の上の和へ開き、具体版 `real_inclusion_of_finite_sum`・
-`finite_sum_of_real_scalar_multiples` を当てる。Lean の具体版が無い根拠は、既存の慣行どおり mathlib を引く。組み立ての鎖の 3 行目 `mat_mult_associative` は `Matrix.mul_assoc` である。組み立ての鎖のほかの根拠は具体版で、分配と括り出しは `TensorPow M` での系
+`finite_sum_of_real_scalar_multiples` を当てる。Lean の具体版が無い根拠は、既存の慣行どおり mathlib を引く。組み立ての鎖の 3 行目 `mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` である。組み立ての鎖のほかの根拠は具体版で、分配と括り出しは `TensorPow M` での系
 `add_mul_matrix_tensorPow`・`mul_add_matrix_tensorPow`・`smul_mul_matrix_tensorPow`・`mul_smul_matrix_tensorPow`、
 `trace_basic_properties` (1) は `Mat(2^M, ℂ)` の場合の `tensorPow_trace_linear`、`real_inclusion_preserves_product`・`real_inclusion_preserves_sum` は
 `real_inclusion_mul`・`real_inclusion_add` である。
@@ -53,6 +53,7 @@ import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPos
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfRealProducts
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsLinear
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -233,8 +234,8 @@ theorem trace_epsilon_VPlusOfTransfer_eq_spin_sums (hM : 2 ≤ M) (K1 K2 : ℝ) 
     _ = (matExp ((K1 : ℂ) • openChainD0 M)
           * ((((Real.cosh K1 : ℝ) : ℂ) • epsilon M + ((Real.sinh K1 : ℝ) : ℂ) • boundaryG M hM0)
             * V2 M K2)).trace := by
-        -- 人手 3: `mat_mult_associative`（具体版が無いので既存の慣行どおり `Matrix.mul_assoc`）
-        rw [Matrix.mul_assoc]
+        -- 人手 3: `mat_mult_associative`
+        rw [mat_mult_associative_tensorPow]
     _ = (matExp ((K1 : ℂ) • openChainD0 M)
           * ((((Real.cosh K1 : ℝ) : ℂ) • epsilon M) * V2 M K2
             + (((Real.sinh K1 : ℝ) : ℂ) • boundaryG M hM0) * V2 M K2)).trace := by

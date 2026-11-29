@@ -22,7 +22,7 @@
 `sigmaZ_mulVec_basisVec_spin`、`ε^2 = I` は `epsilon_sq`、`distinct_site_pauli_matrices_commute` は `siteOp_mul_comm` である。
 
 この証明が使うのは、既存の補題 `epsilon_anticomm_sigmaZ`・`siteOp_mul_comm`・`sigmaZ_mulVec_basisVec_spin`・`epsilon_sq`・
-`pauliZ_mul_pauliZ`・`siteProd_mul`・`siteProd_one`・`update_one_mul_update_one_same`・`identity_matrix_mul`・`identity_matrix_mul_tensorPow`・`real_inclusion_mul`（`ℝ` から `ℂ` への包含が積を保つこと）に加えて、
+`pauliZ_mul_pauliZ`・`siteProd_mul`・`siteProd_one`・`update_one_mul_update_one_same`・`identity_matrix_mul`・`identity_matrix_mul_tensorPow`・`mat_mult_associative_tensorPow`・`real_inclusion_mul`（`ℝ` から `ℂ` への包含が積を保つこと）に加えて、
 環の公理と有限和・スカラー倍の線型性と、包含が有限和を保つことだけである。
 既存の関係を環の公理と有限和の分配で組み合わせるだけで、主張に固有の構造が無いので、必要十分版は置かない
 （`H1_plus_in_sigma_z_form` と同じ判断）。
@@ -38,6 +38,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesDistributesInLeftFactorFromNecSuf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesDistributesInRightFactorFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -49,7 +50,7 @@ variable {M : ℕ}
 
 人手の 3 つの準備（`ε` と `σ^z` の対の可換の 8 行、`σ^z` どうしの可換の場合分け、`σ^z` の対と `G` の可換の 14 行）と
 3 つの鎖（`εD_0 = D_0ε` の 5 行、`εG = Gε` の 3 行、`D_0G = GD_0` の 5 行）が、下の 6 つの定理の `calc` の段と 1 対 1 に対応する。
-`mat_mult_associative` の段は、Lean の具体版が無いので mathlib の `Matrix.mul_assoc` を 1 回ずつ引く（ほかのファイルと同じ扱い）。
+`mat_mult_associative` の段は、`Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を 1 回ずつ引く。
 `negation_factors_out_of_left_factor`・`negation_factors_out_of_right_factor`・`matrix_double_negation`・
 `finite_sum_of_matrices_distributes_in_left_factor`・`finite_sum_of_matrices_distributes_in_right_factor` の段は、
 具体版の `TensorPow M` の系 `neg_mul_matrix_tensorPow`・`mul_neg_matrix_tensorPow`・`neg_neg_tensorPow`・`finite_sum_mul_tensorPow`・
@@ -62,13 +63,13 @@ theorem epsilon_mul_sigmaZ_mul_sigmaZ (j k : Fin M) :
     epsilon M * (sigmaZ j * sigmaZ k) = (sigmaZ j * sigmaZ k) * epsilon M :=
   calc epsilon M * (sigmaZ j * sigmaZ k)
       = (epsilon M * sigmaZ j) * sigmaZ k :=
-        (Matrix.mul_assoc _ _ _).symm                   -- `mat_mult_associative`
+        (mat_mult_associative_tensorPow _ _ _).symm                   -- `mat_mult_associative`
     _ = (-(sigmaZ j * epsilon M)) * sigmaZ k := by
         rw [epsilon_anticomm_sigmaZ j]                  -- `epsilon_anticommutes_with_site_sigma_z`（`k → j`）
     _ = -((sigmaZ j * epsilon M) * sigmaZ k) :=
         neg_mul_matrix_tensorPow _ _                    -- `negation_factors_out_of_left_factor`
     _ = -(sigmaZ j * (epsilon M * sigmaZ k)) := by
-        rw [Matrix.mul_assoc]                           -- `mat_mult_associative`
+        rw [mat_mult_associative_tensorPow]                           -- `mat_mult_associative`
     _ = -(sigmaZ j * (-(sigmaZ k * epsilon M))) := by
         rw [epsilon_anticomm_sigmaZ k]                  -- `epsilon_anticommutes_with_site_sigma_z`（`k → k`）
     _ = -(-(sigmaZ j * (sigmaZ k * epsilon M))) := by
@@ -76,7 +77,7 @@ theorem epsilon_mul_sigmaZ_mul_sigmaZ (j k : Fin M) :
     _ = sigmaZ j * (sigmaZ k * epsilon M) :=
         neg_neg_tensorPow _                             -- `matrix_double_negation`
     _ = (sigmaZ j * sigmaZ k) * epsilon M :=
-        (Matrix.mul_assoc _ _ _).symm                   -- `mat_mult_associative`
+        (mat_mult_associative_tensorPow _ _ _).symm                   -- `mat_mult_associative`
 
 /-- **人手 `epsilon_D0_G_pairwise_commute` の準備（`σ^z` どうしの可換）** `σ^z_jσ^z_k = σ^z_kσ^z_j`。
 
@@ -104,29 +105,29 @@ theorem sigmaZ_mul_sigmaZ_mul_boundaryG (hM : M ≠ 0) (a b : Fin M) :
       = (sigmaZ a * sigmaZ b) * (sigmaZ (lastSite M hM) * sigmaZ (firstSite M hM)) := by
         rw [boundaryG]                                  -- `def_G_boundary_operator`
     _ = sigmaZ a * (sigmaZ b * (sigmaZ (lastSite M hM) * sigmaZ (firstSite M hM))) :=
-        Matrix.mul_assoc _ _ _                          -- `mat_mult_associative`
+        mat_mult_associative_tensorPow _ _ _                          -- `mat_mult_associative`
     _ = sigmaZ a * ((sigmaZ b * sigmaZ (lastSite M hM)) * sigmaZ (firstSite M hM)) := by
-        rw [Matrix.mul_assoc (sigmaZ b)]                -- `mat_mult_associative`
+        rw [mat_mult_associative_tensorPow (sigmaZ b)]                -- `mat_mult_associative`
     _ = sigmaZ a * ((sigmaZ (lastSite M hM) * sigmaZ b) * sigmaZ (firstSite M hM)) := by
         rw [sigmaZ_mul_sigmaZ_comm b (lastSite M hM)]   -- 準備（`σ^z` どうしの可換）（`j → b`、`k → M_col`。人手の `b` は `m+1`）
     _ = sigmaZ a * (sigmaZ (lastSite M hM) * (sigmaZ b * sigmaZ (firstSite M hM))) := by
-        rw [Matrix.mul_assoc (sigmaZ (lastSite M hM))]  -- `mat_mult_associative`
+        rw [mat_mult_associative_tensorPow (sigmaZ (lastSite M hM))]  -- `mat_mult_associative`
     _ = sigmaZ a * (sigmaZ (lastSite M hM) * (sigmaZ (firstSite M hM) * sigmaZ b)) := by
         rw [sigmaZ_mul_sigmaZ_comm b (firstSite M hM)]  -- 準備（`σ^z` どうしの可換）（`j → b`、`k → 1`）
     _ = (sigmaZ a * sigmaZ (lastSite M hM)) * (sigmaZ (firstSite M hM) * sigmaZ b) :=
-        (Matrix.mul_assoc _ _ _).symm                   -- `mat_mult_associative`
+        (mat_mult_associative_tensorPow _ _ _).symm                   -- `mat_mult_associative`
     _ = (sigmaZ (lastSite M hM) * sigmaZ a) * (sigmaZ (firstSite M hM) * sigmaZ b) := by
         rw [sigmaZ_mul_sigmaZ_comm a (lastSite M hM)]   -- 準備（`σ^z` どうしの可換）（`j → a`、`k → M_col`。人手の `a` は `m`）
     _ = sigmaZ (lastSite M hM) * (sigmaZ a * (sigmaZ (firstSite M hM) * sigmaZ b)) :=
-        Matrix.mul_assoc _ _ _                          -- `mat_mult_associative`
+        mat_mult_associative_tensorPow _ _ _                          -- `mat_mult_associative`
     _ = sigmaZ (lastSite M hM) * ((sigmaZ a * sigmaZ (firstSite M hM)) * sigmaZ b) := by
-        rw [Matrix.mul_assoc (sigmaZ a)]                -- `mat_mult_associative`
+        rw [mat_mult_associative_tensorPow (sigmaZ a)]                -- `mat_mult_associative`
     _ = sigmaZ (lastSite M hM) * ((sigmaZ (firstSite M hM) * sigmaZ a) * sigmaZ b) := by
         rw [sigmaZ_mul_sigmaZ_comm a (firstSite M hM)]  -- 準備（`σ^z` どうしの可換）（`j → a`、`k → 1`）
     _ = sigmaZ (lastSite M hM) * (sigmaZ (firstSite M hM) * (sigmaZ a * sigmaZ b)) := by
-        rw [Matrix.mul_assoc (sigmaZ (firstSite M hM))] -- `mat_mult_associative`
+        rw [mat_mult_associative_tensorPow (sigmaZ (firstSite M hM))] -- `mat_mult_associative`
     _ = (sigmaZ (lastSite M hM) * sigmaZ (firstSite M hM)) * (sigmaZ a * sigmaZ b) :=
-        (Matrix.mul_assoc _ _ _).symm                   -- `mat_mult_associative`
+        (mat_mult_associative_tensorPow _ _ _).symm                   -- `mat_mult_associative`
     _ = boundaryG M hM * (sigmaZ a * sigmaZ b) := by
         rw [boundaryG]                                  -- `def_G_boundary_operator`
 
@@ -185,7 +186,7 @@ theorem openChainD0_mul_boundaryG (hM : 2 ≤ M) :
 `siteProd M x` が人手のクロネッカー積 `x_1 ⊠ ⋯ ⊠ x_{M_col}`、`Function.update 1 k A` が「`k` 番目だけ `A`、ほかは
 `I = I_{Mat(2,ℂ)}`」の因子の並びである（`ClaimSignFlipConjugation.lean` の `σ_m^aσ_m^a = I` の鎖と同じ書き方。
 因子ごとの積の並べ替え `update_one_mul_update_one_same` もそこから引く）。人手の `X^2 := XX` は mathlib の `sq`、
-`mat_mult_associative` の段は具体版が無いので `Matrix.mul_assoc` を 1 回ずつ引く（ほかのファイルと同じ扱い）。
+`mat_mult_associative` の段は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を 1 回ずつ引く。
 `identity_matrix_is_left_unit_of_mat_mult` の段は、`Mat(2,ℂ)` では具体版 `identity_matrix_mul`、`Mat(2^{M_col},ℂ)` では
 `TensorPow M` の系 `identity_matrix_mul_tensorPow` を引く。 -/
 
@@ -225,13 +226,13 @@ theorem epsilon_mul_boundaryG_sq (hM : 2 ≤ M) :
       = (epsilon M * boundaryG M hM0) * (epsilon M * boundaryG M hM0) :=
         sq _                                            -- `X^2 := XX`
     _ = ((epsilon M * boundaryG M hM0) * epsilon M) * boundaryG M hM0 :=
-        (Matrix.mul_assoc _ _ _).symm                   -- `mat_mult_associative`
+        (mat_mult_associative_tensorPow _ _ _).symm                   -- `mat_mult_associative`
     _ = (epsilon M * (boundaryG M hM0 * epsilon M)) * boundaryG M hM0 := by
-        rw [Matrix.mul_assoc (epsilon M)]               -- `mat_mult_associative`
+        rw [mat_mult_associative_tensorPow (epsilon M)]               -- `mat_mult_associative`
     _ = (epsilon M * (epsilon M * boundaryG M hM0)) * boundaryG M hM0 := by
         rw [epsilon_mul_boundaryG hM0]                  -- `epsilon_D0_G_pairwise_commute` の `εG = Gε`
     _ = ((epsilon M * epsilon M) * boundaryG M hM0) * boundaryG M hM0 := by
-        rw [Matrix.mul_assoc (epsilon M) (epsilon M)]   -- `mat_mult_associative`
+        rw [mat_mult_associative_tensorPow (epsilon M) (epsilon M)]   -- `mat_mult_associative`
     _ = (1 * boundaryG M hM0) * boundaryG M hM0 := by
         rw [epsilon_sq]                                 -- `epsilon_square_and_eigenvalues` の `εε = I`
     _ = boundaryG M hM0 * boundaryG M hM0 := by
@@ -241,10 +242,10 @@ theorem epsilon_mul_boundaryG_sq (hM : 2 ≤ M) :
         rw [boundaryG]                                  -- `def_G_boundary_operator`
     _ = sigmaZ (lastSite M hM0)
           * (sigmaZ (firstSite M hM0) * (sigmaZ (lastSite M hM0) * sigmaZ (firstSite M hM0))) :=
-        Matrix.mul_assoc _ _ _                          -- `mat_mult_associative`
+        mat_mult_associative_tensorPow _ _ _                          -- `mat_mult_associative`
     _ = sigmaZ (lastSite M hM0)
           * ((sigmaZ (firstSite M hM0) * sigmaZ (lastSite M hM0)) * sigmaZ (firstSite M hM0)) := by
-        rw [Matrix.mul_assoc (sigmaZ (firstSite M hM0))] -- `mat_mult_associative`
+        rw [mat_mult_associative_tensorPow (sigmaZ (firstSite M hM0))] -- `mat_mult_associative`
     _ = sigmaZ (lastSite M hM0)
           * ((sigmaZ (lastSite M hM0) * sigmaZ (firstSite M hM0)) * sigmaZ (firstSite M hM0)) := by
         rw [show sigmaZ (firstSite M hM0) * sigmaZ (lastSite M hM0)
@@ -252,11 +253,11 @@ theorem epsilon_mul_boundaryG_sq (hM : 2 ≤ M) :
                                                         -- `distinct_site_pauli_matrices_commute`（`j → 1`、`k → M_col`、`a = b = z`）
     _ = sigmaZ (lastSite M hM0)
           * (sigmaZ (lastSite M hM0) * (sigmaZ (firstSite M hM0) * sigmaZ (firstSite M hM0))) := by
-        rw [Matrix.mul_assoc (sigmaZ (lastSite M hM0)) (sigmaZ (firstSite M hM0))]
+        rw [mat_mult_associative_tensorPow (sigmaZ (lastSite M hM0)) (sigmaZ (firstSite M hM0))]
                                                         -- `mat_mult_associative`
     _ = (sigmaZ (lastSite M hM0) * sigmaZ (lastSite M hM0))
           * (sigmaZ (firstSite M hM0) * sigmaZ (firstSite M hM0)) :=
-        (Matrix.mul_assoc _ _ _).symm                   -- `mat_mult_associative`
+        (mat_mult_associative_tensorPow _ _ _).symm                   -- `mat_mult_associative`
     _ = 1 * 1 := by
         rw [sigmaZ_mul_self, sigmaZ_mul_self]           -- 準備を `k = M_col` と `k = 1` で
     _ = 1 :=

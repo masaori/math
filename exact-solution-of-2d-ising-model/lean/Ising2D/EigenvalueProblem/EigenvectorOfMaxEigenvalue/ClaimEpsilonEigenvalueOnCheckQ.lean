@@ -49,6 +49,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteProductOfMatricesOmittingOneIndexFromNecSuf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteProductsOfCommutingMatricesFromNecSuf
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -396,13 +397,13 @@ theorem epsilon_mulVec_cre_mulVec_generator {μ : Fin M} {q : Conf M → ℂ} {�
 Lean の `defFactor`。`δ ∈ {ε, ε'}` の `ε` は Lean の `T`、`ε' := ε[μ→1]` は `insert μ T`）の値 `R_μ^{(ε(μ))} = I − ň_μ`・
 `R_μ^{(ε'(μ))} = ň_μ`（2 行ずつ）と `ν ≠ μ` での `R_ν^{(ε'(ν))} = R_ν^{(ε(ν))}`、可換性 `XR_ν^{(δ(ν))} = R_ν^{(δ(ν))}X`
 （`δ(ν) = 1`・`δ(ν) = 0` の場合の 5 行ずつ）とその 3 つの使い方である。
-`mat_mult_associative` の行は (1) と同じく mathlib で受ける（(1) の数ベクトルの行は `Matrix.mulVec_mulVec`、ここは行列どうしの積なので `mul_assoc`）。 -/
+`mat_mult_associative` の行は、行列どうしの積なので `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を引く（(1) の数ベクトルの行は、`Conf M` の添字の数ベクトルの版の具体版が無いので mathlib の `Matrix.mulVec_mulVec`）。 -/
 
 /-- **原文 (2) Step 2 冒頭**の `ň_μψ̌_μ^† = ψ̌_μ^†` の 13 行の鎖。 -/
 theorem nOp_mul_cre (μ : Fin M) : F.nOp μ * F.cre μ = F.cre μ :=
   calc F.nOp μ * F.cre μ
       = (F.cre μ * F.ann μ) * F.cre μ := rfl            -- `def_check_number_operator`
-    _ = F.cre μ * (F.ann μ * F.cre μ) := mul_assoc _ _ _
+    _ = F.cre μ * (F.ann μ * F.cre μ) := mat_mult_associative_tensorPow _ _ _
                                                         -- `mat_mult_associative`
     _ = F.cre μ * (1 - F.nOp μ) := by rw [F.ann_mul_cre μ]
                                                         -- `check_number_operator_idempotent` (2)
@@ -417,7 +418,7 @@ theorem nOp_mul_cre (μ : Fin M) : F.nOp μ * F.cre μ = F.cre μ :=
     _ = F.cre μ - F.cre μ * F.nOp μ := by rw [mul_identity_matrix_tensorPow]
                                                         -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = F.cre μ - F.cre μ * (F.cre μ * F.ann μ) := rfl  -- `def_check_number_operator`
-    _ = F.cre μ - (F.cre μ * F.cre μ) * F.ann μ := by rw [mul_assoc]
+    _ = F.cre μ - (F.cre μ * F.cre μ) * F.ann μ := by rw [mat_mult_associative_tensorPow]
                                                         -- `mat_mult_associative`
     _ = F.cre μ - 0 * F.ann μ := by rw [F.cre_sq μ]     -- `check_number_operator_idempotent` (1) の `(ψ̌_μ^†)^2 = O`
     _ = F.cre μ - 0 := by rw [zero_matrix_mul_tensorPow]
@@ -894,7 +895,7 @@ theorem finProdLeft_mul_Qproj (T : Finset (Fin M)) :
           = (NecSuf.finProdLeft r (fun j => A (Fin.castSucc j)) * A (Fin.last (r + 1))) * F.Qproj T := rfl
                                                         -- `def_finite_product_of_matrices`
         _ = NecSuf.finProdLeft r (fun j => A (Fin.castSucc j)) * (A (Fin.last (r + 1)) * F.Qproj T) :=
-            Matrix.mul_assoc _ _ _                      -- `mat_mult_associative`（具体版が無く mathlib の `Matrix.mul_assoc`）
+            mat_mult_associative_tensorPow _ _ _        -- `mat_mult_associative`
         _ = NecSuf.finProdLeft r (fun j => A (Fin.castSucc j)) * ((-1 : ℂ) • F.Qproj T) := by
             rw [h1 _ he]                                -- 上の `ε(μ) = 1` の場合の鎖（`μ → k+1`）
         _ = (-1 : ℂ) • (NecSuf.finProdLeft r (fun j => A (Fin.castSucc j)) * F.Qproj T) :=
@@ -918,7 +919,7 @@ theorem finProdLeft_mul_Qproj (T : Finset (Fin M)) :
           = (NecSuf.finProdLeft r (fun j => A (Fin.castSucc j)) * A (Fin.last (r + 1))) * F.Qproj T := rfl
                                                         -- `def_finite_product_of_matrices`
         _ = NecSuf.finProdLeft r (fun j => A (Fin.castSucc j)) * (A (Fin.last (r + 1)) * F.Qproj T) :=
-            Matrix.mul_assoc _ _ _                      -- `mat_mult_associative`（具体版が無く mathlib の `Matrix.mul_assoc`）
+            mat_mult_associative_tensorPow _ _ _        -- `mat_mult_associative`
         _ = NecSuf.finProdLeft r (fun j => A (Fin.castSucc j)) * F.Qproj T := by
             rw [h0 _ he]                                -- 上の `ε(μ) = 0` の場合の鎖（`μ → k+1`）
         _ = (-1 : ℂ) ^ (finsetOfWord (fun j : Fin (r + 1) => e (Fin.castSucc j))).card • F.Qproj T := ih

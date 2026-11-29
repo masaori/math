@@ -65,6 +65,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesNegationIsNegationOfProduct
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpOfFiniteSum
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -145,8 +146,8 @@ theorem checkLambda_le_lamMax (T : Finset (Fin M)) : checkLambda D.C D.gam T ≤
 （`def_sum_over_binary_words`）は `TensorPow M` の和の具体版がまだ無いので `NecSuf.binWordSum r`、4〜13 行目の複素数の和
 （`def_sum_over_binary_words_of_complex_numbers`）は具体版 `binaryWordComplexSum r` で、4 行目の直後の 1 段は複素数の和を
 `NecSuf.binWordSum r` から `binaryWordComplexSum r` へ付け替える運ぶ段（人手の行は無い。`ClaimTraceCheckVprime.lean` の
-`trace_Vprime_step1` と同じ作り））。`mat_mult_associative`・`scalar_multiple_is_associative` の行は、Lean の具体版が無いので
-mathlib の `Matrix.mul_assoc`・`smul_smul` で受ける（`ClaimTraceCheckVprime.lean` の `Vprime_inv_mul_Qproj` と同じ扱い）。 -/
+`trace_Vprime_step1` と同じ作り））。`mat_mult_associative` の行は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` で、
+`scalar_multiple_is_associative` の行は、Lean の具体版が無いので mathlib の `smul_smul` で受ける。 -/
 theorem trace_epsilon_mul_V_step1 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusData (r + 1) F) :
     (epsilon (r + 1) * D.V).trace
       = binaryWordComplexSum r (fun ε =>
@@ -164,7 +165,7 @@ theorem trace_epsilon_mul_V_step1 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusD
     _ = binaryWordComplexSum r (fun ε => (epsilon (r + 1) * D.V * F.Qproj (CheckFermi.finsetOfWord ε)).trace) :=
         (binaryWordComplexSum_eq_binWordSum r _).symm   -- 人手の複素数の和の Lean の二つの表し方を付け替える（運ぶ段。人手の行は無い）
     _ = binaryWordComplexSum r (fun ε => (epsilon (r + 1) * (D.V * F.Qproj (CheckFermi.finsetOfWord ε))).trace) := by
-        congr 1; funext ε; rw [Matrix.mul_assoc]        -- `mat_mult_associative` を各項へ同時に
+        congr 1; funext ε; rw [mat_mult_associative_tensorPow] -- `mat_mult_associative` を各項へ同時に
     _ = binaryWordComplexSum r (fun ε =>
           (epsilon (r + 1) * (((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) • F.Qproj (CheckFermi.finsetOfWord ε))).trace) := by
         congr 1; funext ε; rw [D.hV]                    -- `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = Λ̌_εQ̌_ε` を各項へ同時に
@@ -586,7 +587,7 @@ theorem trace_epsilon_mul_V :
         rw [← Finset.mul_sum, F.sum_Qproj, mul_one]
       rw [hdecomp, Matrix.trace_sum]
       refine Finset.sum_congr rfl fun T _ => ?_
-      rw [Matrix.mul_assoc, D.hV T, Matrix.mul_smul, F.epsilon_mul_Qproj T, smul_smul, Matrix.trace_smul,
+      rw [mat_mult_associative_tensorPow, D.hV T, Matrix.mul_smul, F.epsilon_mul_Qproj T, smul_smul, Matrix.trace_smul,
         F.trace_Qproj T, smul_eq_mul, mul_one, mul_comm]
     rw [hsum]
     simp [traceFactor, checkLambda, Finset.univ_eq_empty]

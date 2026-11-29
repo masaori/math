@@ -23,8 +23,8 @@
 トレースの巡回性は `Mat(2^M, ℂ)` の場合の `tensorPow_trace_cyclic`（`trace_basic_properties` (2)）である。
 準備 (P1)・(P2) の根拠は、`scalar_multiple_distributes_over_matrix_sum` が `smul_add_tensorPow`（`TensorPow M` での具体版）、
 `commuting_with_scalar_multiple` が `mul_smul_comm_of_commute_tensorPow`（`TensorPow M` での具体版）、
-`scalar_multiple_is_associative`・`mat_mult_associative` は Lean の具体版が無いので既存の慣行どおり mathlib の
-`smul_smul`・`mul_assoc`、ℂ の積の可換律（`complex_numbers_form_a_field`）は `mul_comm` である。
+`scalar_multiple_is_associative` は Lean の具体版が無いので既存の慣行どおり mathlib の `smul_smul`、
+`mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow`、ℂ の積の可換律（`complex_numbers_form_a_field`）は `mul_comm` である。
 準備 (P3)・(P4) の根拠は、冪の定義 `A^0 := I`・`A^{n+1} := A^nA`（`def_matrix_power`）が `TensorPow M` での一致の補題
 `tensorPow_pow_zero_and_succ`（`DefinitionMatrixOperationsOverMultiIndices.lean`）、`def_power_of_complex_number` がその具体版 `complex_pow_zero_and_succ`（`DefinitionPowerOfComplexNumber.lean`）、`epsilon_G_is_involution` の `X^2 := XX` が `pow_two`、`identity_matrix_is_left_unit_of_mat_mult` が
 `identity_matrix_mul_tensorPow`、`scalar_multiple_by_one` が `one_smul_tensorPow`、`scalar_multiple_factors_out_of_left_factor`・
@@ -57,6 +57,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.EigenvalueProblem.ReductionToATheta.SeriesSumUnderReindexToFin
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
@@ -74,7 +75,7 @@ variable {M : ℕ}
 人手の 6 行が calc の印 `-- 人手 1`〜`-- 人手 6` の段に 1 対 1 で対応する（4 行目だけは `A^2 := AA` の段と合わせて 2 段）。人手は積の括弧を
 `mat_mult_associative` で省き、Lean の積は左から結合する（`εBV_2B` は `((εB)V_2)B`）。
 人手の行が引く事実を当てるために括弧を付け替える段（`-- 括弧の付け替え`）は Lean で補った中間であり、
-`mat_mult_associative` の具体版が無いので既存の慣行どおり mathlib の `mul_assoc` で閉じる。
+`mat_mult_associative` の `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` で閉じる。
 人手 4 行目の `BB = V_1^{(+)}` は、`V1_plus_square_root_property` の主張 `B^2 = V_1^{(+)}` と
 その主張の中の `A^2 := AA` の 2 段に分けて当てる。 -/
 theorem trace_epsilon_VPlusOfTransfer (K1 : ℂ) (K2 : ℝ) :
@@ -83,16 +84,16 @@ theorem trace_epsilon_VPlusOfTransfer (K1 : ℂ) (K2 : ℝ) :
       = (epsilon M * (V1plusHalf M K1 * V2 M K2 * V1plusHalf M K1)).trace := by
         rw [VPlusOfTransfer]                              -- 人手 1: `def_V_plus`
     _ = (epsilon M * V1plusHalf M K1 * V2 M K2 * V1plusHalf M K1).trace := by
-        rw [← mul_assoc, ← mul_assoc]                     -- 括弧の付け替え（`mat_mult_associative`）
+        rw [← mat_mult_associative_tensorPow, ← mat_mult_associative_tensorPow]                     -- 括弧の付け替え（`mat_mult_associative`）
     _ = (V1plusHalf M K1 * epsilon M * V2 M K2 * V1plusHalf M K1).trace := by
         rw [(epsilon_commute_V1plusHalf K1).eq]           -- 人手 2: `epsilon_commutes_with_V1_plus_square_root` の `εB = Bε`
     _ = (V1plusHalf M K1 * (epsilon M * V2 M K2 * V1plusHalf M K1)).trace := by
-        rw [mul_assoc (V1plusHalf M K1) (epsilon M), mul_assoc (V1plusHalf M K1)]
+        rw [mat_mult_associative_tensorPow (V1plusHalf M K1) (epsilon M), mat_mult_associative_tensorPow (V1plusHalf M K1)]
                                                           -- 括弧の付け替え（`mat_mult_associative`）
     _ = (epsilon M * V2 M K2 * V1plusHalf M K1 * V1plusHalf M K1).trace :=
         tensorPow_trace_cyclic _ _                        -- 人手 3: `trace_basic_properties` (2) を `A = B`, `B' = εV_2B` に
     _ = (epsilon M * V2 M K2 * (V1plusHalf M K1 * V1plusHalf M K1)).trace := by
-        rw [mul_assoc (epsilon M * V2 M K2)]              -- 括弧の付け替え（`mat_mult_associative`）
+        rw [mat_mult_associative_tensorPow (epsilon M * V2 M K2)]              -- 括弧の付け替え（`mat_mult_associative`）
     _ = (epsilon M * V2 M K2 * V1plusHalf M K1 ^ 2).trace := by
         rw [← pow_two]                                    -- 人手 4 の前半: `V1_plus_square_root_property` の `A^2 := AA`
     _ = (epsilon M * V2 M K2 * V1plus M K1).trace := by
@@ -100,7 +101,7 @@ theorem trace_epsilon_VPlusOfTransfer (K1 : ℂ) (K2 : ℝ) :
     _ = (V1plus M K1 * (epsilon M * V2 M K2)).trace :=
         tensorPow_trace_cyclic _ _                        -- 人手 5: `trace_basic_properties` (2) を `A = εV_2`, `B' = V_1^{(+)}` に
     _ = (V1plus M K1 * epsilon M * V2 M K2).trace := by
-        rw [← mul_assoc]                                  -- 括弧の付け替え（`mat_mult_associative`）
+        rw [← mat_mult_associative_tensorPow]                                  -- 括弧の付け替え（`mat_mult_associative`）
     _ = (epsilon M * V1plus M K1 * V2 M K2).trace := by
         rw [← (epsilon_commute_V1plus K1).eq]             -- 人手 6: `epsilon_commutes_with_V1_plus` の `V_1^{(+)}ε = εV_1^{(+)}`
 
@@ -129,13 +130,13 @@ theorem I_mul_smul_H1plus (hM : 2 ≤ M) (κ : ℂ) :
 theorem commute_openChainD0_epsilon_mul_boundaryG (hM : 2 ≤ M) :
     Commute (openChainD0 M) (epsilon M * boundaryG M (by omega)) :=
   calc openChainD0 M * (epsilon M * boundaryG M (by omega))
-      = (openChainD0 M * epsilon M) * boundaryG M (by omega) := (mul_assoc _ _ _).symm  -- `mat_mult_associative`
+      = (openChainD0 M * epsilon M) * boundaryG M (by omega) := (mat_mult_associative_tensorPow _ _ _).symm  -- `mat_mult_associative`
     _ = (epsilon M * openChainD0 M) * boundaryG M (by omega) := by
         rw [epsilon_mul_openChainD0 hM]                   -- `εD_0 = D_0ε`
-    _ = epsilon M * (openChainD0 M * boundaryG M (by omega)) := mul_assoc _ _ _          -- `mat_mult_associative`
+    _ = epsilon M * (openChainD0 M * boundaryG M (by omega)) := mat_mult_associative_tensorPow _ _ _          -- `mat_mult_associative`
     _ = epsilon M * (boundaryG M (by omega) * openChainD0 M) := by
         rw [openChainD0_mul_boundaryG hM]                 -- `D_0G = GD_0`
-    _ = (epsilon M * boundaryG M (by omega)) * openChainD0 M := (mul_assoc _ _ _).symm  -- `mat_mult_associative`
+    _ = (epsilon M * boundaryG M (by omega)) * openChainD0 M := (mat_mult_associative_tensorPow _ _ _).symm  -- `mat_mult_associative`
 
 /-- 人手の準備 (P2) の `D_0(κ(εG)) = (κ(εG))D_0`（`commuting_with_scalar_multiple` を `(G, X, c) = (D_0, εG, κ)` で）。 -/
 theorem openChainD0_mul_smul_epsilon_mul_boundaryG (hM : 2 ≤ M) (κ : ℂ) :
@@ -321,7 +322,7 @@ end MiddleChain
   Lean の具体版が無く、ほかのファイル（`ClaimEpsilonCommutes.lean`）と同じく mathlib の `Commute.exp_right` を引く。
 - 7 行目の `scalar_multiple_factors_out_of_right_factor` は、同じ主張を和の二つの項へ同時に当てる 1 行である。
 - 10 行目の `epsilon_square_and_eigenvalues` の `ε^2 = I` は、Lean の `epsilon_sq` が積の形 `εε = I` で述べている。
-- `mat_mult_associative` は Lean の具体版が無いので既存の慣行どおり mathlib の `mul_assoc` で閉じる。 -/
+- `mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` で閉じる。 -/
 theorem epsilon_mul_V1plus (hM : 2 ≤ M) (K1 : ℝ) :
     epsilon M * V1plus M (K1 : ℂ)
       = matExp ((K1 : ℂ) • openChainD0 M)
@@ -333,7 +334,7 @@ theorem epsilon_mul_V1plus (hM : 2 ≤ M) (K1 : ℝ) :
         rw [V1plus_eq_exp_openChainD0_mul_exp hM]         -- 人手 1: この Step の最初の鎖
     _ = (epsilon M * matExp ((K1 : ℂ) • openChainD0 M))
           * matExp ((K1 : ℂ) • (epsilon M * boundaryG M hM0)) :=
-        (mul_assoc _ _ _).symm                            -- 人手 2: `mat_mult_associative`
+        (mat_mult_associative_tensorPow _ _ _).symm                            -- 人手 2: `mat_mult_associative`
     _ = (matExp ((K1 : ℂ) • openChainD0 M) * epsilon M)
           * matExp ((K1 : ℂ) • (epsilon M * boundaryG M hM0)) := by
         -- 人手 3: `commuting_matrix_commutes_with_exp` を `A = ε`, `B = κD_0` に。可換性は (P2)
@@ -341,7 +342,7 @@ theorem epsilon_mul_V1plus (hM : 2 ≤ M) (K1 : ℝ) :
         exact congrArg (· * matExp ((K1 : ℂ) • (epsilon M * boundaryG M hM0))) h.exp_right.eq
     _ = matExp ((K1 : ℂ) • openChainD0 M)
           * (epsilon M * matExp ((K1 : ℂ) • (epsilon M * boundaryG M hM0))) :=
-        mul_assoc _ _ _                                   -- 人手 4: `mat_mult_associative`
+        mat_mult_associative_tensorPow _ _ _                                   -- 人手 4: `mat_mult_associative`
     _ = matExp ((K1 : ℂ) • openChainD0 M)
           * (epsilon M * (((Real.cosh K1 : ℝ) : ℂ) • (1 : TensorPow M)
             + ((Real.sinh K1 : ℝ) : ℂ) • (epsilon M * boundaryG M hM0))) := by
@@ -362,7 +363,7 @@ theorem epsilon_mul_V1plus (hM : 2 ≤ M) (K1 : ℝ) :
     _ = matExp ((K1 : ℂ) • openChainD0 M)
           * (((Real.cosh K1 : ℝ) : ℂ) • epsilon M
             + ((Real.sinh K1 : ℝ) : ℂ) • ((epsilon M * epsilon M) * boundaryG M hM0)) := by
-        rw [← mul_assoc (epsilon M) (epsilon M)]          -- 人手 9: `mat_mult_associative`
+        rw [← mat_mult_associative_tensorPow (epsilon M) (epsilon M)]          -- 人手 9: `mat_mult_associative`
     _ = matExp ((K1 : ℂ) • openChainD0 M)
           * (((Real.cosh K1 : ℝ) : ℂ) • epsilon M
             + ((Real.sinh K1 : ℝ) : ℂ) • ((1 : TensorPow M) * boundaryG M hM0)) := by
