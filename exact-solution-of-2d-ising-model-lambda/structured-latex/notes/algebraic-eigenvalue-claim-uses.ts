@@ -166,4 +166,70 @@ export default defineNotes([
       ]),
     ],
   },
+  {
+    id: "note_claim_root_of_unity_power_sum_multiple_value_use",
+    targets: ["claim_root_of_unity_power_sum_multiple_value"],
+    title: { text: "冪の和の値の場合分けで、倍数でない側の扱い" },
+    body: [
+      paragraph([
+        "指数 ", math(String.raw`m`), " が ", math(String.raw`n`),
+        " の倍数でないときに ", math(String.raw`w^{m}\ne1`), " を満たす ",
+        math(String.raw`w\in\mu_{n}`),
+        " が存在すること（", ref("claim_root_of_unity_power_sum_zero"),
+        " の仮定を満たす元の存在）は、次のセクションで別に示す。",
+      ]),
+    ],
+  },
+  {
+    id: "note_claim_second_evaluation_prod_use",
+    targets: ["claim_second_evaluation_prod"],
+    title: { text: "値を取る写像が有限積を保つことと定数埋め込みの場合の関係" },
+    body: [
+      paragraph([
+        "この主張の証明は、単位元を単位元へ送ることと積を保つことだけを使うので、",
+        ref("claim_const_embedding_prod"),
+        " と同じ論法であり、必要十分版も同じものを使う。",
+      ]),
+    ],
+  },
+  {
+    id: "note_claim_fixed_or_shift_preserves_orbit_use",
+    targets: ["claim_fixed_or_shift_preserves_orbit"],
+    title: { text: "固定点か巡回シフトの置換が軌道を保つことの使い道" },
+    body: [
+      paragraph([
+        ref("claim_shift_char_term_zero"),
+        " と合わせると、",
+        math(String.raw`\chi_U`),
+        " の和のうち零元でない項を持ちうるのは ",
+        math(String.raw`\mathfrak{S}^{\mathcal{O}}_L`),
+        " の置換だけである。",
+      ]),
+    ],
+  },
+  {
+    id: "note_claim_shift_matrix_eigenvalue_root_of_unity_use",
+    targets: ["claim_shift_matrix_eigenvalue_root_of_unity"],
+    title: { text: "固有値の側と特性多項式の側の二つの主張の関係" },
+    body: [
+      paragraph([
+        "この主張の証明の道筋は行列式の理論を経由していない。",
+        ref("claim_shift_char_root_of_unity"),
+        " は特性多項式 ",
+        math(String.raw`\chi_U`),
+        " の値を 0 にする代数的数が ",
+        math(String.raw`\mu_{L}`),
+        " に属することを述べており、この主張は固有ベクトルを持つ代数的数が ",
+        math(String.raw`\mu_{L}`),
+        " に属することを述べている。",
+        "2 つの主張は結論が同じ集合への所属であっても仮定が違うので、一方から他方は出ない。",
+        "橋を渡すには「非自明な核を持つ行列の行列式が零元であること」とその逆が要り、",
+        "本文にはまだ無い。固有ベクトルの側だけで済ませたのは、",
+        ref("theorem_shift_matrix_order"),
+        " の ",
+        math(String.raw`U^{L}=I`),
+        " を運べば足り、その理論を新たに立てずに済むからである。",
+      ]),
+    ],
+  },
 ]);

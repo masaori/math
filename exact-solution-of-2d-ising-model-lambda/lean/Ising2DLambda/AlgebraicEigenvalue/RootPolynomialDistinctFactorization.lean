@@ -14,6 +14,7 @@
     （`qbarFactorTheorem`・`qbarFactorQuotientCoeffBound`・
       `qbarPolyLinearFactorLeadingCoeff` を同じ商 q へ当てる）
   分解を評価して w(j)^n = 1 を得る段           `rootPolynomialLinearFactorRootMem`
+    （aev_{w(j)}(t^n) = w(j)^n は `qbarPolyEvalIndeterminatePow`）
   取り出し（r3）・積の係数上界（r1）・
   取り出した根との相異性（d4b2c3）             帰納法の一歩の `hxne`
 
@@ -22,6 +23,7 @@
 import Ising2DLambda.AlgebraicEigenvalue.QbarPolyExtractedRootDistinct
 import Ising2DLambda.AlgebraicEigenvalue.QbarPolyProductCoeffBound
 import Ising2DLambda.AlgebraicEigenvalue.QbarPolyLinearFactorLeadingCoeff
+import Ising2DLambda.AlgebraicEigenvalue.QbarPolyEvalIndeterminatePow
 
 namespace Ising2DLambda.AlgebraicEigenvalue
 
@@ -100,8 +102,10 @@ theorem rootPolynomialLinearFactorRootMem (n : ℕ) (x : Qbar) (C : QbarPoly)
   have hfx : qbarPolyEval x (rootPolynomial n) = 0 := by
     rw [hf, qbarPolyEval_eq_eval]
     simp [qbarConst]
+  -- 第 2 の鎖の最後の段。不定元の冪の値（`qbarPolyEvalIndeterminatePow`）と代入の定義。
   have hval : qbarPolyEval x (rootPolynomial n) = x ^ n + (-1) := by
-    rw [rootPolynomial, qbarPolyEval_eq_eval]
+    rw [rootPolynomial, qbarPolyEval_eq_eval, Polynomial.eval_add, ← qbarPolyEval_eq_eval,
+      qbarPolyEvalIndeterminatePow]
     simp [qbarConst]
   rw [hval] at hfx
   have hfx' : x ^ n - 1 = 0 := by rw [sub_eq_add_neg]; exact hfx

@@ -17,6 +17,7 @@
 -/
 import Ising2DLambda.AlgebraicEigenvalue.ShiftCharRootOfUnity
 import Ising2DLambda.NecSuf.AlgebraicEigenvalue.ShiftCharRootOfUnity
+import Ising2DLambda.AlgebraicEigenvalue.OrbitSumDividesPowL
 
 namespace Ising2DLambda.AlgebraicEigenvalue
 

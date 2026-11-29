@@ -10665,9 +10665,6 @@ S&=(S-T)+T
                                 math(String.raw`\mathrm{ev}_{\xi,z}`),
                                 " について使っているのは、単位元を単位元へ送ることと積を保つことだけである。",
                                 "和を保つことは使っていない（この証明に和が一度も現れない）。",
-                                "したがって ",
-                                ref("claim_const_embedding_prod"),
-                                " と同じ論法であり、必要十分版も同じものを使う。",
                               ]),
                               paragraph([
                                 "現れるのは ",
@@ -15496,6 +15493,9 @@ g&=1\cdot g&&(\because\ \overline{\mathbb{Q}}[t]\ \text{の積の単位元})\\
                               paragraph([
                                 math(String.raw`n\in\mathbb{N}`), " が ", math(String.raw`n\ge1`),
                                 " を満たすとし、", math(String.raw`m\in\mathbb{N}`), " を任意に取る。",
+                                math(String.raw`n\ge1`), " なので ",
+                                ref("claim_root_of_unity_finite_card_bound"), " により ",
+                                math(String.raw`\mu_{n}`), " は有限集合である。",
                                 math(String.raw`w\in\mu_{n}`), "（", ref("def_root_of_unity_set"),
                                 "）が ", math(String.raw`w^{m}\ne1`), " を満たすならば、",
                                 "1 の冪根の全体にわたる冪の和 ",
@@ -15508,10 +15508,8 @@ g&=1\cdot g&&(\because\ \overline{\mathbb{Q}}[t]\ \text{の積の単位元})\\
                             ],
                             proof: [
                               paragraph([
-                                "準備を 2 つ置く。第 1 に、", math(String.raw`n\ge1`), " なので ",
-                                ref("claim_root_of_unity_finite_card_bound"), " により ",
-                                math(String.raw`\mu_{n}`), " は有限集合である。したがって ",
-                                math(String.raw`S_{n,m}`), " が定まり、",
+                                "準備を 2 つ置く。第 1 に、主張の文のとおり ",
+                                math(String.raw`\mu_{n}`), " は有限集合なので、",
                                 ref("claim_root_of_unity_power_sum_invariant"),
                                 " の有限性の仮定が満たされる。",
                               ]),
@@ -15646,7 +15644,10 @@ w^{m}
                               paragraph([
                                 math(String.raw`n,m\in\mathbb{N}`), " が ", math(String.raw`n\ge1`),
                                 " および ", math(String.raw`n\mid m`),
-                                " を満たすとする。このとき、1 の冪根の全体にわたる冪の和 ",
+                                " を満たすとする。", math(String.raw`n\ge1`), " なので ",
+                                ref("claim_root_of_unity_finite_card_bound"), " により ",
+                                math(String.raw`\mu_{n}`), " は有限集合である。",
+                                "このとき、1 の冪根の全体にわたる冪の和 ",
                                 math(String.raw`S_{n,m}=\sum_{z\in\mu_{n}}z^{m}`),
                                 "（", ref("claim_root_of_unity_power_sum_invariant"),
                                 " で置いた元）について",
@@ -15663,10 +15664,8 @@ w^{m}
                             ],
                             proof: [
                               paragraph([
-                                "準備を 2 つ置く。第 1 に、", math(String.raw`n\ge1`), " なので ",
-                                ref("claim_root_of_unity_finite_card_bound"), " により ",
-                                math(String.raw`\mu_{n}`), " は有限集合である。したがって ",
-                                math(String.raw`S_{n,m}`), " が定まる。",
+                                "準備を 2 つ置く。第 1 に、",
+                                math(String.raw`\mu_{n}`), " の元の個数は",
                               ]),
                               displayMath(String.raw`\lvert\mu_{n}\rvert=n
 \quad(\because\ \blkref{claim_root_of_unity_card};\ \text{個数の記法は}\ \blkref{def_cardinality_notation})`),
@@ -15682,7 +15681,7 @@ w^{m}
                               displayMath(String.raw`\begin{aligned}
 S_{n,m}
 &=\sum_{z\in\mu_{n}}z^{m}
-&&(\because\ S_{n,m}\ \text{の定義}\ \blkref{claim_root_of_unity_power_sum_invariant})\\
+&&(\because\ S_{n,m}\ \text{の定義})\\
 &=\sum_{z\in\mu_{n}}1
 &&(\because\ \blkref{claim_root_of_unity_power_of_multiple}\ \text{を各項の}\ z\in\mu_{n}\ \text{へ})\\
 &=\sum_{i:\ i<n}1
@@ -15704,13 +15703,6 @@ S_{n,m}
                                 "全単射による有限和の添字の取り替えだけである。",
                                 "積の法則も、体であることも、代数閉であることも使っていない。",
                                 "実数体も複素数体も現れない。",
-                              ]),
-                              paragraph([
-                                "指数 ", math(String.raw`m`), " が ", math(String.raw`n`),
-                                " の倍数でないときに ", math(String.raw`w^{m}\ne1`), " を満たす ",
-                                math(String.raw`w\in\mu_{n}`),
-                                " が存在すること（", ref("claim_root_of_unity_power_sum_zero"),
-                                " の仮定を満たす元の存在）は、次のセクションで別に示す。",
                               ]),
                             ],
                           },
@@ -55136,14 +55128,6 @@ O(\tau_1)
                           "）。",
                         ]),
                         paragraph([
-                          ref("claim_shift_char_term_zero"),
-                          " と合わせると、",
-                          math(String.raw`\chi_U`),
-                          " の和のうち零元でない項を持ちうるのは ",
-                          math(String.raw`\mathfrak{S}^{\mathcal{O}}_L`),
-                          " の置換だけである。",
-                        ]),
-                        paragraph([
                           "現れるのは有限集合 ",
                           math(String.raw`R_L`),
                           " とその上の写像だけであり、実数体も複素数体も現れない。",
@@ -65519,24 +65503,6 @@ z^{L}
                           " である（",
                           ref("def_root_of_unity_set"),
                           "）。",
-                        ]),
-                        paragraph([
-                          "この道筋は行列式の理論を経由していない。",
-                          ref("claim_shift_char_root_of_unity"),
-                          " は特性多項式 ",
-                          math(String.raw`\chi_U`),
-                          " の値を 0 にする代数的数が ",
-                          math(String.raw`\mu_{L}`),
-                          " に属することを述べており、こちらは固有ベクトルを持つ代数的数が ",
-                          math(String.raw`\mu_{L}`),
-                          " に属することを述べている。",
-                          "2 つの主張は結論が同じ集合への所属であっても仮定が違うので、一方から他方は出ない。",
-                          "橋を渡すには「非自明な核を持つ行列の行列式が零元であること」とその逆が要り、",
-                          "本文にはまだ無い。固有ベクトルの側だけで済ませたのは、",
-                          ref("theorem_shift_matrix_order"),
-                          " の ",
-                          math(String.raw`U^{L}=I`),
-                          " を運べば足り、その理論を新たに立てずに済むからである。",
                         ]),
                         paragraph([
                           "この段が ",

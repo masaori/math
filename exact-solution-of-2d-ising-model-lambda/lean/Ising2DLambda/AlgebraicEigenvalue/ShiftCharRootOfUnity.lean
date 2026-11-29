@@ -11,7 +11,9 @@
   鎖の第 3 段（積の値は値の積）                evalSecond_prod
   0 である因子 O₀ を取る                       exists_eq_zero_of_prod_eq_zero
   その因子から z ∈ μ_{|O₀|}                    rootOfUnity_of_orbitFactor_eval_eq_zero
-  |O₀| = e(τ₀) と e(τ₀) ∣ L から |O₀| ∣ L      orbitCard_dvd_L
+  O₀ = O(τ₀) を満たす τ₀ を取る               mem_rowShiftOrbitSet
+  |O₀| = |O(τ₀)| = e(τ₀)                       card_rowShiftOrbit
+  e(τ₀) ∣ L                                    rowShiftMinimalPeriod_dvd_L
   μ_{|O₀|} ⊆ μ_L から z ∈ μ_L                  rootOfUnity_of_dvd
 
 いずれも本文で示した主張であり、mathlib の一般論（`Polynomial.roots` や
@@ -24,7 +26,8 @@ import Ising2DLambda.AlgebraicEigenvalue.ShiftCharOrbitFactorization
 import Ising2DLambda.AlgebraicEigenvalue.SecondEvaluationProd
 import Ising2DLambda.AlgebraicEigenvalue.OrbitFactorRoot
 import Ising2DLambda.AlgebraicEigenvalue.QbarProdZero
-import Ising2DLambda.AlgebraicEigenvalue.OrbitSumDividesPowL
+import Ising2DLambda.AlgebraicEigenvalue.RowShiftOrbit
+import Ising2DLambda.AlgebraicEigenvalue.RowShiftOrbitPartition
 
 namespace Ising2DLambda.AlgebraicEigenvalue
 
@@ -58,7 +61,15 @@ theorem rootOfUnity_of_charPoly_shiftMatrix_eval_eq_zero (L : ℕ) [NeZero L] {�
       (fun O : OrbitIndex L =>
         evalSecond ξ z ((X : SecondPoly) ^ O.1.card + constSecond (-(constPoly 1))))
       Finset.univ hchain.symm
-  -- その因子から z ∈ μ_{|O₀|} が出て、|O₀| ∣ L により μ_{|O₀|} ⊆ μ_L へ移す。
-  exact rootOfUnity_of_dvd (orbitCard_dvd_L O₀) (rootOfUnity_of_orbitFactor_eval_eq_zero hO₀)
+  -- その因子から z ∈ μ_{|O₀|} が出る。
+  have hz : z ∈ RootOfUnity O₀.1.card := rootOfUnity_of_orbitFactor_eval_eq_zero hO₀
+  -- O₀ = O(τ₀) を満たす τ₀ を取る。
+  obtain ⟨τ₀, hτ₀⟩ := mem_rowShiftOrbitSet.mp O₀.2
+  -- |O₀| = |O(τ₀)| = e(τ₀) と e(τ₀) ∣ L から |O₀| ∣ L。
+  have hdvd : O₀.1.card ∣ L := by
+    rw [← hτ₀, card_rowShiftOrbit]
+    exact rowShiftMinimalPeriod_dvd_L L τ₀
+  -- μ_{|O₀|} ⊆ μ_L により z ∈ μ_L。
+  exact rootOfUnity_of_dvd hdvd hz
 
 end Ising2DLambda.AlgebraicEigenvalue
