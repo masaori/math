@@ -21992,7 +21992,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                       title: { text: "有限木" },
                       labels: ["def_finite_tree"],
                       habitat: "N",
-                      lean: ["Ising2DLambda.Tools.FiniteTree"],
+                      lean: ["Ising2DLambda.Tools.FiniteTreeEdgeData", "Ising2DLambda.Tools.finiteTreeEdgeData_iff", "Ising2DLambda.Tools.FiniteTree"],
                       statement: [
                         paragraph([
                           ref("def_finite_simple_graph"), " のグラフ ", math(String.raw`G=(V,E)`),
@@ -103531,7 +103531,7 @@ G^{a,b,\kappa}_{\vec g,\vec f}
                   displayMath(String.raw`\begin{aligned}
 \sigma z^0
 &=\sigma\quad(\because z^0=1)\\
-&=z^L\quad(\because z^L=\sigma).
+&=z^L\quad(\because z^L=\sigma)
 \end{aligned}`),
                   paragraph(["後退ではまず積を計算する。"]),
                   displayMath(String.raw`\begin{aligned}
@@ -103540,14 +103540,14 @@ G^{a,b,\kappa}_{\vec g,\vec f}
 &=\sigma z^{(L-1)+1}\quad(\because \text{冪の加法則})\\
 &=\sigma z^L\quad(\because L\ge1)\\
 &=\sigma^2\quad(\because z^L=\sigma)\\
-&=1\quad(\because \sigma\in\{1,-1\}).
+&=1\quad(\because \sigma\in\{1,-1\})
 \end{aligned}`),
                   paragraph(["非零の ", math(String.raw`z`), " の逆元を右から掛ける。"]),
                   displayMath(String.raw`\begin{aligned}
 \sigma z^{L-1}
 &=((\sigma z^{L-1})z)z^{-1}&&\bigl(\because\text{結合律と }zz^{-1}=1\bigr)\\
 &=1z^{-1}&&\bigl(\because\text{直前の積の等式}\bigr)\\
-&=z^{-1}&&\bigl(\because\text{乗法の単位元}\bigr).
+&=z^{-1}&&\bigl(\because\text{乗法の単位元}\bigr)
 \end{aligned}`),
                 ],
               },
