@@ -21905,7 +21905,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                       title: { text: "頂点部分集合上の誘導部分グラフ" },
                       labels: ["def_finite_induced_subgraph"],
                       habitat: "N",
-                      lean: ["Ising2DLambda.Tools.FiniteInducedSubgraph"],
+                      lean: ["Ising2DLambda.Tools.FiniteInducedSubgraphEdgeData", "Ising2DLambda.Tools.finiteInducedSubgraphEdgeData_iff", "Ising2DLambda.Tools.FiniteInducedSubgraph"],
                       statement: [
                         paragraph([
                           ref("def_finite_simple_graph"), " のグラフ ", math(String.raw`G=(V,E)`),
@@ -111499,9 +111499,9 @@ v_L
                   displayMath(String.raw`\begin{aligned}
 f^{\mathrm{per}}(q)
 &=\sup\rho_{\mathbb R}(A^{\mathrm{per}}(q))
-&&\bigl(\because\ \blkref{def_periodic_free_energy_density_le_one}\text{。上限が定まることは上の四つの主張}\bigr)\\
+&&\bigl(\because\ \blkref{def_periodic_free_energy_density_le_one}\text{、上限が定まることは上の四つの主張}\bigr)\\
 &=I_q
-&&\bigl(\because\ \blkref{claim_sequence_lower_set_sup_eq_real_limit}\text{ と }\blkref{def_periodic_density_lower_set}\bigr).
+&&\bigl(\because\ \blkref{claim_sequence_lower_set_sup_eq_real_limit}\text{ と }\blkref{def_periodic_density_lower_set}\bigr)
 \end{aligned}`),
                   paragraph([
                     ref("claim_open_square_real_limit_eq_periodic_density"),
