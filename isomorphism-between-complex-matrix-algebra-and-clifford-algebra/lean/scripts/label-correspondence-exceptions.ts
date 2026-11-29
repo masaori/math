@@ -29,6 +29,18 @@ export const withoutDeclaration: readonly Exception[] = [
       "（Isomorphism/GeneralEvenDimensional/IsometryToSplitSpace.lean の冒頭の対応表）",
     labels: ["def_general_even_dimensional_nondegenerate_quadratic_space"],
   },
+  {
+    reason:
+      "論理の記号と等号・集合の記号・整数・複素数を外から持ち込み、使う性質を列挙する定義と、整数の部分集合 ℤ_{≥k} の定義で、Lean 本体と mathlib の記号（ℤ_{≥0} は Nat、ℤ_{≥1} 以上は Nat と範囲の仮定）で受けるので宣言を置かない" +
+      "（使ってよい記号は lean/mathlib-symbols-defined-or-declared-in-text.txt。MathematicalToolkit/Ring/UnitalRing.lean の冒頭）",
+    labels: [
+      "def_logic_and_equality_brought_from_outside",
+      "def_sets_brought_from_outside",
+      "def_integers_brought_from_outside",
+      "def_integers_at_least",
+      "def_complex_numbers_brought_from_outside",
+    ],
+  },
 ];
 
 /** 必要十分版と導出版を置かない主張。具体版だけで、必要十分版はそれを引くか仮定に置く。 */

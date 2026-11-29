@@ -7,6 +7,12 @@
   def_ring_homomorphism        IsRingHomomorphism
 
 必要十分版は `NecSuf/MathematicalToolkit/Ring/UnitalRing.lean` に同じ形で置く（二つの定義はどちらも ℂ を含まない）。
+
+章の冒頭の、外から持ち込む記号の四つの定義（def_logic_and_equality_brought_from_outside・def_sets_brought_from_outside・
+def_integers_brought_from_outside・def_complex_numbers_brought_from_outside）と、整数の部分集合 ℤ_{≥k} の定義
+def_integers_at_least には宣言を置かない。本文が外から持ち込む記号を、
+Lean 本体と mathlib の論理・集合・`Int`・`Nat`・`Complex` の記号で受ける。本文の ℤ_{≥0}（𝐙 の部分集合）は `Nat` で表し、
+その元を ℤ の元として使うところは `Nat.cast` を通す。使ってよい記号は `lean/mathlib-symbols-defined-or-declared-in-text.txt` に載せる。
 -/
 namespace CliffordMatrixIsomorphism
 

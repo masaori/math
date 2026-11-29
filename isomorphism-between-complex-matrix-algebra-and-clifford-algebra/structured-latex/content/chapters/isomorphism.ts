@@ -7722,9 +7722,8 @@ a
     ],
     proof: [
       paragraph([
-        "この論文は ", math(String.raw`\mathbb{C}`), " を構成せず、", math(String.raw`\mathbb{C}`), " の四則とその性質を前提として使う（",
-        ref("def_complex_vector_space"), "）。主張はその前提の一つで、", math(String.raw`\mathbb{C}`), " の中で ",
-        math(String.raw`1_{\mathbb{C}}+_{\mathbb{C}}1_{\mathbb{C}}`), " は複素数の 2 であり、0 でない。",
+        "主張は、", ref("def_complex_numbers_brought_from_outside"), " で外から持ち込んだ ", math(String.raw`\mathbb{C}`),
+        " の性質の一行（", math(String.raw`1_{\mathbb{C}}`), " を二つ足した元は零元でない）そのものである。",
       ]),
     ],
   },
@@ -8550,7 +8549,7 @@ B_q(e'_{k+1},e'_r)
     title: { text: "ℂ の加法の逆元の記号" },
     labels: ["def_additive_inverse_in_complex_numbers"],
     statement: [
-      paragraph(["ℂ の元 ", math(String.raw`\lambda`), " の加法の逆元を ", math(String.raw`-_{\mathbb{C}}\lambda`), " と書く。"]),
+      paragraph(["ℂ の元 ", math(String.raw`\lambda`), " の加法の逆元を ", math(String.raw`-_{\mathbb{C}}\lambda`), " と書く。", math(String.raw`-_{\mathbb{C}}`), " は ", ref("def_complex_numbers_brought_from_outside"), " で外から持ち込んだ符号反転である。"]),
     ],
   },
   {
@@ -8560,10 +8559,12 @@ B_q(e'_{k+1},e'_r)
     labels: ["def_imaginary_unit"],
     statement: [
       paragraph([
-        math(String.raw`\mathbb{C}`), " を構成するときに置かれる元で、虚数単位と呼ばれる ", math(String.raw`\mathbb{C}`), " の元を ", math(String.raw`\mathrm{i}\in\mathbb{C}`),
-        " と書く。この論文は ", math(String.raw`\mathbb{C}`), " を構成せず、", math(String.raw`\mathbb{C}`), " の四則とその性質を前提として使う（",
-        ref("def_complex_vector_space"), "）ので、", math(String.raw`\mathrm{i}`), " もその前提として与えられた元である。",
+        math(String.raw`\mathbb{C}`), " の元 ", math(String.raw`\mathrm{i}\in\mathbb{C}`), " を、", ref("def_complex_numbers_brought_from_outside"),
+        " の ", math(String.raw`\mathbb{C}`), " と同じく、この論文では構成せず外から持ち込み、虚数単位と呼ぶ。証明が使う性質は次の条件だけである。",
+        math(String.raw`-_{\mathbb{C}}`), " は ", ref("def_additive_inverse_in_complex_numbers"), " のものとする。",
       ]),
+      displayMath(String.raw`\mathrm{i}\cdot_{\mathbb{C}}\mathrm{i}=-_{\mathbb{C}}1_{\mathbb{C}}
+\qquad\text{（虚数単位の平方）}`),
     ],
   },
   {
@@ -8580,8 +8581,7 @@ B_q(e'_{k+1},e'_r)
     ],
     proof: [
       paragraph([
-        "主張は、", ref("def_imaginary_unit"), " で前提とした ", math(String.raw`\mathbb{C}`), " の四則の性質の一つ（", math(String.raw`\mathbb{C}`),
-        " の構成で虚数単位に課される性質）である。",
+        "主張は、", ref("def_imaginary_unit"), " で外から持ち込んだ虚数単位の性質（虚数単位の平方）そのものである。",
       ]),
     ],
   },

@@ -9,6 +9,262 @@ export default defineBlocks([
     labels: [],
   },
   {
+    id: "mathematical_toolkit_brought_from_outside_heading",
+    kind: "heading",
+    level: 2,
+    title: { text: "外から持ち込む記号" },
+    labels: [],
+  },
+  {
+    id: "mathematical_toolkit_definition_logic_and_equality_brought_from_outside",
+    kind: "definition",
+    title: { text: "外から持ち込む論理の記号と等号" },
+    labels: ["def_logic_and_equality_brought_from_outside"],
+    statement: [
+      paragraph([
+        "命題をつなぐ論理の記号（否定 ", math(String.raw`\neg`), "、かつ ", math(String.raw`\wedge`), "、または ", math(String.raw`\vee`),
+        "、ならば ", math(String.raw`\Rightarrow`), "、同値 ", math(String.raw`\Leftrightarrow`), "、偽の命題 ", math(String.raw`\bot`),
+        "）、量化子（任意の ", math(String.raw`\forall`), "、存在する ", math(String.raw`\exists`), "）と、一つの集合の二つの元の等号 ",
+        math(String.raw`=`), " は、この論文では定義せず外から持ち込む。証明が使う性質は次の規則だけである。任意の集合 ",
+        math(String.raw`X,\ Y`), "、元 ", math(String.raw`a,b,c\in X`), "、写像 ", math(String.raw`f,g:X\to Y`), "、命題 ",
+        math(String.raw`P,\ Q,\ R`), "、", math(String.raw`X`), " の元についての命題 ", math(String.raw`\varphi(x)`), " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+&a=a
+&&\text{（等号の反射律）},\\
+&a=b\ \Rightarrow\ b=a
+&&\text{（等号の対称律）},\\
+&(a=b\ \wedge\ b=c)\ \Rightarrow\ a=c
+&&\text{（等号の推移律）},\\
+&a=b\ \Rightarrow\ f(a)=f(b),\qquad (a=b\ \wedge\ \varphi(a))\ \Rightarrow\ \varphi(b)
+&&\text{（等しいものの代入）},\\
+&f=g\ \Leftrightarrow\ (\forall x\in X,\ f(x)=g(x))
+&&\text{（写像の等号は全ての点での値の等号）},\\
+&(P\wedge Q)\ \Rightarrow\ P,\qquad (P\wedge Q)\ \Rightarrow\ Q,\qquad P\ \text{と}\ Q\ \text{から}\ P\wedge Q
+&&\text{（かつの除去と導入）},\\
+&P\ \Rightarrow\ (P\vee Q),\qquad Q\ \Rightarrow\ (P\vee Q),\qquad
+\bigl((P\vee Q)\wedge(P\Rightarrow R)\wedge(Q\Rightarrow R)\bigr)\ \Rightarrow\ R
+&&\text{（またはの導入と場合分け）},\\
+&\bigl(P\wedge(P\Rightarrow Q)\bigr)\ \Rightarrow\ Q,\qquad P\ \text{を仮定して}\ Q\ \text{を導けば}\ P\Rightarrow Q
+&&\text{（ならばの除去と導入）},\\
+&(P\Leftrightarrow Q)\ :\Leftrightarrow\ \bigl((P\Rightarrow Q)\wedge(Q\Rightarrow P)\bigr)
+&&\text{（同値）},\\
+&\bot\ \Rightarrow\ P
+&&\text{（偽からは任意の命題が従う）},\\
+&\neg P\ :\Leftrightarrow\ (P\Rightarrow\bot)
+&&\text{（否定）},\\
+&\bigl(P\wedge\neg P\bigr)\ \Rightarrow\ Q
+&&\text{（矛盾からは任意の命題が従う）},\\
+&P\vee\neg P
+&&\text{（排中律）},\\
+&\neg P\ \text{を仮定して}\ \bot\ \text{を導けば}\ P
+&&\text{（背理法）},\\
+&a\neq b\ :\Leftrightarrow\ \neg(a=b)
+&&\text{（等号の否定）},\\
+&(\forall x\in X,\ \varphi(x))\ \Rightarrow\ \varphi(a),\qquad
+\text{仮定に現れない}\ x\in X\ \text{について}\ \varphi(x)\ \text{を導けば}\ \forall x\in X,\ \varphi(x)
+&&\text{（任意の除去と導入）},\\
+&\varphi(a)\ \Rightarrow\ (\exists x\in X,\ \varphi(x)),\qquad
+\bigl((\exists x\in X,\ \varphi(x))\wedge(\forall x\in X,\ (\varphi(x)\Rightarrow Q))\bigr)\ \Rightarrow\ Q\ \ (Q\ \text{は}\ x\ \text{を含まない})
+&&\text{（存在の導入と除去）}.
+\end{aligned}`),
+      paragraph([
+        "等号は同じ集合の二つの元のあいだにだけ書く。本文の証明で「等号の対称律」などと引くのは、この一覧の該当する行である。",
+      ]),
+    ],
+  },
+  {
+    id: "mathematical_toolkit_definition_sets_brought_from_outside",
+    kind: "definition",
+    title: { text: "外から持ち込む集合の記号" },
+    labels: ["def_sets_brought_from_outside"],
+    statement: [
+      paragraph([
+        "集合と、元が集合に属すること ", math(String.raw`x\in X`), " は、この論文では定義せず外から持ち込む。集合 ", math(String.raw`X`),
+        " について、次の記号も外から持ち込む。",
+      ]),
+      list([
+        [
+          math(String.raw`X`), " の部分集合 ", math(String.raw`S`), "（", math(String.raw`S`), " の元はどれも ", math(String.raw`X`),
+          " の元である集合）と、部分集合の包含 ", math(String.raw`S\subset T`), "（", math(String.raw`S`), " の元はどれも ", math(String.raw`T`),
+          " の元である。", math(String.raw`S=T`), " の場合を含む）",
+        ],
+        [
+          math(String.raw`X`), " の元についての命題 ", math(String.raw`\varphi(x)`), " を満たす元の全体 ",
+          math(String.raw`\{x\in X\mid\varphi(x)\}`), "（", math(String.raw`X`), " の部分集合）",
+        ],
+        [
+          math(String.raw`X`), " 自身（", math(String.raw`X`), " の部分集合としての全体）、空集合 ", math(String.raw`\emptyset`), "、元 ",
+          math(String.raw`a\in X`), " だけからなる部分集合 ", math(String.raw`\{a\}`), "、二つの部分集合の和集合 ", math(String.raw`S\cup T`),
+        ],
+        [
+          "部分集合 ", math(String.raw`S`), " を一つの集合として扱うこと。", math(String.raw`S`), " の元は ", math(String.raw`X`),
+          " の元でもあり、", math(String.raw`X`), " の元 ", math(String.raw`x`), " が ", math(String.raw`x\in S`), " を満たせば ",
+          math(String.raw`x`), " は集合 ", math(String.raw`S`), " の元である（部分集合の元は、全体の集合の元と別のものではない）",
+        ],
+        [
+          "集合 ", math(String.raw`X,\ Y`), " の直積 ", math(String.raw`X\times Y`), "、その元の組 ", math(String.raw`(a,a')`),
+          "（", math(String.raw`a\in X`), "、", math(String.raw`a'\in Y`), "）と、組から第一成分と第二成分を取り出す写像",
+        ],
+        [
+          "集合 ", math(String.raw`X`), " から集合 ", math(String.raw`Y`), " への写像 ", math(String.raw`f:X\to Y`), "（各元 ",
+          math(String.raw`x\in X`), " に ", math(String.raw`Y`), " の元 ", math(String.raw`f(x)`), " をただ一つ対応させるもの）と、その値 ",
+          math(String.raw`f(x)`), "、写像の合成",
+        ],
+      ]),
+      paragraph([
+        "証明が使う性質は次の規則だけである。任意の集合 ", math(String.raw`X,\ Y`), "、部分集合 ", math(String.raw`S,T\subset X`), "、元 ",
+        math(String.raw`a,b,x\in X`), "、", math(String.raw`a',b'\in Y`), "、", math(String.raw`X`), " の元についての命題 ",
+        math(String.raw`\varphi(x)`), " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+&S=T\ \Leftrightarrow\ (\forall x\in X,\ (x\in S\Leftrightarrow x\in T))
+&&\text{（部分集合の等号は元の一致）},\\
+&S\subset T\ \Leftrightarrow\ (\forall x\in X,\ (x\in S\Rightarrow x\in T))
+&&\text{（包含）},\\
+&x\in\{y\in X\mid\varphi(y)\}\ \Leftrightarrow\ \varphi(x)
+&&\text{（条件で切り出した部分集合の元）},\\
+&x\in X\ \ (X\ \text{自身という部分集合の元}),\qquad \neg(x\in\emptyset)
+&&\text{（全体と空集合の元）},\\
+&x\in\{a\}\ \Leftrightarrow\ x=a,\qquad x\in S\cup T\ \Leftrightarrow\ (x\in S\vee x\in T)
+&&\text{（一元集合と和集合の元）},\\
+&(a,a')=(b,b')\ \Leftrightarrow\ (a=b\ \wedge\ a'=b')
+&&\text{（直積の元の等号は成分ごとの等号）}.
+\end{aligned}`),
+      paragraph([
+        "直積の元は組 ", math(String.raw`(a,a')`), " の形のものだけであり、組の第一成分は ", math(String.raw`a`), "、第二成分は ",
+        math(String.raw`a'`), " である。",
+      ]),
+    ],
+  },
+  {
+    id: "mathematical_toolkit_definition_integers_brought_from_outside",
+    kind: "definition",
+    title: { text: "外から持ち込む整数" },
+    labels: ["def_integers_brought_from_outside"],
+    statement: [
+      paragraph([
+        "整数全体の集合 ", math(String.raw`\mathbb{Z}`), " と、その加法 ", math(String.raw`+`), "・乗法 ", math(String.raw`\cdot`),
+        "（", math(String.raw`\mathbb{Z}\times\mathbb{Z}\to\mathbb{Z}`), "）、元 ", math(String.raw`0,\ 1`), "、符号反転 ",
+        math(String.raw`-:\mathbb{Z}\to\mathbb{Z}`), "、差 ", math(String.raw`-:\mathbb{Z}\times\mathbb{Z}\to\mathbb{Z}`), "、順序 ",
+        math(String.raw`\le`), " と狭義の順序 ", math(String.raw`<`), "（", math(String.raw`\mathbb{Z}\times\mathbb{Z}`),
+        " の部分集合）は、この論文では定義せず外から持ち込む。整数は添字・個数・番号付けにだけ使うので、演算と順序には属する構造の添字を付けない。証明が使う性質は次の条件だけである。任意の ",
+        math(String.raw`x,y,t,k\in\mathbb{Z}`), " と、", math(String.raw`\mathbb{Z}`), " の元についての命題 ", math(String.raw`\varphi(n)`),
+        " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+&(x+y)+t=x+(y+t),\qquad x+y=y+x,\qquad x+0=x,\qquad 0+x=x,\qquad x+(-x)=0
+&&\text{（加法の結合法則・交換法則・単位元・逆元）},\\
+&(x\cdot y)\cdot t=x\cdot(y\cdot t),\qquad x\cdot y=y\cdot x,\qquad x\cdot 1=x,\qquad 1\cdot x=x
+&&\text{（乗法の結合法則・交換法則・単位元）},\\
+&x\cdot(y+t)=x\cdot y+x\cdot t,\qquad (x+y)\cdot t=x\cdot t+y\cdot t
+&&\text{（分配法則）},\\
+&x-y=x+(-y)
+&&\text{（差）},\\
+&0\neq 1
+&&\text{（零と 1 の相違）},\\
+&x\le x,\qquad (x\le y\ \wedge\ y\le x)\ \Rightarrow\ x=y,\qquad (x\le y\ \wedge\ y\le t)\ \Rightarrow\ x\le t
+&&\text{（順序の反射律・反対称律・推移律）},\\
+&x\le y\ \vee\ y\le x
+&&\text{（全順序）},\\
+&x\le y\ \Rightarrow\ x+t\le y+t
+&&\text{（順序と加法の両立）},\\
+&(0\le x\ \wedge\ 0\le y)\ \Rightarrow\ 0\le x\cdot y
+&&\text{（順序と乗法の両立）},\\
+&x<y\ \Leftrightarrow\ x+1\le y
+&&\text{（狭義の順序）},\\
+&x\le y\ \Rightarrow\ 0\le y-x
+&&\text{（順序と差）},\\
+&0\le x\ \Rightarrow\ \bigl(x=0\ \vee\ \exists n\in\mathbb{Z},\ (0\le n\ \wedge\ x=n+1)\bigr)
+&&\text{（0 以上の元は 0 か、0 以上の元に 1 を足したもの）},\\
+&\Bigl(\varphi(k)\ \wedge\ \bigl(\forall n\in\mathbb{Z},\ (k\le n\ \wedge\ \varphi(n))\Rightarrow\varphi(n+1)\bigr)\Bigr)\ \Rightarrow\ \forall n\in\mathbb{Z},\ \bigl(k\le n\Rightarrow\varphi(n)\bigr)
+&&\text{（}k\ \text{から始める数学的帰納法）}.
+\end{aligned}`),
+      paragraph([
+        math(String.raw`x\ge y`), " は ", math(String.raw`y\le x`), "、", math(String.raw`x>y`), " は ", math(String.raw`y<x`),
+        " の略記である。",
+      ]),
+      paragraph([
+        math(String.raw`\mathbb{Z}_{\ge 0}`), " の上の写像を帰納法で定めるときは、次の再帰による定義も外から持ち込む（",
+        math(String.raw`\mathbb{Z}_{\ge 0}`), " は ", ref("def_integers_at_least"), " の集合）。任意の集合 ",
+        math(String.raw`X`), "、元 ", math(String.raw`a\in X`), "、写像 ", math(String.raw`f:\mathbb{Z}_{\ge 0}\times X\to X`), " について",
+      ]),
+      displayMath(String.raw`h(0)=a,\qquad h(n+1)=f\bigl(n,h(n)\bigr)\quad(n\in\mathbb{Z}_{\ge 0})
+\qquad\text{（再帰による定義）}`),
+      paragraph([
+        "を満たす写像 ", math(String.raw`h:\mathbb{Z}_{\ge 0}\to X`), " がただ一つある。整数を数字で書くとき、",
+        math(String.raw`0`), " と ", math(String.raw`1`), " は上の元 ", math(String.raw`0`), " と ", math(String.raw`1`),
+        " であり、", math(String.raw`2:=1+1`), "、", math(String.raw`3:=2+1`), " のように、ある数字の次の数字はその数字の表す元に ",
+        math(String.raw`1`), " を足した元を表す。本文の証明で「", math(String.raw`\mathbb{Z}`), " の加法の結合法則」「数学的帰納法」などと引くのは、この一覧の該当する行である。",
+      ]),
+    ],
+  },
+  {
+    id: "mathematical_toolkit_definition_integers_at_least",
+    kind: "definition",
+    title: { text: "ある整数以上の整数の集合" },
+    labels: ["def_integers_at_least"],
+    statement: [
+      paragraph([
+        math(String.raw`k\in\mathbb{Z}`), " について、", math(String.raw`\mathbb{Z}`), " の部分集合（", ref("def_sets_brought_from_outside"),
+        " の、条件で切り出した部分集合）",
+      ]),
+      displayMath(String.raw`\mathbb{Z}_{\ge k}:=\{n\in\mathbb{Z}\mid k\le n\}`),
+      paragraph([
+        "を定める。", math(String.raw`\le`), " は ", ref("def_integers_brought_from_outside"), " の順序である。",
+        math(String.raw`\mathbb{Z}_{\ge k}`), " の元どうしの和・積・差・順序は、", math(String.raw`\mathbb{Z}`), " の元としての和・積・差・順序である。",
+      ]),
+    ],
+  },
+  {
+    id: "mathematical_toolkit_definition_complex_numbers_brought_from_outside",
+    kind: "definition",
+    title: { text: "外から持ち込む複素数" },
+    labels: ["def_complex_numbers_brought_from_outside"],
+    statement: [
+      paragraph([
+        "複素数全体の集合 ", math(String.raw`\mathbb{C}`), " と、その加法 ", math(String.raw`+_{\mathbb{C}}`), " と乗法 ",
+        math(String.raw`\cdot_{\mathbb{C}}`), "（", math(String.raw`\mathbb{C}\times\mathbb{C}\to\mathbb{C}`), "）、加法の単位元 ",
+        math(String.raw`0_{\mathbb{C}}`), " と乗法の単位元 ", math(String.raw`1_{\mathbb{C}}`), "、符号反転 ",
+        math(String.raw`-_{\mathbb{C}}:\mathbb{C}\to\mathbb{C}`), "、逆数 ",
+        math(String.raw`(\cdot)^{-1}_{\mathbb{C}}:\mathbb{C}\setminus\{0_{\mathbb{C}}\}\to\mathbb{C}`),
+        " は、この論文では構成せず外から持ち込む。証明が使う性質は次の条件である。任意の ", math(String.raw`x,y,t\in\mathbb{C}`), " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+&(x+_{\mathbb{C}}y)+_{\mathbb{C}}t=x+_{\mathbb{C}}(y+_{\mathbb{C}}t)
+&&\text{（加法の結合法則）},\\
+&x+_{\mathbb{C}}y=y+_{\mathbb{C}}x
+&&\text{（加法の交換法則）},\\
+&x+_{\mathbb{C}}0_{\mathbb{C}}=x,\qquad 0_{\mathbb{C}}+_{\mathbb{C}}x=x
+&&\text{（加法の単位元）},\\
+&x+_{\mathbb{C}}(-_{\mathbb{C}}x)=0_{\mathbb{C}},\qquad (-_{\mathbb{C}}x)+_{\mathbb{C}}x=0_{\mathbb{C}}
+&&\text{（加法の逆元）},\\
+&(x\cdot_{\mathbb{C}}y)\cdot_{\mathbb{C}}t=x\cdot_{\mathbb{C}}(y\cdot_{\mathbb{C}}t)
+&&\text{（乗法の結合法則）},\\
+&x\cdot_{\mathbb{C}}y=y\cdot_{\mathbb{C}}x
+&&\text{（乗法の交換法則）},\\
+&x\cdot_{\mathbb{C}}1_{\mathbb{C}}=x,\qquad 1_{\mathbb{C}}\cdot_{\mathbb{C}}x=x
+&&\text{（乗法の単位元）},\\
+&x\neq 0_{\mathbb{C}}\ \Rightarrow\ \bigl(x\cdot_{\mathbb{C}}x^{-1}_{\mathbb{C}}=1_{\mathbb{C}}\ \wedge\ x^{-1}_{\mathbb{C}}\cdot_{\mathbb{C}}x=1_{\mathbb{C}}\bigr)
+&&\text{（乗法の逆元）},\\
+&x\cdot_{\mathbb{C}}(y+_{\mathbb{C}}t)=x\cdot_{\mathbb{C}}y+_{\mathbb{C}}x\cdot_{\mathbb{C}}t,\qquad (x+_{\mathbb{C}}y)\cdot_{\mathbb{C}}t=x\cdot_{\mathbb{C}}t+_{\mathbb{C}}y\cdot_{\mathbb{C}}t
+&&\text{（分配法則）},\\
+&0_{\mathbb{C}}\neq 1_{\mathbb{C}}
+&&\text{（零元と単位元の相違）},\\
+&1_{\mathbb{C}}+_{\mathbb{C}}1_{\mathbb{C}}\neq 0_{\mathbb{C}}
+&&\text{（}1_{\mathbb{C}}\ \text{を二つ足した元は零元でない）}.
+\end{aligned}`),
+      paragraph([
+        "ここで ", math(String.raw`x^{-1}_{\mathbb{C}}`), " は逆数 ", math(String.raw`(\cdot)^{-1}_{\mathbb{C}}`), " の ", math(String.raw`x`),
+        " での値である。本文の証明で「", math(String.raw`\mathbb{C}`),
+        " の加法の結合法則」などと引くのは、この一覧の該当する行である。この一覧の行から導ける等式（零元との積が零元であること、符号の規則など）を「",
+        math(String.raw`\mathbb{C}`), " の四則」「", math(String.raw`\mathbb{C}`), " の中で 0 との積は 0」などの名前で引く箇所もある。虚数単位は ",
+        ref("def_imaginary_unit"), " で持ち込む。", math(String.raw`\mathbb{C}`), " の元の平方根の存在（", ref("claim_existence_of_square_root_in_complex_numbers"),
+        "）の証明だけは、", math(String.raw`\mathbb{R}`), " への脱出として、そこで宣言する ", math(String.raw`\mathbb{R}`), " と ", math(String.raw`\mathbb{C}`), " の事実を別に使う。",
+      ]),
+    ],
+  },
+  {
     id: "mathematical_toolkit_ring_heading",
     kind: "heading",
     level: 2,
@@ -119,17 +375,18 @@ export default defineBlocks([
     labels: ["def_complex_vector_space"],
     statement: [
       paragraph([
-        "複素数全体の集合 ",
         math(String.raw`\mathbb{C}`),
-        " の加法と乗法を ",
+        "、",
         math(String.raw`+_{\mathbb{C}}`),
-        " と ",
+        "、",
         math(String.raw`\cdot_{\mathbb{C}}`),
-        "、その加法の単位元と乗法の単位元を ",
+        "、",
         math(String.raw`0_{\mathbb{C}}`),
-        " と ",
+        "、",
         math(String.raw`1_{\mathbb{C}}`),
-        " と書く。",
+        " は ",
+        ref("def_complex_numbers_brought_from_outside"),
+        " のものとする。",
       ]),
       paragraph([
         "集合 ",
