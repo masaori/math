@@ -103769,7 +103769,7 @@ G^{a,b,\kappa}_{\vec g,\vec f}
                     " である。", ref("claim_reversal_direction_shift"), " より、",
                   ]),
                   displayMath(String.raw`\operatorname{dir}(\iota(\vec e))
-=\operatorname{dir}(\vec e)+2\quad(\because\ \blkref{claim_reversal_direction_shift}).`),
+=\operatorname{dir}(\vec e)+2\quad(\because\ \blkref{claim_reversal_direction_shift})`),
                   paragraph([
                     "始点と方向の一意性から ",
                     math(String.raw`\vec f=\iota(\vec e)\Longleftrightarrow\delta'=\operatorname{dir}(\vec e)+2`),
