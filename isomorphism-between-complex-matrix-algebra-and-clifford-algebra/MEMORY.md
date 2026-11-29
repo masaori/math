@@ -17,6 +17,7 @@
 
 ## 次回やること
 
+- 2026-11-29（研究管理）: 長い処理（lake build・Lean の点検の検査・build:pdf）を待つ前に、作業中の差分を `origin/wip/clifford-<行の名前>` へ push して退避する。回の初めに退避ブランチが在れば取り込んで続け、main へ入れ終えたら消す（runbook の「毎回の手順」の同期と「一回の作業の大きさ」）。ℂ の四則をまとめて引く件は、行を足さないと決めた（状態台帳の申し送り）。
 - 2026-11-28: 未定義の記号の一行目も済み（数学的道具立ての冒頭に外から持ち込む記号の五つの定義を置き、許可の一覧に載せた。台帳 4,269→157 行。Inv.inv@Complex は直交化の係数 ω の具体版を本文どおり d≠0 の下で定めてから載せる）。次は台帳の「未定義の記号：本文と定め方の違う具体版の定義を本文どおりに書き直し、未定義の記号の台帳を空にする」の行。繋がりの台帳は空。本文から退避した主張は notes/ に、その Lean は RoutesNotAdopted/（具体版・導出版）と NecSuf/RoutesNotAdopted/（必要十分版）に、SageMath は sagemath/routes-not-adopted/ に置く。退避した宣言の docstring は本文のラベルを ` で囲まない（verify-label-correspondence が本文に無いラベルで落ちる）。退避や宣言の削除の後は、未定義の記号の台帳と一対一の台帳の消し忘れの行が出るので、同じ回に消す。
 - 状態台帳の「次の一歩」の末尾に、Lean の点検の三つの観点（繋がり・一対一・未定義の記号）を直す十行を 2026-11-28 に足し、止めていた証明の積み上げの連続実行を再開した。上の行から進める。Lean を変えたら、点検 `bash lean/scripts/necsuf-unused-assumptions/run.sh`（lake build の後。10 分ほど）が空の台帳と一致することを確かめる。欄を引数にすると暗黙の写像が推論できない呼び出しがあるので、そのときは使う欄だけの組を置く（ZeroVector.lean の PreservesSmul、TwoSidedIdeal.lean の IsLeftIdeal、HomomorphismToMatrixAlgebra.lean の MatrixValuedMapLaws）。準同型の仮定を線型写像に替えると、SA.add と SA.toVectorSpace.add の書き方の違いで rw が当たらないので congrArg で書く。
 - 二つの版に同じ形で別に置いた定義は、導出版で toNecSuf/ofNecSuf の写像を通して行き来する。再帰で定めた添字（2^M・個数など）を含む導出版は set_option smartUnfolding false を置く（lean/README.md の「置き場と名前空間」）。導出版の名前を eq_ で始めない。
