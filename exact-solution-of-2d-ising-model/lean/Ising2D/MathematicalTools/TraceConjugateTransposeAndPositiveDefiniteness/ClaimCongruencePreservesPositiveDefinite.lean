@@ -26,12 +26,13 @@
 - 人手の `complex_conjugate_of_product`・`complex_conjugate_of_sum` は、積の具体版 `complex_conjugate_of_product_eq`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifference.lean`）と、
   和の具体版を添字 `Fin n`（`n = 0` を含む）へ読み替えた `complex_conjugate_star_finite_sum`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifferenceStarForm.lean`）を引く。
   `star_preserves_norm_and_limits` (1) の第 1 式（`(AB)^* = B^*A^*`）は具体版
-  `matrix_conjTranspose_mul`（`ClaimStarPreservesNormAndLimits.lean`）を引く。`mat_mult_associative` も具体版が無いので、既存の慣行どおり `Matrix.mul_assoc`
-  （行列と数ベクトルの積では `Matrix.mulVec_mulVec`）を 1 段に 1 回ずつ引く。
+  `matrix_conjTranspose_mul`（`ClaimStarPreservesNormAndLimits.lean`）を引く。`mat_mult_associative` は具体版 `mat_mult_associative`
+  （`ClaimMatMultAssociative.lean`。行列と数ベクトルの積では同じファイルの `q = 1` の場合 `mat_mult_associative_mulVec`）を 1 段に 1 回ずつ引く。
 - 人手の鎖の「分配律を項の数だけ繰り返す」「加法の結合律・交換律による有限和の順序の入れ替え」（`complex_numbers_form_a_field`）は、
   mathlib の `Finset.mul_sum`・`Finset.sum_mul`・`Finset.sum_comm` を、人手と同じ 1 行に当たる段の中でだけ使う。
 - 人手の `n ∈ ℤ_{≥1}` は効かないので仮定に置かない（`n = 0` でも主張は成り立つ）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexConjugate
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifferenceStarForm
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfPositiveDefiniteIsPositive
@@ -118,7 +119,7 @@ theorem congruence_isHermitian {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ} (hA : 
     _ = (Bᴴ * Aᴴ) * Bᴴᴴ := by rw [matrix_conjTranspose_mul A B]                 -- `star_preserves_norm_and_limits` (1) の第 1 式
     _ = (Bᴴ * A) * Bᴴᴴ := by rw [hA]                                             -- `A` は正定値なのでエルミート、`A^* = A`
     _ = (Bᴴ * A) * B := by rw [conjTranspose_conjTranspose_eq B]                -- 準備の `(B^*)^* = B`
-    _ = Bᴴ * (A * B) := Matrix.mul_assoc _ _ _                                    -- `mat_mult_associative`
+    _ = Bᴴ * (A * B) := mat_mult_associative _ _ _                                -- `mat_mult_associative`
 
 /-- 人手 `congruence_preserves_positive_definite` の正値性の前半: `B'B = I`、`x ≠ 0` なら `Bx ≠ 0`
 （`Bx = 0` と仮定した 5 行の鎖が `x = 0` を与え、`x ≠ 0` に反する）。 -/
@@ -129,7 +130,7 @@ theorem mulVec_ne_zero_of_left_inverse {n : ℕ} {B B' : Matrix (Fin n) (Fin n) 
   calc x
       = (1 : Matrix (Fin n) (Fin n) ℂ) *ᵥ x := (identity_matrix_mulVec x).symm   -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = (B' * B) *ᵥ x := by rw [hB]                                               -- `B'B = I`
-    _ = B' *ᵥ (B *ᵥ x) := (Matrix.mulVec_mulVec _ _ _).symm                       -- `mat_mult_associative`
+    _ = B' *ᵥ (B *ᵥ x) := mat_mult_associative_mulVec _ _ _                         -- `mat_mult_associative`（`q → 1`）
     _ = B' *ᵥ 0 := by rw [hBx]                                                    -- `Bx = 0` の仮定
     _ = 0 := mulVec_zero_eq B'                                                    -- 準備の `B'0 = 0`
 

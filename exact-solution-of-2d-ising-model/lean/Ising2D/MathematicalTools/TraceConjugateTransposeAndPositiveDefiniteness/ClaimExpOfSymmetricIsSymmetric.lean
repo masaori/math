@@ -25,7 +25,7 @@
   （`ClaimIdentityAndScalarMultipleInTensorPowProduct.lean`）を引く。
 * `def_matrix_power` の冪 `A^0 := I`・`A^{m+1} := A^mA` は、`TensorPow M` での一致の補題 `tensorPow_pow_zero_and_succ`
   （`DefinitionMatrixOperationsOverMultiIndices.lean`）の二つの式で引く。
-  `mat_mult_associative` は本文に Lean の具体版が無く、他のファイルと同じく mathlib の `Matrix.mul_assoc` を引く。
+  `mat_mult_associative` は `TensorPow M` での具体版 `mat_mult_associative_tensorPow`（`ClaimTensorPowMatMultAssociative.lean`）を引く。
 * 部分和の成分の式は、人手が `def_matrix_sum` を項の数についての帰納法で、`def_matrix_scalar_multiple` を各項へ当てはめて得ている段で、
   Lean は和とスカラー倍の成分の定義そのもの（mathlib の `Matrix.sum_apply`・`Matrix.smul_apply`）で閉じる。
 * `def_exp` (1) の「部分和が `exp(S)` へ収束する」は `matExp_hasSum`（項 `(m!)^{-1}S^m` の和）の部分和の収束で、
@@ -35,6 +35,7 @@
 * 極限の一意性（人手 `matrix_norm_triangle_inequality` (4)）は、本文に Lean の具体版が無く、`ClaimSignFlipConjugation.lean` の
   `Uflip_conj_matExp` と同じく mathlib の `tendsto_nhds_unique` を引く。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTransposePreservesMatrixNormAndLimitsFromNecSuf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTransposeOfMatrixProductFromNecSuf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
@@ -82,7 +83,7 @@ theorem tensorPow_mul_pow_comm (S : TensorPow M) (m : ℕ) : S * S ^ m = S ^ m *
       _ = S ^ 0 * S := by rw [(tensorPow_pow_zero_and_succ S).1]                               -- `def_matrix_power` の `A^0 := I`
   | succ m ih =>
     calc S * S ^ (m + 1) = S * (S ^ m * S) := by rw [(tensorPow_pow_zero_and_succ S).2 m]      -- `def_matrix_power` の `A^{m+1} := A^mA`
-      _ = (S * S ^ m) * S := (Matrix.mul_assoc _ _ _).symm            -- `mat_mult_associative`
+      _ = (S * S ^ m) * S := (mat_mult_associative_tensorPow _ _ _).symm -- `mat_mult_associative`
       _ = (S ^ m * S) * S := by rw [ih]                               -- 帰納法の仮定
       _ = S ^ (m + 1) * S := by rw [(tensorPow_pow_zero_and_succ S).2 m]                         -- `def_matrix_power` の `A^{m+1} := A^mA`
 

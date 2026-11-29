@@ -738,6 +738,7 @@ X - O
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 1 },
     title: { text: "行列の積の結合律" },
     labels: ["mat_mult_associative"],
+    lean: ["Ising2D.mat_mult_associative", "Ising2D.mat_mult_associative_apply", "Ising2D.mat_mult_associative_mulVec", "Ising2D.mat_mult_associative_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m, n, p, q \in \mathbb{Z}_{\geq 1}`),
@@ -790,6 +791,7 @@ X - O
       notes: [
         "2026-11-01: 原文（Typst）に対応ブロックは無い。行列の積の結合律は本文全体で根拠として使われていたが、述べるブロックが無かった。" +
           "可逆元の定義（def_invertible_elements_of_R）の検算のレビューで欠けが見つかり、成分計算の鎖で示した。",
+        "2026-11-29（Lean の点検の直し、状態台帳の一対一の行「基本の演算律の具体版」）: 欄 lean に具体版 Ising2D.mat_mult_associative（成分の鎖は mat_mult_associative_apply。MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimMatMultAssociative.lean）と、Mat(2^M, ℂ) の場合の Ising2D.mat_mult_associative_tensorPow（同じフォルダの ClaimTensorPowMatMultAssociative.lean。番号 ν^{-1} で Fin n の行列へ移し、この主張の成分の鎖を引く）と、右の因子が数ベクトルの場合（q = 1）の Ising2D.mat_mult_associative_mulVec を足した。主張と証明は不変。",
       ],
     },
   },

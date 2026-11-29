@@ -19,9 +19,10 @@
   `moving_one_factor_of_finite_product_to_the_end` の 2 つの場合の `calc` と 1 対 1 である。
   人手の `s_{r+1,ν}(j) = s_{r,ν}(j)`（`j ≤ r − 1`。同じ式で定まる）は、Lean では添字の型が `Fin (r + 1)` から `Fin (r + 2)` へ
   変わるので `Fin.castSucc_succAbove_castSucc` で読み替える。人手の `s_{r+1,ν}(r) = r + 1` は `Fin.succAbove_of_le_castSucc` と `Fin.succ_last`。
-  `mat_mult_associative` は Lean の具体版が無く、mathlib の `Matrix.mul_assoc` を 1 回ずつ使う（ほかのファイルと同じ扱い）。
+  `mat_mult_associative` は具体版 `mat_mult_associative`（`ClaimMatMultAssociative.lean`）を 1 回ずつ引く。
 * 人手の帰納法は `ν` について場合を分ける（`ν = r + 1` と `ν ≤ r`）。Lean はそれを `Fin.lastCases` で分ける。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteProductOfMatrices
 
 namespace Ising2D
@@ -102,13 +103,13 @@ theorem moving_one_factor_of_finite_product_to_the_end {n : ℕ} :
             rw [moving_one_factor_of_finite_product_to_the_end r ν' (fun j => A (Fin.castSucc j)) h'] -- 帰納法の仮定
         _ = finiteMatrixProductOmitting r ν' (fun j => A (Fin.castSucc j))
               * (A (Fin.castSucc ν') * A (Fin.last (r + 2))) :=
-            Matrix.mul_assoc _ _ _                                               -- `mat_mult_associative`
+            mat_mult_associative _ _ _                                               -- `mat_mult_associative`
         _ = finiteMatrixProductOmitting r ν' (fun j => A (Fin.castSucc j))
               * (A (Fin.last (r + 2)) * A (Fin.castSucc ν')) := by
             rw [h (Fin.last (r + 2)) (Fin.castSucc_lt_last ν')]                  -- 仮定（`j → r + 1`）
         _ = (finiteMatrixProductOmitting r ν' (fun j => A (Fin.castSucc j)) * A (Fin.last (r + 2)))
               * A (Fin.castSucc ν') :=
-            (Matrix.mul_assoc _ _ _).symm                                        -- `mat_mult_associative` を右辺から左辺へ
+            (mat_mult_associative _ _ _).symm                                        -- `mat_mult_associative` を右辺から左辺へ
         _ = (finiteMatrixProduct r (fun j => A (Fin.castSucc (ν'.succAbove j))) * A (Fin.last (r + 2)))
               * A (Fin.castSucc ν') := rfl
                                                   -- `def_finite_product_of_matrices_omitting_one_index`（`r → r`）

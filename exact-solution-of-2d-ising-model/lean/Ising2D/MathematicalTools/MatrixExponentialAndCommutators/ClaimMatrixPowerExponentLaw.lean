@@ -20,8 +20,9 @@
   `mul_identity_matrix_tensorPow`（`ClaimIdentityAndScalarMultipleInTensorPowProduct.lean`）を引く。
 - `def_matrix_power` の冪 `A^0 := I`・`A^{m+1} := A^mA` は、`TensorPow M` での一致の補題 `tensorPow_pow_zero_and_succ`
   （`DefinitionMatrixOperationsOverMultiIndices.lean`）の二つの式で引く。
-- `mat_mult_associative` は本文に Lean の具体版が無く、他のファイルと同じく mathlib の `Matrix.mul_assoc` を引く。
+- `mat_mult_associative` は `TensorPow M` での具体版 `mat_mult_associative_tensorPow`（`ClaimTensorPowMatMultAssociative.lean`）を引く。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 
 namespace Ising2D
@@ -41,7 +42,7 @@ theorem matrix_power_exponent_law (A : TensorPow M) (p : ℕ) :
         = A ^ ((p + q) + 1) := by rw [Nat.add_assoc]                        -- `ℤ` の加法の結合律
       _ = A ^ (p + q) * A := (tensorPow_pow_zero_and_succ A).2 (p + q)      -- `def_matrix_power` の `A^{m+1} := A^mA`（`m → p + q`）
       _ = (A ^ p * A ^ q) * A := by rw [matrix_power_exponent_law A p q]    -- 帰納法の仮定
-      _ = A ^ p * (A ^ q * A) := Matrix.mul_assoc _ _ _                     -- `mat_mult_associative`
+      _ = A ^ p * (A ^ q * A) := mat_mult_associative_tensorPow _ _ _                     -- `mat_mult_associative`
       _ = A ^ p * A ^ (q + 1) := by rw [(tensorPow_pow_zero_and_succ A).2 q] -- `def_matrix_power` の `A^{m+1} := A^mA`（`m → q`）
 
 end Ising2D
