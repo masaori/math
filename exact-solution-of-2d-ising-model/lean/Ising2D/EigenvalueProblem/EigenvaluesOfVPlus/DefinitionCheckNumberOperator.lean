@@ -56,6 +56,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionMatrixAnticommutator
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixEqualsNegationIfSumIsZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -291,10 +292,10 @@ theorem nOp_mul_self (i : CheckIdx M) : F.nOp i * F.nOp i = F.nOp i :=
   calc F.nOp i * F.nOp i
       = (F.cre i * F.ann i) * (F.cre i * F.ann i) := rfl
                                                         -- `ň_μ` の定義（`def_check_number_operator`）
-    _ = F.cre i * (F.ann i * (F.cre i * F.ann i)) := Matrix.mul_assoc _ _ _
-                                                        -- `mat_mult_associative`（Lean の具体版は無く、mathlib の `Matrix.mul_assoc` を 1 回）
+    _ = F.cre i * (F.ann i * (F.cre i * F.ann i)) := mat_mult_associative_tensorPow _ _ _
+                                                        -- `mat_mult_associative`
     _ = F.cre i * ((F.ann i * F.cre i) * F.ann i) := by
-          rw [Matrix.mul_assoc (F.ann i) (F.cre i) (F.ann i)]
+          rw [mat_mult_associative_tensorPow (F.ann i) (F.cre i) (F.ann i)]
                                                         -- `mat_mult_associative` を右辺から左辺へ
     _ = F.cre i * ((1 - F.nOp i) * F.ann i) := by rw [F.ann_mul_cre i]
                                                         -- (2)
@@ -317,10 +318,10 @@ theorem nOp_mul_self (i : CheckIdx M) : F.nOp i * F.nOp i = F.nOp i :=
     _ = F.nOp i - F.cre i * ((F.cre i * F.ann i) * F.ann i) := rfl
                                                         -- `ň_μ` の定義
     _ = F.nOp i - F.cre i * (F.cre i * (F.ann i * F.ann i)) := by
-          rw [Matrix.mul_assoc (F.cre i) (F.ann i) (F.ann i)]
+          rw [mat_mult_associative_tensorPow (F.cre i) (F.ann i) (F.ann i)]
                                                         -- `mat_mult_associative`
     _ = F.nOp i - (F.cre i * F.cre i) * (F.ann i * F.ann i) := by
-          rw [← Matrix.mul_assoc (F.cre i) (F.cre i) (F.ann i * F.ann i)]
+          rw [← mat_mult_associative_tensorPow (F.cre i) (F.cre i) (F.ann i * F.ann i)]
                                                         -- `mat_mult_associative` を右辺から左辺へ
     _ = F.nOp i - 0 * (F.ann i * F.ann i) := by rw [F.cre_sq i]
                                                         -- (1) の第 1 式
@@ -356,18 +357,18 @@ theorem mul_nOp_of_anticommute (X : TensorPow M) (j : CheckIdx M)
     X * F.nOp j = F.nOp j * X :=
   calc X * F.nOp j
       = X * (F.cre j * F.ann j) := rfl                  -- `ň_ν` の定義
-    _ = (X * F.cre j) * F.ann j := (Matrix.mul_assoc _ _ _).symm
+    _ = (X * F.cre j) * F.ann j := (mat_mult_associative_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative` を右辺から左辺へ
     _ = (-(F.cre j * X)) * F.ann j := by rw [hD]        -- Step 1 の `Xψ̌_ν^† = -(ψ̌_ν^†X)`
     _ = -((F.cre j * X) * F.ann j) := neg_mul_matrix_tensorPow _ _
                                                         -- `negation_factors_out_of_left_factor`
-    _ = -(F.cre j * (X * F.ann j)) := by rw [Matrix.mul_assoc (F.cre j) X (F.ann j)]
+    _ = -(F.cre j * (X * F.ann j)) := by rw [mat_mult_associative_tensorPow (F.cre j) X (F.ann j)]
                                                         -- `mat_mult_associative`
     _ = -(F.cre j * (-(F.ann j * X))) := by rw [hP]     -- Step 1 の `Xψ̌_{M+1-ν} = -(ψ̌_{M+1-ν}X)`
     _ = -(-(F.cre j * (F.ann j * X))) := by rw [mul_neg_matrix_tensorPow]
                                                         -- `negation_factors_out_of_right_factor`
     _ = F.cre j * (F.ann j * X) := neg_neg_tensorPow _  -- `matrix_double_negation`
-    _ = (F.cre j * F.ann j) * X := (Matrix.mul_assoc _ _ _).symm
+    _ = (F.cre j * F.ann j) * X := (mat_mult_associative_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative` を右辺から左辺へ
     _ = F.nOp j * X := rfl                              -- `ň_ν` の定義
 
@@ -452,15 +453,15 @@ theorem nOp_mul_nOp_of_ne {i j : CheckIdx M} (hij : i ≠ j) :
     F.nOp i * F.nOp j = F.nOp j * F.nOp i :=
   calc F.nOp i * F.nOp j
       = (F.cre i * F.ann i) * F.nOp j := rfl            -- `ň_μ` の定義
-    _ = F.cre i * (F.ann i * F.nOp j) := Matrix.mul_assoc _ _ _
+    _ = F.cre i * (F.ann i * F.nOp j) := mat_mult_associative_tensorPow _ _ _
                                                         -- `mat_mult_associative`
     _ = F.cre i * (F.nOp j * F.ann i) := by rw [F.commute_ann_nOp hij]
                                                         -- (1) を `X = ψ̌_{M+1-μ}` に適用
-    _ = (F.cre i * F.nOp j) * F.ann i := (Matrix.mul_assoc _ _ _).symm
+    _ = (F.cre i * F.nOp j) * F.ann i := (mat_mult_associative_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative` を右辺から左辺へ
     _ = (F.nOp j * F.cre i) * F.ann i := by rw [F.commute_cre_nOp hij]
                                                         -- (1) を `X = ψ̌_μ^†` に適用
-    _ = F.nOp j * (F.cre i * F.ann i) := Matrix.mul_assoc _ _ _
+    _ = F.nOp j * (F.cre i * F.ann i) := mat_mult_associative_tensorPow _ _ _
                                                         -- `mat_mult_associative`
     _ = F.nOp j * F.nOp i := rfl                        -- `ň_μ` の定義
 

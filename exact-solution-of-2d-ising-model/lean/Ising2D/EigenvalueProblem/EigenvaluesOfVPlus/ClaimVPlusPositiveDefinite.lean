@@ -33,6 +33,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimTensorPowExpOfNegativeIsLeftInverse
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowPositiveDefiniteCongruenceRealMultipleAndTrace
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.DefinitionConjugateTransposeAndHermitian
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -128,7 +129,7 @@ theorem VPlus_posDef {K1 K2star : ℂ} {s2 : ℝ}
   -- `Mat(2^M, ℂ)` の場合の具体版 `congruence_preserves_positive_definite_tensorPow`）、`(B^*A)B = B^*(AB)`（`mat_mult_associative`）、
   -- `B^* = B`（`def_hermitian_positive_definite` のエルミートの定義）
   have hBAB : IsPositiveDefiniteTensorPow (Bᴴ * A * B) := by
-    rw [Matrix.mul_assoc]                                                         -- `mat_mult_associative`
+    rw [mat_mult_associative_tensorPow]                                                         -- `mat_mult_associative`
     exact congruence_preserves_positive_definite_tensorPow hApos hBinv            -- `congruence_preserves_positive_definite`
   rw [(matrix_conf_isHermitian_iff B).1 hBherm] at hBAB
   -- Step 3: `(2s_2)^{M/2} > 0` 倍も正定値（`positive_real_multiple_preserves_positive_definite`）
@@ -230,21 +231,21 @@ theorem VPlus_mul_VPlusInv {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2) :
         -- `scalar_multiple_by_one`（具体版 `matrix_one_smul` の `TensorPow M` の系）
         rw [one_smul_tensorPow]
     _ = ((Ep * Ap * Ep) * (Em * Am)) * Em := by
-        -- `mat_mult_associative`（Lean の具体版は無く、mathlib の `Matrix.mul_assoc` を 1 回）
-        rw [Matrix.mul_assoc (Ep * Ap * Ep) (Em * Am) Em]
+        -- `mat_mult_associative`
+        rw [mat_mult_associative_tensorPow (Ep * Ap * Ep) (Em * Am) Em]
     _ = ((Ep * Ap) * (Ep * (Em * Am))) * Em := by
         -- `mat_mult_associative`
-        rw [Matrix.mul_assoc (Ep * Ap) Ep (Em * Am)]
+        rw [mat_mult_associative_tensorPow (Ep * Ap) Ep (Em * Am)]
     _ = ((Ep * Ap) * ((Ep * Em) * Am)) * Em := by
         -- `mat_mult_associative`
-        rw [Matrix.mul_assoc Ep Em Am]
+        rw [mat_mult_associative_tensorPow Ep Em Am]
     _ = ((Ep * Ap) * (1 * Am)) * Em := by rw [hEpEm]
     _ = ((Ep * Ap) * Am) * Em := by
         -- `identity_matrix_is_left_unit_of_mat_mult` を `A_-` へ適用
         rw [identity_matrix_mul_tensorPow]
     _ = (Ep * (Ap * Am)) * Em := by
         -- `mat_mult_associative`
-        rw [Matrix.mul_assoc Ep Ap Am]
+        rw [mat_mult_associative_tensorPow Ep Ap Am]
     _ = (Ep * 1) * Em := by rw [hApAm]
     _ = Ep * Em := by
         -- `identity_matrix_is_right_unit_of_mat_mult` を `E_+` へ適用
@@ -289,21 +290,21 @@ theorem VPlusInv_mul_VPlus {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2) :
         -- `scalar_multiple_by_one`（具体版 `matrix_one_smul` の `TensorPow M` の系）
         rw [one_smul_tensorPow]
     _ = ((Em * Am * Em) * (Ep * Ap)) * Ep := by
-        -- `mat_mult_associative`（Lean の具体版は無く、mathlib の `Matrix.mul_assoc` を 1 回）
-        rw [Matrix.mul_assoc (Em * Am * Em) (Ep * Ap) Ep]
+        -- `mat_mult_associative`
+        rw [mat_mult_associative_tensorPow (Em * Am * Em) (Ep * Ap) Ep]
     _ = ((Em * Am) * (Em * (Ep * Ap))) * Ep := by
         -- `mat_mult_associative`
-        rw [Matrix.mul_assoc (Em * Am) Em (Ep * Ap)]
+        rw [mat_mult_associative_tensorPow (Em * Am) Em (Ep * Ap)]
     _ = ((Em * Am) * ((Em * Ep) * Ap)) * Ep := by
         -- `mat_mult_associative`
-        rw [Matrix.mul_assoc Em Ep Ap]
+        rw [mat_mult_associative_tensorPow Em Ep Ap]
     _ = ((Em * Am) * (1 * Ap)) * Ep := by rw [hEmEp]
     _ = ((Em * Am) * Ap) * Ep := by
         -- `identity_matrix_is_left_unit_of_mat_mult` を `A_+` へ適用
         rw [identity_matrix_mul_tensorPow]
     _ = (Em * (Am * Ap)) * Ep := by
         -- `mat_mult_associative`
-        rw [Matrix.mul_assoc Em Am Ap]
+        rw [mat_mult_associative_tensorPow Em Am Ap]
     _ = (Em * 1) * Ep := by rw [hAmAp]
     _ = Em * Ep := by
         -- `identity_matrix_is_right_unit_of_mat_mult` を `E_-` へ適用

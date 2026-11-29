@@ -51,6 +51,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionM
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceSimilarityInvariant
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsCyclic
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -126,8 +127,8 @@ theorem trace_VPlus_eq_tauPlus (K1 : ℂ) (s2 : ℝ) (K2star : ℂ) :
         -- `trace_basic_properties` (2)（`A → exp(H)exp(S_2)`、`B → exp(H)`）
         rw [tensorPow_trace_cyclic (E * B) E]
     _ = a * ((E * E) * B).trace := by
-        -- `mat_mult_associative`（Lean の具体版は無く、mathlib の `Matrix.mul_assoc`）
-        rw [Matrix.mul_assoc E E B]
+        -- `mat_mult_associative`
+        rw [mat_mult_associative_tensorPow E E B]
     _ = a * (matExp ((Complex.I * K1) • H1plus M) * B).trace := by
         -- 準備の `exp(H)exp(H) = exp(S_1)`
         rw [hE, matExp_half_mul_matExp_half]
@@ -147,8 +148,8 @@ theorem trace_VPlusInv_eq_tauPlusPrime (K1 : ℂ) (s2 : ℝ) (K2star : ℂ) :
         -- `trace_basic_properties` (2)（`A → exp(-H)exp(-S_2)`、`B → exp(-H)`）
         rw [tensorPow_trace_cyclic (E * B) E]
     _ = b * ((E * E) * B).trace := by
-        -- `mat_mult_associative`（mathlib の `Matrix.mul_assoc`）
-        rw [Matrix.mul_assoc E E B]
+        -- `mat_mult_associative`
+        rw [mat_mult_associative_tensorPow E E B]
     _ = b * (matExp (-((Complex.I * K1) • H1plus M)) * B).trace := by
         -- 準備の `exp(-H)exp(-H) = exp(-S_1)`
         rw [hE, matExp_neg_half_mul_matExp_neg_half]
@@ -174,8 +175,8 @@ theorem tauPlusPrime_eq_tauPlus (K1 K2star : ℂ) :
         -- `conjugation_is_ring_homomorphism` の乗法的（`B → U`）を右辺から左辺へ（`Uflip_conj_mul`）
         rw [Uflip_conj_mul]
     _ = (Uflip M * ((matExp S1 * matExp S2) * UflipInv M)).trace := by
-        -- `mat_mult_associative`（mathlib の `Matrix.mul_assoc`）
-        rw [Matrix.mul_assoc (Uflip M) (matExp S1 * matExp S2) (UflipInv M)]
+        -- `mat_mult_associative`
+        rw [mat_mult_associative_tensorPow (Uflip M) (matExp S1 * matExp S2) (UflipInv M)]
     _ = (matExp S1 * matExp S2).trace :=
         -- `trace_basic_properties` (4)（`P → U`、`P' → U^{-1}`）と `U^{-1}U = I`
         trace_similarity_invariant_tensorPow _ _ _ UflipInv_mul

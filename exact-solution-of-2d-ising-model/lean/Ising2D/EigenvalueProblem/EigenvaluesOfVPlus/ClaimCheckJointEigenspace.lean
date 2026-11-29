@@ -79,6 +79,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroMatrixProductAndSumEquationsFromNecSuf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -405,7 +406,7 @@ theorem projFactor_comm_factor_step1 {ν : CheckIdx M} {T T' : Finset (CheckIdx 
 /-- **原文 Step 1** の `ε ≠ ε'` の鎖（10 行）: `ε(ν) ≠ ε'(ν)` なら `Q̌_εQ̌_{ε'} = 0`。
 人手の `M_col` が Lean の `r + 2`（人手の `M_col ≥ 2`。`moving_one_factor_of_finite_product_to_the_end` は因子が 2 つ以上の積について述べる）、
 人手の `ν ∈ 𝓜̌` が `checkIdxOfFin ν`（`ν : Fin (r + 2)`）、人手の `R_j^{(ε(j))}` が `NecSuf.projFactor F.nOp T (checkIdxOfFin j)` である。
-`mat_mult_associative` の行は、Lean の具体版が無いので mathlib の `Matrix.mul_assoc` を 1 回ずつ使う。 -/
+`mat_mult_associative` の行は、`Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を 1 回ずつ使う。 -/
 theorem Qproj_mul_Qproj_of_ne_step1 {r : ℕ} (F : CheckFermiSetup (r + 2)) {T T' : Finset (CheckIdx (r + 2))}
     (ν : Fin (r + 2)) (hν : ¬(checkIdxOfFin ν ∈ T ↔ checkIdxOfFin ν ∈ T')) :
     F.Qproj T * F.Qproj T' = 0 :=
@@ -424,7 +425,7 @@ theorem Qproj_mul_Qproj_of_ne_step1 {r : ℕ} (F : CheckFermiSetup (r + 2)) {T T
                                                         -- 前提は Step 0 の可換性（`μ → j`、`e' → ε(ν)`、`e → ε(j)`）
     _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
           * (NecSuf.projFactor F.nOp T (checkIdxOfFin ν) * F.Qproj T') := by
-        rw [Matrix.mul_assoc]
+        rw [mat_mult_associative_tensorPow]
                                                         -- `mat_mult_associative`
     _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
           * (NecSuf.projFactor F.nOp T (checkIdxOfFin ν)
@@ -448,7 +449,7 @@ theorem Qproj_mul_Qproj_of_ne_step1 {r : ℕ} (F : CheckFermiSetup (r + 2)) {T T
     _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
           * (NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T' (checkIdxOfFin j))
               * (NecSuf.projFactor F.nOp T' (checkIdxOfFin ν) * NecSuf.projFactor F.nOp T (checkIdxOfFin ν))) := by
-        rw [Matrix.mul_assoc]                           -- `mat_mult_associative`
+        rw [mat_mult_associative_tensorPow]                           -- `mat_mult_associative`
     _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
           * (NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T' (checkIdxOfFin j)) * 0) := by
         rw [F.projFactor_mul_projFactor_eq_zero_step1 (fun h => hν h.symm)]
@@ -654,7 +655,7 @@ theorem nOp_mul_projFactor_step3 (ν : CheckIdx M) (T : Finset (CheckIdx M)) :
 人手の `M_col` が Lean の `r + 2`（人手の `M_col ≥ 2`。`moving_one_factor_of_finite_product_to_the_end` は因子が 2 つ以上の積について述べる）、
 人手の `ν ∈ 𝓜̌` が `checkIdxOfFin ν`（`ν : Fin (r + 2)`）、人手の `R_j^{(ε(j))}` が `NecSuf.projFactor F.nOp T (checkIdxOfFin j)`、
 人手の `∏_{μ=1, μ≠ν}^{M_col} R_μ^{(ε(μ))}` が `NecSuf.finProdLeftOmitting r ν`（`def_finite_product_of_matrices_omitting_one_index`）である。
-`mat_mult_associative` の行は、Lean の具体版が無いので mathlib の `Matrix.mul_assoc` を 1 回使う（Step 1 の `ε ≠ ε'` の鎖と同じ扱い）。 -/
+`mat_mult_associative` の行は、`Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を 1 回使う（Step 1 の `ε ≠ ε'` の鎖と同じ扱い）。 -/
 theorem nOp_mul_Qproj_common_step3 {r : ℕ} (F : CheckFermiSetup (r + 2)) (ν : Fin (r + 2))
     (T : Finset (CheckIdx (r + 2))) :
     F.nOp (checkIdxOfFin ν) * F.Qproj T
@@ -682,7 +683,7 @@ theorem nOp_mul_Qproj_common_step3 {r : ℕ} (F : CheckFermiSetup (r + 2)) (ν :
                                                         -- 前提は Step 0 の可換性（`μ → j`、`e' → ε(ν)`、`e → ε(j)`）
     _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
           * (NecSuf.projFactor F.nOp T (checkIdxOfFin ν) * F.nOp (checkIdxOfFin ν)) :=
-        Matrix.mul_assoc _ _ _                          -- `mat_mult_associative`
+        mat_mult_associative_tensorPow _ _ _                          -- `mat_mult_associative`
     _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
           * (F.nOp (checkIdxOfFin ν) * NecSuf.projFactor F.nOp T (checkIdxOfFin ν)) :=
         congrArg (NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j)) * ·)
@@ -883,8 +884,8 @@ theorem finrank_range_Qproj (T : Finset (CheckIdx M)) :
 `Finset.sum`）へは、数ベクトルを 1 列の行列へ送る mathlib の単射 `Matrix.replicateCol (Fin 1)` と、語から部分集合への全単射
 `finsetOfBinWord`・`NecSuf.binWordSum_eq_sum` で運ぶ。運ぶ段は人手の証明の行ではない。
 人手の `M_col` が Lean の `r + 1`、人手の和 `Σ_{ε∈{0,1}^𝓜̌}` は `NecSuf.binWordSum r`（`def_sum_over_binary_words`、`m → 2^{M_col}`、`n → 1`、`r → M_col`）、
-零ベクトル `O_{2^{M_col},1}` は Lean の `0` である。`mat_mult_associative` の行は、Step 1 と同じく mathlib の `Matrix.mul_assoc` で受ける
-（人手 `mat_mult_associative` の具体版が無い）。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
+零ベクトル `O_{2^{M_col},1}` は Lean の `0` である。`mat_mult_associative` の行は、mathlib の `Matrix.mul_assoc` で受ける
+（右の因子が 1 列の行列 `Matrix (Conf M) (Fin 1) ℂ` の場合の具体版が無い。Step 1・Step 3 の `Mat(2^M, ℂ)` どうしの積は具体版 `mat_mult_associative_tensorPow`）。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
 
 /-- **原文 Step 5** の前半の鎖（3 行）: `x = Ix = (Σ_ε Q̌_ε)x = Σ_ε Q̌_εx`。人手の `M_col` が Lean の `r + 1`、
 人手の `x` が 1 列の行列 `x : Matrix (Conf (r + 1)) (Fin 1) ℂ` である。 -/

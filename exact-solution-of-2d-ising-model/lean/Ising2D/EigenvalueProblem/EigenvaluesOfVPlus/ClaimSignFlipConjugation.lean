@@ -44,6 +44,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesNegationAndDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -349,8 +350,8 @@ theorem sigmaZ_sigmaX_sigmaZ_site (k : Fin M) : (sigmaZ k * sigmaX k) * sigmaZ k
                                                         -- 上の `σ_k^pσ_k^q` の鎖（`(p, q) = (z, x)`）
     _ = -((sigmaX k * sigmaZ k) * sigmaZ k) := neg_mul_matrix_tensorPow _ _
                                                         -- `negation_factors_out_of_left_factor`
-    _ = -(sigmaX k * (sigmaZ k * sigmaZ k)) := by rw [Matrix.mul_assoc (sigmaX k) (sigmaZ k) (sigmaZ k)]
-                                                        -- `mat_mult_associative`（Lean の具体版は無く、mathlib の `Matrix.mul_assoc` を 1 回）
+    _ = -(sigmaX k * (sigmaZ k * sigmaZ k)) := by rw [mat_mult_associative_tensorPow (sigmaX k) (sigmaZ k) (sigmaZ k)]
+                                                        -- `mat_mult_associative`
     _ = -(sigmaX k * 1) := by rw [sigmaZ_mul_sigmaZ_site]
                                                         -- Step 0 の `σ_m^zσ_m^z = I`（`m = k`）
     _ = -(sigmaX k) := by rw [mul_identity_matrix_tensorPow]
@@ -359,14 +360,14 @@ theorem sigmaZ_sigmaX_sigmaZ_site (k : Fin M) : (sigmaZ k * sigmaX k) * sigmaZ k
 /-- 人手 Step 1 の `Fσ_k^yF^{-1}` の鎖の 3 行目以降: `(σ_k^zσ_k^y)σ_k^z = -σ_k^y`。 -/
 theorem sigmaZ_sigmaY_sigmaZ_site (k : Fin M) : (sigmaZ k * sigmaY k) * sigmaZ k = -(sigmaY k) :=
   calc (sigmaZ k * sigmaY k) * sigmaZ k
-      = sigmaZ k * (sigmaY k * sigmaZ k) := Matrix.mul_assoc (sigmaZ k) (sigmaY k) (sigmaZ k)
-                                                        -- `mat_mult_associative`（Lean の具体版は無く、mathlib の `Matrix.mul_assoc` を 1 回）
+      = sigmaZ k * (sigmaY k * sigmaZ k) := mat_mult_associative_tensorPow (sigmaZ k) (sigmaY k) (sigmaZ k)
+                                                        -- `mat_mult_associative`
     _ = sigmaZ k * (-(sigmaZ k * sigmaY k)) := by rw [sigmaY_mul_sigmaZ_site]
                                                         -- 上の `σ_k^pσ_k^q` の鎖（`(p, q) = (y, z)`）
     _ = -(sigmaZ k * (sigmaZ k * sigmaY k)) := mul_neg_matrix_tensorPow _ _
                                                         -- `negation_factors_out_of_right_factor`
-    _ = -((sigmaZ k * sigmaZ k) * sigmaY k) := by rw [← Matrix.mul_assoc (sigmaZ k) (sigmaZ k) (sigmaY k)]
-                                                        -- `mat_mult_associative`（mathlib の `Matrix.mul_assoc` を 1 回）
+    _ = -((sigmaZ k * sigmaZ k) * sigmaY k) := by rw [← mat_mult_associative_tensorPow (sigmaZ k) (sigmaZ k) (sigmaY k)]
+                                                        -- `mat_mult_associative`
     _ = -(1 * sigmaY k) := by rw [sigmaZ_mul_sigmaZ_site]
                                                         -- Step 0 の `σ_m^zσ_m^z = I`（`m = k`）
     _ = -(sigmaY k) := by rw [identity_matrix_mul_tensorPow]
@@ -392,14 +393,14 @@ theorem sigmaX_sigmaX_sigmaX_site (k : Fin M) : (sigmaX k * sigmaX k) * sigmaX k
 /-- 人手 Step 1 の `Eσ_k^yE^{-1}` の鎖の 4 行目以降: `(σ_k^xσ_k^y)σ_k^x = -σ_k^y`。 -/
 theorem sigmaX_sigmaY_sigmaX_site (k : Fin M) : (sigmaX k * sigmaY k) * sigmaX k = -(sigmaY k) :=
   calc (sigmaX k * sigmaY k) * sigmaX k
-      = sigmaX k * (sigmaY k * sigmaX k) := Matrix.mul_assoc (sigmaX k) (sigmaY k) (sigmaX k)
-                                                        -- `mat_mult_associative`（Lean の具体版は無く、mathlib の `Matrix.mul_assoc` を 1 回）
+      = sigmaX k * (sigmaY k * sigmaX k) := mat_mult_associative_tensorPow (sigmaX k) (sigmaY k) (sigmaX k)
+                                                        -- `mat_mult_associative`
     _ = sigmaX k * (-(sigmaX k * sigmaY k)) := by rw [sigmaY_mul_sigmaX_site]
                                                         -- 上の `σ_k^pσ_k^q` の鎖（`(p, q) = (y, x)`）
     _ = -(sigmaX k * (sigmaX k * sigmaY k)) := mul_neg_matrix_tensorPow _ _
                                                         -- `negation_factors_out_of_right_factor`
-    _ = -((sigmaX k * sigmaX k) * sigmaY k) := by rw [← Matrix.mul_assoc (sigmaX k) (sigmaX k) (sigmaY k)]
-                                                        -- `mat_mult_associative`（mathlib の `Matrix.mul_assoc` を 1 回）
+    _ = -((sigmaX k * sigmaX k) * sigmaY k) := by rw [← mat_mult_associative_tensorPow (sigmaX k) (sigmaX k) (sigmaY k)]
+                                                        -- `mat_mult_associative`
     _ = -(1 * sigmaY k) := by rw [sigmaX_mul_sigmaX_site]
                                                         -- Step 0 の `σ_m^xσ_m^x = I`（`m = k`）
     _ = -(sigmaY k) := by rw [identity_matrix_mul_tensorPow]
@@ -408,14 +409,14 @@ theorem sigmaX_sigmaY_sigmaX_site (k : Fin M) : (sigmaX k * sigmaY k) * sigmaX k
 /-- 人手 Step 1 の `Eσ_k^zE^{-1}` の鎖の 4 行目以降: `(σ_k^xσ_k^z)σ_k^x = -σ_k^z`。 -/
 theorem sigmaX_sigmaZ_sigmaX_site (k : Fin M) : (sigmaX k * sigmaZ k) * sigmaX k = -(sigmaZ k) :=
   calc (sigmaX k * sigmaZ k) * sigmaX k
-      = sigmaX k * (sigmaZ k * sigmaX k) := Matrix.mul_assoc (sigmaX k) (sigmaZ k) (sigmaX k)
-                                                        -- `mat_mult_associative`（mathlib の `Matrix.mul_assoc` を 1 回）
+      = sigmaX k * (sigmaZ k * sigmaX k) := mat_mult_associative_tensorPow (sigmaX k) (sigmaZ k) (sigmaX k)
+                                                        -- `mat_mult_associative`
     _ = sigmaX k * (-(sigmaX k * sigmaZ k)) := by rw [sigmaZ_mul_sigmaX_site]
                                                         -- 上の `σ_k^pσ_k^q` の鎖（`(p, q) = (z, x)`）
     _ = -(sigmaX k * (sigmaX k * sigmaZ k)) := mul_neg_matrix_tensorPow _ _
                                                         -- `negation_factors_out_of_right_factor`
-    _ = -((sigmaX k * sigmaX k) * sigmaZ k) := by rw [← Matrix.mul_assoc (sigmaX k) (sigmaX k) (sigmaZ k)]
-                                                        -- `mat_mult_associative`（mathlib の `Matrix.mul_assoc` を 1 回）
+    _ = -((sigmaX k * sigmaX k) * sigmaZ k) := by rw [← mat_mult_associative_tensorPow (sigmaX k) (sigmaX k) (sigmaZ k)]
+                                                        -- `mat_mult_associative`
     _ = -(1 * sigmaZ k) := by rw [sigmaX_mul_sigmaX_site]
                                                         -- Step 0 の `σ_m^xσ_m^x = I`（`m = k`）
     _ = -(sigmaZ k) := by rw [identity_matrix_mul_tensorPow]
@@ -478,12 +479,12 @@ theorem Uflip_conj_eq_Eflip_conj_Fflip_conj (X : TensorPow M) :
     _ = ((Eflip M * Fflip M) * X) * (Fflip M * Eflip M) := rfl
                                                         -- Step 0 の `U^{-1} = FE`
     _ = (Eflip M * (Fflip M * X)) * (Fflip M * Eflip M) := by
-        rw [Matrix.mul_assoc (Eflip M) (Fflip M) X]    -- `mat_mult_associative`（mathlib の `Matrix.mul_assoc` を 1 回）
+        rw [mat_mult_associative_tensorPow (Eflip M) (Fflip M) X]    -- `mat_mult_associative`
     _ = ((Eflip M * (Fflip M * X)) * Fflip M) * Eflip M := by
-        rw [← Matrix.mul_assoc (Eflip M * (Fflip M * X)) (Fflip M) (Eflip M)]
+        rw [← mat_mult_associative_tensorPow (Eflip M * (Fflip M * X)) (Fflip M) (Eflip M)]
                                                         -- `mat_mult_associative`
     _ = (Eflip M * ((Fflip M * X) * Fflip M)) * Eflip M := by
-        rw [Matrix.mul_assoc (Eflip M) (Fflip M * X) (Fflip M)]
+        rw [mat_mult_associative_tensorPow (Eflip M) (Fflip M * X) (Fflip M)]
                                                         -- `mat_mult_associative`
 
 /-- 人手 Step 1 の `Uσ_k^xU^{-1} = -σ_k^x`（`k` の偶奇によらない）。 -/

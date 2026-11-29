@@ -47,6 +47,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimFiniteSumsOverMultiIndices
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsLinear
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -124,8 +125,8 @@ theorem trace_projFactorProd (S T : Finset (CheckIdx M)) :
 `e_j` は `μ_j ∈ T` かどうか（`R_{μ_j}^{(e_j)}` が `NecSuf.projFactor F.nOp T (μ (j - 1))`）である。積は人手の
 `def_finite_product_of_matrices` の左から掛ける積で、`Qproj_eq_finProdLeft` と同じく必要十分版の `NecSuf.finProdLeft`（`R := TensorPow M`）で書いてある
 （具体版 `finiteMatrixProduct` は添字の型を一般にしてあり `ι := Conf M` で使えるので、そちらへ移すことは状態台帳の件 (cl3c3j8n2d3d4c44p19)）。人手の `ψ̌_μ^†` が `F.cre μ`、`ψ̌_{M_col+1-μ}` が
-`F.ann μ`、`ň_μ = ψ̌_μ^†ψ̌_{M_col+1-μ}` が `F.nOp_def` である。`mat_mult_associative` の行は、ほかのファイルと同じく mathlib の
-`Matrix.mul_assoc` で受ける（人手 `mat_mult_associative` の具体版が無い）。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
+`F.ann μ`、`ň_μ = ψ̌_μ^†ψ̌_{M_col+1-μ}` が `F.nOp_def` である。`mat_mult_associative` の行は、
+`Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` で受ける。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
 
 /-- **人手の基底段階**（`k = 0`）: `tr(I) = Σ_{l=1}^{2_ℤ^{M_col}} 1_ℂ = Σ (1_ℝ)_ℂ = (Σ 1_ℝ)_ℂ = (ι(2_ℤ^{M_col})1_ℝ)_ℂ = (ι(2_ℤ^{M_col}))_ℂ
 = (2_ℝ^{M_col})_ℂ = ((2_ℝ)_ℂ)^{M_col} = 2^{M_col} = 2^{M_col-0}`。人手の 9 行と 1 対 1 の `calc` に、添字の個数 `#Conf M = 2_ℤ^{M_col}` の
@@ -215,13 +216,13 @@ theorem trace_mul_nOp_chain (P : TensorPow M) (ν : CheckIdx M) (hP : F.ann ν *
     (P * F.nOp ν).trace = P.trace - (P * F.nOp ν).trace :=
   calc (P * F.nOp ν).trace
       = (P * (F.cre ν * F.ann ν)).trace := by rw [F.nOp_def]     -- `def_check_number_operator`
-    _ = ((P * F.cre ν) * F.ann ν).trace := by rw [Matrix.mul_assoc]
+    _ = ((P * F.cre ν) * F.ann ν).trace := by rw [mat_mult_associative_tensorPow]
                                                                   -- `mat_mult_associative` を右辺から左辺へ
     _ = (F.ann ν * (P * F.cre ν)).trace := tensorPow_trace_cyclic _ _ -- `trace_basic_properties` (2)
-    _ = ((F.ann ν * P) * F.cre ν).trace := by rw [Matrix.mul_assoc]
+    _ = ((F.ann ν * P) * F.cre ν).trace := by rw [mat_mult_associative_tensorPow]
                                                                   -- `mat_mult_associative` を右辺から左辺へ
     _ = ((P * F.ann ν) * F.cre ν).trace := by rw [hP]             -- 準備 2
-    _ = (P * (F.ann ν * F.cre ν)).trace := by rw [Matrix.mul_assoc]
+    _ = (P * (F.ann ν * F.cre ν)).trace := by rw [mat_mult_associative_tensorPow]
                                                                   -- `mat_mult_associative`
     _ = (P * (1 - F.nOp ν)).trace := by rw [F.ann_mul_cre]        -- `check_number_operator_idempotent` (2)（`μ → μ_k`）
     _ = P.trace - (P * F.nOp ν).trace := F.trace_mul_one_sub_nOp_prep3 P ν
