@@ -549,7 +549,8 @@ theorem partialExpSum_tendsto (g : CheckIdx M → ℝ) :
   simp only [Function.comp_apply, partialExpSum, one_div]
 
 /-- **原文 `scalar_exp_is_limit_of_partial_sums`**（`eigenvalues_of_check_Vprime` Step 3 の極限の鎖の 6 行目が引く）
-（係数の集合 `K → ℂ`、`x → ǧ(ε)_ℂ`）: `Σ_{k=0}^{K} z^k/k! → exp(z)`。人手のこの主張の Lean の具体版はまだ無く、
+（係数の集合 `K → ℂ`、`x → ǧ(ε)_ℂ`）: `Σ_{k=0}^{K} z^k/k! → exp(z)`。本文のこの主張の欄 `lean` が指す具体版で、
+`exp_of_diagonal_matrix` の具体版（`ClaimExpOfDiagonalMatrix.lean`）も引く。人手の証明の段の Lean は無く、
 mathlib の `NormedSpace.expSeries_div_hasSum_exp`（`Complex.exp_eq_exp_ℂ` で `Complex.exp` へ読み替える）で閉じる。
 添字は `partialExpSum_tendsto` と同じく `K ↦ K + 1` で送る。 -/
 theorem complex_exp_partial_sum_tendsto (z : ℂ) :

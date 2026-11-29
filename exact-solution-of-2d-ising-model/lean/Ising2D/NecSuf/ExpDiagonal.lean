@@ -2,7 +2,7 @@
 # 必要十分版: 対角行列の指数関数
 
 対応する人手証明のラベル: **`exp_of_diagonal_matrix`**
-（具体版は `Ising2D/MathematicalTools/MatrixExponentialAndCommutators/ClaimExpOfDiagonalMatrix.lean`）
+（具体版は `Ising2D/MathematicalTools/MatrixExponentialAndCommutators/ClaimExpOfDiagonalMatrix.lean`。その段の一つを本ファイルの特殊化として述べる導出は同じフォルダの `ClaimExpOfDiagonalMatrixFromNecSuf.lean`）
 
 ## この主張に本質的に効いている構造は何か
 

@@ -2460,10 +2460,6 @@ Ising2D.exp_neg_two_Kstar_eq_tanh	Real.tanh
 Ising2D.exp_openChainEnergy_eq_prod_bondSpin	Finset.prod@Fin,Real@Real.instCommMonoid
 Ising2D.exp_openChainEnergy_eq_prod_bondSpin	Real.exp
 Ising2D.exp_openChainEnergy_eq_prod_bondSpin	Subtype.val
-Ising2D.exp_pi_apply	Complex.exp
-Ising2D.exp_pi_apply	DecidableEq
-Ising2D.exp_pi_apply	Fintype
-Ising2D.exp_pi_apply	NormedSpace.exp@→[?,Complex]@Pi.ring,Pi.topologicalSpace,Pi.instIsTopologicalRing
 Ising2D.exp_real_smul_pauliX	DFunLike.coe@Equiv,→[Fin,→[Fin,Complex]],fun@EquivLike.toFunLike
 Ising2D.exp_real_smul_pauliX	Equiv
 Ising2D.exp_real_smul_pauliX	Matrix.of

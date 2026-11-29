@@ -125,15 +125,17 @@
 
 ### mathlib について調べた結果（一次情報）
 
-* `Matrix.exp_diagonal`（`Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean:84`）が存在するので、
-  対角行列の指数関数は自前の級数計算を要しない。
+* `Matrix.exp_diagonal`（`Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean:84`）が存在する。具体版は人手どおりに
+  級数の部分和から計算し、これを使うのは導出 `matrixExp_diagonal_of_necSuf`（`ClaimExpOfDiagonalMatrixFromNecSuf.lean`）だけである。
 * 一方 `NormedSpace.map_exp`（`Mathlib/Analysis/Normed/Algebra/Exponential.lean:578`）は
-  **始域・終域の両方に `NormedRing` を要求する**（同ファイル 504 行目の `variable`）。
-  `Matrix ι ι ℂ` の `NormedRing` は `Matrix.Norms.Operator` スコープにしか無く、
-  そのノルム由来の位相は行列の既定の位相と定義的に一致しないため、
-  「`diagonal` が連続な環準同型だから `exp` と可換」という筋は**そのままでは通らない**
-  （`Application type mismatch: … PseudoMetricSpace.toUniformSpace.toTopologicalSpace …`）。
-  この事情は `Ising2D/MathematicalTools/MatrixExponentialAndCommutators/ClaimExpOfDiagonalMatrix.lean` のコメントに記録した。
+  **始域・終域の両方に `NormedRing` を要求する**（同ファイル 504 行目の `variable`）が、
+  `Matrix ι ι ℂ` にノルム（Frobenius ノルム `Matrix.frobeniusNormedRing` など）を入れれば `Matrix.diagonalRingHom` にそのまま当たる。
+  必要十分版 `NecSuf.map_exp_of_continuous` は終域に `NormedAlgebra ℚ` を仮定し（mathlib の `map_exp` は `Algebra ℚ` だけ）、
+  終域 `Matrix ι ι ℂ` にはそのインスタンスが無いので、
+  導出は `diagonal` と `exp` の可換性を `Matrix.exp_diagonal` で受ける。この事情は導出のファイル `Ising2D/MathematicalTools/MatrixExponentialAndCommutators/ClaimExpOfDiagonalMatrixFromNecSuf.lean` の冒頭に記録した。
+  具体版 `matrixExp_diagonal_apply`（同じフォルダの `ClaimExpOfDiagonalMatrix.lean`）は
+  `Matrix.exp_diagonal` も必要十分版も使わず、人手の中間目標（対角行列の積・冪・部分和の成分・極限）を証明の中で順にたどる。
+  部分和の極限は Frobenius ノルムを入れた `NormedSpace.exp_series_hasSum_exp'` で得る（このノルムの位相は既定の位相と一致する）。
   なお `second_transfer_matrix_pauli_form` の「1 因子の `exp` をサイト演算子の `exp` にする」段
   （`Ising2D.exp_smul_sigmaX`）は、`Matrix.Norms.Operator` を証明の中だけで有効にし、
   級数 `NormedSpace.exp_series_hasSum_exp'` を連続線型写像で移して極限の一意性で閉じている

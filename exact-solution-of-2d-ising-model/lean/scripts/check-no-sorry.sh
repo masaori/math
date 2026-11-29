@@ -658,7 +658,8 @@ targets=(
   Ising2D.sigmaZ_mul_sigmaZ_apply_configBasisIso_self
   # --- 数学的道具立て「行列指数関数と交換子計算」（MathematicalTools/MatrixExponentialAndCommutators/。必要十分版は NecSuf/ExpDiagonal.lean・NecSuf/PositivityOfAdditiveToMultiplicativeMap.lean・NecSuf/ExpNegMulExp.lean・NecSuf/PowerExponentLaw.lean）---
   Ising2D.NecSuf.map_exp_of_continuous
-  Ising2D.exp_pi_apply
+  Ising2D.exp_pi_apply_of_necSuf
+  Ising2D.matrixExp_diagonal_of_necSuf
   Ising2D.matrixExp_diagonal
   Ising2D.matrixExp_diagonal_apply
   Ising2D.matExp_diagonal
