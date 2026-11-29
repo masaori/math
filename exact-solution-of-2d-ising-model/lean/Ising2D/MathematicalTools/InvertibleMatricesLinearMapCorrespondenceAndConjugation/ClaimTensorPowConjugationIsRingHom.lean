@@ -19,11 +19,12 @@
   主張の両辺は `T_B` を定義どおりに開いた形で書く。乗法性の鎖の 1・8・9 行目と単位性の鎖の 1 行目（どれも「`T_B` の定義」の行）は、
   この書き方で主張の式に入っている。
 * 乗法性の鎖の 2〜7 行目 ↔ `conj_mul_tensorPow` の `calc` の 6 段。単位性の鎖の 2・3 行目 ↔ `conj_one_tensorPow` の 2 段。
-* `mat_mult_associative` は Lean の具体版が無く、mathlib の `Matrix.mul_assoc` を 1 段に 1 回使う（`ClaimConjugationIsRingHom.lean` と同じ）。
+* `mat_mult_associative` は `TensorPow M` での具体版 `mat_mult_associative_tensorPow`（`ClaimTensorPowMatMultAssociative.lean`）を 1 段に 1 回引く。
   `identity_matrix_is_left_unit_of_mat_mult`・`..._right_unit_...` は `Mat(2^M, ℂ)` の具体版
   `identity_matrix_mul_tensorPow`・`mul_identity_matrix_tensorPow`（`ClaimIdentityAndScalarMultipleInTensorPowProduct.lean`）。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D.Conjugation
 
@@ -32,14 +33,14 @@ namespace Ising2D.Conjugation
 theorem conj_mul_tensorPow {M : ℕ} (B Binv : TensorPow M) (hinv : Binv * B = 1) (A C : TensorPow M) :
     B * (A * C) * Binv = (B * A * Binv) * (B * C * Binv) :=
   calc B * (A * C) * Binv
-      = ((B * A) * C) * Binv := by rw [Matrix.mul_assoc B A C]                -- `mat_mult_associative`
+      = ((B * A) * C) * Binv := by rw [mat_mult_associative_tensorPow B A C]                -- `mat_mult_associative`
     _ = ((B * A) * ((1 : TensorPow M) * C)) * Binv := by
         rw [identity_matrix_mul_tensorPow C]                                  -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = ((B * A) * ((Binv * B) * C)) * Binv := by rw [hinv]                   -- `B^{-1}B = I`
-    _ = ((B * A) * (Binv * (B * C))) * Binv := by rw [Matrix.mul_assoc Binv B C]  -- `mat_mult_associative`
+    _ = ((B * A) * (Binv * (B * C))) * Binv := by rw [mat_mult_associative_tensorPow Binv B C]  -- `mat_mult_associative`
     _ = (((B * A) * Binv) * (B * C)) * Binv := by
-        rw [← Matrix.mul_assoc (B * A) Binv (B * C)]                          -- `mat_mult_associative`
-    _ = ((B * A) * Binv) * ((B * C) * Binv) := Matrix.mul_assoc _ _ _         -- `mat_mult_associative`
+        rw [← mat_mult_associative_tensorPow (B * A) Binv (B * C)]                          -- `mat_mult_associative`
+    _ = ((B * A) * Binv) * ((B * C) * Binv) := mat_mult_associative_tensorPow _ _ _         -- `mat_mult_associative`
 
 /-- **`conjugation_is_ring_homomorphism` の単位性**（`Mat(2^M, ℂ)`）: `T_B(I) = I`
 （`T_B(I) = (BI)B^{-1}` を開いた形。`Binv` は `B^{-1}` で、鎖が使う `BB^{-1} = I` を仮定 `hinv` で受ける）。 -/

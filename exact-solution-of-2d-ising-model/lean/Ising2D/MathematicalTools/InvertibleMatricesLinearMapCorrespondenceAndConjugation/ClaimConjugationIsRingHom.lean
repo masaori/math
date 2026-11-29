@@ -28,7 +28,7 @@
   人手の `(GH)^{-1} = H^{-1}G^{-1}` の 5 行の鎖 ↔ `units_mul_inv_rev_matrix` の 5 段（値が `GH` のどの単元 `U` についても述べる）。
 * 合成則の鎖の 8 行 ↔ `conj_comp_matrix` の 8 段（`T_{GH}` は値が `GH` の単元 `U` の `T U`）。
   2 本の鎖から組んだ単元で述べたものが `conj_comp_matrix_of_chains`。
-* `mat_mult_associative` は Lean の具体版が無く、mathlib の `Matrix.mul_assoc` を 1 段に 1 回使う。
+* `mat_mult_associative` は具体版 `mat_mult_associative`（`ClaimMatMultAssociative.lean`）を 1 段に 1 回引く。
   `identity_matrix_is_left_unit_of_mat_mult`・`..._right_unit_...` は `identity_matrix_mul`・`mul_identity_matrix`。
   `B^{-1}B = I`・`BB^{-1} = I` は単元の `Units.inv_mul`・`Units.mul_inv`。
 * 人手の `n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、どの主張もそのまま成り立つ）。
@@ -44,6 +44,7 @@
   加法性まで込めた「環準同型」であることを既存結果に接続する。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Mathlib.Algebra.Ring.Action.ConjAct
 import Mathlib.Data.Complex.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
@@ -171,7 +172,7 @@ theorem conj_mul_matrix (B : (Matrix (Fin n) (Fin n) ℂ)ˣ) (A C : Matrix (Fin 
       = ((B : Matrix (Fin n) (Fin n) ℂ) * (A * C)) * ((B⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ) :=
         rfl                                                                   -- `mat_conj` の `T_B` の定義
     _ = (((B : Matrix (Fin n) (Fin n) ℂ) * A) * C) * ((B⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ) := by
-        rw [Matrix.mul_assoc (B : Matrix (Fin n) (Fin n) ℂ) A C]             -- `mat_mult_associative`
+        rw [mat_mult_associative (B : Matrix (Fin n) (Fin n) ℂ) A C]             -- `mat_mult_associative`
     _ = (((B : Matrix (Fin n) (Fin n) ℂ) * A) * ((1 : Matrix (Fin n) (Fin n) ℂ) * C))
           * ((B⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ) := by
         rw [identity_matrix_mul C]                                            -- `identity_matrix_is_left_unit_of_mat_mult`
@@ -182,17 +183,17 @@ theorem conj_mul_matrix (B : (Matrix (Fin n) (Fin n) ℂ)ˣ) (A C : Matrix (Fin 
     _ = (((B : Matrix (Fin n) (Fin n) ℂ) * A)
           * (((B⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ) * ((B : Matrix (Fin n) (Fin n) ℂ) * C)))
           * ((B⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ) := by
-        rw [Matrix.mul_assoc ((B⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)
+        rw [mat_mult_associative ((B⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)
           (B : Matrix (Fin n) (Fin n) ℂ) C]                                   -- `mat_mult_associative`
     _ = ((((B : Matrix (Fin n) (Fin n) ℂ) * A) * ((B⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ))
           * ((B : Matrix (Fin n) (Fin n) ℂ) * C))
           * ((B⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ) := by
-        rw [← Matrix.mul_assoc ((B : Matrix (Fin n) (Fin n) ℂ) * A)
+        rw [← mat_mult_associative ((B : Matrix (Fin n) (Fin n) ℂ) * A)
           ((B⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)
           ((B : Matrix (Fin n) (Fin n) ℂ) * C)]                               -- `mat_mult_associative`
     _ = (((B : Matrix (Fin n) (Fin n) ℂ) * A) * ((B⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ))
           * (((B : Matrix (Fin n) (Fin n) ℂ) * C) * ((B⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)) :=
-        Matrix.mul_assoc _ _ _                                                -- `mat_mult_associative`
+        mat_mult_associative _ _ _                                                -- `mat_mult_associative`
     _ = T B A * (((B : Matrix (Fin n) (Fin n) ℂ) * C) * ((B⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)) :=
         rfl                                                                   -- `mat_conj` の `T_B` の定義
     _ = T B A * T B C := rfl                                                  -- `mat_conj` の `T_B` の定義
@@ -218,11 +219,11 @@ theorem mul_mul_inv_rev_matrix (G H : (Matrix (Fin n) (Fin n) ℂ)ˣ) :
       = (G : Matrix (Fin n) (Fin n) ℂ) * ((H : Matrix (Fin n) (Fin n) ℂ)
           * (((H⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)
             * ((G⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ))) :=
-        Matrix.mul_assoc _ _ _                                                -- `mat_mult_associative`
+        mat_mult_associative _ _ _                                                -- `mat_mult_associative`
     _ = (G : Matrix (Fin n) (Fin n) ℂ) * (((H : Matrix (Fin n) (Fin n) ℂ)
           * ((H⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ))
             * ((G⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)) := by
-        rw [Matrix.mul_assoc (H : Matrix (Fin n) (Fin n) ℂ)]                  -- `mat_mult_associative`
+        rw [mat_mult_associative (H : Matrix (Fin n) (Fin n) ℂ)]                  -- `mat_mult_associative`
     _ = (G : Matrix (Fin n) (Fin n) ℂ)
           * ((1 : Matrix (Fin n) (Fin n) ℂ) * ((G⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)) := by
         rw [H.mul_inv]                                                        -- `HH^{-1} = I`
@@ -241,11 +242,11 @@ theorem inv_rev_mul_mul_matrix (G H : (Matrix (Fin n) (Fin n) ℂ)ˣ) :
       = ((H⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)
           * (((G⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)
             * ((G : Matrix (Fin n) (Fin n) ℂ) * (H : Matrix (Fin n) (Fin n) ℂ))) :=
-        Matrix.mul_assoc _ _ _                                                -- `mat_mult_associative`
+        mat_mult_associative _ _ _                                                -- `mat_mult_associative`
     _ = ((H⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)
           * ((((G⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ) * (G : Matrix (Fin n) (Fin n) ℂ))
             * (H : Matrix (Fin n) (Fin n) ℂ)) := by
-        rw [Matrix.mul_assoc ((G⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)]
+        rw [mat_mult_associative ((G⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)]
                                                                               -- `mat_mult_associative`
     _ = ((H⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)
           * ((1 : Matrix (Fin n) (Fin n) ℂ) * (H : Matrix (Fin n) (Fin n) ℂ)) := by
@@ -287,7 +288,7 @@ theorem units_mul_inv_rev_matrix (G H U : (Matrix (Fin n) (Fin n) ℂ)ˣ)
           * ((G : Matrix (Fin n) (Fin n) ℂ) * (H : Matrix (Fin n) (Fin n) ℂ)))
             * (((H⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)
               * ((G⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)) :=
-        (Matrix.mul_assoc _ _ _).symm                                         -- `mat_mult_associative`
+        (mat_mult_associative _ _ _).symm                                         -- `mat_mult_associative`
     _ = (1 : Matrix (Fin n) (Fin n) ℂ)
             * (((H⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)
               * ((G⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)) := by
@@ -313,17 +314,17 @@ theorem conj_comp_matrix (G H U : (Matrix (Fin n) (Fin n) ℂ)ˣ)
     _ = (((G : Matrix (Fin n) (Fin n) ℂ) * ((H : Matrix (Fin n) (Fin n) ℂ) * X))
           * ((H⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ))
           * ((G⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ) := by
-        rw [← Matrix.mul_assoc (G : Matrix (Fin n) (Fin n) ℂ) ((H : Matrix (Fin n) (Fin n) ℂ) * X)]
+        rw [← mat_mult_associative (G : Matrix (Fin n) (Fin n) ℂ) ((H : Matrix (Fin n) (Fin n) ℂ) * X)]
                                                                               -- `mat_mult_associative`
     _ = ((((G : Matrix (Fin n) (Fin n) ℂ) * (H : Matrix (Fin n) (Fin n) ℂ)) * X)
           * ((H⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ))
           * ((G⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ) := by
-        rw [← Matrix.mul_assoc (G : Matrix (Fin n) (Fin n) ℂ) (H : Matrix (Fin n) (Fin n) ℂ) X]
+        rw [← mat_mult_associative (G : Matrix (Fin n) (Fin n) ℂ) (H : Matrix (Fin n) (Fin n) ℂ) X]
                                                                               -- `mat_mult_associative`
     _ = (((G : Matrix (Fin n) (Fin n) ℂ) * (H : Matrix (Fin n) (Fin n) ℂ)) * X)
           * (((H⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)
             * ((G⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)) :=
-        Matrix.mul_assoc _ _ _                                                -- `mat_mult_associative`
+        mat_mult_associative _ _ _                                                -- `mat_mult_associative`
     _ = (((G : Matrix (Fin n) (Fin n) ℂ) * (H : Matrix (Fin n) (Fin n) ℂ)) * X)
           * ((U⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ) := by
         rw [units_mul_inv_rev_matrix G H U hU]                               -- `(GH)^{-1} = H^{-1}G^{-1}`

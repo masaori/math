@@ -27,6 +27,7 @@ import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Data.Nat.Find
 import Mathlib.Data.Complex.Basic
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWords
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 
 namespace Ising2D
 
@@ -530,7 +531,7 @@ theorem matrix_of_basis_columns_has_inverse {n : ℕ} (v : Fin n → Matrix (Fin
     ext j l
     let y : Matrix (Fin n) (Fin 1) ℂ := (C * P) * e l - e l
     have hPy : P * y = 0 := by
-      simp only [y, Matrix.mul_sub, ← Matrix.mul_assoc, hPC, Matrix.one_mul, sub_self]
+      simp only [y, Matrix.mul_sub, ← mat_mult_associative, hPC, Matrix.one_mul, sub_self]
         -- `mat_mult_vector_difference`・`mat_mult_associative`・Step 1・`identity_matrix_is_left_unit_of_mat_mult`・`matrix_difference_zero_iff_equal`
     have hy : ∀ t, y t 0 = 0 := hv.2 _ (by rw [← hL]; exact hPy)   -- (L) と線型独立性
     have hcol : ((C * P) * e l) j 0 = (C * P) j l := by        -- `finite_sum_with_single_nonzero_term`
