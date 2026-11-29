@@ -49,7 +49,7 @@
 
 | Lean の名前 | 内容 | 対応する人手証明のラベル |
 | --- | --- | --- |
-| `trace_eq_sum_diag` | `tr(A) = ∑_k A_{kk}`（mathlib `Matrix.trace` と一致） | `def_trace` |
+| `trace_eq_sum_diag`（添字 `Fin n`） | `tr(A) = ∑_{k=1}^{n} A_{kk}`（mathlib `Matrix.trace` と一致） | `def_trace` |
 | `tensorPow_trace_eq_def_trace` / `tensorPow_trace_apply`（`MathematicalTools/KroneckerProductAndMultiFactorBasis/DefinitionMatrixOperationsOverMultiIndices.lean`） | `TensorPow M` のトレースを `ν^{-1}` で番号へ移すと `Σ_{k=1}^{n} A_{kk}`、`𝓘_M` の添字の形は `Σ_{I∈𝓘_M} A_{II}` | `def_trace` |
 | `trace_linear` / `trace_cyclic`（`DefinitionTrace.lean`） | 線型性・巡回性 | `trace_basic_properties` (1)(2) |
 | `trace_identity_eq_sum_one`（`DefinitionTrace.lean`。添字 `Fin n`。人手の 3 行と 1 対 1） | `tr(I_n) = Σ_{k=1}^{n} 1_ℂ` | `trace_basic_properties` (3) |

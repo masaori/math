@@ -43,13 +43,14 @@ namespace Ising2D
 
 open Matrix
 
+/-- **原文 `def_trace` の形式化**（`Mat(n, ℂ)`。本文の添字 `1,…,n` を Lean の `Fin n` で受ける）: `tr(A) = Σ_{k=1}^{n} A_{kk}`。
+mathlib の `Matrix.trace` の定義そのもの。`Mat(2^M, ℂ)`（Lean の `TensorPow M`）の場合は
+`DefinitionMatrixOperationsOverMultiIndices.lean` の `tensorPow_trace_eq_def_trace` が、`ν^{-1}` で番号へ移した形で述べる。 -/
+theorem trace_eq_sum_diag {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) : A.trace = ∑ k, A k k := rfl
+
 section TraceBasic
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
-
-/-- **原文 `def_trace` の形式化**: `tr(A) = ∑_{k} A_{kk}`。
-mathlib の `Matrix.trace` の定義そのもの。 -/
-theorem trace_eq_sum_diag (A : Matrix n n ℂ) : A.trace = ∑ k, A k k := rfl
 
 /-- **原文 `trace_basic_properties` (1)**（線型性）。 -/
 theorem trace_linear (α β : ℂ) (A B : Matrix n n ℂ) :

@@ -5011,12 +5011,6 @@ Ising2D.trace_epsilon_VPlusOfTransfer_eq_spin_sums	Real.sinh
 Ising2D.trace_epsilon_VPlusOfTransfer_eq_spin_sums	Subtype.val
 Ising2D.trace_eq_sum_configBasisIso	DFunLike.coe@Equiv,Ising2D.SpinConf,fun@EquivLike.toFunLike
 Ising2D.trace_eq_sum_configBasisIso	Equiv
-Ising2D.trace_eq_sum_diag	DecidableEq
-Ising2D.trace_eq_sum_diag	Finset.sum@?,Complex@Complex.instAddCommMonoid
-Ising2D.trace_eq_sum_diag	Finset.univ@?@?
-Ising2D.trace_eq_sum_diag	Fintype
-Ising2D.trace_eq_sum_diag	Matrix.trace@?,Complex@?,Complex.instAddCommMonoid
-Ising2D.trace_eq_sum_diag	Matrix@?,?,Complex
 Ising2D.trace_linear	DecidableEq
 Ising2D.trace_linear	Fintype
 Ising2D.trace_linear	HAdd.hAdd@Matrix[?,?,Complex],Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.add

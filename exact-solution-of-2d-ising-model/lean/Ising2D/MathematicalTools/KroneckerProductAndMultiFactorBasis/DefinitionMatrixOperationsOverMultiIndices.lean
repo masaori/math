@@ -43,7 +43,7 @@ Lean の `TensorPow M = Matrix (Conf M) (Conf M) ℂ` は添字型が `𝓘_M`�
 行列と数ベクトルの積（`mat_mult` の `p = 1` の場合。数ベクトルは `def_complex_number_vectors` の `ℂ^n := Mat(n,1,ℂ)` の元）も同じく、
 Lean の `A *ᵥ f`（`f : Conf M → ℂ` は `ℂ^{2^M}` の数ベクトルを、第 `k` 成分 `a_k` を `f (ν^{-1}(k))` として持つ）の成分を `ν^{-1}` で番号へ移して書き
 （`tensorPow_mulVec_apply_eq_mat_mult`）、`𝓘_M` の上の和の形 `tensorPow_mulVec_apply` をそこから導く。
-トレース（`def_trace`、`tr(A) := Σ_{k=1}^{n} A_{kk}`）も同じく、Lean の `A.trace`（`def_trace` の具体版 `trace_eq_sum_diag` で対角成分の
+トレース（`def_trace`、`tr(A) := Σ_{k=1}^{n} A_{kk}`）も同じく、Lean の `A.trace`（mathlib の定義を開くと対角成分の
 `𝓘_M` の上の和）を `ν^{-1}` で番号へ移して書き（`tensorPow_trace_eq_def_trace`）、`𝓘_M` の上の和の形 `tensorPow_trace_apply` をそこから導く。
 符号反転（`def_matrix_negation`）と差（`def_matrix_difference`）もスカラー倍と同じく成分の式が各成分だけで閉じるので、`Conf M` の添字で
 一本ずつ書く（`matrix_conf_neg_apply`・`matrix_conf_sub_apply` を本体とし、`tensorPow_neg_apply`・`tensorPow_sub_apply` をそこから導く）。
@@ -364,7 +364,7 @@ theorem tensorPow_mulVec_apply {M : ℕ} (A : TensorPow M) (f : Conf M → ℂ) 
                                                             -- `def_finite_sum_of_complex_numbers_over_multi_indices`
 
 /-- **`def_trace`**: Lean の `TensorPow M` のトレースを `ν^{-1}` で番号へ移すと、本文の `tr(A) := Σ_{k=1}^{n} A_{kk}`（`n = 2^M`）の
-右辺に等しい（Lean だけの段の補題。冒頭の説明を見よ）。`def_trace` の具体版 `trace_eq_sum_diag` が開く対角成分の和は `𝓘_M`（Lean の `Conf M`）の
+右辺に等しい（Lean だけの段の補題。冒頭の説明を見よ）。mathlib の `Matrix.trace` の定義を開いた対角成分の和は `𝓘_M`（Lean の `Conf M`）の
 上の和で、それを番号の上の和へ移すのは `def_finite_sum_of_complex_numbers_over_multi_indices`（`finset_sum_conf_complex_eq_finite_sum_over_multi_indices`）である。 -/
 theorem tensorPow_trace_eq_def_trace (M : ℕ) :
     ∀ (n : ℕ), (∀ I : Conf M, ∃ k : Fin n, kroneckerNumbering I = finIndexToZZ n k) →
@@ -372,7 +372,7 @@ theorem tensorPow_trace_eq_def_trace (M : ℕ) :
         ∀ (A : TensorPow M), A.trace = ∑ k : Fin n, A (σ k) (σ k) := by
   intro n hord σ hσ A
   calc A.trace
-      = ∑ K : Conf M, A K K := trace_eq_sum_diag A          -- `def_trace`
+      = ∑ K : Conf M, A K K := rfl                          -- mathlib の `Matrix.trace` の定義を開く（Lean だけの段）
     _ = ∑ k : Fin n, A (σ k) (σ k) :=
         finset_sum_conf_complex_eq_finite_sum_over_multi_indices M n hord σ hσ _
                                                             -- `def_finite_sum_of_complex_numbers_over_multi_indices`
