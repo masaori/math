@@ -104,13 +104,9 @@ theorem ext {f g : DualSpace S} (h : ∀ x : V, f.1 x = g.1 x) : f = g :=
 
 end DualSpace
 
-/-- 本文 `claim_dual_space_is_complex_vector_space`：組 (V^*, +_{V^*}, ·_{V^*}, 0_{V^*}) は ℂ-線型空間である。
-八つの条件を、各点 x での値の等式で確かめる。加法の逆元は f' := (-1_ℂ) ·_{V^*} f。 -/
-def dualSpaceVectorSpace (S : ComplexVectorSpace V) : ComplexVectorSpace (DualSpace S) where
-  add := DualSpace.add S
-  smul := DualSpace.smul S
-  zero := DualSpace.zero S
-  add_assoc f g h := DualSpace.ext fun x => calc
+/-- 本文 `claim_dual_space_is_complex_vector_space` の加法の結合法則。 -/
+theorem dualSpaceVectorSpace_add_assoc (S : ComplexVectorSpace V) (f : DualSpace S) (g : DualSpace S) (h : DualSpace S) :
+    (DualSpace.add S) ((DualSpace.add S) f g) h = (DualSpace.add S) f ((DualSpace.add S) g h) := DualSpace.ext fun x => calc
     (DualSpace.add S (DualSpace.add S f g) h).1 x
         = pointwiseSum (DualSpace.add S f g).1 h.1 x := rfl
     _ = (DualSpace.add S f g).1 x + h.1 x := rfl
@@ -121,19 +117,28 @@ def dualSpaceVectorSpace (S : ComplexVectorSpace V) : ComplexVectorSpace (DualSp
     _ = f.1 x + (DualSpace.add S g h).1 x := rfl
     _ = pointwiseSum f.1 (DualSpace.add S g h).1 x := rfl
     _ = (DualSpace.add S f (DualSpace.add S g h)).1 x := rfl
-  add_comm f g := DualSpace.ext fun x => calc
+
+/-- 本文 `claim_dual_space_is_complex_vector_space` の加法の交換法則。 -/
+theorem dualSpaceVectorSpace_add_comm (S : ComplexVectorSpace V) (f : DualSpace S) (g : DualSpace S) :
+    (DualSpace.add S) f g = (DualSpace.add S) g f := DualSpace.ext fun x => calc
     (DualSpace.add S f g).1 x = pointwiseSum f.1 g.1 x := rfl
     _ = f.1 x + g.1 x := rfl
     _ = g.1 x + f.1 x := by rw [_root_.add_comm (f.1 x) (g.1 x)]
     _ = pointwiseSum g.1 f.1 x := rfl
     _ = (DualSpace.add S g f).1 x := rfl
-  add_zero f := DualSpace.ext fun x => calc
+
+/-- 本文 `claim_dual_space_is_complex_vector_space` の加法の単位元。 -/
+theorem dualSpaceVectorSpace_add_zero (S : ComplexVectorSpace V) (f : DualSpace S) :
+    (DualSpace.add S) f (DualSpace.zero S) = f := DualSpace.ext fun x => calc
     (DualSpace.add S f (DualSpace.zero S)).1 x = pointwiseSum f.1 (DualSpace.zero S).1 x := rfl
     _ = f.1 x + (DualSpace.zero S).1 x := rfl
     _ = f.1 x + zeroMap x := rfl
     _ = f.1 x + 0 := rfl
     _ = f.1 x := by rw [_root_.add_zero (f.1 x)]
-  exists_add_inverse f := ⟨DualSpace.smul S (-1) f, DualSpace.ext fun x => calc
+
+/-- 本文 `claim_dual_space_is_complex_vector_space` の加法の逆元。 -/
+theorem dualSpaceVectorSpace_exists_add_inverse (S : ComplexVectorSpace V) (f : DualSpace S) :
+    ∃ x' : DualSpace S, (DualSpace.add S) f x' = (DualSpace.zero S) := ⟨DualSpace.smul S (-1) f, DualSpace.ext fun x => calc
     (DualSpace.add S f (DualSpace.smul S (-1) f)).1 x
         = pointwiseSum f.1 (DualSpace.smul S (-1) f).1 x := rfl
     _ = f.1 x + (DualSpace.smul S (-1) f).1 x := rfl
@@ -145,7 +150,10 @@ def dualSpaceVectorSpace (S : ComplexVectorSpace V) : ComplexVectorSpace (DualSp
     _ = 0 := by rw [zero_mul (f.1 x)]
     _ = zeroMap x := rfl
     _ = (DualSpace.zero S).1 x := rfl⟩
-  smul_assoc l μ f := DualSpace.ext fun x => calc
+
+/-- 本文 `claim_dual_space_is_complex_vector_space` のスカラー倍の結合法則。 -/
+theorem dualSpaceVectorSpace_smul_assoc (S : ComplexVectorSpace V) (l : ℂ) (μ : ℂ) (f : DualSpace S) :
+    (DualSpace.smul S) (l * μ) f = (DualSpace.smul S) l ((DualSpace.smul S) μ f) := DualSpace.ext fun x => calc
     (DualSpace.smul S (l * μ) f).1 x = pointwiseScalarMultiple (l * μ) f.1 x := rfl
     _ = (l * μ) * f.1 x := rfl
     _ = l * (μ * f.1 x) := by rw [mul_assoc l μ (f.1 x)]
@@ -153,11 +161,17 @@ def dualSpaceVectorSpace (S : ComplexVectorSpace V) : ComplexVectorSpace (DualSp
     _ = l * (DualSpace.smul S μ f).1 x := rfl
     _ = pointwiseScalarMultiple l (DualSpace.smul S μ f).1 x := rfl
     _ = (DualSpace.smul S l (DualSpace.smul S μ f)).1 x := rfl
-  one_smul f := DualSpace.ext fun x => calc
+
+/-- 本文 `claim_dual_space_is_complex_vector_space` のスカラー倍の単位元。 -/
+theorem dualSpaceVectorSpace_one_smul (S : ComplexVectorSpace V) (f : DualSpace S) :
+    (DualSpace.smul S) 1 f = f := DualSpace.ext fun x => calc
     (DualSpace.smul S 1 f).1 x = pointwiseScalarMultiple 1 f.1 x := rfl
     _ = 1 * f.1 x := rfl
     _ = f.1 x := by rw [one_mul (f.1 x)]
-  smul_add l f g := DualSpace.ext fun x => calc
+
+/-- 本文 `claim_dual_space_is_complex_vector_space` のベクトルの加法についての分配法則。 -/
+theorem dualSpaceVectorSpace_smul_add (S : ComplexVectorSpace V) (l : ℂ) (f : DualSpace S) (g : DualSpace S) :
+    (DualSpace.smul S) l ((DualSpace.add S) f g) = (DualSpace.add S) ((DualSpace.smul S) l f) ((DualSpace.smul S) l g) := DualSpace.ext fun x => calc
     (DualSpace.smul S l (DualSpace.add S f g)).1 x
         = pointwiseScalarMultiple l (DualSpace.add S f g).1 x := rfl
     _ = l * (DualSpace.add S f g).1 x := rfl
@@ -168,7 +182,10 @@ def dualSpaceVectorSpace (S : ComplexVectorSpace V) : ComplexVectorSpace (DualSp
     _ = (DualSpace.smul S l f).1 x + (DualSpace.smul S l g).1 x := rfl
     _ = pointwiseSum (DualSpace.smul S l f).1 (DualSpace.smul S l g).1 x := rfl
     _ = (DualSpace.add S (DualSpace.smul S l f) (DualSpace.smul S l g)).1 x := rfl
-  add_smul l μ f := DualSpace.ext fun x => calc
+
+/-- 本文 `claim_dual_space_is_complex_vector_space` のスカラーの加法についての分配法則。 -/
+theorem dualSpaceVectorSpace_add_smul (S : ComplexVectorSpace V) (l : ℂ) (μ : ℂ) (f : DualSpace S) :
+    (DualSpace.smul S) (l + μ) f = (DualSpace.add S) ((DualSpace.smul S) l f) ((DualSpace.smul S) μ f) := DualSpace.ext fun x => calc
     (DualSpace.smul S (l + μ) f).1 x = pointwiseScalarMultiple (l + μ) f.1 x := rfl
     _ = (l + μ) * f.1 x := rfl
     _ = l * f.1 x + μ * f.1 x := by rw [add_mul l μ (f.1 x)]
@@ -176,5 +193,20 @@ def dualSpaceVectorSpace (S : ComplexVectorSpace V) : ComplexVectorSpace (DualSp
     _ = (DualSpace.smul S l f).1 x + (DualSpace.smul S μ f).1 x := rfl
     _ = pointwiseSum (DualSpace.smul S l f).1 (DualSpace.smul S μ f).1 x := rfl
     _ = (DualSpace.add S (DualSpace.smul S l f) (DualSpace.smul S μ f)).1 x := rfl
+
+/-- 本文 `claim_dual_space_is_complex_vector_space`：組 (V^*, +_{V^*}, ·_{V^*}, 0_{V^*}) は ℂ-線型空間である。
+八つの条件を、各点 x での値の等式で確かめる。加法の逆元は f' := (-1_ℂ) ·_{V^*} f。 -/
+def dualSpaceVectorSpace (S : ComplexVectorSpace V) : ComplexVectorSpace (DualSpace S) where
+  add := DualSpace.add S
+  smul := DualSpace.smul S
+  zero := DualSpace.zero S
+  add_assoc := dualSpaceVectorSpace_add_assoc S
+  add_comm := dualSpaceVectorSpace_add_comm S
+  add_zero := dualSpaceVectorSpace_add_zero S
+  exists_add_inverse := dualSpaceVectorSpace_exists_add_inverse S
+  smul_assoc := dualSpaceVectorSpace_smul_assoc S
+  one_smul := dualSpaceVectorSpace_one_smul S
+  smul_add := dualSpaceVectorSpace_smul_add S
+  add_smul := dualSpaceVectorSpace_add_smul S
 
 end CliffordMatrixIsomorphism.ComplexVectorSpace

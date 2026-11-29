@@ -96,28 +96,34 @@ def zero : DirectSumOfFamily S :=
 
 end DirectSumOfFamily
 
-open DirectSumOfFamily in
-/-- 本文 `claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space`：(D, +_D, ∗_D, 0_D) は ℂ-線型空間である。
-各条件は第 j 成分の等式を本文の式変形のとおりに示し、`DirectSumOfFamily.ext` で D の等式にする。 -/
-def directSumOfFamilyVectorSpace : ComplexVectorSpace (DirectSumOfFamily S) where
-  add := DirectSumOfFamily.add S
-  smul := DirectSumOfFamily.smul S
-  zero := DirectSumOfFamily.zero S
-  add_assoc x y z := ext fun j => calc
+section
+open DirectSumOfFamily
+/-- 本文 `claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space` の加法の結合法則。 -/
+theorem directSumOfFamilyVectorSpace_add_assoc  (x : DirectSumOfFamily S) (y : DirectSumOfFamily S) (z : DirectSumOfFamily S) :
+    (DirectSumOfFamily.add S) ((DirectSumOfFamily.add S) x y) z = (DirectSumOfFamily.add S) x ((DirectSumOfFamily.add S) y z) := ext fun j => calc
     (DirectSumOfFamily.add S (DirectSumOfFamily.add S x y) z).1 j = (S j).add ((DirectSumOfFamily.add S x y).1 j) (z.1 j) := rfl
     _ = (S j).add ((S j).add (x.1 j) (y.1 j)) (z.1 j) := rfl
     _ = (S j).add (x.1 j) ((S j).add (y.1 j) (z.1 j)) := (S j).add_assoc (x.1 j) (y.1 j) (z.1 j)
     _ = (S j).add (x.1 j) ((DirectSumOfFamily.add S y z).1 j) := rfl
     _ = (DirectSumOfFamily.add S x (DirectSumOfFamily.add S y z)).1 j := rfl
-  add_comm x y := ext fun j => calc
+
+/-- 本文 `claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space` の加法の交換法則。 -/
+theorem directSumOfFamilyVectorSpace_add_comm  (x : DirectSumOfFamily S) (y : DirectSumOfFamily S) :
+    (DirectSumOfFamily.add S) x y = (DirectSumOfFamily.add S) y x := ext fun j => calc
     (DirectSumOfFamily.add S x y).1 j = (S j).add (x.1 j) (y.1 j) := rfl
     _ = (S j).add (y.1 j) (x.1 j) := (S j).add_comm (x.1 j) (y.1 j)
     _ = (DirectSumOfFamily.add S y x).1 j := rfl
-  add_zero x := ext fun j => calc
+
+/-- 本文 `claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space` の加法の単位元。 -/
+theorem directSumOfFamilyVectorSpace_add_zero  (x : DirectSumOfFamily S) :
+    (DirectSumOfFamily.add S) x (DirectSumOfFamily.zero S) = x := ext fun j => calc
     (DirectSumOfFamily.add S x (DirectSumOfFamily.zero S)).1 j = (S j).add (x.1 j) ((DirectSumOfFamily.zero S).1 j) := rfl
     _ = (S j).add (x.1 j) (S j).zero := rfl
     _ = x.1 j := (S j).add_zero (x.1 j)
-  exists_add_inverse x := ⟨DirectSumOfFamily.smul S (-1) x, ext fun j => calc
+
+/-- 本文 `claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space` の加法の逆元。 -/
+theorem directSumOfFamilyVectorSpace_exists_add_inverse  (x : DirectSumOfFamily S) :
+    ∃ x' : DirectSumOfFamily S, (DirectSumOfFamily.add S) x x' = (DirectSumOfFamily.zero S) := ⟨DirectSumOfFamily.smul S (-1) x, ext fun j => calc
     (DirectSumOfFamily.add S x (DirectSumOfFamily.smul S (-1) x)).1 j = (S j).add (x.1 j) ((DirectSumOfFamily.smul S (-1) x).1 j) := rfl
     _ = (S j).add (x.1 j) ((S j).smul (-1) (x.1 j)) := rfl
     _ = (S j).add ((S j).smul 1 (x.1 j)) ((S j).smul (-1) (x.1 j)) := by
@@ -126,25 +132,55 @@ def directSumOfFamilyVectorSpace : ComplexVectorSpace (DirectSumOfFamily S) wher
     _ = (S j).smul 0 (x.1 j) := by rw [add_neg_cancel (1 : ℂ)]
     _ = (S j).zero := zero_smul_eq_zero (S j) (x.1 j)
     _ = (DirectSumOfFamily.zero S).1 j := rfl⟩
-  smul_assoc l m x := ext fun j => calc
+
+/-- 本文 `claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space` のスカラー倍の結合法則。 -/
+theorem directSumOfFamilyVectorSpace_smul_assoc  (l : ℂ) (m : ℂ) (x : DirectSumOfFamily S) :
+    (DirectSumOfFamily.smul S) (l * m) x = (DirectSumOfFamily.smul S) l ((DirectSumOfFamily.smul S) m x) := ext fun j => calc
     (DirectSumOfFamily.smul S (l * m) x).1 j = (S j).smul (l * m) (x.1 j) := rfl
     _ = (S j).smul l ((S j).smul m (x.1 j)) := (S j).smul_assoc l m (x.1 j)
     _ = (S j).smul l ((DirectSumOfFamily.smul S m x).1 j) := rfl
     _ = (DirectSumOfFamily.smul S l (DirectSumOfFamily.smul S m x)).1 j := rfl
-  one_smul x := ext fun j => calc
+
+/-- 本文 `claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space` のスカラー倍の単位元。 -/
+theorem directSumOfFamilyVectorSpace_one_smul  (x : DirectSumOfFamily S) :
+    (DirectSumOfFamily.smul S) 1 x = x := ext fun j => calc
     (DirectSumOfFamily.smul S 1 x).1 j = (S j).smul 1 (x.1 j) := rfl
     _ = x.1 j := (S j).one_smul (x.1 j)
-  smul_add l x y := ext fun j => calc
+
+/-- 本文 `claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space` のベクトルの加法についての分配法則。 -/
+theorem directSumOfFamilyVectorSpace_smul_add  (l : ℂ) (x : DirectSumOfFamily S) (y : DirectSumOfFamily S) :
+    (DirectSumOfFamily.smul S) l ((DirectSumOfFamily.add S) x y) = (DirectSumOfFamily.add S) ((DirectSumOfFamily.smul S) l x) ((DirectSumOfFamily.smul S) l y) := ext fun j => calc
     (DirectSumOfFamily.smul S l (DirectSumOfFamily.add S x y)).1 j = (S j).smul l ((DirectSumOfFamily.add S x y).1 j) := rfl
     _ = (S j).smul l ((S j).add (x.1 j) (y.1 j)) := rfl
     _ = (S j).add ((S j).smul l (x.1 j)) ((S j).smul l (y.1 j)) := (S j).smul_add l (x.1 j) (y.1 j)
     _ = (S j).add ((DirectSumOfFamily.smul S l x).1 j) ((DirectSumOfFamily.smul S l y).1 j) := rfl
     _ = (DirectSumOfFamily.add S (DirectSumOfFamily.smul S l x) (DirectSumOfFamily.smul S l y)).1 j := rfl
-  add_smul l m x := ext fun j => calc
+
+/-- 本文 `claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space` のスカラーの加法についての分配法則。 -/
+theorem directSumOfFamilyVectorSpace_add_smul  (l : ℂ) (m : ℂ) (x : DirectSumOfFamily S) :
+    (DirectSumOfFamily.smul S) (l + m) x = (DirectSumOfFamily.add S) ((DirectSumOfFamily.smul S) l x) ((DirectSumOfFamily.smul S) m x) := ext fun j => calc
     (DirectSumOfFamily.smul S (l + m) x).1 j = (S j).smul (l + m) (x.1 j) := rfl
     _ = (S j).add ((S j).smul l (x.1 j)) ((S j).smul m (x.1 j)) := (S j).add_smul l m (x.1 j)
     _ = (S j).add ((DirectSumOfFamily.smul S l x).1 j) ((DirectSumOfFamily.smul S m x).1 j) := rfl
     _ = (DirectSumOfFamily.add S (DirectSumOfFamily.smul S l x) (DirectSumOfFamily.smul S m x)).1 j := rfl
+
+end
+
+open DirectSumOfFamily in
+/-- 本文 `claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space`：(D, +_D, ∗_D, 0_D) は ℂ-線型空間である。
+各条件は第 j 成分の等式を本文の式変形のとおりに示し、`DirectSumOfFamily.ext` で D の等式にする。 -/
+def directSumOfFamilyVectorSpace : ComplexVectorSpace (DirectSumOfFamily S) where
+  add := DirectSumOfFamily.add S
+  smul := DirectSumOfFamily.smul S
+  zero := DirectSumOfFamily.zero S
+  add_assoc := directSumOfFamilyVectorSpace_add_assoc S
+  add_comm := directSumOfFamilyVectorSpace_add_comm S
+  add_zero := directSumOfFamilyVectorSpace_add_zero S
+  exists_add_inverse := directSumOfFamilyVectorSpace_exists_add_inverse S
+  smul_assoc := directSumOfFamilyVectorSpace_smul_assoc S
+  one_smul := directSumOfFamilyVectorSpace_one_smul S
+  smul_add := directSumOfFamilyVectorSpace_smul_add S
+  add_smul := directSumOfFamilyVectorSpace_add_smul S
 
 /-- 本文 `def_embedding_into_component_of_direct_sum_of_family`：emb_k(y) の第 j 成分は、j = k なら y、
 j ≠ k なら 0_{E_j}。k が零の境である。 -/

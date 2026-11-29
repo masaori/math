@@ -88,7 +88,7 @@ export default defineBlocks([
     ],
     proof: [
       paragraph([
-        math(String.raw`\iota`), " は ", math(String.raw`V`), " から ", math(String.raw`U_{\mathrm{vec}}(T(V))`), " への線型写像である（",
+        math(String.raw`\iota`), " は ", math(String.raw`V`), " から ", math(String.raw`U_{\mathrm{vec}}(T(V))`), "（", math(String.raw`T(V)`), " は ℂ-代数である。", ref("claim_tensor_algebra_is_complex_algebra"), "）への線型写像である（",
         ref("claim_embedding_of_vector_space_into_tensor_algebra_is_linear_map"), "）。", math(String.raw`\pi_{I_q}`), " は ℂ-代数の準同型なので（",
         ref("claim_projection_onto_quotient_algebra_is_algebra_homomorphism"), "）、", math(String.raw`U_{\mathrm{vec}}(T(V))`), " から ",
         math(String.raw`U_{\mathrm{vec}}(\mathrm{Cl}(V,q))`), " への線型写像である（", ref("def_underlying_ring_and_vector_space_of_algebra"), "）。",
@@ -318,7 +318,7 @@ s
     ],
     proof: [
       paragraph([
-        "（存在）テンソル代数の普遍性（", ref("claim_universal_property_of_tensor_algebra"), "）により、", math(String.raw`T(V)`), " から ",
+        "（存在）テンソル代数の普遍性（", ref("claim_universal_property_of_tensor_algebra"), "）により、ℂ-代数 ", math(String.raw`T(V)`), "（", ref("claim_tensor_algebra_is_complex_algebra"), "）から ",
         math(String.raw`A`), " への ℂ-代数の準同型 ", math(String.raw`F`), " で ", math(String.raw`F\circ\iota=f`), " を満たすものがある。",
         math(String.raw`v\in V`), " を任意に取り、", math(String.raw`\lambda:=q(v)\in\mathbb{C}`), " と置く。",
       ]),

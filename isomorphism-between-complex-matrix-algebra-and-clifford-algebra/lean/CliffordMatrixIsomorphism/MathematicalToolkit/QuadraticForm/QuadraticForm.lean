@@ -110,6 +110,7 @@ theorem polarization_splitQuadraticForm (w w' : W) (f f' : DualSpace SW) :
     _ = (splitQuadraticForm SW (SW.add w w', DualSpace.add SW f f') + -splitQuadraticForm SW (w, f))
           + -splitQuadraticForm SW (w', f') := rfl
     _ = ((DualSpace.add SW f f').1 (SW.add w w') + -a) + -d := rfl
+    _ = (pointwiseSum f.1 f'.1 (SW.add w w') + -a) + -d := rfl
     _ = ((f.1 (SW.add w w') + f'.1 (SW.add w w')) + -a) + -d := rfl
     _ = (((a + b) + (c + d)) + -a) + -d := by rw [f.2.map_add w w', f'.2.map_add w w']
     _ = ((a + b) + (c + d)) + (-a + -d) := by rw [_root_.add_assoc ((a + b) + (c + d)) (-a) (-d)]
@@ -135,6 +136,7 @@ theorem splitQuadraticForm_isQuadraticForm :
     splitQuadraticForm SW ((splitSpace SW).smul l p)
         = splitQuadraticForm SW (SW.smul l p.1, DualSpace.smul SW l p.2) := rfl
     _ = (DualSpace.smul SW l p.2).1 (SW.smul l p.1) := rfl
+    _ = pointwiseScalarMultiple l p.2.1 (SW.smul l p.1) := rfl
     _ = l * p.2.1 (SW.smul l p.1) := rfl
     _ = l * (l * p.2.1 p.1) := by rw [p.2.2.map_smul l p.1]
     _ = l * (l * splitQuadraticForm SW p) := rfl
@@ -145,6 +147,7 @@ theorem splitQuadraticForm_isQuadraticForm :
               (SW.add p₁.1 p₂.1, DualSpace.add SW p₁.2 p₂.2) (y.1, y.2) := rfl
       _ = (DualSpace.add SW p₁.2 p₂.2).1 y.1 + y.2.1 (SW.add p₁.1 p₂.1) :=
           polarization_splitQuadraticForm SW _ _ _ _
+      _ = pointwiseSum p₁.2.1 p₂.2.1 y.1 + y.2.1 (SW.add p₁.1 p₂.1) := rfl
       _ = (p₁.2.1 y.1 + p₂.2.1 y.1) + y.2.1 (SW.add p₁.1 p₂.1) := rfl
       _ = (p₁.2.1 y.1 + p₂.2.1 y.1) + (y.2.1 p₁.1 + y.2.1 p₂.1) := by rw [y.2.2.map_add p₁.1 p₂.1]
       _ = p₁.2.1 y.1 + (p₂.2.1 y.1 + (y.2.1 p₁.1 + y.2.1 p₂.1)) := by
@@ -167,6 +170,7 @@ theorem splitQuadraticForm_isQuadraticForm :
               (SW.smul l p.1, DualSpace.smul SW l p.2) (y.1, y.2) := rfl
       _ = (DualSpace.smul SW l p.2).1 y.1 + y.2.1 (SW.smul l p.1) :=
           polarization_splitQuadraticForm SW _ _ _ _
+      _ = pointwiseScalarMultiple l p.2.1 y.1 + y.2.1 (SW.smul l p.1) := rfl
       _ = l * p.2.1 y.1 + y.2.1 (SW.smul l p.1) := rfl
       _ = l * p.2.1 y.1 + l * y.2.1 p.1 := by rw [y.2.2.map_smul l p.1]
       _ = l * (p.2.1 y.1 + y.2.1 p.1) := by rw [mul_add l (p.2.1 y.1) (y.2.1 p.1)]

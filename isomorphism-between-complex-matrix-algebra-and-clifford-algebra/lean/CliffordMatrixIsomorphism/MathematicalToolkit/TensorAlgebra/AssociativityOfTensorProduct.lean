@@ -249,13 +249,21 @@ theorem tensorMul_assoc (k l p : ℕ) (F : P.T k) (G : P.T l) (H : P.T p) :
       (fun u => P.tensorMul_assoc_tau_left k l p u G H)
   exact congrFun heq F
 
+/-- 線型写像 g : X → T_a の値を a = b で T_b へ運んだ写像は線型写像である。a = b なので T_a と T_b は同じ線型空間であり、
+運ぶ写像は恒等写像である（本文の「a = b なので T_a の元は T_b の元である」）。 -/
+theorem castT_after_isLinearMap {X : Type*} {SX : ComplexVectorSpace X} {a b : ℕ} (h : a = b) {g : X → P.T a}
+    (hg : IsComplexLinearMap SX (P.space a) g) :
+    IsComplexLinearMap SX (P.space b) (fun x => P.castT h (g x)) := by
+  subst h
+  exact hg
+
 /-- 本文 `claim_product_with_image_of_empty_tuple_on_left`：m_{0,l}(τ_0(ε_V), G) = G（左辺は castT で T_l へ運んだ元）。
 線型写像 m_{0,l}(τ_0(ε_V), •) と恒等写像が τ_l(u') で一致することから等しい。 -/
 theorem tensorMul_tau_emptyTuple_left (l : ℕ) (G : P.T l) :
     P.castT (Nat.zero_add l) (P.tensorMul 0 l (P.τ 0 (emptyTuple V)) G) = G := by
   have heq : (fun G => P.castT (Nat.zero_add l) (P.tensorMul 0 l (P.τ 0 (emptyTuple V)) G)) = (fun G => G) :=
     IsTensorProduct.linearMap_ext (P.isTensorProduct l)
-      ((P.tensorMul_right_isLinearMap 0 l _).comp (P.castT_isLinearMap (Nat.zero_add l)))
+      (P.castT_after_isLinearMap (Nat.zero_add l) (P.tensorMul_right_isLinearMap 0 l _))
       (isComplexLinearMap_id (P.space l))
       (fun u' => calc
         P.castT (Nat.zero_add l) (P.tensorMul 0 l (P.τ 0 (emptyTuple V)) (P.τ l u'))
@@ -272,7 +280,7 @@ theorem tensorMul_tau_emptyTuple_right (k : ℕ) (F : P.T k) :
     P.castT (Nat.add_zero k) (P.tensorMul k 0 F (P.τ 0 (emptyTuple V))) = F := by
   have heq : (fun F => P.castT (Nat.add_zero k) (P.tensorMul k 0 F (P.τ 0 (emptyTuple V)))) = (fun F => F) :=
     IsTensorProduct.linearMap_ext (P.isTensorProduct k)
-      ((P.tensorMul_left_isLinearMap k 0 _).comp (P.castT_isLinearMap (Nat.add_zero k)))
+      (P.castT_after_isLinearMap (Nat.add_zero k) (P.tensorMul_left_isLinearMap k 0 _))
       (isComplexLinearMap_id (P.space k))
       (fun u => calc
         P.castT (Nat.add_zero k) (P.tensorMul k 0 (P.τ k u) (P.τ 0 (emptyTuple V)))

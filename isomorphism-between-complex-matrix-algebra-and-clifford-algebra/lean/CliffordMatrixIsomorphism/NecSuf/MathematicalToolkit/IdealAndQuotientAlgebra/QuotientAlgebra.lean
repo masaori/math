@@ -105,42 +105,23 @@ def quotientZero (SA : AlgebraOver K A) (n : K) (I : Set A) : QuotientSet SA n I
 /-- 本文 `def_quotient_algebra_operations`：1_{A/I} := π_I(1_A)。 -/
 def quotientOne (SA : AlgebraOver K A) (n : K) (I : Set A) : QuotientSet SA n I := projection SA n I SA.one
 
-/-- 本文 `def_quotient_algebra_operations` の後半：加法の右辺は代表のとり方によらない
-（`claim_quotient_addition_does_not_depend_on_representatives` を、選んだ代表と a, b に当てる）。 -/
-theorem quotientAdd_eq [Zero K] {SA : AlgebraOver K A} {n : K} {I : Set A} (hI : IsLeftIdeal SA I) (hL : CongruenceLaws K n)
-    (X Y : QuotientSet SA n I) (a b : A) (ha : projection SA n I a = X) (hb : projection SA n I b = Y) :
-    quotientAdd SA n I X Y = projection SA n I (SA.add a b) :=
-  projection_add_eq_of_projection_eq hI hL (rep X) a (rep Y) b
-    ((projection_rep X).trans ha.symm) ((projection_rep Y).trans hb.symm)
-
-/-- 本文 `def_quotient_algebra_operations` の後半：乗法の右辺は代表のとり方によらない。 -/
-theorem quotientMul_eq [Zero K] {SA : AlgebraOver K A} {n : K} {I : Set A} (hI : IsTwoSidedIdeal SA I) (hL : CongruenceLaws K n)
-    (X Y : QuotientSet SA n I) (a b : A) (ha : projection SA n I a = X) (hb : projection SA n I b = Y) :
-    quotientMul SA n I X Y = projection SA n I (SA.mul a b) :=
-  projection_mul_eq_of_projection_eq hI hL (rep X) a (rep Y) b
-    ((projection_rep X).trans ha.symm) ((projection_rep Y).trans hb.symm)
-
-/-- 本文 `def_quotient_algebra_operations` の後半：スカラー倍の右辺は代表のとり方によらない。 -/
-theorem quotientSmul_eq [Zero K] {SA : AlgebraOver K A} {n : K} {I : Set A} (hI : IsLeftIdeal SA I) (hL : CongruenceLaws K n) (hcomm : ∀ l : K, n * l = l * n) (l : K)
-    (X : QuotientSet SA n I) (a : A) (ha : projection SA n I a = X) :
-    quotientSmul SA n I l X = projection SA n I (SA.smul l a) :=
-  projection_smul_eq_of_projection_eq hI hL hcomm l (rep X) a ((projection_rep X).trans ha.symm)
-
 /-- 本文 `claim_projection_onto_quotient_set_preserves_addition`：π_I(a +_A b) = π_I(a) +_{A/I} π_I(b)。
 X := π_I(a)、Y := π_I(b) の代表に a, b 自身をとる。 -/
 theorem projection_add [Zero K] {SA : AlgebraOver K A} {n : K} {I : Set A} (hI : IsLeftIdeal SA I) (hL : CongruenceLaws K n) (a b : A) :
     projection SA n I (SA.add a b) = quotientAdd SA n I (projection SA n I a) (projection SA n I b) :=
-  (quotientAdd_eq hI hL (projection SA n I a) (projection SA n I b) a b rfl rfl).symm
+  projection_add_eq_of_projection_eq hI hL a (rep (projection SA n I a)) b (rep (projection SA n I b))
+    (projection_rep _).symm (projection_rep _).symm
 
 /-- 本文 `claim_projection_onto_quotient_set_preserves_multiplication`：π_I(a ·_A b) = π_I(a) ·_{A/I} π_I(b)。 -/
 theorem projection_mul [Zero K] {SA : AlgebraOver K A} {n : K} {I : Set A} (hI : IsTwoSidedIdeal SA I) (hL : CongruenceLaws K n) (a b : A) :
     projection SA n I (SA.mul a b) = quotientMul SA n I (projection SA n I a) (projection SA n I b) :=
-  (quotientMul_eq hI hL (projection SA n I a) (projection SA n I b) a b rfl rfl).symm
+  projection_mul_eq_of_projection_eq hI hL a (rep (projection SA n I a)) b (rep (projection SA n I b))
+    (projection_rep _).symm (projection_rep _).symm
 
 /-- 本文 `claim_projection_onto_quotient_set_preserves_scalar_multiplication`：π_I(λ ∗_A a) = λ ∗_{A/I} π_I(a)。 -/
 theorem projection_smul [Zero K] {SA : AlgebraOver K A} {n : K} {I : Set A} (hI : IsLeftIdeal SA I) (hL : CongruenceLaws K n) (hcomm : ∀ l : K, n * l = l * n) (l : K)
     (a : A) : projection SA n I (SA.smul l a) = quotientSmul SA n I l (projection SA n I a) :=
-  (quotientSmul_eq hI hL hcomm l (projection SA n I a) a rfl).symm
+  projection_smul_eq_of_projection_eq hI hL hcomm l a (rep (projection SA n I a)) (projection_rep _).symm
 
 /-- 本文 `claim_quotient_set_operations_form_unital_ring`：(A/I, +_{A/I}, ·_{A/I}, 0_{A/I}, 1_{A/I}) は単位元をもつ環。
 各条件は、X, Y, Z の代表 a, b, c を全射性でとり、射影が演算を保つことで A の同じ条件へ移す。 -/

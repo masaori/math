@@ -202,24 +202,6 @@ theorem projection_smul_eq_of_projection_eq_of_necSuf {SA : ComplexAlgebra A} {I
   NecSuf.AlgebraOver.projection_smul_eq_of_projection_eq ((isTwoSidedIdeal_iff_necSuf SA I).1 hI).toIsLeftIdeal
     complexCongruenceLaws complexNegOneComm l a a' ha
 
-theorem quotientAdd_eq_of_necSuf {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I)
-    (X Y : QuotientSet SA I) (a b : A) (ha : projection SA I a = X) (hb : projection SA I b = Y) :
-    quotientAdd SA I X Y = projection SA I (SA.add a b) :=
-  NecSuf.AlgebraOver.quotientAdd_eq ((isTwoSidedIdeal_iff_necSuf SA I).1 hI).toIsLeftIdeal complexCongruenceLaws
-    X Y a b ha hb
-
-theorem quotientMul_eq_of_necSuf {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I)
-    (X Y : QuotientSet SA I) (a b : A) (ha : projection SA I a = X) (hb : projection SA I b = Y) :
-    quotientMul SA I X Y = projection SA I (SA.mul a b) :=
-  NecSuf.AlgebraOver.quotientMul_eq ((isTwoSidedIdeal_iff_necSuf SA I).1 hI) complexCongruenceLaws
-    X Y a b ha hb
-
-theorem quotientSmul_eq_of_necSuf {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I)
-    (l : ℂ) (X : QuotientSet SA I) (a : A) (ha : projection SA I a = X) :
-    quotientSmul SA I l X = projection SA I (SA.smul l a) :=
-  NecSuf.AlgebraOver.quotientSmul_eq ((isTwoSidedIdeal_iff_necSuf SA I).1 hI).toIsLeftIdeal complexCongruenceLaws
-    complexNegOneComm l X a ha
-
 theorem projection_add_of_necSuf {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I)
     (a b : A) :
     projection SA I (SA.add a b) = quotientAdd SA I (projection SA I a) (projection SA I b) :=

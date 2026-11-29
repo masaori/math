@@ -5966,7 +5966,7 @@ L_m
 &=\sum_{k=1}^{n}(\alpha_k+_{\mathbb{C}}\beta_k)\cdot_V b_k
 &&\left(\because\ \blkref{claim_sum_of_linear_combinations_of_same_family}\ \text{を}\ b,\ \alpha,\ \beta\ \text{で}\right)\\
 &=\sum_{k=1}^{n}\nu_{e(k)}\cdot_V v_{e(k)}
-&&\left(\because\ \nu_{e(k)}=\alpha_k+_{\mathbb{C}}\beta_k,\ b_k\ \text{の定義}\right)\\
+&&\left(\because\ \text{各}\ k\ \text{で}\ \nu_{e(k)}=\alpha_k+_{\mathbb{C}}\beta_k\ \text{と}\ b_k\ \text{の定義。}\blkref{claim_linear_combinations_with_equal_terms_are_equal}\right)\\
 &=\sum_{x\in X}\nu_x\cdot_V v_x
 &&\left(\because\ \blkref{def_sum_over_finite_set}\ \text{を}\ (n,e)\ \text{で}\right)\\
 &=\sum_{x\in X}(\lambda_x+_{\mathbb{C}}\mu_x)\cdot_V v_x
@@ -6070,7 +6070,7 @@ L_m
 &=\sum_{k=1}^{n}(\rho\cdot_{\mathbb{C}}\alpha_k)\cdot_V b_k
 &&\left(\because\ \blkref{claim_scalar_multiple_of_linear_combination}\ \text{を}\ b,\ \alpha,\ \mu=\rho\ \text{で}\right)\\
 &=\sum_{k=1}^{n}\nu_{e(k)}\cdot_V v_{e(k)}
-&&\left(\because\ \nu_{e(k)}=\rho\cdot_{\mathbb{C}}\alpha_k,\ b_k\ \text{の定義}\right)\\
+&&\left(\because\ \text{各}\ k\ \text{で}\ \nu_{e(k)}=\rho\cdot_{\mathbb{C}}\alpha_k\ \text{と}\ b_k\ \text{の定義。}\blkref{claim_linear_combinations_with_equal_terms_are_equal}\right)\\
 &=\sum_{x\in X}\nu_x\cdot_V v_x
 &&\left(\because\ \blkref{def_sum_over_finite_set}\ \text{を}\ (n,e)\ \text{で}\right)\\
 &=\sum_{x\in X}(\rho\cdot_{\mathbb{C}}\lambda_x)\cdot_V v_x
@@ -6168,138 +6168,17 @@ L_m
         math(String.raw`d_k=v_{e(k)}+_V w_{e(k)}=b_k+_V c_k`),
         " である。",
       ]),
-      paragraph([
-        "族 ",
-        math(String.raw`b_1,\dots,b_n`),
-        "、",
-        math(String.raw`c_1,\dots,c_n`),
-        "、",
-        math(String.raw`d_1,\dots,d_n`),
-        " のそれぞれと係数 ",
-        math(String.raw`\alpha_1,\dots,\alpha_n`),
-        " について、線型結合の定義（",
-        ref("def_linear_combination"),
-        "）が帰納的に定める ",
-        math(String.raw`V`),
-        " の元 ",
-        math(String.raw`L_m`),
-        "（",
-        math(String.raw`m\in\{0,1,\dots,n\}`),
-        "）を、順に ",
-        math(String.raw`L^{b}_m`),
-        "、",
-        math(String.raw`L^{c}_m`),
-        "、",
-        math(String.raw`L^{d}_m`),
-        " と書く。すなわち次である。",
-      ]),
-      list([
-        [
-          math(String.raw`L^{b}_0:=0_V`),
-          "、",
-          math(String.raw`L^{b}_m:=L^{b}_{m-1}+_V(\alpha_m\cdot_V b_m)`),
-          "（",
-          math(String.raw`1\le m\le n`),
-          "）",
-        ],
-        [
-          math(String.raw`L^{c}_0:=0_V`),
-          "、",
-          math(String.raw`L^{c}_m:=L^{c}_{m-1}+_V(\alpha_m\cdot_V c_m)`),
-          "（",
-          math(String.raw`1\le m\le n`),
-          "）",
-        ],
-        [
-          math(String.raw`L^{d}_0:=0_V`),
-          "、",
-          math(String.raw`L^{d}_m:=L^{d}_{m-1}+_V(\alpha_m\cdot_V d_m)`),
-          "（",
-          math(String.raw`1\le m\le n`),
-          "）",
-        ],
-      ]),
-      paragraph([
-        "すべての ",
-        math(String.raw`m\in\{0,1,\dots,n\}`),
-        " について ",
-        math(String.raw`L^{b}_m+_V L^{c}_m=L^{d}_m`),
-        " であることを、",
-        math(String.raw`m`),
-        " についての帰納法で示す。",
-      ]),
-      paragraph([math(String.raw`m=0`), " のとき："]),
-      displayMath(String.raw`\begin{aligned}
-L^{b}_0+_V L^{c}_0
-&=0_V+_V 0_V
-&&\left(\because\ L^{b}_0,\ L^{c}_0\ \text{の定義。}\blkref{def_linear_combination}\right)\\
-&=0_V
-&&\left(\because\ 0_V\ \text{は加法の単位元。}\blkref{def_complex_vector_space}\right)\\
-&=L^{d}_0
-&&\left(\because\ L^{d}_0\ \text{の定義。}\blkref{def_linear_combination}\right).
-\end{aligned}`),
-      paragraph([
-        math(String.raw`1\le m\le n`),
-        " とし、",
-        math(String.raw`L^{b}_{m-1}+_V L^{c}_{m-1}=L^{d}_{m-1}`),
-        " が成り立つと仮定する（帰納法の仮定）。式を短くするため、",
-        math(String.raw`V`),
-        " の元 ",
-        math(String.raw`p:=\alpha_m\cdot_V b_m`),
-        " と ",
-        math(String.raw`q:=\alpha_m\cdot_V c_m`),
-        " を置く。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-L^{b}_m+_V L^{c}_m
-&=\bigl(L^{b}_{m-1}+_V p\bigr)+_V\bigl(L^{c}_{m-1}+_V q\bigr)
-&&\left(\because\ L^{b}_m,\ L^{c}_m\ \text{の定義。}\blkref{def_linear_combination}\right)\\
-&=L^{b}_{m-1}+_V\Bigl(p+_V\bigl(L^{c}_{m-1}+_V q\bigr)\Bigr)
-&&\left(\because\ \text{加法の結合法則。}\blkref{def_complex_vector_space}\right)\\
-&=L^{b}_{m-1}+_V\Bigl(\bigl(p+_V L^{c}_{m-1}\bigr)+_V q\Bigr)
-&&\left(\because\ \text{加法の結合法則。}\blkref{def_complex_vector_space}\right)\\
-&=L^{b}_{m-1}+_V\Bigl(\bigl(L^{c}_{m-1}+_V p\bigr)+_V q\Bigr)
-&&\left(\because\ \text{加法の交換法則。}\blkref{def_complex_vector_space}\right)\\
-&=L^{b}_{m-1}+_V\Bigl(L^{c}_{m-1}+_V\bigl(p+_V q\bigr)\Bigr)
-&&\left(\because\ \text{加法の結合法則。}\blkref{def_complex_vector_space}\right)\\
-&=\bigl(L^{b}_{m-1}+_V L^{c}_{m-1}\bigr)+_V\bigl(p+_V q\bigr)
-&&\left(\because\ \text{加法の結合法則。}\blkref{def_complex_vector_space}\right)\\
-&=L^{d}_{m-1}+_V\bigl(p+_V q\bigr)
-&&\left(\because\ \text{帰納法の仮定}\right)\\
-&=L^{d}_{m-1}+_V\bigl((\alpha_m\cdot_V b_m)+_V(\alpha_m\cdot_V c_m)\bigr)
-&&\left(\because\ p,\ q\ \text{の置き方}\right)\\
-&=L^{d}_{m-1}+_V\bigl(\alpha_m\cdot_V(b_m+_V c_m)\bigr)
-&&\left(\because\ \text{ベクトルの加法についての分配法則。}\blkref{def_complex_vector_space}\right)\\
-&=L^{d}_{m-1}+_V(\alpha_m\cdot_V d_m)
-&&\left(\because\ d_m=b_m+_V c_m\right)\\
-&=L^{d}_m
-&&\left(\because\ L^{d}_m\ \text{の定義。}\blkref{def_linear_combination}\right).
-\end{aligned}`),
-      paragraph([
-        "以上で、すべての ",
-        math(String.raw`m\in\{0,1,\dots,n\}`),
-        " について ",
-        math(String.raw`L^{b}_m+_V L^{c}_m=L^{d}_m`),
-        " が示された（",
-        math(String.raw`n=0`),
-        " のときは ",
-        math(String.raw`m=0`),
-        " の場合だけで足りる）。これを ",
-        math(String.raw`m=n`),
-        " で使い、主張の左辺から始める。",
-      ]),
+      paragraph(["主張の左辺から始める。"]),
       displayMath(String.raw`\begin{aligned}
 \left(\sum_{x\in X}\lambda_x\cdot_V v_x\right)+_V\left(\sum_{x\in X}\lambda_x\cdot_V w_x\right)
 &=\left(\sum_{k=1}^{n}\lambda_{e(k)}\cdot_V v_{e(k)}\right)+_V\left(\sum_{k=1}^{n}\lambda_{e(k)}\cdot_V w_{e(k)}\right)
 &&\left(\because\ \blkref{def_sum_over_finite_set}\ \text{を}\ (n,e)\ \text{で二つの和に}\right)\\
 &=\left(\sum_{k=1}^{n}\alpha_k\cdot_V b_k\right)+_V\left(\sum_{k=1}^{n}\alpha_k\cdot_V c_k\right)
 &&\left(\because\ \alpha_k,\ b_k,\ c_k\ \text{の定義}\right)\\
-&=L^{b}_n+_V L^{c}_n
-&&\left(\because\ L^{b}_n,\ L^{c}_n\ \text{の定義。}\blkref{def_linear_combination}\right)\\
-&=L^{d}_n
-&&\left(\because\ \text{上の帰納法の}\ m=n\right)\\
+&=\sum_{k=1}^{n}\alpha_k\cdot_V(b_k+_V c_k)
+&&\left(\because\ \blkref{claim_sum_of_linear_combinations_with_same_coefficients}\ \text{を}\ b,\ c,\ \alpha\ \text{で}\right)\\
 &=\sum_{k=1}^{n}\alpha_k\cdot_V d_k
-&&\left(\because\ L^{d}_n\ \text{の定義。}\blkref{def_linear_combination}\right)\\
+&&\left(\because\ \text{各}\ k\ \text{で}\ d_k=b_k+_V c_k\text{。}\blkref{claim_linear_combinations_with_equal_terms_are_equal}\right)\\
 &=\sum_{k=1}^{n}\lambda_{e(k)}\cdot_V u_{e(k)}
 &&\left(\because\ \alpha_k,\ d_k\ \text{の定義}\right)\\
 &=\sum_{x\in X}\lambda_x\cdot_V u_x
@@ -6418,7 +6297,7 @@ L^{b}_m+_V L^{c}_m
         "（",
         math(String.raw`V`),
         " の中）と族 ",
-        math(String.raw`c_1,\dots,c_n`),
+        math(String.raw`f(b_1),\dots,f(b_n)`),
         "（",
         math(String.raw`U`),
         " の中）のそれぞれと係数 ",
@@ -6432,7 +6311,7 @@ L^{b}_m+_V L^{c}_m
         "）を、順に ",
         math(String.raw`L^{b}_m\in V`),
         "、",
-        math(String.raw`L^{c}_m\in U`),
+        math(String.raw`L^{f(b)}_m\in U`),
         " と書く。すなわち次である。",
       ]),
       list([
@@ -6445,9 +6324,9 @@ L^{b}_m+_V L^{c}_m
           "）",
         ],
         [
-          math(String.raw`L^{c}_0:=0_U`),
+          math(String.raw`L^{f(b)}_0:=0_U`),
           "、",
-          math(String.raw`L^{c}_m:=L^{c}_{m-1}+_U(\alpha_m\cdot_U c_m)`),
+          math(String.raw`L^{f(b)}_m:=L^{f(b)}_{m-1}+_U\bigl(\alpha_m\cdot_U f(b_m)\bigr)`),
           "（",
           math(String.raw`1\le m\le n`),
           "）",
@@ -6457,7 +6336,7 @@ L^{b}_m+_V L^{c}_m
         "すべての ",
         math(String.raw`m\in\{0,1,\dots,n\}`),
         " について ",
-        math(String.raw`f(L^{b}_m)=L^{c}_m`),
+        math(String.raw`f(L^{b}_m)=L^{f(b)}_m`),
         " であることを、",
         math(String.raw`m`),
         " についての帰納法で示す。",
@@ -6473,13 +6352,13 @@ f(L^{b}_0)
 &&\left(\because\ f\ \text{はスカラー倍を保つ。}\blkref{def_linear_map}\right)\\
 &=0_U
 &&\left(\because\ \blkref{claim_zero_scalar_multiple_is_zero_vector}\ \text{を}\ U\ \text{と}\ x=f(0_V)\ \text{で}\right)\\
-&=L^{c}_0
-&&\left(\because\ L^{c}_0\ \text{の定義。}\blkref{def_linear_combination}\right).
+&=L^{f(b)}_0
+&&\left(\because\ L^{f(b)}_0\ \text{の定義。}\blkref{def_linear_combination}\right).
 \end{aligned}`),
       paragraph([
         math(String.raw`1\le m\le n`),
         " とし、",
-        math(String.raw`f(L^{b}_{m-1})=L^{c}_{m-1}`),
+        math(String.raw`f(L^{b}_{m-1})=L^{f(b)}_{m-1}`),
         " が成り立つと仮定する（帰納法の仮定）。",
       ]),
       displayMath(String.raw`\begin{aligned}
@@ -6488,20 +6367,18 @@ f(L^{b}_m)
 &&\left(\because\ L^{b}_m\ \text{の定義。}\blkref{def_linear_combination}\right)\\
 &=f(L^{b}_{m-1})+_U f(\alpha_m\cdot_V b_m)
 &&\left(\because\ f\ \text{は加法を保つ。}\blkref{def_linear_map}\right)\\
-&=L^{c}_{m-1}+_U f(\alpha_m\cdot_V b_m)
+&=L^{f(b)}_{m-1}+_U f(\alpha_m\cdot_V b_m)
 &&\left(\because\ \text{帰納法の仮定}\right)\\
-&=L^{c}_{m-1}+_U\bigl(\alpha_m\cdot_U f(b_m)\bigr)
+&=L^{f(b)}_{m-1}+_U\bigl(\alpha_m\cdot_U f(b_m)\bigr)
 &&\left(\because\ f\ \text{はスカラー倍を保つ。}\blkref{def_linear_map}\right)\\
-&=L^{c}_{m-1}+_U(\alpha_m\cdot_U c_m)
-&&\left(\because\ c_m=f(b_m)\right)\\
-&=L^{c}_m
-&&\left(\because\ L^{c}_m\ \text{の定義。}\blkref{def_linear_combination}\right).
+&=L^{f(b)}_m
+&&\left(\because\ L^{f(b)}_m\ \text{の定義。}\blkref{def_linear_combination}\right).
 \end{aligned}`),
       paragraph([
         "以上で、すべての ",
         math(String.raw`m\in\{0,1,\dots,n\}`),
         " について ",
-        math(String.raw`f(L^{b}_m)=L^{c}_m`),
+        math(String.raw`f(L^{b}_m)=L^{f(b)}_m`),
         " が示された（",
         math(String.raw`n=0`),
         " のときは ",
@@ -6518,10 +6395,12 @@ f\left(\sum_{x\in X}\lambda_x\cdot_V v_x\right)
 &&\left(\because\ \alpha_k,\ b_k\ \text{の定義}\right)\\
 &=f(L^{b}_n)
 &&\left(\because\ L^{b}_n\ \text{の定義。}\blkref{def_linear_combination}\right)\\
-&=L^{c}_n
+&=L^{f(b)}_n
 &&\left(\because\ \text{上の帰納法の}\ m=n\right)\\
+&=\sum_{k=1}^{n}\alpha_k\cdot_U f(b_k)
+&&\left(\because\ L^{f(b)}_n\ \text{の定義。}\blkref{def_linear_combination}\right)\\
 &=\sum_{k=1}^{n}\alpha_k\cdot_U c_k
-&&\left(\because\ L^{c}_n\ \text{の定義。}\blkref{def_linear_combination}\right)\\
+&&\left(\because\ \text{各}\ k\ \text{で}\ f(b_k)=c_k\text{。}\blkref{claim_linear_combinations_with_equal_terms_are_equal}\right)\\
 &=\sum_{k=1}^{n}\lambda_{e(k)}\cdot_U u_{e(k)}
 &&\left(\because\ \alpha_k,\ c_k\ \text{の定義}\right)\\
 &=\sum_{x\in X}\lambda_x\cdot_U u_x
@@ -6582,12 +6461,16 @@ f\left(\sum_{x\in X}\lambda_x\cdot_V v_x\right)
       ]),
       displayMath(String.raw`\begin{aligned}
 f\left(\sum_{k=1}^{n}\lambda_k\cdot_V x_k\right)
+&=f\left(\sum_{k=1}^{n}\lambda_{\mathrm{id}_n(k)}\cdot_V x_{\mathrm{id}_n(k)}\right)
+&&\left(\because\ \text{各}\ k\ \text{で}\ \mathrm{id}_n(k)=k\text{。}\blkref{claim_linear_combinations_with_equal_terms_are_equal}\right)\\
 &=f\left(\sum_{k\in\{1,\dots,n\}}\lambda_k\cdot_V x_k\right)
 &&\left(\because\ \blkref{def_sum_over_finite_set}\ \text{を}\ V\ \text{と番号付け}\ (n,\mathrm{id}_n)\ \text{で}\right)\\
 &=\sum_{k\in\{1,\dots,n\}}\lambda_k\cdot_U f(x_k)
 &&\left(\because\ \blkref{claim_linear_map_maps_sum_over_finite_set_to_sum_of_values}\right)\\
+&=\sum_{k=1}^{n}\lambda_{\mathrm{id}_n(k)}\cdot_U f(x_{\mathrm{id}_n(k)})
+&&\left(\because\ \blkref{def_sum_over_finite_set}\ \text{を}\ U\ \text{と番号付け}\ (n,\mathrm{id}_n)\ \text{で}\right)\\
 &=\sum_{k=1}^{n}\lambda_k\cdot_U f(x_k)
-&&\left(\because\ \blkref{def_sum_over_finite_set}\ \text{を}\ U\ \text{と番号付け}\ (n,\mathrm{id}_n)\ \text{で}\right).
+&&\left(\because\ \text{各}\ k\ \text{で}\ \mathrm{id}_n(k)=k\text{。}\blkref{claim_linear_combinations_with_equal_terms_are_equal}\right).
 \end{aligned}`),
     ],
   },
@@ -6752,7 +6635,7 @@ f\left(\sum_{k=1}^{n}\lambda_k\cdot_V x_k\right)
 &=\sum_{k=1}^{n}\delta_{x,e(k)}\cdot_V v_{e(k)}
 &&\left(\because\ \blkref{def_sum_over_finite_set}\ \text{を}\ (n,e)\ \text{と係数}\ \lambda_y:=\delta_{x,y}\ \text{で}\right)\\
 &=\sum_{k=1}^{n}\delta_{k,j}\cdot_V b_k
-&&\left(\because\ \delta_{x,e(k)}=\delta_{k,j},\ b_k\ \text{の定義}\right)\\
+&&\left(\because\ \text{各}\ k\ \text{で}\ \delta_{x,e(k)}=\delta_{k,j}\ \text{と}\ b_k\ \text{の定義。}\blkref{claim_linear_combinations_with_equal_terms_are_equal}\right)\\
 &=b_j
 &&\left(\because\ \blkref{claim_family_member_is_kronecker_delta_linear_combination}\ \text{を}\ n\in\mathbb{Z}_{\ge 1},\ b,\ j\ \text{で}\right)\\
 &=v_{e(j)}
@@ -7145,7 +7028,7 @@ R_m
 &=\sum_{l=1}^{n'}1_{\mathbb{C}}\cdot_V C^{l}_{n}
 &&\left(\because\ D_{n,n'}\ \text{の定義。}\blkref{def_linear_combination}\right)\\
 &=\sum_{l=1}^{n'}1_{\mathbb{C}}\cdot_V t_{e'(l)}
-&&\left(\because\ C^{l}_{n}=t_{e'(l)}\right)\\
+&&\left(\because\ \text{各}\ l\ \text{で}\ C^{l}_{n}=t_{e'(l)}\text{。}\blkref{claim_linear_combinations_with_equal_terms_are_equal}\right)\\
 &=\sum_{y\in Y}1_{\mathbb{C}}\cdot_V t_y
 &&\left(\because\ \blkref{def_sum_over_finite_set}\ \text{を}\ (n',e')\ \text{で}\right).
 \end{aligned}`),
@@ -7240,106 +7123,15 @@ R_m
         math(String.raw`\alpha_k\cdot_V b_k=\lambda_{e(k)}\cdot_V v_{e(k)}=\mu_{e(k)}\cdot_V u_{e(k)}=\beta_k\cdot_V c_k`),
         " である。",
       ]),
-      paragraph([
-        "族 ",
-        math(String.raw`b_1,\dots,b_n`),
-        " と係数 ",
-        math(String.raw`\alpha_1,\dots,\alpha_n`),
-        "、族 ",
-        math(String.raw`c_1,\dots,c_n`),
-        " と係数 ",
-        math(String.raw`\beta_1,\dots,\beta_n`),
-        " について、線型結合の定義（",
-        ref("def_linear_combination"),
-        "）が帰納的に定める ",
-        math(String.raw`V`),
-        " の元 ",
-        math(String.raw`L_m`),
-        "（",
-        math(String.raw`m\in\{0,1,\dots,n\}`),
-        "）を、順に ",
-        math(String.raw`L^{b}_m`),
-        "、",
-        math(String.raw`L^{c}_m`),
-        " と書く。すなわち次である。",
-      ]),
-      list([
-        [
-          math(String.raw`L^{b}_0:=0_V`),
-          "、",
-          math(String.raw`L^{b}_m:=L^{b}_{m-1}+_V(\alpha_m\cdot_V b_m)`),
-          "（",
-          math(String.raw`1\le m\le n`),
-          "）",
-        ],
-        [
-          math(String.raw`L^{c}_0:=0_V`),
-          "、",
-          math(String.raw`L^{c}_m:=L^{c}_{m-1}+_V(\beta_m\cdot_V c_m)`),
-          "（",
-          math(String.raw`1\le m\le n`),
-          "）",
-        ],
-      ]),
-      paragraph([
-        "すべての ",
-        math(String.raw`m\in\{0,1,\dots,n\}`),
-        " について ",
-        math(String.raw`L^{b}_m=L^{c}_m`),
-        " であることを、",
-        math(String.raw`m`),
-        " についての帰納法で示す。",
-      ]),
-      paragraph([math(String.raw`m=0`), " のとき："]),
-      displayMath(String.raw`\begin{aligned}
-L^{b}_0
-&=0_V
-&&\left(\because\ L^{b}_0\ \text{の定義。}\blkref{def_linear_combination}\right)\\
-&=L^{c}_0
-&&\left(\because\ L^{c}_0\ \text{の定義。}\blkref{def_linear_combination}\right).
-\end{aligned}`),
-      paragraph([
-        math(String.raw`1\le m\le n`),
-        " とし、",
-        math(String.raw`L^{b}_{m-1}=L^{c}_{m-1}`),
-        " が成り立つと仮定する（帰納法の仮定）。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-L^{b}_m
-&=L^{b}_{m-1}+_V(\alpha_m\cdot_V b_m)
-&&\left(\because\ L^{b}_m\ \text{の定義。}\blkref{def_linear_combination}\right)\\
-&=L^{c}_{m-1}+_V(\alpha_m\cdot_V b_m)
-&&\left(\because\ \text{帰納法の仮定}\right)\\
-&=L^{c}_{m-1}+_V(\beta_m\cdot_V c_m)
-&&\left(\because\ \alpha_m\cdot_V b_m=\beta_m\cdot_V c_m\right)\\
-&=L^{c}_m
-&&\left(\because\ L^{c}_m\ \text{の定義。}\blkref{def_linear_combination}\right).
-\end{aligned}`),
-      paragraph([
-        "以上で、すべての ",
-        math(String.raw`m\in\{0,1,\dots,n\}`),
-        " について ",
-        math(String.raw`L^{b}_m=L^{c}_m`),
-        " が示された（",
-        math(String.raw`n=0`),
-        " のときは ",
-        math(String.raw`m=0`),
-        " の場合だけで足りる）。これを ",
-        math(String.raw`m=n`),
-        " で使い、主張の左辺から始める。",
-      ]),
+      paragraph(["主張の左辺から始める。"]),
       displayMath(String.raw`\begin{aligned}
 \sum_{x\in X}\lambda_x\cdot_V v_x
 &=\sum_{k=1}^{n}\lambda_{e(k)}\cdot_V v_{e(k)}
 &&\left(\because\ \blkref{def_sum_over_finite_set}\ \text{を}\ (n,e)\ \text{で}\right)\\
 &=\sum_{k=1}^{n}\alpha_k\cdot_V b_k
 &&\left(\because\ \alpha_k,\ b_k\ \text{の定義}\right)\\
-&=L^{b}_n
-&&\left(\because\ L^{b}_n\ \text{の定義。}\blkref{def_linear_combination}\right)\\
-&=L^{c}_n
-&&\left(\because\ \text{上の帰納法の}\ m=n\right)\\
 &=\sum_{k=1}^{n}\beta_k\cdot_V c_k
-&&\left(\because\ L^{c}_n\ \text{の定義。}\blkref{def_linear_combination}\right)\\
+&&\left(\because\ \text{各}\ k\ \text{で}\ \alpha_k\cdot_V b_k=\beta_k\cdot_V c_k\text{。}\blkref{claim_linear_combinations_with_equal_terms_are_equal}\right)\\
 &=\sum_{k=1}^{n}\mu_{e(k)}\cdot_V u_{e(k)}
 &&\left(\because\ \beta_k,\ c_k\ \text{の定義}\right)\\
 &=\sum_{x\in X}\mu_x\cdot_V u_x
@@ -12119,7 +11911,7 @@ x+_A\bigl((-1_{\mathbb{C}})\ast_A 0_A\bigr)
 &\quad=\left(\sum_{i=1}^{n}\kappa_i\cdot_{V_1\oplus V_2}c_i\right)+_{V_1\oplus V_2}\left(\sum_{j=1}^{n'}\kappa_{n+j}\cdot_{V_1\oplus V_2}c_{n+j}\right)
 &&\left(\because\ \blkref{claim_splitting_linear_combination_into_first_and_last_terms}\right)\\
 &\quad=\left(\sum_{i=1}^{n}\kappa_i\cdot_{V_1\oplus V_2}\mathrm{in}_1(b_i)\right)+_{V_1\oplus V_2}\left(\sum_{j=1}^{n'}\kappa_{n+j}\cdot_{V_1\oplus V_2}\mathrm{in}_2(b'_j)\right)
-&&\left(\because\ c\ \text{の定義}\right)\\
+&&\left(\because\ \text{各}\ i,\ j\ \text{で}\ c\ \text{の定義。}\blkref{claim_linear_combinations_with_equal_terms_are_equal}\right)\\
 &\quad=\left(\sum_{i\in\{1,\dots,n\}}\kappa_i\cdot_{V_1\oplus V_2}\mathrm{in}_1(b_i)\right)+_{V_1\oplus V_2}\left(\sum_{j\in\{1,\dots,n'\}}\kappa_{n+j}\cdot_{V_1\oplus V_2}\mathrm{in}_2(b'_j)\right)
 &&\left(\because\ \blkref{def_sum_over_finite_set}\ \text{を番号付け}\ (n,\mathrm{id}_n),\ (n',\mathrm{id}_{n'})\ \text{で}\right)\\
 &\quad=\mathrm{in}_1\left(\sum_{i\in\{1,\dots,n\}}\kappa_i\cdot_{V_1}b_i\right)+_{V_1\oplus V_2}\mathrm{in}_2\left(\sum_{j\in\{1,\dots,n'\}}\kappa_{n+j}\cdot_{V_2}b'_j\right)
@@ -12242,7 +12034,7 @@ x+_A\bigl((-1_{\mathbb{C}})\ast_A 0_A\bigr)
 &=\left(\sum_{i=1}^{n}\kappa_i\cdot_{V_1}b_i,\ \sum_{j=1}^{n'}\kappa_{n+j}\cdot_{V_2}b'_j\right)
 &&\left(\because\ \text{成分の等式}\right)\\
 &=\left(\sum_{i=1}^{n}\mu_i\cdot_{V_1}b_i,\ \sum_{j=1}^{n'}\nu_j\cdot_{V_2}b'_j\right)
-&&\left(\because\ \kappa_k\ \text{の定義}\right)\\
+&&\left(\because\ \text{各}\ i,\ j\ \text{で}\ \kappa_k\ \text{の定義。}\blkref{claim_linear_combinations_with_equal_terms_are_equal}\right)\\
 &=(x_1,\ x_2)
 &&\left(\because\ \mu_i,\ \nu_j\ \text{の取り方}\right).
 \end{aligned}`),
@@ -14057,7 +13849,15 @@ P_m
         math(String.raw`r\in\{1,\dots,k\}`),
         " について ",
         math(String.raw`\alpha_r:=\beta^{b}_{y(r)}\bigl((b\circ x)(r)\bigr)\in\mathbb{C}`),
-        " と置く。",
+        " と置く（",
+        math(String.raw`\beta^{b}_{i}`),
+        " は基底 ",
+        math(String.raw`b`),
+        " についての第 ",
+        math(String.raw`i`),
+        " 座標の写像。",
+        ref("claim_coordinate_map_is_linear_form"),
+        "）。",
       ]),
       displayMath(String.raw`\begin{aligned}
 \alpha_r
@@ -14408,6 +14208,10 @@ P_m
         "、",
         math(String.raw`\lambda\in\mathbb{C}`),
         " を任意に取る。",
+        math(String.raw`X`),
+        " は有限集合である（",
+        ref("claim_base_n_numbering_is_numbering_of_maps"),
+        "）。",
       ]),
       displayMath(String.raw`\begin{aligned}
 \overline{h}(F+_T G)
@@ -14659,7 +14463,7 @@ g(v)
 &=\sum_{i=1}^{n}\mu_i\cdot_U g\bigl(v[j\mapsto b_i]\bigr)
 &&\left(\because\ g^{v,j}\ \text{は線型写像。}\blkref{claim_linear_map_maps_linear_combination_to_linear_combination_of_values}\right)\\
 &=\sum_{i=1}^{n}\mu_i\cdot_U g'\bigl(v[j\mapsto b_i]\bigr)
-&&\left(\because\ v[j\mapsto b_i]\in B_{j-1}\ \text{と帰納法の仮定}\right)\\
+&&\left(\because\ \text{各}\ i\ \text{で}\ v[j\mapsto b_i]\in B_{j-1}\ \text{と帰納法の仮定。}\blkref{claim_linear_combinations_with_equal_terms_are_equal}\right)\\
 &=g'\left(v\left[j\mapsto \sum_{i=1}^{n}\mu_i\cdot_V b_i\right]\right)
 &&\left(\because\ g'^{\,v,j}\ \text{は線型写像。}\blkref{claim_linear_map_maps_linear_combination_to_linear_combination_of_values}\right)\\
 &=g'(v)
@@ -14757,6 +14561,10 @@ g(v)
         "）。",
         math(String.raw`x\in X`),
         " を任意に取る。",
+        math(String.raw`X`),
+        " は有限集合である（",
+        ref("claim_base_n_numbering_is_numbering_of_maps"),
+        "）。",
       ]),
       displayMath(String.raw`\begin{aligned}
 (\overline{h}\circ\tau)(b\circ x)
@@ -14819,7 +14627,7 @@ g(v)
       paragraph([
         math(String.raw`T`),
         " は ℂ-線型空間であり（",
-        ref("claim_complex_valued_maps_on_set_form_complex_vector_space"),
+        ref("def_construction_of_k_fold_tensor_product"),
         "）、",
         math(String.raw`\tau`),
         " は ",
@@ -14855,6 +14663,16 @@ g(v)
         " を満たす線型写像とする。",
         math(String.raw`F\in T`),
         " を任意に取る。",
+        math(String.raw`X`),
+        " は有限集合であり（",
+        ref("claim_base_n_numbering_is_numbering_of_maps"),
+        "）、",
+        math(String.raw`x\in X`),
+        " について ",
+        math(String.raw`b\circ x`),
+        " を ",
+        ref("claim_coordinate_product_map_at_basis_tuples_is_kronecker_delta"),
+        " のものとする。",
       ]),
       displayMath(String.raw`\begin{aligned}
 g(F)
@@ -16986,7 +16804,7 @@ m_{0,l}\bigl(\tau_0(\varepsilon_V),\tau_l(u')\bigr)
     statement: [
       paragraph([
         math(String.raw`V`), "、", math(String.raw`(T_j,\tau_j)_{j\in\mathbb{Z}_{\ge 0}}`), "、", math(String.raw`m_{k,l}`),
-        "、", math(String.raw`\varepsilon_V`), " を ", ref("claim_product_with_image_of_empty_tuple_on_left"), " のものとし、",
+        " を ", ref("def_product_of_tensors"), " のもの、", math(String.raw`\varepsilon_V`), " を空の組（", ref("def_empty_tuple_of_vector_space_elements"), "）とし、",
         math(String.raw`k\in\mathbb{Z}_{\ge 0}`), "、", math(String.raw`F\in T_k`), " とする。", math(String.raw`k+0=k`),
         " なので左辺は ", math(String.raw`T_k`), " の元であり、次が成り立つ。",
       ]),
@@ -17213,7 +17031,7 @@ m_{i,p-i}(x_i,y_{p-i})
       paragraph([
         math(String.raw`(E_j)_{j\in\mathbb{Z}_{\ge 0}}`), " を ", ref("def_direct_sum_of_family_of_vector_spaces"), " のもの、",
         math(String.raw`(D,+_D,\ast_D,0_D)`), " をその直和（", ref("def_operations_on_direct_sum_of_family_of_vector_spaces"),
-        "）とし、", math(String.raw`k\in\mathbb{Z}_{\ge 0}`), " とする。写像 ", math(String.raw`\mathrm{pr}_k:D\to E_k`), " を ",
+        "。ℂ-線型空間である。", ref("claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space"), "）とし、", math(String.raw`k\in\mathbb{Z}_{\ge 0}`), " とする。写像 ", math(String.raw`\mathrm{pr}_k:D\to E_k`), " を ",
         math(String.raw`\mathrm{pr}_k(x):=x_k`), " で定める。このとき ", math(String.raw`\mathrm{pr}_k`), " は線型写像（",
         ref("def_linear_map"), "）である。",
       ]),
@@ -17249,7 +17067,7 @@ m_{i,p-i}(x_i,y_{p-i})
     statement: [
       paragraph([
         math(String.raw`D`), " と ", math(String.raw`\star_D`), " を ", ref("def_product_of_tensor_algebra"),
-        " のものとし、", math(String.raw`x\in D`), " とする。このとき、", math(String.raw`y,y'\in D`), " と ",
+        " のもの（", math(String.raw`(D,+_D,\ast_D,0_D)`), " は ℂ-線型空間である。", ref("claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space"), "）とし、", math(String.raw`x\in D`), " とする。このとき、", math(String.raw`y,y'\in D`), " と ",
         math(String.raw`\lambda\in\mathbb{C}`), " について次の二つが成り立つ。すなわち写像 ",
         math(String.raw`x\star_D\bullet:D\to D`), "（", math(String.raw`z\mapsto x\star_D z`), "）は線型写像（",
         ref("def_linear_map"), "）である。",
@@ -17262,7 +17080,7 @@ m_{i,p-i}(x_i,y_{p-i})
     proof: [
       paragraph([
         math(String.raw`p\in\mathbb{Z}_{\ge 0}`), " を任意に取り、第 ", math(String.raw`p`), " 成分を比べる（",
-        ref("def_direct_sum_of_family_of_vector_spaces"), "）。", math(String.raw`i\in\{0,\dots,p\}`), " について ",
+        ref("def_direct_sum_of_family_of_vector_spaces"), "）。", math(String.raw`\{0,\dots,p\}`), " は有限集合である（", ref("claim_numbering_of_initial_segment_from_zero"), "）。", math(String.raw`i\in\{0,\dots,p\}`), " について ",
         math(String.raw`a_i:=m_{i,p-i}(x_i,y_{p-i})`), "、", math(String.raw`a'_i:=m_{i,p-i}(x_i,y'_{p-i})`),
         " と置く（", math(String.raw`T_p`), " の元）。各 ", math(String.raw`i`), " について、",
         math(String.raw`m_{i,p-i}(x_i,\bullet)`), " は線型写像なので（", ref("claim_product_of_tensors_is_linear_in_second_factor"),
@@ -17272,7 +17090,7 @@ m_{i,p-i}(x_i,y_{p-i})
       displayMath(String.raw`\begin{aligned}
 \bigl(x\star_D(y+_D y')\bigr)_p
 &=\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}m_{i,p-i}\bigl(x_i,(y+_D y')_{p-i}\bigr)
-&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\right)\\
+&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\text{、}\blkref{claim_convolution_of_tensor_algebra_elements_lies_in_direct_sum}\right)\\
 &=\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}m_{i,p-i}\bigl(x_i,y_{p-i}+_{T_{p-i}}y'_{p-i}\bigr)
 &&\left(\because\ +_D\ \text{の定義と}\ \blkref{claim_sum_over_finite_set_depends_only_on_terms}\right)\\
 &=\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}(a_i+_{T_p}a'_i)
@@ -17280,14 +17098,14 @@ m_{i,p-i}(x_i,y_{p-i})
 &=\left(\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}a_i\right)+_{T_p}\left(\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}a'_i\right)
 &&\left(\because\ \blkref{claim_sum_of_sums_over_finite_set_with_same_coefficients}\right)\\
 &=(x\star_D y)_p+_{T_p}(x\star_D y')_p
-&&\left(\because\ \star_D\ \text{の定義を二か所に適用。}\blkref{def_product_of_tensor_algebra}\right)\\
+&&\left(\because\ \star_D\ \text{の定義を二か所に適用。}\blkref{def_product_of_tensor_algebra}\text{、}\blkref{claim_convolution_of_tensor_algebra_elements_lies_in_direct_sum}\right)\\
 &=(x\star_D y+_D x\star_D y')_p
 &&\left(\because\ +_D\ \text{の定義。}\blkref{def_operations_on_direct_sum_of_family_of_vector_spaces}\right).
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 \bigl(x\star_D(\lambda\ast_D y)\bigr)_p
 &=\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}m_{i,p-i}\bigl(x_i,(\lambda\ast_D y)_{p-i}\bigr)
-&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\right)\\
+&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\text{、}\blkref{claim_convolution_of_tensor_algebra_elements_lies_in_direct_sum}\right)\\
 &=\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}m_{i,p-i}\bigl(x_i,\lambda\cdot_{T_{p-i}}y_{p-i}\bigr)
 &&\left(\because\ \ast_D\ \text{の定義と}\ \blkref{claim_sum_over_finite_set_depends_only_on_terms}\right)\\
 &=\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}(\lambda\cdot_{T_p}a_i)
@@ -17299,7 +17117,7 @@ m_{i,p-i}(x_i,y_{p-i})
 &=\lambda\cdot_{T_p}\left(\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}a_i\right)
 &&\left(\because\ \blkref{claim_scalar_multiple_of_sum_over_finite_set}\ \text{を}\ \rho=\lambda\ \text{で}\right)\\
 &=\lambda\cdot_{T_p}(x\star_D y)_p
-&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\right)\\
+&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\text{、}\blkref{claim_convolution_of_tensor_algebra_elements_lies_in_direct_sum}\right)\\
 &=\bigl(\lambda\ast_D(x\star_D y)\bigr)_p
 &&\left(\because\ \ast_D\ \text{の定義。}\blkref{def_operations_on_direct_sum_of_family_of_vector_spaces}\right).
 \end{aligned}`),
@@ -17314,7 +17132,7 @@ m_{i,p-i}(x_i,y_{p-i})
     statement: [
       paragraph([
         math(String.raw`D`), " と ", math(String.raw`\star_D`), " を ", ref("def_product_of_tensor_algebra"),
-        " のものとし、", math(String.raw`y\in D`), " とする。このとき、", math(String.raw`x,x'\in D`), " と ",
+        " のもの（", math(String.raw`(D,+_D,\ast_D,0_D)`), " は ℂ-線型空間である。", ref("claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space"), "）とし、", math(String.raw`y\in D`), " とする。このとき、", math(String.raw`x,x'\in D`), " と ",
         math(String.raw`\lambda\in\mathbb{C}`), " について次の二つが成り立つ。すなわち写像 ",
         math(String.raw`\bullet\star_D y:D\to D`), "（", math(String.raw`z\mapsto z\star_D y`), "）は線型写像（",
         ref("def_linear_map"), "）である。",
@@ -17327,7 +17145,7 @@ m_{i,p-i}(x_i,y_{p-i})
     proof: [
       paragraph([
         math(String.raw`p\in\mathbb{Z}_{\ge 0}`), " を任意に取り、第 ", math(String.raw`p`), " 成分を比べる（",
-        ref("def_direct_sum_of_family_of_vector_spaces"), "）。", math(String.raw`i\in\{0,\dots,p\}`), " について ",
+        ref("def_direct_sum_of_family_of_vector_spaces"), "）。", math(String.raw`\{0,\dots,p\}`), " は有限集合である（", ref("claim_numbering_of_initial_segment_from_zero"), "）。", math(String.raw`i\in\{0,\dots,p\}`), " について ",
         math(String.raw`a_i:=m_{i,p-i}(x_i,y_{p-i})`), "、", math(String.raw`a'_i:=m_{i,p-i}(x'_i,y_{p-i})`),
         " と置く。各 ", math(String.raw`i`), " について、", math(String.raw`m_{i,p-i}(\bullet,y_{p-i})`), " は線型写像なので（",
         ref("claim_product_of_tensors_is_linear_in_first_factor"), "）、",
@@ -17337,7 +17155,7 @@ m_{i,p-i}(x_i,y_{p-i})
       displayMath(String.raw`\begin{aligned}
 \bigl((x+_D x')\star_D y\bigr)_p
 &=\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}m_{i,p-i}\bigl((x+_D x')_i,y_{p-i}\bigr)
-&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\right)\\
+&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\text{、}\blkref{claim_convolution_of_tensor_algebra_elements_lies_in_direct_sum}\right)\\
 &=\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}m_{i,p-i}\bigl(x_i+_{T_i}x'_i,y_{p-i}\bigr)
 &&\left(\because\ +_D\ \text{の定義と}\ \blkref{claim_sum_over_finite_set_depends_only_on_terms}\right)\\
 &=\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}(a_i+_{T_p}a'_i)
@@ -17345,14 +17163,14 @@ m_{i,p-i}(x_i,y_{p-i})
 &=\left(\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}a_i\right)+_{T_p}\left(\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}a'_i\right)
 &&\left(\because\ \blkref{claim_sum_of_sums_over_finite_set_with_same_coefficients}\right)\\
 &=(x\star_D y)_p+_{T_p}(x'\star_D y)_p
-&&\left(\because\ \star_D\ \text{の定義を二か所に適用。}\blkref{def_product_of_tensor_algebra}\right)\\
+&&\left(\because\ \star_D\ \text{の定義を二か所に適用。}\blkref{def_product_of_tensor_algebra}\text{、}\blkref{claim_convolution_of_tensor_algebra_elements_lies_in_direct_sum}\right)\\
 &=(x\star_D y+_D x'\star_D y)_p
 &&\left(\because\ +_D\ \text{の定義。}\blkref{def_operations_on_direct_sum_of_family_of_vector_spaces}\right).
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 \bigl((\lambda\ast_D x)\star_D y\bigr)_p
 &=\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}m_{i,p-i}\bigl((\lambda\ast_D x)_i,y_{p-i}\bigr)
-&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\right)\\
+&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\text{、}\blkref{claim_convolution_of_tensor_algebra_elements_lies_in_direct_sum}\right)\\
 &=\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}m_{i,p-i}\bigl(\lambda\cdot_{T_i}x_i,y_{p-i}\bigr)
 &&\left(\because\ \ast_D\ \text{の定義と}\ \blkref{claim_sum_over_finite_set_depends_only_on_terms}\right)\\
 &=\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}(\lambda\cdot_{T_p}a_i)
@@ -17364,7 +17182,7 @@ m_{i,p-i}(x_i,y_{p-i})
 &=\lambda\cdot_{T_p}\left(\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}a_i\right)
 &&\left(\because\ \blkref{claim_scalar_multiple_of_sum_over_finite_set}\ \text{を}\ \rho=\lambda\ \text{で}\right)\\
 &=\lambda\cdot_{T_p}(x\star_D y)_p
-&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\right)\\
+&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\text{、}\blkref{claim_convolution_of_tensor_algebra_elements_lies_in_direct_sum}\right)\\
 &=\bigl(\lambda\ast_D(x\star_D y)\bigr)_p
 &&\left(\because\ \ast_D\ \text{の定義。}\blkref{def_operations_on_direct_sum_of_family_of_vector_spaces}\right).
 \end{aligned}`),
@@ -17387,7 +17205,7 @@ m_{i,p-i}(x_i,y_{p-i})
     proof: [
       paragraph([
         math(String.raw`x:=\mathrm{emb}_k(F)`), "、", math(String.raw`y:=\mathrm{emb}_l(G)`), " と置き、",
-        math(String.raw`p\in\mathbb{Z}_{\ge 0}`), " を任意に取る。", math(String.raw`i\in\{0,\dots,p\}`), " について ",
+        math(String.raw`p\in\mathbb{Z}_{\ge 0}`), " を任意に取る。", math(String.raw`\{0,\dots,p\}`), " は有限集合である（", ref("claim_numbering_of_initial_segment_from_zero"), "）。", math(String.raw`i\in\{0,\dots,p\}`), " について ",
         math(String.raw`w_i:=m_{i,p-i}(x_i,y_{p-i})\in T_p`), " と置く。線型写像 ", math(String.raw`m_{i,p-i}(\bullet,y_{p-i})`),
         " と ", math(String.raw`m_{i,p-i}(x_i,\bullet)`), "（", ref("claim_product_of_tensors_is_linear_in_first_factor"), "、",
         ref("claim_product_of_tensors_is_linear_in_second_factor"), "）は零ベクトルを零ベクトルへ移す（",
@@ -17400,12 +17218,12 @@ m_{i,p-i}(x_i,y_{p-i})
         "）。", math(String.raw`\{0,\dots,p\}`), " の元についてのクロネッカーのデルタ（", ref("def_kronecker_delta"), "）を使うと、",
         math(String.raw`i=k`), " なら ", math(String.raw`1_{\mathbb{C}}\cdot_{T_p}w_i=\delta_{k,i}\cdot_{T_p}w_i`), "、",
         math(String.raw`i\neq k`), " なら ", math(String.raw`1_{\mathbb{C}}\cdot_{T_p}w_i=0_{T_p}=\delta_{k,i}\cdot_{T_p}w_i`),
-        " である（", ref("claim_scalar_multiple_of_zero_vector_is_zero_vector"), "、", ref("claim_zero_scalar_multiple_is_zero_vector"), "）。",
+        " である（", ref("def_kronecker_delta"), "。", math(String.raw`i\neq k`), " では ", math(String.raw`w_i=0_{T_p}`), " に ", ref("claim_scalar_multiple_of_zero_vector_is_zero_vector"), " を両辺で当てる）。",
       ]),
       displayMath(String.raw`\begin{aligned}
 (x\star_D y)_{k+l}
 &=\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}w_i
-&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\right)\\
+&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\text{、}\blkref{claim_convolution_of_tensor_algebra_elements_lies_in_direct_sum}\right)\\
 &=\sum_{i\in\{0,\dots,p\}}\delta_{k,i}\cdot_{T_p}w_i
 &&\left(\because\ \text{上の各項の等式と}\ \blkref{claim_sum_over_finite_set_depends_only_on_terms}\right)\\
 &=w_k
@@ -17425,7 +17243,7 @@ m_{i,p-i}(x_i,y_{p-i})
       displayMath(String.raw`\begin{aligned}
 (x\star_D y)_p
 &=\sum_{i\in\{0,\dots,p\}}1_{\mathbb{C}}\cdot_{T_p}w_i
-&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\right)\\
+&&\left(\because\ \star_D\ \text{の定義。}\blkref{def_product_of_tensor_algebra}\text{、}\blkref{claim_convolution_of_tensor_algebra_elements_lies_in_direct_sum}\right)\\
 &=0_{T_p}
 &&\left(\because\ \blkref{claim_sum_over_finite_set_of_zero_terms_is_zero}\right)\\
 &=\Bigl(\mathrm{emb}_{k+l}\bigl(m_{k,l}(F,G)\bigr)\Bigr)_p
@@ -17444,7 +17262,7 @@ m_{i,p-i}(x_i,y_{p-i})
       paragraph([
         math(String.raw`(E_j)_{j\in\mathbb{Z}_{\ge 0}}`), " を ", ref("def_direct_sum_of_family_of_vector_spaces"), " のもの、",
         math(String.raw`(D,+_D,\ast_D,0_D)`), " をその直和（", ref("def_operations_on_direct_sum_of_family_of_vector_spaces"),
-        "）、", math(String.raw`\mathrm{emb}_i:E_i\to D`), " を第 ", math(String.raw`i`), " 成分への埋め込み写像（",
+        "。ℂ-線型空間である。", ref("claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space"), "）、", math(String.raw`\mathrm{emb}_i:E_i\to D`), " を第 ", math(String.raw`i`), " 成分への埋め込み写像（",
         ref("def_embedding_into_component_of_direct_sum_of_family"), "）とする。", math(String.raw`x\in D`), " とし、",
         math(String.raw`N\in\mathbb{Z}_{\ge 0}`), " を ", math(String.raw`x`), " の零の境とする。", math(String.raw`\{0,\dots,N\}`),
         " は有限集合なので（", ref("claim_numbering_of_initial_segment_from_zero"), "）、", math(String.raw`D`),
@@ -17470,8 +17288,8 @@ s_j
       paragraph([
         math(String.raw`j\le N`), " のとき：", math(String.raw`j\in\{0,\dots,N\}`), " である。", math(String.raw`i=j`), " なら ",
         math(String.raw`1_{\mathbb{C}}\cdot_{E_j}v_i=\delta_{j,i}\cdot_{E_j}v_i`), "、", math(String.raw`i\neq j`), " なら ",
-        math(String.raw`1_{\mathbb{C}}\cdot_{E_j}v_i=0_{E_j}=\delta_{j,i}\cdot_{E_j}v_i`), " である（", ref("def_kronecker_delta"), "、",
-        ref("claim_scalar_multiple_of_zero_vector_is_zero_vector"), "、", ref("claim_zero_scalar_multiple_is_zero_vector"), "）。",
+        math(String.raw`1_{\mathbb{C}}\cdot_{E_j}v_i=0_{E_j}=\delta_{j,i}\cdot_{E_j}v_i`), " である（", ref("def_kronecker_delta"), "。", math(String.raw`i\neq j`), " では ", math(String.raw`v_i=0_{E_j}`), " に ",
+        ref("claim_scalar_multiple_of_zero_vector_is_zero_vector"), " を両辺で当てる）。",
       ]),
       displayMath(String.raw`\begin{aligned}
 \sum_{i\in\{0,\dots,N\}}1_{\mathbb{C}}\cdot_{E_j}v_i
@@ -17516,7 +17334,7 @@ s_j
         math(String.raw`I:=\{0,\dots,N_x\}`), "、", math(String.raw`J:=\{0,\dots,N_y\}`), "、", math(String.raw`K:=\{0,\dots,N_z\}`),
         "、", math(String.raw`a_i:=\mathrm{emb}_i(x_i)`), "（", math(String.raw`i\in I`), "）、", math(String.raw`b_j:=\mathrm{emb}_j(y_j)`),
         "（", math(String.raw`j\in J`), "）、", math(String.raw`c_k:=\mathrm{emb}_k(z_k)`), "（", math(String.raw`k\in K`), "）と置く。",
-        ref("claim_element_of_direct_sum_of_family_is_sum_of_embedded_components"), " により ",
+        math(String.raw`I,\ J,\ K`), " は有限集合であり（", ref("claim_numbering_of_initial_segment_from_zero"), "）、ℂ-線型空間 ", math(String.raw`(D,+_D,\ast_D,0_D)`), "（", ref("claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space"), "）の中で ", ref("claim_element_of_direct_sum_of_family_is_sum_of_embedded_components"), " により ",
         math(String.raw`x=\sum_{i\in I}1_{\mathbb{C}}\ast_D a_i`), "、", math(String.raw`y=\sum_{j\in J}1_{\mathbb{C}}\ast_D b_j`), "、",
         math(String.raw`z=\sum_{k\in K}1_{\mathbb{C}}\ast_D c_k`), " である。写像 ", math(String.raw`w\star_D\bullet`), " と ",
         math(String.raw`\bullet\star_D w`), "（", math(String.raw`w\in D`), "）は線型写像なので（",
@@ -17603,7 +17421,7 @@ s_j
     ],
     proof: [
       paragraph([
-        math(String.raw`N`), " を ", math(String.raw`x`), " の零の境、", math(String.raw`I:=\{0,\dots,N\}`), " とすると ",
+        math(String.raw`N`), " を ", math(String.raw`x`), " の零の境、", math(String.raw`I:=\{0,\dots,N\}`), "（有限集合である。", ref("claim_numbering_of_initial_segment_from_zero"), "）とすると、ℂ-線型空間 ", math(String.raw`(D,+_D,\ast_D,0_D)`), "（", ref("claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space"), "）の中で ",
         math(String.raw`x=\sum_{i\in I}1_{\mathbb{C}}\ast_D\mathrm{emb}_i(x_i)`), " である（",
         ref("claim_element_of_direct_sum_of_family_is_sum_of_embedded_components"), "）。各 ", math(String.raw`i\in I`), " について ",
         math(String.raw`0+i=i`), " なので次が成り立つ。",
@@ -17643,7 +17461,7 @@ s_j
     ],
     proof: [
       paragraph([
-        math(String.raw`N`), " を ", math(String.raw`x`), " の零の境、", math(String.raw`I:=\{0,\dots,N\}`), " とすると ",
+        math(String.raw`N`), " を ", math(String.raw`x`), " の零の境、", math(String.raw`I:=\{0,\dots,N\}`), "（有限集合である。", ref("claim_numbering_of_initial_segment_from_zero"), "）とすると、ℂ-線型空間 ", math(String.raw`(D,+_D,\ast_D,0_D)`), "（", ref("claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space"), "）の中で ",
         math(String.raw`x=\sum_{i\in I}1_{\mathbb{C}}\ast_D\mathrm{emb}_i(x_i)`), " である（",
         ref("claim_element_of_direct_sum_of_family_is_sum_of_embedded_components"), "）。各 ", math(String.raw`i\in I`), " について ",
         math(String.raw`i+0=i`), " なので次が成り立つ。",
@@ -17773,7 +17591,7 @@ x\star_D 1_D
       paragraph([
         math(String.raw`V`), "、", math(String.raw`T(V)`), "、", math(String.raw`\iota`), " を ",
         ref("def_embedding_of_vector_space_into_tensor_algebra"), " のものとする。このとき ", math(String.raw`\iota`), " は ",
-        math(String.raw`V`), " から ", math(String.raw`U_{\mathrm{vec}}(T(V))`), "（", ref("def_underlying_ring_and_vector_space_of_algebra"),
+        math(String.raw`V`), " から ", math(String.raw`U_{\mathrm{vec}}(T(V))`), "（", math(String.raw`T(V)`), " は ℂ-代数である。", ref("claim_tensor_algebra_is_complex_algebra"), "、", ref("def_underlying_ring_and_vector_space_of_algebra"),
         "）への線型写像（", ref("def_linear_map"), "）である。",
       ]),
     ],
@@ -17900,7 +17718,7 @@ x\star_D 1_D
         math(String.raw`V`), "、", math(String.raw`(T_j,\tau_j)_{j\in\mathbb{Z}_{\ge 0}}`), "、", math(String.raw`\mathrm{emb}_k`), "、",
         math(String.raw`T(V)`), "、", math(String.raw`\iota`), " を ", ref("def_embedding_of_vector_space_into_tensor_algebra"),
         " のものとし、", math(String.raw`B`), " を ", math(String.raw`\iota(V)\subseteq B`), " を満たす ", math(String.raw`T(V)`),
-        " の部分代数（", ref("def_subalgebra"), "）とする。このとき、すべての ", math(String.raw`k\in\mathbb{Z}_{\ge 0}`), " と ",
+        "（ℂ-代数である。", ref("claim_tensor_algebra_is_complex_algebra"), "）の部分代数（", ref("def_subalgebra"), "）とする。このとき、すべての ", math(String.raw`k\in\mathbb{Z}_{\ge 0}`), " と ",
         math(String.raw`u\in V^{\{1,\dots,k\}}`), " について ", math(String.raw`\mathrm{emb}_k\bigl(\tau_k(u)\bigr)\in B`), " である。",
       ]),
     ],
@@ -17952,7 +17770,7 @@ x\star_D 1_D
     statement: [
       paragraph([
         math(String.raw`V`), "、", math(String.raw`T(V)`), "、", math(String.raw`\iota`), " を ", ref("def_embedding_of_vector_space_into_tensor_algebra"),
-        " のものとする。このとき ", math(String.raw`\iota(V)`), " は ", math(String.raw`T(V)`), " を生成する（", ref("def_subset_generates_algebra"), "）。",
+        " のものとする。", math(String.raw`T(V)`), " は ℂ-代数である（", ref("claim_tensor_algebra_is_complex_algebra"), "）。このとき ", math(String.raw`\iota(V)`), " は ", math(String.raw`T(V)`), " を生成する（", ref("def_subset_generates_algebra"), "）。",
       ]),
     ],
     proof: [
@@ -17960,7 +17778,7 @@ x\star_D 1_D
         math(String.raw`b:\{1,\dots,n\}\to V`), " を ", ref("def_vector_space_of_tensor_algebra"), " の基底とする。",
         math(String.raw`B`), " を ", math(String.raw`\iota(V)\subseteq B`), " を満たす ", math(String.raw`T(V)`), " の部分代数とし、",
         math(String.raw`x\in D`), " を任意に取る。", math(String.raw`N`), " を ", math(String.raw`x`), " の零の境、",
-        math(String.raw`I:=\{0,\dots,N\}`), " とすると ", math(String.raw`x=\sum_{i\in I}1_{\mathbb{C}}\ast_D\mathrm{emb}_i(x_i)`),
+        math(String.raw`I:=\{0,\dots,N\}`), "（有限集合である。", ref("claim_numbering_of_initial_segment_from_zero"), "）とすると、ℂ-線型空間 ", math(String.raw`(D,+_D,\ast_D,0_D)`), "（", ref("claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space"), "）の中で ", math(String.raw`x=\sum_{i\in I}1_{\mathbb{C}}\ast_D\mathrm{emb}_i(x_i)`),
         " である（", ref("claim_element_of_direct_sum_of_family_is_sum_of_embedded_components"), "）。",
       ]),
       paragraph([
@@ -18745,14 +18563,18 @@ w'''_r
       ]),
       displayMath(String.raw`\begin{aligned}
 \sum_{i\in\{0,\dots,N'\}}1_{\mathbb{C}}\ast_A F_i(x_i)
-&=\sum_{s=1}^{N'+1}1_{\mathbb{C}}\ast_A g_s
+&=\sum_{s=1}^{N'+1}1_{\mathbb{C}}\ast_A F_{e(s)}(x_{e(s)})
 &&\left(\because\ \blkref{def_sum_over_finite_set}\ \text{を番号付け}\ (N'+1,e)\ \text{で}\right)\\
+&=\sum_{s=1}^{N'+1}1_{\mathbb{C}}\ast_A g_s
+&&\left(\because\ \text{各}\ s\ \text{で}\ e(s)=s-1\ \text{と}\ g_s\ \text{の置き方。}\blkref{claim_linear_combinations_with_equal_terms_are_equal}\right)\\
 &=\left(\sum_{s=1}^{N+1}1_{\mathbb{C}}\ast_A g_s\right)+_A\left(\sum_{t=1}^{d}1_{\mathbb{C}}\ast_A g_{N+1+t}\right)
 &&\left(\because\ \blkref{claim_splitting_linear_combination_into_first_and_last_terms}\ \text{を}\ n=N+1,\ n'=d\ \text{で}\right)\\
 &=\left(\sum_{s=1}^{N+1}1_{\mathbb{C}}\ast_A g_s\right)+_A 0_A
 &&\left(\because\ \text{番号付け}\ (d,\mathrm{id})\ \text{の}\ \blkref{def_sum_over_finite_set}\ \text{と}\ \blkref{claim_sum_over_finite_set_of_zero_terms_is_zero}\right)\\
 &=\sum_{s=1}^{N+1}1_{\mathbb{C}}\ast_A g_s
 &&\left(\because\ U_{\mathrm{vec}}(A)\ \text{の加法の単位元。}\blkref{def_complex_vector_space}\right)\\
+&=\sum_{s=1}^{N+1}1_{\mathbb{C}}\ast_A F_{e(s)}(x_{e(s)})
+&&\left(\because\ \text{各}\ s\ \text{で}\ e(s)=s-1\ \text{と}\ g_s\ \text{の置き方。}\blkref{claim_linear_combinations_with_equal_terms_are_equal}\right)\\
 &=\sum_{i\in\{0,\dots,N\}}1_{\mathbb{C}}\ast_A F_i(x_i)
 &&\left(\because\ \blkref{def_sum_over_finite_set}\ \text{を番号付け}\ (N+1,e)\ \text{で}\right).
 \end{aligned}`),
@@ -18785,14 +18607,14 @@ w'''_r
     statement: [
       paragraph([
         math(String.raw`D`), "、", math(String.raw`A`), "、", math(String.raw`F`), " を ", ref("def_map_from_tensor_algebra_extending_linear_map"),
-        " のものとする。このとき ", math(String.raw`F`), " は ", math(String.raw`(D,+_D,\ast_D,0_D)`), " から ", math(String.raw`U_{\mathrm{vec}}(A)`),
+        " のものとする。このとき ", math(String.raw`F`), " は ℂ-線型空間 ", math(String.raw`(D,+_D,\ast_D,0_D)`), "（", ref("claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space"), "）から ", math(String.raw`U_{\mathrm{vec}}(A)`),
         " への線型写像（", ref("def_linear_map"), "）である。",
       ]),
     ],
     proof: [
       paragraph([
         math(String.raw`x,y\in D`), "、", math(String.raw`\lambda\in\mathbb{C}`), " を任意に取り、", math(String.raw`N`), " を ",
-        math(String.raw`x`), " の零の境と ", math(String.raw`y`), " の零の境の大きい方、", math(String.raw`I:=\{0,\dots,N\}`), " とする。",
+        math(String.raw`x`), " の零の境と ", math(String.raw`y`), " の零の境の大きい方、", math(String.raw`I:=\{0,\dots,N\}`), "（有限集合である。", ref("claim_numbering_of_initial_segment_from_zero"), "）とする。",
         math(String.raw`N`), " は ", math(String.raw`x`), " と ", math(String.raw`y`), " の零の境の条件を満たす（", ref("def_direct_sum_of_family_of_vector_spaces"), "）。",
         math(String.raw`j\in\mathbb{Z}_{\ge 0}`), " が ", math(String.raw`j>N`), " を満たすとき、次が成り立つ。",
       ]),
@@ -18868,7 +18690,7 @@ F(\lambda\ast_D x)
     proof: [
       paragraph([
         math(String.raw`x:=\mathrm{emb}_k(G)`), " と置く。", math(String.raw`k`), " は ", math(String.raw`x`), " の零の境の条件を満たす（",
-        ref("def_embedding_into_component_of_direct_sum_of_family"), "）。", math(String.raw`i\in\{0,\dots,k\}`), " について ",
+        ref("def_embedding_into_component_of_direct_sum_of_family"), "）。", math(String.raw`\{0,\dots,k\}`), " は有限集合である（", ref("claim_numbering_of_initial_segment_from_zero"), "）。", math(String.raw`i\in\{0,\dots,k\}`), " について ",
         math(String.raw`g_i:=F_i(x_i)`), " と置くと、", math(String.raw`g_k=F_k(G)`), " である（", ref("def_embedding_into_component_of_direct_sum_of_family"), "）。",
         math(String.raw`i\neq k`), " なら次が成り立つ。",
       ]),
@@ -18883,8 +18705,8 @@ g_i
 \end{aligned}`),
       paragraph([
         "したがってどの ", math(String.raw`i`), " でも ",
-        math(String.raw`1_{\mathbb{C}}\ast_A g_i=\delta_{k,i}\ast_A g_i`), " である（", ref("def_kronecker_delta"), "、",
-        ref("claim_scalar_multiple_of_zero_vector_is_zero_vector"), "、", ref("claim_zero_scalar_multiple_is_zero_vector"), "）。",
+        math(String.raw`1_{\mathbb{C}}\ast_A g_i=\delta_{k,i}\ast_A g_i`), " である（", ref("def_kronecker_delta"), "。", math(String.raw`i\neq k`), " では ", math(String.raw`g_i=0_A`), " に ",
+        ref("claim_scalar_multiple_of_zero_vector_is_zero_vector"), " を両辺で当てる）。",
       ]),
       displayMath(String.raw`\begin{aligned}
 F(x)
@@ -18982,7 +18804,7 @@ F(1_{T(V)})
       paragraph([
         "（乗法を保つこと）", math(String.raw`x,y\in D`), " とし、", math(String.raw`I:=\{0,\dots,N_x\}`), "、", math(String.raw`J:=\{0,\dots,N_y\}`),
         "（", math(String.raw`N_x,N_y`), " は零の境）、", math(String.raw`a_i:=\mathrm{emb}_i(x_i)`), "、", math(String.raw`b_j:=\mathrm{emb}_j(y_j)`),
-        " と置くと、", math(String.raw`x=\sum_{i\in I}1_{\mathbb{C}}\ast_D a_i`), "、", math(String.raw`y=\sum_{j\in J}1_{\mathbb{C}}\ast_D b_j`),
+        " と置くと、", math(String.raw`I,\ J`), " は有限集合であり（", ref("claim_numbering_of_initial_segment_from_zero"), "）、ℂ-線型空間 ", math(String.raw`(D,+_D,\ast_D,0_D)`), "（", ref("claim_direct_sum_of_family_of_vector_spaces_is_complex_vector_space"), "）の中で ", math(String.raw`x=\sum_{i\in I}1_{\mathbb{C}}\ast_D a_i`), "、", math(String.raw`y=\sum_{j\in J}1_{\mathbb{C}}\ast_D b_j`),
         " である（", ref("claim_element_of_direct_sum_of_family_is_sum_of_embedded_components"), "）。線型写像 ", math(String.raw`F`), "、",
         math(String.raw`w\star_D\bullet`), "、", math(String.raw`\bullet\star_D w`), "、", math(String.raw`c\cdot_A\bullet`), "、", math(String.raw`\bullet\cdot_A c`),
         "（", ref("claim_tensor_algebra_product_is_linear_in_second_factor"), "、", ref("claim_tensor_algebra_product_is_linear_in_first_factor"), "、",
@@ -19078,14 +18900,14 @@ F\bigl(\iota(v)\bigr)
       paragraph([
         math(String.raw`V`), "、", math(String.raw`T(V)`), "、", math(String.raw`\iota`), " を ", ref("def_embedding_of_vector_space_into_tensor_algebra"),
         " のもの、", math(String.raw`(A,+_A,\cdot_A,\ast_A,0_A,1_A)`), " を ℂ-代数（", ref("def_complex_algebra"), "）、", math(String.raw`f:V\to A`),
-        " を ", math(String.raw`V`), " から ", math(String.raw`U_{\mathrm{vec}}(A)`), " への線型写像（", ref("def_linear_map"), "）とする。このとき、",
-        math(String.raw`T(V)`), " から ", math(String.raw`A`), " への ℂ-代数の準同型（", ref("def_complex_algebra_homomorphism"), "）",
+        " を ", math(String.raw`V`), " から ", math(String.raw`U_{\mathrm{vec}}(A)`), " への線型写像（", ref("def_linear_map"), "）とする。このとき、ℂ-代数 ",
+        math(String.raw`T(V)`), "（", ref("claim_tensor_algebra_is_complex_algebra"), "）から ", math(String.raw`A`), " への ℂ-代数の準同型（", ref("def_complex_algebra_homomorphism"), "）",
         math(String.raw`\Phi`), " で ", math(String.raw`\Phi\circ\iota=f`), " を満たすものが、ただ一つ存在する。",
       ]),
     ],
     proof: [
       paragraph([
-        "（存在）", ref("def_map_from_tensor_algebra_extending_linear_map"), " の ", math(String.raw`F`), " は ℂ-代数の準同型であり（",
+        "（存在）各 ", math(String.raw`k\in\mathbb{Z}_{\ge 0}`), " について ", math(String.raw`(T_k,\tau_k)`), " は ", math(String.raw`V`), " の ", math(String.raw`k`), " 重テンソル積なので（", ref("claim_construction_is_k_fold_tensor_product"), "）、", ref("def_map_from_tensor_algebra_extending_linear_map"), " の ", math(String.raw`F`), " が定まる。", math(String.raw`F`), " は ℂ-代数の準同型であり（",
         ref("claim_map_from_tensor_algebra_extending_linear_map_is_algebra_homomorphism"), "）、", math(String.raw`F\circ\iota=f`),
         " を満たす（", ref("claim_map_from_tensor_algebra_extending_linear_map_composed_with_embedding"), "）。",
       ]),
@@ -19430,7 +19252,7 @@ g\bigl(\lambda\cdot_{W\oplus W^{*}}(w,f)\bigr)
       paragraph([
         math(String.raw`W`), "、", math(String.raw`W^{*}`), "、", math(String.raw`q_W`), " を ", ref("def_split_quadratic_form"), " のもの、",
         math(String.raw`\mathrm{in}_1:W\to W\oplus W^{*}`), " を直和の第一成分への埋め込み写像（", ref("def_embedding_into_first_component_of_direct_sum"),
-        "）とする。このとき、すべての ", math(String.raw`w\in W`), " について次が成り立つ。",
+        "。", math(String.raw`W^{*}`), " は ℂ-線型空間である。", ref("claim_dual_space_is_complex_vector_space"), "）とする。このとき、すべての ", math(String.raw`w\in W`), " について次が成り立つ。",
       ]),
       displayMath(String.raw`q_W\bigl(\mathrm{in}_1(w)\bigr)=0_{\mathbb{C}}`),
     ],

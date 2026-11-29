@@ -8,8 +8,7 @@
   claim_quotient_scalar_multiplication_does_not_depend_on_representatives   projection_smul_eq_of_projection_eq
   def_quotient_algebra_operations                                           quotientAdd・quotientMul・quotientSmul・
                                                                             quotientZero・quotientOne と、
-                                                                            代表のとり方によらないこと quotientAdd_eq・
-                                                                            quotientMul_eq・quotientSmul_eq
+                                                                            選んだ代表 rep・projection_rep
   claim_projection_onto_quotient_set_preserves_addition                     projection_add
   claim_projection_onto_quotient_set_preserves_multiplication               projection_mul
   claim_projection_onto_quotient_set_preserves_scalar_multiplication        projection_smul
@@ -21,7 +20,8 @@
 
 本文の演算の定義は「射影の全射性で π_I(a) = X、π_I(b) = Y となる a, b をとり、X +_{A/I} Y := π_I(a +_A b)」である。
 Lean では代表 `rep X` を全射性の証明から `Classical.choose` で一つ選んで定め、本文の定義の後半
-「右辺は代表のとり方によらない」を、任意の代表 a, b で開いてよいこと（`quotientAdd_eq` 等）として示す。
+「右辺は代表のとり方によらない」は、射影が演算を保つこと（`projection_add` 等）の証明の中で、選んだ代表と a, b に
+代表のとり方によらないことの主張（`projection_add_eq_of_projection_eq` 等）を当てて使う。
 演算を定めること自体は I が両側イデアルであることを使わない。代表によらないことは使う。
 
 必要十分版は `NecSuf/MathematicalToolkit/IdealAndQuotientAlgebra/QuotientAlgebra.lean`、
@@ -88,6 +88,7 @@ theorem projection_smul_eq_of_projection_eq {SA : ComplexAlgebra A} {I : Set A}
 noncomputable def rep {SA : ComplexAlgebra A} {I : Set A} (X : QuotientSet SA I) : A :=
   Classical.choose (projection_surjective SA I X)
 
+/-- 本文 `def_quotient_algebra_operations` で選んだ代表 rep X の性質：π_I(rep X) = X。 -/
 theorem projection_rep {SA : ComplexAlgebra A} {I : Set A} (X : QuotientSet SA I) :
     projection SA I (rep X) = X :=
   Classical.choose_spec (projection_surjective SA I X)
@@ -113,52 +114,28 @@ def quotientZero (SA : ComplexAlgebra A) (I : Set A) : QuotientSet SA I := proje
 /-- 本文 `def_quotient_algebra_operations`：1_{A/I} := π_I(1_A)。 -/
 def quotientOne (SA : ComplexAlgebra A) (I : Set A) : QuotientSet SA I := projection SA I SA.one
 
-/-- 本文 `def_quotient_algebra_operations` の後半：加法の右辺は代表のとり方によらない
-（`claim_quotient_addition_does_not_depend_on_representatives` を、選んだ代表と a, b に当てる）。 -/
-theorem quotientAdd_eq {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I)
-    (X Y : QuotientSet SA I) (a b : A) (ha : projection SA I a = X) (hb : projection SA I b = Y) :
-    quotientAdd SA I X Y = projection SA I (SA.add a b) :=
-  projection_add_eq_of_projection_eq hI (rep X) a (rep Y) b
-    ((projection_rep X).trans ha.symm) ((projection_rep Y).trans hb.symm)
-
-/-- 本文 `def_quotient_algebra_operations` の後半：乗法の右辺は代表のとり方によらない。 -/
-theorem quotientMul_eq {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I)
-    (X Y : QuotientSet SA I) (a b : A) (ha : projection SA I a = X) (hb : projection SA I b = Y) :
-    quotientMul SA I X Y = projection SA I (SA.mul a b) :=
-  projection_mul_eq_of_projection_eq hI (rep X) a (rep Y) b
-    ((projection_rep X).trans ha.symm) ((projection_rep Y).trans hb.symm)
-
-/-- 本文 `def_quotient_algebra_operations` の後半：スカラー倍の右辺は代表のとり方によらない。 -/
-theorem quotientSmul_eq {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (l : ℂ)
-    (X : QuotientSet SA I) (a : A) (ha : projection SA I a = X) :
-    quotientSmul SA I l X = projection SA I (SA.smul l a) :=
-  projection_smul_eq_of_projection_eq hI l (rep X) a ((projection_rep X).trans ha.symm)
-
 /-- 本文 `claim_projection_onto_quotient_set_preserves_addition`：π_I(a +_A b) = π_I(a) +_{A/I} π_I(b)。
 X := π_I(a)、Y := π_I(b) の代表に a, b 自身をとる。 -/
 theorem projection_add {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (a b : A) :
     projection SA I (SA.add a b) = quotientAdd SA I (projection SA I a) (projection SA I b) :=
-  (quotientAdd_eq hI (projection SA I a) (projection SA I b) a b rfl rfl).symm
+  -- 右辺は代表 rep(π_I(a))、rep(π_I(b)) で開いた π_I(rep(π_I(a)) +_A rep(π_I(b)))。代表のとり方によらない
+  projection_add_eq_of_projection_eq hI a (rep (projection SA I a)) b (rep (projection SA I b))
+    (projection_rep _).symm (projection_rep _).symm
 
 /-- 本文 `claim_projection_onto_quotient_set_preserves_multiplication`：π_I(a ·_A b) = π_I(a) ·_{A/I} π_I(b)。 -/
 theorem projection_mul {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (a b : A) :
     projection SA I (SA.mul a b) = quotientMul SA I (projection SA I a) (projection SA I b) :=
-  (quotientMul_eq hI (projection SA I a) (projection SA I b) a b rfl rfl).symm
+  projection_mul_eq_of_projection_eq hI a (rep (projection SA I a)) b (rep (projection SA I b))
+    (projection_rep _).symm (projection_rep _).symm
 
 /-- 本文 `claim_projection_onto_quotient_set_preserves_scalar_multiplication`：π_I(λ ∗_A a) = λ ∗_{A/I} π_I(a)。 -/
 theorem projection_smul {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (l : ℂ)
     (a : A) : projection SA I (SA.smul l a) = quotientSmul SA I l (projection SA I a) :=
-  (quotientSmul_eq hI l (projection SA I a) a rfl).symm
+  projection_smul_eq_of_projection_eq hI l a (rep (projection SA I a)) (projection_rep _).symm
 
-/-- 本文 `claim_quotient_set_operations_form_unital_ring`：(A/I, +_{A/I}, ·_{A/I}, 0_{A/I}, 1_{A/I}) は単位元をもつ環。
-各条件は、X, Y, Z の代表 a, b, c を全射性でとり、射影が演算を保つことで A の同じ条件へ移す。 -/
-noncomputable def quotientRing {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) :
-    UnitalRing (QuotientSet SA I) where
-  add := quotientAdd SA I
-  mul := quotientMul SA I
-  zero := quotientZero SA I
-  one := quotientOne SA I
-  add_assoc X Y Z := by
+/-- 本文 `claim_quotient_set_operations_form_unital_ring` の加法の結合法則。 -/
+theorem quotientRing_add_assoc {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (X : QuotientSet SA I) (Y : QuotientSet SA I) (Z : QuotientSet SA I) :
+    (quotientAdd SA I) ((quotientAdd SA I) X Y) Z = (quotientAdd SA I) X ((quotientAdd SA I) Y Z) := by
     obtain ⟨a, rfl⟩ := projection_surjective SA I X
     obtain ⟨b, rfl⟩ := projection_surjective SA I Y
     obtain ⟨c, rfl⟩ := projection_surjective SA I Z
@@ -171,20 +148,29 @@ noncomputable def quotientRing {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSi
           projection_add hI a (SA.add b c)
       _ = quotientAdd SA I (projection SA I a) (quotientAdd SA I (projection SA I b) (projection SA I c)) := by
           rw [projection_add hI b c]
-  add_comm X Y := by
+
+/-- 本文 `claim_quotient_set_operations_form_unital_ring` の加法の交換法則。 -/
+theorem quotientRing_add_comm {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (X : QuotientSet SA I) (Y : QuotientSet SA I) :
+    (quotientAdd SA I) X Y = (quotientAdd SA I) Y X := by
     obtain ⟨a, rfl⟩ := projection_surjective SA I X
     obtain ⟨b, rfl⟩ := projection_surjective SA I Y
     calc quotientAdd SA I (projection SA I a) (projection SA I b)
         = projection SA I (SA.add a b) := (projection_add hI a b).symm
       _ = projection SA I (SA.add b a) := by rw [SA.add_comm a b]
       _ = quotientAdd SA I (projection SA I b) (projection SA I a) := projection_add hI b a
-  add_zero X := by
+
+/-- 本文 `claim_quotient_set_operations_form_unital_ring` の加法の単位元。 -/
+theorem quotientRing_add_zero {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (X : QuotientSet SA I) :
+    (quotientAdd SA I) X (quotientZero SA I) = X := by
     obtain ⟨a, rfl⟩ := projection_surjective SA I X
     calc quotientAdd SA I (projection SA I a) (quotientZero SA I)
         = quotientAdd SA I (projection SA I a) (projection SA I SA.zero) := rfl
       _ = projection SA I (SA.add a SA.zero) := (projection_add hI a SA.zero).symm
       _ = projection SA I a := by rw [SA.add_zero a]
-  exists_add_inverse X := by
+
+/-- 本文 `claim_quotient_set_operations_form_unital_ring` の加法の逆元。 -/
+theorem quotientRing_exists_add_inverse {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (X : QuotientSet SA I) :
+    ∃ x' : QuotientSet SA I, (quotientAdd SA I) X x' = (quotientZero SA I) := by
     obtain ⟨a, rfl⟩ := projection_surjective SA I X
     obtain ⟨a', ha'⟩ := SA.exists_add_inverse a
     refine ⟨projection SA I a', ?_⟩
@@ -192,7 +178,10 @@ noncomputable def quotientRing {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSi
         = projection SA I (SA.add a a') := (projection_add hI a a').symm
       _ = projection SA I SA.zero := by rw [ha']
       _ = quotientZero SA I := rfl
-  mul_assoc X Y Z := by
+
+/-- 本文 `claim_quotient_set_operations_form_unital_ring` の乗法の結合法則。 -/
+theorem quotientRing_mul_assoc {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (X : QuotientSet SA I) (Y : QuotientSet SA I) (Z : QuotientSet SA I) :
+    (quotientMul SA I) ((quotientMul SA I) X Y) Z = (quotientMul SA I) X ((quotientMul SA I) Y Z) := by
     obtain ⟨a, rfl⟩ := projection_surjective SA I X
     obtain ⟨b, rfl⟩ := projection_surjective SA I Y
     obtain ⟨c, rfl⟩ := projection_surjective SA I Z
@@ -205,19 +194,28 @@ noncomputable def quotientRing {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSi
           projection_mul hI a (SA.mul b c)
       _ = quotientMul SA I (projection SA I a) (quotientMul SA I (projection SA I b) (projection SA I c)) := by
           rw [projection_mul hI b c]
-  mul_one X := by
+
+/-- 本文 `claim_quotient_set_operations_form_unital_ring` の乗法の右の単位元。 -/
+theorem quotientRing_mul_one {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (X : QuotientSet SA I) :
+    (quotientMul SA I) X (quotientOne SA I) = X := by
     obtain ⟨a, rfl⟩ := projection_surjective SA I X
     calc quotientMul SA I (projection SA I a) (quotientOne SA I)
         = quotientMul SA I (projection SA I a) (projection SA I SA.one) := rfl
       _ = projection SA I (SA.mul a SA.one) := (projection_mul hI a SA.one).symm
       _ = projection SA I a := by rw [SA.mul_one a]
-  one_mul X := by
+
+/-- 本文 `claim_quotient_set_operations_form_unital_ring` の乗法の左の単位元。 -/
+theorem quotientRing_one_mul {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (X : QuotientSet SA I) :
+    (quotientMul SA I) (quotientOne SA I) X = X := by
     obtain ⟨a, rfl⟩ := projection_surjective SA I X
     calc quotientMul SA I (quotientOne SA I) (projection SA I a)
         = quotientMul SA I (projection SA I SA.one) (projection SA I a) := rfl
       _ = projection SA I (SA.mul SA.one a) := (projection_mul hI SA.one a).symm
       _ = projection SA I a := by rw [SA.one_mul a]
-  left_distrib X Y Z := by
+
+/-- 本文 `claim_quotient_set_operations_form_unital_ring` の左の分配法則。 -/
+theorem quotientRing_left_distrib {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (X : QuotientSet SA I) (Y : QuotientSet SA I) (Z : QuotientSet SA I) :
+    (quotientMul SA I) X ((quotientAdd SA I) Y Z) = (quotientAdd SA I) ((quotientMul SA I) X Y) ((quotientMul SA I) X Z) := by
     obtain ⟨a, rfl⟩ := projection_surjective SA I X
     obtain ⟨b, rfl⟩ := projection_surjective SA I Y
     obtain ⟨c, rfl⟩ := projection_surjective SA I Z
@@ -231,7 +229,10 @@ noncomputable def quotientRing {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSi
       _ = quotientAdd SA I (quotientMul SA I (projection SA I a) (projection SA I b))
             (quotientMul SA I (projection SA I a) (projection SA I c)) := by
           rw [projection_mul hI a b, projection_mul hI a c]
-  right_distrib X Y Z := by
+
+/-- 本文 `claim_quotient_set_operations_form_unital_ring` の右の分配法則。 -/
+theorem quotientRing_right_distrib {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (X : QuotientSet SA I) (Y : QuotientSet SA I) (Z : QuotientSet SA I) :
+    (quotientMul SA I) ((quotientAdd SA I) X Y) Z = (quotientAdd SA I) ((quotientMul SA I) X Z) ((quotientMul SA I) Y Z) := by
     obtain ⟨a, rfl⟩ := projection_surjective SA I X
     obtain ⟨b, rfl⟩ := projection_surjective SA I Y
     obtain ⟨c, rfl⟩ := projection_surjective SA I Z
@@ -246,18 +247,43 @@ noncomputable def quotientRing {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSi
             (quotientMul SA I (projection SA I b) (projection SA I c)) := by
           rw [projection_mul hI a c, projection_mul hI b c]
 
-/-- 本文 `claim_quotient_set_operations_form_complex_vector_space`：(A/I, +_{A/I}, ∗_{A/I}, 0_{A/I}) は ℂ-線型空間。
-加法の四条件は環の同じ四条件（`quotientRing`）、スカラー倍の四条件は代表に移して U_vec(A) の同じ条件を当てる。 -/
-noncomputable def quotientVectorSpace {SA : ComplexAlgebra A} {I : Set A}
-    (hI : IsTwoSidedIdeal SA I) : ComplexVectorSpace (QuotientSet SA I) where
+/-- 本文 `claim_quotient_set_operations_form_unital_ring`：(A/I, +_{A/I}, ·_{A/I}, 0_{A/I}, 1_{A/I}) は単位元をもつ環。
+各条件は、X, Y, Z の代表 a, b, c を全射性でとり、射影が演算を保つことで A の同じ条件へ移す。 -/
+noncomputable def quotientRing {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) :
+    UnitalRing (QuotientSet SA I) where
   add := quotientAdd SA I
-  smul := quotientSmul SA I
+  mul := quotientMul SA I
   zero := quotientZero SA I
-  add_assoc := (quotientRing hI).add_assoc
-  add_comm := (quotientRing hI).add_comm
-  add_zero := (quotientRing hI).add_zero
-  exists_add_inverse := (quotientRing hI).exists_add_inverse
-  smul_assoc l m X := by
+  one := quotientOne SA I
+  add_assoc := quotientRing_add_assoc hI
+  add_comm := quotientRing_add_comm hI
+  add_zero := quotientRing_add_zero hI
+  exists_add_inverse := quotientRing_exists_add_inverse hI
+  mul_assoc := quotientRing_mul_assoc hI
+  mul_one := quotientRing_mul_one hI
+  one_mul := quotientRing_one_mul hI
+  left_distrib := quotientRing_left_distrib hI
+  right_distrib := quotientRing_right_distrib hI
+
+/-- 本文 `claim_quotient_set_operations_form_complex_vector_space` の加法の結合法則。 -/
+theorem quotientVectorSpace_add_assoc {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (x : QuotientSet SA I) (y : QuotientSet SA I) (z : QuotientSet SA I) :
+    (quotientAdd SA I) ((quotientAdd SA I) x y) z = (quotientAdd SA I) x ((quotientAdd SA I) y z) := ((quotientRing hI).add_assoc) x y z
+
+/-- 本文 `claim_quotient_set_operations_form_complex_vector_space` の加法の交換法則。 -/
+theorem quotientVectorSpace_add_comm {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (x : QuotientSet SA I) (y : QuotientSet SA I) :
+    (quotientAdd SA I) x y = (quotientAdd SA I) y x := ((quotientRing hI).add_comm) x y
+
+/-- 本文 `claim_quotient_set_operations_form_complex_vector_space` の加法の単位元。 -/
+theorem quotientVectorSpace_add_zero {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (x : QuotientSet SA I) :
+    (quotientAdd SA I) x (quotientZero SA I) = x := ((quotientRing hI).add_zero) x
+
+/-- 本文 `claim_quotient_set_operations_form_complex_vector_space` の加法の逆元。 -/
+theorem quotientVectorSpace_exists_add_inverse {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (x : QuotientSet SA I) :
+    ∃ x' : QuotientSet SA I, (quotientAdd SA I) x x' = (quotientZero SA I) := ((quotientRing hI).exists_add_inverse) x
+
+/-- 本文 `claim_quotient_set_operations_form_complex_vector_space` のスカラー倍の結合法則。 -/
+theorem quotientVectorSpace_smul_assoc {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (l : ℂ) (m : ℂ) (X : QuotientSet SA I) :
+    (quotientSmul SA I) (l * m) X = (quotientSmul SA I) l ((quotientSmul SA I) m X) := by
     obtain ⟨a, rfl⟩ := projection_surjective SA I X
     calc quotientSmul SA I (l * m) (projection SA I a)
         = projection SA I (SA.smul (l * m) a) := (projection_smul hI (l * m) a).symm
@@ -265,12 +291,18 @@ noncomputable def quotientVectorSpace {SA : ComplexAlgebra A} {I : Set A}
       _ = quotientSmul SA I l (projection SA I (SA.smul m a)) := projection_smul hI l (SA.smul m a)
       _ = quotientSmul SA I l (quotientSmul SA I m (projection SA I a)) := by
           rw [projection_smul hI m a]
-  one_smul X := by
+
+/-- 本文 `claim_quotient_set_operations_form_complex_vector_space` のスカラー倍の単位元。 -/
+theorem quotientVectorSpace_one_smul {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (X : QuotientSet SA I) :
+    (quotientSmul SA I) 1 X = X := by
     obtain ⟨a, rfl⟩ := projection_surjective SA I X
     calc quotientSmul SA I 1 (projection SA I a)
         = projection SA I (SA.smul 1 a) := (projection_smul hI 1 a).symm
       _ = projection SA I a := by rw [SA.one_smul a]
-  smul_add l X Y := by
+
+/-- 本文 `claim_quotient_set_operations_form_complex_vector_space` のベクトルの加法についての分配法則。 -/
+theorem quotientVectorSpace_smul_add {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (l : ℂ) (X : QuotientSet SA I) (Y : QuotientSet SA I) :
+    (quotientSmul SA I) l ((quotientAdd SA I) X Y) = (quotientAdd SA I) ((quotientSmul SA I) l X) ((quotientSmul SA I) l Y) := by
     obtain ⟨a, rfl⟩ := projection_surjective SA I X
     obtain ⟨b, rfl⟩ := projection_surjective SA I Y
     calc quotientSmul SA I l (quotientAdd SA I (projection SA I a) (projection SA I b))
@@ -282,7 +314,10 @@ noncomputable def quotientVectorSpace {SA : ComplexAlgebra A} {I : Set A}
       _ = quotientAdd SA I (quotientSmul SA I l (projection SA I a))
             (quotientSmul SA I l (projection SA I b)) := by
           rw [projection_smul hI l a, projection_smul hI l b]
-  add_smul l m X := by
+
+/-- 本文 `claim_quotient_set_operations_form_complex_vector_space` のスカラーの加法についての分配法則。 -/
+theorem quotientVectorSpace_add_smul {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (l : ℂ) (m : ℂ) (X : QuotientSet SA I) :
+    (quotientSmul SA I) (l + m) X = (quotientAdd SA I) ((quotientSmul SA I) l X) ((quotientSmul SA I) m X) := by
     obtain ⟨a, rfl⟩ := projection_surjective SA I X
     calc quotientSmul SA I (l + m) (projection SA I a)
         = projection SA I (SA.smul (l + m) a) := (projection_smul hI (l + m) a).symm
@@ -293,17 +328,41 @@ noncomputable def quotientVectorSpace {SA : ComplexAlgebra A} {I : Set A}
             (quotientSmul SA I m (projection SA I a)) := by
           rw [projection_smul hI l a, projection_smul hI m a]
 
-/-- 本文 `claim_quotient_algebra_is_complex_algebra`：(A/I, +_{A/I}, ·_{A/I}, ∗_{A/I}, 0_{A/I}, 1_{A/I}) は ℂ-代数（商代数）。
-一つ目の条件は `quotientRing`、二つ目は `quotientVectorSpace`、両立の二つは代表に移して A の両立を当てる。 -/
-noncomputable def quotientAlgebra {SA : ComplexAlgebra A} {I : Set A}
-    (hI : IsTwoSidedIdeal SA I) : ComplexAlgebra (QuotientSet SA I) where
-  toUnitalRing := quotientRing hI
+/-- 本文 `claim_quotient_set_operations_form_complex_vector_space`：(A/I, +_{A/I}, ∗_{A/I}, 0_{A/I}) は ℂ-線型空間。
+加法の四条件は環の同じ四条件（`quotientRing`）、スカラー倍の四条件は代表に移して U_vec(A) の同じ条件を当てる。 -/
+noncomputable def quotientVectorSpace {SA : ComplexAlgebra A} {I : Set A}
+    (hI : IsTwoSidedIdeal SA I) : ComplexVectorSpace (QuotientSet SA I) where
+  add := quotientAdd SA I
   smul := quotientSmul SA I
-  smul_assoc := (quotientVectorSpace hI).smul_assoc
-  one_smul := (quotientVectorSpace hI).one_smul
-  smul_add := (quotientVectorSpace hI).smul_add
-  add_smul := (quotientVectorSpace hI).add_smul
-  smul_mul_left l X Y := by
+  zero := quotientZero SA I
+  add_assoc := quotientVectorSpace_add_assoc hI
+  add_comm := quotientVectorSpace_add_comm hI
+  add_zero := quotientVectorSpace_add_zero hI
+  exists_add_inverse := quotientVectorSpace_exists_add_inverse hI
+  smul_assoc := quotientVectorSpace_smul_assoc hI
+  one_smul := quotientVectorSpace_one_smul hI
+  smul_add := quotientVectorSpace_smul_add hI
+  add_smul := quotientVectorSpace_add_smul hI
+
+/-- 本文 `claim_quotient_algebra_is_complex_algebra` のスカラー倍の結合法則。 -/
+theorem quotientAlgebra_smul_assoc {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (l : ℂ) (m : ℂ) (x : QuotientSet SA I) :
+    (quotientSmul SA I) (l * m) x = (quotientSmul SA I) l ((quotientSmul SA I) m x) := ((quotientVectorSpace hI).smul_assoc) l m x
+
+/-- 本文 `claim_quotient_algebra_is_complex_algebra` のスカラー倍の単位元。 -/
+theorem quotientAlgebra_one_smul {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (x : QuotientSet SA I) :
+    (quotientSmul SA I) 1 x = x := ((quotientVectorSpace hI).one_smul) x
+
+/-- 本文 `claim_quotient_algebra_is_complex_algebra` のベクトルの加法についての分配法則。 -/
+theorem quotientAlgebra_smul_add {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (l : ℂ) (x : QuotientSet SA I) (y : QuotientSet SA I) :
+    (quotientSmul SA I) l (((quotientRing hI).add) x y) = ((quotientRing hI).add) ((quotientSmul SA I) l x) ((quotientSmul SA I) l y) := ((quotientVectorSpace hI).smul_add) l x y
+
+/-- 本文 `claim_quotient_algebra_is_complex_algebra` のスカラーの加法についての分配法則。 -/
+theorem quotientAlgebra_add_smul {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (l : ℂ) (m : ℂ) (x : QuotientSet SA I) :
+    (quotientSmul SA I) (l + m) x = ((quotientRing hI).add) ((quotientSmul SA I) l x) ((quotientSmul SA I) m x) := ((quotientVectorSpace hI).add_smul) l m x
+
+/-- 本文 `claim_quotient_algebra_is_complex_algebra` のスカラー倍と乗法の両立（左の因子）。 -/
+theorem quotientAlgebra_smul_mul_left {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (l : ℂ) (X : QuotientSet SA I) (Y : QuotientSet SA I) :
+    (quotientSmul SA I) l (((quotientRing hI).mul) X Y) = ((quotientRing hI).mul) ((quotientSmul SA I) l X) Y := by
     obtain ⟨a, rfl⟩ := projection_surjective SA I X
     obtain ⟨b, rfl⟩ := projection_surjective SA I Y
     calc quotientSmul SA I l (quotientMul SA I (projection SA I a) (projection SA I b))
@@ -314,7 +373,10 @@ noncomputable def quotientAlgebra {SA : ComplexAlgebra A} {I : Set A}
           projection_mul hI (SA.smul l a) b
       _ = quotientMul SA I (quotientSmul SA I l (projection SA I a)) (projection SA I b) := by
           rw [projection_smul hI l a]
-  smul_mul_right l X Y := by
+
+/-- 本文 `claim_quotient_algebra_is_complex_algebra` のスカラー倍と乗法の両立（右の因子）。 -/
+theorem quotientAlgebra_smul_mul_right {SA : ComplexAlgebra A} {I : Set A} (hI : IsTwoSidedIdeal SA I) (l : ℂ) (X : QuotientSet SA I) (Y : QuotientSet SA I) :
+    (quotientSmul SA I) l (((quotientRing hI).mul) X Y) = ((quotientRing hI).mul) X ((quotientSmul SA I) l Y) := by
     obtain ⟨a, rfl⟩ := projection_surjective SA I X
     obtain ⟨b, rfl⟩ := projection_surjective SA I Y
     calc quotientSmul SA I l (quotientMul SA I (projection SA I a) (projection SA I b))
@@ -325,6 +387,19 @@ noncomputable def quotientAlgebra {SA : ComplexAlgebra A} {I : Set A}
           projection_mul hI a (SA.smul l b)
       _ = quotientMul SA I (projection SA I a) (quotientSmul SA I l (projection SA I b)) := by
           rw [projection_smul hI l b]
+
+/-- 本文 `claim_quotient_algebra_is_complex_algebra`：(A/I, +_{A/I}, ·_{A/I}, ∗_{A/I}, 0_{A/I}, 1_{A/I}) は ℂ-代数（商代数）。
+一つ目の条件は `quotientRing`、二つ目は `quotientVectorSpace`、両立の二つは代表に移して A の両立を当てる。 -/
+noncomputable def quotientAlgebra {SA : ComplexAlgebra A} {I : Set A}
+    (hI : IsTwoSidedIdeal SA I) : ComplexAlgebra (QuotientSet SA I) where
+  toUnitalRing := quotientRing hI
+  smul := quotientSmul SA I
+  smul_assoc := quotientAlgebra_smul_assoc hI
+  one_smul := quotientAlgebra_one_smul hI
+  smul_add := quotientAlgebra_smul_add hI
+  add_smul := quotientAlgebra_add_smul hI
+  smul_mul_left := quotientAlgebra_smul_mul_left hI
+  smul_mul_right := quotientAlgebra_smul_mul_right hI
 
 /-- 本文 `claim_projection_onto_quotient_algebra_is_algebra_homomorphism`：π_I は A から商代数 A/I への ℂ-代数の準同型。 -/
 theorem projection_isComplexAlgebraHomomorphism {SA : ComplexAlgebra A} {I : Set A}

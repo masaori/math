@@ -149,7 +149,7 @@ theorem smul_sumOverFiniteSet (S : ComplexVectorSpace V) {X : Type w} (hX : IsFi
 
 /-- 本文 `claim_sum_of_sums_over_finite_set_with_same_coefficients`：
 (Σ_{x∈X} λ_x ·_V v_x) +_V (Σ_{x∈X} λ_x ·_V w_x) = Σ_{x∈X} λ_x ·_V (v_x +_V w_x)。
-本文の帰納法 L^b_m +_V L^c_m = L^d_m は `partialLinearCombination_add_of_same_coefficients`（同じ式変形の行）。 -/
+係数の同じ二つの線型結合の和の行は `partialLinearCombination_add_of_same_coefficients`。 -/
 theorem sumOverFiniteSet_add_of_same_coefficients (S : ComplexVectorSpace V) {X : Type w}
     (hX : IsFiniteSet X) (v w : X → V) (c : X → ℂ) :
     S.add (sumOverFiniteSet S hX c v) (sumOverFiniteSet S hX c w)
@@ -176,7 +176,7 @@ theorem sumOverFiniteSet_add_of_same_coefficients (S : ComplexVectorSpace V) {X 
     _ = sumOverFiniteSet S hX c (fun x => S.add (v x) (w x)) :=
         (sumOverFiniteSet_eq S hX c (fun x => S.add (v x) (w x)) n e he).symm
 
-/-- 本文 `claim_linear_map_maps_sum_over_finite_set_to_sum_of_values` の帰納法の主張 f(L^b_m) = L^c_m（c_k = f(b_k)）。 -/
+/-- 本文 `claim_linear_map_maps_sum_over_finite_set_to_sum_of_values` の帰納法の主張 f(L^b_m) = L^{f(b)}_m。 -/
 theorem IsComplexLinearMap.map_partialLinearCombination {SV : ComplexVectorSpace V}
     {SU : ComplexVectorSpace U} {f : V → U} (hf : IsComplexLinearMap SV SU f) (a : ℕ → ℂ)
     (b : ℕ → V) (m : ℕ) :
@@ -292,8 +292,7 @@ theorem sumOverFiniteSet_kroneckerDelta (S : ComplexVectorSpace V) {X : Type w} 
     _ = v x := by rw [he.apply_inv x]
 
 /-- 本文 `claim_sum_over_finite_set_depends_only_on_terms`：すべての x で λ_x ·_V v_x = μ_x ·_V u_x なら
-Σ_{x∈X} λ_x ·_V v_x = Σ_{x∈X} μ_x ·_V u_x。本文の帰納法 L^b_m = L^c_m は
-`partialLinearCombination_eq_of_terms_eq`（同じ式変形の行）。 -/
+Σ_{x∈X} λ_x ·_V v_x = Σ_{x∈X} μ_x ·_V u_x。各項の等しい線型結合の行は `linearCombination_eq_of_terms_eq`。 -/
 theorem sumOverFiniteSet_congr (S : ComplexVectorSpace V) {X : Type w} (hX : IsFiniteSet X)
     (c d : X → ℂ) (v u : X → V) (h : ∀ x : X, S.smul (c x) (v x) = S.smul (d x) (u x)) :
     sumOverFiniteSet S hX c v = sumOverFiniteSet S hX d u := by

@@ -583,7 +583,67 @@ theorem tensorAlgebraMul_one (x : DirectSumOfFamily P.space) : P.tensorAlgebraMu
         sumOverFiniteSet_congr _ _ _ _ _ _ (fun i => by rw [hi i])
     _ = x := hx.symm
 
-/-- 本文 `def_tensor_algebra` と `claim_tensor_algebra_is_complex_algebra`：T(V) := (D, +_D, ⋆_D, ∗_D, 0_D, 1_D) は ℂ-代数である。
+/-- 本文 `claim_tensor_algebra_is_complex_algebra` の加法の結合法則。 -/
+theorem tensorAlgebra_add_assoc  (x : DirectSumOfFamily P.space) (y : DirectSumOfFamily P.space) (z : DirectSumOfFamily P.space) :
+    (DirectSumOfFamily.add P.space) ((DirectSumOfFamily.add P.space) x y) z = (DirectSumOfFamily.add P.space) x ((DirectSumOfFamily.add P.space) y z) := ((directSumOfFamilyVectorSpace P.space).add_assoc) x y z
+
+/-- 本文 `claim_tensor_algebra_is_complex_algebra` の加法の交換法則。 -/
+theorem tensorAlgebra_add_comm  (x : DirectSumOfFamily P.space) (y : DirectSumOfFamily P.space) :
+    (DirectSumOfFamily.add P.space) x y = (DirectSumOfFamily.add P.space) y x := ((directSumOfFamilyVectorSpace P.space).add_comm) x y
+
+/-- 本文 `claim_tensor_algebra_is_complex_algebra` の加法の単位元。 -/
+theorem tensorAlgebra_add_zero  (x : DirectSumOfFamily P.space) :
+    (DirectSumOfFamily.add P.space) x (DirectSumOfFamily.zero P.space) = x := ((directSumOfFamilyVectorSpace P.space).add_zero) x
+
+/-- 本文 `claim_tensor_algebra_is_complex_algebra` の加法の逆元。 -/
+theorem tensorAlgebra_exists_add_inverse  (x : DirectSumOfFamily P.space) :
+    ∃ x' : DirectSumOfFamily P.space, (DirectSumOfFamily.add P.space) x x' = (DirectSumOfFamily.zero P.space) := ((directSumOfFamilyVectorSpace P.space).exists_add_inverse) x
+
+/-- 本文 `claim_tensor_algebra_is_complex_algebra` の乗法の結合法則。 -/
+theorem tensorAlgebra_mul_assoc  (x : DirectSumOfFamily P.space) (y : DirectSumOfFamily P.space) (z : DirectSumOfFamily P.space) :
+    (P.tensorAlgebraMul) ((P.tensorAlgebraMul) x y) z = (P.tensorAlgebraMul) x ((P.tensorAlgebraMul) y z) := (P.tensorAlgebraMul_assoc) x y z
+
+/-- 本文 `claim_tensor_algebra_is_complex_algebra` の乗法の右の単位元。 -/
+theorem tensorAlgebra_mul_one  (x : DirectSumOfFamily P.space) :
+    (P.tensorAlgebraMul) x (P.tensorAlgebraOne) = x := (P.tensorAlgebraMul_one) x
+
+/-- 本文 `claim_tensor_algebra_is_complex_algebra` の乗法の左の単位元。 -/
+theorem tensorAlgebra_one_mul  (x : DirectSumOfFamily P.space) :
+    (P.tensorAlgebraMul) (P.tensorAlgebraOne) x = x := (P.tensorAlgebraOne_mul) x
+
+/-- 本文 `claim_tensor_algebra_is_complex_algebra` の左の分配法則。 -/
+theorem tensorAlgebra_left_distrib  (x : DirectSumOfFamily P.space) (y : DirectSumOfFamily P.space) (z : DirectSumOfFamily P.space) :
+    (P.tensorAlgebraMul) x ((DirectSumOfFamily.add P.space) y z) = (DirectSumOfFamily.add P.space) ((P.tensorAlgebraMul) x y) ((P.tensorAlgebraMul) x z) := (P.tensorAlgebraMul_add_right) x y z
+
+/-- 本文 `claim_tensor_algebra_is_complex_algebra` の右の分配法則。 -/
+theorem tensorAlgebra_right_distrib  (x : DirectSumOfFamily P.space) (y : DirectSumOfFamily P.space) (z : DirectSumOfFamily P.space) :
+    (P.tensorAlgebraMul) ((DirectSumOfFamily.add P.space) x y) z = (DirectSumOfFamily.add P.space) ((P.tensorAlgebraMul) x z) ((P.tensorAlgebraMul) y z) := (P.tensorAlgebraMul_add_left) x y z
+
+/-- 本文 `claim_tensor_algebra_is_complex_algebra` のスカラー倍の結合法則。 -/
+theorem tensorAlgebra_smul_assoc  (l : ℂ) (m : ℂ) (x : DirectSumOfFamily P.space) :
+    (DirectSumOfFamily.smul P.space) (l * m) x = (DirectSumOfFamily.smul P.space) l ((DirectSumOfFamily.smul P.space) m x) := ((directSumOfFamilyVectorSpace P.space).smul_assoc) l m x
+
+/-- 本文 `claim_tensor_algebra_is_complex_algebra` のスカラー倍の単位元。 -/
+theorem tensorAlgebra_one_smul  (x : DirectSumOfFamily P.space) :
+    (DirectSumOfFamily.smul P.space) 1 x = x := ((directSumOfFamilyVectorSpace P.space).one_smul) x
+
+/-- 本文 `claim_tensor_algebra_is_complex_algebra` のベクトルの加法についての分配法則。 -/
+theorem tensorAlgebra_smul_add  (l : ℂ) (x : DirectSumOfFamily P.space) (y : DirectSumOfFamily P.space) :
+    (DirectSumOfFamily.smul P.space) l ((DirectSumOfFamily.add P.space) x y) = (DirectSumOfFamily.add P.space) ((DirectSumOfFamily.smul P.space) l x) ((DirectSumOfFamily.smul P.space) l y) := ((directSumOfFamilyVectorSpace P.space).smul_add) l x y
+
+/-- 本文 `claim_tensor_algebra_is_complex_algebra` のスカラーの加法についての分配法則。 -/
+theorem tensorAlgebra_add_smul  (l : ℂ) (m : ℂ) (x : DirectSumOfFamily P.space) :
+    (DirectSumOfFamily.smul P.space) (l + m) x = (DirectSumOfFamily.add P.space) ((DirectSumOfFamily.smul P.space) l x) ((DirectSumOfFamily.smul P.space) m x) := ((directSumOfFamilyVectorSpace P.space).add_smul) l m x
+
+/-- 本文 `claim_tensor_algebra_is_complex_algebra` のスカラー倍と乗法の両立（左の因子）。 -/
+theorem tensorAlgebra_smul_mul_left  (l : ℂ) (x : DirectSumOfFamily P.space) (y : DirectSumOfFamily P.space) :
+    (DirectSumOfFamily.smul P.space) l ((P.tensorAlgebraMul) x y) = (P.tensorAlgebraMul) ((DirectSumOfFamily.smul P.space) l x) y := (P.tensorAlgebraMul_smul_left l x y).symm
+
+/-- 本文 `claim_tensor_algebra_is_complex_algebra` のスカラー倍と乗法の両立（右の因子）。 -/
+theorem tensorAlgebra_smul_mul_right  (l : ℂ) (x : DirectSumOfFamily P.space) (y : DirectSumOfFamily P.space) :
+    (DirectSumOfFamily.smul P.space) l ((P.tensorAlgebraMul) x y) = (P.tensorAlgebraMul) x ((DirectSumOfFamily.smul P.space) l y) := (P.tensorAlgebraMul_smul_right x l y).symm
+
+/-- 本文 `claim_tensor_algebra_is_complex_algebra`：`def_tensor_algebra` の T(V) := (D, +_D, ⋆_D, ∗_D, 0_D, 1_D) は ℂ-代数である。
 加法の四つの条件と線型空間の条件は `directSumOfFamilyVectorSpace` の欄、乗法の結合法則・単位元・分配法則・
 スカラー倍と乗法の両立は、このファイルの主張を当てる。 -/
 noncomputable def tensorAlgebra : ComplexAlgebra.{v} (DirectSumOfFamily P.space) where
@@ -591,22 +651,22 @@ noncomputable def tensorAlgebra : ComplexAlgebra.{v} (DirectSumOfFamily P.space)
   mul := P.tensorAlgebraMul
   zero := DirectSumOfFamily.zero P.space
   one := P.tensorAlgebraOne
-  add_assoc := (directSumOfFamilyVectorSpace P.space).add_assoc
-  add_comm := (directSumOfFamilyVectorSpace P.space).add_comm
-  add_zero := (directSumOfFamilyVectorSpace P.space).add_zero
-  exists_add_inverse := (directSumOfFamilyVectorSpace P.space).exists_add_inverse
-  mul_assoc := P.tensorAlgebraMul_assoc
-  mul_one := P.tensorAlgebraMul_one
-  one_mul := P.tensorAlgebraOne_mul
-  left_distrib := P.tensorAlgebraMul_add_right
-  right_distrib := P.tensorAlgebraMul_add_left
+  add_assoc := tensorAlgebra_add_assoc P
+  add_comm := tensorAlgebra_add_comm P
+  add_zero := tensorAlgebra_add_zero P
+  exists_add_inverse := tensorAlgebra_exists_add_inverse P
+  mul_assoc := tensorAlgebra_mul_assoc P
+  mul_one := tensorAlgebra_mul_one P
+  one_mul := tensorAlgebra_one_mul P
+  left_distrib := tensorAlgebra_left_distrib P
+  right_distrib := tensorAlgebra_right_distrib P
   smul := DirectSumOfFamily.smul P.space
-  smul_assoc := (directSumOfFamilyVectorSpace P.space).smul_assoc
-  one_smul := (directSumOfFamilyVectorSpace P.space).one_smul
-  smul_add := (directSumOfFamilyVectorSpace P.space).smul_add
-  add_smul := (directSumOfFamilyVectorSpace P.space).add_smul
-  smul_mul_left l x y := (P.tensorAlgebraMul_smul_left l x y).symm
-  smul_mul_right l x y := (P.tensorAlgebraMul_smul_right x l y).symm
+  smul_assoc := tensorAlgebra_smul_assoc P
+  one_smul := tensorAlgebra_one_smul P
+  smul_add := tensorAlgebra_smul_add P
+  add_smul := tensorAlgebra_add_smul P
+  smul_mul_left := tensorAlgebra_smul_mul_left P
+  smul_mul_right := tensorAlgebra_smul_mul_right P
 
 end TensorPowers
 
