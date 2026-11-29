@@ -23,7 +23,7 @@
   `g_1g_2 ∈ R^×` だけである。
 
 必要十分版は `Ising2D/NecSuf/InvertibleElementsProduct.lean`、具体版をその特殊化として得るのと
-`TensorPow M`（添字 `Conf M`）の系は `DefinitionInvertibleElementsProductFromNecSuf.lean`。
+`TensorPow M`（添字 `Conf M`）の系は `DefinitionInvertibleElementsProductFromNecSuf.lean`。`TensorPow M` の (ii) の具体版の鎖は `DefinitionTensorPowInvertibleElementsProduct.lean`。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 
