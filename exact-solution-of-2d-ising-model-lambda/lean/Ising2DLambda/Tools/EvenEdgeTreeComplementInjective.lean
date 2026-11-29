@@ -33,7 +33,9 @@ theorem evenEdgeSubset_treeComplement_injective (n : ℕ)
   classical
   let D := A ∆ B
   -- 本文の対称差の偶数性。
-  have hD_even : IsEvenEdgeSet n D := evenEdgeSet_symmDiff n A B hA.2 hB.2
+  have hD_even : IsEvenEdgeSet n D :=
+    (evenEdgeSubset_symmDiff n (FiniteSimpleGraphEdgeData.ofSimpleGraph G)
+      A B hA hB).2
   -- 木外辺での一致により、対称差に残る辺は木の辺だけである。
   have hD_tree : D ⊆ T.edgeFinset := by
     intro e he
