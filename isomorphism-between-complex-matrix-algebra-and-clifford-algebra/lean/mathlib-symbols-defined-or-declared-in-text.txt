@@ -7,7 +7,6 @@
 # 論理の記号と等号・集合の記号・整数・複素数は、数学的道具立ての冒頭の四つの定義のブロックが外から持ち込み、使う性質を列挙している。
 # 本文の ℤ_{≥0}（𝐙 の部分集合）は Lean の Nat で表し、その元を ℤ の元として使うところは Nat.cast を通す（本文の「部分集合の元は全体の集合の元でもある」）。
 # Nat の差は全域の写像だが、具体版が値を使うのは本文の番号の範囲で x ≤ y になる組だけで、そこでは本文の差と値が一致する。
-# Inv.inv@Complex は載せない。直交化の係数 ω の具体版が d ≠ 0 を仮定せずに d⁻¹ を取り、本文の定め方（0 以外でだけ定める逆数）と違うので、台帳の次の行で直してから載せる。
 Eq	def_logic_and_equality_brought_from_outside
 Ne	def_logic_and_equality_brought_from_outside
 And	def_logic_and_equality_brought_from_outside
@@ -61,3 +60,63 @@ OfNat.ofNat@Complex,0@Zero.toOfNat0	def_complex_numbers_brought_from_outside
 OfNat.ofNat@Complex,1@One.toOfNat1	def_complex_numbers_brought_from_outside
 Neg.neg@Complex@Complex.instNeg	def_complex_numbers_brought_from_outside
 Complex.I	def_imaginary_unit
+# 場合分けによる定義と選択: def_logic_and_equality_brought_from_outside が、命題 P の成否で値を分けて定めること（P を仮定して定まる値でもよい）と、
+# 存在を示した条件を満たす元を一つ選ぶこと（ただ一つの元に名前を付けることを含む）を外から持ち込み、使う性質（P なら値は a、¬P なら b／選んだ元は条件を満たす）を列挙している。
+# Lean の ite・dite は決定の手続き（Decidable の引数。Classical.propDecidable・Classical.decEq は排中律から作る手続き、Nat.decLe などは計算する手続き）を添えるが、
+# どの手続きでも値は if_pos・if_neg のとおり P の成否だけで決まる。二元が等しいかどうかの場合分けの手続きは DecidableEq の引数で受ける。選択は Classical.choose（性質は Classical.choose_spec）。
+Classical.choose	def_logic_and_equality_brought_from_outside
+Classical.decEq	def_logic_and_equality_brought_from_outside
+Classical.propDecidable	def_logic_and_equality_brought_from_outside
+DecidableEq	def_logic_and_equality_brought_from_outside
+dite@?,And@instDecidableAnd	def_logic_and_equality_brought_from_outside
+dite@?,Eq@instDecidableEqNat	def_logic_and_equality_brought_from_outside
+dite@?,LE.le@Nat.decLe	def_logic_and_equality_brought_from_outside
+dite@CliffordMatrixIsomorphism.ComplexMatrixAlgebra.Mat,And@instDecidableAnd	def_logic_and_equality_brought_from_outside
+dite@CliffordMatrixIsomorphism.ComplexMatrixAlgebra.Mat,Membership.mem@Classical.propDecidable	def_logic_and_equality_brought_from_outside
+dite@CliffordMatrixIsomorphism.ComplexVectorSpace.DualSpace,And@instDecidableAnd	def_logic_and_equality_brought_from_outside
+ite@?,Eq@Subtype.instDecidableEq	def_logic_and_equality_brought_from_outside
+ite@?,LE.le@Nat.decLe	def_logic_and_equality_brought_from_outside
+ite@?,LT.lt@Nat.decLt	def_logic_and_equality_brought_from_outside
+ite@?,Membership.mem@Classical.propDecidable	def_logic_and_equality_brought_from_outside
+ite@CliffordMatrixIsomorphism.Clifford.QuadraticSpaceWithBasis.Cl,Membership.mem@Classical.propDecidable	def_logic_and_equality_brought_from_outside
+ite@CliffordMatrixIsomorphism.ComplexMatrixAlgebra.Mat,Eq@instDecidableEqNat	def_logic_and_equality_brought_from_outside
+ite@CliffordMatrixIsomorphism.ComplexMatrixAlgebra.Mat,LE.le@Nat.decLe	def_logic_and_equality_brought_from_outside
+ite@CliffordMatrixIsomorphism.ComplexMatrixAlgebra.Mat,LT.lt@Nat.decLt	def_logic_and_equality_brought_from_outside
+ite@CliffordMatrixIsomorphism.Idx,Membership.mem@Classical.propDecidable	def_logic_and_equality_brought_from_outside
+ite@Complex,And@instDecidableAnd	def_logic_and_equality_brought_from_outside
+ite@Complex,CliffordMatrixIsomorphism.Isomorphism.vacuumCond@Classical.propDecidable	def_logic_and_equality_brought_from_outside
+ite@Complex,Eq@?	def_logic_and_equality_brought_from_outside
+ite@Complex,Eq@Subtype.instDecidableEq	def_logic_and_equality_brought_from_outside
+ite@Complex,LE.le@Nat.decLe	def_logic_and_equality_brought_from_outside
+ite@Complex,LT.lt@Nat.decLt	def_logic_and_equality_brought_from_outside
+ite@Complex,Membership.mem@Classical.propDecidable	def_logic_and_equality_brought_from_outside
+ite@Complex,Not@instDecidableNot	def_logic_and_equality_brought_from_outside
+ite@Nat,LT.lt@Nat.decLt	def_logic_and_equality_brought_from_outside
+ite@Prod,LE.le@Nat.decLe	def_logic_and_equality_brought_from_outside
+ite@Int,LE.le@Int.decLe	def_logic_and_equality_brought_from_outside
+# 写像の像と全単射: def_image_of_map が f(X) := {y ∈ Y | ∃ x ∈ X, f(x) = y}、def_bijective_map が単射かつ全射と定める。mathlib の Set.range f も {y | ∃ x, f x = y}、
+# Function.Bijective f も Function.Injective f ∧ Function.Surjective f と定義されており、単射・全射の定義（def_injective_map・def_surjective_map）の式と定義として等しい。
+Set.range	def_image_of_map
+Function.Bijective	def_bijective_map
+# ℂ の逆数: def_complex_numbers_brought_from_outside が 0 以外の元の逆数 z^{-1} を外から持ち込み、z ≠ 0_ℂ ⇒ z·z^{-1} = 1_ℂ を列挙している。
+# Lean の Inv.inv は 0 でも値を持つ（0⁻¹ = 0）全域の写像で、本文の逆数はその ℂ∖{0} への制限に当たる。具体版が逆数を取るのは、
+# 1_ℂ + 1_ℂ（inverseOfTwo。0 でないことは complex_one_add_one_ne_zero）と、q(ẽ_{k+1}) ≠ 0_ℂ（d ≠ 0_ℂ はここから従う）を引数に取る直交化の係数 ω（orthogonalizationCoefficient）の d だけである。
+Inv.inv@Complex@Complex.instInv	def_complex_numbers_brought_from_outside
+# 型の等式で運ぶ写像: def_logic_and_equality_brought_from_outside の「等しいものの代入」(a = b ∧ φ(a)) ⇒ φ(b) を、φ(x) を「y は E_x の元である」として当てると、
+# 番号 j = k について E_k の元 y は E_j の元である。Lean の cast (congrArg E h) はこの代入で、値は y のままである（castT・embedComponent）。
+cast	def_logic_and_equality_brought_from_outside
+# ℤ の 0 以上の元を ℤ_{≥0} の元として読む写像: def_integers_at_least の ℤ_{≥0} は条件 0 ≤ n で切り出した ℤ の部分集合なので、0 ≤ t を満たす ℤ の元 t は ℤ_{≥0} の元である。
+# ℤ_{≥0} を Nat で表すので、この読み替えは Int.toNat で受ける。Int.toNat は負の元にも値 0 を与える全域の写像だが、具体版が値を使うのは 0 ≤ t の t だけである
+# （整数の番号順の和 orderedIntSum は a ≤ b の場合の項の個数 b − a + 1 ≥ 1 だけに、組の番号の和の項は和の範囲 {1,…,M} の番号と指数 M − t ≥ 0 だけに、num_M の {1,…,2^M} への写像は 1 以上の num_M(I) だけに使う）。
+Int.toNat	def_integers_at_least
+# 外から持ち込む実数: def_real_numbers_brought_from_outside が ℝ とその四則・順序、写像 ρ:ℝ→ℂ（Complex.ofReal）、0 以上の実数の平方根（Real.sqrt。0 以上の元にだけ使う）を外から持ち込み、使う性質を列挙している。
+Real	def_real_numbers_brought_from_outside
+HAdd.hAdd@Real,Real,Real@Real.instAdd	def_real_numbers_brought_from_outside
+HSub.hSub@Real,Real,Real@Real.instSub	def_real_numbers_brought_from_outside
+HMul.hMul@Real,Real,Real@Real.instMul	def_real_numbers_brought_from_outside
+Neg.neg@Real@Real.instNeg	def_real_numbers_brought_from_outside
+OfNat.ofNat@Real,0@Zero.toOfNat0	def_real_numbers_brought_from_outside
+OfNat.ofNat@Real,2@instOfNatAtLeastTwo	def_real_numbers_brought_from_outside
+LE.le@Real@Real.instLE	def_real_numbers_brought_from_outside
+Real.sqrt	def_real_numbers_brought_from_outside
+Complex.ofReal	def_real_numbers_brought_from_outside

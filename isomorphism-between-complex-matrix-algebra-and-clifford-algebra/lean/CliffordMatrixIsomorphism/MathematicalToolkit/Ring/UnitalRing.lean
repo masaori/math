@@ -13,6 +13,10 @@ def_integers_brought_from_outside・def_complex_numbers_brought_from_outside）�
 def_integers_at_least には宣言を置かない。本文が外から持ち込む記号を、
 Lean 本体と mathlib の論理・集合・`Int`・`Nat`・`Complex` の記号で受ける。本文の ℤ_{≥0}（𝐙 の部分集合）は `Nat` で表し、
 その元を ℤ の元として使うところは `Nat.cast` を通す。使ってよい記号は `lean/mathlib-symbols-defined-or-declared-in-text.txt` に載せる。
+論理の記号のブロックが外から持ち込む場合分けによる定義は `ite`・`dite`（決定の手続きは `Decidable` の引数で、どの手続きでも値は
+`if_pos`・`if_neg` のとおり P の成否だけで決まる。二元が等しいかどうかの場合分けは `DecidableEq`）で、選択は `Classical.choose` で受ける。
+写像の像・単射・全射・全単射の定義（def_image_of_map・def_injective_map・def_surjective_map・def_bijective_map）にも宣言を置かず、
+`Set.range`・`Function.Injective`・`Function.Surjective`・`Function.Bijective` で受ける。どれも本文の定義の式と定義として等しい。
 -/
 namespace CliffordMatrixIsomorphism
 

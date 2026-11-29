@@ -32,8 +32,9 @@ variable {V : Type u}
 theorem addMultiplesOfMember_eq_necSuf (S : ComplexVectorSpace V) (b : ℕ → V) (s : ℕ) (ω : ℕ → ℂ) :
     addMultiplesOfMember S b s ω = NecSuf.VectorSpace.addMultiplesOfMember S.toNecSuf b s ω := rfl
 
-theorem orthogonalizationCoefficient_eq_necSuf (S : ComplexVectorSpace V) (q : V → ℂ) (e : ℕ → V) (k : ℕ) :
-    orthogonalizationCoefficient S q e k = NecSuf.VectorSpace.orthogonalizationCoefficient S.toNecSuf q e k := rfl
+theorem orthogonalizationCoefficient_eq_necSuf (S : ComplexVectorSpace V) (q : V → ℂ) (e : ℕ → V) (k : ℕ)
+    (hv : q (e (k + 1)) ≠ 0) :
+    orthogonalizationCoefficient S q e k hv = NecSuf.VectorSpace.orthogonalizationCoefficient S.toNecSuf q e k := rfl
 
 theorem isOrthogonalizedUpTo_iff_necSuf (S : ComplexVectorSpace V) (q : V → ℂ) (n : ℕ) (e : ℕ → V) (k : ℕ) :
     IsOrthogonalizedUpTo S q n e k ↔ NecSuf.VectorSpace.IsOrthogonalizedUpTo S.toNecSuf q n e k :=
@@ -148,7 +149,8 @@ theorem orthogonalizationStep_isOrthogonalized_of_necSuf (S : ComplexVectorSpace
     (hq : IsQuadraticForm S q) (n k : ℕ) (hk : k + 1 ≤ n) (e : ℕ → V)
     (he : IsOrthogonalizedUpTo S q n e k) (hv : q (e (k + 1)) ≠ 0) :
     IsOrthogonalizedUpTo S q n
-      (addMultiplesOfMember S e (k + 1) (orthogonalizationCoefficient S q e k)) (k + 1) :=
+      (addMultiplesOfMember S e (k + 1)
+        (orthogonalizationCoefficient S q e k hv)) (k + 1) :=
   (isOrthogonalizedUpTo_iff_necSuf S q n _ (k + 1)).2
     (NecSuf.VectorSpace.orthogonalizationStep_isOrthogonalized _root_.add_assoc _root_.add_comm _root_.add_zero
       _root_.zero_add add_neg_cancel neg_add_cancel mul_assoc one_mul add_mul mul_zero zero_mul

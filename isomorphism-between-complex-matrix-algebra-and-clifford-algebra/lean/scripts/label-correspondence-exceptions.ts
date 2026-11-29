@@ -41,6 +41,18 @@ export const withoutDeclaration: readonly Exception[] = [
       "def_complex_numbers_brought_from_outside",
     ],
   },
+  {
+    reason:
+      "写像の像・単射・全射・全単射の定義で、mathlib の Set.range・Function.Injective・Function.Surjective・Function.Bijective が本文の定義の式と定義として等しいので宣言を置かない" +
+      "（使ってよい記号は lean/mathlib-symbols-defined-or-declared-in-text.txt。MathematicalToolkit/Ring/UnitalRing.lean の冒頭）",
+    labels: ["def_image_of_map", "def_injective_map", "def_surjective_map", "def_bijective_map"],
+  },
+  {
+    reason:
+      "実数とその四則・順序・写像 ρ:ℝ→ℂ・0 以上の実数の平方根を外から持ち込み、使う性質を列挙する定義で、mathlib の Real・Complex.ofReal・Real.sqrt で受けるので宣言を置かない" +
+      "（使ってよい記号は lean/mathlib-symbols-defined-or-declared-in-text.txt。Isomorphism/GeneralEvenDimensional/OrthonormalBasis.lean の冒頭）",
+    labels: ["def_real_numbers_brought_from_outside"],
+  },
 ];
 
 /** 必要十分版と導出版を置かない主張。具体版だけで、必要十分版はそれを引くか仮定に置く。 */

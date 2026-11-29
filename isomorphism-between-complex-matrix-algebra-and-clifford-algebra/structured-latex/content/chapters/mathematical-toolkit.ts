@@ -71,6 +71,25 @@ export default defineBlocks([
       paragraph([
         "等号は同じ集合の二つの元のあいだにだけ書く。本文の証明で「等号の対称律」などと引くのは、この一覧の該当する行である。",
       ]),
+      paragraph([
+        "元を定める次の二つの書き方も、この論文では定義せず外から持ち込む。一つ目は場合分けによる定義である。集合 ", math(String.raw`X`),
+        "、命題 ", math(String.raw`P`), "、", math(String.raw`X`), " の元 ", math(String.raw`a,\ b`), " について、「", math(String.raw`P`),
+        " なら ", math(String.raw`a`), "、そうでなければ ", math(String.raw`b`), "」と書いた ", math(String.raw`X`),
+        " の元を定める。", math(String.raw`a`), " は ", math(String.raw`P`), " を仮定して定まる元でもよい（", math(String.raw`P`),
+        " が添字の範囲の条件で、", math(String.raw`a`), " がその範囲でだけ定まる族の値である場合など）。二つの元 ",
+        math(String.raw`x,y`), " が等しいかどうかで分けるときは、", math(String.raw`P`), " を ", math(String.raw`x=y`),
+        " とする。二つ目は選択である。", math(String.raw`X`), " の元についての命題 ", math(String.raw`\varphi(x)`), " について ",
+        math(String.raw`\exists x\in X,\ \varphi(x)`), " を示したとき、", math(String.raw`\varphi`), " を満たす ", math(String.raw`X`),
+        " の元を一つ選び、名前を付ける。「", math(String.raw`\varphi`), " を満たすただ一つの元を ", math(String.raw`c`),
+        " と書く」は、ただ一つであることを示したうえでの選択であり、どの元を選んでも同じ元である。証明が使う性質は次の規則だけである。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+&P\ \Rightarrow\ \bigl(P\ \text{なら}\ a\text{、そうでなければ}\ b\bigr)=a,\qquad
+\neg P\ \Rightarrow\ \bigl(P\ \text{なら}\ a\text{、そうでなければ}\ b\bigr)=b
+&&\text{（場合分けによる定義の値）},\\
+&c\ \text{が}\ \exists x\in X,\ \varphi(x)\ \text{から選んだ元なら}\ \varphi(c)
+&&\text{（選んだ元は条件を満たす）}.
+\end{aligned}`),
     ],
   },
   {
@@ -138,6 +157,56 @@ export default defineBlocks([
     ],
   },
   {
+    id: "mathematical_toolkit_definition_image_of_map",
+    kind: "definition",
+    title: { text: "写像の像" },
+    labels: ["def_image_of_map"],
+    statement: [
+      paragraph([
+        "集合 ", math(String.raw`X,\ Y`), " と写像 ", math(String.raw`f:X\to Y`), " について、", math(String.raw`Y`), " の部分集合（",
+        ref("def_sets_brought_from_outside"), "）",
+      ]),
+      displayMath(String.raw`f(X):=\{y\in Y\mid \exists x\in X,\ f(x)=y\}`),
+      paragraph(["を ", math(String.raw`f`), " の像と呼ぶ。"]),
+    ],
+  },
+  {
+    id: "mathematical_toolkit_definition_injective_map",
+    kind: "definition",
+    title: { text: "単射" },
+    labels: ["def_injective_map"],
+    statement: [
+      paragraph([
+        "集合 ", math(String.raw`X,\ Y`), " と写像 ", math(String.raw`f:X\to Y`), " について、すべての ", math(String.raw`x,x'\in X`),
+        " について ", math(String.raw`f(x)=f(x')`), " ならば ", math(String.raw`x=x'`), " であるとき、", math(String.raw`f`), " は単射であるという。",
+      ]),
+    ],
+  },
+  {
+    id: "mathematical_toolkit_definition_surjective_map",
+    kind: "definition",
+    title: { text: "全射" },
+    labels: ["def_surjective_map"],
+    statement: [
+      paragraph([
+        "集合 ", math(String.raw`X,\ Y`), " と写像 ", math(String.raw`f:X\to Y`), " について、すべての ", math(String.raw`y\in Y`),
+        " について ", math(String.raw`f(x)=y`), " を満たす ", math(String.raw`x\in X`), " が存在するとき、", math(String.raw`f`), " は全射であるという。",
+      ]),
+    ],
+  },
+  {
+    id: "mathematical_toolkit_definition_bijective_map",
+    kind: "definition",
+    title: { text: "全単射" },
+    labels: ["def_bijective_map"],
+    statement: [
+      paragraph([
+        "集合 ", math(String.raw`X,\ Y`), " と写像 ", math(String.raw`f:X\to Y`), " について、", math(String.raw`f`), " が単射（",
+        ref("def_injective_map"), "）かつ全射（", ref("def_surjective_map"), "）であるとき、", math(String.raw`f`), " は全単射であるという。",
+      ]),
+    ],
+  },
+  {
     id: "mathematical_toolkit_definition_integers_brought_from_outside",
     kind: "definition",
     title: { text: "外から持ち込む整数" },
@@ -149,7 +218,7 @@ export default defineBlocks([
         math(String.raw`-:\mathbb{Z}\to\mathbb{Z}`), "、差 ", math(String.raw`-:\mathbb{Z}\times\mathbb{Z}\to\mathbb{Z}`), "、順序 ",
         math(String.raw`\le`), " と狭義の順序 ", math(String.raw`<`), "（", math(String.raw`\mathbb{Z}\times\mathbb{Z}`),
         " の部分集合）は、この論文では定義せず外から持ち込む。整数は添字・個数・番号付けにだけ使うので、演算と順序には属する構造の添字を付けない。証明が使う性質は次の条件だけである。任意の ",
-        math(String.raw`x,y,t,k\in\mathbb{Z}`), " と、", math(String.raw`\mathbb{Z}`), " の元についての命題 ", math(String.raw`\varphi(n)`),
+        math(String.raw`x,y,t,k,q,q',\rho,\rho'\in\mathbb{Z}`), " と、", math(String.raw`\mathbb{Z}`), " の元についての命題 ", math(String.raw`\varphi(n)`),
         " について",
       ]),
       displayMath(String.raw`\begin{aligned}
@@ -177,6 +246,10 @@ export default defineBlocks([
 &&\text{（順序と差）},\\
 &0\le x\ \Rightarrow\ \bigl(x=0\ \vee\ \exists n\in\mathbb{Z},\ (0\le n\ \wedge\ x=n+1)\bigr)
 &&\text{（0 以上の元は 0 か、0 以上の元に 1 を足したもの）},\\
+&(0\le x\ \wedge\ 1\le y)\ \Rightarrow\ \exists q,\rho\in\mathbb{Z},\ \bigl(0\le q\ \wedge\ 0\le\rho\ \wedge\ \rho<y\ \wedge\ x=q\cdot y+\rho\bigr)
+&&\text{（余りのある割り算）},\\
+&\bigl(0\le\rho\ \wedge\ \rho<y\ \wedge\ 0\le\rho'\ \wedge\ \rho'<y\ \wedge\ q\cdot y+\rho=q'\cdot y+\rho'\bigr)\ \Rightarrow\ (q=q'\ \wedge\ \rho=\rho')
+&&\text{（割り算の一意性）},\\
 &\Bigl(\varphi(k)\ \wedge\ \bigl(\forall n\in\mathbb{Z},\ (k\le n\ \wedge\ \varphi(n))\Rightarrow\varphi(n+1)\bigr)\Bigr)\ \Rightarrow\ \forall n\in\mathbb{Z},\ \bigl(k\le n\Rightarrow\varphi(n)\bigr)
 &&\text{（}k\ \text{から始める数学的帰納法）}.
 \end{aligned}`),
@@ -12575,7 +12648,7 @@ x+_A\bigl((-1_{\mathbb{C}})\ast_A 0_A\bigr)
         math(String.raw`n^{k-1}\ge 1`),
         " である。",
         math(String.raw`\mathbb{Z}`),
-        " の中の余りのある割り算（割る数 ",
+        " の中の余りのある割り算（", ref("def_integers_brought_from_outside"), "。割る数 ",
         math(String.raw`n^{k-1}\ge 1`),
         "）により、",
         math(String.raw`m-1=q\cdot n^{k-1}+\rho`),
@@ -12645,7 +12718,7 @@ m-1
         math(String.raw`a'-1\in\mathbb{Z}_{\ge 0}`),
         " かつ ",
         math(String.raw`r'-1\in\{0,\dots,n^{k-1}-1\}`),
-        " なので、割り算の一意性から ",
+        " なので、割り算の一意性（", ref("def_integers_brought_from_outside"), "）から ",
         math(String.raw`a'-1=q`),
         "、",
         math(String.raw`r'-1=\rho`),

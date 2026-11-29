@@ -424,9 +424,10 @@ theorem polarization_self_ne_zero (S : ComplexVectorSpace V) (q : V → ℂ) (hq
   exact mul_ne_zero complex_one_add_one_ne_zero hv
 
 /-- 本文 `claim_orthogonalization_step_extends_orthogonalized_part` の写像 ω：
-r ≤ k + 1 なら 0_ℂ、r ≥ k + 2 なら -_ℂ (B_q(ẽ_r, v) ·_ℂ d^{-1})（v := ẽ_{k+1}、d := B_q(v, v)）。 -/
+r ≤ k + 1 なら 0_ℂ、r ≥ k + 2 なら -_ℂ (B_q(ẽ_r, v) ·_ℂ d^{-1})（v := ẽ_{k+1}、d := B_q(v, v)）。
+本文は主張の仮定 q(ẽ_{k+1}) ≠ 0_ℂ から d ≠ 0_ℂ を示してから d^{-1}（0 以外の元の逆数）を書くので、その仮定を引数 `_hv` に取る。 -/
 noncomputable def orthogonalizationCoefficient (S : ComplexVectorSpace V) (q : V → ℂ) (e : ℕ → V) (k : ℕ)
-    (r : ℕ) : ℂ :=
+    (_hv : q (e (k + 1)) ≠ 0) (r : ℕ) : ℂ :=
   if r ≤ k + 1 then 0
   else -(polarization S q (e r) (e (k + 1)) * (polarization S q (e (k + 1)) (e (k + 1)))⁻¹)
 
@@ -436,11 +437,12 @@ theorem orthogonalizationStep_isOrthogonalized (S : ComplexVectorSpace V) (q : V
     (hq : IsQuadraticForm S q) (n k : ℕ) (hk : k + 1 ≤ n) (e : ℕ → V)
     (he : IsOrthogonalizedUpTo S q n e k) (hv : q (e (k + 1)) ≠ 0) :
     IsOrthogonalizedUpTo S q n
-      (addMultiplesOfMember S e (k + 1) (orthogonalizationCoefficient S q e k)) (k + 1) := by
+      (addMultiplesOfMember S e (k + 1)
+        (orthogonalizationCoefficient S q e k hv)) (k + 1) := by
   let v : V := e (k + 1)
   let d : ℂ := polarization S q v v
   have hd : d ≠ 0 := polarization_self_ne_zero S q hq v hv
-  let ω : ℕ → ℂ := orthogonalizationCoefficient S q e k
+  let ω : ℕ → ℂ := orthogonalizationCoefficient S q e k hv
   have hunchanged : ∀ r : ℕ, r ≤ k + 1 → addMultiplesOfMember S e (k + 1) ω r = e r :=
     fun r hr => addMultiplesOfMember_of_coefficient_eq_zero S e (k + 1) ω r (if_pos hr)
   refine {

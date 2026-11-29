@@ -22,6 +22,9 @@
 - 帰納型の再帰子の類（`Nat.rec`・`Nat.casesOn`・`Nat.brecOn`・`Nat.below` など）は、その帰納型の名前（`Nat`）として書き出す。
   構造的再帰の定義の本体に現れるのは、本文の帰納法による定義の Lean の翻訳だからである。
 - 構造的再帰の翻訳だけが作る組の型（`PProd`・`PUnit` とその構成子・射影）。本文のどの記号にも当たらない。
+- `match` の翻訳だけが作る `Unit`・`Unit.unit`。変数を束縛しない場合の枝を、`match` の補助は `Unit → motive …` の関数として受け取り、
+  親の定義の本体は `fun (_ : Unit) => …` を渡す。数えないのは、`match` の補助の型と本体の中と、`match` の補助へ渡す λ の束縛子の型だけである。
+- 構成子ごとに自動で作られる `PauliLabel.x.elim` の類（繋がりの検査の `Graph.lean` と同じく親の型に畳む）。
 
 型クラスの演算（`HAdd.hAdd`・`HPow.hPow`・`HSMul.hSMul`・`OfNat.ofNat`・`LE.le`・`Norm.norm` など、型クラスの構造体の射影）は、
 型クラスの引数の全て（働く型。`OfNat` は数の値も）の頭と、演算の中身を決めるインスタンスの頭の定数を添えて、
@@ -81,7 +84,7 @@ partial def rootDecl (env : Environment) (n : Name) : Name :=
             | _ => false
           let generated := s.startsWith "_" || numberedGenerated s ||
             s == "eq_def" || s == "eq_unfold" || s == "splitter" || s == "congr_simp" ||
-            (parentIsCtor && (s == "inj" || s == "injEq" || s == "sizeOf_spec" || s == "noConfusion")) ||
+            (parentIsCtor && (s == "inj" || s == "injEq" || s == "sizeOf_spec" || s == "noConfusion" || s == "elim")) ||
             (parentIsInductive && ["casesOn", "recOn", "rec", "noConfusion", "noConfusionType",
               "ctorIdx", "below", "brecOn", "ibelow", "binductionOn",
               "ofNat", "toCtorIdx", "ctorElim", "ctorElimType", "ofNat_ctorIdx"].contains s)
@@ -149,6 +152,8 @@ structure Walk where
   visited : Std.HashSet Expr := {}
   symbols : Std.HashSet String := {}
   masks : Std.HashMap Name (Array Bool) := {}
+  /-- `match` の補助の型と本体を見ているあいだ真。`Unit`・`Unit.unit` を数えない。 -/
+  inMatcher : Bool := false
 
 abbrev WalkM := StateT Walk (ReaderT Environment Id)
 
@@ -214,6 +219,7 @@ partial def recordHead (c : Name) (args : Array Expr) : WalkM Unit := do
       record s!"{c}@{",".intercalate types}@{inst}"
   else if let some ind := recursorFamily env c then record ind.toString
   else if compilationArtifact c then pure ()
+  else if (← get).inMatcher && (c == ``Unit || c == ``Unit.unit) then pure ()
   -- 行列の型は、行と列の添字の型と成分の型の頭を添える（`Matrix@Fin,Fin,Complex`）。本文の `Mat(m,n,ℂ)` は添字が
   -- `{1,…,m} × {1,…,n}` の複素行列であり、添字を任意の型に取る行列や ℝ の行列とは別の定義である。
   else if c == ``Matrix && args.size == 3 then
@@ -268,9 +274,14 @@ partial def visit (e : Expr) : WalkM Unit := do
         return
       let mask ← maskOf env c
       recordHead c args
+      let matcher := (Meta.Match.Extension.getMatcherInfo? env c).isSome
       for i in [0:args.size] do
         if mask.getD i false then visitInstance args[i]!
-        else visit args[i]!
+        else
+          -- `match` の補助へ渡す枝のうち、変数を束縛しない枝は `fun (_ : Unit) => …` で、束縛子の型は翻訳だけが作る。
+          match matcher, args[i]! with
+          | true, .lam _ (.const ``Unit _) b _ => visit b
+          | _, a => visit a
     | _ =>
       visit f
       for a in args do visit a
@@ -337,7 +348,10 @@ def fieldDefault (n : Name) : Bool :=
       else #[]
     if exprs.isEmpty then continue
     if n == r then total := total + 1
-    let ((), w) := (exprs.forM visit).run {} |>.run env
+    let matcherAux := match n with
+      | .str _ x => x.startsWith "match_" && (Meta.Match.Extension.getMatcherInfo? env n).isSome
+      | _ => false
+    let ((), w) := (exprs.forM visit).run { inMatcher := matcherAux } |>.run env
     let prev := perDecl.getD r {}
     perDecl := perDecl.insert r (w.symbols.fold (init := prev) fun s x => s.insert x)
   for (r, syms) in perDecl.toList do

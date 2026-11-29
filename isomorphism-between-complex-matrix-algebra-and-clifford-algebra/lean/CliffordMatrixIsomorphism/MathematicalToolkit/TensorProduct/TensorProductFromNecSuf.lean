@@ -247,6 +247,17 @@ theorem natPower_eq_necSuf (n : ℕ) : ∀ k : ℕ, natPower n k = NecSuf.natPow
   | 0 => rfl
   | k + 1 => congrArg (n * ·) (natPower_eq_necSuf n k)
 
+/-- 具体版の組 (a, r) と必要十分版の組 (a, r) は、m と m' の番号が同じなら同じである（必要十分版の組が
+具体版の組の条件を満たすので、具体版の組の一意性 `digit_unique` から従う）。 -/
+theorem digitPair_val_eq_necSuf (n k : ℕ) (m : Idx (natPower n (k + 1)))
+    (m' : NecSuf.Idx (NecSuf.natPower n (k + 1))) (hm : m.1 = m'.1) :
+    digitHigh n k m.1 m.2.1 m.2.2 = NecSuf.digitHigh n k m'.1 m'.2.1 m'.2.2 ∧
+      digitLow n k m.1 m.2.1 m.2.2 = NecSuf.digitLow n k m'.1 m'.2.1 m'.2.2 := by
+  have hd := NecSuf.digit_decomposition n k m'.1 m'.2.1 m'.2.2
+  rw [← natPower_eq_necSuf n k] at hd
+  have hu := digit_unique n k m.1 _ _ m.2.1 m.2.2 hd.1.1 hd.2.1.1 hd.2.1.2 (hm.trans hd.2.2)
+  exact ⟨hu.1.symm, hu.2.symm⟩
+
 /-- 具体版の η_{n,k}(m)(s) と必要十分版の η_{n,k}(m')(s) は、m と m' の番号が同じなら同じ番号である（k の帰納法。
 各段は二つの版の同じ式の行 `baseNNumbering_succ_of_le`・`baseNNumbering_succ_last` を当てる）。 -/
 theorem baseNNumbering_val_eq_necSuf (n : ℕ) :
@@ -257,10 +268,9 @@ theorem baseNNumbering_val_eq_necSuf (n : ℕ) :
     by_cases hs : s.1 ≤ k
     · rw [baseNNumbering_succ_of_le n k m s hs, NecSuf.baseNNumbering_succ_of_le n k m' s hs]
       apply baseNNumbering_val_eq_necSuf n k
-      show digitLow n k m.1 = NecSuf.digitLow n k m'.1
-      simp only [digitLow, NecSuf.digitLow, hm, natPower_eq_necSuf]
+      exact (digitPair_val_eq_necSuf n k m m' hm).2
     · rw [baseNNumbering_succ_last n k m s hs, NecSuf.baseNNumbering_succ_last n k m' s hs]
-      simp only [digitHigh, NecSuf.digitHigh, hm, natPower_eq_necSuf]
+      exact (digitPair_val_eq_necSuf n k m m' hm).1
 
 /-- 本文 `claim_base_n_numbering_is_numbering_of_maps` を、必要十分版から得たもの。
 番号の範囲 n^k が二つの版で同じ数であること（`natPower_eq_necSuf`）で番号を写し、単射と全射の条件を必要十分版から得る。 -/

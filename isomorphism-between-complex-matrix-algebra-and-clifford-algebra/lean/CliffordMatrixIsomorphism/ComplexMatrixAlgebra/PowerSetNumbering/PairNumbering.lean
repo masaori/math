@@ -25,7 +25,7 @@ def idxTwoSecond : Idx 2 := ⟨2, by omega, le_refl 2⟩
 def pairCount (M : ℕ) : ℕ := natPower (twoPower M) 2
 
 /-- 本文 `def_numbering_of_pairs_of_subsets`：p_M(m) := (e_M(η(m)(1)), e_M(η(m)(2)))、η := η_{2^M,2}。 -/
-def pairNumbering (M : ℕ) (m : Idx (pairCount M)) : PowerSet M × PowerSet M :=
+noncomputable def pairNumbering (M : ℕ) (m : Idx (pairCount M)) : PowerSet M × PowerSet M :=
   (binaryNumbering M (baseNNumbering (twoPower M) 2 m idxTwoFirst),
     binaryNumbering M (baseNNumbering (twoPower M) 2 m idxTwoSecond))
 

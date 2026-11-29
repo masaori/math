@@ -11,7 +11,8 @@
 
 {a,…,b} の上の整数の族は `ℤ → ℤ` で表し、{a,…,b} の外の値は使わない。
 本文の定義は b についての帰納的な定義（b < a のとき 0、b ≥ a のとき (Σ_{t=a}^{b-1} n_t) + n_b）である。b は ℤ を動くので、
-Lean では足す項の個数 (b - a + 1) の ℕ の値についての帰納的な定義 `orderedIntSumAux` で値を定め、本文の二つの場合の式を
+Lean では b < a と a ≤ b の場合分けで定め、a ≤ b の場合は足す項の個数 b - a + 1（1 以上の整数。ℤ_{≥0} の元として `Int.toNat` で読む）
+についての ℤ_{≥0} の上の再帰による定義 `orderedIntSumAux` で値を定める。本文の二つの場合の式を
 `orderedIntSum_of_lt`・`orderedIntSum_of_le` として示す。以後の証明はこの二つの式だけを引く。
 本文の「b についての帰納法」は、b = a + m（または b = (a - 1) + m）と置いた m ∈ ℕ についての帰納法で書く。
 帰納法の段 m + 1 の b について、本文の b - 1 は Lean の b - 1（段 m の値）である。
@@ -32,24 +33,30 @@ def orderedIntSumAux (n : ℤ → ℤ) (a : ℤ) : ℕ → ℤ
 
 /-- 本文 `def_ordered_sum_of_integers`：Σ_{t=a}^{b} n_t。足す項の個数は b ≥ a のとき b - a + 1、b < a のとき 0。 -/
 def orderedIntSum (n : ℤ → ℤ) (a b : ℤ) : ℤ :=
-  orderedIntSumAux n a (b - a + 1).toNat
+  if a ≤ b then orderedIntSumAux n a (b - a + 1).toNat else 0
+
+/-- 足す項の個数が m（m = b - a + 1）なら、Σ_{t=a}^{b} n_t は m 個の項の和である。 -/
+theorem orderedIntSum_eq_aux (n : ℤ → ℤ) {a b : ℤ} (m : ℕ) (hm : (m : ℤ) = b - a + 1) :
+    orderedIntSum n a b = orderedIntSumAux n a m := by
+  unfold orderedIntSum
+  by_cases hab : a ≤ b
+  · rw [if_pos hab, show (b - a + 1).toNat = m by omega]
+  · rw [if_neg hab, show m = 0 by omega]
+    rfl
 
 /-- 本文 `def_ordered_sum_of_integers` の b < a の場合：Σ_{t=a}^{b} n_t = 0。 -/
 theorem orderedIntSum_of_lt (n : ℤ → ℤ) {a b : ℤ} (h : b < a) : orderedIntSum n a b = 0 := by
-  have hm : (b - a + 1).toNat = 0 := by omega
   unfold orderedIntSum
-  rw [hm]
-  rfl
+  rw [if_neg (by omega)]
 
 /-- 本文 `def_ordered_sum_of_integers` の b ≥ a の場合：Σ_{t=a}^{b} n_t = (Σ_{t=a}^{b-1} n_t) + n_b。 -/
 theorem orderedIntSum_of_le (n : ℤ → ℤ) {a b : ℤ} (h : a ≤ b) :
     orderedIntSum n a b = orderedIntSum n a (b - 1) + n b := by
-  have hm : (b - a + 1).toNat = (b - 1 - a + 1).toNat + 1 := by omega
-  have hb : a + (((b - 1 - a + 1).toNat : ℕ) : ℤ) = b := by omega
-  unfold orderedIntSum
-  rw [hm]
-  show orderedIntSumAux n a (b - 1 - a + 1).toNat + n (a + (((b - 1 - a + 1).toNat : ℕ) : ℤ))
-    = orderedIntSumAux n a (b - 1 - a + 1).toNat + n b
+  have hb : a + (((b - a).toNat : ℕ) : ℤ) = b := by omega
+  rw [orderedIntSum_eq_aux n ((b - a).toNat + 1) (by omega),
+    orderedIntSum_eq_aux n (b - a).toNat (by omega)]
+  show orderedIntSumAux n a (b - a).toNat + n (a + (((b - a).toNat : ℕ) : ℤ))
+    = orderedIntSumAux n a (b - a).toNat + n b
   rw [hb]
 
 /-- 本文 `claim_ordered_sums_of_integers_with_equal_terms_are_equal`：すべての t ∈ {a,…,b} で n_t = n'_t なら
@@ -64,8 +71,10 @@ theorem orderedIntSum_congr (n n' : ℤ → ℤ) (a b : ℤ) (h : ∀ t : ℤ, a
       intro hm
       show orderedIntSumAux n a m + n (a + m) = orderedIntSumAux n' a m + n' (a + m)
       rw [ih (by omega), h (a + m) (by omega) (by omega)]
-  unfold orderedIntSum
-  exact haux _ le_rfl
+  by_cases hab : a ≤ b
+  · rw [orderedIntSum_eq_aux n (b - a + 1).toNat (by omega), orderedIntSum_eq_aux n' (b - a + 1).toNat (by omega)]
+    exact haux _ le_rfl
+  · rw [orderedIntSum_of_lt n (by omega), orderedIntSum_of_lt n' (by omega)]
 
 /-- 本文 `claim_ordered_sum_of_integers_splits_off_first_term`：a ≤ b なら Σ_{t=a}^{b} n_t = n_a + Σ_{t=a+1}^{b} n_t。 -/
 theorem orderedIntSum_split_first (n : ℤ → ℤ) (a b : ℤ) (hab : a ≤ b) :

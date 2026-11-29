@@ -18,7 +18,8 @@
                                                                             quadraticForm_partialLinearCombination_orthogonal・
                                                                             quadraticForm_linearCombination_orthogonal
 
-ℝ への脱出: claim_existence_of_square_root_in_complex_numbers だけが ℝ を使う。本文どおり二つの事実を前提に置く。
+ℝ への脱出: claim_existence_of_square_root_in_complex_numbers だけが ℝ を使う。ℝ・ρ・平方根は本文 def_real_numbers_brought_from_outside が
+外から持ち込み（宣言を置かず、mathlib の記号で受ける）、その二つの性質（ρ の性質と平方根の存在。以下「一つ目の事実」「二つ目の事実」）を前提に置く。
 - 一つ目の事実（ℂ を実数の組から作ることについての前提）は、ρ を mathlib の `Complex.ofReal`、
   ρ が加法・乗法を保つことを `Complex.ofReal_add`・`Complex.ofReal_mul`、z = ρ(a) + i·ρ(b) を `Complex.re_add_im` で引く。
 - 二つ目の事実（0 以上の実数の平方根の存在）は mathlib の `Real.sqrt` と `Real.mul_self_sqrt` で引く。

@@ -8586,6 +8586,41 @@ B_q(e'_{k+1},e'_r)
     ],
   },
   {
+    id: "isomorphism_definition_real_numbers_brought_from_outside",
+    kind: "definition",
+    title: { text: "外から持ち込む実数" },
+    labels: ["def_real_numbers_brought_from_outside"],
+    statement: [
+      paragraph([
+        "実数全体の集合 ", math(String.raw`\mathbb{R}`), " と、その加法・乗法・元 ", math(String.raw`0,\ 1`), "・符号反転・差・0 以外の元による除法・順序 ",
+        math(String.raw`\le`), " は、この論文では構成せず外から持ち込む（", math(String.raw`\mathbb{R}`), " への脱出。この論文で ",
+        math(String.raw`\mathbb{R}`), " を使うのは ", ref("claim_existence_of_square_root_in_complex_numbers"), " の証明だけである）。",
+        math(String.raw`\mathbb{R}`), " の中の演算と順序は添字を付けずに書く。", math(String.raw`\mathrm{i}`), " を ", ref("def_imaginary_unit"),
+        " の元とする。証明が使う性質は次の三つである。",
+      ]),
+      list([
+        [
+          math(String.raw`\mathbb{R}`), " の四則と順序の性質。", ref("def_complex_numbers_brought_from_outside"), " の体の等式と、",
+          ref("def_integers_brought_from_outside"), " の全順序・順序と加法の両立・順序と乗法の両立を、", math(String.raw`\mathbb{R}`),
+          " の元について読んだものである。",
+        ],
+        [
+          "写像 ", math(String.raw`\rho:\mathbb{R}\to\mathbb{C}`), "（実数を ", math(String.raw`\mathbb{C}`), " の元へ送る写像）があり、すべての ",
+          math(String.raw`x,y\in\mathbb{R}`), " について ", math(String.raw`\rho(x+y)=\rho(x)+_{\mathbb{C}}\rho(y)`), "、",
+          math(String.raw`\rho(xy)=\rho(x)\cdot_{\mathbb{C}}\rho(y)`), " を満たす。", math(String.raw`\mathbb{C}`), " の各元 ", math(String.raw`z`), " は、実数 ",
+          math(String.raw`a,b`), " によって ", math(String.raw`z=\rho(a)+_{\mathbb{C}}\mathrm{i}\cdot_{\mathbb{C}}\rho(b)`), " と書ける。これは ",
+          math(String.raw`\mathbb{C}`), " を実数の組から構成することについての前提である（", ref("def_imaginary_unit"), " と同じく、この論文は ",
+          math(String.raw`\mathbb{C}`), " を構成しない）。",
+        ],
+        [
+          "0 以上の実数 ", math(String.raw`t`), " について、", math(String.raw`uu=t`), " を満たす 0 以上の実数 ", math(String.raw`u`),
+          " が存在する。これは ", math(String.raw`\mathbb{R}`), " の完備性（上に有界な空でない部分集合が上限をもつこと）から示される性質であり、",
+          math(String.raw`\mathbb{R}`), " へ脱出する理由である。この ", math(String.raw`u`), " を一つ選んで ", math(String.raw`\sqrt{t}`), " と書く。",
+        ],
+      ]),
+    ],
+  },
+  {
     id: "isomorphism_claim_existence_of_square_root_in_complex_numbers",
     kind: "claim",
     title: { text: "ℂ の元は ℂ の中に平方根をもつ" },
@@ -8598,25 +8633,10 @@ B_q(e'_{k+1},e'_r)
     ],
     proof: [
       paragraph([
-        "この主張は ", math(String.raw`\mathbb{C}`), " の四則だけからは示せないので、", math(String.raw`\mathbb{R}`), " と ", math(String.raw`\mathbb{C}`), " の次の二つの事実を使う（",
-        math(String.raw`\mathbb{R}`), " への脱出。理由は二つ目の事実が ", math(String.raw`\mathbb{R}`), " の完備性に依ることである）。", math(String.raw`\mathbb{R}`),
-        " の中の加法・乗法・順序・除法は添字を付けずに書き、", math(String.raw`\mathbb{R}`), " の四則と順序の性質は前提として使う。",
-        math(String.raw`\mathrm{i}`), " を ", ref("def_imaginary_unit"), " の元とする。",
-      ]),
-      list([
-        [
-          "写像 ", math(String.raw`\rho:\mathbb{R}\to\mathbb{C}`), "（実数を ", math(String.raw`\mathbb{C}`), " の元へ送る写像）があり、すべての ",
-          math(String.raw`x,y\in\mathbb{R}`), " について ", math(String.raw`\rho(x+y)=\rho(x)+_{\mathbb{C}}\rho(y)`), "、",
-          math(String.raw`\rho(xy)=\rho(x)\cdot_{\mathbb{C}}\rho(y)`), " を満たす。", math(String.raw`\mathbb{C}`), " の各元 ", math(String.raw`z`), " は、実数 ",
-          math(String.raw`a,b`), " によって ", math(String.raw`z=\rho(a)+_{\mathbb{C}}\mathrm{i}\cdot_{\mathbb{C}}\rho(b)`), " と書ける。これは ",
-          math(String.raw`\mathbb{C}`), " を実数の組から構成することについての前提であり（", ref("def_imaginary_unit"), " と同じく、この論文は ",
-          math(String.raw`\mathbb{C}`), " を構成しない）、本文では示さない。",
-        ],
-        [
-          "0 以上の実数 ", math(String.raw`t`), " について、", math(String.raw`uu=t`), " を満たす 0 以上の実数 ", math(String.raw`u`),
-          " が存在する。これは ", math(String.raw`\mathbb{R}`), " の完備性（上に有界な空でない部分集合が上限をもつこと）から示される性質である。この ",
-          math(String.raw`u`), " を ", math(String.raw`\sqrt{t}`), " と書く。",
-        ],
+        "この主張は ", math(String.raw`\mathbb{C}`), " の四則だけからは示せないので、", ref("def_real_numbers_brought_from_outside"),
+        " の実数全体の集合 ", math(String.raw`\mathbb{R}`), "、写像 ", math(String.raw`\rho:\mathbb{R}\to\mathbb{C}`), "、0 以上の実数の平方根 ",
+        math(String.raw`\sqrt{t}`), " を使う（", math(String.raw`\mathbb{R}`), " への脱出。理由は平方根の存在が ", math(String.raw`\mathbb{R}`),
+        " の完備性に依ることである）。", math(String.raw`\mathrm{i}`), " を ", ref("def_imaginary_unit"), " の元とする。",
       ]),
       paragraph([
         "準備として、", math(String.raw`\rho`), " が ", math(String.raw`0`), " と加法の逆元を保つことを示す。", math(String.raw`-_{\mathbb{C}}`), " を ", ref("def_additive_inverse_in_complex_numbers"),
@@ -8631,7 +8651,7 @@ B_q(e'_{k+1},e'_r)
 &=\bigl(\rho(0)+_{\mathbb{C}}\rho(0)\bigr)+_{\mathbb{C}}(-_{\mathbb{C}}\rho(0))
 &&\left(\because\ \mathbb{C}\ \text{の加法の結合法則}\right)\\
 &=\rho(0+0)+_{\mathbb{C}}(-_{\mathbb{C}}\rho(0))
-&&\left(\because\ \rho\ \text{は加法を保つ。一つ目の事実を右辺から左辺へ読む}\right)\\
+&&\left(\because\ \rho\ \text{は加法を保つ（}\blkref{def_real_numbers_brought_from_outside}\text{）。右辺から左辺へ読む}\right)\\
 &=\rho(0)+_{\mathbb{C}}(-_{\mathbb{C}}\rho(0))
 &&\left(\because\ \mathbb{R}\ \text{の中で}\ 0+0=0\right)\\
 &=0_{\mathbb{C}}
@@ -8647,7 +8667,7 @@ B_q(e'_{k+1},e'_r)
 &=\bigl(\rho(-x)+_{\mathbb{C}}\rho(x)\bigr)+_{\mathbb{C}}(-_{\mathbb{C}}\rho(x))
 &&\left(\because\ \mathbb{C}\ \text{の加法の結合法則}\right)\\
 &=\rho\bigl((-x)+x\bigr)+_{\mathbb{C}}(-_{\mathbb{C}}\rho(x))
-&&\left(\because\ \rho\ \text{は加法を保つ。一つ目の事実を右辺から左辺へ読む}\right)\\
+&&\left(\because\ \rho\ \text{は加法を保つ（}\blkref{def_real_numbers_brought_from_outside}\text{）。右辺から左辺へ読む}\right)\\
 &=\rho(0)+_{\mathbb{C}}(-_{\mathbb{C}}\rho(x))
 &&\left(\because\ \mathbb{R}\ \text{の中で}\ (-x)+x=0\right)\\
 &=0_{\mathbb{C}}+_{\mathbb{C}}(-_{\mathbb{C}}\rho(x))
@@ -8657,7 +8677,7 @@ B_q(e'_{k+1},e'_r)
 \end{aligned}`),
       paragraph([
         math(String.raw`z\in\mathbb{C}`), " を任意に取り、実数 ", math(String.raw`a,b`), " で ", math(String.raw`z=\rho(a)+_{\mathbb{C}}\mathrm{i}\cdot_{\mathbb{C}}\rho(b)`),
-        " と書く（一つ目の事実）。まず、次の二つを満たす実数 ", math(String.raw`u,v`), " があることを示す。これを (★) と呼ぶ。",
+        " と書く（", ref("def_real_numbers_brought_from_outside"), "）。まず、次の二つを満たす実数 ", math(String.raw`u,v`), " があることを示す。これを (★) と呼ぶ。",
       ]),
       displayMath(String.raw`uu-vv=a,\qquad 2uv=b`),
       paragraph([
