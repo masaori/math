@@ -38,6 +38,7 @@ import Ising2D.Basic
 import Ising2D.NecSuf.MatrixProductIdentityAndScalar
 import Ising2D.NecSuf.MatrixVectorIdentityScalarDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 
 namespace Ising2D
 
@@ -48,14 +49,28 @@ mathlib の `Matrix.trace` の定義そのもの。`Mat(2^M, ℂ)`（Lean の `T
 `DefinitionMatrixOperationsOverMultiIndices.lean` の `tensorPow_trace_eq_def_trace` が、`ν^{-1}` で番号へ移した形で述べる。 -/
 theorem trace_eq_sum_diag {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) : A.trace = ∑ k, A k k := rfl
 
+/-- **人手 `trace_basic_properties` (1)**（線型性。`Mat(n, ℂ)`。本文の添字 `1,…,n` を Lean の `Fin n` で受ける）:
+`tr(αA + βB) = α tr(A) + β tr(B)`。人手の 6 行と 1 対 1 の `calc`。`Mat(2^M, ℂ)`（Lean の `TensorPow M`）の場合は
+`ClaimTensorPowTraceIsLinear.lean` の `tensorPow_trace_linear` が、`ν^{-1}` で番号へ移してこの主張から導く。 -/
+theorem trace_linear {n : ℕ} (α β : ℂ) (A B : Matrix (Fin n) (Fin n) ℂ) :
+    (α • A + β • B).trace = α * A.trace + β * B.trace :=
+  calc (α • A + β • B).trace
+      = ∑ k, (α • A + β • B) k k := trace_eq_sum_diag _                  -- `def_trace`
+    _ = ∑ k, ((α • A) k k + (β • B) k k) :=
+        Finset.sum_congr rfl fun k _ => matrix_sum_apply _ _ k k          -- `def_matrix_sum`
+    _ = ∑ k, (α * A k k + β * B k k) := by
+        refine Finset.sum_congr rfl fun k _ => ?_
+        rw [matrix_smul_apply, matrix_smul_apply]                         -- `def_matrix_scalar_multiple`（二つの項へ同時に）
+    _ = ∑ k, α * A k k + ∑ k, β * B k k := Finset.sum_add_distrib
+                                    -- `ℂ` の加法の結合律・交換律による有限和の並べ替え（`complex_numbers_form_a_field`）
+    _ = α * ∑ k, A k k + β * ∑ k, B k k := by
+        rw [Finset.mul_sum, Finset.mul_sum]                               -- `ℂ` の分配律（`complex_numbers_form_a_field`）
+    _ = α * A.trace + β * B.trace := by
+        rw [trace_eq_sum_diag A, trace_eq_sum_diag B]                     -- `def_trace`
+
 section TraceBasic
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
-
-/-- **原文 `trace_basic_properties` (1)**（線型性）。 -/
-theorem trace_linear (α β : ℂ) (A B : Matrix n n ℂ) :
-    (α • A + β • B).trace = α * A.trace + β * B.trace := by
-  rw [Matrix.trace_add, Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul]
 
 /-- **原文 `trace_basic_properties` (2)**（巡回性）。 -/
 theorem trace_cyclic (A B : Matrix n n ℂ) : (A * B).trace = (B * A).trace :=

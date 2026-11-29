@@ -18,7 +18,7 @@
   `complex_numbers_form_a_field` の乗法・加法の単位元と `complex_zero_times_is_zero` は mathlib の `one_mul`・`add_zero`・`zero_mul` で受ける
   （ℂ の体の公理の具体版は Lean に置いていない）。
 * 添字が `Conf M` の `TensorPow M` は添字が `Fin n` の行列ではないので、同じ鎖を `TensorPow M` の系の補題で書いたものを
-  `trace_add_tensorPow`・`trace_smul_tensorPow` に置く。`{0,1}^r` の上の和の系 `trace_binWordSum_tensorPow` は、
+  `trace_add_tensorPow`・`trace_smul_tensorPow` に置く。そこでの `trace_basic_properties` (1) は `Mat(2^M, ℂ)` の場合の `tensorPow_trace_linear` である。`{0,1}^r` の上の和の系 `trace_binWordSum_tensorPow` は、
   必要十分版 `NecSuf.binWordSum_map`（`f := trace`）の特殊化として `ClaimTraceOfSumOverBinaryWordsFromNecSuf.lean` に置く。
 
 ## 必要十分版
@@ -37,6 +37,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsLinear
 
 namespace Ising2D
 
@@ -93,7 +94,7 @@ theorem trace_add_tensorPow {M : ℕ} (A B : TensorPow M) : (A + B).trace = A.tr
   calc (A + B).trace
       = ((1 : ℂ) • A + (1 : ℂ) • B).trace := by rw [one_smul_tensorPow A, one_smul_tensorPow B]
                                                         -- `scalar_multiple_by_one` を二つの項へ同時に右辺から左辺へ
-    _ = 1 * A.trace + 1 * B.trace := trace_linear 1 1 A B
+    _ = 1 * A.trace + 1 * B.trace := tensorPow_trace_linear 1 1 A B
                                                         -- `trace_basic_properties` (1)（`α, β → 1_ℂ`）
     _ = A.trace + B.trace := by rw [one_mul, one_mul]   -- `1_ℂ` は積の単位元を二つの項へ同時に
 
@@ -104,7 +105,7 @@ theorem trace_smul_tensorPow {M : ℕ} (α : ℂ) (A : TensorPow M) : (α • A)
                                                         -- `matrix_plus_zero_matrix`（`X → αA`）を右辺から左辺へ
     _ = (α • A + (0 : ℂ) • A).trace := by rw [zero_smul_tensorPow A]
                                                         -- `zero_scalar_multiple_is_zero_matrix` を右辺から左辺へ
-    _ = α * A.trace + 0 * A.trace := trace_linear α 0 A A
+    _ = α * A.trace + 0 * A.trace := tensorPow_trace_linear α 0 A A
                                                         -- `trace_basic_properties` (1)（`β → 0_ℂ`、`B → A`）
     _ = α * A.trace + 0 := by rw [zero_mul]             -- `complex_zero_times_is_zero`（`z → tr(A)`）
     _ = α * A.trace := add_zero _                       -- `0_ℂ` は加法の単位元

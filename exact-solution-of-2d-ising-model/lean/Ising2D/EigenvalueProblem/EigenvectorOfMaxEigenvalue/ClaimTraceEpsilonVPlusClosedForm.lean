@@ -26,7 +26,7 @@
 （`DefinitionFiniteSumOverRowConfigurations.lean`）で `{1,…,2^{M_col}}` の上の和へ開き、具体版 `real_inclusion_of_finite_sum`・
 `finite_sum_of_real_scalar_multiples` を当てる。Lean の具体版が無い根拠は、既存の慣行どおり mathlib を引く。組み立ての鎖の 3 行目 `mat_mult_associative` は `Matrix.mul_assoc` である。組み立ての鎖のほかの根拠は具体版で、分配と括り出しは `TensorPow M` での系
 `add_mul_matrix_tensorPow`・`mul_add_matrix_tensorPow`・`smul_mul_matrix_tensorPow`・`mul_smul_matrix_tensorPow`、
-`trace_basic_properties` (1) は `trace_linear`、`real_inclusion_preserves_product`・`real_inclusion_preserves_sum` は
+`trace_basic_properties` (1) は `Mat(2^M, ℂ)` の場合の `tensorPow_trace_linear`、`real_inclusion_preserves_product`・`real_inclusion_preserves_sum` は
 `real_inclusion_mul`・`real_inclusion_add` である。
 
 `V^{(+)}` は人手 `def_V_plus` の `(V_1^{(+)})^{1/2}V_2(V_1^{(+)})^{1/2}`、Lean の `VPlusOfTransfer M K_1 K_2` である。
@@ -52,6 +52,7 @@ import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpOfF
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfRealProducts
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsLinear
 
 namespace Ising2D
 
@@ -255,7 +256,7 @@ theorem trace_epsilon_VPlusOfTransfer_eq_spin_sums (hM : 2 ≤ M) (K1 K2 : ℝ) 
     _ = ((Real.cosh K1 : ℝ) : ℂ) * (matExp ((K1 : ℂ) • openChainD0 M) * (epsilon M * V2 M K2)).trace
           + ((Real.sinh K1 : ℝ) : ℂ)
             * (matExp ((K1 : ℂ) • openChainD0 M) * (boundaryG M hM0 * V2 M K2)).trace :=
-        trace_linear _ _ _ _                                       -- 人手 8: `trace_basic_properties` (1)
+        tensorPow_trace_linear _ _ _ _                             -- 人手 8: `trace_basic_properties` (1)
     _ = ((Real.cosh K1 : ℝ) : ℂ)
           * ((Real.exp (-(K2 * M)) * ∑ s : SpinConf M, Real.exp (K1 * openChainEnergy s) : ℝ) : ℂ)
           + ((Real.sinh K1 : ℝ) : ℂ)

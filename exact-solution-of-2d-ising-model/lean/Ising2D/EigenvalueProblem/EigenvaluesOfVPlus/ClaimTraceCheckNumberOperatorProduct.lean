@@ -45,6 +45,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimFiniteSumsOverMultiIndices
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsLinear
 
 namespace Ising2D
 
@@ -199,7 +200,7 @@ theorem trace_mul_one_sub_nOp_prep3 (P : TensorPow M) (ν : CheckIdx M) :
                                                           -- `scalar_multiple_by_one`（`A → P`）を右辺から左辺へ
     _ = ((1 : ℂ) • P + (-1 : ℂ) • (P * F.nOp ν)).trace := by rw [← neg_eq_neg_one_smul_tensorPow]
                                                           -- `negation_is_scalar_multiple_by_minus_one`（`A → Pň_{μ_k}`）
-    _ = 1 * P.trace + (-1) * (P * F.nOp ν).trace := trace_linear _ _ _ _
+    _ = 1 * P.trace + (-1) * (P * F.nOp ν).trace := tensorPow_trace_linear _ _ _ _
                                                           -- `trace_basic_properties` (1)（`α → 1_ℂ`、`β → -1_ℂ`）
     _ = P.trace + (-1) * (P * F.nOp ν).trace := by rw [one_mul]
                                                           -- `1_ℂ` は `ℂ` の積の単位元
