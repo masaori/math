@@ -21880,7 +21880,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                       title: { text: "有限グラフの全域木" },
                       labels: ["def_finite_spanning_tree"],
                       habitat: "N",
-                      lean: ["Ising2DLambda.Tools.FiniteSpanningTree"],
+                      lean: ["Ising2DLambda.Tools.FiniteSpanningTreeEdgeData", "Ising2DLambda.Tools.finiteSpanningTreeEdgeData_iff", "Ising2DLambda.Tools.FiniteSpanningTree"],
                       statement: [
                         paragraph([
                           ref("def_finite_simple_graph"), " のグラフ ", math(String.raw`G=(V,E)`),
@@ -108513,9 +108513,9 @@ j&=\frac{L}{2\pi i}\cdot\frac{2\pi i(j+c/2)}{L}-\frac c2&&\bigl(\because\ \mathb
 &=\frac{1}{2L^2}\log_{\mathbb R}\rho_{R\to\mathbb R}\left(\prod_{(\varpi,\varsigma)\in\mathcal U_a\times\mathcal W_b}\Delta(q;\varpi,\varsigma)\right)
 &&\bigl(\because\ \blkref{claim_dispersion_mode_product}\text{ を }x:=q\text{ で評価}\bigr)\\
 &=\frac{1}{2L^2}\log_{\mathbb R}\left(\prod_{(\varpi,\varsigma)\in\mathcal U_a\times\mathcal W_b}\rho_{R\to\mathbb R}(\Delta(q;\varpi,\varsigma))\right)
-&&\bigl(\because\ \blkref{claim_cut_realization_preserves_multiplication}\text{ を有限積に適用。空積は }\blkref{claim_cut_realization_agrees_on_rationals}\text{ の }\rho_{R\to\mathbb R}(1)=1\bigr)\\
+&&\bigl(\because\ \blkref{claim_cut_realization_preserves_multiplication}\text{ を有限積に適用、空積は }\blkref{claim_cut_realization_agrees_on_rationals}\text{ の }\rho_{R\to\mathbb R}(1)=1\bigr)\\
 &=\frac{1}{2L^2}\sum_{(\varpi,\varsigma)\in\mathcal U_a\times\mathcal W_b}\log_{\mathbb R}\rho_{R\to\mathbb R}(\Delta(q;\varpi,\varsigma))
-&&\bigl(\because\ \blkref{def_real_logarithm}\text{ の乗法法則を有限積に適用。空積は同じ法則から出る }\log_{\mathbb R}1=0\bigr)
+&&\bigl(\because\ \blkref{def_real_logarithm}\text{ の乗法法則を有限積に適用、空積は同じ法則から出る }\log_{\mathbb R}1=0\bigr)
 \end{aligned}`),
                 ],
               },
