@@ -1,7 +1,6 @@
 import Ising2DLambda.Tools.FiniteRootedDescent
-import Ising2DLambda.Tools.InducedTreeNonrootLeaf
+import Ising2DLambda.Tools.InducedTreeLeafStep
 import Ising2DLambda.Tools.InducedTreeRemoveLeaf
-import Ising2DLambda.Tools.EvenEdgeLeafStep
 import Mathlib.Combinatorics.SimpleGraph.Finite
 
 namespace Ising2DLambda.Tools
@@ -45,22 +44,10 @@ theorem evenEdge_treeLeafInduction (n : ℕ) (G T : SimpleGraph (Fin n))
         exact hrv.symm
       exact hsingle (hv.trans (by simp [hvr]))
     let r : {w : Fin n // w ∈ U} := ⟨root, hr⟩
-    obtain ⟨leaf, parent, hne, hadj, hleaf⟩ :=
-      inducedTree_has_nonrootLeaf n T U htwo ht r
+    obtain ⟨leaf, parent, B, hne, hadj, hleaf, _, hBE, hBp, hBi, hBo⟩ :=
+      inducedTree_leafStep n G T hTG U htwo ht r A hAE hi hp
     have hrootErase :=
       inducedTree_removeLeaf n T U ht r leaf parent hne.symm hadj hleaf
-    let e : Sym2 (Fin n) := s(leaf.1, parent.1)
-    have heT : e ∈ T.edgeFinset := SimpleGraph.mem_edgeFinset.mpr hadj
-    have heG : e ∈ G.edgeFinset := SimpleGraph.mem_edgeFinset.mpr (hTG hadj)
-    have heU : ∀ w : Fin n, w ∈ e → w ∈ U := by
-      intro w hw
-      rcases Sym2.mem_iff.mp hw with rfl | rfl
-      · exact leaf.2
-      · exact parent.2
-    have hve : leaf.1 ∈ e := by simp [e]
-    obtain ⟨B, hBE, _, hBp, hBi, hBo, _⟩ :=
-      evenEdge_leafStep n A G.edgeFinset T.edgeFinset U leaf.1 e
-        hve heU heT heG hAE hi hp
     refine ⟨leaf.1, B, leaf.2, ?_, hrootErase.1, hrootErase.2,
       hBE, hBi, hBp, ?_⟩
     · intro heq

@@ -16,13 +16,15 @@ theorem inducedTree_leafStep (n : ℕ) (G T : SimpleGraph (Fin n))
     ∃ (leaf parent : {w : Fin n // w ∈ U}) (A' : Finset (Sym2 (Fin n))),
       leaf ≠ root ∧
       (T.induce (U : Set (Fin n))).Adj leaf parent ∧
+      (∀ w : {w : Fin n // w ∈ U},
+        (T.induce (U : Set (Fin n))).Adj leaf w → w = parent) ∧
       s(leaf.1, parent.1) ∉ A ∧
       A' ⊆ G.edgeFinset ∧
       (∀ w : Fin n, w ∉ U.erase leaf.1 → edgeParity n A' w = 0) ∧
       (∀ f ∈ A', f ∈ T.edgeFinset → ∃ w ∈ f, w ∉ U.erase leaf.1) ∧
       A' ∩ (G.edgeFinset \ T.edgeFinset) = A ∩ (G.edgeFinset \ T.edgeFinset) := by
   classical
-  obtain ⟨leaf, parent, hleaf, hadj, _⟩ :=
+  obtain ⟨leaf, parent, hleaf, hadj, hunique⟩ :=
     inducedTree_has_nonrootLeaf n T U hU hTree root
   let e : Sym2 (Fin n) := s(leaf.1, parent.1)
   have heT : e ∈ T.edgeFinset := SimpleGraph.mem_edgeFinset.mpr hadj
@@ -38,7 +40,7 @@ theorem inducedTree_leafStep (n : ℕ) (G T : SimpleGraph (Fin n))
   obtain ⟨A', hA'E, _, hA'processed, hA'inside, hA'outside, _⟩ :=
     evenEdge_leafStep n A G.edgeFinset T.edgeFinset U leaf.1 e
       hve heU heT heG hAE hinside hprocessed
-  exact ⟨leaf, parent, A', hleaf, hadj, hnotA,
+  exact ⟨leaf, parent, A', hleaf, hadj, hunique, hnotA,
     hA'E, hA'processed, hA'inside, hA'outside⟩
 
 end Ising2DLambda.Tools

@@ -23101,13 +23101,13 @@ A_i\cap(E\setminus F)
                           ref("claim_finite_rooted_descent"), " により有限回で ",
                           math(String.raw`U=\{o\}`), " となる。",
                           "このとき根以外の頂点はすべて処理済みで、接続辺数は偶数である。",
-                          "切り替えた辺は木の辺だけなので、",
-                          ref("claim_tree_edge_toggles_preserve_outside"), " より、",
+                          "木外辺の一致も各段の ", math(String.raw`P(U,A)`),
+                          " で保たれるので、",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 A\cap(E\setminus F)
 &=C\cap(E\setminus F)
-&&\bigl(\because\ \blkref{claim_tree_edge_toggles_preserve_outside}\text{ と初期状態 }A=C\bigr)\\
+&&\bigl(\because\ P(U,A)\text{ と初期状態 }A=C\bigr)\\
 &=C
 &&\bigl(\because\ C\subseteq E\setminus F\bigr)
 \end{aligned}`),
