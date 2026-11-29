@@ -28,6 +28,7 @@ import notes_free_entropy from './notes/free-entropy.ts'
 import notes_kac_ward from './notes/kac-ward.ts'
 import notes_partition_polynomial from './notes/partition-polynomial.ts'
 import notes_qbar_action_iteration from './notes/qbar-action-iteration.ts'
+import notes_qbar_tool_claim_uses from './notes/qbar-tool-claim-uses.ts'
 import notes_thermodynamic_limit from './notes/thermodynamic-limit.ts'
 
 
@@ -46,6 +47,7 @@ export type AllNotes = [
   ...typeof notes_kac_ward,
   ...typeof notes_partition_polynomial,
   ...typeof notes_qbar_action_iteration,
+  ...typeof notes_qbar_tool_claim_uses,
   ...typeof notes_thermodynamic_limit,
 ]
 
