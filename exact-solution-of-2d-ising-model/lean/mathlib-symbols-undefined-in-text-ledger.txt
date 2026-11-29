@@ -4997,11 +4997,6 @@ Ising2D.toMatrixAlgHom_tprod	PiTensorProduct.tprod@Fin,Complex@Complex.instCommS
 Ising2D.toMatrixAlgHom_tprod	PiTensorProduct@Fin,Complex@Complex.instCommSemiring,?,?
 Ising2D.trace_VPlusInv_eq_tauPlusPrime	HPow.hPow@Real,Real,Real@Real.instPow
 Ising2D.trace_VPlus_eq_tauPlus	HPow.hPow@Real,Real,Real@Real.instPow
-Ising2D.trace_cyclic	DecidableEq
-Ising2D.trace_cyclic	Fintype
-Ising2D.trace_cyclic	HMul.hMul@Matrix[?,?,Complex],Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
-Ising2D.trace_cyclic	Matrix.trace@?,Complex@?,Complex.instAddCommMonoid
-Ising2D.trace_cyclic	Matrix@?,?,Complex
 Ising2D.trace_epsilon_VPlusOfTransfer_closed_form	Real.cosh
 Ising2D.trace_epsilon_VPlusOfTransfer_closed_form	Real.exp
 Ising2D.trace_epsilon_VPlusOfTransfer_closed_form	Real.sinh
@@ -5014,12 +5009,6 @@ Ising2D.trace_eq_sum_configBasisIso	Equiv
 Ising2D.trace_matExp_openChainD0_mul_boundaryG_mul_V2	Real.exp
 Ising2D.trace_matExp_openChainD0_mul_boundaryG_mul_V2	Subtype.val
 Ising2D.trace_matExp_openChainD0_mul_epsilon_mul_V2	Real.exp
-Ising2D.trace_mul_pow_eq_trace_symmetrized_pow	DecidableEq
-Ising2D.trace_mul_pow_eq_trace_symmetrized_pow	Fintype
-Ising2D.trace_mul_pow_eq_trace_symmetrized_pow	HMul.hMul@Matrix[?,?,Complex],Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
-Ising2D.trace_mul_pow_eq_trace_symmetrized_pow	HPow.hPow@Matrix[?,?,Complex],Nat,Matrix[?,?,Complex]@NPow.toPow
-Ising2D.trace_mul_pow_eq_trace_symmetrized_pow	Matrix.trace@?,Complex@?,Complex.instAddCommMonoid
-Ising2D.trace_mul_pow_eq_trace_symmetrized_pow	Matrix@?,?,Complex
 Ising2D.trace_of_epsilon_V_plus	Real.cosh
 Ising2D.trace_of_epsilon_V_plus	Real.exp
 Ising2D.trace_of_epsilon_V_plus	Real.sinh

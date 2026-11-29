@@ -39,6 +39,7 @@
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimOperatorBound
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.DefinitionTrace
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsCyclic
 
 set_option linter.unusedSectionVars false
 
@@ -63,7 +64,7 @@ def symTransfer (B V2 : Matrix n n ℝ) : Matrix n n ℝ := B * V2 * B
 人手の `X^0 := I`、`X^{m+1} := X^m X`（`def_matrix_power`）は mathlib の `pow_zero`・`pow_succ` と同じ定め方である。
 `mat_mult_associative` は具体版が無いので、既存の慣行どおり `Matrix.mul_assoc` を 1 段に 1 回ずつ引く。
 単位行列の左右の単位律（`identity_matrix_is_left_unit_of_mat_mult`・`_right_unit_`）の具体版は添字が `Fin m` の行列にしかないので、
-同じ主張の mathlib の一段の補題 `Matrix.one_mul`・`Matrix.mul_one` を引く。跡の巡回性（`trace_basic_properties` (2)）は具体版 `trace_cyclic`。
+同じ主張の mathlib の一段の補題 `Matrix.one_mul`・`Matrix.mul_one` を引く。跡の巡回性（`trace_basic_properties` (2)）は `Mat(2^M, ℂ)` の場合の具体版 `tensorPow_trace_cyclic`。
 必要十分版は `NecSuf/OpenProductPowAndCyclicTrace.lean`（モノイドと巡回的な写像）で、具体版とその特殊化の一致は
 同じフォルダの `ClaimZEqualsTraceOfWFromNecSuf.lean` にある。 -/
 
@@ -125,9 +126,9 @@ theorem symmetrized_pow_succ {B V1 V2 W : Matrix n n ℂ} (hBB : B * B = V1)
           rw [Matrix.mul_assoc B ((V2 * V1) ^ k) (V2 * V1)]   -- `mat_mult_associative`
       _ = ((B * (V2 * V1) ^ (k + 1)) * V2) * B := by rw [← pow_succ] -- `def_matrix_power` の `(V_2V_1)^{k+1} := (V_2V_1)^k(V_2V_1)`
 
-/-- **人手 `Z_equals_trace_of_W` の本体**（任意の `B, V_1, V_2, W` についての一般形。本文の `V_1, V_2, W` について全ての `n` で述べた版は無い）: `n ∈ ℤ_{≥1}` について `tr((V_1V_2)^n) = tr(W^n)`。
+/-- **人手 `Z_equals_trace_of_W` の本体**（`Mat(2^{M_col}, ℂ)`（Lean の `TensorPow M`）の任意の `B, V_1, V_2, W` についての形。本文の `V_1, V_2, W` について全ての `n` で述べた版は無い）: `n ∈ ℤ_{≥1}` について `tr((V_1V_2)^n) = tr(W^n)`。
 `k := n - 1` と置いて（`k + 1 = n`）、人手の 6 行と同じ段の calc で示す。`B * B = V₁`（準備 1）だけを仮定する。 -/
-theorem trace_mul_pow_eq_trace_symmetrized_pow {B V1 V2 W : Matrix n n ℂ} (hBB : B * B = V1)
+theorem trace_mul_pow_eq_trace_symmetrized_pow {M : ℕ} {B V1 V2 W : TensorPow M} (hBB : B * B = V1)
     (hW : W = (B * V2) * B) (N : ℕ) (hN : 1 ≤ N) :
     ((V1 * V2) ^ N).trace = (W ^ N).trace := by
   obtain ⟨k, rfl⟩ : ∃ k, N = k + 1 := ⟨N - 1, by omega⟩
@@ -140,7 +141,7 @@ theorem trace_mul_pow_eq_trace_symmetrized_pow {B V1 V2 W : Matrix n n ℂ} (hBB
     _ = (B * ((B * (V2 * V1) ^ k) * V2)).trace := by
         rw [Matrix.mul_assoc B (B * (V2 * V1) ^ k) V2]         -- `mat_mult_associative`
     _ = (((B * (V2 * V1) ^ k) * V2) * B).trace :=
-        trace_cyclic _ _                                       -- `trace_basic_properties` (2)（左の因子 `B`、右の因子 `(B(V_2V_1)^k)V_2`）
+        tensorPow_trace_cyclic _ _                             -- `trace_basic_properties` (2)（左の因子 `B`、右の因子 `(B(V_2V_1)^k)V_2`）
     _ = (W ^ (k + 1)).trace := by
         rw [symmetrized_pow_succ hBB hW]                          -- 準備 3
 

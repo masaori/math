@@ -68,15 +68,22 @@ theorem trace_linear {n : ℕ} (α β : ℂ) (A B : Matrix (Fin n) (Fin n) ℂ) 
     _ = α * A.trace + β * B.trace := by
         rw [trace_eq_sum_diag A, trace_eq_sum_diag B]                     -- `def_trace`
 
-section TraceBasic
-
-variable {n : Type*} [Fintype n] [DecidableEq n]
-
-/-- **原文 `trace_basic_properties` (2)**（巡回性）。 -/
-theorem trace_cyclic (A B : Matrix n n ℂ) : (A * B).trace = (B * A).trace :=
-  Matrix.trace_mul_comm A B
-
-end TraceBasic
+/-- **人手 `trace_basic_properties` (2)**（巡回性。`Mat(n, ℂ)`。本文の添字 `1,…,n` を Lean の `Fin n` で受ける）:
+`tr(AB) = tr(BA)`。人手の 6 行と 1 対 1 の `calc`。`Mat(2^M, ℂ)`（Lean の `TensorPow M`）の場合は
+`ClaimTensorPowTraceIsCyclic.lean` の `tensorPow_trace_cyclic` が、`ν^{-1}` で番号へ移してこの主張から導く。 -/
+theorem trace_cyclic {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) : (A * B).trace = (B * A).trace :=
+  calc (A * B).trace
+      = ∑ k, (A * B) k k := trace_eq_sum_diag _                          -- `def_trace`
+    _ = ∑ k, ∑ j, A k j * B j k :=
+        Finset.sum_congr rfl fun k _ => matrix_mul_apply_sum _ _ k k      -- `mat_mult`
+    _ = ∑ k, ∑ j, B j k * A k j :=
+        Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => mul_comm _ _
+                                    -- `ℂ` の積の交換律（`complex_numbers_form_a_field`）
+    _ = ∑ j, ∑ k, B j k * A k j := Finset.sum_comm
+                                    -- `ℂ` の加法の結合律・交換律による有限和の順序交換（`complex_numbers_form_a_field`）
+    _ = ∑ j, (B * A) j j :=
+        Finset.sum_congr rfl fun j _ => (matrix_mul_apply_sum _ _ j j).symm  -- `mat_mult`
+    _ = (B * A).trace := (trace_eq_sum_diag _).symm                      -- `def_trace`
 
 /-- **人手 `trace_basic_properties` (3)**（`Mat(n, ℂ)`。本文の添字 `1,…,n` を Lean の `Fin n` で受ける）:
 `tr(I_{Mat(n,ℂ)}) = Σ_{k=1}^{n} 1_ℂ`。人手の 3 行と 1 対 1 の `calc`。`Mat(2^M, ℂ)`（Lean の `TensorPow M`）の場合は
@@ -281,8 +288,8 @@ theorem exists_inverse_of_basis_columns {ι : Type*} [Fintype ι] [DecidableEq �
 
 /-- **人手 `trace_basic_properties` (4)** を、行と列の添字の型が違う行列 `P : ι × n`、`P' : n × ι` へ当てる形:
 `P'P = I` なら `tr(P(AP')) = tr(A)`。人手 Step 3 の `P`（行が `ℂ^n` の添字 `n`、列が基底の添字 `Fin (r + s)` の長方行列。`idempotentAdaptedBasis` の注を見よ）と `P'` へ、`P → P'`・`P' → P` と入れ替えて当てる。
-手順は `trace_similarity_invariant_tensorPow`（`ClaimTensorPowTraceSimilarityInvariant.lean`）の 5 行と同じで、(2) の巡回性だけは `trace_cyclic` が正方行列に限るので
-`Matrix.trace_mul_comm`（`trace_cyclic` の証明そのもの）を引く。 -/
+手順は `trace_similarity_invariant_tensorPow`（`ClaimTensorPowTraceSimilarityInvariant.lean`）の 5 行と同じで、(2) の巡回性だけは `P`・`P'` が行と列の添字の型の違う長方行列で、`trace_cyclic`（添字 `Fin n` の正方行列）を当てられないので
+mathlib の `Matrix.trace_mul_comm` を引く。 -/
 theorem trace_similarity_invariant_of_columns {ι : Type*} [Fintype ι]
     (P : Matrix ι n ℂ) (P' : Matrix n ι ℂ) (A : Matrix n n ℂ) (h : P' * P = 1) :
     (P * (A * P')).trace = A.trace :=

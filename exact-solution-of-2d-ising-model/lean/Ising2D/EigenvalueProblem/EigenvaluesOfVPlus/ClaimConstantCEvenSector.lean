@@ -50,6 +50,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceSimilarityInvariant
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsCyclic
 
 namespace Ising2D
 
@@ -123,7 +124,7 @@ theorem trace_VPlus_eq_tauPlus (K1 : ℂ) (s2 : ℝ) (K2star : ℂ) :
     _ = a * ((E * B) * E).trace := trace_smul_tensorPow _ _            -- `trace_of_scalar_multiple`（`α → a_ℂ`）
     _ = a * (E * (E * B)).trace := by
         -- `trace_basic_properties` (2)（`A → exp(H)exp(S_2)`、`B → exp(H)`）
-        rw [trace_cyclic (E * B) E]
+        rw [tensorPow_trace_cyclic (E * B) E]
     _ = a * ((E * E) * B).trace := by
         -- `mat_mult_associative`（Lean の具体版は無く、mathlib の `Matrix.mul_assoc`）
         rw [Matrix.mul_assoc E E B]
@@ -144,7 +145,7 @@ theorem trace_VPlusInv_eq_tauPlusPrime (K1 : ℂ) (s2 : ℝ) (K2star : ℂ) :
     _ = b * ((E * B) * E).trace := trace_smul_tensorPow _ _            -- `trace_of_scalar_multiple`（`α → (a^{-1})_ℂ`）
     _ = b * (E * (E * B)).trace := by
         -- `trace_basic_properties` (2)（`A → exp(-H)exp(-S_2)`、`B → exp(-H)`）
-        rw [trace_cyclic (E * B) E]
+        rw [tensorPow_trace_cyclic (E * B) E]
     _ = b * ((E * E) * B).trace := by
         -- `mat_mult_associative`（mathlib の `Matrix.mul_assoc`）
         rw [Matrix.mul_assoc E E B]

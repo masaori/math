@@ -51,8 +51,8 @@
 | --- | --- | --- |
 | `trace_eq_sum_diag`（添字 `Fin n`） | `tr(A) = ∑_{k=1}^{n} A_{kk}`（mathlib `Matrix.trace` と一致） | `def_trace` |
 | `tensorPow_trace_eq_def_trace` / `tensorPow_trace_apply`（`MathematicalTools/KroneckerProductAndMultiFactorBasis/DefinitionMatrixOperationsOverMultiIndices.lean`） | `TensorPow M` のトレースを `ν^{-1}` で番号へ移すと `Σ_{k=1}^{n} A_{kk}`、`𝓘_M` の添字の形は `Σ_{I∈𝓘_M} A_{II}` | `def_trace` |
-| `trace_linear`（`DefinitionTrace.lean`。添字 `Fin n`。人手の 6 行と 1 対 1） / `trace_cyclic`（`DefinitionTrace.lean`） | 線型性・巡回性 | `trace_basic_properties` (1)(2) |
-| `tensorPow_trace_linear`（`ClaimTensorPowTraceIsLinear.lean`。`ν^{-1}` で番号へ移して `trace_linear` から導く） | 線型性（`Mat(2^M, ℂ)`） | `trace_basic_properties` (1) |
+| `trace_linear` / `trace_cyclic`（`DefinitionTrace.lean`。添字 `Fin n`。人手の 6 行・6 行と 1 対 1） | 線型性・巡回性 | `trace_basic_properties` (1)(2) |
+| `tensorPow_trace_linear`（`ClaimTensorPowTraceIsLinear.lean`）/ `tensorPow_trace_cyclic`（`ClaimTensorPowTraceIsCyclic.lean`）。どちらも `ν^{-1}` で番号へ移して `Fin n` の版から導く | 線型性・巡回性（`Mat(2^M, ℂ)`） | `trace_basic_properties` (1)(2) |
 | `trace_identity_eq_sum_one`（`DefinitionTrace.lean`。添字 `Fin n`。人手の 3 行と 1 対 1） | `tr(I_n) = Σ_{k=1}^{n} 1_ℂ` | `trace_basic_properties` (3) |
 | `tensorPow_trace_identity_eq_sum_one`（`ClaimTensorPowTraceOfIdentity.lean`。`ν^{-1}` で番号へ移して `trace_identity_eq_sum_one` から導く） | `tr(I) = Σ_{l∈𝓘_M} 1_ℂ`（`Mat(2^M, ℂ)`） | `trace_basic_properties` (3) |
 | `trace_similarity_invariant_tensorPow`（`ClaimTensorPowTraceSimilarityInvariant.lean`。人手の 5 行と 1 対 1。左の単位律は `TensorPow M` の具体版 `identity_matrix_mul_tensorPow`） | `Mat(2^M, ℂ)` の `P'P = I` なら `tr(P(AP')) = tr(A)` | `trace_basic_properties` (4) |

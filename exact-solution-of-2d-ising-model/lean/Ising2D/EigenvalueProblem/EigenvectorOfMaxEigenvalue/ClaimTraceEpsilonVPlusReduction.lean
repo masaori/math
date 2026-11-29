@@ -20,7 +20,7 @@
 `B := (V_1^{(+)})^{1/2}` は `V1plusHalf M K_1`、`V^{(+)} = BV_2B` は `VPlusOfTransfer M K_1 K_2`
 （`def_V_plus`）、`BB = V_1^{(+)}` は `V1_plus_square_root_property`、`εB = Bε`・`εV_1^{(+)} = V_1^{(+)}ε` は
 `epsilon_commute_V1plusHalf`・`epsilon_commute_V1plus`（`epsilon_commutes_with_V1_plus_square_root`・`epsilon_commutes_with_V1_plus`）、
-トレースの巡回性は `trace_cyclic`（`trace_basic_properties` (2)）である。
+トレースの巡回性は `Mat(2^M, ℂ)` の場合の `tensorPow_trace_cyclic`（`trace_basic_properties` (2)）である。
 準備 (P1)・(P2) の根拠は、`scalar_multiple_distributes_over_matrix_sum` が `smul_add_tensorPow`（`TensorPow M` での具体版）、
 `commuting_with_scalar_multiple` が `mul_smul_comm_of_commute_tensorPow`（`TensorPow M` での具体版）、
 `scalar_multiple_is_associative`・`mat_mult_associative` は Lean の具体版が無いので既存の慣行どおり mathlib の
@@ -51,6 +51,7 @@ import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimH1PlusInSigmaZF
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonD0GCommuteAndDiagonalAction
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionV1PlusSquareRoot
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.DefinitionTrace
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsCyclic
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithScalarMultiple
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
@@ -89,7 +90,7 @@ theorem trace_epsilon_VPlusOfTransfer (K1 : ℂ) (K2 : ℝ) :
         rw [mul_assoc (V1plusHalf M K1) (epsilon M), mul_assoc (V1plusHalf M K1)]
                                                           -- 括弧の付け替え（`mat_mult_associative`）
     _ = (epsilon M * V2 M K2 * V1plusHalf M K1 * V1plusHalf M K1).trace :=
-        trace_cyclic _ _                                  -- 人手 3: `trace_basic_properties` (2) を `A = B`, `B' = εV_2B` に
+        tensorPow_trace_cyclic _ _                        -- 人手 3: `trace_basic_properties` (2) を `A = B`, `B' = εV_2B` に
     _ = (epsilon M * V2 M K2 * (V1plusHalf M K1 * V1plusHalf M K1)).trace := by
         rw [mul_assoc (epsilon M * V2 M K2)]              -- 括弧の付け替え（`mat_mult_associative`）
     _ = (epsilon M * V2 M K2 * V1plusHalf M K1 ^ 2).trace := by
@@ -97,7 +98,7 @@ theorem trace_epsilon_VPlusOfTransfer (K1 : ℂ) (K2 : ℝ) :
     _ = (epsilon M * V2 M K2 * V1plus M K1).trace := by
         rw [V1_plus_square_root_property]                 -- 人手 4: `V1_plus_square_root_property` の `BB = V_1^{(+)}`
     _ = (V1plus M K1 * (epsilon M * V2 M K2)).trace :=
-        trace_cyclic _ _                                  -- 人手 5: `trace_basic_properties` (2) を `A = εV_2`, `B' = V_1^{(+)}` に
+        tensorPow_trace_cyclic _ _                        -- 人手 5: `trace_basic_properties` (2) を `A = εV_2`, `B' = V_1^{(+)}` に
     _ = (V1plus M K1 * epsilon M * V2 M K2).trace := by
         rw [← mul_assoc]                                  -- 括弧の付け替え（`mat_mult_associative`）
     _ = (epsilon M * V1plus M K1 * V2 M K2).trace := by

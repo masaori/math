@@ -10,12 +10,13 @@
 ## 人手証明との対応
 
 人手の (4) の 5 行の鎖は `trace_similarity_invariant_tensorPow` の `calc` の 5 段と 1 対 1 である。
-`mat_mult_associative` は Lean の具体版が無く mathlib の `Matrix.mul_assoc` を引き、(2) は `trace_cyclic`、
+`mat_mult_associative` は Lean の具体版が無く mathlib の `Matrix.mul_assoc` を引き、(2) は `Mat(2^M, ℂ)` の場合の `tensorPow_trace_cyclic`、
 `identity_matrix_is_left_unit_of_mat_mult` は `TensorPow M` の具体版 `identity_matrix_mul_tensorPow` を引く。
 `DefinitionTrace.lean` に置かないのは、`identity_matrix_mul_tensorPow` のファイルが `DefinitionTrace.lean` を
 推移的に import しているためである。
 -/
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.DefinitionTrace
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsCyclic
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 
 namespace Ising2D
@@ -25,7 +26,7 @@ theorem trace_similarity_invariant_tensorPow {M : ℕ} (P P' A : TensorPow M) (h
     (P * (A * P')).trace = A.trace :=
   calc (P * (A * P')).trace
       = ((P * A) * P').trace := by rw [Matrix.mul_assoc]   -- `mat_mult_associative`
-    _ = (P' * (P * A)).trace := trace_cyclic _ _           -- (2) を `A → PA`、`B → P'` に適用
+    _ = (P' * (P * A)).trace := tensorPow_trace_cyclic _ _   -- (2) を `A → PA`、`B → P'` に適用
     _ = ((P' * P) * A).trace := by rw [Matrix.mul_assoc]   -- `mat_mult_associative`
     _ = ((1 : TensorPow M) * A).trace := by rw [h]         -- `P'P = I`
     _ = A.trace := by rw [identity_matrix_mul_tensorPow]   -- `identity_matrix_is_left_unit_of_mat_mult`

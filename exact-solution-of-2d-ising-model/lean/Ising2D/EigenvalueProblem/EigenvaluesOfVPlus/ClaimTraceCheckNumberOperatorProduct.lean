@@ -29,6 +29,7 @@
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionCheckNumberOperator
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.DefinitionTrace
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsCyclic
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceOfIdentity
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesPower
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
@@ -216,7 +217,7 @@ theorem trace_mul_nOp_chain (P : TensorPow M) (ν : CheckIdx M) (hP : F.ann ν *
       = (P * (F.cre ν * F.ann ν)).trace := by rw [F.nOp_def]     -- `def_check_number_operator`
     _ = ((P * F.cre ν) * F.ann ν).trace := by rw [Matrix.mul_assoc]
                                                                   -- `mat_mult_associative` を右辺から左辺へ
-    _ = (F.ann ν * (P * F.cre ν)).trace := trace_cyclic _ _       -- `trace_basic_properties` (2)
+    _ = (F.ann ν * (P * F.cre ν)).trace := tensorPow_trace_cyclic _ _ -- `trace_basic_properties` (2)
     _ = ((F.ann ν * P) * F.cre ν).trace := by rw [Matrix.mul_assoc]
                                                                   -- `mat_mult_associative` を右辺から左辺へ
     _ = ((P * F.ann ν) * F.cre ν).trace := by rw [hP]             -- 準備 2
