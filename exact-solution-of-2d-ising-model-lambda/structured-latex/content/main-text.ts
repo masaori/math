@@ -18611,9 +18611,9 @@ i\in\operatorname{Orb}_{\sigma}(j)
                     proof: [
                       paragraph(["各 ", math(String.raw`r\in\mathbb N`), " に対して ", math(String.raw`e_r:=\sigma^{[r]}(i)\in\mathcal J`), " と置き、", math(String.raw`C:=\{e_r\mid r\in I_p\}\subseteq\mathcal J`), " とする。最小周期の帰還時刻の集合は空でないので（", ref("claim_finite_permutation_positive_return"), "）、", math(String.raw`p`), " はその最小元として定まり、", math(String.raw`0<p`), "（", ref("def_finite_permutation_minimal_period"), "）であり、"]),
                       displayMath(String.raw`\begin{aligned}
-e_0&=i&&\bigl(\because\ \blkref{def_finite_map_iteration}\text{ の零回の定義}\bigr),\\
-e_p&=i&&\bigl(\because\ \blkref{def_finite_permutation_minimal_period}\text{ の帰還条件}\bigr),\\
-(p-1)+1&=p&&\bigl(\because\ 0<p\text{ と自然数の加減法}\bigr),\\
+e_0&=i&&\bigl(\because\ \blkref{def_finite_map_iteration}\text{ の零回の定義}\bigr)\\
+e_p&=i&&\bigl(\because\ \blkref{def_finite_permutation_minimal_period}\text{ の帰還条件}\bigr)\\
+(p-1)+1&=p&&\bigl(\because\ 0<p\text{ と自然数の加減法}\bigr)\\
 p-1&<p&&\bigl(\because\ 0<p\text{ と自然数の差}\bigr)
 \end{aligned}`),
                       paragraph(["また、任意の ", math(String.raw`r\in I_p`), " について、"]),
@@ -20731,7 +20731,7 @@ p(\tau(j))&=\upsilon(\tau(\tau(j)))&&\bigl(\because\ \blkref{def_matching_pair_s
                       paragraph(["が成り立つ。"]),
                     ],
                     proof: [
-                      paragraph(["任意の ", math(String.raw`i\in\mathcal J`), " を固定し、", math(String.raw`S:=\operatorname{Orb}_\sigma(i)\subseteq\mathcal J`), "、", math(String.raw`B:=\mathcal B_{\tau,\upsilon}(i)\subseteq\mathcal J`), "、", math(String.raw`p:=\upsilon\circ\tau\in\operatorname{Perm}(\mathcal J)`), " と略す。", ref("def_finite_permutation_orbit"), " より ", math(String.raw`i\in S`), " であり、", ref("claim_finite_permutation_orbit_invariant"), " より ", math(String.raw`S`), " は ", math(String.raw`\sigma`), " と ", math(String.raw`\sigma^{-1}`), " で閉じている。"]),
+                      paragraph(["任意の ", math(String.raw`i\in\mathcal J`), " を固定し、", math(String.raw`S:=\operatorname{Orb}_\sigma(i)\subseteq\mathcal J`), "、", math(String.raw`B:=\mathcal B_{\tau,\upsilon}(i)\subseteq\mathcal J`), "、", math(String.raw`p:=\upsilon\circ\tau\in\operatorname{Perm}(\mathcal J)`), " と略す。", ref("claim_even_orbit_coloring"), " の一歩ごとの色反転と ", ref("claim_alternating_neighbor_matchings"), " により ", math(String.raw`\tau,\upsilon`), " は不動点のない対合である。", ref("def_finite_permutation_orbit"), " より ", math(String.raw`i\in S`), " であり、", ref("claim_invariant_subset_reversal_orbit"), " の証明冒頭により逆置換の軌道も ", math(String.raw`S`), " に等しい。", ref("claim_finite_permutation_orbit_invariant"), " を両方の置換へ適用すると ", math(String.raw`S`), " は ", math(String.raw`\sigma`), " と ", math(String.raw`\sigma^{-1}`), " で閉じている。"]),
                       paragraph(["任意の ", math(String.raw`j\in S`), " について、", math(String.raw`j\in C_\sigma`), " なら ", math(String.raw`\tau(j)=\sigma(j)`), "、", math(String.raw`\upsilon(j)=\sigma^{-1}(j)`), " である。", math(String.raw`j\notin C_\sigma`), " なら両者の役割が入れ替わる。これは ", ref("def_alternating_neighbor_pairs"), " による。したがって両場合で"]),
                       displayMath(String.raw`\tau(j)\in S,\qquad\upsilon(j)\in S
 \qquad\bigl(\because\ \blkref{def_alternating_neighbor_pairs},\ \blkref{claim_finite_permutation_orbit_invariant}\bigr)`),
