@@ -40,6 +40,7 @@
 -/
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerFamilyOfSpanningFamilySpans
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteDoubleSumOfMatricesInterchange
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -219,7 +220,7 @@ theorem independenceStep_B_eq_sum (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ) (d 
         Finset.sum_congr rfl fun p _ => Finset.smul_sum                -- `finite_sum_of_scalar_multiples` を右辺から左辺へ、各 `q` へ
     _ = ∑ p, ∑ a, (w p * (if p j = a then (1 : ℂ) else 0)) • b a :=
         Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun a _ =>
-          smul_smul _ _ _                                              -- `scalar_multiple_is_associative` を各項へ
+          scalar_multiple_is_associative _ _ _                         -- `scalar_multiple_is_associative` を各項へ
     _ = ∑ a, ∑ p, (w p * (if p j = a then (1 : ℂ) else 0)) • b a :=
         finite_double_sum_of_matrices_interchange _                    -- `finite_double_sum_of_matrices_interchange`
     _ = ∑ a, (∑ p, w p * (if p j = a then (1 : ℂ) else 0)) • b a :=

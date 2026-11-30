@@ -32,6 +32,7 @@ Lean の `E I J` は `Matrix.single` なので、`E_{I,J}` の成分は `tensor_
 具体版をその特殊化として得る導出は `ClaimKroneckerFamilyOfSpanningFamilySpansFromNecSuf.lean`。
 -/
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -60,7 +61,7 @@ theorem linComb_mem_kroneckerFamilyCombinations (b : Fin 4 → Matrix (Fin 2) (F
     _ = ∑ a ∈ t, ∑ p, κ a • (d a p • kroneckerFamily b p) := by
         simp_rw [Finset.smul_sum]                                         -- `finite_sum_of_scalar_multiples` を右辺から左辺へ、各 `a` へ
     _ = ∑ a ∈ t, ∑ p, (κ a * d a p) • kroneckerFamily b p := by
-        simp_rw [smul_smul]                                               -- `scalar_multiple_is_associative` を各項へ
+        simp_rw [scalar_multiple_is_associative_tensorPow]                -- `scalar_multiple_is_associative` を各項へ
     _ = ∑ p, ∑ a ∈ t, (κ a * d a p) • kroneckerFamily b p :=
         Finset.sum_comm                                                   -- `finite_double_sum_of_matrices_interchange`
     _ = ∑ p, (∑ a ∈ t, κ a * d a p) • kroneckerFamily b p := by
