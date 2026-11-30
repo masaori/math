@@ -266,9 +266,10 @@ theorem epsilon_mul_boundaryG_sq (hM : 2 ≤ M) :
 /-! ## `D0_G_diagonal_action`
 
 人手の 3 つの鎖（準備の 7 行、開鎖項の 5 行、周期境界項の 8 行）と、下の 3 つの定理の `calc` の段が 1 対 1 に対応する。
-Lean の数ベクトルは 1 列の行列ではなく `Conf M → ℂ` なので、人手の `mat_mult_associative`・
+Lean の数ベクトルは 1 列の行列ではなく `Conf M → ℂ` なので、人手の `mat_mult_associative` を数ベクトルへ使う段は、
+`Conf M` の数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow` を引く。人手の
 `scalar_multiple_factors_out_of_right_factor`・`finite_sum_of_matrices_distributes_in_left_factor`・
-`finite_sum_of_scalar_multiples_of_one_matrix` を数ベクトルへ使う段は、mathlib の `Matrix.mulVec_mulVec`・`Matrix.mulVec_smul`・
+`finite_sum_of_scalar_multiples_of_one_matrix` を数ベクトルへ使う段は、mathlib の `Matrix.mulVec_smul`・
 `Matrix.sum_mulVec`・`Finset.sum_smul` を引く（いずれも数ベクトルの版の具体版は無い。`finite_sum_of_scalar_multiples_of_one_matrix` の
 具体版 `finite_sum_smul_one_matrix` とその系 `finite_sum_smul_one_tensorPow` は行列の和について述べるので、数ベクトルの和には使えない）。
 `scalar_multiple_is_associative` にも Lean の具体版は無く、mathlib の `smul_smul` を引く。
@@ -286,7 +287,7 @@ theorem sigmaZ_mul_sigmaZ_mulVec_basisVec_spin (a b : Fin M) (s : SpinConf M) :
       = (((s a : ℝ) * (s b : ℝ) : ℝ) : ℂ) • basisVec (configBasisIso M s) :=
   calc (sigmaZ a * sigmaZ b) *ᵥ basisVec (configBasisIso M s)
       = sigmaZ a *ᵥ (sigmaZ b *ᵥ basisVec (configBasisIso M s)) :=
-        (Matrix.mulVec_mulVec _ _ _).symm               -- `mat_mult_associative`
+        mat_mult_associative_mulVec_tensorPow _ _ _               -- `mat_mult_associative`
     _ = sigmaZ a *ᵥ ((((s b : ℝ)) : ℂ) • basisVec (configBasisIso M s)) := by
         rw [sigmaZ_mulVec_basisVec_spin b s]            -- `sigma_z_diagonal_action`（`μ → s`、`m → b`）
     _ = (((s b : ℝ)) : ℂ) • (sigmaZ a *ᵥ basisVec (configBasisIso M s)) :=
@@ -345,7 +346,7 @@ theorem boundaryG_mulVec_basisVec (hM : M ≠ 0) (s : SpinConf M) :
       = (sigmaZ (lastSite M hM) * sigmaZ (firstSite M hM)) *ᵥ basisVec (configBasisIso M s) := by
         rw [boundaryG]                                  -- `def_G_boundary_operator`
     _ = sigmaZ (lastSite M hM) *ᵥ (sigmaZ (firstSite M hM) *ᵥ basisVec (configBasisIso M s)) :=
-        (Matrix.mulVec_mulVec _ _ _).symm               -- `mat_mult_associative`
+        mat_mult_associative_mulVec_tensorPow _ _ _               -- `mat_mult_associative`
     _ = sigmaZ (lastSite M hM) *ᵥ ((((s (firstSite M hM) : ℝ)) : ℂ) • basisVec (configBasisIso M s)) := by
         rw [sigmaZ_mulVec_basisVec_spin (firstSite M hM) s]
                                                         -- `sigma_z_diagonal_action`（`μ → s`、`m → 1`）

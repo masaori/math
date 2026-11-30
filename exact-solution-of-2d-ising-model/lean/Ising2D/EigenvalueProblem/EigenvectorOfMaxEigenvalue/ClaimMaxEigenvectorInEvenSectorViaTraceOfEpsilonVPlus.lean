@@ -36,7 +36,7 @@
   （(4) の 2 つ目の鎖と同じ 4 行。3 行目の冪等性は人手 `check_joint_eigenspace_decomposition` (1) と 1 対 1 の
   `CheckFermiSetup.Qproj_mul_self` から運んだ `checkFermiOf_Qproj_univ_mul_self`）
 - `εy = ε(Q̌_{(1,…,1)}y) = (εQ̌_{(1,…,1)})y = Q̌_{(1,…,1)}y = y` の 4 行: 証明の最後の `calc`
-  （2 行目の `mat_mult_associative` は具体版が無いので `Matrix.mulVec_mulVec`。(4) の 3 つ目の鎖 `epsilon_mulVec_of_mem_range_univ` と同じ 4 行）
+  （2 行目の `mat_mult_associative` は数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow`。(4) の 3 つ目の鎖 `epsilon_mulVec_of_mem_range_univ` と同じ 4 行）
 
 人手の主張は既存の主張を並べるだけなので、必要十分版は置かない
 （(1) の証明が使う 1 次元開鎖のスピン和と、`exp(K_1εG)` の鎖が引く `exponential_series_of_even_odd_power_terms` のノルムの評価の
@@ -47,6 +47,7 @@
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimVPlusDataFromEigenvaluesOfVPlus
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimTraceEpsilonVPlusClosedForm
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.TheoremMaxEigenvectorInEvenSector
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -92,7 +93,7 @@ theorem max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus (P : IsingPar
   calc epsilon (m + 1) *ᵥ y
       = epsilon (m + 1) *ᵥ (F.Qproj Finset.univ *ᵥ y) := by rw [hy]   -- 人手 1: 直前の鎖の `Q̌_{(1,…,1)}y = y`
     _ = (epsilon (m + 1) * F.Qproj Finset.univ) *ᵥ y :=
-          Matrix.mulVec_mulVec _ _ _                                -- 人手 2: `mat_mult_associative`
+          (mat_mult_associative_mulVec_tensorPow _ _ _).symm                                -- 人手 2: `mat_mult_associative`
     _ = F.Qproj Finset.univ *ᵥ y := by rw [hεQ]                     -- 人手 3: 上の鎖の `εQ̌_{(1,…,1)} = Q̌_{(1,…,1)}`
     _ = y := hy                                                     -- 人手 4: 直前の鎖の `Q̌_{(1,…,1)}y = y`
 

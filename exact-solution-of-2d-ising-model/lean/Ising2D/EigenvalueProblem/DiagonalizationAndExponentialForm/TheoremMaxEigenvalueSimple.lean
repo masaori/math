@@ -42,6 +42,7 @@ import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremOnsagerFreeEnergy
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAtLeastOne
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -321,7 +322,7 @@ theorem checkBigLambda_lt_max_of_gammaFn (F : CheckFermiSetup M) (P : IsingParam
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の固有方程式に左から `Q̌_{ε'}` を掛ける鎖**:
 `V^{(+)}x = Λ̌_max x` なら `Λ̌_{ε'}(Q̌_{ε'}x) = Λ̌_max(Q̌_{ε'}x)`。人手の 5 行と 1 対 1 の calc。
 Lean の数ベクトルは 1 列の行列ではなく `Conf M → ℂ` なので、`q → 1`・`p → 1` で引く人手の主張は
-mathlib の `Matrix.smul_mulVec`・`Matrix.mulVec_mulVec`・`Matrix.mulVec_smul` で書く。
+mathlib の `Matrix.smul_mulVec`・`Matrix.mulVec_smul` で書き、`mat_mult_associative`（`q → 1`）は具体版 `mat_mult_associative_mulVec_tensorPow` を引く。
 必要十分版 `NecSuf.eq_proj_of_eigen` の中の `hchain` が同じ 5 段の calc である。 -/
 theorem checkBigLambda_smul_Qproj_mulVec_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
@@ -341,7 +342,7 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigen (F : CheckFermiSetup M) (g : C
         rw [Qproj_mul_VPlus F g hK1 hK2 hs2 hVeq T]
                                                         -- `eigenvalues_of_V_plus` (1) の `Q̌_ε V^{(+)} = Λ̌_ε Q̌_ε` を右辺から左辺へ
     _ = (F.Qproj T).mulVec ((VPlus M s2 K1 K2star).mulVec x) :=
-        (Matrix.mulVec_mulVec _ _ _).symm
+        mat_mult_associative_mulVec_tensorPow _ _ _
                                                         -- `mat_mult_associative`（`q → 1`）
     _ = (F.Qproj T).mulVec (((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • x) := by rw [hx]
                                                         -- `V^{(+)}x = Λ̌_max x`
@@ -463,7 +464,7 @@ theorem eq_Qproj_univ_mulVec_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M �
 `CheckFermiSetup.Qproj_mulVec_Qproj_mulVec`（`eigenvalues_of_check_Vprime` Step 4 の鎖、`ε → (1,…,1)`）である。
 人手の範囲 `M_col ≥ 2` を含む `M = r + 1` で述べる（`Qproj_mulVec_Qproj_mulVec` がこの形）。
 Lean の `Λ̌_max` は `checkBigLambda F g s2 univ` そのもの（`Λ̌_{(1,…,1)}` と同じ項）なので、
-`eigenvalues_of_V_plus` (2) の行は `rfl` である。`mat_mult_associative`（`q → 1`）は `Matrix.mulVec_mulVec` で受ける。
+`eigenvalues_of_V_plus` (2) の行は `rfl` である。`mat_mult_associative`（`q → 1`）は具体版 `mat_mult_associative_mulVec_tensorPow` で受ける。
 必要十分版 `NecSuf.act_eq_smul_of_proj_fixed` の特殊化は `TheoremMaxEigenvalueSimpleFromNecSuf.lean` の `VPlus_mulVec_of_mem_range_Qproj_univ_of_necSuf`。 -/
 theorem VPlus_mulVec_of_mem_range_Qproj_univ {r : ℕ} (F : CheckFermiSetup (r + 1))
     (g : CheckIdx (r + 1) → ℝ) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
@@ -481,7 +482,7 @@ theorem VPlus_mulVec_of_mem_range_Qproj_univ {r : ℕ} (F : CheckFermiSetup (r +
   calc (VPlus (r + 1) s2 K1 K2star).mulVec y
       = (VPlus (r + 1) s2 K1 K2star).mulVec ((F.Qproj Finset.univ).mulVec y) := by rw [hQy]
                                                         -- 上の等式 `Q̌_{(1,…,1)}y = y` を右辺から左辺へ
-    _ = (VPlus (r + 1) s2 K1 K2star * F.Qproj Finset.univ).mulVec y := Matrix.mulVec_mulVec _ _ _
+    _ = (VPlus (r + 1) s2 K1 K2star * F.Qproj Finset.univ).mulVec y := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative`（`q → 1`）を右辺から左辺へ
     _ = (((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • F.Qproj Finset.univ).mulVec y := by
         rw [VPlus_mul_Qproj F g hK1 hK2 hs2 hVeq Finset.univ]

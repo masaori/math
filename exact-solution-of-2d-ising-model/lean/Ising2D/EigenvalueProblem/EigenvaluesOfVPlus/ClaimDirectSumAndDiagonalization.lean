@@ -26,6 +26,7 @@
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlus
 import Ising2D.NecSuf.JointEigenspaceDecomposition
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.TheoremMaxEigenvalueSimple
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -133,7 +134,7 @@ theorem exists_eigenBasis_VPlus_of_joint_eigenspaces {r : ℕ} (F : CheckFermiSe
 `V^{(+)}x = λx` なら `(Λ̌_ε)_ℂ(Q̌_εx) = λ(Q̌_εx)`。人手の 5 行と 1 対 1 の calc
 （`max_eigenvalue_of_V_plus_simple` (3) の `checkBigLambda_smul_Qproj_mulVec_of_eigen` の `Λ̌_max` を一般の `λ ∈ ℂ` にしたもの）。
 Lean の数ベクトルは 1 列の行列ではなく `Conf M → ℂ` なので、`q → 1`・`p → 1` で引く人手の主張は
-mathlib の `Matrix.smul_mulVec`・`Matrix.mulVec_mulVec`・`Matrix.mulVec_smul` で書く。 -/
+mathlib の `Matrix.smul_mulVec`・`Matrix.mulVec_smul` で書き、`mat_mult_associative`（`q → 1`）は具体版 `mat_mult_associative_mulVec_tensorPow` を引く。 -/
 theorem checkBigLambda_smul_Qproj_mulVec_of_eigenvalue (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
@@ -149,7 +150,7 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigenvalue (F : CheckFermiSetup M) (
         rw [Qproj_mul_VPlus F g hK1 hK2 hs2 hVeq T]
                                                         -- (1) の第二の鎖を右辺から左辺へ
     _ = (F.Qproj T).mulVec ((VPlus M s2 K1 K2star).mulVec x) :=
-        (Matrix.mulVec_mulVec _ _ _).symm
+        mat_mult_associative_mulVec_tensorPow _ _ _
                                                         -- `mat_mult_associative`（`q → 1`）
     _ = (F.Qproj T).mulVec (lam • x) := by rw [hx]     -- `V^{(+)}x = λx`
     _ = lam • (F.Qproj T).mulVec x := Matrix.mulVec_smul _ _ _

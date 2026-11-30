@@ -738,7 +738,7 @@ X - O
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 1 },
     title: { text: "行列の積の結合律" },
     labels: ["mat_mult_associative"],
-    lean: ["Ising2D.mat_mult_associative", "Ising2D.mat_mult_associative_apply", "Ising2D.mat_mult_associative_mulVec", "Ising2D.mat_mult_associative_tensorPow"],
+    lean: ["Ising2D.mat_mult_associative", "Ising2D.mat_mult_associative_apply", "Ising2D.mat_mult_associative_mulVec", "Ising2D.mat_mult_associative_tensorPow", "Ising2D.mat_mult_associative_mulVec_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m, n, p, q \in \mathbb{Z}_{\geq 1}`),

@@ -15,7 +15,7 @@
 | 人手証明 | 本ファイル（`*_of_necSuf` は導出 `ClaimEpsilonEigenvalueOnCheckQFromNecSuf.lean`） |
 | --- | --- |
 | (1) `∃! η_ε ∈ {±1}, ε Q̌_ε = η_ε Q̌_ε` | `Ising2D.CheckFermi.eta` / `eta_mem` / `epsilon_mul_Qproj` / `eta_unique` |
-| (1) の鎖: `Q̌_ε q = q`（4 行）・`Q̌_ε(εq) = εq`（4 行）・`q = (ηη)q`（7 行）・`(ηη − 1)q = O`（4 行）・`(η − 1)(η + 1) = 0`（12 行）・`(εQ̌_ε)x = (ηQ̌_ε)x`（9 行）・列ごとの `εQ̌_ε = ηQ̌_ε`（7 行）・一意性（6 行） | `exists_eta_with_generator`・`Qproj_mulVec_generator`・`Qproj_mulVec_epsilon_mulVec_generator`・`generator_eq_eta_mul_eta_smul`・`eta_mul_eta_sub_one_smul_generator`・`eta_mem_of_mul_self_sub_one`・`epsilon_mul_Qproj_mulVec`・`epsilon_mul_Qproj_eq_smul_of_mulVec`・`smul_generator_eq_eta_smul`（各 calc が人手の鎖と同じ行。`mat_mult_associative` の行は、Lean の数ベクトルが 1 列の行列でないので mathlib の `Matrix.mulVec_mulVec`） |
+| (1) の鎖: `Q̌_ε q = q`（4 行）・`Q̌_ε(εq) = εq`（4 行）・`q = (ηη)q`（7 行）・`(ηη − 1)q = O`（4 行）・`(η − 1)(η + 1) = 0`（12 行）・`(εQ̌_ε)x = (ηQ̌_ε)x`（9 行）・列ごとの `εQ̌_ε = ηQ̌_ε`（7 行）・一意性（6 行） | `exists_eta_with_generator`・`Qproj_mulVec_generator`・`Qproj_mulVec_epsilon_mulVec_generator`・`generator_eq_eta_mul_eta_smul`・`eta_mul_eta_sub_one_smul_generator`・`eta_mem_of_mul_self_sub_one`・`epsilon_mul_Qproj_mulVec`・`epsilon_mul_Qproj_eq_smul_of_mulVec`・`smul_generator_eq_eta_smul`（各 calc が人手の鎖と同じ行。`mat_mult_associative` の行は、Lean の数ベクトルが 1 列の行列でないので `Conf M` の数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow`。ただし `Qproj_mulVec_generator` の行は mathlib の `Matrix.mulVec_mulVec` で、理由はその証明の注にある） |
 | (2) の冒頭: `im Q̌_ε` の `0` でない元 `q` を取り、冪等性で `Q̌_ε q = q`、5 行の鎖で `εq = η_ε q` | `eta_insert` の冒頭（`q` は `exists_ne_zero_mem_range_Qproj` の `q = Q̌_ε x`。1 次元性は使わない）・`Qproj_mulVec_generator`・`epsilon_mulVec_generator_eq_eta_smul` |
 | (2) Step 1: `ň_μ q = 0`（4 行）・`ψ̌_{M+1−μ}(ψ̌_μ^† q) = q`（6 行）・背理法（3 行）で `ψ̌_μ^† q ≠ 0` | `nOp_mulVec_generator_eq_zero`・`ann_mulVec_cre_mulVec_generator`・`cre_mulVec_generator_ne_zero` |
 | (2) Step 2 の前半: `ň_μψ̌_μ^† = ψ̌_μ^†`（13 行）・`R_μ^{(ε(μ))} = I − ň_μ`・`R_μ^{(ε'(μ))} = ň_μ`（2 行ずつ）・`ν ≠ μ` で `R_ν^{(ε'(ν))} = R_ν^{(ε(ν))}`・`XR_ν^{(δ(ν))} = R_ν^{(δ(ν))}X`（`X(I − ň_ν) = (I − ň_ν)X` と `δ(ν) = 1`・`δ(ν) = 0` の 5 行ずつ）と、その `X → ň_κ`・`X → R_κ^{(δ(κ))}`・`X → ψ̌_μ^†`（`R_ν^{(e)}` は `rFactor`、`ε(ν)` は `epsVal`、`R_ν^{(ε(ν))}` は `defFactor`。`CheckFermiInput.lean`） | `nOp_mul_cre`・`defFactor_of_notMem`・`defFactor_of_mem`・`defFactor_insert_of_ne`・`commute_defFactor_of_commute`・`nOp_mul_defFactor`・`defFactor_mul_defFactor`・`cre_mul_defFactor_of_ne`（必要十分版の特殊化は `nOp_mul_cre_of_necSuf`（`NecSuf.num_mul_cre'`）・`commute_defFactor_of_commute_of_necSuf`（`NecSuf.commute_defFactor_of_commute'`）） |
@@ -82,7 +82,7 @@ theorem Qproj_eq (T : Finset (Fin M)) :
 theorem Qproj_mulVec_of_mem_range {T : Finset (Fin M)} {w : Conf M → ℂ}
     (h : ∃ y, F.Qproj T *ᵥ y = w) : F.Qproj T *ᵥ w = w := by
   obtain ⟨y, rfl⟩ := h
-  rw [Matrix.mulVec_mulVec, F.Qproj_mul_self]
+  rw [← mat_mult_associative_mulVec_tensorPow, F.Qproj_mul_self]
 
 /-! ## 原文 (1): `im Q̌_ε` は 1 次元 -/
 
@@ -117,8 +117,9 @@ theorem Qproj_mulVec_generator {T : Finset (Fin M)} {q x : Conf M → ℂ} (hx :
   calc F.Qproj T *ᵥ q
       = F.Qproj T *ᵥ (F.Qproj T *ᵥ x) := by rw [hx]    -- `q = Q̌_ε x` の置き方
     _ = (F.Qproj T * F.Qproj T) *ᵥ x := Matrix.mulVec_mulVec _ _ _
-                                                        -- `mat_mult_associative`。Lean の数ベクトルは 1 列の行列ではなく
-                                                        -- `Conf M → ℂ` なので、mathlib の `Matrix.mulVec_mulVec`
+                                                        -- `mat_mult_associative`。この補題は下流の `TheoremCPlusEqualsLambda.lean` の
+                                                        -- `exists_Qproj_generator` からも使われ、その本文 `c_between_Lambda_half_and_twice_Lambda_half` が
+                                                        -- `mat_mult_associative` を引かないので、mathlib の `Matrix.mulVec_mulVec`
     _ = F.Qproj T *ᵥ x := by rw [F.Qproj_mul_self T]   -- `check_joint_eigenspace_decomposition` (1) の `Q̌_ε^2 = Q̌_ε`
     _ = q := hx                                         -- `q = Q̌_ε x` の置き方
 
@@ -135,11 +136,11 @@ theorem exists_Qproj_generator (T : Finset (Fin M)) :
 theorem Qproj_mulVec_epsilon_mulVec_generator {T : Finset (Fin M)} {q : Conf M → ℂ}
     (hqfix : F.Qproj T *ᵥ q = q) : F.Qproj T *ᵥ (epsilon M *ᵥ q) = epsilon M *ᵥ q :=
   calc F.Qproj T *ᵥ (epsilon M *ᵥ q)
-      = (F.Qproj T * epsilon M) *ᵥ q := Matrix.mulVec_mulVec _ _ _
+      = (F.Qproj T * epsilon M) *ᵥ q := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative`
     _ = (epsilon M * F.Qproj T) *ᵥ q := by rw [(F.commute_epsilon_Qproj T).eq]
                                                         -- `epsilon_anticommutes_with_check_Z_Y` (4)
-    _ = epsilon M *ᵥ (F.Qproj T *ᵥ q) := (Matrix.mulVec_mulVec _ _ _).symm
+    _ = epsilon M *ᵥ (F.Qproj T *ᵥ q) := mat_mult_associative_mulVec_tensorPow _ _ _
                                                         -- `mat_mult_associative`
     _ = epsilon M *ᵥ q := by rw [hqfix]                 -- 上で示した `Q̌_ε q = q`
 
@@ -151,7 +152,7 @@ theorem generator_eq_eta_mul_eta_smul {q : Conf M → ℂ} {η : ℂ} (hεq : ep
                                                         -- `identity_matrix_is_left_unit_of_mat_mult`（右の因子が数ベクトル）
     _ = (epsilon M * epsilon M) *ᵥ q := by rw [epsilon_mul_self]
                                                         -- `epsilon_square_and_eigenvalues` の `ε^2 = I`
-    _ = epsilon M *ᵥ (epsilon M *ᵥ q) := (Matrix.mulVec_mulVec _ _ _).symm
+    _ = epsilon M *ᵥ (epsilon M *ᵥ q) := mat_mult_associative_mulVec_tensorPow _ _ _
                                                         -- `mat_mult_associative`
     _ = epsilon M *ᵥ (η • q) := by rw [hεq]             -- `εq = ηq` の置き方
     _ = η • (epsilon M *ᵥ q) := Matrix.mulVec_smul _ _ _
@@ -216,7 +217,7 @@ theorem epsilon_mul_Qproj_mulVec {T : Finset (Fin M)} {q : Conf M → ℂ} {η :
     (x : Conf M → ℂ) : (epsilon M * F.Qproj T) *ᵥ x = (η • F.Qproj T) *ᵥ x := by
   obtain ⟨c, hc⟩ := hspan x                             -- `Q̌_ε x ∈ im Q̌_ε = ℂq` なので `Q̌_ε x = cq`
   calc (epsilon M * F.Qproj T) *ᵥ x
-      = epsilon M *ᵥ (F.Qproj T *ᵥ x) := (Matrix.mulVec_mulVec _ _ _).symm
+      = epsilon M *ᵥ (F.Qproj T *ᵥ x) := mat_mult_associative_mulVec_tensorPow _ _ _
                                                         -- `mat_mult_associative`
     _ = epsilon M *ᵥ (c • q) := by rw [hc]              -- `Q̌_ε x = cq` の置き方
     _ = c • (epsilon M *ᵥ q) := Matrix.mulVec_smul _ _ _
@@ -313,7 +314,7 @@ theorem smul_generator_eq_eta_smul {T : Finset (Fin M)} {q : Conf M → ℂ} {η
     _ = (η' • F.Qproj T) *ᵥ q := (smul_mulVec_tensorPow _ _ _).symm
                                                         -- `scalar_multiple_factors_out_of_left_factor`
     _ = (epsilon M * F.Qproj T) *ᵥ q := by rw [h]       -- `η'` の仮定
-    _ = epsilon M *ᵥ (F.Qproj T *ᵥ q) := (Matrix.mulVec_mulVec _ _ _).symm
+    _ = epsilon M *ᵥ (F.Qproj T *ᵥ q) := mat_mult_associative_mulVec_tensorPow _ _ _
                                                         -- `mat_mult_associative`
     _ = epsilon M *ᵥ q := by rw [hqfix]                 -- 上で示した `Q̌_ε q = q`
     _ = η • q := hεq                                    -- `εq = ηq` の置き方
@@ -329,8 +330,8 @@ theorem eta_unique {T : Finset (Fin M)} {η : ℂ} (h : epsilon M * F.Qproj T = 
 
 /-! 人手の (2) は `im Q̌_ε` の `0` でない元 `q`（`Q̌_ε q = q`、`εq = η_ε q`。下の `eta_insert` の冒頭で取る）の上で計算する。
 以下の 4 つは人手の Step 1 の 3 本の鎖と Step 3 の前半の鎖で、calc の各行が人手の各行に当たる。
-数ベクトルの上の行のうち、`Matrix.mulVec_mulVec`（`mat_mult_associative`）・`Matrix.mulVec_smul`
-（`scalar_multiple_factors_out_of_right_factor`）は (1) と同じく mathlib の定理で受け、`Oq = 0`・`A0 = 0`・`(−A)q = −(Aq)`・
+数ベクトルの上の行のうち、`mat_mult_associative` は数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow` で受け、`Matrix.mulVec_smul`
+（`scalar_multiple_factors_out_of_right_factor`）は mathlib の定理で受け、`Oq = 0`・`A0 = 0`・`(−A)q = −(Aq)`・
 `v − 0 = v`・`−v = (−1)v` も数ベクトルの版が本文の具体版に無いので mathlib の `Matrix.zero_mulVec`・`Matrix.mulVec_zero`・
 `Matrix.neg_mulVec`・`sub_zero`・`neg_one_smul` で受ける。必要十分版は `Ising2D/NecSuf/SignReversalOnGeneratorVector.lean` で、
 同じ行の calc である。 -/
@@ -340,7 +341,7 @@ theorem nOp_mulVec_generator_eq_zero {T : Finset (Fin M)} {μ : Fin M} (hμ : μ
     (hqfix : F.Qproj T *ᵥ q = q) : F.nOp μ *ᵥ q = 0 :=
   calc F.nOp μ *ᵥ q
       = F.nOp μ *ᵥ (F.Qproj T *ᵥ q) := by rw [hqfix]    -- `Q̌_ε q = q`
-    _ = (F.nOp μ * F.Qproj T) *ᵥ q := Matrix.mulVec_mulVec _ _ _
+    _ = (F.nOp μ * F.Qproj T) *ᵥ q := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative`
     _ = (0 : TensorPow M) *ᵥ q := by rw [F.nOp_mul_Qproj_of_notMem hμ]
                                                         -- `check_joint_eigenspace_decomposition` (3) の `ε(ν) = 0` の場合の `ň_νQ̌_ε = O`（`ν → μ`）
@@ -350,7 +351,7 @@ theorem nOp_mulVec_generator_eq_zero {T : Finset (Fin M)} {μ : Fin M} (hμ : μ
 theorem ann_mulVec_cre_mulVec_generator {μ : Fin M} {q : Conf M → ℂ} (hn : F.nOp μ *ᵥ q = 0) :
     F.ann μ *ᵥ (F.cre μ *ᵥ q) = q :=
   calc F.ann μ *ᵥ (F.cre μ *ᵥ q)
-      = (F.ann μ * F.cre μ) *ᵥ q := Matrix.mulVec_mulVec _ _ _
+      = (F.ann μ * F.cre μ) *ᵥ q := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative`
     _ = (1 - F.nOp μ) *ᵥ q := by rw [F.ann_mul_cre μ]   -- `check_number_operator_idempotent` (2)
     _ = (1 : TensorPow M) *ᵥ q - F.nOp μ *ᵥ q := (sub_mulVec_tensorPow _ _ _).symm
@@ -376,13 +377,13 @@ theorem epsilon_mulVec_cre_mulVec_generator {μ : Fin M} {q : Conf M → ℂ} {�
     (hεq : epsilon M *ᵥ q = η • q) :
     epsilon M *ᵥ (F.cre μ *ᵥ q) = (-η) • (F.cre μ *ᵥ q) :=
   calc epsilon M *ᵥ (F.cre μ *ᵥ q)
-      = (epsilon M * F.cre μ) *ᵥ q := Matrix.mulVec_mulVec _ _ _
+      = (epsilon M * F.cre μ) *ᵥ q := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative`
     _ = (-(F.cre μ * epsilon M)) *ᵥ q := by rw [F.epsilon_anticomm_cre μ]
                                                         -- `epsilon_anticommutes_with_check_Z_Y` (3)
     _ = -((F.cre μ * epsilon M) *ᵥ q) := Matrix.neg_mulVec _ _
                                                         -- `negation_factors_out_of_left_factor`
-    _ = -(F.cre μ *ᵥ (epsilon M *ᵥ q)) := by rw [Matrix.mulVec_mulVec]
+    _ = -(F.cre μ *ᵥ (epsilon M *ᵥ q)) := by rw [← mat_mult_associative_mulVec_tensorPow]
                                                         -- `mat_mult_associative`
     _ = -(F.cre μ *ᵥ (η • q)) := by rw [hεq]            -- (2) の冒頭の `εq = η_ε q`
     _ = -(η • (F.cre μ *ᵥ q)) := by rw [Matrix.mulVec_smul]
@@ -397,7 +398,7 @@ theorem epsilon_mulVec_cre_mulVec_generator {μ : Fin M} {q : Conf M → ℂ} {�
 Lean の `defFactor`。`δ ∈ {ε, ε'}` の `ε` は Lean の `T`、`ε' := ε[μ→1]` は `insert μ T`）の値 `R_μ^{(ε(μ))} = I − ň_μ`・
 `R_μ^{(ε'(μ))} = ň_μ`（2 行ずつ）と `ν ≠ μ` での `R_ν^{(ε'(ν))} = R_ν^{(ε(ν))}`、可換性 `XR_ν^{(δ(ν))} = R_ν^{(δ(ν))}X`
 （`δ(ν) = 1`・`δ(ν) = 0` の場合の 5 行ずつ）とその 3 つの使い方である。
-`mat_mult_associative` の行は、行列どうしの積なので `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を引く（(1) の数ベクトルの行は、`Conf M` の添字の数ベクトルの版の具体版が無いので mathlib の `Matrix.mulVec_mulVec`）。 -/
+`mat_mult_associative` の行は、行列どうしの積なので `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を引く（数ベクトルの行は、`Conf M` の添字の数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow`）。 -/
 
 /-- **原文 (2) Step 2 冒頭**の `ň_μψ̌_μ^† = ψ̌_μ^†` の 13 行の鎖。 -/
 theorem nOp_mul_cre (μ : Fin M) : F.nOp μ * F.cre μ = F.cre μ :=
@@ -529,7 +530,7 @@ theorem omittingDefFactor_mulVec_generator {r : ℕ} (F : CheckFermi (r + 2)) {T
       = NecSuf.finProdLeftOmitting r μ (F.defFactor T) *ᵥ (F.defFactor T μ *ᵥ q) := by rw [hA]
                                                         -- 上の `R_μ^{(ε(μ))} q = q`
     _ = (NecSuf.finProdLeftOmitting r μ (F.defFactor T) * F.defFactor T μ) *ᵥ q :=
-        Matrix.mulVec_mulVec _ _ _                      -- `mat_mult_associative`
+        (mat_mult_associative_mulVec_tensorPow _ _ _).symm                      -- `mat_mult_associative`
     _ = NecSuf.finProdLeft (r + 1) (F.defFactor T) *ᵥ q := by
         rw [finProdLeft_eq_omitting_mul_tensorPow r μ (F.defFactor T)
           (fun j _ => F.defFactor_mul_defFactor T μ j)]
@@ -566,17 +567,17 @@ theorem Qproj_insert_mulVec_cre_mulVec_generator {r : ℕ} (F : CheckFermi (r + 
         rw [F.defFactor_of_mem (Finset.mem_insert_self μ T)]
                                                         -- 上の `R_μ^{(ε'(μ))} = ň_μ`
     _ = NecSuf.finProdLeftOmitting r μ (F.defFactor T) *ᵥ (F.nOp μ *ᵥ (F.cre μ *ᵥ q)) :=
-        (Matrix.mulVec_mulVec _ _ _).symm               -- `mat_mult_associative`
+        mat_mult_associative_mulVec_tensorPow _ _ _               -- `mat_mult_associative`
     _ = NecSuf.finProdLeftOmitting r μ (F.defFactor T) *ᵥ ((F.nOp μ * F.cre μ) *ᵥ q) := by
-        rw [Matrix.mulVec_mulVec q (F.nOp μ) (F.cre μ)]                       -- `mat_mult_associative`
+        rw [← mat_mult_associative_mulVec_tensorPow (F.nOp μ) (F.cre μ) q]                       -- `mat_mult_associative`
     _ = NecSuf.finProdLeftOmitting r μ (F.defFactor T) *ᵥ (F.cre μ *ᵥ q) := by
         rw [F.nOp_mul_cre μ]                            -- Step 2 冒頭の `ň_μψ̌_μ^† = ψ̌_μ^†`
     _ = (NecSuf.finProdLeftOmitting r μ (F.defFactor T) * F.cre μ) *ᵥ q :=
-        Matrix.mulVec_mulVec _ _ _                      -- `mat_mult_associative`
+        (mat_mult_associative_mulVec_tensorPow _ _ _).symm                      -- `mat_mult_associative`
     _ = (F.cre μ * NecSuf.finProdLeftOmitting r μ (F.defFactor T)) *ᵥ q := by
         rw [F.cre_mul_omittingDefFactor T μ]            -- 上の `ψ̌_μ^†Π' = Π'ψ̌_μ^†`
     _ = F.cre μ *ᵥ (NecSuf.finProdLeftOmitting r μ (F.defFactor T) *ᵥ q) :=
-        (Matrix.mulVec_mulVec _ _ _).symm               -- `mat_mult_associative`
+        mat_mult_associative_mulVec_tensorPow _ _ _               -- `mat_mult_associative`
     _ = F.cre μ *ᵥ q := by rw [hP]                      -- 上の `Π'q = q`
 
 /-! 人手の (2) の冒頭の `εq = η_ε q`（5 行）と Step 3 の後半（6 行）。 -/
@@ -586,7 +587,7 @@ theorem epsilon_mulVec_generator_eq_eta_smul {T : Finset (Fin M)} {q : Conf M �
     (hqfix : F.Qproj T *ᵥ q = q) : epsilon M *ᵥ q = F.eta T • q :=
   calc epsilon M *ᵥ q
       = epsilon M *ᵥ (F.Qproj T *ᵥ q) := by rw [hqfix]  -- `Q̌_ε q = q`
-    _ = (epsilon M * F.Qproj T) *ᵥ q := Matrix.mulVec_mulVec _ _ _
+    _ = (epsilon M * F.Qproj T) *ᵥ q := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative`
     _ = (F.eta T • F.Qproj T) *ᵥ q := by rw [F.epsilon_mul_Qproj T]
                                                         -- (1)
@@ -607,7 +608,7 @@ theorem eta_insert_smul_cre_mulVec_generator {T : Finset (Fin M)} {μ : Fin M} {
         (smul_mulVec_tensorPow _ _ _).symm              -- `scalar_multiple_factors_out_of_left_factor`
     _ = (epsilon M * F.Qproj (insert μ T)) *ᵥ (F.cre μ *ᵥ q) := by rw [F.epsilon_mul_Qproj]
                                                         -- (1) の `εQ̌_{ε'} = η_{ε'}Q̌_{ε'}`
-    _ = epsilon M *ᵥ (F.Qproj (insert μ T) *ᵥ (F.cre μ *ᵥ q)) := (Matrix.mulVec_mulVec _ _ _).symm
+    _ = epsilon M *ᵥ (F.Qproj (insert μ T) *ᵥ (F.cre μ *ᵥ q)) := mat_mult_associative_mulVec_tensorPow _ _ _
                                                         -- `mat_mult_associative`
     _ = epsilon M *ᵥ (F.cre μ *ᵥ q) := by rw [h2]       -- Step 2 の `Q̌_{ε'}(ψ̌_μ^† q) = ψ̌_μ^† q`
     _ = (-η) • (F.cre μ *ᵥ q) := h3                     -- 上の式変形
@@ -626,7 +627,7 @@ theorem Qproj_insert_mulVec_cre_mulVec_generator_one (F : CheckFermi 1) (T : Fin
                                                         -- 因子 1 つの有限積（`Fin 1` の元は `μ` だけ）
     _ = F.nOp μ *ᵥ (F.cre μ *ᵥ q) := by rw [F.defFactor_of_mem (Finset.mem_insert_self μ T)]
                                                         -- `R_μ^{(ε'(μ))} = ň_μ`
-    _ = (F.nOp μ * F.cre μ) *ᵥ q := Matrix.mulVec_mulVec _ _ _
+    _ = (F.nOp μ * F.cre μ) *ᵥ q := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative`
     _ = F.cre μ *ᵥ q := by rw [F.nOp_mul_cre μ]          -- Step 2 冒頭の `ň_μψ̌_μ^† = ψ̌_μ^†`
 

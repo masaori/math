@@ -43,6 +43,7 @@ import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremCPlusEqualsLam
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimVPlusRealEntries
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.PhysicalSymTransferBridge
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonIsRealSymmetric
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -112,10 +113,15 @@ theorem W_mulVec_eq_VPlus_mulVec_of_even {K2 : ℝ} (K1 : ℝ) (hM : 2 ≤ M) (h
       = (physicalSymTransferR M K1 K2).map Complex.ofRealHom *ᵥ (epsProjPlus M *ᵥ f) := by
         -- 直前の `P^{(+)}x = x`
         rw [hP]
-    _ = VPlusOfTransfer M K1 K2 *ᵥ (epsProjPlus M *ᵥ f) := by
+    _ = ((physicalSymTransferR M K1 K2).map Complex.ofRealHom * epsProjPlus M) *ᵥ f :=
+        -- `mat_mult_associative`（`q → 1`）を右辺から左辺へ
+        (mat_mult_associative_mulVec_tensorPow _ _ _).symm
+    _ = (VPlusOfTransfer M K1 K2 * epsProjPlus M) *ᵥ f := by
         -- `symmetrized_transfer_matrix_on_sectors` の `WP^{(+)} = V^{(+)}P^{(+)}`
-        rw [Matrix.mulVec_mulVec, symmetrized_transfer_matrix_on_sectors K1 hM hK2,
-          ← Matrix.mulVec_mulVec]
+        rw [symmetrized_transfer_matrix_on_sectors K1 hM hK2]
+    _ = VPlusOfTransfer M K1 K2 *ᵥ (epsProjPlus M *ᵥ f) :=
+        -- `mat_mult_associative`（`q → 1`）
+        mat_mult_associative_mulVec_tensorPow _ _ _
     _ = VPlusOfTransfer M K1 K2 *ᵥ f := by
         -- 直前の `P^{(+)}x = x`
         rw [hP]

@@ -39,8 +39,9 @@
 人手の「ℂ の積の結合律・単位元」（`complex_numbers_form_a_field`）と「可換な二数の冪の積」「非負の指数の指数法則」
 （`def_power_of_complex_number` からの帰納法）には Lean の具体版が無いので、既存の慣行どおり mathlib の
 `mul_assoc`・`one_mul`・`mul_one`・`mul_pow`・`pow_add`・`one_pow` を引き、(2) の 7 行目の指数
-`(M_col − |ε|) + |ε| = M_col` は (P2) と `Nat.sub_add_cancel` で閉じる。`mat_mult_associative` も具体版が無いので
-`Matrix.mulVec_mulVec` を引く。
+`(M_col − |ε|) + |ε| = M_col` は (P2) と `Nat.sub_add_cancel` で閉じる。(4) の 2 つ目と 3 つ目の鎖の `mat_mult_associative` は、mathlib の `Matrix.mulVec_mulVec` を引く
+（この 2 つの補題は `TheoremCPlusEqualsLambda.lean` の `EvenSectorBridge` からも使われ、その本文 `c_between_Lambda_half_and_twice_Lambda_half` が
+`mat_mult_associative` を引かないので、数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow` を当てると本文と食い違う）。
 
 `max_eigenvalue_of_V_plus_simple`・`check_joint_eigenspace_decomposition` と 1 対 1 の Lean は `CheckFermiSetup`（添字 `CheckIdx M`）の
 上にあり、この章の鎖は `CheckFermi`（添字 `Fin M`）の上にある。具体的な `ψ̌` から作った二つの `Q̌_ε` が同じ行列であることを

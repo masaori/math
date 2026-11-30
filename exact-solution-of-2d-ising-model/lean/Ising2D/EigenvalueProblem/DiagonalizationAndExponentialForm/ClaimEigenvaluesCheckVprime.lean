@@ -39,6 +39,7 @@ import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimContinu
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealOneMinusHalfIsHalf
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -395,8 +396,8 @@ theorem Xop_pow_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) (k 
     calc F.Xop g ^ (k + 1) * F.Qproj T
         = (F.Xop g ^ k * F.Xop g) * F.Qproj T := by rw [(tensorPow_pow_zero_and_succ (F.Xop g)).2 k]
                                                         -- `def_matrix_power` の `A^{m+1} := A^m A`
-      _ = F.Xop g ^ k * (F.Xop g * F.Qproj T) := Matrix.mul_assoc _ _ _
-                                                        -- `mat_mult_associative`（Lean の具体版は無く、mathlib の `Matrix.mul_assoc` を 1 回）
+      _ = F.Xop g ^ k * (F.Xop g * F.Qproj T) := mat_mult_associative_tensorPow _ _ _
+                                                        -- `mat_mult_associative`（`Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を 1 回）
       _ = F.Xop g ^ k * ((((F.gval g T : ℝ) : ℂ)) • F.Qproj T) := by rw [F.Xop_mul_Qproj g T]
                                                         -- Step 1
       _ = (((F.gval g T : ℝ) : ℂ)) • (F.Xop g ^ k * F.Qproj T) := mul_smul_matrix_tensorPow _ _ _
@@ -432,8 +433,8 @@ theorem Qproj_mul_Xop_pow (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) (k 
     calc F.Qproj T * F.Xop g ^ (k + 1)
         = F.Qproj T * (F.Xop g ^ k * F.Xop g) := by rw [pow_succ]
                                                         -- `def_matrix_power` の `A^{m+1} := A^m A`
-      _ = (F.Qproj T * F.Xop g ^ k) * F.Xop g := (Matrix.mul_assoc _ _ _).symm
-                                                        -- `mat_mult_associative` を右辺から左辺へ（mathlib の `Matrix.mul_assoc`）
+      _ = (F.Qproj T * F.Xop g ^ k) * F.Xop g := (mat_mult_associative_tensorPow _ _ _).symm
+                                                        -- `mat_mult_associative` を右辺から左辺へ（具体版 `mat_mult_associative_tensorPow`）
       _ = ((((F.gval g T : ℝ) : ℂ)) ^ k • F.Qproj T) * F.Xop g := by rw [ih]
                                                         -- 帰納法の仮定
       _ = (((F.gval g T : ℝ) : ℂ)) ^ k • (F.Qproj T * F.Xop g) := smul_mul_matrix_tensorPow _ _ _
@@ -524,9 +525,9 @@ theorem Qproj_mulVec_Qproj_mulVec {r : ℕ} (F : CheckFermiSetup (r + 1)) (T : F
     (x : Conf (r + 1) → ℂ) :
     (F.Qproj T).mulVec ((F.Qproj T).mulVec x) = (F.Qproj T).mulVec x :=
   calc (F.Qproj T).mulVec ((F.Qproj T).mulVec x)
-      = (F.Qproj T * F.Qproj T).mulVec x := Matrix.mulVec_mulVec _ _ _
+      = (F.Qproj T * F.Qproj T).mulVec x := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative`（`q → 1`）を右辺から左辺へ。Lean の数ベクトルは
-                                                        -- 1 列の行列ではなく `Conf M → ℂ` なので、mathlib の `Matrix.mulVec_mulVec`
+                                                        -- 1 列の行列ではなく `Conf M → ℂ` なので、具体版 `mat_mult_associative_mulVec_tensorPow`
     _ = ((1 * F.Qproj T) * F.Qproj T).mulVec x := by rw [identity_matrix_mul_tensorPow]
                                                         -- `identity_matrix_is_left_unit_of_mat_mult` を右辺から左辺へ
     _ = ((F.Qproj T ^ 0 * F.Qproj T) * F.Qproj T).mulVec x := by rw [pow_zero]
@@ -664,10 +665,10 @@ theorem Vprime_mulVec_of_mem_range {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : 
   calc (F.Vprime g).mulVec y
       = (F.Vprime g).mulVec ((F.Qproj T).mulVec y) := by rw [hQy]
                                                         -- 上の等式 `Q̌_εy = y` を右辺から左辺へ
-    _ = (F.Vprime g * F.Qproj T).mulVec y := Matrix.mulVec_mulVec _ _ _
+    _ = (F.Vprime g * F.Qproj T).mulVec y := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative`（`m,n,p → 2^{M_col}`、`q → 1`、`A → V̌'`、`B → Q̌_ε`、`C → y`）
                                                         -- を右辺から左辺へ。Lean の数ベクトルは 1 列の行列ではなく `Conf M → ℂ` なので、
-                                                        -- mathlib の `Matrix.mulVec_mulVec`（`Qproj_mulVec_Qproj_mulVec` の 1 行目と同じ）
+                                                        -- 具体版 `mat_mult_associative_mulVec_tensorPow`（`Qproj_mulVec_Qproj_mulVec` の 1 行目と同じ）
     _ = (((Real.exp (F.gval g T) : ℝ) : ℂ) • F.Qproj T).mulVec y := by rw [F.Vprime_mul_Qproj g T]
                                                         -- Step 3 の極限の鎖
     _ = ((Real.exp (F.gval g T) : ℝ) : ℂ) • (F.Qproj T).mulVec y := smul_mulVec_tensorPow _ _ _

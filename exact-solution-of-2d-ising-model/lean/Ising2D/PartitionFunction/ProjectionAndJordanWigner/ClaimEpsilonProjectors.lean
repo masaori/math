@@ -30,6 +30,7 @@ import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMat
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -84,7 +85,7 @@ theorem epsilon_mul_epsProj {η : ℂ} (hη : η * η = 1) :
 /-- 補助: 一般形で `ε ((I + ηε)/2 x) = η ((I + ηε)/2 x)`。 -/
 theorem epsProj_mulVec_mem {η : ℂ} (hη : η * η = 1) (x : Conf M → ℂ) :
     epsilon M *ᵥ (epsProj M η *ᵥ x) = η • (epsProj M η *ᵥ x) := by
-  rw [Matrix.mulVec_mulVec, epsilon_mul_epsProj hη, Matrix.smul_mulVec]
+  rw [← mat_mult_associative_mulVec_tensorPow, epsilon_mul_epsProj hη, Matrix.smul_mulVec]
 
 /-- 補助: 一般形で `ε f = η f` なら `(I + ηε)/2 f = f`。 -/
 theorem epsProj_mulVec_eq_self {η : ℂ} (hη : η * η = 1) {f : Conf M → ℂ}

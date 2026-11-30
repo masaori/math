@@ -25,6 +25,7 @@ import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimFirstTransfer
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV1RestrictionToEigenspaces
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionSymmetrizedTransferMatrix
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -142,26 +143,26 @@ theorem symmetrized_transfer_matrix_on_sectors {K2 : ℝ} (K1 : ℝ)
   -- `(BP)x = B(Px) = C(Px) = (CP)x`
   have hBP : B * P = C * P := by
     refine Matrix.ext_of_mulVec_single fun i => ?_
-    rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
+    rw [mat_mult_associative_mulVec_tensorPow, mat_mult_associative_mulVec_tensorPow]
     exact hBf _ (epsProjPlus_mulVec_mem _)
   have hCP : C * P = P * C := (commute_V1plusHalf_epsProjPlus (M := M) (K1 : ℂ)).eq
   have hVP : V * P = P * V := (commute_V2_epsProjPlus (M := M) hK2).eq
   change B * V * B * P = C * V * C * P
-  -- 本文の 15 行の鎖（`mat_mult_associative` は具体版が無いので mathlib の `Matrix.mul_assoc`）
+  -- 本文の 15 行の鎖（`mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を引く）
   calc B * V * B * P
-      = (B * V) * (B * P) := Matrix.mul_assoc _ _ _          -- `mat_mult_associative`
+      = (B * V) * (B * P) := mat_mult_associative_tensorPow _ _ _          -- `mat_mult_associative`
     _ = (B * V) * (C * P) := by rw [hBP]                      -- `BP = CP`
     _ = (B * V) * (P * C) := by rw [hCP]                      -- `epsilon_projector_commutes_with_V1_plus_square_root`
-    _ = ((B * V) * P) * C := (Matrix.mul_assoc _ _ _).symm   -- `mat_mult_associative`
-    _ = (B * (V * P)) * C := by rw [Matrix.mul_assoc B V P]   -- `mat_mult_associative`
+    _ = ((B * V) * P) * C := (mat_mult_associative_tensorPow _ _ _).symm   -- `mat_mult_associative`
+    _ = (B * (V * P)) * C := by rw [mat_mult_associative_tensorPow B V P]   -- `mat_mult_associative`
     _ = (B * (P * V)) * C := by rw [hVP]                      -- `epsilon_projector_commutes_with_V2`
-    _ = ((B * P) * V) * C := by rw [Matrix.mul_assoc B P V]   -- `mat_mult_associative`
+    _ = ((B * P) * V) * C := by rw [mat_mult_associative_tensorPow B P V]   -- `mat_mult_associative`
     _ = ((C * P) * V) * C := by rw [hBP]                      -- `BP = CP`
-    _ = (C * (P * V)) * C := by rw [Matrix.mul_assoc C P V]   -- `mat_mult_associative`
+    _ = (C * (P * V)) * C := by rw [mat_mult_associative_tensorPow C P V]   -- `mat_mult_associative`
     _ = (C * (V * P)) * C := by rw [hVP]                      -- `epsilon_projector_commutes_with_V2`
-    _ = ((C * V) * P) * C := by rw [Matrix.mul_assoc C V P]   -- `mat_mult_associative`
-    _ = (C * V) * (P * C) := Matrix.mul_assoc _ _ _          -- `mat_mult_associative`
+    _ = ((C * V) * P) * C := by rw [mat_mult_associative_tensorPow C V P]   -- `mat_mult_associative`
+    _ = (C * V) * (P * C) := mat_mult_associative_tensorPow _ _ _          -- `mat_mult_associative`
     _ = (C * V) * (C * P) := by rw [hCP]                      -- `epsilon_projector_commutes_with_V1_plus_square_root`
-    _ = C * V * C * P := (Matrix.mul_assoc _ _ _).symm       -- `mat_mult_associative`
+    _ = C * V * C * P := (mat_mult_associative_tensorPow _ _ _).symm       -- `mat_mult_associative`
 
 end Ising2D
