@@ -1,7 +1,8 @@
 /-
-「多項式の有限和の積の添字写像展開」の具体版。値は Polynomial Qbar、選択集合は全ての添字で
-同じ有限型 B に固定する。本文の 𝔉(S)、W_S、ins、spl、spl∘ins と ins∘spl の往復、重みの分離、
-部分集合の帰納法、全体集合への代入をこのファイルの中で定義し、本文と同じ順に示す。
+「多項式の有限和の積の添字写像展開」の具体版。値は Polynomial Qbar。選択集合は添字 k ごとの有限型 P k。
+本文の 𝔉(S)、W_S、ins、spl、spl∘ins と ins∘spl の往復、重みの分離、部分集合の帰納法、全体集合への代入を
+このファイルの中で定義し、本文と同じ順に示す。選択集合が全ての添字で同じ有限型 B の版は、本文の最後の三等号のとおり
+P := fun _ => B と置いた特殊化として示す。
 必要十分版の定義・定理と、積和展開の既製定理は使わない。
 住処は Qbar。実数・複素数を経由しない。
 -/
@@ -16,104 +17,106 @@ namespace Ising2DLambda.AlgebraicEigenvalue
 
 open Finset
 
-variable {A B : Type*} [DecidableEq A]
+section FiberChoices
 
-/-- 本文の 𝔉(S) = {f | f : S → 𝓑}。S の元とその所属の証明を受け取って B の元を返す。 -/
-def QbarFiniteMapsOn (B : Type*) (S : Finset A) : Type _ := ∀ i : A, i ∈ S → B
+variable {K : Type*} [DecidableEq K] {P : K → Type*}
+
+/-- 本文の 𝔉(S) の、選択集合が添字ごとに違う形。`k ∈ S` に `P k` の元を割り当てる。 -/
+def FiberChoicesOn (P : K → Type*) (S : Finset K) : Type _ := ∀ k : K, k ∈ S → P k
 
 /-- 𝔉(S) と部分型からの写像の型の往復。引数の受け渡しを組み替えるだけである。 -/
-def qbarFiniteMapsOnEquivSubtype (B : Type*) (S : Finset A) :
-    QbarFiniteMapsOn B S ≃ ({i : A // i ∈ S} → B) where
-  toFun f := fun i => f i.1 i.2
-  invFun f := fun i hi => f ⟨i, hi⟩
+def fiberChoicesOnEquivSubtype (P : K → Type*) (S : Finset K) :
+    FiberChoicesOn P S ≃ (∀ k : {k : K // k ∈ S}, P k.1) where
+  toFun f := fun k => f k.1 k.2
+  invFun f := fun k hk => f ⟨k, hk⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- 本文「𝔉(S) は有限個の点への値の割当て全体なので有限である」。 -/
-instance qbarFiniteMapsOnFintype [Fintype B] (S : Finset A) :
-    Fintype (QbarFiniteMapsOn B S) :=
-  Fintype.ofEquiv _ (qbarFiniteMapsOnEquivSubtype B S).symm
+/-- 𝔉(S) は有限個の点への値の割当て全体なので有限である。 -/
+noncomputable instance fiberChoicesOnFintype [∀ k, Fintype (P k)] (S : Finset K) :
+    Fintype (FiberChoicesOn P S) := by
+  classical
+  exact Fintype.ofEquiv _ (fiberChoicesOnEquivSubtype P S).symm
 
-/-- 本文の W_S(f) := ∏_{i∈S} g(i, f(i))。所属の証明を取り出すため S.attach の上の積で書く。 -/
-noncomputable def qbarProductSumWeight (g : A → B → Polynomial Qbar) (S : Finset A)
-    (f : QbarFiniteMapsOn B S) : Polynomial Qbar :=
-  ∏ i ∈ S.attach, g i.1 (f i.1 i.2)
+/-- 本文の W_S(f) := ∏_{k∈S} g(k, f(k))。 -/
+noncomputable def fiberChoiceWeight (g : (k : K) → P k → Polynomial Qbar) (S : Finset K)
+    (f : FiberChoicesOn P S) : Polynomial Qbar :=
+  ∏ k ∈ S.attach, g k.1 (f k.1 k.2)
 
-/-- 本文の ins(b, f)。i = i₀ なら b、i ∈ S なら f(i)。 -/
-def qbarInsertMap {S : Finset A} (i₀ : A) (b : B) (f : QbarFiniteMapsOn B S) :
-    QbarFiniteMapsOn B (insert i₀ S) :=
-  fun i hi => if h : i = i₀ then b else f i ((Finset.mem_insert.mp hi).resolve_left h)
+/-- 本文の ins(b, f)。k = k₀ なら b、k ∈ S なら f(k)。 -/
+def fiberInsertMap {S : Finset K} (k₀ : K) (b : P k₀) (f : FiberChoicesOn P S) :
+    FiberChoicesOn P (insert k₀ S) :=
+  fun k hk => if h : k = k₀ then h ▸ b else f k ((Finset.mem_insert.mp hk).resolve_left h)
 
-/-- 本文の spl(h) := (h(i₀), h|_S)。 -/
-def qbarSplitMap {S : Finset A} (i₀ : A) (h : QbarFiniteMapsOn B (insert i₀ S)) :
-    B × QbarFiniteMapsOn B S :=
-  (h i₀ (Finset.mem_insert_self i₀ S), fun i hi => h i (Finset.mem_insert_of_mem hi))
+/-- 本文の spl(h) := (h(k₀), h|_S)。 -/
+def fiberSplitMap {S : Finset K} (k₀ : K) (h : FiberChoicesOn P (insert k₀ S)) :
+    P k₀ × FiberChoicesOn P S :=
+  (h k₀ (Finset.mem_insert_self k₀ S), fun k hk => h k (Finset.mem_insert_of_mem hk))
 
-/-- ins の i₀ での値。 -/
-theorem qbarInsertMap_apply_self {S : Finset A} (i₀ : A) (b : B) (f : QbarFiniteMapsOn B S)
-    (hi : i₀ ∈ insert i₀ S) : qbarInsertMap i₀ b f i₀ hi = b := by
-  simp [qbarInsertMap]
+/-- ins の k₀ での値。 -/
+theorem fiberInsertMap_apply_self {S : Finset K} (k₀ : K) (b : P k₀) (f : FiberChoicesOn P S)
+    (hk : k₀ ∈ insert k₀ S) : fiberInsertMap k₀ b f k₀ hk = b := by
+  simp [fiberInsertMap]
 
-/-- ins の S 上の値。i ∈ S と i₀ ∉ S から i ≠ i₀ である。 -/
-theorem qbarInsertMap_apply_of_mem {S : Finset A} {i₀ : A} (hi₀ : i₀ ∉ S) (b : B)
-    (f : QbarFiniteMapsOn B S) {i : A} (hiS : i ∈ S) (hi : i ∈ insert i₀ S) :
-    qbarInsertMap i₀ b f i hi = f i hiS := by
-  have hne : i ≠ i₀ := fun h => hi₀ (h ▸ hiS)
-  simp [qbarInsertMap, dif_neg hne]
+/-- ins の S 上の値。k ∈ S と k₀ ∉ S から k ≠ k₀ である。 -/
+theorem fiberInsertMap_apply_of_mem {S : Finset K} {k₀ : K} (hk₀ : k₀ ∉ S) (b : P k₀)
+    (f : FiberChoicesOn P S) {k : K} (hkS : k ∈ S) (hk : k ∈ insert k₀ S) :
+    fiberInsertMap k₀ b f k hk = f k hkS := by
+  have hne : k ≠ k₀ := fun h => hk₀ (h ▸ hkS)
+  simp [fiberInsertMap, dif_neg hne]
 
-/-- 本文の三等号 spl(ins(b,f)) = (ins(b,f)(i₀), ins(b,f)|_S) = (b, ins(b,f)|_S) = (b, f)。 -/
-theorem qbarSplitMap_insertMap {S : Finset A} {i₀ : A} (hi₀ : i₀ ∉ S) (b : B)
-    (f : QbarFiniteMapsOn B S) : qbarSplitMap i₀ (qbarInsertMap i₀ b f) = (b, f) := by
+/-- 本文の三等号 spl(ins(b,f)) = (ins(b,f)(k₀), ins(b,f)|_S) = (b, ins(b,f)|_S) = (b, f)。 -/
+theorem fiberSplitMap_insertMap {S : Finset K} {k₀ : K} (hk₀ : k₀ ∉ S) (b : P k₀)
+    (f : FiberChoicesOn P S) : fiberSplitMap k₀ (fiberInsertMap k₀ b f) = (b, f) := by
   refine Prod.ext ?_ ?_
   · calc
-      (qbarSplitMap i₀ (qbarInsertMap i₀ b f)).1
-          = qbarInsertMap i₀ b f i₀ (Finset.mem_insert_self i₀ S) := rfl
-      _ = b := qbarInsertMap_apply_self _ _ _ _
-  · funext i hi
+      (fiberSplitMap k₀ (fiberInsertMap k₀ b f)).1
+          = fiberInsertMap k₀ b f k₀ (Finset.mem_insert_self k₀ S) := rfl
+      _ = b := fiberInsertMap_apply_self _ _ _ _
+  · funext k hk
     calc
-      (qbarSplitMap i₀ (qbarInsertMap i₀ b f)).2 i hi
-          = qbarInsertMap i₀ b f i (Finset.mem_insert_of_mem hi) := rfl
-      _ = f i hi := qbarInsertMap_apply_of_mem hi₀ b f hi (Finset.mem_insert_of_mem hi)
+      (fiberSplitMap k₀ (fiberInsertMap k₀ b f)).2 k hk
+          = fiberInsertMap k₀ b f k (Finset.mem_insert_of_mem hk) := rfl
+      _ = f k hk := fiberInsertMap_apply_of_mem hk₀ b f hk (Finset.mem_insert_of_mem hk)
 
-/-- 本文の逆向き。i₀ での二等号と、i ∈ S での三等号を、点 i が i₀ かどうかで分けて辿る。 -/
-theorem qbarInsertMap_splitMap {S : Finset A} {i₀ : A} (hi₀ : i₀ ∉ S)
-    (h : QbarFiniteMapsOn B (insert i₀ S)) :
-    qbarInsertMap i₀ (qbarSplitMap i₀ h).1 (qbarSplitMap i₀ h).2 = h := by
-  funext i hi
-  by_cases hii : i = i₀
-  · subst hii
+/-- 本文の逆向き。k₀ での二等号と、k ∈ S での三等号を、点 k が k₀ かどうかで分けて辿る。 -/
+theorem fiberInsertMap_splitMap {S : Finset K} {k₀ : K} (hk₀ : k₀ ∉ S)
+    (h : FiberChoicesOn P (insert k₀ S)) :
+    fiberInsertMap k₀ (fiberSplitMap k₀ h).1 (fiberSplitMap k₀ h).2 = h := by
+  funext k hk
+  by_cases hkk : k = k₀
+  · subst hkk
     calc
-      qbarInsertMap i (qbarSplitMap i h).1 (qbarSplitMap i h).2 i hi
-          = qbarInsertMap i (h i (Finset.mem_insert_self i S)) (qbarSplitMap i h).2 i hi := rfl
-      _ = h i (Finset.mem_insert_self i S) := qbarInsertMap_apply_self _ _ _ hi
-      _ = h i hi := rfl
-  · have hiS : i ∈ S := (Finset.mem_insert.mp hi).resolve_left hii
+      fiberInsertMap k (fiberSplitMap k h).1 (fiberSplitMap k h).2 k hk
+          = fiberInsertMap k (h k (Finset.mem_insert_self k S)) (fiberSplitMap k h).2 k hk := rfl
+      _ = h k (Finset.mem_insert_self k S) := fiberInsertMap_apply_self _ _ _ hk
+      _ = h k hk := rfl
+  · have hkS : k ∈ S := (Finset.mem_insert.mp hk).resolve_left hkk
     calc
-      qbarInsertMap i₀ (qbarSplitMap i₀ h).1 (qbarSplitMap i₀ h).2 i hi
-          = qbarInsertMap i₀ (h i₀ (Finset.mem_insert_self i₀ S))
-              (fun j hj => h j (Finset.mem_insert_of_mem hj)) i hi := rfl
-      _ = h i (Finset.mem_insert_of_mem hiS) := qbarInsertMap_apply_of_mem hi₀ _ _ hiS hi
-      _ = h i hi := rfl
+      fiberInsertMap k₀ (fiberSplitMap k₀ h).1 (fiberSplitMap k₀ h).2 k hk
+          = fiberInsertMap k₀ (h k₀ (Finset.mem_insert_self k₀ S))
+              (fun j hj => h j (Finset.mem_insert_of_mem hj)) k hk := rfl
+      _ = h k (Finset.mem_insert_of_mem hkS) := fiberInsertMap_apply_of_mem hk₀ _ _ hkS hk
+      _ = h k hk := rfl
 
 /-- 本文「ins は全単射である」。往復は上の二つの定理である。 -/
-def qbarInsertMapEquiv {S : Finset A} {i₀ : A} (hi₀ : i₀ ∉ S) :
-    B × QbarFiniteMapsOn B S ≃ QbarFiniteMapsOn B (insert i₀ S) where
-  toFun p := qbarInsertMap i₀ p.1 p.2
-  invFun h := qbarSplitMap i₀ h
-  left_inv p := qbarSplitMap_insertMap hi₀ p.1 p.2
-  right_inv h := qbarInsertMap_splitMap hi₀ h
+def fiberInsertMapEquiv {S : Finset K} {k₀ : K} (hk₀ : k₀ ∉ S) :
+    P k₀ × FiberChoicesOn P S ≃ FiberChoicesOn P (insert k₀ S) where
+  toFun p := fiberInsertMap k₀ p.1 p.2
+  invFun h := fiberSplitMap k₀ h
+  left_inv p := fiberSplitMap_insertMap hk₀ p.1 p.2
+  right_inv h := fiberInsertMap_splitMap hk₀ h
 
-/-- 本文の重みの四等号 W_{S⁺}(ins(b,f)) = g(i₀,b) W_S(f)。
-二行目の一因子の分離は、S⁺.attach を i₀ と S.attach の像へ分けて行う。 -/
-theorem qbarProductSumWeight_insertMap (g : A → B → Polynomial Qbar) {S : Finset A} {i₀ : A}
-    (hi₀ : i₀ ∉ S) (b : B) (f : QbarFiniteMapsOn B S) :
-    qbarProductSumWeight g (insert i₀ S) (qbarInsertMap i₀ b f) =
-      g i₀ b * qbarProductSumWeight g S f := by
+/-- 本文の重みの四等号 W_{S⁺}(ins(b,f)) = g(k₀,b) W_S(f)。 -/
+theorem fiberChoiceWeight_insertMap (g : (k : K) → P k → Polynomial Qbar) {S : Finset K}
+    {k₀ : K} (hk₀ : k₀ ∉ S) (b : P k₀) (f : FiberChoicesOn P S) :
+    fiberChoiceWeight g (insert k₀ S) (fiberInsertMap k₀ b f) =
+      g k₀ b * fiberChoiceWeight g S f := by
   classical
   have hsplit :
-      (∏ i ∈ (insert i₀ S).attach, g i.1 (qbarInsertMap i₀ b f i.1 i.2)) =
-        g i₀ (qbarInsertMap i₀ b f i₀ (Finset.mem_insert_self i₀ S)) *
-          ∏ i ∈ S.attach, g i.1 (qbarInsertMap i₀ b f i.1 (Finset.mem_insert_of_mem i.2)) := by
+      (∏ k ∈ (insert k₀ S).attach, g k.1 (fiberInsertMap k₀ b f k.1 k.2)) =
+        g k₀ (fiberInsertMap k₀ b f k₀ (Finset.mem_insert_self k₀ S)) *
+          ∏ k ∈ S.attach, g k.1 (fiberInsertMap k₀ b f k.1 (Finset.mem_insert_of_mem k.2)) := by
     rw [Finset.attach_insert, Finset.prod_insert, Finset.prod_image]
     · rintro ⟨a, ha⟩ - ⟨c, hc⟩ - hac
       have hac' : a = c := congrArg Subtype.val hac
@@ -121,96 +124,122 @@ theorem qbarProductSumWeight_insertMap (g : A → B → Polynomial Qbar) {S : Fi
     · intro hmem
       rw [Finset.mem_image] at hmem
       obtain ⟨⟨a, ha⟩, -, hai⟩ := hmem
-      have : a = i₀ := congrArg Subtype.val hai
-      exact hi₀ (this ▸ ha)
+      have : a = k₀ := congrArg Subtype.val hai
+      exact hk₀ (this ▸ ha)
   calc
-    qbarProductSumWeight g (insert i₀ S) (qbarInsertMap i₀ b f)
-        = ∏ i ∈ (insert i₀ S).attach, g i.1 (qbarInsertMap i₀ b f i.1 i.2) := rfl
-    _ = g i₀ (qbarInsertMap i₀ b f i₀ (Finset.mem_insert_self i₀ S)) *
-          ∏ i ∈ S.attach, g i.1 (qbarInsertMap i₀ b f i.1 (Finset.mem_insert_of_mem i.2)) :=
+    fiberChoiceWeight g (insert k₀ S) (fiberInsertMap k₀ b f)
+        = ∏ k ∈ (insert k₀ S).attach, g k.1 (fiberInsertMap k₀ b f k.1 k.2) := rfl
+    _ = g k₀ (fiberInsertMap k₀ b f k₀ (Finset.mem_insert_self k₀ S)) *
+          ∏ k ∈ S.attach, g k.1 (fiberInsertMap k₀ b f k.1 (Finset.mem_insert_of_mem k.2)) :=
           hsplit
-    _ = g i₀ b * ∏ i ∈ S.attach, g i.1 (f i.1 i.2) := by
-          rw [qbarInsertMap_apply_self]
+    _ = g k₀ b * ∏ k ∈ S.attach, g k.1 (f k.1 k.2) := by
+          rw [fiberInsertMap_apply_self]
           congr 1
           refine Finset.prod_congr rfl ?_
-          intro i _
-          rw [qbarInsertMap_apply_of_mem hi₀ b f i.2]
-    _ = g i₀ b * qbarProductSumWeight g S f := rfl
+          intro k _
+          rw [fiberInsertMap_apply_of_mem hk₀ b f k.2]
+    _ = g k₀ b * fiberChoiceWeight g S f := rfl
 
-/-- 本文の部分集合上の主張。空集合の三等号と、一点追加の七等号をそのまま辿る。
-空集合上の写像は、値域 B が空でもただ一つ存在する。 -/
-theorem qbarPolynomial_prod_sum_eq_sum_prod_family [Fintype B]
-    (g : A → B → Polynomial Qbar) (S : Finset A) :
-    (∏ i ∈ S, ∑ b : B, g i b) =
-      ∑ f : QbarFiniteMapsOn B S, qbarProductSumWeight g S f := by
+/-- 本文の部分集合上の主張を、選択集合が添字ごとに違う形で示す。空集合の三等号と一点追加の七等号。 -/
+theorem fiberPolynomial_prod_sum_eq_sum_prod_family [∀ k, Fintype (P k)]
+    (g : (k : K) → P k → Polynomial Qbar) (S : Finset K) :
+    (∏ k ∈ S, ∑ b : P k, g k b) =
+      ∑ f : FiberChoicesOn P S, fiberChoiceWeight g S f := by
   classical
   induction S using Finset.induction_on with
   | empty =>
-      have hunique : ∀ f : QbarFiniteMapsOn B (∅ : Finset A),
-          f = fun _ hi => absurd hi (Finset.notMem_empty _) :=
-        fun f => funext fun _ => funext fun hi => absurd hi (Finset.notMem_empty _)
-      have hcard : Fintype.card (QbarFiniteMapsOn B (∅ : Finset A)) = 1 :=
-        Fintype.card_eq_one_iff.mpr ⟨fun _ hi => absurd hi (Finset.notMem_empty _), hunique⟩
+      have hunique : ∀ f : FiberChoicesOn P (∅ : Finset K),
+          f = fun _ hk => absurd hk (Finset.notMem_empty _) :=
+        fun f => funext fun _ => funext fun hk => absurd hk (Finset.notMem_empty _)
+      have hcard : Fintype.card (FiberChoicesOn P (∅ : Finset K)) = 1 :=
+        Fintype.card_eq_one_iff.mpr ⟨fun _ hk => absurd hk (Finset.notMem_empty _), hunique⟩
       calc
-        (∏ i ∈ (∅ : Finset A), ∑ b : B, g i b) = 1 := Finset.prod_empty
-        _ = ∑ _f : QbarFiniteMapsOn B (∅ : Finset A), (1 : Polynomial Qbar) := by
+        (∏ k ∈ (∅ : Finset K), ∑ b : P k, g k b) = 1 := Finset.prod_empty
+        _ = ∑ _f : FiberChoicesOn P (∅ : Finset K), (1 : Polynomial Qbar) := by
           rw [Finset.sum_const, Finset.card_univ, hcard, one_smul]
-        _ = ∑ f : QbarFiniteMapsOn B (∅ : Finset A),
-            qbarProductSumWeight g (∅ : Finset A) f := by
+        _ = ∑ f : FiberChoicesOn P (∅ : Finset K), fiberChoiceWeight g (∅ : Finset K) f := by
           refine Finset.sum_congr rfl ?_
           intro f _
-          simp [qbarProductSumWeight]
-  | insert i₀ S hi₀ ih =>
+          simp [fiberChoiceWeight]
+  | insert k₀ S hk₀ ih =>
       calc
-        (∏ i ∈ insert i₀ S, ∑ b : B, g i b) =
-            (∑ b : B, g i₀ b) * ∏ i ∈ S, ∑ b : B, g i b :=
-          Finset.prod_insert hi₀
-        _ = (∑ b : B, g i₀ b) * ∑ f : QbarFiniteMapsOn B S, qbarProductSumWeight g S f :=
-          congrArg ((∑ b : B, g i₀ b) * ·) ih
-        _ = ∑ b : B, g i₀ b * (∑ f : QbarFiniteMapsOn B S, qbarProductSumWeight g S f) :=
+        (∏ k ∈ insert k₀ S, ∑ b : P k, g k b) =
+            (∑ b : P k₀, g k₀ b) * ∏ k ∈ S, ∑ b : P k, g k b :=
+          Finset.prod_insert hk₀
+        _ = (∑ b : P k₀, g k₀ b) * ∑ f : FiberChoicesOn P S, fiberChoiceWeight g S f :=
+          congrArg ((∑ b : P k₀, g k₀ b) * ·) ih
+        _ = ∑ b : P k₀, g k₀ b * (∑ f : FiberChoicesOn P S, fiberChoiceWeight g S f) :=
           Finset.sum_mul _ _ _
-        _ = ∑ b : B, ∑ f : QbarFiniteMapsOn B S, g i₀ b * qbarProductSumWeight g S f := by
+        _ = ∑ b : P k₀, ∑ f : FiberChoicesOn P S, g k₀ b * fiberChoiceWeight g S f := by
           refine Finset.sum_congr rfl ?_
           intro b _
           exact Finset.mul_sum _ _ _
-        _ = ∑ p : B × QbarFiniteMapsOn B S, g i₀ p.1 * qbarProductSumWeight g S p.2 := by
+        _ = ∑ p : P k₀ × FiberChoicesOn P S, g k₀ p.1 * fiberChoiceWeight g S p.2 := by
           rw [Fintype.sum_prod_type]
-        _ = ∑ p : B × QbarFiniteMapsOn B S,
-            qbarProductSumWeight g (insert i₀ S) (qbarInsertMapEquiv hi₀ p) := by
+        _ = ∑ p : P k₀ × FiberChoicesOn P S,
+            fiberChoiceWeight g (insert k₀ S) (fiberInsertMapEquiv hk₀ p) := by
           refine Finset.sum_congr rfl ?_
           intro p _
-          exact (qbarProductSumWeight_insertMap g hi₀ p.1 p.2).symm
-        _ = ∑ h : QbarFiniteMapsOn B (insert i₀ S), qbarProductSumWeight g (insert i₀ S) h :=
-          Equiv.sum_comp (qbarInsertMapEquiv hi₀) (qbarProductSumWeight g (insert i₀ S))
+          exact (fiberChoiceWeight_insertMap g hk₀ p.1 p.2).symm
+        _ = ∑ h : FiberChoicesOn P (insert k₀ S), fiberChoiceWeight g (insert k₀ S) h :=
+          Equiv.sum_comp (fiberInsertMapEquiv hk₀) (fiberChoiceWeight g (insert k₀ S))
 
-/-- 本文 𝔉(𝓐) と写像 𝓐 → 𝓑 の全体の往復（所属の証明 i ∈ univ を受け取るかどうかだけが違う）。 -/
-def qbarFiniteMapsOnUnivEquiv (B : Type*) [Fintype A] :
-    QbarFiniteMapsOn B (univ : Finset A) ≃ (A → B) where
-  toFun f := fun i => f i (Finset.mem_univ i)
-  invFun f := fun i _ => f i
+/-- 𝔉(𝒦) と各ファイバーの選択の組の全体の往復（所属の証明 k ∈ univ を受け取るかどうかだけが違う）。 -/
+def fiberChoicesOnUnivEquiv (P : K → Type*) [Fintype K] :
+    FiberChoicesOn P (univ : Finset K) ≃ (∀ k, P k) where
+  toFun f := fun k => f k (Finset.mem_univ k)
+  invFun f := fun k _ => f k
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- 本文の最終段の三等号。部分集合を全体集合に取り、重みの定義を展開し、𝔉(𝓐) の定義で
-写像の全体へ再添字付けする。A、B の空集合を除かない。 -/
-theorem qbarPolynomial_prod_sum_eq_sum_prod_pi [Fintype A] [Fintype B]
-    (g : A → B → Polynomial Qbar) :
-    (∏ i : A, ∑ b : B, g i b) = ∑ f : A → B, ∏ i : A, g i (f i) := by
+/-- 全体集合への代入。部分集合を全体集合に取り、重みの定義を展開し、選択の組の全体へ再添字付けする。 -/
+theorem polynomial_prod_sum_fibers [Fintype K] [∀ k, Fintype (P k)]
+    (g : (k : K) → P k → Polynomial Qbar) :
+    (∏ k : K, ∑ p : P k, g k p) =
+      ∑ parts : (∀ k, P k), ∏ k : K, g k (parts k) := by
   classical
   calc
-    (∏ i : A, ∑ b : B, g i b) =
-        ∑ f : QbarFiniteMapsOn B (univ : Finset A), qbarProductSumWeight g univ f :=
-      qbarPolynomial_prod_sum_eq_sum_prod_family g univ
-    _ = ∑ f : QbarFiniteMapsOn B (univ : Finset A),
-        ∏ i ∈ (univ : Finset A).attach, g i.1 (f i.1 i.2) := rfl
-    _ = ∑ f : A → B, ∏ i : A, g i (f i) := by
-      calc
-        _ = ∑ f : A → B, ∏ i ∈ (univ : Finset A).attach, g i.1 (f i.1) :=
-          Equiv.sum_comp (qbarFiniteMapsOnUnivEquiv B)
-            (fun f => ∏ i ∈ (univ : Finset A).attach, g i.1 (f i.1))
-        _ = ∑ f : A → B, ∏ i : A, g i (f i) := by
-          refine Finset.sum_congr rfl ?_
-          intro f _
-          exact Finset.prod_attach (univ : Finset A) (fun i => g i (f i))
+    (∏ k : K, ∑ p : P k, g k p) =
+        ∑ f : FiberChoicesOn P (univ : Finset K), fiberChoiceWeight g univ f :=
+      fiberPolynomial_prod_sum_eq_sum_prod_family g univ
+    _ = ∑ f : FiberChoicesOn P (univ : Finset K),
+        ∏ k ∈ (univ : Finset K).attach, g k.1 (f k.1 k.2) := rfl
+    _ = ∑ parts : (∀ k, P k), ∏ k ∈ (univ : Finset K).attach, g k.1 (parts k.1) :=
+      Equiv.sum_comp (fiberChoicesOnUnivEquiv P)
+        (fun parts => ∏ k ∈ (univ : Finset K).attach, g k.1 (parts k.1))
+    _ = ∑ parts : (∀ k, P k), ∏ k : K, g k (parts k) := by
+      refine Finset.sum_congr rfl ?_
+      intro parts _
+      exact Finset.prod_attach (univ : Finset K) (fun k => g k (parts k))
+
+end FiberChoices
+
+section UniformChoices
+
+variable {A B : Type*} [DecidableEq A]
+
+/-- 選択集合が全ての添字で B のときの 𝔉(S)。 -/
+abbrev QbarFiniteMapsOn (B : Type*) (S : Finset A) : Type _ := FiberChoicesOn (fun _ : A => B) S
+
+/-- 選択集合が全ての添字で B のときの W_S。 -/
+noncomputable abbrev qbarProductSumWeight (g : A → B → Polynomial Qbar) (S : Finset A)
+    (f : QbarFiniteMapsOn B S) : Polynomial Qbar :=
+  fiberChoiceWeight (P := fun _ : A => B) g S f
+
+/-- 部分集合上の主張の、選択集合が全ての添字で B の場合。 -/
+theorem qbarPolynomial_prod_sum_eq_sum_prod_family [Fintype B]
+    (g : A → B → Polynomial Qbar) (S : Finset A) :
+    (∏ i ∈ S, ∑ b : B, g i b) =
+      ∑ f : QbarFiniteMapsOn B S, qbarProductSumWeight g S f :=
+  fiberPolynomial_prod_sum_eq_sum_prod_family (P := fun _ : A => B) g S
+
+/-- 本文の最後の三等号。𝓑_i = 𝓑 の版へ一般の等式を当て、𝔉(𝓐) を写像 𝓐 → 𝓑 の全体とする
+（`∀ i, (fun _ => B) i` は `A → B` そのものである）。A、B の空集合を除かない。 -/
+theorem qbarPolynomial_prod_sum_eq_sum_prod_pi [Fintype A] [Fintype B]
+    (g : A → B → Polynomial Qbar) :
+    (∏ i : A, ∑ b : B, g i b) = ∑ f : A → B, ∏ i : A, g i (f i) :=
+  polynomial_prod_sum_fibers (P := fun _ : A => B) g
+
+end UniformChoices
 
 end Ising2DLambda.AlgebraicEigenvalue

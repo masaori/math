@@ -12,6 +12,6 @@ if "_fps_cases" not in globals():
 
 def _fps_rows():
     for A, B, g, S, i0, Sp in _fps_steps():
-        yield _fps_sum(g[i0, b]*_fps_weight(S, g, f) for b, f in _fps_cartesian(B, _fps_functions(S, B))), _fps_sum(_fps_weight(Sp, g, _fps_insert(S, i0, b, f)) for b, f in _fps_cartesian(B, _fps_functions(S, B)))
+        yield _fps_sum(g[i0, b]*_fps_weight(S, g, f) for b, f in _fps_cartesian(B[i0], _fps_functions(S, B))), _fps_sum(_fps_weight(Sp, g, _fps_insert(S, i0, b, f)) for b, f in _fps_cartesian(B[i0], _fps_functions(S, B)))
 
 _fps_verify(_fps_rows(), "induction_weight")

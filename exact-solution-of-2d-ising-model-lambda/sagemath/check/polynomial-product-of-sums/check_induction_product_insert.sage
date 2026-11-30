@@ -12,6 +12,6 @@ if "_fps_cases" not in globals():
 
 def _fps_rows():
     for A, B, g, S, i0, Sp in _fps_steps():
-        yield _fps_product(Sp, B, g), _fps_sum(g[i0, b] for b in B)*_fps_product(S, B, g)
+        yield _fps_product(Sp, B, g), _fps_sum(g[i0, b] for b in B[i0])*_fps_product(S, B, g)
 
 _fps_verify(_fps_rows(), "induction_product_insert")

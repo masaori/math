@@ -16372,7 +16372,7 @@ N_{k,l}
                     ],
                     proof: [
                       paragraph(["各 ", math(String.raw`k\in\mathcal K`), "、", math(String.raw`\tau\in\operatorname{Perm}(\mathcal J_k)`), " に対して ", math(String.raw`t_k(\tau):=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\tau))}\prod_{i\in\mathcal J_k}B^{(k)}_{i,\tau(i)}`), " と置く。全ての和と積は有限である。"]),
-                      paragraph(["和の積の分配には ", ref("claim_polynomial_product_of_sums"), " の帰納法を使う。添字を一つ加える段では、その添字の選択集合だけから値を選び、既存の選択の組に付け足す。各添字の選択集合が同じであることは使わないので、", math(String.raw`\operatorname{Perm}(\mathcal J_k)`), " が ", math(String.raw`k`), " ごとに異なる場合にも同じ帰納法が成立する。空のファイバーにも空置換が一つある。"]),
+                      paragraph(["和の積の分配には ", ref("claim_polynomial_product_of_sums"), " を、", math(String.raw`\mathcal A:=\mathcal K`), "、選択集合 ", math(String.raw`\mathcal B_k:=\operatorname{Perm}(\mathcal J_k)`), "、", math(String.raw`g(k,\tau):=t_k(\tau)`), " として使う。このとき ", math(String.raw`\mathfrak F(\mathcal K)`), " は置換の組の全体 ", math(String.raw`\prod_k\operatorname{Perm}(\mathcal J_k)`), " である。空のファイバーにも空置換が一つある。"]),
                       displayMath(String.raw`\begin{aligned}
 \det_x(B)
 &=\sum_{\boldsymbol\tau\in\prod_k\operatorname{Perm}(\mathcal J_k)}
@@ -16383,7 +16383,7 @@ N_{k,l}
   \prod_{k\in\mathcal K}t_k(\tau_k)
 &&(\because\ \blkref{claim_block_diagonal_term_factorization},\ t_k\text{ の定義})\\
 &=\prod_{k\in\mathcal K}\left(\sum_{\tau\in\operatorname{Perm}(\mathcal J_k)}t_k(\tau)\right)
-&&(\because\ \blkref{claim_polynomial_product_of_sums}\text{ の帰納法を各ファイバーの選択集合に適用})\\
+&&(\because\ \blkref{claim_polynomial_product_of_sums}\text{、選択集合 }\operatorname{Perm}(\mathcal J_k))\\
 &=\prod_{k\in\mathcal K}\det_x(B^{(k)})
 &&(\because\ \blkref{def_qbar_polynomial_determinant})
 \end{aligned}`),
@@ -16413,32 +16413,49 @@ N_{k,l}
                     habitat: "Qbar",
                     verification: ["sagemath/check/polynomial-product-of-sums"],
                     lean: [
+                      "Ising2DLambda.AlgebraicEigenvalue.fiberPolynomial_prod_sum_eq_sum_prod_family",
+                      "Ising2DLambda.AlgebraicEigenvalue.polynomial_prod_sum_fibers",
                       "Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_prod_sum_eq_sum_prod_family",
                       "Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_prod_sum_eq_sum_prod_pi",
                       "Ising2DLambda.NecSuf.AlgebraicEigenvalue.prod_sum_eq_sum_prod_family",
                       "Ising2DLambda.NecSuf.AlgebraicEigenvalue.prod_sum_eq_sum_prod_pi",
+                      "Ising2DLambda.AlgebraicEigenvalue.fiberPolynomial_prod_sum_eq_sum_prod_family_from_necSuf",
+                      "Ising2DLambda.AlgebraicEigenvalue.polynomial_prod_sum_fibers_from_necSuf",
                       "Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_prod_sum_eq_sum_prod_family_from_necSuf",
                       "Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_prod_sum_eq_sum_prod_pi_from_necSuf",
                     ],
                     statement: [
                       paragraph([
-                        "有限集合 ", math(String.raw`\mathcal A,\mathcal B`), " と写像 ",
-                        math(String.raw`g:\mathcal A\times\mathcal B\to\overline{\mathbb Q}[x]`),
+                        "有限集合 ", math(String.raw`\mathcal A`), " と、各 ", math(String.raw`i\in\mathcal A`),
+                        " に対する有限集合 ", math(String.raw`\mathcal B_i`), "（選択集合）を任意に取る。",
+                        math(String.raw`\mathcal G:=\{(i,j)\mid i\in\mathcal A,\ j\in\mathcal B_i\}`),
+                        " と置き、写像 ", math(String.raw`g:\mathcal G\to\overline{\mathbb Q}[x]`),
                         " を任意に取る。多項式の和と積は ", ref("def_qbar_polynomial_ring"),
-                        " のものとし、空和は零多項式、空積は単位多項式とする。このとき",
+                        " のものとし、空和は零多項式、空積は単位多項式とする。各部分集合 ",
+                        math(String.raw`S\subseteq\mathcal A`), " について、", math(String.raw`S`),
+                        " の各元 ", math(String.raw`i`), " に ", math(String.raw`\mathcal B_i`),
+                        " の元 ", math(String.raw`f(i)`), " を割り当てる写像 ", math(String.raw`f`),
+                        " の全体を ", math(String.raw`\mathfrak F(S)`), " と書く。このとき",
+                      ]),
+                      displayMath(String.raw`\prod_{i\in\mathcal A}\left(\sum_{j\in\mathcal B_i}g(i,j)\right)
+=\sum_{f\in\mathfrak F(\mathcal A)}\prod_{i\in\mathcal A}g(i,f(i))`),
+                      paragraph([
+                        "が成り立つ。どの集合にも空集合を許す。特に、有限集合 ", math(String.raw`\mathcal B`),
+                        " があって全ての ", math(String.raw`i\in\mathcal A`), " で ",
+                        math(String.raw`\mathcal B_i=\mathcal B`), " のとき、", math(String.raw`\mathcal G=\mathcal A\times\mathcal B`),
+                        " であり",
                       ]),
                       displayMath(String.raw`\prod_{i\in\mathcal A}\left(\sum_{j\in\mathcal B}g(i,j)\right)
 =\sum_{f:\mathcal A\to\mathcal B}\prod_{i\in\mathcal A}g(i,f(i))`),
                       paragraph([
                         "が成り立つ。右辺は ", math(String.raw`\mathcal A`), " から ",
                         math(String.raw`\mathcal B`), " へのすべての写像にわたる有限和である。",
-                        "どちらの集合にも空集合を許す。",
                       ]),
                     ],
                     proof: [
                       paragraph([
-                        "各部分集合 ", math(String.raw`S\subseteq\mathcal A`), " について、有限集合 ",
-                        math(String.raw`\mathfrak F(S):=\{f\mid f:S\to\mathcal B\}`), " と写像 ",
+                        "各部分集合 ", math(String.raw`S\subseteq\mathcal A`), " について、主張の ",
+                        math(String.raw`\mathfrak F(S)`), " と写像 ",
                         math(String.raw`W_S:\mathfrak F(S)\to\overline{\mathbb Q}[x]`), " を",
                       ]),
                       displayMath(String.raw`W_S(f):=\prod_{i\in S}g(i,f(i))\qquad(f\in\mathfrak F(S))`),
@@ -16446,13 +16463,13 @@ N_{k,l}
                         "で定める。", math(String.raw`\mathfrak F(S)`), " は有限個の点への値の割当て全体なので有限である。",
                         "以下の等式を ", math(String.raw`|S|\in\mathbb N`), " に関する帰納法で示す。",
                       ]),
-                      displayMath(String.raw`\prod_{i\in S}\left(\sum_{j\in\mathcal B}g(i,j)\right)
+                      displayMath(String.raw`\prod_{i\in S}\left(\sum_{j\in\mathcal B_i}g(i,j)\right)
 =\sum_{f\in\mathfrak F(S)}W_S(f)`),
                       paragraph([
                         "空集合からの写像は空写像ただ一つであり、その重みは空積である。したがって基底は",
                       ]),
                       displayMath(String.raw`\begin{aligned}
-\prod_{i\in\emptyset}\left(\sum_{j\in\mathcal B}g(i,j)\right)
+\prod_{i\in\emptyset}\left(\sum_{j\in\mathcal B_i}g(i,j)\right)
 &=1 &&\bigl(\because\ \text{空積の定義}\bigr)\\
 &=\sum_{f\in\mathfrak F(\emptyset)}1
 &&\bigl(\because\ \text{空写像の一意性}\bigr)\\
@@ -16464,10 +16481,10 @@ N_{k,l}
                         math(String.raw`i_0\in\mathcal A\setminus S`), " を取り、",
                         math(String.raw`S^+:=S\cup\{i_0\}`), " と置く。追加した点の値を分ける写像",
                       ]),
-                      displayMath(String.raw`\operatorname{ins}:\mathcal B\times\mathfrak F(S)\to\mathfrak F(S^+),
-\qquad \operatorname{spl}:\mathfrak F(S^+)\to\mathcal B\times\mathfrak F(S)`),
+                      displayMath(String.raw`\operatorname{ins}:\mathcal B_{i_0}\times\mathfrak F(S)\to\mathfrak F(S^+),
+\qquad \operatorname{spl}:\mathfrak F(S^+)\to\mathcal B_{i_0}\times\mathfrak F(S)`),
                       paragraph([
-                        "を、", math(String.raw`b\in\mathcal B`), "、", math(String.raw`f\in\mathfrak F(S)`),
+                        "を、", math(String.raw`b\in\mathcal B_{i_0}`), "、", math(String.raw`f\in\mathfrak F(S)`),
                         "、", math(String.raw`h\in\mathfrak F(S^+)`), "、", math(String.raw`i\in S^+`), " に対して",
                       ]),
                       displayMath(String.raw`\operatorname{ins}(b,f)(i):=
@@ -16477,9 +16494,15 @@ N_{k,l}
 \end{cases}
 \qquad \operatorname{spl}(h):=(h(i_0),h|_S)`),
                       paragraph([
-                        "で定める。", math(String.raw`h|_S:S\to\mathcal B`), " は制限写像である。",
+                        "で定める。", math(String.raw`h|_S`), " は ", math(String.raw`h`), " の ",
+                        math(String.raw`S`), " への制限写像である。",
                         math(String.raw`i_0\notin S`), " なので二場合は排反で、",
-                        math(String.raw`S^+`), " の全点を尽くす。両写像が逆であることを確認する。まず",
+                        math(String.raw`S^+`), " の全点を尽くす。", math(String.raw`b\in\mathcal B_{i_0}`),
+                        " と、各 ", math(String.raw`i\in S`), " で ", math(String.raw`f(i)\in\mathcal B_i`),
+                        " なので ", math(String.raw`\operatorname{ins}(b,f)\in\mathfrak F(S^+)`), " である。",
+                        "各 ", math(String.raw`i\in S^+`), " で ", math(String.raw`h(i)\in\mathcal B_i`),
+                        " なので ", math(String.raw`h(i_0)\in\mathcal B_{i_0}`), "、",
+                        math(String.raw`h|_S\in\mathfrak F(S)`), " である。両写像が逆であることを確認する。まず",
                       ]),
                       displayMath(String.raw`\begin{aligned}
 \operatorname{spl}(\operatorname{ins}(b,f))
@@ -16528,18 +16551,18 @@ W_{S^+}(\operatorname{ins}(b,f))
                         " に適用すると、", math(String.raw`\overline{\mathbb Q}[x]`), " の中で",
                       ]),
                       displayMath(String.raw`\begin{aligned}
-\prod_{i\in S^+}\left(\sum_{j\in\mathcal B}g(i,j)\right)
-&=\left(\sum_{b\in\mathcal B}g(i_0,b)\right)\prod_{i\in S}\left(\sum_{j\in\mathcal B}g(i,j)\right)
+\prod_{i\in S^+}\left(\sum_{j\in\mathcal B_i}g(i,j)\right)
+&=\left(\sum_{b\in\mathcal B_{i_0}}g(i_0,b)\right)\prod_{i\in S}\left(\sum_{j\in\mathcal B_i}g(i,j)\right)
 &&\bigl(\because\ i_0\notin S\text{、有限積の一因子を分離}\bigr)\\
-&=\left(\sum_{b\in\mathcal B}g(i_0,b)\right)\sum_{f\in\mathfrak F(S)}W_S(f)
+&=\left(\sum_{b\in\mathcal B_{i_0}}g(i_0,b)\right)\sum_{f\in\mathfrak F(S)}W_S(f)
 &&\bigl(\because\ \text{帰納法の仮定}\bigr)\\
-&=\sum_{b\in\mathcal B}\left(g(i_0,b)\sum_{f\in\mathfrak F(S)}W_S(f)\right)
+&=\sum_{b\in\mathcal B_{i_0}}\left(g(i_0,b)\sum_{f\in\mathfrak F(S)}W_S(f)\right)
 &&\bigl(\because\ \text{有限和と元の積の分配、}\blkref{def_qbar_polynomial_ring}\bigr)\\
-&=\sum_{b\in\mathcal B}\sum_{f\in\mathfrak F(S)}g(i_0,b)W_S(f)
+&=\sum_{b\in\mathcal B_{i_0}}\sum_{f\in\mathfrak F(S)}g(i_0,b)W_S(f)
 &&\bigl(\because\ \text{元と有限和の積の分配、}\blkref{def_qbar_polynomial_ring}\bigr)\\
-&=\sum_{(b,f)\in\mathcal B\times\mathfrak F(S)}g(i_0,b)W_S(f)
+&=\sum_{(b,f)\in\mathcal B_{i_0}\times\mathfrak F(S)}g(i_0,b)W_S(f)
 &&\bigl(\because\ \text{直積集合上の和}\bigr)\\
-&=\sum_{(b,f)\in\mathcal B\times\mathfrak F(S)}W_{S^+}(\operatorname{ins}(b,f))
+&=\sum_{(b,f)\in\mathcal B_{i_0}\times\mathfrak F(S)}W_{S^+}(\operatorname{ins}(b,f))
 &&\bigl(\because\ \text{直前の重みの等式}\bigr)\\
 &=\sum_{h\in\mathfrak F(S^+)}W_{S^+}(h)
 &&\bigl(\because\ \text{全単射 }\operatorname{ins}\text{ による再添字付け}\bigr)
@@ -16549,13 +16572,27 @@ W_{S^+}(\operatorname{ins}(b,f))
                         "帰納法によりすべての ", math(String.raw`S\subseteq\mathcal A`), " で等式が成り立つ。特に",
                       ]),
                       displayMath(String.raw`\begin{aligned}
-\prod_{i\in\mathcal A}\left(\sum_{j\in\mathcal B}g(i,j)\right)
+\prod_{i\in\mathcal A}\left(\sum_{j\in\mathcal B_i}g(i,j)\right)
 &=\sum_{f\in\mathfrak F(\mathcal A)}W_{\mathcal A}(f)
 &&\bigl(\because\ \text{帰納法の結果を }S=\mathcal A\text{ に適用}\bigr)\\
 &=\sum_{f\in\mathfrak F(\mathcal A)}\prod_{i\in\mathcal A}g(i,f(i))
-&&\bigl(\because\ W_{\mathcal A}\text{ の定義}\bigr)\\
+&&\bigl(\because\ W_{\mathcal A}\text{ の定義}\bigr)
+\end{aligned}`),
+                      paragraph([
+                        "全ての ", math(String.raw`i\in\mathcal A`), " で ", math(String.raw`\mathcal B_i=\mathcal B`),
+                        " のときは、", math(String.raw`\mathfrak F(\mathcal A)`), " の元は ",
+                        math(String.raw`\mathcal A`), " の各元に ", math(String.raw`\mathcal B`),
+                        " の元を割り当てる写像なので、",
+                        math(String.raw`\mathfrak F(\mathcal A)=\{f\mid f:\mathcal A\to\mathcal B\}`), " である。したがって",
+                      ]),
+                      displayMath(String.raw`\begin{aligned}
+\prod_{i\in\mathcal A}\left(\sum_{j\in\mathcal B}g(i,j)\right)
+&=\prod_{i\in\mathcal A}\left(\sum_{j\in\mathcal B_i}g(i,j)\right)
+&&\bigl(\because\ \mathcal B_i=\mathcal B\bigr)\\
+&=\sum_{f\in\mathfrak F(\mathcal A)}\prod_{i\in\mathcal A}g(i,f(i))
+&&\bigl(\because\ \text{上の等式}\bigr)\\
 &=\sum_{f:\mathcal A\to\mathcal B}\prod_{i\in\mathcal A}g(i,f(i))
-&&\bigl(\because\ \mathfrak F(\mathcal A)\text{ の定義}\bigr)
+&&\bigl(\because\ \mathfrak F(\mathcal A)=\{f\mid f:\mathcal A\to\mathcal B\}\bigr)
 \end{aligned}`),
                       paragraph([
                         "使ったのは有限集合の写像と ", ref("def_qbar_polynomial_ring"),

@@ -12,7 +12,7 @@ if "_fps_cases" not in globals():
 
 def _fps_rows():
     for A, B, g, S, i0, Sp in _fps_steps():
-        for b in B:
+        for b in B[i0]:
             for f in _fps_functions(S, B):
                 yield _fps_split(S, i0, _fps_insert(S, i0, b, f)), (_fps_at(_fps_insert(S, i0, b, f), Sp, i0), _fps_restrict(_fps_insert(S, i0, b, f), Sp, S))
 
