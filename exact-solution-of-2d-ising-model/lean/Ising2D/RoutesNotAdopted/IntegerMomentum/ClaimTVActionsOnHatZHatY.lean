@@ -15,6 +15,8 @@
 
 **必要十分版は `Ising2D/NecSuf/TVAction.lean`**（名前空間 `Ising2D.NecSuf`）。
 本ファイルの主要定理はそこからの特殊化として導出する。何が本質的かは必要十分版の冒頭に書いた。
+`TV_hatZ_hatY` が必要十分版 `NecSuf.actsBy_TV_sandwich`（`Ising2D/NecSuf/TVActionSandwich.lean`）の特殊化でもあることは、
+導出 `RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatYFromNecSuf.lean` の `TV_hatZ_hatY_via_sandwich` が述べる。
 
 ## 仮定つき版と無条件版
 
@@ -72,7 +74,6 @@ Lean の記法では `hat(Z)^{(-)} = hatZ M 1 μ`、`H_1^{(-)} = H1 M 1`（引�
 同様に `c_1 = cosh 2K_1` 等の `IsingConst` の成分と `K_1, K_2^*` の関係も仮定として持つ。
 -/
 import Ising2D.NecSuf.TVAction
-import Ising2D.NecSuf.TVActionSandwich
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTActionsOnCheckFromNecSuf
 import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimCommutatorHAndHatZHatY
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpConjugation
@@ -292,35 +293,5 @@ theorem TV_psiDag_psi (hM : M ≠ 0) (μ : ℤ) (t : ℂ) (K1 K2star : ℂ) {s2 
         = (gamma1 K (thetaMu M μ) + Complex.I * t) • psi K M μ t :=
   TV_psiDag_psi_of_action K hM μ t ht hg _
     (TV_hatZ_hatY hM K μ K1 K2star hs2 hc1 hs1 hc2star hs2star hdual)
-
-/-! ## 整数運動量版と半整数運動量版は同じ必要十分版の別の特殊化であること
-
-008 章の結論 `<T_V_hatZ_hatY>`（既存の `Ising2D.TV_hatZ_hatY`）も、
-本文の章「離散 Fourier 変換による 2×2 行列 A(θ̃_μ) への帰着」の結論 `TVPlus_checkZ_checkY` を必要十分版から導いた `TVPlus_checkZ_checkY_of_necSuf`（`EigenvalueProblem/ReductionToATheta/ClaimTVPlusActionFromNecSuf.lean`）と**まったく同じ必要十分版 `NecSuf.actsBy_TV_sandwich` の特殊化**として得られる。
-渡すものが `(hat(Z)^{(-)}_μ, hat(Y)_μ, B_1(θ_μ))` か
-`(check(Z)_μ, check(Y)_μ, B_1(θ~_μ))` かの違いしかない。 -/
-
-/-- **整数運動量版（008 章 `<T_V_hatZ_hatY>`）を同じ必要十分版から導いたもの**。
-既存の `Ising2D.TV_hatZ_hatY` と同じ主張である（`NecSuf.actsBy_TV_sandwich` 経由の別証明）。 -/
-theorem TV_hatZ_hatY_via_sandwich (hM : M ≠ 0) (K : IsingConst) (μ : ℤ) (K1 K2star : ℂ)
-    {s2 : ℝ} (hs2 : 0 < s2)
-    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * K1))
-    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))
-    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * K2star))
-    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * K2star))
-    (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    ActsBy (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star)).toLinearMap
-      (hatZMinus M μ) (hatY M μ) (AMat K (thetaMu M μ)) := by
-  -- 具体版の `ActsBy`・`TConj`・`TV` と必要十分版の `ActsBy'`・`TConj'`・`TV'` は同じ式の定義なので、
-  -- `have` の型注釈（定義上の一致）で読み替える。
-  have h₁ : NecSuf.ActsBy' (NecSuf.TConj' (V1pmHalfUnits M K1 1)) (hatZMinus M μ) (hatY M μ)
-      (B1mat K1 ((thetaMu M μ : ℝ) : ℂ)) := actsBy_TConj_V1pmHalf hM K1 μ
-  have h₂ : NecSuf.ActsBy' (NecSuf.TConj' (V2H2FormUnits M hs2 K2star)) (hatZMinus M μ) (hatY M μ)
-      (B2mat K2star) := actsBy_TConj_V2H2Form hM hs2 K2star μ
-  have h : ActsBy (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star)).toLinearMap
-      (hatZMinus M μ) (hatY M μ)
-      (B1mat K1 ((thetaMu M μ : ℝ) : ℂ) * B2mat K2star * B1mat K1 ((thetaMu M μ : ℝ) : ℂ)) :=
-    NecSuf.actsBy_TV_sandwich h₁ h₂
-  rwa [B1_mul_B2_mul_B1_eq_AMat K K1 K2star (thetaMu M μ) hc1 hs1 hc2star hs2star hdual] at h
 
 end Ising2D

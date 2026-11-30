@@ -142,7 +142,7 @@
 （`e^{-iMθ_μ} = +1`、添字集合 `𝓜` の形、`M` 周期性）を使っていない」という観察の、
 Lean での機械的裏づけである。
 
-具体的な確認として、`Ising2D.TV_hatZ_hatY_via_sandwich`（本文から退避した整数運動量の経路の記録 `RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean`）で
+具体的な確認として、`Ising2D.TV_hatZ_hatY_via_sandwich`（本文から退避した整数運動量の経路の記録の導出 `RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatYFromNecSuf.lean`）で
 **008 章の結論を本章の必要十分版から導き直した**。本章の結論を必要十分版から導いた
 `Ising2D.TVPlus_checkZ_checkY_of_necSuf`（`ClaimTVPlusActionFromNecSuf.lean`）とこの定理は、`NecSuf.actsBy_TV_sandwich` に渡す
 `ActsBy'`（具体版の `ActsBy` から読み替えたもの）が `(Ẑ^{(-)}, Ŷ, B_1(θ_μ))` か `(Ž, Y̌, B_1(θ~_μ))` かだけが違う。
