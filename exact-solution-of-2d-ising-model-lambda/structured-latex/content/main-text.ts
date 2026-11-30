@@ -25325,7 +25325,7 @@ a\cdot a
 &=(0,-0)
 &&\bigl(\because\ \mathbb Q\text{ の第一成分の }-0=0\bigr)\\
 &=(0,0)
-&&\bigl(\because\ \mathbb Q\text{ の第二成分の }-0=0\bigr).
+&&\bigl(\because\ \mathbb Q\text{ の第二成分の }-0=0\bigr)
 \end{aligned}`),
                               paragraph([
                                 "である。準備により組 ",
