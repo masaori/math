@@ -20468,7 +20468,7 @@ p(\tau(i))&=\upsilon(\tau(\tau(i)))&&\bigl(\because\ \blkref{def_matching_pair_s
                       displayMath(String.raw`\operatorname{len}_{\sigma_{\tau,\upsilon}}(i)\equiv0\pmod 2.`),
                     ],
                     proof: [
-                      paragraph(["任意の ", math(String.raw`i\in\mathcal J`), " を固定する。この証明では ", math(String.raw`\sigma:=\sigma_{\tau,\upsilon}\in\operatorname{Perm}(\mathcal J)`), "、", math(String.raw`C:=C_{\tau,\upsilon}\subseteq\mathcal J`), "、", math(String.raw`p:=p_\sigma(i)\in\mathbb N`), "、", math(String.raw`e_n:=\sigma^{[n]}(i)\in\mathcal J`), "（", math(String.raw`n\in\mathbb N`), "）と略す。", ref("def_finite_permutation_minimal_period"), " より ", math(String.raw`0<p`), " かつ ", math(String.raw`e_p=i`), " である。"]),
+                      paragraph(["任意の ", math(String.raw`i\in\mathcal J`), " を固定する。", ref("claim_matching_pair_permutation"), " により、この証明では ", math(String.raw`\sigma:=\sigma_{\tau,\upsilon}\in\operatorname{Perm}(\mathcal J)`), "、", math(String.raw`C:=C_{\tau,\upsilon}\subseteq\mathcal J`), "、", math(String.raw`p:=p_\sigma(i)\in\mathbb N`), "、", math(String.raw`e_n:=\sigma^{[n]}(i)\in\mathcal J`), "（", math(String.raw`n\in\mathbb N`), "）と略す。", ref("claim_finite_permutation_positive_return"), " と ", ref("def_finite_permutation_minimal_period"), " より ", math(String.raw`0<p`), " かつ ", math(String.raw`e_p=i`), " である。"]),
                       displayMath(String.raw`\begin{aligned}
 e_0&=i&&\bigl(\because\ \blkref{def_finite_map_iteration}\bigr)\\
 e_{n+1}&=\sigma(e_n)&&\bigl(\because\ \blkref{def_finite_map_iteration}\text{ の再帰と反復の可換性}\bigr)\\
@@ -20482,7 +20482,7 @@ e_{n+1}\in C&\Longleftrightarrow e_n\notin C
                       paragraph(["ここで ", math(String.raw`e_p=i`), " を代入する。", math(String.raw`i\in C`), " なら同値の両側が真になるため ", math(String.raw`p\bmod2=0`), " である。", math(String.raw`i\notin C`), " なら左側が偽になるため、右側も偽でなければならず、やはり ", math(String.raw`p\bmod2=0`), " である。最後に"]),
                       displayMath(String.raw`\begin{aligned}
 \operatorname{len}_\sigma(i)&=p
-&&\bigl(\because\ \blkref{claim_invariant_subset_reversal_orbit}\text{ の最小周期と軌道長の一致}\bigr)\\
+&&\bigl(\because\ \blkref{claim_finite_permutation_orbit_enumeration}\text{ の最小周期と軌道長の一致}\bigr)\\
 \operatorname{len}_\sigma(i)\bmod2&=0
 &&\bigl(\because\ p\bmod2=0\bigr)
 \end{aligned}`),
@@ -107976,7 +107976,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
 &&\bigl(\because\ \mathbb C\text{ の分配法則}\bigr)\\
 &=\rho_{\overline{\mathbb Q}\to\mathbb C}(\xi)
  \rho_{\overline{\mathbb Q}\to\mathbb C}(\eta)
-&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\bigr).
+&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\bigr)
 \end{aligned}`),
                   paragraph([
                     "さらに ", math(String.raw`1=1+0\omega`), " は ",
