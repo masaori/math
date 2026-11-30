@@ -107822,7 +107822,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
 \xi+\eta
 &=(a+b\omega)+(c+d\omega)&&\bigl(\because\ \xi,\eta\text{ の表示}\bigr)\\
 &=(a+c)+b\omega+d\omega&&\bigl(\because\ \overline{\mathbb Q}\text{ の加法の結合法則と交換法則}\bigr)\\
-&=(a+c)+(b+d)\omega&&\bigl(\because\ \overline{\mathbb Q}\text{ の分配法則}\bigr).
+&=(a+c)+(b+d)\omega&&\bigl(\because\ \overline{\mathbb Q}\text{ の分配法則}\bigr)
 \end{aligned}`),
                   paragraph([
                     ref("def_real_closed_subfield"), " の一意性により、これが ",
@@ -107843,7 +107843,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
 &&\bigl(\because\ \mathbb C\text{ の加法の結合法則と交換法則}\bigr)\\
 &=\rho_{\overline{\mathbb Q}\to\mathbb C}(\xi)
  +\rho_{\overline{\mathbb Q}\to\mathbb C}(\eta)
-&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\bigr).
+&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\bigr)
 \end{aligned}`),
                 ],
               },
