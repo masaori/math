@@ -24,6 +24,7 @@
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 
 namespace Ising2D
 
@@ -35,7 +36,7 @@ theorem column_entry_mul_offdiag_eq_zero {n p : ℕ} (b : Fin p → Fin n → �
     b j i * D j k = 0 :=
   calc b j i * D j k
       = b j i * 0 := by rw [hD j k hjk]   -- `def_diagonal_matrix`（`k → j`, `l → k`）
-    _ = 0 := mul_zero _                    -- `complex_times_zero_is_zero`（`z → (b_j)_i`）
+    _ = 0 := complex_times_zero_is_zero _  -- `complex_times_zero_is_zero`（`z → (b_j)_i`）
 
 /-- **`column_matrix_times_diagonal_matrix_scales_columns`**: `D` が対角行列なら
 `[b_1 ⋯ b_p] D = [D_{11} b_1 ⋯ D_{pp} b_p]`。 -/

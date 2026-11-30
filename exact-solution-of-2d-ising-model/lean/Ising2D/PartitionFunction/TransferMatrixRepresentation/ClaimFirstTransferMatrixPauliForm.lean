@@ -56,6 +56,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimSigmaZDiagonalAction
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 
 namespace Ising2D
 
@@ -131,7 +132,7 @@ theorem sum_sigmaZ_sigmaZ_apply_configBasisIso_self (μ : SpinConf M) :
 /-! ## 中間目標「`K_1 D` も対角行列で、対角成分は `(K_1)_ℂ d(μ)_ℂ`」 -/
 
 /-- 人手の `(K_1D)_{kl} = 0_ℂ`（`k ≠ l`）の 3 行。`def_matrix_scalar_multiple` は具体版が無く `Matrix.smul_apply`、
-`complex_times_zero_is_zero` は `mul_zero`（既存の慣行どおり）。 -/
+`complex_times_zero_is_zero` は具体版 `complex_times_zero_is_zero`。 -/
 theorem K1SmulD_apply_of_ne (K1 : ℝ) {p q : Conf M} (hpq : p ≠ q) :
     ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) p q = 0 :=
   calc ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) p q
@@ -139,7 +140,7 @@ theorem K1SmulD_apply_of_ne (K1 : ℝ) {p q : Conf M} (hpq : p ≠ q) :
         rw [Matrix.smul_apply, smul_eq_mul]                   -- `def_matrix_scalar_multiple`
     _ = (K1 : ℂ) * 0 := by
         rw [sum_sigmaZ_sigmaZ_apply_of_ne hpq]                -- 上の `D` が対角行列であること
-    _ = 0 := mul_zero _                                       -- `complex_times_zero_is_zero`
+    _ = 0 := complex_times_zero_is_zero _                     -- `complex_times_zero_is_zero`
 
 /-- 人手の `(K_1D)_{kk} = (K_1)_ℂ d(μ)_ℂ`（`k = ν(ι(μ))`）の 2 行。 -/
 theorem K1SmulD_apply_configBasisIso_self (K1 : ℝ) (μ : SpinConf M) :

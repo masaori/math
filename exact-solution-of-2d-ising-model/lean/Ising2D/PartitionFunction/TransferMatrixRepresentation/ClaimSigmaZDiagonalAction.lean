@@ -41,6 +41,7 @@ import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBa
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 
 namespace Ising2D
 
@@ -131,7 +132,7 @@ theorem sigmaZ_mul_sigmaZ_apply_of_ne (m m' : Fin M) {k l : Conf M} (hkl : k ≠
       subst hq
       rw [sigmaZ_eq_diagonal m', Matrix.diagonal_apply_ne _ hkl]
                                                               -- `site_sigma_z_is_diagonal`（`m → m'`）
-      exact mul_zero _                                        -- `complex_times_zero_is_zero`
+      exact complex_times_zero_is_zero _                      -- `complex_times_zero_is_zero`
   calc (sigmaZ m * sigmaZ m') k l
       = ∑ q : Conf M, sigmaZ m k q * sigmaZ m' q l := Matrix.mul_apply  -- `mat_mult`
     _ = ∑ _q : Conf M, (0 : ℂ) := Finset.sum_congr rfl fun q _ => hterm q
