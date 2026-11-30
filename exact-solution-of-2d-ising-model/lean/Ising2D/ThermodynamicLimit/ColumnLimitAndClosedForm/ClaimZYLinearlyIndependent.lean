@@ -98,6 +98,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimT
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimSumPlusAndMinusDifferenceInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -482,7 +483,7 @@ Lean の読み替え:
 - Step 3〜5 の Lean はまだ無いので、Step 4 の `F_{q_Z(m)} = Z_m`・`F_{q_Y(m)} = Y_m` と Step 5 の「`q_Z(1), …, q_Z(M), q_Y(1), …, q_Y(M)` は相異なる」を
   仮定 `hFZ`・`hFY`・`hZZ`・`hYY`・`hZY` に取る。それらを Step 3〜5 から与えて主張を導く段は、Step 3〜5 の Lean と一緒に置く。
 - 人手のサイトの番号 `m ∈ {1, …, M}` は Lean の `m : Fin M`（`0, …, M-1`）で、人手の `m` が Lean の `m - 1` に当たる。人手の `m → 1` は Lean の `⟨0, _⟩` である。
-- 人手が引く `scalar_multiple_is_associative` は Lean の具体版が無いので、既存の慣行どおり mathlib の `smul_smul` を引く。 -/
+- 人手が引く `scalar_multiple_is_associative` は、`Mat(2^M, ℂ)` での具体版 `scalar_multiple_is_associative_tensorPow` を引く。 -/
 
 /-- 人手 Step 6 のクロネッカーのデルタ `δ_{qq'}`（`def_kronecker_delta` を、Lean の添字である多重添字 `𝒫 = (Fin M → Fin 4)` の上で述べたもの）。 -/
 noncomputable def multiIndexDelta (p p' : Fin M → Fin 4) : ℂ := if p = p' then 1 else 0
@@ -539,7 +540,8 @@ theorem sum_zyStep6Coeff_smul_pauliKroneckerFamily (qZ qY : Fin M → (Fin M →
                                     -- `finite_sum_of_scalar_multiples_of_one_matrix` を右辺から左辺へ `2N` か所へ
     _ = ∑ q, (∑ m, α m • (multiIndexDelta q (qZ m) • pauliKroneckerFamily q)
           + ∑ m, β m • (multiIndexDelta q (qY m) • pauliKroneckerFamily q)) := by
-        simp only [smul_smul]       -- `scalar_multiple_is_associative`（mathlib の `smul_smul`）を右辺から左辺へ `2NM` か所へ
+        simp only [scalar_multiple_is_associative_tensorPow]
+                                    -- `scalar_multiple_is_associative` を右辺から左辺へ `2NM` か所へ
     _ = ∑ q, ∑ m, α m • (multiIndexDelta q (qZ m) • pauliKroneckerFamily q)
           + ∑ q, ∑ m, β m • (multiIndexDelta q (qY m) • pauliKroneckerFamily q) :=
         finite_sum_of_matrix_sums_tensorPow_fintype _ _
