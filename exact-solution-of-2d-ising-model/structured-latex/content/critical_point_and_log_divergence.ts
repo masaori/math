@@ -2244,7 +2244,7 @@ S
     origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 13 },
     title: { tex: String.raw`\left|G''(\kappa) - \frac{1}{2\pi}\log\frac{1}{|\kappa|}\right| \leq \frac{6}{5} \quad \left(0 < |\kappa| \leq \tfrac12\right)` },
     labels: ["second_derivative_log_divergence"],
-    lean: ["Ising2D.second_derivative_log_divergence", "Ising2D.second_derivative_log_divergence_pos", "Ising2D.Gsecond_ge", "Ising2D.abs_Gfirst_le"],
+    lean: ["Ising2D.second_derivative_log_divergence", "Ising2D.second_derivative_log_divergence_pos", "Ising2D.abs_Gfirst_le"],
     statement: [
       paragraph([
         ref("gamma_derivatives_in_kappa"),
@@ -2275,15 +2275,7 @@ S
 \qquad
 \left|G''(\kappa) - \frac{1}{2\pi}\log\frac{1}{|\kappa|}\right| \ \leq\ \frac{6}{5}`,
       ),
-      paragraph([
-        "が成り立つ。とくに ",
-        math(String.raw`G''(\kappa) \to +\infty`),
-        "（",
-        math(String.raw`\kappa \to 0`),
-        "）であり、その発散は ",
-        math(String.raw`\dfrac{1}{2\pi}\log\dfrac{1}{|\kappa|}`),
-        " と有界な差しかもたない**対数発散**である。",
-      ]),
+      paragraph(["が成り立つ。"]),
     ],
     proof: [
       paragraph([
@@ -3096,19 +3088,11 @@ T
 &&\bigl(\because\ \text{有理数の大小比較}\bigr).
 \end{aligned}`,
       ),
-      paragraph(["上の評価と ", math(String.raw`\log(1/|\kappa|)\to+\infty`), "（", math(String.raw`\kappa\to0`), "）から" ]),
-      displayMath(String.raw`\begin{aligned}
-G''(\kappa)
-&\geq\frac{1}{2\pi}\log\frac{1}{|\kappa|}-\frac65
-&&\bigl(\because\ \text{直前の絶対値評価}\bigr),\\
-\frac{1}{2\pi}\log\frac{1}{|\kappa|}-\frac65
-&\longrightarrow+\infty
-&&\bigl(\because\ \log(1/|\kappa|)\to+\infty,\ \text{準備の}\ 0<\tfrac{1}{2\pi}\bigr).
-\end{aligned}`),
     ],
     conversion: {
       status: "added",
       notes: [
+        "2026-11-30（Lean の点検の直し（並列）、繋がりの行「臨界点の章の到達点を通しの定理に含め…」）: 主張の「とくに G''(κ) → +∞（κ → 0）であり、その発散は (1/2π)log(1/|κ|) と有界な差しかもたない対数発散である」と、証明の末尾のその導出（G''(κ) ≥ (1/2π)log(1/|κ|) − 6/5 → +∞）を、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した。本文でこのブロックを引く specific_heat_log_divergence の Step 4・Step 5 は絶対値の評価だけを使い、発散の側はどこからも引かれないため。Lean の具体版 Gsecond_ge も RoutesNotAdopted/ClaimsUnusedByChapterGoals/ へ移した。あわせて Lean の |G'(κ)| ≤ 1/2 を本文の Step 0・Step 1 の経路（Step 1 で 0 < κ の場合を示し、Step 0 の |G'(−κ)| = |G'(κ)| で κ < 0 へ広げる）にした。絶対値の評価の主張と定数は不変。",
         "2026-11-27（Lean の点検の直し、未定義の記号の行「ℝ の数・順序・差・商」の順序の (a) の残り）: 準備の「ℝ で正の数どうしの積は正（ℝ は順序体）」「ℝ で正の数の逆数は正（ℝ は順序体）」「0 < 4 の積で」「その逆数で」を、real_zero_less_than_two・pi_is_positive・real_product_of_positives_is_positive で 0 < 2π と 0 < 4π、def_real_strict_order で ≠ 0、real_inverse_of_positive_is_positive で逆元の正値、real_zero_less_than_one・real_product_of_positives_is_positive と def_real_quotient で 0 < 1/(2π)・0 < 1/(4π) を出す鎖にした。Lean の具体版 abs_Gfirst_le・second_derivative_log_divergence_pos の positivity・one_div_pos の段を同じ主張で書き直した。値と主張は不変。0 < 4 は ℝ の数 4 を本文が定めていないので有理数の大小比較のままで、行「ℝ の数・順序・差・商」の残りの対象である。",
         "2026-11-09（Lean の通しの証明のゴールラインの確認、二回目）: 準備に、正の数の逆数は正・正の数どうしの積は正（ℝ は順序体 set_and_algebra_notation）を使い、0 < 2π の逆数で 0 < 1/(2π)、0 < π と 0 < 4 の積 0 < 4π の逆数で 0 < 1/(4π) を出す文と、2π ≥ 6.2831 と 6.2831 > 1 から 2π > 1 を出す文を置き、Step 1 の |G'| の鎖の 2 行、Step 6 の log(π/δ) の鎖の 2 行（real_log_of_product の引数の正）、Step 7 の 1/(2π) を外へ出す行と極限の行の根拠をその参照にした。値と主張は不変。",
         "2026-11-09（Lean の通しの証明のゴールラインの確認）: 準備に pi_is_positive の 0 < π と 0 < 2（ℝ は順序体で、正の数どうしの積は正）から 0 < 2π を出す文を置き、根拠「2π > 0」の 2 か所をその参照にした。値と主張は不変。",

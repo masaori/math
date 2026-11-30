@@ -188,7 +188,7 @@
 | `Ising2D.hasDerivAt_Gfun` | **Step 1**: `G' = (1/4π)∫∂γ/∂κ`（(R5) 1 回目） | Step 1 |
 | `Ising2D.hasDerivAt_Gfirst` | **Step 1**: `G'' = (1/4π)∫∂²γ/∂κ²`（(R5) 2 回目） | Step 1 |
 | `Ising2D.hasDerivAt_Gfun_of_necSuf` / `hasDerivAt_Gfirst_of_necSuf`（`TheoremSecondDerivativeLogDivergenceFromNecSuf.lean`） | `hasDerivAt_Gfun`・`hasDerivAt_Gfirst` を `NecSuf.hasDerivAt_integral_of_continuousOn` の `[a,b] = [0,2π]`, `s = {x \| x ≠ 0}` への特殊化から得る | Step 1 |
-| `Ising2D.abs_Gfirst_le` | `\|G'\| ≤ 1/2`（`\|∂γ/∂κ\| ≤ 1` から） | Step 1 の系 |
+| `Ising2D.abs_Gfirst_le_pos` | `\|G'(κ)\| ≤ 1/2`（`0 < κ`。`\|∂γ/∂κ\| ≤ 1` から） | Step 1 の系 |
 | `Ising2D.Sfun_two_pi_sub` / `d2gammaK_two_pi_sub` / `integral_fold` | **Step 2**: `θ ↦ 2π-θ` の対称性で `[0,2π]` を `[0,π]` へ折り畳む（(R6)） | Step 2 |
 | `Ising2D.Jint` / `Iint` / `Tint` | 3 つの積分 `J, I, T` の定義 | Step 3 |
 | `Ising2D.continuous_Jintegrand` / `continuous_Iintegrand` / `continuous_Tintegrand` | 被積分関数の連続性 | Step 3 |
@@ -200,8 +200,9 @@
 | `Ising2D.second_derivative_log_divergence_pos` | **`\|G''(κ) - (1/2π)log(1/κ)\| ≤ 6/5`**（`0 < κ ≤ 1/2`） | 主張（`κ>0` の場合） |
 | `Ising2D.Sfun_neg` / `gammaK_neg` / `Gfun_neg` | `S(θ,−κ) = S(θ,κ)`、`γ(θ,−κ) = γ(θ,κ)` と **`G(−κ) = G(κ)`** | Step 0 の鎖（`gamma_kappa_identity`） |
 | `Ising2D.Gfirst_eq_neg_Gfirst_neg` / `abs_Gfirst_neg` / `Gsecond_eq_Gsecond_neg` / `Gsecond_neg` | 合成関数の微分で **`G'(κ) = −G'(−κ)`、`\|G'(−κ)\| = \|G'(κ)\|`、`G''(κ) = G''(−κ)`** | Step 0（主張の `\|κ\|` への一般化） |
+| `Ising2D.abs_Gfirst_le` | `\|G'(κ)\| ≤ 1/2`（`κ ≠ 0`。`κ < 0` は Step 0 の `\|G'(−κ)\| = \|G'(κ)\|` で `abs_Gfirst_le_pos` から） | 主張の一つ目（Step 0 と Step 1） |
 | `Ising2D.second_derivative_log_divergence` | **`\|G''(κ) - (1/2π)log(1/\|κ\|)\| ≤ 6/5`（`0 < \|κ\| ≤ 1/2`）** | **主張全体** |
-| `Ising2D.Gsecond_ge` | **`G''(κ) ≥ (1/2π)log(1/\|κ\|) - 6/5 → +∞`（`κ → 0`）** | 主張の帰結 |
+| `Ising2D.Gsecond_ge`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSecondDerivativeOfGDivergesToInfinity.lean`） | `G''(κ) ≥ (1/2π)log(1/\|κ\|) - 6/5` | 参照用ノートへ退避した「とくに `G''(κ) → +∞`」の証明の 1 行目（本文の主張ではない） |
 
 ### 1.9 `CriticalPoint/CriticalPointAndLogDivergence/TheoremSpecificHeatLogDivergence.lean`（ラベル `specific_heat_log_divergence`）
 

@@ -117,7 +117,6 @@ Ising2D.Conjugation.mul_mul_inv_rev_matrix
 Ising2D.Conjugation.units_mul_inv_rev_matrix
 Ising2D.EvenSectorBridge.cvec_reVec_add
 Ising2D.EvenSectorBridge.exists_maximizer
-Ising2D.Gsecond_ge
 Ising2D.H1plus_eq_H1
 Ising2D.IndependenceStatement
 Ising2D.IsDirectSumOfTwoMat
@@ -196,7 +195,6 @@ Ising2D.ZY_inl
 Ising2D.ZY_inr
 Ising2D.ZY_linearIndependent
 Ising2D.absGamma2_thetaTilde_sq_pos
-Ising2D.abs_Gfirst_neg
 Ising2D.acomm_Y_Y_clifford
 Ising2D.acomm_ZY
 Ising2D.acomm_Z_Z_clifford

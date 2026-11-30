@@ -344,6 +344,10 @@ cd exact-solution-of-2d-ising-model/lean
   本文の `tensor_basis` は (1)（行列単位の族）と (2)（もとの (3)、数ベクトルの標準基底の族）になった。
   Lean の `Ising2D.tensor_basis_kronecker_family_of_basis` は
   `RoutesNotAdopted/ClaimsUnusedByChapterGoals/TheoremTensorBasisKroneckerFamilyOfBasis.lean` に形式化の記録として残す。
+- **`second_derivative_log_divergence` の「とくに `G''(κ) → +∞`（`κ → 0`）」の側は本文から同じノートへ退避してある（2026-11-30）。**
+  本文でこの主張を引く `specific_heat_log_divergence` は絶対値の評価だけを使い、発散の側を引く箇所が本文に無いためである。
+  Lean の `Ising2D.Gsecond_ge`（下からの評価）は
+  `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSecondDerivativeOfGDivergesToInfinity.lean` に形式化の記録として残す。
 - **`W P^{(+)}` の `H_1^{(+)}`, `H_2` による指数表示の主張（`symmetrized_transfer_matrix_on_sector_exponential_form`）は
   本文から参照用ノートへ退避してある（2026-10-31）。** 射影の章の章末の主張
   （`W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`）が `W P^{(+)} = V^{(+)} P^{(+)}` と

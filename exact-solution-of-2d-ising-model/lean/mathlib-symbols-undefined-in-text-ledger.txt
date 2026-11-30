@@ -767,8 +767,6 @@ Ising2D.Gfun	intervalIntegral@Real@Real.normedAddCommGroup,RCLike.toInnerProduct
 Ising2D.Gsecond	MeasureTheory.MeasureSpace.volume@Real@Real.measureSpace
 Ising2D.Gsecond	Real.pi
 Ising2D.Gsecond	intervalIntegral@Real@Real.normedAddCommGroup,RCLike.toInnerProductSpaceReal
-Ising2D.Gsecond_ge	Real.log
-Ising2D.Gsecond_ge	Real.pi
 Ising2D.H1	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.H1JordanWigner	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.H1JordanWigner	ite@Ising2D.TensorPow,Eq@instDecidableEqNat

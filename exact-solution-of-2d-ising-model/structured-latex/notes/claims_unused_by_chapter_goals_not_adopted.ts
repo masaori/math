@@ -33,6 +33,12 @@ import type { Label } from "../schema.ts";
 // 理由: Z_Y_generate_algebra は kronecker_family_of_spanning_family_spans を、Z_Y_linearly_independent は
 // kronecker_family_of_independent_family_is_independent を直接引くようになり、(2) を引く箇所が本文に無くなった。
 
+// 2026-11-30 に、second_derivative_log_divergence の statement のうち「とくに G''(κ) → +∞（κ → 0）であり、対数発散である」の側と
+// その証明（末尾の G''(κ) ≥ (1/2π)log(1/|κ|) − 6/5 → +∞）を足した。理由: 本文で second_derivative_log_divergence を引く箇所
+// （specific_heat_log_divergence の Step 4・Step 5）は絶対値の評価 |G''(κ) − (1/2π)log(1/|κ|)| ≤ 6/5 だけを使い、発散の側はどこからも使われない。
+// 補足: その導出は「log(1/|κ|) → +∞」と、+∞ へ発散する関数で下から抑えられる関数の発散を、本文で定義も証明もせずに使っていた
+// （同じ使い方は本文の specific_heat_log_divergence の Step 8 に残っており、この退避はそれを解消しない）。
+
 const NOT_ADOPTED = paragraph<Label>([
   "【本文不採用。理由: 本文のどの章のゴールの主張の証明もこの主張を引かず、本文のどこからも使われないため。】",
 ]);
@@ -926,6 +932,51 @@ C_-B_-
         " へ戻せばよい（Step 3 が引く二つの主張は本文にある）。Lean の形式化は ",
         math(String.raw`\texttt{Ising2D.tensor\_basis\_kronecker\_family\_of\_basis}`),
         "（lean/Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/TheoremTensorBasisKroneckerFamilyOfBasis.lean）にある。",
+      ]),
+    ],
+  },
+  {
+    id: "note_critical_011_theorem_second_derivative_log_divergence_diverges_to_infinity_unused_by_chapter_goals",
+    targets: ["second_derivative_log_divergence"],
+    title: { tex: String.raw`G''(\kappa) \to +\infty\ (\kappa \to 0)` },
+    origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 13 },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/critical_point_and_log_divergence.ts の定理ブロック critical_011_theorem_second_derivative_log_divergence（labels: second_derivative_log_divergence）の後半。本文にあったときの主張と証明から、発散に関わる文だけを抜き出した。）"]),
+      paragraph([
+        "とくに ",
+        math(String.raw`G''(\kappa) \to +\infty`),
+        "（",
+        math(String.raw`\kappa \to 0`),
+        "）であり、その発散は ",
+        math(String.raw`\dfrac{1}{2\pi}\log\dfrac{1}{|\kappa|}`),
+        " と有界な差しかもたない対数発散である。",
+      ]),
+      paragraph([
+        "証明（もとの証明の末尾）。",
+        ref("second_derivative_log_divergence"),
+        " の絶対値の評価と ",
+        math(String.raw`\log(1/|\kappa|)\to+\infty`),
+        "（",
+        math(String.raw`\kappa\to0`),
+        "）から",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+G''(\kappa)
+&\geq\frac{1}{2\pi}\log\frac{1}{|\kappa|}-\frac65
+&&\bigl(\because\ \text{絶対値の評価}\bigr),\\
+\frac{1}{2\pi}\log\frac{1}{|\kappa|}-\frac65
+&\longrightarrow+\infty
+&&\bigl(\because\ \log(1/|\kappa|)\to+\infty,\ 0<\tfrac{1}{2\pi}\bigr).
+\end{aligned}`),
+      paragraph([
+        "退避時の注記: 本文へ戻すなら、実数値関数が ",
+        math(String.raw`+\infty`),
+        " へ発散することの定義と、",
+        math(String.raw`\log(1/|\kappa|)\to+\infty`),
+        " を本文で定めるか外部事実として数えたうえで、独立のブロックにする。Lean の形式化は ",
+        math(String.raw`\texttt{Ising2D.Gsecond\_ge}`),
+        "（lean/Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSecondDerivativeOfGDivergesToInfinity.lean。下からの評価の 1 行目だけ）にある。",
       ]),
     ],
   },

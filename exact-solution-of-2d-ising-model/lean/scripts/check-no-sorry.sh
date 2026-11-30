@@ -2689,6 +2689,7 @@ targets=(
   Ising2D.isOpen_ne_zero
   Ising2D.hasDerivAt_Gfun
   Ising2D.hasDerivAt_Gfirst
+  Ising2D.abs_Gfirst_le_pos
   Ising2D.abs_Gfirst_le
   Ising2D.Sfun_two_pi_sub
   Ising2D.d2gammaK_two_pi_sub
@@ -2717,7 +2718,6 @@ targets=(
   Ising2D.Gsecond_eq_Gsecond_neg
   Ising2D.Gsecond_neg
   Ising2D.second_derivative_log_divergence
-  Ising2D.Gsecond_ge
   Ising2D.checkR_eq_absGamma2
   Ising2D.checkPsiDag_eq_checkPmat_col
   Ising2D.checkPsi_eq_checkPmat_col
@@ -3825,6 +3825,7 @@ targets=(
   Ising2D.rayleighSup_attained_in_even_sector
   Ising2D.rayleighSup_mem_rayleighSet
   # --- 本文から参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した、どの章のゴールの主張からも使われない主張の形式化の記録（RoutesNotAdopted/ClaimsUnusedByChapterGoals/。必要十分版は NecSuf/InvolutionEigenvalue.lean）---
+  Ising2D.Gsecond_ge
   Ising2D.VPlusInv_posDef
   Ising2D.trace_VPlusInv_pos
   Ising2D.NecSuf.eigenvalue_eq_one_or_neg_one_of_involution

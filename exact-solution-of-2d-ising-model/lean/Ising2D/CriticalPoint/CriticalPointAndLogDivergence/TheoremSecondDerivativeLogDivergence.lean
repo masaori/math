@@ -132,13 +132,15 @@ theorem hasDerivAt_Gfirst {κ : ℝ} (hκ : κ ≠ 0) : HasDerivAt Gfirst (Gseco
       hasDerivAt_dgammaK θ (hrect (Metric.ball_subset_closedBall hx)))).2
   exact h.const_mul (1 / (4 * Real.pi))
 
-/-- **人手証明 Step 1 の帰結**: `|G'(κ)| ≤ 1/2`。 -/
-theorem abs_Gfirst_le {κ : ℝ} (hκ : κ ≠ 0) : |Gfirst κ| ≤ 1 / 2 := by
+/-- **人手証明 Step 1 の帰結**: `|G'(κ)| ≤ 1/2`（`0 < κ`。人手の Step 1 は Step 0 で `κ > 0` に帰着した後の段）。
+`κ < 0` へは Step 0 の `|G'(−κ)| = |G'(κ)|`（`abs_Gfirst_neg`）で広げる（`abs_Gfirst_le`）。 -/
+theorem abs_Gfirst_le_pos {κ : ℝ} (hκ : 0 < κ) : |Gfirst κ| ≤ 1 / 2 := by
   have hpi : (0:ℝ) < Real.pi := Real.pi_pos
   have hbound : ‖∫ θ in (0:ℝ)..(2 * Real.pi), dgammaK θ κ‖ ≤ 1 * |2 * Real.pi - 0| := by
     refine intervalIntegral.norm_integral_le_of_norm_le_const ?_
     intro t _
-    simpa [Real.norm_eq_abs] using abs_dgammaK_le_one t hκ
+    -- `gamma_derivatives_in_kappa` (3) の `|∂γ/∂κ| ≤ 1`（Lean は `κ ≠ 0` で示す）
+    simpa [Real.norm_eq_abs] using abs_dgammaK_le_one t (ne_of_gt hκ)
   simp only [Real.norm_eq_abs] at hbound
   -- 本文の準備の `0 < 4π` と `0 < 1/(4π)` の鎖
   have h4pi : (0:ℝ) < 4 * Real.pi := real_product_of_positives_is_positive 4 Real.pi (by norm_num) hpi
@@ -885,10 +887,20 @@ theorem Gfirst_eq_neg_Gfirst_neg {κ : ℝ} (hκ : κ ≠ 0) : Gfirst κ = -Gfir
     _ = -Gfirst (-κ) := mul_neg_one _
 
 /-- **人手証明 Step 0 の結論の片方**: `|G'(−κ)| = |G'(κ)|`（`κ ≠ 0`）。
-人手はこれで `|G'(κ)| ≤ 1/2` を `κ < 0` へ広げるが、Lean の `abs_Gfirst_le` は `κ ≠ 0` で直接成り立つので、この帰着には使わない。 -/
+人手はこれで `|G'(κ)| ≤ 1/2` を `κ < 0` へ広げる（`abs_Gfirst_le`）。 -/
 theorem abs_Gfirst_neg {κ : ℝ} (hκ : κ ≠ 0) : |Gfirst (-κ)| = |Gfirst κ| :=
   calc |Gfirst (-κ)| = |-Gfirst (-κ)| := (abs_neg _).symm
     _ = |Gfirst κ| := by rw [← Gfirst_eq_neg_Gfirst_neg hκ]
+
+/-- **人手 `second_derivative_log_divergence` の主張の一つ目**: `|G'(κ)| ≤ 1/2`（`κ ≠ 0`）。
+人手の Step 0 のとおり、`κ > 0` は Step 1 の `abs_Gfirst_le_pos`、`κ < 0` は `−κ > 0` に Step 1 を当て、
+Step 0 の `|G'(−κ)| = |G'(κ)|`（`abs_Gfirst_neg`）で結ぶ。 -/
+theorem abs_Gfirst_le {κ : ℝ} (hκ : κ ≠ 0) : |Gfirst κ| ≤ 1 / 2 := by
+  rcases lt_or_gt_of_ne hκ with hneg | hpos
+  · have hpos' : 0 < -κ := neg_pos.mpr hneg
+    calc |Gfirst κ| = |Gfirst (-κ)| := (abs_Gfirst_neg hκ).symm  -- Step 0（`κ < 0` で）
+      _ ≤ 1 / 2 := abs_Gfirst_le_pos hpos'                     -- Step 1（`κ → −κ`）
+  · exact abs_Gfirst_le_pos hpos
 
 /-- **人手証明 Step 0**: `G'(κ) = −G'(−κ)` の右辺をもう一度 `κ` で微分すると、合成関数の微分より
 `−(−1)G''(−κ) = G''(−κ)` なので `G''(κ) = G''(−κ)`（`κ ≠ 0`）。
@@ -930,13 +942,5 @@ theorem second_derivative_log_divergence {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| �
   · have habs : |κ| = κ := abs_of_pos hpos
     rw [habs]
     exact second_derivative_log_divergence_pos hpos (by rw [← habs]; exact h1)
-
-/-- **人手証明 `second_derivative_log_divergence` の帰結**:
-`G''(κ) ≥ (1/2π)log(1/|κ|) - 6/5 → +∞`（`κ → 0`）。 -/
-theorem Gsecond_ge {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
-    (1 / (2 * Real.pi)) * Real.log (1 / |κ|) - 6/5 ≤ Gsecond κ := by
-  have h := second_derivative_log_divergence h0 h1
-  have := abs_le.1 h
-  linarith [this.1]
 
 end Ising2D
