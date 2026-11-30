@@ -16160,11 +16160,11 @@ b(i)&=b(\sigma(i))&&\bigl(\because\ \sigma\in\operatorname{Perm}_b(\mathcal J)\b
                         paragraph(["同じファイバー内の転倒対 ", math(String.raw`(i,j)\in\mathcal J_k\times\mathcal J_k`), " は、制限置換 ", math(String.raw`\sigma_k`), " の転倒対と一対一に対応する。特に個数は ", math(String.raw`\operatorname{inv}(\sigma_k)`), " である。"]),
                       ],
                       proof: [
-                        paragraph(["写像 ", math(String.raw`(i,j)\mapsto(i,j)`), " を使う。", math(String.raw`i,j\in\mathcal J_k`), " なら、", math(String.raw`i<j`), " は引き継いだ順序でも同じ条件であり、", math(String.raw`\sigma_k(i)=\sigma(i)`), " と ", math(String.raw`\sigma_k(j)=\sigma(j)`), " が成り立つ（", ref("claim_block_preserving_permutation_bijection"), "）。逆写像も ", math(String.raw`(i,j)\mapsto(i,j)`), " である。よって転倒対の個数は"]),
+                        paragraph(["写像 ", math(String.raw`(i,j)\mapsto(i,j)`), " を使う。", math(String.raw`i,j\in\mathcal J_k`), " なら、", math(String.raw`i<j`), " は引き継いだ順序でも同じ条件であり、", math(String.raw`\sigma_k(i)=\sigma(i)`), " と ", math(String.raw`\sigma_k(j)=\sigma(j)`), " が成り立つ（", math(String.raw`\sigma_k`), " は ", math(String.raw`\sigma`), " の ", math(String.raw`\mathcal J_k`), " への制限なので）。逆写像も ", math(String.raw`(i,j)\mapsto(i,j)`), " である。よって転倒対の個数は"]),
                         displayMath(String.raw`\begin{aligned}
 |\{(i,j)\in\mathcal J_k\times\mathcal J_k:i<j,\ \sigma(j)<\sigma(i)\}|
 &=|\{(i,j)\in\mathcal J_k\times\mathcal J_k:i<j,\ \sigma_k(j)<\sigma_k(i)\}|
-&&\bigl(\because\ \blkref{claim_block_preserving_permutation_bijection}\text{ と引き継いだ順序}\bigr)\\
+&&\bigl(\because\ \sigma_k\text{ は }\sigma\text{ の制限であることと引き継いだ順序}\bigr)\\
 &=\operatorname{inv}(\sigma_k)
 &&\bigl(\because\ \blkref{def_inversion_count}\bigr)
 \end{aligned}`),
@@ -16378,7 +16378,7 @@ N_{k,l}
 &=\sum_{\boldsymbol\tau\in\prod_k\operatorname{Perm}(\mathcal J_k)}
   \widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\operatorname{Glue}(\boldsymbol\tau)))}
   \prod_{i\in\mathcal J}B_{i,\operatorname{Glue}(\boldsymbol\tau)(i)}
-&&(\because\ \blkref{claim_block_diagonal_determinant_fiber_reindex})\\
+&&(\because\ \blkref{claim_block_diagonal_determinant_fiber_reindex},\ \operatorname{Glue}\text{ は }\blkref{claim_block_preserving_permutation_bijection}\text{ の逆写像})\\
 &=\sum_{\boldsymbol\tau\in\prod_k\operatorname{Perm}(\mathcal J_k)}
   \prod_{k\in\mathcal K}t_k(\tau_k)
 &&(\because\ \blkref{claim_block_diagonal_term_factorization},\ t_k\text{ の定義})\\
