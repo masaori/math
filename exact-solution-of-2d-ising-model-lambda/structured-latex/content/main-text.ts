@@ -108057,7 +108057,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
 &=\rho_{\overline{\mathbb Q}\to\mathbb C}(\eta)
 &&\bigl(\because\ \text{仮定}\bigr)\\
 &=\rho_{R\to\mathbb R}(c)+i\rho_{R\to\mathbb R}(d)
-&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\bigr).
+&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\bigr)
 \end{aligned}`),
                   paragraph([
                     math(String.raw`\rho_{R\to\mathbb R}(a),\rho_{R\to\mathbb R}(b),\rho_{R\to\mathbb R}(c),\rho_{R\to\mathbb R}(d)\in\mathbb R`),
@@ -108073,7 +108073,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
 &=\operatorname{Re}\bigl(\rho_{R\to\mathbb R}(c)+i\rho_{R\to\mathbb R}(d)\bigr)
 &&\bigl(\because\ \text{上の等式}\bigr)\\
 &=\rho_{R\to\mathbb R}(c)
-&&\bigl(\because\ \mathbb C\text{ の実部の定義}\bigr),
+&&\bigl(\because\ \mathbb C\text{ の実部の定義}\bigr)
 \end{aligned}`),
                   displayMath(String.raw`\begin{aligned}
 \rho_{R\to\mathbb R}(b)
@@ -108082,7 +108082,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
 &=\operatorname{Im}\bigl(\rho_{R\to\mathbb R}(c)+i\rho_{R\to\mathbb R}(d)\bigr)
 &&\bigl(\because\ \text{上の等式}\bigr)\\
 &=\rho_{R\to\mathbb R}(d)
-&&\bigl(\because\ \mathbb C\text{ の虚部の定義}\bigr).
+&&\bigl(\because\ \mathbb C\text{ の虚部の定義}\bigr)
 \end{aligned}`),
                   paragraph([
                     ref("claim_cut_realization_preserves_strict_order"),
@@ -108093,7 +108093,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
 \xi
 &=a+b\omega&&\bigl(\because\ \xi\text{ の係数表示}\bigr)\\
 &=c+d\omega&&\bigl(\because\ a=c,\ b=d\bigr)\\
-&=\eta&&\bigl(\because\ \eta\text{ の係数表示}\bigr).
+&=\eta&&\bigl(\because\ \eta\text{ の係数表示}\bigr)
 \end{aligned}`),
                 ],
               },
