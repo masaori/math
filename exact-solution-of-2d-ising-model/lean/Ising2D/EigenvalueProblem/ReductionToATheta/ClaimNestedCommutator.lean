@@ -40,6 +40,7 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimCommutatorHCheckZY
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionHalfIntegerModes
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -113,7 +114,7 @@ theorem nesting_H1Plus_checkZ_step_even_to_odd (hM : M ≠ 0) (K1 : ℂ) (μ : �
         rw [lie_H1Plus_checkZ hM μ]
     -- `scalar_multiple_is_associative`
     _ = ((K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))) * (2 * checkPhase M 1 μ)) • checkY M μ :=
-        smul_smul _ _ _
+        scalar_multiple_is_associative_tensorPow _ _ _
     -- 以下 5 段: `complex_numbers_form_a_field` の積の結合律・可換律を 1 段に 1 つずつ（人手の 5 行）
     -- 積の結合律を右辺から左辺へ
     _ = (((K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))) * 2) * checkPhase M 1 μ) • checkY M μ := by
@@ -156,7 +157,7 @@ theorem nesting_H1Plus_checkZ_step_odd_to_even (hM : M ≠ 0) (K1 : ℂ) (μ : �
         rw [lie_H1Plus_checkY hM μ]
     -- `scalar_multiple_is_associative`
     _ = ((K1 * (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) * checkPhase M 1 μ)) * (-2 * checkPhase M (-1) μ)) • checkZ M μ :=
-        smul_smul _ _ _
+        scalar_multiple_is_associative_tensorPow _ _ _
     -- 以下 12 段は人手の 12 行と 1 段ずつ対応する（積の結合律・可換律は `complex_numbers_form_a_field`）
     -- `multiply_by_minus_one`（`z → 2`）
     _ = ((K1 * (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) * checkPhase M 1 μ)) * (((-1 : ℂ) * 2) * checkPhase M (-1) μ)) • checkZ M μ := by
@@ -249,7 +250,7 @@ theorem nesting_H1Plus_checkY_step_even_to_odd (hM : M ≠ 0) (K1 : ℂ) (μ : �
         rw [lie_H1Plus_checkY hM μ]
     -- `scalar_multiple_is_associative`
     _ = ((K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))) * (-2 * checkPhase M (-1) μ)) • checkZ M μ :=
-        smul_smul _ _ _
+        scalar_multiple_is_associative_tensorPow _ _ _
     -- 以下 9 段は人手の 9 行と 1 段ずつ対応する（積の結合律・可換律は `complex_numbers_form_a_field`）
     -- `multiply_by_minus_one`（`z → 2`）
     _ = ((K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))) * (((-1 : ℂ) * 2) * checkPhase M (-1) μ)) • checkZ M μ := by
@@ -304,7 +305,7 @@ theorem nesting_H1Plus_checkY_step_odd_to_even (hM : M ≠ 0) (K1 : ℂ) (μ : �
         rw [lie_H1Plus_checkZ hM μ]
     -- `scalar_multiple_is_associative`
     _ = ((K1 * (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1)) * checkPhase M (-1) μ)) * (2 * checkPhase M 1 μ)) • checkY M μ :=
-        smul_smul _ _ _
+        scalar_multiple_is_associative_tensorPow _ _ _
     -- 以下 8 段は人手の 8 行と 1 段ずつ対応する（積の結合律・可換律は `complex_numbers_form_a_field`）
     -- 積の結合律を右辺から左辺へ
     _ = (((K1 * (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1)) * checkPhase M (-1) μ)) * 2) * checkPhase M 1 μ) • checkY M μ := by
@@ -384,7 +385,7 @@ theorem nesting_H2_checkZ_step_even_to_odd (K2star : ℂ) (μ : ℤ) (k : ℕ)
         rw [lie_H2_checkZ μ]
     -- `scalar_multiple_is_associative`
     _ = ((K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))) * (-2 : ℂ)) • checkY M μ :=
-        smul_smul _ _ _
+        scalar_multiple_is_associative_tensorPow _ _ _
     -- 以下 8 段は人手の 8 行と 1 段ずつ対応する（積の結合律・可換律は `complex_numbers_form_a_field`）
     -- `multiply_by_minus_one`（`z → 2`）
     _ = ((K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))) * ((-1 : ℂ) * 2)) • checkY M μ := by
@@ -434,7 +435,7 @@ theorem nesting_H2_checkZ_step_odd_to_even (K2star : ℂ) (μ : ℤ) (k : ℕ)
         rw [lie_H2_checkY μ]
     -- `scalar_multiple_is_associative`
     _ = ((K2star * ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1))) * (2 : ℂ)) • checkZ M μ :=
-        smul_smul _ _ _
+        scalar_multiple_is_associative_tensorPow _ _ _
     -- 以下 4 段は人手の 4 行と 1 段ずつ対応する（積の結合律・可換律は `complex_numbers_form_a_field`）
     -- 積の可換律
     _ = (2 * (K2star * ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1)))) • checkZ M μ := by
@@ -496,7 +497,7 @@ theorem nesting_H2_checkY_step_even_to_odd (K2star : ℂ) (μ : ℤ) (k : ℕ)
         rw [lie_H2_checkY μ]
     -- `scalar_multiple_is_associative`
     _ = ((K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))) * (2 : ℂ)) • checkZ M μ :=
-        smul_smul _ _ _
+        scalar_multiple_is_associative_tensorPow _ _ _
     -- 以下 4 段は人手の 4 行と 1 段ずつ対応する（積の結合律・可換律は `complex_numbers_form_a_field`）
     -- 積の可換律
     _ = (2 * (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k)))) • checkZ M μ := by
@@ -534,7 +535,7 @@ theorem nesting_H2_checkY_step_odd_to_even (K2star : ℂ) (μ : ℤ) (k : ℕ)
         rw [lie_H2_checkZ μ]
     -- `scalar_multiple_is_associative`
     _ = ((K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1))) * (-2 : ℂ)) • checkY M μ :=
-        smul_smul _ _ _
+        scalar_multiple_is_associative_tensorPow _ _ _
     -- 以下 8 段は人手の 8 行と 1 段ずつ対応する（積の結合律・可換律は `complex_numbers_form_a_field`）
     -- `multiply_by_minus_one`（`z → 2`）
     _ = ((K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1))) * ((-1 : ℂ) * 2)) • checkY M μ := by

@@ -39,7 +39,9 @@
   （`MathematicalTools/KroneckerProductAndMultiFactorBasis/ClaimRealInclusionPreservesDifference.lean`）。
 - `def_complex_difference`・`multiply_by_minus_one`・`complex_times_zero_is_zero` と `complex_numbers_form_a_field` の
   積の結合律・可換律は Lean の具体版が無いので、既存の慣行どおり mathlib の `sub_eq_add_neg`・`neg_one_mul`・`mul_zero`・
-  `mul_assoc`・`mul_comm` である。`scalar_multiple_is_associative` も同じく `smul_smul`。
+  `mul_assoc`・`mul_comm` である。
+- `scalar_multiple_is_associative` は具体版 `scalar_multiple_is_associative`
+  （`MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimScalarMultipleIsAssociative.lean`）。
 - `matrix_plus_zero_matrix`・`zero_matrix_plus_matrix` は `matrix_add_zero_matrix`・`zero_matrix_add_matrix`、
   `zero_scalar_multiple_is_zero_matrix` は `matrix_zero_smul`。
 - 「実数の冪 `(-x)^n = (-1)^n x^n`」は `neg_pow`、「`n` 偶数より `(-1)^n = 1`」「`n` 奇数より `(-1)^n = -1`」は
@@ -72,6 +74,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroScalarMultipleAndMatrixSumCommutative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Data.Matrix.Basic
@@ -152,7 +155,7 @@ theorem evenOddTerm_of_even (A B : Matrix (Fin d) (Fin d) ℂ) (x : ℝ) (c : �
       = ((1 / (n ! : ℝ) : ℝ) : ℂ) • ((x : ℂ) ^ n • A) := by
         rw [hT]                                               -- 人手 1: `T_n` の仮定の偶数の場合
     _ = (((1 / (n ! : ℝ) : ℝ) : ℂ) * (x : ℂ) ^ n) • A :=
-        smul_smul _ _ _                                       -- 人手 2: `scalar_multiple_is_associative`
+        scalar_multiple_is_associative _ _ _                  -- 人手 2: `scalar_multiple_is_associative`
     _ = (((1 / (n ! : ℝ) : ℝ) : ℂ) * ((x ^ n : ℝ) : ℂ)) • A := by
         rw [← real_inclusion_of_power]                        -- 人手 3: `real_inclusion_preserves_power`（`r → x`、`m → n`）を右辺から左辺へ
     _ = ((1 / (n ! : ℝ) * x ^ n : ℝ) : ℂ) • A := by
@@ -180,7 +183,7 @@ theorem evenOddTerm_of_odd (A B : Matrix (Fin d) (Fin d) ℂ) (x : ℝ) (c : ℂ
       = ((1 / (n ! : ℝ) : ℝ) : ℂ) • ((c * (x : ℂ) ^ n) • B) := by
         rw [hT]                                               -- 人手 1: `T_n` の仮定の奇数の場合
     _ = (((1 / (n ! : ℝ) : ℝ) : ℂ) * (c * (x : ℂ) ^ n)) • B :=
-        smul_smul _ _ _                                       -- 人手 2: `scalar_multiple_is_associative`
+        scalar_multiple_is_associative _ _ _                  -- 人手 2: `scalar_multiple_is_associative`
     _ = ((((1 / (n ! : ℝ) : ℝ) : ℂ) * c) * (x : ℂ) ^ n) • B := by
         rw [mul_assoc]                                        -- 人手 3: `complex_numbers_form_a_field` の積の結合律
     _ = ((c * ((1 / (n ! : ℝ) : ℝ) : ℂ)) * (x : ℂ) ^ n) • B := by

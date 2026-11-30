@@ -26,13 +26,15 @@
 右辺は `n` の偶奇で場合分けされているので、`n = 2k` と `n = 2k+1` を別の定理にする
 （`(-1)^{n/2} = (-1)^k`、`(-1)^{(n-1)/2} = (-1)^k`、`(-1)^{(n+1)/2} = (-1)^{k+1}`）。
 `calc` の最初の行は、人手が `[\tfrac{i}{2}K_1H_1^{(+)}, …]` と書く生成子を `α = i/2`、`X = K_1H_1^{(+)}` に
-分ける書き直し（`((1/2)·i·K_1)H = (i/2)(K_1H)`）で、人手では記法の読み方に当たる。
+分ける書き直し（`((1/2)·i·K_1)H = (i/2)(K_1H)`）で、人手では記法の読み方に当たる（人手の行は無い）。
+この段と補題 1 の帰納段階が使うスカラー倍の結合律も、本文の鎖の行と同じ具体版 `scalar_multiple_is_associative_tensorPow` で受ける。
 人手の `2^{-n}` は `(2^n)^{-1}` と書く。
 人手の `i/2` は `def_complex_quotient` の商 `i·2_ℂ^{-1}`（`z→i, w→2_ℂ`）で、Lean は `(1/2 : ℂ) * i` と書く。
 Lean の `1/2 : ℂ` は同じ定義の商（`z→1_ℂ, w→2_ℂ`）で、`one_div` が定義に書いてある `1_ℂ/w = w^{-1}` に当たる。
 人手の `i·2_ℂ^{-1}` と Lean の `2⁻¹·i` の並びの違いは、`half_I_pow` では冪を取った後の `mul_comm` で吸収する。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimNestedCommutator
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -77,7 +79,7 @@ theorem adPow_smul_left (α : ℂ) (X W : TensorPow M) :
       -- `ad_X` は ℂ 線型
       _ = α • (α ^ n • (X * adPow X n W - adPow X n W * X)) := by rw [ad_smul_right]
       -- スカラーの積 `α·α^n = α^{n+1}` と `ad` の定義
-      _ = α ^ (n + 1) • adPow X (n + 1) W := by rw [smul_smul, ← pow_succ', adPow_succ]
+      _ = α ^ (n + 1) • adPow X (n + 1) W := by rw [scalar_multiple_is_associative_tensorPow, ← pow_succ', adPow_succ]
 
 /-! ## 補題 2（虚数単位の冪） -/
 
@@ -114,7 +116,7 @@ theorem conversion_H1Plus_checkZ_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : 
       = (K1 ^ (2 * k)) • checkZ M μ := by
   calc adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k) (checkZ M μ)
       = adPow (((1 / 2 : ℂ) * Complex.I) • (K1 • H1plus M)) (2 * k) (checkZ M μ) := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
     -- 補題 1
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k) • adPow (K1 • H1plus M) (2 * k) (checkZ M μ) :=
         adPow_smul_left _ _ _ _
@@ -133,7 +135,7 @@ theorem conversion_H1Plus_checkZ_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : 
     -- ℂ の分配律・交換律
     _ = (Complex.I ^ (2 * k) * (((2 : ℂ) ^ (2 * k))⁻¹ * (2 : ℂ) ^ (2 * k))
           * (-1 : ℂ) ^ k * K1 ^ (2 * k)) • checkZ M μ := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         ring
     -- `2^{-n} 2^n = 1`
@@ -155,7 +157,7 @@ theorem conversion_H1Plus_checkZ_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : �
       = (Complex.I * K1 ^ (2 * k + 1) * checkPhase M 1 μ) • checkY M μ := by
   calc adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k + 1) (checkZ M μ)
       = adPow (((1 / 2 : ℂ) * Complex.I) • (K1 • H1plus M)) (2 * k + 1) (checkZ M μ) := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
     -- 補題 1
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k + 1)
           • adPow (K1 • H1plus M) (2 * k + 1) (checkZ M μ) :=
@@ -176,7 +178,7 @@ theorem conversion_H1Plus_checkZ_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : �
     -- ℂ の分配律・交換律
     _ = (Complex.I ^ (2 * k + 1) * (((2 : ℂ) ^ (2 * k + 1))⁻¹ * (2 : ℂ) ^ (2 * k + 1))
           * (-1 : ℂ) ^ k * K1 ^ (2 * k + 1) * checkPhase M 1 μ) • checkY M μ := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         ring
     -- `2^{-n} 2^n = 1`
@@ -200,7 +202,7 @@ theorem conversion_H1Plus_checkY_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : 
       = (K1 ^ (2 * k)) • checkY M μ := by
   calc adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k) (checkY M μ)
       = adPow (((1 / 2 : ℂ) * Complex.I) • (K1 • H1plus M)) (2 * k) (checkY M μ) := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
     -- 補題 1
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k) • adPow (K1 • H1plus M) (2 * k) (checkY M μ) :=
         adPow_smul_left _ _ _ _
@@ -219,7 +221,7 @@ theorem conversion_H1Plus_checkY_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : 
     -- ℂ の分配律・交換律
     _ = (Complex.I ^ (2 * k) * (((2 : ℂ) ^ (2 * k))⁻¹ * (2 : ℂ) ^ (2 * k))
           * (-1 : ℂ) ^ k * K1 ^ (2 * k)) • checkY M μ := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         ring
     -- `2^{-n} 2^n = 1`
@@ -241,7 +243,7 @@ theorem conversion_H1Plus_checkY_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : �
       = (-Complex.I * K1 ^ (2 * k + 1) * checkPhase M (-1) μ) • checkZ M μ := by
   calc adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k + 1) (checkY M μ)
       = adPow (((1 / 2 : ℂ) * Complex.I) • (K1 • H1plus M)) (2 * k + 1) (checkY M μ) := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
     -- 補題 1
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k + 1)
           • adPow (K1 • H1plus M) (2 * k + 1) (checkY M μ) :=
@@ -264,7 +266,7 @@ theorem conversion_H1Plus_checkY_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : �
     -- ℂ の分配律・交換律
     _ = (Complex.I ^ (2 * k + 1) * (((2 : ℂ) ^ (2 * k + 1))⁻¹ * (2 : ℂ) ^ (2 * k + 1))
           * (-1 : ℂ) ^ (k + 1) * K1 ^ (2 * k + 1) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         ring
     -- `2^{-n} 2^n = 1`
@@ -290,7 +292,7 @@ theorem conversion_H2_checkZ_even (K2star : ℂ) (μ : ℤ) (k : ℕ) :
     adPow ((Complex.I * K2star) • H2 M) (2 * k) (checkZ M μ)
       = ((2 * K2star) ^ (2 * k)) • checkZ M μ := by
   calc adPow ((Complex.I * K2star) • H2 M) (2 * k) (checkZ M μ)
-      = adPow (Complex.I • (K2star • H2 M)) (2 * k) (checkZ M μ) := by rw [smul_smul]
+      = adPow (Complex.I • (K2star • H2 M)) (2 * k) (checkZ M μ) := by rw [scalar_multiple_is_associative_tensorPow]
     -- 補題 1
     _ = Complex.I ^ (2 * k) • adPow (K2star • H2 M) (2 * k) (checkZ M μ) :=
         adPow_smul_left _ _ _ _
@@ -299,7 +301,7 @@ theorem conversion_H2_checkZ_even (K2star : ℂ) (μ : ℤ) (k : ℕ) :
         rw [nesting_H2_checkZ_even K2star μ k]
     -- 補題 2
     _ = ((-1 : ℂ) ^ k * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))) • checkZ M μ := by
-        rw [I_pow_even, smul_smul]
+        rw [I_pow_even, scalar_multiple_is_associative_tensorPow]
     -- `n/2 + n/2 = n`
     _ = ((-1 : ℂ) ^ (2 * k) * (2 * K2star) ^ (2 * k)) • checkZ M μ := by
         rw [← mul_assoc, ← pow_add, ← two_mul]
@@ -312,7 +314,7 @@ theorem conversion_H2_checkZ_odd (K2star : ℂ) (μ : ℤ) (k : ℕ) :
     adPow ((Complex.I * K2star) • H2 M) (2 * k + 1) (checkZ M μ)
       = (-Complex.I * (2 * K2star) ^ (2 * k + 1)) • checkY M μ := by
   calc adPow ((Complex.I * K2star) • H2 M) (2 * k + 1) (checkZ M μ)
-      = adPow (Complex.I • (K2star • H2 M)) (2 * k + 1) (checkZ M μ) := by rw [smul_smul]
+      = adPow (Complex.I • (K2star • H2 M)) (2 * k + 1) (checkZ M μ) := by rw [scalar_multiple_is_associative_tensorPow]
     -- 補題 1
     _ = Complex.I ^ (2 * k + 1) • adPow (K2star • H2 M) (2 * k + 1) (checkZ M μ) :=
         adPow_smul_left _ _ _ _
@@ -323,7 +325,7 @@ theorem conversion_H2_checkZ_odd (K2star : ℂ) (μ : ℤ) (k : ℕ) :
     -- 補題 2
     _ = (Complex.I * (-1 : ℂ) ^ k * ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1)))
           • checkY M μ := by
-        rw [I_pow_odd, smul_smul]
+        rw [I_pow_odd, scalar_multiple_is_associative_tensorPow]
     -- `(n-1)/2 + (n+1)/2 = n`
     _ = (Complex.I * (-1 : ℂ) ^ (2 * k + 1) * (2 * K2star) ^ (2 * k + 1)) • checkY M μ := by
         rw [← mul_assoc, mul_assoc Complex.I, ← pow_add, show k + (k + 1) = 2 * k + 1 by ring]
@@ -336,7 +338,7 @@ theorem conversion_H2_checkY_even (K2star : ℂ) (μ : ℤ) (k : ℕ) :
     adPow ((Complex.I * K2star) • H2 M) (2 * k) (checkY M μ)
       = ((2 * K2star) ^ (2 * k)) • checkY M μ := by
   calc adPow ((Complex.I * K2star) • H2 M) (2 * k) (checkY M μ)
-      = adPow (Complex.I • (K2star • H2 M)) (2 * k) (checkY M μ) := by rw [smul_smul]
+      = adPow (Complex.I • (K2star • H2 M)) (2 * k) (checkY M μ) := by rw [scalar_multiple_is_associative_tensorPow]
     -- 補題 1
     _ = Complex.I ^ (2 * k) • adPow (K2star • H2 M) (2 * k) (checkY M μ) :=
         adPow_smul_left _ _ _ _
@@ -345,7 +347,7 @@ theorem conversion_H2_checkY_even (K2star : ℂ) (μ : ℤ) (k : ℕ) :
         rw [nesting_H2_checkY_even K2star μ k]
     -- 補題 2
     _ = ((-1 : ℂ) ^ k * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))) • checkY M μ := by
-        rw [I_pow_even, smul_smul]
+        rw [I_pow_even, scalar_multiple_is_associative_tensorPow]
     -- `n/2 + n/2 = n`
     _ = ((-1 : ℂ) ^ (2 * k) * (2 * K2star) ^ (2 * k)) • checkY M μ := by
         rw [← mul_assoc, ← pow_add, ← two_mul]
@@ -358,7 +360,7 @@ theorem conversion_H2_checkY_odd (K2star : ℂ) (μ : ℤ) (k : ℕ) :
     adPow ((Complex.I * K2star) • H2 M) (2 * k + 1) (checkY M μ)
       = (Complex.I * (2 * K2star) ^ (2 * k + 1)) • checkZ M μ := by
   calc adPow ((Complex.I * K2star) • H2 M) (2 * k + 1) (checkY M μ)
-      = adPow (Complex.I • (K2star • H2 M)) (2 * k + 1) (checkY M μ) := by rw [smul_smul]
+      = adPow (Complex.I • (K2star • H2 M)) (2 * k + 1) (checkY M μ) := by rw [scalar_multiple_is_associative_tensorPow]
     -- 補題 1
     _ = Complex.I ^ (2 * k + 1) • adPow (K2star • H2 M) (2 * k + 1) (checkY M μ) :=
         adPow_smul_left _ _ _ _
@@ -369,7 +371,7 @@ theorem conversion_H2_checkY_odd (K2star : ℂ) (μ : ℤ) (k : ℕ) :
     -- 補題 2
     _ = (Complex.I * (-1 : ℂ) ^ k * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1)))
           • checkZ M μ := by
-        rw [I_pow_odd, smul_smul]
+        rw [I_pow_odd, scalar_multiple_is_associative_tensorPow]
     -- `(n-1)/2 + (n-1)/2 = n-1`
     _ = (Complex.I * (-1 : ℂ) ^ (2 * k) * (2 * K2star) ^ (2 * k + 1)) • checkZ M μ := by
         rw [← mul_assoc, mul_assoc Complex.I, ← pow_add, ← two_mul]

@@ -34,7 +34,7 @@
 | `matrix_exp_conjugation` (3)（`exp(X)^{-1} = exp(-X)`） | `matExpUnits_inv`（`V1plusHalfUnits` は `matExpUnits` の値） |
 | `V2_invertible`（`V_2^{-1} = (a^{-1})_ℂ exp(-Y)`） | `V2Units_inv_val` |
 | `V2_exponential_representation`、`V2_invertible` の `a`・`Y` | `V2_exponential_representation` の書き換えと `V2H2Form` の展開の 1 段 |
-| `scalar_multiple_factors_out_of_left_factor` を 2 回、`_right_factor`、`scalar_multiple_is_associative` | `smul_mul_matrix_tensorPow`・`mul_smul_matrix_tensorPow`・`smul_smul` |
+| `scalar_multiple_factors_out_of_left_factor` を 2 回、`_right_factor`、`scalar_multiple_is_associative` | `smul_mul_matrix_tensorPow`・`mul_smul_matrix_tensorPow`・`scalar_multiple_is_associative_tensorPow` |
 | `real_inclusion_preserves_product`（`a_ℂ(a^{-1})_ℂ = (aa^{-1})_ℂ`）、ℝ で `aa^{-1} = 1`、`1_ℂ` の略記、`scalar_multiple_by_one` | `real_inclusion_mul`・`mul_inv_cancel₀`（ℝ）・`Complex.ofReal_one`・`one_smul_tensorPow` |
 | `exp_X_Y_exp_-X` | `matExp_conj_eq_tsum` |
 | `extract_taylor_coefficient_of_check_Z_Y` (h1.z)(h1.y)(h2.z)(h2.y) | `extract_taylor_H1Plus_checkZ` ほか |
@@ -60,6 +60,7 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionVPlus
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 
 namespace Ising2D
@@ -241,7 +242,7 @@ theorem TConj_V2_checkZ {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
     _ = (a : ℂ) • (((a⁻¹ : ℝ) : ℂ) • ((matExp Y * checkZ M μ) * matExp (-Y))) := by
         rw [mul_smul_matrix_tensorPow]                     -- `scalar_multiple_factors_out_of_right_factor`
     _ = ((a : ℂ) * ((a⁻¹ : ℝ) : ℂ)) • ((matExp Y * checkZ M μ) * matExp (-Y)) :=
-        smul_smul _ _ _                                    -- `scalar_multiple_is_associative`（mathlib の `smul_smul`）
+        scalar_multiple_is_associative_tensorPow _ _ _     -- `scalar_multiple_is_associative`
     _ = ((a * a⁻¹ : ℝ) : ℂ) • ((matExp Y * checkZ M μ) * matExp (-Y)) := by
         rw [real_inclusion_mul]                            -- `real_inclusion_preserves_product`（`a → a`, `b → a^{-1}`）
     _ = ((1 : ℝ) : ℂ) • ((matExp Y * checkZ M μ) * matExp (-Y)) := by
@@ -284,7 +285,7 @@ theorem TConj_V2_checkY {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
     _ = (a : ℂ) • (((a⁻¹ : ℝ) : ℂ) • ((matExp Y * checkY M μ) * matExp (-Y))) := by
         rw [mul_smul_matrix_tensorPow]                     -- `scalar_multiple_factors_out_of_right_factor`
     _ = ((a : ℂ) * ((a⁻¹ : ℝ) : ℂ)) • ((matExp Y * checkY M μ) * matExp (-Y)) :=
-        smul_smul _ _ _                                    -- `scalar_multiple_is_associative`（mathlib の `smul_smul`）
+        scalar_multiple_is_associative_tensorPow _ _ _     -- `scalar_multiple_is_associative`
     _ = ((a * a⁻¹ : ℝ) : ℂ) • ((matExp Y * checkY M μ) * matExp (-Y)) := by
         rw [real_inclusion_mul]                            -- `real_inclusion_preserves_product`（`a → a`, `b → a^{-1}`）
     _ = ((1 : ℝ) : ℂ) • ((matExp Y * checkY M μ) * matExp (-Y)) := by

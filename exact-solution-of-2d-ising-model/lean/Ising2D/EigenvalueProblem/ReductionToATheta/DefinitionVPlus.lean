@@ -53,6 +53,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimTensorPowExpOfNegativeIsLeftInverse
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -93,8 +94,8 @@ theorem isUnit_VPlus {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) :
 人手の二つの鎖 `V_2h = I`・`hV_2 = I`（`h := (a^{-1})_ℂ exp(-Y)`）を `V2_mul_V2Inv`・`V2Inv_mul_V2` が 1 行ずつ受け持ち、
 単元 `V2Units` はこの `h` を逆元に持つ（人手の「`def_invertible_elements_of_R` の可逆の定義（`g → V_2`, `h → h`）」）。
 人手の 2〜4 行目（`V2_exponential_representation`、`a`・`Y` の置き方）は、Lean では `V2_exponential_representation` の書き換えと
-`V2H2Form` の定義の展開（`rfl`）の 1 段である。`scalar_multiple_is_associative` は Lean の具体版が無く mathlib の `smul_smul` で受ける
-（`VPlus_mul_W` と同じ）。 -/
+`V2H2Form` の定義の展開（`rfl`）の 1 段である。`scalar_multiple_is_associative` は `TensorPow M` の具体版
+`scalar_multiple_is_associative_tensorPow` で受ける。 -/
 
 /-- 人手 `V2_invertible` の `a ∈ ℝ_{>0}`（`def_indexed_hyperbolic_abbreviations` の `s_2 = sinh 2K_2`、
 `def_second_transfer_matrix_prefactor`）。Lean の `a` は `Real.rpow` なので `Real.rpow_pos_of_pos` で作る。
@@ -121,7 +122,7 @@ theorem V2_mul_V2Inv {K2 : ℝ} (hK2 : 0 < K2) :
     _ = (a : ℂ) • (((a⁻¹ : ℝ) : ℂ) • (matExp Y * matExp (-Y))) := by
         rw [mul_smul_matrix_tensorPow]                     -- `scalar_multiple_factors_out_of_right_factor`
     _ = ((a : ℂ) * ((a⁻¹ : ℝ) : ℂ)) • (matExp Y * matExp (-Y)) :=
-        smul_smul _ _ _                                    -- `scalar_multiple_is_associative`（mathlib の `smul_smul`）
+        scalar_multiple_is_associative_tensorPow _ _ _     -- `scalar_multiple_is_associative`
     _ = ((a * a⁻¹ : ℝ) : ℂ) • (matExp Y * matExp (-Y)) := by
         rw [real_inclusion_mul]                            -- `real_inclusion_preserves_product`（`a → a`, `b → a^{-1}`）
     _ = ((1 : ℝ) : ℂ) • (matExp Y * matExp (-Y)) := by
@@ -150,7 +151,7 @@ theorem V2Inv_mul_V2 {K2 : ℝ} (hK2 : 0 < K2) :
     _ = ((a⁻¹ : ℝ) : ℂ) • ((a : ℂ) • (matExp (-Y) * matExp Y)) := by
         rw [mul_smul_matrix_tensorPow]                     -- `scalar_multiple_factors_out_of_right_factor`
     _ = (((a⁻¹ : ℝ) : ℂ) * (a : ℂ)) • (matExp (-Y) * matExp Y) :=
-        smul_smul _ _ _                                    -- `scalar_multiple_is_associative`（mathlib の `smul_smul`）
+        scalar_multiple_is_associative_tensorPow _ _ _     -- `scalar_multiple_is_associative`
     _ = ((a⁻¹ * a : ℝ) : ℂ) • (matExp (-Y) * matExp Y) := by
         rw [real_inclusion_mul]                            -- `real_inclusion_preserves_product`（`a → a^{-1}`, `b → a`）
     _ = ((1 : ℝ) : ℂ) • (matExp (-Y) * matExp Y) := by
