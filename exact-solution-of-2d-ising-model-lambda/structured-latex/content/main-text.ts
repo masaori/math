@@ -105297,8 +105297,12 @@ D^{a,b}_L(x)
                     ref("claim_root_of_unity_inverse_is_real_closed_conjugate"),
                     " を指数 ", math(String.raw`2L`), " で二つのモードへ適用すると",
                   ]),
-                  displayMath(String.raw`\alpha^2+\beta^2=1,\quad\varpi^{-1}=\alpha-\beta\omega,\qquad
-\gamma^2+\delta^2=1,\quad\varsigma^{-1}=\gamma-\delta\omega.`),
+                  displayMath(String.raw`\begin{aligned}
+\alpha^2+\beta^2&=1&&\bigl(\because\ \blkref{claim_root_of_unity_inverse_is_real_closed_conjugate}\bigr)\\
+\varpi^{-1}&=\alpha-\beta\omega&&\bigl(\because\ \blkref{claim_root_of_unity_inverse_is_real_closed_conjugate}\bigr)\\
+\gamma^2+\delta^2&=1&&\bigl(\because\ \blkref{claim_root_of_unity_inverse_is_real_closed_conjugate}\bigr)\\
+\varsigma^{-1}&=\gamma-\delta\omega&&\bigl(\because\ \blkref{claim_root_of_unity_inverse_is_real_closed_conjugate}\bigr)
+\end{aligned}`),
                   paragraph([
                     ref("claim_real_closed_sum_of_two_squares_is_square"), " により、",
                     math(String.raw`(1-\alpha)^2+\beta^2=c_\varpi\cdot c_\varpi`), "、",
