@@ -55,7 +55,7 @@ for (K1, K2s) in params:
     eq(c1, RB(2 * K1).cosh(), "本文の exp から作った cosh と Arb の cosh")
     kappa = 2 * K1 - 2 * K2s           # QQ（def_kappa）
     A = s1 * s2s                       # def_critical_sinh_product_A
-    check(f"A > 0 ({K1},{K2s})", A > 0)
+    check(f"A > 0 ({K1},{K2s})", A > 0)  # 入力の健全性の確認（本文の行ではない。本文は A > 0 を述べず、使わない）
     for r in rs:
         tag = f"(K1,K2*)=({K1},{K2s}), θ={r}π"
         th = RB(pi) * r

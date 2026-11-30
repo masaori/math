@@ -2606,7 +2606,6 @@ targets=(
   # --- 020 章（臨界点での比熱の対数発散。CriticalPoint/CriticalPointAndLogDivergence/ ほか）---
   Ising2D.kappaP
   Ising2D.AP
-  Ising2D.AP_pos
   Ising2D.one_sub_cos_eq
   Ising2D.gamma1R_eq_cosh_kappa_add
   Ising2D.Sparam

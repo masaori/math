@@ -16,6 +16,7 @@ Step 4〜7 の途中の定数（`|R| ≤ 1.621`・`T ≤ 3.615`・Step 6 の `2.
 `second_derivative_log_divergence_pos` の証明の中の段で、mathlib の指数関数の級数の評価から受ける。
 -/
 import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.ClaimGammaDerivativesInKappa
+import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.DefinitionKappaAndCritical
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSineIntegralTwoSided
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.Complex.ExponentialBounds
@@ -847,10 +848,11 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
     _ ≤ 1.08 := by norm_num
     _ ≤ 6/5 := by norm_num
 
-/-- 人手 `gamma_kappa_identity` の偶関数性の鎖（`−κ/2 = −(κ/2)`、`sinh_is_odd`（`x → κ/2`）、`(−a)² = a²`）を `Sfun` について書いたもの。 -/
+/-- 人手 `gamma_kappa_identity` の偶関数性（`Sparam_even`）を、等方な場合（`A = 1`）の `Sfun` に当てたもの。 -/
 theorem Sfun_neg (θ κ : ℝ) : Sfun θ (-κ) = Sfun θ κ := by
-  simp only [Sfun]
-  rw [show -κ / 2 = -(κ / 2) by ring, sinh_is_odd (κ / 2), neg_sq]
+  have h := Sparam_even κ 1 θ  -- gamma_kappa_identity の偶関数性（`A → 1`）
+  simp only [one_mul] at h
+  simpa only [Sfun] using h
 
 /-- 人手 `gamma_kappa_identity` の「`γ(θ)` は `κ` について偶関数」を、`gamma_derivatives_in_kappa` の
 `γ(θ,κ) = 2 arcsinh √S`（`gammaK`）について書いたもの。 -/

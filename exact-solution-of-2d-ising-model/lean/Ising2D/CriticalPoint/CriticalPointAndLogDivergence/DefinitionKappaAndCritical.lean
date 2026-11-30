@@ -23,7 +23,7 @@
 （`sinh 2K^* = 1/sinh 2K`）から得る（`sinh_two_mul_sinh_two_Kstar`）。人手の
 `isotropic_kappa_equals_kappa_of_K` の準備 `K_2^* = K^*` は `isoParam_K2star` に当たる。
 -/
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGamma1LowerBound
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
@@ -38,10 +38,6 @@ noncomputable def kappaP (P : IsingParam) : ℝ := 2 * P.K1 - 2 * P.K2star
 /-- 原文 `def_critical_sinh_product_A` の `A := s_1 s_2^* = sinh 2K_1 sinh 2K_2^*`。 -/
 noncomputable def AP (P : IsingParam) : ℝ :=
   Real.sinh (2 * P.K1) * Real.sinh (2 * P.K2star)
-
-/-- 原文 `def_critical_sinh_product_A`: `A > 0`。 -/
-theorem AP_pos (P : IsingParam) : 0 < AP P :=
-  real_product_of_positives_is_positive _ _ P.s1_pos P.s2star_pos  -- `real_product_of_positives_is_positive`（`a → s_1, b → s_2^*`）
 
 /-- `1 - cos θ = 2 sin²(θ/2)`（原文の倍角公式の使用箇所）。 -/
 theorem one_sub_cos_eq (θ : ℝ) : 1 - Real.cos θ = 2 * Real.sin (θ / 2) ^ 2 := by
@@ -67,12 +63,6 @@ theorem gamma1R_eq_cosh_kappa_add (P : IsingParam) (θ : ℝ) :
 noncomputable def Sparam (P : IsingParam) (θ : ℝ) : ℝ :=
   Real.sinh (kappaP P / 2) ^ 2 + AP P * Real.sin (θ / 2) ^ 2
 
-theorem Sparam_nonneg (P : IsingParam) (θ : ℝ) : 0 ≤ Sparam P θ := by
-  have := (AP_pos P).le
-  have : 0 ≤ AP P * Real.sin (θ / 2) ^ 2 := by positivity
-  simp only [Sparam]
-  nlinarith [sq_nonneg (Real.sinh (kappaP P / 2))]
-
 /-- **人手証明 `gamma_kappa_identity` の第 2 式**:
 `sinh²(γ(θ)/2) = sinh²(κ/2) + A sin²(θ/2)`。 -/
 theorem sinh_half_gammaFn_sq (P : IsingParam) (θ : ℝ) :
@@ -86,6 +76,11 @@ theorem sinh_half_gammaFn_sq (P : IsingParam) (θ : ℝ) :
   simp only [Sparam]
   linear_combination (-1/2 : ℝ) * h1 + (1/2 : ℝ) * h2 + (1/2 : ℝ) * h3 + (1/2 : ℝ) * h4
 
+/-- 人手 `gamma_kappa_identity` の Step 3 の準備 `S ≥ 0` の鎖: `S = sinh²(γ(θ)/2)`（Step 2）`= (sinh(γ(θ)/2))² ≥ 0`（実数の 2 乗は非負）。 -/
+theorem Sparam_nonneg (P : IsingParam) (θ : ℝ) : 0 ≤ Sparam P θ :=
+  calc (0 : ℝ) ≤ Real.sinh (gammaFn P θ / 2) ^ 2 := sq_nonneg _  -- 実数の 2 乗は非負
+    _ = Sparam P θ := sinh_half_gammaFn_sq P θ                   -- Step 2
+
 /-- **人手証明 `gamma_kappa_identity` の第 3 式**:
 `γ(θ) = 2 arcsinh(√(sinh²(κ/2) + A sin²(θ/2)))`。 -/
 theorem gammaFn_eq_two_arsinh (P : IsingParam) (θ : ℝ) :
@@ -94,8 +89,11 @@ theorem gammaFn_eq_two_arsinh (P : IsingParam) (θ : ℝ) :
   have hhalf : 0 ≤ gammaFn P θ / 2 := by linarith
   have hsnn : 0 ≤ Real.sinh (gammaFn P θ / 2) := Real.sinh_nonneg_iff.2 hhalf
   have hsq := sinh_half_gammaFn_sq P θ
-  have hval : Real.sinh (gammaFn P θ / 2) = Real.sqrt (Sparam P θ) := by
-    rw [← hsq, Real.sqrt_sq hsnn]
+  -- `sqrt_nonnegative_existence_uniqueness` の一意性: `√S`（`S ≥ 0` は `Sparam_nonneg`）も `sinh(γ(θ)/2) ≥ 0` も、
+  -- 0 以上で 2 乗が `S` の実数である。一意性は具体版の宣言が無いので mathlib の `pow_left_inj₀` で読む。
+  have hs := real_sqrt_nonneg_and_sq (Sparam P θ) (Sparam_nonneg P θ)
+  have hval : Real.sinh (gammaFn P θ / 2) = Real.sqrt (Sparam P θ) :=
+    (pow_left_inj₀ hsnn hs.1 two_ne_zero).mp (hsq.trans hs.2.symm)
   have := (sinh_eq_iff_eq_arsinh (gammaFn P θ / 2) (Real.sqrt (Sparam P θ))).1 hval
   linarith [this]
 

@@ -395,7 +395,7 @@ s_1c_2>0\ \land\ c_1>0\ \land\ (s_1c_2)^2=c_1^2
     origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 4 },
     title: { tex: String.raw`A := \sinh 2K_1\sinh 2K_2^*` },
     labels: ["def_critical_sinh_product_A"],
-    lean: ["Ising2D.AP", "Ising2D.AP_pos"],
+    lean: ["Ising2D.AP"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -413,25 +413,13 @@ A &= s_1 s_2^*
   &= \sinh 2K_1\,\sinh 2K_2^*
 &&(\because\ \text{def\_transfer\_matrix\_symbols の } s_1 = \sinh 2K_1,\ s_2^* = \sinh 2K_2^*)
 \end{aligned}`),
-      paragraph([
-        "さらに ",
-        math(String.raw`A \in \mathbb{R}_{>0}`),
-        " である。",
-        ref("def_transfer_matrix_symbols"),
-        " の ",
-        math(String.raw`K_1, K_2^* > 0`),
-        " と ",
-        ref("cosh_sinh_basic_properties"),
-        " (3) から ",
-        math(String.raw`s_1 > 0`),
-        " かつ ",
-        math(String.raw`s_2^* > 0`),
-        " であり、",
-        ref("real_product_of_positives_is_positive"),
-        " による。",
-      ]),
     ],
-    conversion: { status: "added" },
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-30: 主張「A ∈ ℝ_{>0}」の段落を消した。本文のどのブロックも A > 0 を引かず（gamma_kappa_identity の Step 3 は S ≥ 0 を Step 2 から導く）、定義のブロックが主張を持つことは 1 ブロック 1 主張に反するため。",
+      ],
+    },
   },
   {
     id: "critical_003_claim_gamma_kappa_identity",
