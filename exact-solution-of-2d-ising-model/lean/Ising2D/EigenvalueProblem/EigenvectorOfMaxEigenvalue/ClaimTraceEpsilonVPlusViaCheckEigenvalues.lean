@@ -66,6 +66,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpOfFiniteSum
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -147,7 +148,7 @@ theorem checkLambda_le_lamMax (T : Finset (Fin M)) : checkLambda D.C D.gam T ≤
 （`def_sum_over_binary_words_of_complex_numbers`）は具体版 `binaryWordComplexSum r` で、4 行目の直後の 1 段は複素数の和を
 `NecSuf.binWordSum r` から `binaryWordComplexSum r` へ付け替える運ぶ段（人手の行は無い。`ClaimTraceCheckVprime.lean` の
 `trace_Vprime_step1` と同じ作り））。`mat_mult_associative` の行は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` で、
-`scalar_multiple_is_associative` の行は、Lean の具体版が無いので mathlib の `smul_smul` で受ける。 -/
+`scalar_multiple_is_associative` の行は `Mat(2^M, ℂ)` の場合の具体版 `scalar_multiple_is_associative_tensorPow` である。 -/
 theorem trace_epsilon_mul_V_step1 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusData (r + 1) F) :
     (epsilon (r + 1) * D.V).trace
       = binaryWordComplexSum r (fun ε =>
@@ -181,7 +182,7 @@ theorem trace_epsilon_mul_V_step1 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusD
     _ = binaryWordComplexSum r (fun ε =>
           ((((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) * F.eta (CheckFermi.finsetOfWord ε))
             • F.Qproj (CheckFermi.finsetOfWord ε)).trace) := by
-        congr 1; funext ε; rw [smul_smul]               -- `scalar_multiple_is_associative`
+        congr 1; funext ε; rw [scalar_multiple_is_associative_tensorPow] -- `scalar_multiple_is_associative`
                                                         -- （`a → (Λ̌_ε)_ℂ`、`b → η_ε`、`A → Q̌_ε`）を各項へ同時に
     _ = binaryWordComplexSum r (fun ε =>
           (((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) * F.eta (CheckFermi.finsetOfWord ε))
@@ -576,7 +577,7 @@ variable {F : CheckFermi M} (D : VPlusData M F)
 /-- **人手 `trace_of_epsilon_V_plus_via_check_eigenvalues` (1)**:
 `tr(εV^{(+)}) = η_{(1,…,1)}ϰ_ℂ`（`M` を一般に取る形）。`M = r + 1` は Step 5 の鎖 `trace_epsilon_mul_V_step5` である。
 人手の範囲外の `M = 0`（和が `T = ∅` の 1 項だけ）は、`tr(εV^{(+)}) = Σ_T η_TΛ̌_T`（部分集合の上の `Finset.sum`）を
-mathlib の `Finset.mul_sum`・`Matrix.trace_sum`・`Matrix.trace_smul` で作り、mathlib の `simp` で閉じる（人手の行は無い）。 -/
+mathlib の `Finset.mul_sum`・`Matrix.trace_sum`・`Matrix.mul_smul`・`smul_smul`・`Matrix.trace_smul` で作り、mathlib の `simp` で閉じる（人手の行は無い）。 -/
 theorem trace_epsilon_mul_V :
     (epsilon M * D.V).trace = F.eta Finset.univ * ((D.traceFactor : ℝ) : ℂ) := by
   match M, F, D with

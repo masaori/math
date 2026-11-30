@@ -23,7 +23,7 @@
 トレースの巡回性は `Mat(2^M, ℂ)` の場合の `tensorPow_trace_cyclic`（`trace_basic_properties` (2)）である。
 準備 (P1)・(P2) の根拠は、`scalar_multiple_distributes_over_matrix_sum` が `smul_add_tensorPow`（`TensorPow M` での具体版）、
 `commuting_with_scalar_multiple` が `mul_smul_comm_of_commute_tensorPow`（`TensorPow M` での具体版）、
-`scalar_multiple_is_associative` は Lean の具体版が無いので既存の慣行どおり mathlib の `smul_smul`、
+`scalar_multiple_is_associative` が `scalar_multiple_is_associative_tensorPow`（`TensorPow M` での具体版）、
 `mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow`、ℂ の積の可換律（`complex_numbers_form_a_field`）は `mul_comm` である。
 準備 (P3)・(P4) の根拠は、冪の定義 `A^0 := I`・`A^{n+1} := A^nA`（`def_matrix_power`）が `TensorPow M` での一致の補題
 `tensorPow_pow_zero_and_succ`（`DefinitionMatrixOperationsOverMultiIndices.lean`）、`def_power_of_complex_number` がその具体版 `complex_pow_zero_and_succ`（`DefinitionPowerOfComplexNumber.lean`）、`epsilon_G_is_involution` の `X^2 := XX` が `pow_two`、`identity_matrix_is_left_unit_of_mat_mult` が
@@ -58,6 +58,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.EigenvalueProblem.ReductionToATheta.SeriesSumUnderReindexToFin
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
@@ -118,7 +119,7 @@ theorem I_mul_smul_H1plus (hM : 2 ≤ M) (κ : ℂ) :
       = (κ * Complex.I) • H1plus M := by
         rw [mul_comm Complex.I κ]                         -- `complex_numbers_form_a_field` の積の可換律
     _ = κ • (Complex.I • H1plus M) := by
-        rw [smul_smul]                                    -- `scalar_multiple_is_associative`
+        rw [scalar_multiple_is_associative_tensorPow]     -- `scalar_multiple_is_associative`
     _ = κ • (openChainD0 M + epsilon M * boundaryG M (by omega)) := by
         rw [H1_plus_in_sigma_z_form hM]                   -- `H1_plus_in_sigma_z_form`
     _ = κ • openChainD0 M + κ • (epsilon M * boundaryG M (by omega)) :=
@@ -222,7 +223,8 @@ theorem smul_pow_tensorPow (κ : ℂ) (X : TensorPow M) (n : ℕ) : (κ • X) ^
           smul_mul_matrix_tensorPow _ _ _                     -- `scalar_multiple_factors_out_of_left_factor`
       _ = κ ^ n • (κ • (X ^ n * X)) := by
           rw [mul_smul_matrix_tensorPow]                      -- `scalar_multiple_factors_out_of_right_factor`
-      _ = (κ ^ n * κ) • (X ^ n * X) := smul_smul _ _ _        -- `scalar_multiple_is_associative`（具体版が無いので mathlib の `smul_smul`）
+      _ = (κ ^ n * κ) • (X ^ n * X) :=
+          scalar_multiple_is_associative_tensorPow _ _ _      -- `scalar_multiple_is_associative`
       _ = κ ^ (n + 1) • X ^ (n + 1) := by                     -- `def_power_of_complex_number` と冪の定義
           rw [← (complex_pow_zero_and_succ κ).2 n, ← (tensorPow_pow_zero_and_succ X).2 n]
 

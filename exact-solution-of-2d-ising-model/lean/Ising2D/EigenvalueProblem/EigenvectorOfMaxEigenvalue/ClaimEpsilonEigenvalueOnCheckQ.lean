@@ -50,6 +50,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Defin
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteProductsOfCommutingMatricesFromNecSuf
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -158,7 +159,8 @@ theorem generator_eq_eta_mul_eta_smul {q : Conf M → ℂ} {η : ℂ} (hεq : ep
     _ = η • (epsilon M *ᵥ q) := Matrix.mulVec_smul _ _ _
                                                         -- `scalar_multiple_factors_out_of_right_factor`
     _ = η • (η • q) := by rw [hεq]                      -- `εq = ηq` の置き方
-    _ = (η * η) • q := smul_smul _ _ _                  -- `scalar_multiple_is_associative`
+    _ = (η * η) • q := scalar_multiple_is_associative_confVec _ _ _
+                                                        -- `scalar_multiple_is_associative`
 
 /-- **原文 (1)** の `(ηη − 1)q = O` の 4 行の鎖。 -/
 theorem eta_mul_eta_sub_one_smul_generator {q : Conf M → ℂ} {η : ℂ} (hq2 : q = (η * η) • q) :
@@ -223,9 +225,11 @@ theorem epsilon_mul_Qproj_mulVec {T : Finset (Fin M)} {q : Conf M → ℂ} {η :
     _ = c • (epsilon M *ᵥ q) := Matrix.mulVec_smul _ _ _
                                                         -- `scalar_multiple_factors_out_of_right_factor`
     _ = c • (η • q) := by rw [hεq]                      -- `εq = ηq` の置き方
-    _ = (c * η) • q := smul_smul _ _ _                  -- `scalar_multiple_is_associative`
+    _ = (c * η) • q := scalar_multiple_is_associative_confVec _ _ _
+                                                        -- `scalar_multiple_is_associative`
     _ = (η * c) • q := by rw [mul_comm c η]             -- `complex_numbers_form_a_field` の積の可換律
-    _ = η • (c • q) := (smul_smul _ _ _).symm           -- `scalar_multiple_is_associative`
+    _ = η • (c • q) := (scalar_multiple_is_associative_confVec _ _ _).symm
+                                                        -- `scalar_multiple_is_associative`
     _ = η • (F.Qproj T *ᵥ x) := by rw [hc]              -- `Q̌_ε x = cq` の置き方
     _ = (η • F.Qproj T) *ᵥ x := (smul_mulVec_tensorPow _ _ _).symm
                                                         -- `scalar_multiple_factors_out_of_left_factor`（右の因子が数ベクトル）
@@ -390,7 +394,7 @@ theorem epsilon_mulVec_cre_mulVec_generator {μ : Fin M} {q : Conf M → ℂ} {�
                                                         -- `scalar_multiple_factors_out_of_right_factor`
     _ = (-1 : ℂ) • (η • (F.cre μ *ᵥ q)) := (neg_one_smul ℂ _).symm
                                                         -- `negation_is_scalar_multiple_by_minus_one`
-    _ = ((-1 : ℂ) * η) • (F.cre μ *ᵥ q) := smul_smul _ _ _
+    _ = ((-1 : ℂ) * η) • (F.cre μ *ᵥ q) := scalar_multiple_is_associative_confVec _ _ _
                                                         -- `scalar_multiple_is_associative`
     _ = (-η) • (F.cre μ *ᵥ q) := by rw [neg_one_mul]    -- `multiply_by_minus_one`
 
@@ -904,7 +908,8 @@ theorem finProdLeft_mul_Qproj (T : Finset (Fin M)) :
         _ = (-1 : ℂ) • ((-1 : ℂ) ^ (finsetOfWord (fun j : Fin (r + 1) => e (Fin.castSucc j))).card
               • F.Qproj T) := by rw [ih]                -- 帰納法の仮定
         _ = ((-1 : ℂ) * (-1 : ℂ) ^ (finsetOfWord (fun j : Fin (r + 1) => e (Fin.castSucc j))).card)
-              • F.Qproj T := smul_smul _ _ _            -- `scalar_multiple_is_associative`（具体版が無く mathlib の `smul_smul`）
+              • F.Qproj T := scalar_multiple_is_associative_tensorPow _ _ _
+                                                        -- `scalar_multiple_is_associative`
         _ = ((-1 : ℂ) ^ (finsetOfWord (fun j : Fin (r + 1) => e (Fin.castSucc j))).card * (-1 : ℂ))
               • F.Qproj T := by rw [mul_comm (-1 : ℂ)]  -- `complex_numbers_form_a_field` の積の可換律
         _ = (-1 : ℂ) ^ ((finsetOfWord (fun j : Fin (r + 1) => e (Fin.castSucc j))).card + 1)
@@ -992,8 +997,9 @@ theorem epsilon_mul_Qproj_eq_smul_parityProd_mul (T : Finset (Fin M)) :
     _ = (F.eta Finset.univ * (-1 : ℂ) ^ M * (-1 : ℂ) ^ T.card) • F.Qproj T := by
         rw [← pow_add, Nat.sub_add_cancel hle]          -- 非負の指数の指数法則 `z^a z^b = z^{a+b}`
                                                         -- （`def_power_of_complex_number` から `b` の帰納法。mathlib の `pow_add`）
-    _ = (F.eta Finset.univ * (-1 : ℂ) ^ M) • ((-1 : ℂ) ^ T.card • F.Qproj T) := (smul_smul _ _ _).symm
-                                                        -- `c` の置き方と `scalar_multiple_is_associative`（具体版が無く mathlib の `smul_smul`）
+    _ = (F.eta Finset.univ * (-1 : ℂ) ^ M) • ((-1 : ℂ) ^ T.card • F.Qproj T) :=
+        (scalar_multiple_is_associative_tensorPow _ _ _).symm
+                                                        -- `c` の置き方と `scalar_multiple_is_associative`
     _ = (F.eta Finset.univ * (-1 : ℂ) ^ M) • (F.parityProd * F.Qproj T) := by
         rw [F.parityProd_mul_Qproj T]                   -- 上の `PQ̌_ε = P_{M_col}Q̌_ε = (−1)^{|ε|}Q̌_ε`
 

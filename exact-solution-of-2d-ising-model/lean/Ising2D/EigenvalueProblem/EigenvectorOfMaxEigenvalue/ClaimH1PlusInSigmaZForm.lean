@@ -32,6 +32,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixDifference
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSitePauliPrefixProductKroneckerForm
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -320,7 +321,7 @@ theorem I_smul_Y_mul_Z_next_of_not_last (m : Fin M) (hm : (m : ℕ) + 1 ≠ M) :
     _ = (Complex.I * (-Complex.I)) • siteProd M (fun i =>
           if i = m then pauliZ
           else if i = nextSite m then pauliZ else 1) :=
-      smul_smul _ _ _                                   -- `scalar_multiple_is_associative`（Lean の具体版は無く、mathlib の `smul_smul` を 1 回）
+      scalar_multiple_is_associative_tensorPow _ _ _    -- `scalar_multiple_is_associative`
     _ = (1 : ℂ) • siteProd M (fun i =>
           if i = m then pauliZ
           else if i = nextSite m then pauliZ else 1) := by
@@ -380,7 +381,7 @@ theorem neg_I_smul_Y_lastSite_mul_Z_firstSite (hM : 2 ≤ M) :
         = (-1 : ℂ) • (Complex.I • (Y (lastSite M hM0) * Z (firstSite M hM0))) :=
       neg_eq_neg_one_smul_tensorPow _                   -- `negation_is_scalar_multiple_by_minus_one`
     _ = ((-1 : ℂ) * Complex.I) • (Y (lastSite M hM0) * Z (firstSite M hM0)) :=
-      smul_smul _ _ _                                   -- `scalar_multiple_is_associative`（Lean の具体版は無く、mathlib の `smul_smul` を 1 回）
+      scalar_multiple_is_associative_tensorPow _ _ _    -- `scalar_multiple_is_associative`
     _ = (-Complex.I) • (Y (lastSite M hM0) * Z (firstSite M hM0)) := by
       rw [neg_one_mul]                                  -- `multiply_by_minus_one`（Lean の具体版は無く、mathlib の `neg_one_mul` を 1 回）
     _ = (-Complex.I) • (siteProd M (jwFamily (lastSite M hM0) pauliY) * Z (firstSite M hM0)) := by
