@@ -16,7 +16,8 @@
 `Ising2D.epsilon_commutes_with_W`（`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonCommutesWithW.lean`）として形式化された。
 
 必要十分版は `Ising2D/NecSuf/PermSector.lean`（同じラベル）の
-`Ising2D.NecSuf.rayleighSup_eq_sectorRayleighSup_pos`。本ファイルの主定理はその**系**である。
+`Ising2D.NecSuf.rayleighSup_eq_sectorRayleighSup_pos`。本ファイルはそれを import せず、ノートの Step 1 を
+`sector_decomposition_of_rayleigh_sup` (3) と `c_minus_le_c_plus` から直接示す。
 
 ## 人手証明との対応
 
@@ -64,11 +65,10 @@ theorem c_equals_c_plus {W : Matrix (Conf M) (Conf M) ℝ}
     (hpsd : ∀ x : Conf M → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (hpos : ∀ k l, 0 < W k l)
     (hcomm : epsilonR M * W = W * epsilonR M) :
     rayleighSup W = sectorRayleighSup W (epsilonR M) 1 := by
-  have h : epsilonR M = NecSuf.permMat (flipConf (M := M)) :=
-    Matrix.ext fun l k => by rw [epsilonR_apply, NecSuf.permMat_apply]
-  rw [h] at hcomm ⊢
-  exact NecSuf.rayleighSup_eq_sectorRayleighSup_pos hpsd (fun k l => (hpos k l).le)
-    flipConf_involutive hcomm
+  calc rayleighSup W
+      = max (sectorRayleighSup W (epsilonR M) 1) (sectorRayleighSup W (epsilonR M) (-1)) :=
+        sector_decomposition_of_rayleigh_sup hpsd epsilonR_isSymm epsilonR_mul_self hcomm
+    _ = sectorRayleighSup W (epsilonR M) 1 := max_eq_left (c_minus_le_c_plus hpsd hpos)
 
 /-- 章 011 の対称化転送行列 `W = V_1^{1/2} V_2 V_1^{1/2}` への特殊化。 -/
 theorem c_equals_c_plus_symTransfer {d : Conf M → ℝ} {V2 : Matrix (Conf M) (Conf M) ℝ}

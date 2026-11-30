@@ -13,10 +13,10 @@
 `Ising2D/ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonIsRealSymmetric.lean` へ移した。本ファイルに残したのは
 「`π` は不動点をもたない」と奇セクターの単位ベクトル `x_0` など、`(−)` セクターにだけ効く部分である。
 
-必要十分版は `Ising2D/NecSuf/PermSector.lean`（同じラベル）。
-(1) の成分の `0/1` と行の和は、実行列 `epsilonR` の成分表示 `epsilonR_apply` から直接示す。`𝓡_± ≠ ∅` は
-必要十分版 `Ising2D.NecSuf.sectorSet_*_nonempty` の**系として**導いてある（`epsilonR` が `NecSuf.permMat flipConf` と
-成分ごとに等しいことを証明の中で示して渡す）。
+必要十分版は `Ising2D/NecSuf/PermSector.lean`（同じラベル）。本ファイルはそれを import しない。
+(1) の成分の `0/1` と行の和は、実行列 `epsilonR` の成分表示 `epsilonR_apply` から直接示す。
+`𝓡_- ≠ ∅` は (4) の `x_0`（`oddUnit`）から、`𝓡_+ ≠ ∅` はノート `c_minus_le_c_plus` Step 1 の
+`v := e_1 + e_{π(1)}` を正規化した `y_0 := v/‖v‖` から、`epsilonR` の上で直接示す。
 
 ## 人手証明との対応
 
@@ -27,6 +27,8 @@
 | (2) `π∘π = id`、`π(k) ≠ k` | `flipConf_involutive` / `flipConf_ne_self` |
 | (3) `(εx)_k = x_{π(k)}` | `epsilonR_mulVec_apply` |
 | (4) `x_0 = (1/√2)(e_1 - e_{π(1)}) ∈ 𝓕^{(-)}∩ℝ^{2^M}`、`‖x_0‖ = 1` | `oddUnit` / `epsilonR_mulVec_oddUnit` / `vecNormSq_oddUnit` |
+| `c_minus_le_c_plus` Step 1 の `𝓡_- ≠ ∅`（(4) の `x_0`） | `sectorSet_neg_nonempty_epsilonR` |
+| `c_minus_le_c_plus` Step 1 の `𝓡_+ ≠ ∅`（`v := e_1 + e_{π(1)}`、`v ≠ 0`、`εv = v`、`y_0 := v/‖v‖`） | `evenVec` / `epsilonR_mulVec_evenVec` / `evenVec_ne_zero` / `sectorSet_pos_nonempty_epsilonR` |
 
 ## 実行列としての `ε`（`epsilonR`）を別に置く理由
 
@@ -38,7 +40,6 @@
 **両者の成分が一致すること**（`epsilon_eq_ofReal_epsilonR`）を証明して橋渡しする。
 `ε` の成分が `0` と `1` しかない（人手証明 (1)）ので、この橋渡しは値の落ちない同一視である。
 -/
-import Ising2D.NecSuf.PermSector
 import Ising2D.RoutesNotAdopted.MinusSector.ClaimRayleighSupSectorDecomposition
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonIsRealSymmetric
 
@@ -118,22 +119,49 @@ theorem vecNormSq_oddUnit (hM : 0 < M) : vecNormSq (oddUnit M) = 1 := by
   rw [inv_pow, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
   norm_num
 
-/-- **人手証明 (4)**: `𝓕^{(-)} ∩ ℝ^{2^M}` は単位ベクトルを含む。
-したがって人手証明 `c_minus_le_c_plus` Step 1 の `𝓡_- ≠ ∅` が言える。 -/
+/-- **人手証明 (4)**: `𝓕^{(-)} ∩ ℝ^{2^M}` は単位ベクトル `x_0` を含む。
+したがってノート `c_minus_le_c_plus` Step 1 の `𝓡_- ≠ ∅` が言える（`x_0ᵀWx_0 ∈ 𝓡_-`）。 -/
 theorem sectorSet_neg_nonempty_epsilonR (hM : 0 < M) (W : Matrix (Conf M) (Conf M) ℝ) :
-    (sectorSet W (epsilonR M) (-1 : ℝ)).Nonempty := by
-  have h : epsilonR M = NecSuf.permMat (flipConf (M := M)) :=
-    Matrix.ext fun l k => by rw [epsilonR_apply, NecSuf.permMat_apply]
-  rw [h]
-  exact NecSuf.sectorSet_neg_nonempty W flipConf_involutive
-    (flipConf_ne_self hM (refConf M))
+    (sectorSet W (epsilonR M) (-1 : ℝ)).Nonempty :=
+  ⟨_, oddUnit M, epsilonR_mulVec_oddUnit,
+    vecNorm_eq_one_of_vecNormSq_eq_one (vecNormSq_oddUnit hM), rfl⟩
 
-/-- 人手証明 `c_minus_le_c_plus` Step 1 の `𝓡_+ ≠ ∅`。 -/
+/-! ## ノート `c_minus_le_c_plus` Step 1 の偶セクターのベクトル `v := e_1 + e_{π(1)}` -/
+
+/-- ノート `c_minus_le_c_plus` Step 1 の `v := e_1 + e_{π(1)}`。 -/
+noncomputable def evenVec (M : ℕ) : Conf M → ℝ :=
+  Pi.single (refConf M) (1 : ℝ) + Pi.single (flipConf (refConf M)) 1
+
+/-- ノート Step 1 の `εv = e_{π(1)} + e_1 = v`（人手証明 (1) と `π(π(1)) = 1`（同 (2)））。 -/
+theorem epsilonR_mulVec_evenVec : epsilonR M *ᵥ evenVec M = (1 : ℝ) • evenVec M := by
+  rw [evenVec, Matrix.mulVec_add, epsilonR_mulVec_single, epsilonR_mulVec_single,
+    flipConf_involutive, one_smul, add_comm]
+
+/-- ノート Step 1 の「第 1 成分が `1` 以上なので `v ≠ 0`」。 -/
+theorem evenVec_ne_zero : evenVec M ≠ 0 := by
+  intro h
+  have h1 : evenVec M (refConf M) = 0 := by rw [h]; rfl
+  have h2 : 1 ≤ evenVec M (refConf M) := by
+    rw [evenVec, Pi.add_apply, Pi.single_eq_same]
+    have h3 : (0 : ℝ) ≤ (Pi.single (flipConf (refConf M)) (1 : ℝ) : Conf M → ℝ) (refConf M) := by
+      rw [Pi.single_apply]
+      split_ifs <;> norm_num
+    linarith
+  rw [h1] at h2
+  norm_num at h2
+
+/-- ノート `c_minus_le_c_plus` Step 1 の `𝓡_+ ≠ ∅`: `y_0 := v/‖v‖` は `𝓕^{(+)} ∩ ℝ^{2^M}` の単位ベクトル。
+`π` が不動点をもたないこと（`M ≥ 1`）は使わない。 -/
 theorem sectorSet_pos_nonempty_epsilonR (W : Matrix (Conf M) (Conf M) ℝ) :
     (sectorSet W (epsilonR M) (1 : ℝ)).Nonempty := by
-  have h : epsilonR M = NecSuf.permMat (flipConf (M := M)) :=
-    Matrix.ext fun l k => by rw [epsilonR_apply, NecSuf.permMat_apply]
-  rw [h]
-  exact NecSuf.sectorSet_pos_nonempty W flipConf_involutive
+  have ha : 0 < vecNormSq (evenVec M) := vecNormSq_pos evenVec_ne_zero
+  set c : ℝ := (Real.sqrt (vecNormSq (evenVec M)))⁻¹ with hc
+  have hc2 : c ^ 2 = (vecNormSq (evenVec M))⁻¹ := by
+    rw [hc, inv_pow, Real.sq_sqrt ha.le]
+  have hunit : vecNormSq (c • evenVec M) = 1 := by
+    rw [vecNormSq_smul, hc2, inv_mul_cancel₀ ha.ne']
+  have hsec : epsilonR M *ᵥ (c • evenVec M) = (1 : ℝ) • (c • evenVec M) := by
+    rw [Matrix.mulVec_smul, epsilonR_mulVec_evenVec, smul_comm]
+  exact ⟨_, c • evenVec M, hsec, vecNorm_eq_one_of_vecNormSq_eq_one hunit, rfl⟩
 
 end Ising2D

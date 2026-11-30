@@ -10,12 +10,14 @@
 
 **本章の Lean（`Ising2D/RoutesNotAdopted/MinusSector/`, `Ising2D/NecSuf/PermSector.lean`）は形式化の記録として残し、
 ビルドは通し続ける。対応先は本文ではなく上のノートである。本文の主張の Lean はこれらに依存しない。**
+具体版の 4 ファイルはノートの手順どおり `epsilonR` の上で示し、必要十分版を import しない。
+具体版が必要十分版の特殊化であることは導出 `Ising2D/RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean` だけが述べる。
 本文の主張も使う部分は次のファイルへ移した（以下の記述でこれらの名前が出てきたら移動先を参照）。
 
 | 移した名前 | 移動先 | 本文で使う主張 |
 | --- | --- | --- |
 | `flipIdx` / `flipConf` / `flipConf_involutive` / `sgn_flipConf` / `epsilonR` / `epsilonR_apply` / `epsilonR_isSymm` / `epsilonR_mul_self` / `epsilonR_mulVec_apply` / `epsilonR_mulVec_single` / `pauliX_apply_eq_ite` / `epsilon_apply` / `epsilon_eq_ofReal_epsilonR` / `epsilon_mulVec_basisVec` | `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonIsRealSymmetric.lean` | `epsilon_is_real_symmetric`、`trace_of_epsilon_V_plus` Step 3 (b) |
-| `NecSuf.permMat` と基本性質、`NecSuf.absVec` / `vecNormSq_absVec`（ノルムの二乗は必要十分版の側の `NecSuf.vecNormSq'`、`NecSuf/RealVectorSquaredNorm.lean`） / `quad_eq_sum` / `abs_quad_le_quad_absVec` / `quad_le_quad_absVec` | `NecSuf/PermMatrix.lean` | `permMat` は `trace_of_epsilon_V_plus` Step 3 (b)。`absVec` の側は今は本文の Lean が使わず、形式化の記録（`c_between_Lambda_half_and_twice_Lambda_half` Step 2 の前の形の `NecSuf/EvenSectorUpperBound.lean`、`NecSuf/PermSector.lean`、`RoutesNotAdopted/MinusSector/ClaimAbsVectorMovesToEvenSector.lean`）だけが使う |
+| `NecSuf.permMat` と基本性質、`NecSuf.absVec` / `vecNormSq_absVec`（ノルムの二乗は必要十分版の側の `NecSuf.vecNormSq'`、`NecSuf/RealVectorSquaredNorm.lean`） / `quad_eq_sum` / `abs_quad_le_quad_absVec` / `quad_le_quad_absVec` | `NecSuf/PermMatrix.lean` | `permMat` は `trace_of_epsilon_V_plus` Step 3 (b)。`absVec` の側は今は本文の Lean が使わず、形式化の記録（`c_between_Lambda_half_and_twice_Lambda_half` Step 2 の前の形の `NecSuf/EvenSectorUpperBound.lean`、`NecSuf/PermSector.lean`）と導出 `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean` だけが使う |
 
 `sectorRayleighSup W ε 1`（本章の定理の `c_+(M)`）は本文の `def_sector_rayleigh_sup` の
 `Ising2D.evenSectorRayleighSup W ε` と一致する（`Ising2D.sectorRayleighSup_one_eq`）。
@@ -65,7 +67,8 @@
 | `Ising2D.epsilonR_mulVec_oddUnit` | **`ε x_0 = -x_0`**（`x_0 ∈ 𝓕^{(-)}`） | (4) |
 | `Ising2D.vecNormSq_oddUnit` | **`‖x_0‖ = 1`**（`M ≥ 1`） | (4) |
 | `Ising2D.sectorSet_neg_nonempty_epsilonR` | `𝓡_- ≠ ∅` | (4) の使い道 |
-| `Ising2D.sectorSet_pos_nonempty_epsilonR` | `𝓡_+ ≠ ∅` | `c_minus_le_c_plus` Step 1 |
+| `Ising2D.evenVec` / `epsilonR_mulVec_evenVec` / `evenVec_ne_zero` | `v := e_1 + e_{π(1)}`、`εv = v`、`v ≠ 0` | `c_minus_le_c_plus` Step 1 |
+| `Ising2D.sectorSet_pos_nonempty_epsilonR` | `𝓡_+ ≠ ∅`（`y_0 := v/‖v‖`） | `c_minus_le_c_plus` Step 1 |
 
 #### `ClaimAbsVectorMovesToEvenSector.lean`（ラベル `abs_vector_moves_to_even_sector`）
 
@@ -76,7 +79,7 @@
 | `Ising2D.abs_quad_le_quad_absVec_epsilonR` | `uᵀWu ≥ |xᵀWx|` | (3) 第 1 の不等号 |
 | `Ising2D.quad_le_quad_absVec_epsilonR` | **`uᵀWu ≥ xᵀWx`**（本文どおり `W_{kl} > 0` を仮定） | (3) |
 | `Ising2D.quad_le_quad_absVec_epsilonR_of_nonneg` | 同上の非負版（`0 ≤ W_{kl}` だけ） | (3)（必要十分版で判明した最小の仮定） |
-| `Ising2D.exists_even_sector_unit_ge` | (1)(2)(3) をまとめた形 | Step 2 で使う形 |
+| `Ising2D.exists_even_sector_unit_ge` / `..._of_nonneg` | (1)(2)(3) をまとめた形 | Step 2 で使う形 |
 
 #### `TheoremCMinusLeCPlus.lean`（ラベル `c_minus_le_c_plus`）
 
@@ -84,7 +87,8 @@
 | --- | --- | --- |
 | `Ising2D.sectorSet_bddAbove_epsilonR` | `𝓡_±` は上に有界 | Step 1 |
 | `Ising2D.sectorSet_neg_nonempty_bddAbove` / `..._pos_...` | `𝓡_±` は空でなく上に有界（`c_±(M) ∈ ℝ`） | Step 1 |
-| `Ising2D.quad_le_sectorRayleighSup_pos` | **`x ∈ 𝓕^{(-)}, ‖x‖=1 ⇒ xᵀWx ≤ c_+(M)`** | Step 2 |
+| `Ising2D.quad_le_sectorRayleighSup_pos` / `..._of_nonneg` | **`x ∈ 𝓕^{(-)}, ‖x‖=1 ⇒ xᵀWx ≤ c_+(M)`** | Step 2 |
+| `Ising2D.sectorRayleighSup_pos_nonneg` | `0 ≤ c_+(M)`（`𝓡_- = ∅` の枝で使う。ノートの範囲 `M_col ≥ 2` の外） | 補助 |
 | **`Ising2D.c_minus_le_c_plus`** | **`c_-(M) ≤ c_+(M)`** | **定理本体（Step 3）** |
 | `Ising2D.c_minus_le_c_plus_of_nonneg` | 同上（`0 ≤ W_{kl}` だけを仮定） | 同上 |
 | `Ising2D.isUnit_diagonal_of_pos` | 成分の正な対角行列は可逆 | 補助 |
@@ -129,10 +133,10 @@
 
 | 人手証明のラベル | 具体版 | 必要十分版 | 具体版は必要十分版の系か |
 | --- | --- | --- | --- |
-| `epsilon_is_sign_flip_permutation` | `Ising2D.epsilon_apply` / `epsilonR_*` / `oddUnit` 系（`Conf M` 上の `ε = σ^x_1⋯σ^x_M`） | `NecSuf.permMat_*`（任意の有限型 `n` と任意の対合 `π`） | `epsilonR_*`（成分の `0/1`・行の和・対称・`ε² = I`・`(εx)_k = x_{π(k)}`・`ε e_k = e_{π(k)}`）は成分表示 `epsilonR_apply` から直接示し、系ではない（特殊化としての導出は `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonIsRealSymmetricFromNecSuf.lean`）。`sectorSet_*_nonempty_epsilonR` は、証明の中で `epsilonR M` が `NecSuf.permMat flipConf` に等しいことを示して渡す**系** |
-| `abs_vector_moves_to_even_sector` | `Ising2D.epsilonR_mulVec_absVec` / `vecNormSq_absVec_eq` / `quad_le_quad_absVec_epsilonR` | `NecSuf.permMat_mulVec_absVec` / `vecNormSq_absVec` / `quad_le_quad_absVec` | **すべて系** |
-| `c_minus_le_c_plus` | `Ising2D.c_minus_le_c_plus`（`ε = epsilonR M`） | `NecSuf.sectorRayleighSup_neg_le_pos` | **系** |
-| `c_equals_c_plus` | `Ising2D.c_equals_c_plus` | `NecSuf.rayleighSup_eq_sectorRayleighSup_pos` | **系** |
+| `epsilon_is_sign_flip_permutation` | `Ising2D.epsilon_apply` / `epsilonR_*` / `oddUnit` 系（`Conf M` 上の `ε = σ^x_1⋯σ^x_M`） | `NecSuf.permMat_*`（任意の有限型 `n` と任意の対合 `π`） | `epsilonR_*`（成分の `0/1`・行の和・対称・`ε² = I`・`(εx)_k = x_{π(k)}`・`ε e_k = e_{π(k)}`）は成分表示 `epsilonR_apply` から直接示し、系ではない（特殊化としての導出は `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonIsRealSymmetricFromNecSuf.lean`）。`sectorSet_*_nonempty_epsilonR` もノートの `x_0` と `v := e_1 + e_{π(1)}` から直接示し、系ではない（特殊化としての導出は `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean`） |
+| `abs_vector_moves_to_even_sector` | `Ising2D.epsilonR_mulVec_absVec` / `vecNormSq_absVec_eq` / `quad_le_quad_absVec_epsilonR` | `NecSuf.permMat_mulVec_absVec` / `vecNormSq_absVec` / `quad_le_quad_absVec` | 系ではない（本文の具体版 `real_bilinear_value_at_most_value_at_absolute_vector` を使う。特殊化としての導出は `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean`） |
+| `c_minus_le_c_plus` | `Ising2D.c_minus_le_c_plus`（`ε = epsilonR M`） | `NecSuf.sectorRayleighSup_neg_le_pos` | 系ではない（ノートの Step 2・3 を直接たどる。特殊化としての導出は `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean`） |
+| `c_equals_c_plus` | `Ising2D.c_equals_c_plus` | `NecSuf.rayleighSup_eq_sectorRayleighSup_pos` | 系ではない（`sector_decomposition_of_rayleigh_sup` (3) と `c_minus_le_c_plus` から示す。特殊化としての導出は `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean`） |
 
 ### 必要十分版で判明した本質（本文には持ち込まない）
 

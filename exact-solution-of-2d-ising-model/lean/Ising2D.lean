@@ -577,6 +577,7 @@ import Ising2D.RoutesNotAdopted.MinusSector.ClaimEpsilonIsSignFlipPermutation
 import Ising2D.RoutesNotAdopted.MinusSector.ClaimAbsVectorMovesToEvenSector
 import Ising2D.RoutesNotAdopted.MinusSector.TheoremCMinusLeCPlus
 import Ising2D.RoutesNotAdopted.MinusSector.TheoremCEqualsCPlus
+import Ising2D.RoutesNotAdopted.MinusSector.TheoremCMinusLeCPlusFromNecSuf
 import Ising2D.NecSuf.FermionLadder
 import Ising2D.NecSuf.ExpEigenvector
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckFermi

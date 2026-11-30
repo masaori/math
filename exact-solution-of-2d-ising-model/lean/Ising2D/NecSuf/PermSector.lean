@@ -16,7 +16,8 @@
 
 具体版は `Ising2D/RoutesNotAdopted/MinusSector/`（`ClaimEpsilonIsSignFlipPermutation.lean`,
 `ClaimAbsVectorMovesToEvenSector.lean`, `TheoremCMinusLeCPlus.lean`,
-`TheoremCEqualsCPlus.lean`）。具体版はすべて本ファイルの定理の**系として**導いてある。
+`TheoremCEqualsCPlus.lean`）。具体版はノートの手順どおり `epsilonR` の上で示し、本ファイルを import しない。
+具体版が本ファイルの定理の特殊化として得られることは、導出 `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean` だけが述べる。
 
 ## この主張に本質的に効いている構造（具体版が過剰な構造を要求していないかの検査）
 
@@ -65,7 +66,7 @@ Ising 模型の構造を含んでいない。したがって本ファイルの�
 これらが同じ集合・同じ値であることは、導出 `RoutesNotAdopted/MinusSector/ClaimRayleighSupSectorDecompositionFromNecSuf.lean`・
 `ThermodynamicLimit/RowLimitAndMaxEigenvalue/DefinitionRayleighSupFromNecSuf.lean` だけが述べる。
 
-ライブラリの入口 `Ising2D.lean` を除けば、本ファイルを import するのは `Ising2D/RoutesNotAdopted/MinusSector/` のファイルだけで、
+ライブラリの入口 `Ising2D.lean` を除けば、本ファイルを import するのは導出 `Ising2D/RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean` だけで、
 本文の Lean は本ファイルに依存しない。
 -/
 import Ising2D.NecSuf.SignedSectorRayleighSupDecomposition

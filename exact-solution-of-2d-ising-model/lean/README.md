@@ -311,7 +311,7 @@ cd exact-solution-of-2d-ising-model/lean
   `structured-latex/notes/minus_sector_not_adopted.ts` にある。
   これらに対応する Lean ファイル（`RoutesNotAdopted/MinusSector/DefinitionOddEigenvectors.lean`, `NecSuf/NegatedVectorsSubmodule.lean`, `RoutesNotAdopted/MinusSector/DefinitionOddEigenvectorsFromNecSuf.lean`,
   `RoutesNotAdopted/MinusSector/ClaimSectorReplacementOfV1.lean`, `RoutesNotAdopted/MinusSector/ClaimPartitionFunctionSectorDecomposition.lean`,
-  `RoutesNotAdopted/MinusSector/ClaimRayleighSupSectorDecomposition.lean`, `NecSuf/PermSector.lean`, `RoutesNotAdopted/MinusSector/` の章 019 の 4 本）は形式化の記録として
+  `RoutesNotAdopted/MinusSector/ClaimRayleighSupSectorDecomposition.lean`, `NecSuf/PermSector.lean`, `RoutesNotAdopted/MinusSector/` の章 019 の 4 本と導出 `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean`）は形式化の記録として
   残してあり（ビルドは通し続ける）、対応先は本文ではなくそのノートである。本文の主張の Lean はこれらに依存しない。
   `NecSuf/EvenSectorUpperBound.lean`（`c_between_Lambda_half_and_twice_Lambda_half` の Step 2 が `W_ℝ`・`ε_ℝ` で書き直される前の形の形式化）と、
   それを特殊化した `onsager_step3_c_le_two_c_plus`・`EvenSectorBridge.rayleighSup_le_two_mul_LambdaM`・`EvenSectorBridge.rayleighSup_sandwich_LambdaM`
@@ -319,7 +319,7 @@ cd exact-solution-of-2d-ising-model/lean
   本文の主張も使う部分（`V_1` の `𝓕^{(+)}` への制限の補題、実行列 `epsilonR` と `ε` の成分表示、
   置換行列 `permMat`）は、`PartitionFunction/ProjectionAndJordanWigner/ClaimV1RestrictionToEigenspaces.lean`,
   `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonIsRealSymmetric.lean`, `NecSuf/PermMatrix.lean` へ移した。
-  同じとき `NecSuf/PermMatrix.lean` へ移した成分の絶対値 `absVec` の側は、今は形式化の記録（`NecSuf/EvenSectorUpperBound.lean`・`NecSuf/PermSector.lean`・`RoutesNotAdopted/MinusSector/ClaimAbsVectorMovesToEvenSector.lean`）だけが使う。
+  同じとき `NecSuf/PermMatrix.lean` へ移した成分の絶対値 `absVec` の側は、今は形式化の記録（`NecSuf/EvenSectorUpperBound.lean`・`NecSuf/PermSector.lean`）と、その特殊化を述べる導出 `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean` だけが使う（`RoutesNotAdopted/MinusSector/` の具体版は本文の具体版 `real_bilinear_value_at_most_value_at_absolute_vector` を使う）。
   境界項の符号を引数に持つ一般形（`H1 M η`, `V1pm`, `V1pmHalf`, `V1pmUnits`, `V1pmHalfUnits`,
   `V1pmFromDefinition`, `epsProj M η`）は、これらの記録と整数運動量の経路のために補助として残し、
   本文のラベルに対応する (+) の定義・主張（`H1plus`, `V1plus`, `V1plusHalf`, `epsProjPlus` ほか）は

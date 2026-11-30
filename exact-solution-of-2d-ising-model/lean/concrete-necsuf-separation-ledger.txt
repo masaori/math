@@ -115,13 +115,9 @@ DEP	concrete	Ising2D.Uflip_conj_H2
 DEP	concrete	Ising2D.V1_plus_square_root_property
 DEP	concrete	Ising2D.V2_transpose
 DEP	concrete	Ising2D.VPlusData.trace_epsilon_mul_V_step1
-DEP	concrete	Ising2D.abs_quad_le_quad_absVec_epsilonR
 DEP	concrete	Ising2D.actsBy_TConj_V1pmHalf
 DEP	concrete	Ising2D.actsBy_TConj_V2H2Form
 DEP	concrete	Ising2D.adPow_eq_adCLM
-DEP	concrete	Ising2D.c_equals_c_plus
-DEP	concrete	Ising2D.c_minus_le_c_plus
-DEP	concrete	Ising2D.c_minus_le_c_plus_of_nonneg
 DEP	concrete	Ising2D.checkFermiOf_Qproj_eq
 DEP	concrete	Ising2D.checkPsi_car
 DEP	concrete	Ising2D.checkVprime_mul_Qproj
@@ -130,12 +126,10 @@ DEP	concrete	Ising2D.colVec_eq_Qproj_mul_of_zero
 DEP	concrete	Ising2D.commute_xString_of_commute_sigmaX
 DEP	concrete	Ising2D.conjTranspose_Y_mul_Z
 DEP	concrete	Ising2D.conjTranspose_Z_mul_Y
-DEP	concrete	Ising2D.epsilonR_mulVec_absVec
 DEP	concrete	Ising2D.epsilon_anticomm_phase_sum
 DEP	concrete	Ising2D.epsilon_mul_openChainD0
 DEP	concrete	Ising2D.exists_conj_diagonal_VPlus
 DEP	concrete	Ising2D.exists_eigenBasis_VPlus
-DEP	concrete	Ising2D.exists_even_sector_unit_ge
 DEP	concrete	Ising2D.halfK1D_transpose
 DEP	concrete	Ising2D.hasSum_matExp_conj_aux
 DEP	concrete	Ising2D.hatCliffordTriple
@@ -171,14 +165,10 @@ DEP	concrete	Ising2D.physicalSymTransferC_isUnit
 DEP	concrete	Ising2D.physicalSymTransferC_transpose
 DEP	concrete	Ising2D.physicalV1halfC_mul_V2_isUnit
 DEP	concrete	Ising2D.psd_cauchy_schwarz
-DEP	concrete	Ising2D.quad_le_quad_absVec_epsilonR
-DEP	concrete	Ising2D.quad_le_quad_absVec_epsilonR_of_nonneg
 DEP	concrete	Ising2D.rayleigh_bounds_operator_normSq
 DEP	concrete	Ising2D.rayleigh_bounds_operator_normSq_pow
 DEP	concrete	Ising2D.riemann_sum_to_integral
 DEP	concrete	Ising2D.riemann_sum_to_integral_error
-DEP	concrete	Ising2D.sectorSet_neg_nonempty_epsilonR
-DEP	concrete	Ising2D.sectorSet_pos_nonempty_epsilonR
 DEP	concrete	Ising2D.sigmaZ_mul_sigmaZ_nextSite_transpose
 DEP	concrete	Ising2D.sum_Icc_eq_sum_range_tag
 DEP	concrete	Ising2D.sum_zyStep6Coeff_smul_pauliKroneckerFamily
@@ -187,7 +177,6 @@ DEP	concrete	Ising2D.tendsto_modulus_gamma
 DEP	concrete	Ising2D.tensorPow_pow_transpose_of_transpose_eq
 DEP	concrete	Ising2D.tensorPow_two_torsion_free
 DEP	concrete	Ising2D.trace_similarity_invariant_of_columns
-DEP	concrete	Ising2D.vecNormSq_absVec_eq
 DEP	concrete	Ising2D.zy_step6_prep_t
 IMPORT	concrete	Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimActionTCheckVprime	necsuf	Ising2D.NecSuf.ExpEigenvector
 IMPORT	concrete	Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimActionTCheckVprime	necsuf	Ising2D.NecSuf.FermionLadder
@@ -254,7 +243,6 @@ IMPORT	concrete	Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimTVActionsOnHatZHat
 IMPORT	concrete	Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimTVActionsOnHatZHatY	necsuf	Ising2D.NecSuf.TVAction
 IMPORT	concrete	Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimTVActionsOnHatZHatY	necsuf	Ising2D.NecSuf.TVActionSandwich
 IMPORT	concrete	Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionNumberOperator	necsuf	Ising2D.NecSuf.NumberOperator
-IMPORT	concrete	Ising2D.RoutesNotAdopted.MinusSector.ClaimEpsilonIsSignFlipPermutation	necsuf	Ising2D.NecSuf.PermSector
 IMPORT	concrete	Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimZYLinearlyIndependent	derivation	Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrixFromNecSuf
 IMPORT	concrete	Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimZYLinearlyIndependent	derivation	Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrixFromNecSuf
 IMPORT	concrete	Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimZYLinearlyIndependent	derivation	Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarSumAndFiniteSumOfMatrixSumsFromNecSuf

@@ -9,7 +9,9 @@
 本ファイルはその形式化の記録として残し、ビルドは通し続ける。本文の主張の Lean は本ファイルに依存しない。
 
 必要十分版は `Ising2D/NecSuf/PermSector.lean`（同じラベル）の
-`Ising2D.NecSuf.sectorRayleighSup_neg_le_pos`。本ファイルの主定理はその**系**である。
+`Ising2D.NecSuf.sectorRayleighSup_neg_le_pos`。本ファイルはそれを import せず、ノートの Step 2・3 を
+`epsilonR` の上で直接たどる。Step 1 の `𝓡_- ≠ ∅` は主定理では使わず、代わりに `𝓡_-` が空か否かで場合を分ける（下の注）。
+特殊化としての導出は `TheoremCMinusLeCPlusFromNecSuf.lean` に置く。
 
 ## 人手証明との対応
 
@@ -19,7 +21,11 @@
 | Step 2（各点での比較 `xᵀWx ≤ uᵀWu ≤ c_+(M)`） | `quad_le_sectorRayleighSup_pos` |
 | Step 3（上限を取る） | `c_minus_le_c_plus` |
 
-## 必要十分版で分かったこと
+`c_minus_le_c_plus` は `M` を仮定しないので、`M = 0` で `𝓡_- = ∅` となる場合も含む。その場合は
+`c_-(M) = sup ∅ = 0`（Lean の `sSup ∅ = 0`）で、`0 ≤ c_+(M)` を `𝓡_+ ≠ ∅` と半正定値性から示す
+（ノートの範囲 `M_col ≥ 2` の外の枝）。
+
+## 人手証明の仮定の過剰さ
 
 人手証明 `epsilon_is_sign_flip_permutation` (2) の「`π` は不動点をもたない」（`M ≥ 2` の仮定）は、
 **不等式 `c_-(M) ≤ c_+(M)` そのものには効いていない**。本ファイルの `c_minus_le_c_plus` は
@@ -69,26 +75,49 @@ theorem quad_le_sectorRayleighSup_pos {W : Matrix (Conf M) (Conf M) ℝ} (hpos :
   exact le_trans hle
     (le_csSup (sectorSet_bddAbove_epsilonR W _) ⟨u, hu, vecNorm_eq_one_of_vecNormSq_eq_one hu1, rfl⟩)
 
+/-- 人手証明 Step 2 の**非負版**（`0 ≤ W_{kl}` だけを仮定する）。 -/
+theorem quad_le_sectorRayleighSup_pos_of_nonneg {W : Matrix (Conf M) (Conf M) ℝ}
+    (hnn : ∀ k l, 0 ≤ W k l)
+    {x : Conf M → ℝ} (hx : epsilonR M *ᵥ x = (-1 : ℝ) • x) (hx1 : vecNormSq x = 1) :
+    x ⬝ᵥ W *ᵥ x ≤ sectorRayleighSup W (epsilonR M) 1 := by
+  obtain ⟨u, hu, hu1, hle⟩ := exists_even_sector_unit_ge_of_nonneg hnn hx hx1
+  exact le_trans hle
+    (le_csSup (sectorSet_bddAbove_epsilonR W _) ⟨u, hu, vecNorm_eq_one_of_vecNormSq_eq_one hu1, rfl⟩)
+
+/-- `𝓡_+` の元は半正定値性から 0 以上なので、`0 ≤ c_+(M)`（`𝓡_- = ∅` の枝で使う）。 -/
+theorem sectorRayleighSup_pos_nonneg {W : Matrix (Conf M) (Conf M) ℝ}
+    (hpsd : ∀ x : Conf M → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) :
+    0 ≤ sectorRayleighSup W (epsilonR M) 1 := by
+  obtain ⟨r, hr⟩ := sectorSet_pos_nonempty_epsilonR (M := M) W
+  have hmem := hr
+  obtain ⟨y, -, -, rfl⟩ := hr
+  exact le_trans (hpsd y) (le_csSup (sectorSet_bddAbove_epsilonR W _) hmem)
+
 /-! ## Step 3: 上限を取る -/
 
-/-- **人手証明の定理 `c_minus_le_c_plus`** `c_-(M) ≤ c_+(M)`。 -/
+/-- **人手証明の定理 `c_minus_le_c_plus`** `c_-(M) ≤ c_+(M)`。
+
+Step 2 より `c_+(M)` は `𝓡_-` の上界で、`c_-(M) = sup 𝓡_-` はその最小の上界である。 -/
 theorem c_minus_le_c_plus {W : Matrix (Conf M) (Conf M) ℝ}
     (hpsd : ∀ x : Conf M → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (hpos : ∀ k l, 0 < W k l) :
     sectorRayleighSup W (epsilonR M) (-1 : ℝ) ≤ sectorRayleighSup W (epsilonR M) 1 := by
-  have h : epsilonR M = NecSuf.permMat (flipConf (M := M)) :=
-    Matrix.ext fun l k => by rw [epsilonR_apply, NecSuf.permMat_apply]
-  rw [h]
-  exact NecSuf.sectorRayleighSup_neg_le_pos hpsd (fun k l => (hpos k l).le)
-    flipConf_involutive
+  rcases Set.eq_empty_or_nonempty (sectorSet W (epsilonR M) (-1 : ℝ)) with hemp | hne
+  · rw [sectorRayleighSup, hemp, Real.sSup_empty]
+    exact sectorRayleighSup_pos_nonneg hpsd
+  · refine csSup_le hne ?_
+    rintro r ⟨x, hx, hx1, rfl⟩
+    exact quad_le_sectorRayleighSup_pos hpos hx (vecNormSq_eq_one_of_vecNorm_eq_one hx1)
 
-/-- 上の非負版（必要十分版で分かった、本当に効いている仮定）。 -/
+/-- 上の非負版（本当に効いている仮定）。 -/
 theorem c_minus_le_c_plus_of_nonneg {W : Matrix (Conf M) (Conf M) ℝ}
     (hpsd : ∀ x : Conf M → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (hnn : ∀ k l, 0 ≤ W k l) :
     sectorRayleighSup W (epsilonR M) (-1 : ℝ) ≤ sectorRayleighSup W (epsilonR M) 1 := by
-  have h : epsilonR M = NecSuf.permMat (flipConf (M := M)) :=
-    Matrix.ext fun l k => by rw [epsilonR_apply, NecSuf.permMat_apply]
-  rw [h]
-  exact NecSuf.sectorRayleighSup_neg_le_pos hpsd hnn flipConf_involutive
+  rcases Set.eq_empty_or_nonempty (sectorSet W (epsilonR M) (-1 : ℝ)) with hemp | hne
+  · rw [sectorRayleighSup, hemp, Real.sSup_empty]
+    exact sectorRayleighSup_pos_nonneg hpsd
+  · refine csSup_le hne ?_
+    rintro r ⟨x, hx, hx1, rfl⟩
+    exact quad_le_sectorRayleighSup_pos_of_nonneg hnn hx (vecNormSq_eq_one_of_vecNorm_eq_one hx1)
 
 /-! ## 章 011 の `W = V_1^{1/2} V_2 V_1^{1/2}` への特殊化 -/
 
