@@ -4,8 +4,8 @@
 Φ' ∘ j・Φ'(g) の値の具体版。人手証明と 1 対 1 に対応させる（calc の一行が本文の一行）。
 
   本文のラベル                                                                       このファイル
-  def_map_from_odd_extension_to_pair_of_matrices                                     SplitData.pairOfMatricesAlgebra（B × B）・
-                                                                                     SplitData.mapToPairOfMatrices（φ'）
+  claim_product_of_two_complex_algebras_is_complex_algebra（B := A₁ := A₂ に当てる）  SplitData.pairOfMatricesAlgebra（B × B）
+  def_map_from_odd_extension_to_pair_of_matrices                                     SplitData.mapToPairOfMatrices（φ'）
   claim_map_from_odd_extension_to_pair_of_matrices_is_linear_map                     SplitData.mapToPairOfMatrices_isLinearMap
   claim_square_of_map_from_odd_extension_to_pair_of_matrices                         SplitData.mapToPairOfMatrices_mul_self
   claim_existence_and_uniqueness_of_homomorphism_from_odd_clifford_algebra_to_pair_of_matrix_algebras
@@ -48,8 +48,8 @@ variable {W : Type u} (D : SplitData W)
 
 /-! ### φ' と、それが線型であること・値の平方 -/
 
-/-- 本文 `def_map_from_odd_extension_to_pair_of_matrices` の B × B：B := Mat_{P_M}(ℂ) と B の直積
-（`def_product_of_two_complex_algebras`、`claim_product_of_two_complex_algebras_is_complex_algebra`）。 -/
+/-- 本文 `claim_product_of_two_complex_algebras_is_complex_algebra` を A₁ := A₂ := B := Mat_{P_M}(ℂ) に当てた ℂ-代数 B × B
+（`def_product_of_two_complex_algebras`。`def_map_from_odd_extension_to_pair_of_matrices` の B × B）。 -/
 abbrev pairOfMatricesAlgebra : ComplexAlgebra (Mat (PowerSet D.M) × Mat (PowerSet D.M)) :=
   productAlgebra D.matrixAlgebra D.matrixAlgebra
 
@@ -224,7 +224,7 @@ theorem homomorphismToPairOfMatrices_oddInclusionHom (a : D.space.Cl) :
     fun v => calc
     Φ' (D.oddInclusionHom (D.space.γ v)) = Φ' (D.oddSpace.γ (D.oddInclusion v)) := by rw [D.oddInclusionHom_γ v]
     _ = D.mapToPairOfMatrices (D.oddInclusion v) := D.homomorphismToPairOfMatrices_γ _
-    _ = D.mapToPairOfMatrices (v, complexNumbersVectorSpace.zero) := rfl
+    _ = D.mapToPairOfMatrices (v, ComplexVec.zero) := rfl
     _ = D.mapToPairOfMatrices (v, 0) := rfl
     _ = (B.add (Φ (D.space.γ v)) (B.smul 0 (Φ D.parityElement)),
           B.add (Φ (D.space.γ v)) (B.smul (-0) (Φ D.parityElement))) := rfl

@@ -249,9 +249,14 @@ theorem parityElement_mul_self :
       intro hmM
       let P := ComplexAlgebra.partialOrderedProduct A D.parityFactor m
       let χ := D.parityFactor (m + 1)
-      -- 準備：χ_m ·_A Π_{m-1} = Π_{m-1} ·_A χ_m（Π_{m-1} は族を {1,…,m-1} に制限した番号順の積）
-      have hcomm : A.mul χ P = A.mul P χ :=
-        commute_orderedProduct A χ m D.parityFactor
+      -- 準備：Π_{m-1} は族を {1,…,m-1} に制限した番号順の積（claim_partial_product_is_ordered_product_of_restricted_family）
+      have hP : ComplexAlgebra.orderedProduct A m D.parityFactor = P :=
+        ComplexAlgebra.orderedProduct_of_restricted_family A D.parityFactor D.parityFactor m fun _ _ _ => rfl
+      -- 準備：χ_m ·_A Π_{m-1} = Π_{m-1} ·_A χ_m
+      -- （claim_element_commuting_with_each_factor_commutes_with_ordered_product）
+      have hcomm : A.mul χ P = A.mul P χ := by
+        rw [← hP]
+        exact commute_orderedProduct A χ m D.parityFactor
           (fun s hs1 hsm => D.parityFactor_comm_of_ne ⟨hs1, by omega⟩ ⟨Nat.succ_pos m, hmM⟩ (by omega))
       calc A.mul (ComplexAlgebra.partialOrderedProduct A D.parityFactor (m + 1)) (ComplexAlgebra.partialOrderedProduct A D.parityFactor (m + 1))
           = A.mul (A.mul P χ) (A.mul P χ) := rfl

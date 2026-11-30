@@ -257,9 +257,14 @@ theorem parityElement_mul_self (hneg : ∀ a : K, a + -a = 0) :
       intro hmM
       let P := NecSuf.AlgebraOver.partialOrderedProduct A (D.parityFactor C) m
       let χ := D.parityFactor C (m + 1)
+      -- 準備：Π_{m-1} は族を {1,…,m-1} に制限した番号順の積
+      have hP : NecSuf.AlgebraOver.orderedProduct A m (D.parityFactor C) = P :=
+        NecSuf.AlgebraOver.orderedProduct_of_restricted_family A (D.parityFactor C) (D.parityFactor C) m
+          fun _ _ _ => rfl
       -- 準備：χ_m ·_A Π_{m-1} = Π_{m-1} ·_A χ_m
-      have hcomm : A.mul χ P = A.mul P χ :=
-        commute_orderedProduct A χ m (D.parityFactor C)
+      have hcomm : A.mul χ P = A.mul P χ := by
+        rw [← hP]
+        exact commute_orderedProduct A χ m (D.parityFactor C)
           (fun s hs1 hsm => D.parityFactor_comm_of_ne C hneg ⟨hs1, by omega⟩ ⟨Nat.succ_pos m, hmM⟩ (by omega))
       calc A.mul (NecSuf.AlgebraOver.partialOrderedProduct A (D.parityFactor C) (m + 1))
             (NecSuf.AlgebraOver.partialOrderedProduct A (D.parityFactor C) (m + 1))

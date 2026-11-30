@@ -7,7 +7,8 @@
   def_product_of_two_complex_algebras                                       ProductAlgebra.add・ProductAlgebra.mul・
                                                                             ProductAlgebra.smul・ProductAlgebra.zero・
                                                                             ProductAlgebra.one（集合は A₁ × A₂）
-  claim_product_of_two_complex_algebras_is_complex_algebra                  productAlgebra
+  claim_product_of_two_complex_algebras_is_complex_algebra                  productAlgebra・線型空間の条件の八つ
+                                                                            productAlgebra_add_assoc ほか（直和の欄）
   def_pair_of_maps_into_product_of_algebras                                 pairMap（⟨φ₁, φ₂⟩）
   claim_pair_of_algebra_homomorphisms_is_algebra_homomorphism               pairMap_isHom
   claim_square_of_sum_with_multiple_of_anticommuting_square_root_of_unity   square_of_add_smul_of_anticommuting
@@ -57,6 +58,50 @@ def one : A₁ × A₂ := (S₁.one, S₂.one)
 
 end ProductAlgebra
 
+/-! ### 直積が ℂ-代数であることの、線型空間の条件の八つ
+
+本文の「線型空間の条件は U_vec(A₁) と U_vec(A₂) の直和の条件そのもの」の各条件を、直和が ℂ-線型空間であること
+（`claim_direct_sum_of_two_vector_spaces_is_complex_vector_space`）の欄として示す。 -/
+
+section VectorSpaceLaws
+
+variable (S₁ : ComplexAlgebra A₁) (S₂ : ComplexAlgebra A₂)
+
+/-- 本文 `claim_product_of_two_complex_algebras_is_complex_algebra` の線型空間の条件の加法の結合法則（直和の欄）。 -/
+theorem productAlgebra_add_assoc (p q r : A₁ × A₂) :
+    ProductAlgebra.add S₁ S₂ (ProductAlgebra.add S₁ S₂ p q) r = ProductAlgebra.add S₁ S₂ p (ProductAlgebra.add S₁ S₂ q r) :=
+  (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).add_assoc p q r
+
+/-- 本文 `claim_product_of_two_complex_algebras_is_complex_algebra` の線型空間の条件の加法の交換法則（直和の欄）。 -/
+theorem productAlgebra_add_comm (p q : A₁ × A₂) : ProductAlgebra.add S₁ S₂ p q = ProductAlgebra.add S₁ S₂ q p :=
+  (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).add_comm p q
+
+/-- 本文 `claim_product_of_two_complex_algebras_is_complex_algebra` の線型空間の条件の加法の単位元（直和の欄）。 -/
+theorem productAlgebra_add_zero (p : A₁ × A₂) : ProductAlgebra.add S₁ S₂ p (ProductAlgebra.zero S₁ S₂) = p :=
+  (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).add_zero p
+
+/-- 本文 `claim_product_of_two_complex_algebras_is_complex_algebra` の線型空間の条件の加法の逆元（直和の欄）。 -/
+theorem productAlgebra_exists_add_inverse (p : A₁ × A₂) : ∃ p' : A₁ × A₂, ProductAlgebra.add S₁ S₂ p p' = ProductAlgebra.zero S₁ S₂ :=
+  (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).exists_add_inverse p
+
+/-- 本文 `claim_product_of_two_complex_algebras_is_complex_algebra` の線型空間の条件のスカラー倍の結合法則（直和の欄）。 -/
+theorem productAlgebra_smul_assoc (l m : ℂ) (p : A₁ × A₂) : ProductAlgebra.smul S₁ S₂ (l * m) p = ProductAlgebra.smul S₁ S₂ l (ProductAlgebra.smul S₁ S₂ m p) :=
+  (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).smul_assoc l m p
+
+/-- 本文 `claim_product_of_two_complex_algebras_is_complex_algebra` の線型空間の条件のスカラー倍の単位元（直和の欄）。 -/
+theorem productAlgebra_one_smul (p : A₁ × A₂) : ProductAlgebra.smul S₁ S₂ 1 p = p :=
+  (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).one_smul p
+
+/-- 本文 `claim_product_of_two_complex_algebras_is_complex_algebra` の線型空間の条件のベクトルの加法についての分配法則（直和の欄）。 -/
+theorem productAlgebra_smul_add (l : ℂ) (p q : A₁ × A₂) : ProductAlgebra.smul S₁ S₂ l (ProductAlgebra.add S₁ S₂ p q) = ProductAlgebra.add S₁ S₂ (ProductAlgebra.smul S₁ S₂ l p) (ProductAlgebra.smul S₁ S₂ l q) :=
+  (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).smul_add l p q
+
+/-- 本文 `claim_product_of_two_complex_algebras_is_complex_algebra` の線型空間の条件のスカラーの加法についての分配法則（直和の欄）。 -/
+theorem productAlgebra_add_smul (l m : ℂ) (p : A₁ × A₂) : ProductAlgebra.smul S₁ S₂ (l + m) p = ProductAlgebra.add S₁ S₂ (ProductAlgebra.smul S₁ S₂ l p) (ProductAlgebra.smul S₁ S₂ m p) :=
+  (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).add_smul l m p
+
+end VectorSpaceLaws
+
 /-- 本文 `claim_product_of_two_complex_algebras_is_complex_algebra`：A₁ と A₂ の直積
 (A₁ × A₂, +_{A₁×A₂}, ·_{A₁×A₂}, ∗_{A₁×A₂}, 0_{A₁×A₂}, 1_{A₁×A₂}) は ℂ-代数である。
 線型空間の条件の欄は U_vec(A₁) と U_vec(A₂) の直和の欄（`claim_direct_sum_of_two_vector_spaces_is_complex_vector_space`）。 -/
@@ -66,11 +111,10 @@ def productAlgebra (S₁ : ComplexAlgebra A₁) (S₂ : ComplexAlgebra A₂) : C
   zero := ProductAlgebra.zero S₁ S₂
   one := ProductAlgebra.one S₁ S₂
   -- 環の加法の四つ：ℂ-線型空間の条件の最初の四つと同じ式（直和の欄）
-  add_assoc := (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).add_assoc
-  add_comm := (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).add_comm
-  add_zero := (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).add_zero
-  exists_add_inverse :=
-    (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).exists_add_inverse
+  add_assoc := productAlgebra_add_assoc S₁ S₂
+  add_comm := productAlgebra_add_comm S₁ S₂
+  add_zero := productAlgebra_add_zero S₁ S₂
+  exists_add_inverse := productAlgebra_exists_add_inverse S₁ S₂
   -- 乗法の結合法則
   mul_assoc p q r := calc
     ProductAlgebra.mul S₁ S₂ (ProductAlgebra.mul S₁ S₂ p q) r
@@ -114,10 +158,10 @@ def productAlgebra (S₁ : ComplexAlgebra A₁) (S₂ : ComplexAlgebra A₂) : C
     _ = ProductAlgebra.add S₁ S₂ (ProductAlgebra.mul S₁ S₂ p r) (ProductAlgebra.mul S₁ S₂ q r) := rfl
   -- 線型空間の条件のスカラー倍の四つ（直和の欄）
   smul := ProductAlgebra.smul S₁ S₂
-  smul_assoc := (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).smul_assoc
-  one_smul := (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).one_smul
-  smul_add := (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).smul_add
-  add_smul := (directSumVectorSpace S₁.toComplexVectorSpace S₂.toComplexVectorSpace).add_smul
+  smul_assoc := productAlgebra_smul_assoc S₁ S₂
+  one_smul := productAlgebra_one_smul S₁ S₂
+  smul_add := productAlgebra_smul_add S₁ S₂
+  add_smul := productAlgebra_add_smul S₁ S₂
   -- スカラー倍と乗法の両立（左の因子）
   smul_mul_left l p q := calc
     ProductAlgebra.smul S₁ S₂ l (ProductAlgebra.mul S₁ S₂ p q)

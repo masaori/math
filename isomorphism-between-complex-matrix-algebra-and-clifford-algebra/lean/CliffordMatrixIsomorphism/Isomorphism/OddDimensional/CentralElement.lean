@@ -184,7 +184,7 @@ theorem oddSpace_γ_pair (v : W × DualSpace D.spaceW) (t : ℂ) :
       = γ' (V'.add (D.oddInclusion v) (D.oddSecondInclusion t)) :=
         congrArg γ' (pair_eq_add_embed D.space.space complexNumbersVectorSpace v t)
     _ = γ' (V'.add (D.oddInclusion v) (D.oddSecondInclusion (t * 1))) := by rw [_root_.mul_one t]
-    _ = γ' (V'.add (D.oddInclusion v) (D.oddSecondInclusion (complexNumbersVectorSpace.smul t 1))) := rfl
+    _ = γ' (V'.add (D.oddInclusion v) (D.oddSecondInclusion (ComplexVec.smul t 1))) := rfl
     _ = γ' (V'.add (D.oddInclusion v) (V'.smul t (D.oddSecondInclusion 1))) :=
         congrArg (fun x => γ' (V'.add (D.oddInclusion v) x))
           ((embedSecond_isLinearMap D.space.space complexNumbersVectorSpace).map_smul t 1)

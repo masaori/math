@@ -8,6 +8,7 @@
                                                                                      SplitData.oddInclusion（in'_1）・SplitData.oddSecondInclusion（in'_2）
   def_family_of_unit_of_complex_numbers                                              unitFamily（o）
   claim_family_of_unit_is_basis_of_complex_numbers                                   linearCombination_unitFamily（準備の式）・unitFamily_isBasis
+  claim_split_quadratic_form_is_quadratic_form（(V, q) に当てる）                    SplitData.splitForm_isQuadraticForm
   claim_polarization_of_odd_extension_quadratic_form                                 SplitData.polarization_oddForm
   claim_odd_extension_quadratic_form_is_quadratic_form                               SplitData.oddForm_isQuadraticForm
   claim_embedding_into_first_component_of_odd_extension_is_isometry                  SplitData.oddForm_oddInclusion（式変形）・
@@ -21,7 +22,7 @@
   def_matrix_algebra_in_odd_corollary                                                宣言を置かない（B。既存の記号に名前を付けるだけ。下の「表し方」）
   def_basis_of_odd_extension                                                         SplitData.oddBasis（d'）
   def_clifford_algebra_of_odd_extension                                              SplitData.oddSpace（V'・q'・基底 d' の組。A' = D.oddSpace.Cl）
-  def_clifford_generator_map_of_odd_extension                                        D.oddSpace.γ（γ'。SplitData.oddSpace の docstring）
+  def_clifford_generator_map_of_odd_extension                                        SplitData.oddGenerator（γ' := D.oddSpace.γ）
   def_induced_homomorphism_into_odd_extension_clifford_algebra                       SplitData.oddInclusionHom（j）・oddInclusionHom_isHom
   claim_induced_homomorphism_into_odd_extension_after_generator_map                  SplitData.oddInclusionHom_γ
   def_added_unit_vector_of_odd_extension                                             SplitData.addedUnitVector（u）
@@ -89,6 +90,11 @@ variable {W : Type u} (D : SplitData W)
 
 /-! ### 一つの次元を足した空間 V' と q' -/
 
+/-- 本文 `claim_split_quadratic_form_is_quadratic_form` を (V, q) = (`D.space.space`, `D.space.form`) に当てたもの：
+q = q_W は V = W ⊕ W^* 上の二次形式である。 -/
+theorem splitForm_isQuadraticForm : IsQuadraticForm D.space.space D.space.form :=
+  splitQuadraticForm_isQuadraticForm D.spaceW
+
 /-- 本文 `def_odd_dimensional_extension_of_split_quadratic_space` の V' := V ⊕ ℂ^vec。 -/
 abbrev oddVectorSpace : ComplexVectorSpace ((W × DualSpace D.spaceW) × ℂ) :=
   directSumVectorSpace D.space.space complexNumbersVectorSpace
@@ -109,7 +115,7 @@ theorem polarization_oddForm (v v' : W × DualSpace D.spaceW) (t t' : ℂ) :
       = polarization D.space.space D.space.form v v' + (t * t' + t' * t) := calc
   polarization D.oddVectorSpace D.oddForm (v, t) (v', t')
       = (D.oddForm (D.oddVectorSpace.add (v, t) (v', t')) + -D.oddForm (v, t)) + -D.oddForm (v', t') := rfl
-  _ = (D.oddForm (D.space.space.add v v', complexNumbersVectorSpace.add t t') + -D.oddForm (v, t))
+  _ = (D.oddForm (D.space.space.add v v', ComplexVec.add t t') + -D.oddForm (v, t))
         + -D.oddForm (v', t') := rfl
   _ = (D.oddForm (D.space.space.add v v', t + t') + -D.oddForm (v, t)) + -D.oddForm (v', t') := rfl
   _ = ((D.space.form (D.space.space.add v v') + (t + t') * (t + t')) + -(D.space.form v + t * t))
@@ -118,13 +124,13 @@ theorem polarization_oddForm (v v' : W × DualSpace D.spaceW) (t t' : ℂ) :
   _ = polarization D.space.space D.space.form v v' + (t * t' + t' * t) := rfl
 
 /-- 本文 `claim_odd_extension_quadratic_form_is_quadratic_form`：q' は V' 上の二次形式である。
-q = q_W が二次形式であることは `D.space.isQuadraticForm`（`claim_split_quadratic_form_is_quadratic_form`）。 -/
+q = q_W が二次形式であることは `D.splitForm_isQuadraticForm`（`claim_split_quadratic_form_is_quadratic_form`）。 -/
 theorem oddForm_isQuadraticForm : IsQuadraticForm D.oddVectorSpace D.oddForm where
   map_smul l p := calc
-    D.oddForm (D.oddVectorSpace.smul l p) = D.oddForm (D.space.space.smul l p.1, complexNumbersVectorSpace.smul l p.2) := rfl
+    D.oddForm (D.oddVectorSpace.smul l p) = D.oddForm (D.space.space.smul l p.1, ComplexVec.smul l p.2) := rfl
     _ = D.oddForm (D.space.space.smul l p.1, l * p.2) := rfl
     _ = D.space.form (D.space.space.smul l p.1) + (l * p.2) * (l * p.2) := rfl
-    _ = l * (l * D.space.form p.1) + (l * p.2) * (l * p.2) := by rw [D.space.isQuadraticForm.map_smul l p.1]
+    _ = l * (l * D.space.form p.1) + (l * p.2) * (l * p.2) := by rw [D.splitForm_isQuadraticForm.map_smul l p.1]
     _ = l * (l * (D.space.form p.1 + p.2 * p.2)) := by ring
     _ = l * (l * D.oddForm p) := rfl
   polarization_isLinearForm y := {
@@ -135,7 +141,7 @@ theorem oddForm_isQuadraticForm : IsQuadraticForm D.oddVectorSpace D.oddForm whe
             + ((p₁.2 + p₂.2) * y.2 + y.2 * (p₁.2 + p₂.2)) := D.polarization_oddForm _ _ _ _
       _ = (polarization D.space.space D.space.form p₁.1 y.1 + polarization D.space.space D.space.form p₂.1 y.1)
             + ((p₁.2 + p₂.2) * y.2 + y.2 * (p₁.2 + p₂.2)) := by
-          rw [(D.space.isQuadraticForm.polarization_isLinearForm y.1).map_add p₁.1 p₂.1]
+          rw [(D.splitForm_isQuadraticForm.polarization_isLinearForm y.1).map_add p₁.1 p₂.1]
       _ = (polarization D.space.space D.space.form p₁.1 y.1 + (p₁.2 * y.2 + y.2 * p₁.2))
             + (polarization D.space.space D.space.form p₂.1 y.1 + (p₂.2 * y.2 + y.2 * p₂.2)) := by ring
       _ = polarization D.oddVectorSpace D.oddForm (p₁.1, p₁.2) (y.1, y.2)
@@ -147,14 +153,14 @@ theorem oddForm_isQuadraticForm : IsQuadraticForm D.oddVectorSpace D.oddForm whe
       _ = polarization D.space.space D.space.form (D.space.space.smul l p.1) y.1
             + ((l * p.2) * y.2 + y.2 * (l * p.2)) := D.polarization_oddForm _ _ _ _
       _ = l * polarization D.space.space D.space.form p.1 y.1 + ((l * p.2) * y.2 + y.2 * (l * p.2)) := by
-          rw [(D.space.isQuadraticForm.polarization_isLinearForm y.1).map_smul l p.1]
+          rw [(D.splitForm_isQuadraticForm.polarization_isLinearForm y.1).map_smul l p.1]
       _ = l * (polarization D.space.space D.space.form p.1 y.1 + (p.2 * y.2 + y.2 * p.2)) := by ring
       _ = l * polarization D.oddVectorSpace D.oddForm (p.1, p.2) (y.1, y.2) := by
           rw [D.polarization_oddForm p.1 y.1 p.2 y.2] }
 
 /-- 本文 `claim_embedding_into_first_component_of_odd_extension_is_isometry` の証明の式変形：q'(in'_1(v)) = q(v)。 -/
 theorem oddForm_oddInclusion (v : W × DualSpace D.spaceW) : D.oddForm (D.oddInclusion v) = D.space.form v := calc
-  D.oddForm (D.oddInclusion v) = D.oddForm (v, complexNumbersVectorSpace.zero) := rfl
+  D.oddForm (D.oddInclusion v) = D.oddForm (v, ComplexVec.zero) := rfl
   _ = D.oddForm (v, 0) := rfl
   _ = D.space.form v + 0 * 0 := rfl
   _ = D.space.form v := by ring
@@ -162,7 +168,7 @@ theorem oddForm_oddInclusion (v : W × DualSpace D.spaceW) : D.oddForm (D.oddInc
 /-- 本文 `claim_embedding_into_first_component_of_odd_extension_is_isometry`：in'_1 は (V,q) から (V',q') への等長写像である。 -/
 theorem oddInclusion_isIsometry :
     IsIsometry D.space.space D.oddVectorSpace D.space.form D.oddForm D.oddInclusion where
-  isQuadraticForm := D.space.isQuadraticForm
+  isQuadraticForm := D.splitForm_isQuadraticForm
   isQuadraticForm' := D.oddForm_isQuadraticForm
   isLinearMap := embedFirst_isLinearMap D.space.space complexNumbersVectorSpace
   map_form := D.oddForm_oddInclusion
@@ -174,7 +180,7 @@ theorem oddForm_oddSecondInclusion_one : D.oddForm (D.oddSecondInclusion 1) = 1 
   _ = D.space.form (D.space.space.smul 0 D.space.space.zero) + 1 * 1 := by
       rw [smul_zero_eq_zero D.space.space 0]
   _ = 0 * (0 * D.space.form D.space.space.zero) + 1 * 1 := by
-      rw [D.space.isQuadraticForm.map_smul 0 D.space.space.zero]
+      rw [D.splitForm_isQuadraticForm.map_smul 0 D.space.space.zero]
   _ = 1 := by ring
 
 /-- 本文 `claim_polarization_of_odd_extension_between_first_component_and_added_unit_vector_is_zero`：
@@ -182,12 +188,12 @@ B_{q'}(in'_1(v), in'_2(1_ℂ)) = 0_ℂ。 -/
 theorem polarization_oddInclusion_oddSecondInclusion_one (v : W × DualSpace D.spaceW) :
     polarization D.oddVectorSpace D.oddForm (D.oddInclusion v) (D.oddSecondInclusion 1) = 0 := calc
   polarization D.oddVectorSpace D.oddForm (D.oddInclusion v) (D.oddSecondInclusion 1)
-      = polarization D.oddVectorSpace D.oddForm (v, complexNumbersVectorSpace.zero) (D.space.space.zero, 1) := rfl
+      = polarization D.oddVectorSpace D.oddForm (v, ComplexVec.zero) (D.space.space.zero, 1) := rfl
   _ = polarization D.oddVectorSpace D.oddForm (v, 0) (D.space.space.zero, 1) := rfl
   _ = polarization D.space.space D.space.form v D.space.space.zero + (0 * 1 + 1 * 0) :=
       D.polarization_oddForm v D.space.space.zero 0 1
   _ = polarization D.space.space D.space.form v D.space.space.zero := by ring
-  _ = 0 := (polarization_isLinearForm_right D.space.space D.space.form D.space.isQuadraticForm v).map_zero
+  _ = 0 := (polarization_isLinearForm_right D.space.space D.space.form D.splitForm_isQuadraticForm v).map_zero
 
 /-! ### 奇数次元の系で固定する記号 -/
 
@@ -230,8 +236,11 @@ theorem oddInclusionHom_γ (v : W × DualSpace D.spaceW) :
 /-- 本文 `def_added_unit_vector_of_odd_extension`：u := in'_2(1_ℂ)。 -/
 def addedUnitVector : (W × DualSpace D.spaceW) × ℂ := D.oddSecondInclusion 1
 
+/-- 本文 `def_clifford_generator_map_of_odd_extension`：γ' : V' → A'（`def_clifford_generator_map` の γ を (V', q') と基底 d' の組に当てたもの）。 -/
+abbrev oddGenerator : (W × DualSpace D.spaceW) × ℂ → D.oddSpace.Cl := D.oddSpace.γ
+
 /-- 本文 `def_added_generator_of_odd_extension_clifford_algebra`：g := γ'(u)。 -/
-def addedGenerator : D.oddSpace.Cl := D.oddSpace.γ D.addedUnitVector
+def addedGenerator : D.oddSpace.Cl := D.oddGenerator D.addedUnitVector
 
 /-- 本文 `claim_square_of_added_generator_is_one`：g ·_{A'} g = 1_{A'}。 -/
 theorem addedGenerator_mul_self :
