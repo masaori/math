@@ -23270,7 +23270,6 @@ A\cap(E\setminus F)
                         "Ising2DLambda.Tools.finiteConnectedGraph_evenEdgeSet_count",
                         "Ising2DLambda.NecSuf.Tools.evenEdgeSet_count",
                         "Ising2DLambda.Tools.finiteConnectedGraph_evenEdgeSet_count_from_necSuf",
-                        "Ising2DLambda.KacWard.cellVertexGraph_evenEdgeSubset_count",
                       ],
                       verification: ["sagemath/check/even-edge-set-count"],
                       statement: [
