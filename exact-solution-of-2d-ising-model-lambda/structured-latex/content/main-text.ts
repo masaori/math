@@ -20995,7 +20995,7 @@ G(F(\mathcal D_\tau,\mathcal D_\upsilon))
                       paragraph(["が成り立つ。ここでは対の昇順化も符号比較も行わない。"]),
                     ],
                     proof: [
-                      paragraph([ref("def_matching_pair_successor"), " により、各 ", math(String.raw`i\in C`), " では ", math(String.raw`\sigma(i)=\tau(i)`), "、各 ", math(String.raw`i\in\mathcal J\setminus C`), " では ", math(String.raw`\sigma(i)=\upsilon(i)`), " である。有限集合はこの二色の非交和だから、"]),
+                      paragraph([ref("claim_matching_pair_permutation"), " により ", math(String.raw`\sigma`), " は置換である。", ref("def_matching_pair_successor"), " により、各 ", math(String.raw`i\in C`), " では ", math(String.raw`\sigma(i)=\tau(i)`), "、各 ", math(String.raw`i\in\mathcal J\setminus C`), " では ", math(String.raw`\sigma(i)=\upsilon(i)`), " である。有限集合はこの二色の非交和だから、"]),
                       displayMath(String.raw`\begin{aligned}
 \prod_{i\in\mathcal J}A_{i,\sigma(i)}
 &=\left(\prod_{i\in C}A_{i,\sigma(i)}\right)
@@ -25050,7 +25050,7 @@ b
 &=2\cdot(b\cdot b)
 &&\bigl(\because\ \text{積の結合則}\bigr)\\
 &<a\cdot a
-&&\bigl(\because\ \text{この場合の仮定}\bigr).
+&&\bigl(\because\ \text{この場合の仮定}\bigr)
 \end{aligned}`),
                               paragraph([
                                 math(String.raw`0<a`),
