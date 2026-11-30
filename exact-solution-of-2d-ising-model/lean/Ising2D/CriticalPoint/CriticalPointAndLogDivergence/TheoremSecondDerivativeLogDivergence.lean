@@ -165,7 +165,7 @@ theorem Sfun_two_pi_sub (θ κ : ℝ) : Sfun (2 * Real.pi - θ) κ = Sfun θ κ 
   rw [show (2 * Real.pi - θ) / 2 = Real.pi - θ / 2 by ring, Real.sin_pi_sub]
 
 theorem d2gammaK_two_pi_sub (θ κ : ℝ) : d2gammaK (2 * Real.pi - θ) κ = d2gammaK θ κ := by
-  simp only [d2gammaK, Qfun, Sfun_two_pi_sub]
+  simp only [d2gammaK, gammaK, Sfun_two_pi_sub]
 
 /-- **人手証明 Step 2**（(R6) の使用）: `∫_0^{2π} = 2∫_0^{π}`。 -/
 theorem integral_fold {κ : ℝ} (hκ : κ ≠ 0) :
@@ -237,7 +237,14 @@ theorem integral_d2gammaK_eq {κ : ℝ} (hκ : κ ≠ 0) :
       = fun θ : ℝ => Real.cosh κ / 2 * (Real.sqrt (Qfun θ κ))⁻¹
         - Real.sinh κ ^ 2 * (1 + 2 * Sfun θ κ) / (8 * Qfun θ κ * Real.sqrt (Qfun θ κ)) := by
     funext θ
-    simp only [d2gammaK]
+    -- `gamma_derivatives_in_kappa` (1) の `sinh γ = 2√(S(1+S))`・`cosh γ = 1+2S` で `S` の式へ書き換える
+    have hQ0 : 0 < Qfun θ κ := Qfun_pos_of_ne_zero θ hκ
+    have hsq : Real.sqrt (Qfun θ κ) ^ 2 = Qfun θ κ := (real_sqrt_nonneg_and_sq _ hQ0.le).2
+    have h3 : (2 * Real.sqrt (Qfun θ κ)) ^ 3 = 8 * Qfun θ κ * Real.sqrt (Qfun θ κ) := by
+      have hx : (2 * Real.sqrt (Qfun θ κ)) ^ 3
+          = 8 * Real.sqrt (Qfun θ κ) ^ 2 * Real.sqrt (Qfun θ κ) := by ring
+      rw [hx, hsq]
+    rw [d2gammaK, sinh_gammaK, cosh_gammaK, h3]
     congr 1
     field_simp
   rw [hfun]

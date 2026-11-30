@@ -304,16 +304,12 @@ Ising2D.conj_smul_matrix
 Ising2D.conj_sub_matrix
 Ising2D.continuousOn_kappaDerivSq
 Ising2D.continuousOn_kappaK
-Ising2D.continuous_gammaK
 Ising2D.cosh_addition_and_half_angle_five
-Ising2D.cosh_gammaK
 Ising2D.cosh_gammaTilde
-Ising2D.cosh_half_gammaK
 Ising2D.cosh_sinh_basic_properties_1
 Ising2D.cvec_apply
 Ising2D.cvec_ne_zero
 Ising2D.cvec_smul
-Ising2D.d2gammaK_eq
 Ising2D.deriv_kappaK_on
 Ising2D.detInv_smul_adjTwo_mul
 Ising2D.det_AMat_eq_gamma1_sq_add
@@ -323,7 +319,6 @@ Ising2D.det_checkPmat
 Ising2D.det_eq_zero_of_ne_zero_mulVec_eq_zero
 Ising2D.det_mul_v0_eq_zero
 Ising2D.det_mul_v1_eq_zero
-Ising2D.dgammaK_eq_sinh_div_sinh
 Ising2D.diagExp
 Ising2D.diagExp_entry_pos
 Ising2D.diagExp_isSymm
@@ -420,7 +415,6 @@ Ising2D.gamma2_thetaMu_of_dvd
 Ising2D.gamma2_thetaTilde_add_int_mul
 Ising2D.gamma2_thetaTilde_ne_zero_of_checkIndex
 Ising2D.gammaFn_periodic
-Ising2D.gammaK_nonneg
 Ising2D.gammaTilde_nonneg
 Ising2D.gval_empty_eq_neg_half_sum
 Ising2D.gval_empty_le_gval
@@ -641,8 +635,6 @@ Ising2D.sigmaZ_nextSite_of_last
 Ising2D.sin_thetaMu_eq_zero_iff
 Ising2D.single_dotProduct_mulVec_single
 Ising2D.sinh_arsinh_eq
-Ising2D.sinh_gammaK
-Ising2D.sinh_half_gammaK
 Ising2D.sinh_two_Kstar_eq_half_inv_tanh_sub_tanh
 Ising2D.smulUnits_val
 Ising2D.smul_cancel_of_matrix_ne_zero

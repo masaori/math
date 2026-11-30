@@ -1867,10 +1867,6 @@ Ising2D.continuousOn_kappaDerivSq	ContinuousOn@Real,Real@Real.pseudoMetricSpace,
 Ising2D.continuousOn_kappaK	ContinuousOn@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
 Ising2D.continuous_Iintegrand	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
 Ising2D.continuous_Jintegrand	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
-Ising2D.continuous_Qfun	Continuous@Prod,Real@instTopologicalSpaceProd,Real.pseudoMetricSpace
-Ising2D.continuous_Qfun	Prod
-Ising2D.continuous_Qfun	Prod.fst
-Ising2D.continuous_Qfun	Prod.snd
 Ising2D.continuous_Qfun_fixed	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
 Ising2D.continuous_Sfun	Continuous@Prod,Real@instTopologicalSpaceProd,Real.pseudoMetricSpace
 Ising2D.continuous_Sfun	Prod
@@ -1968,8 +1964,6 @@ Ising2D.cvec_smul	HSMul.hSMul@Complex,→[?,Complex],→[?,Complex]@Function.has
 Ising2D.cvec_smul	HSMul.hSMul@Real,→[?,Real],→[?,Real]@Function.hasSMul
 Ising2D.d2gammaK	Real.cosh
 Ising2D.d2gammaK	Real.sinh
-Ising2D.d2gammaK_eq	Real.cosh
-Ising2D.d2gammaK_eq	Real.sinh
 Ising2D.d2gammaK_two_pi_sub	Real.pi
 Ising2D.deltaMod	Dvd.dvd@Int@Int.instDvd
 Ising2D.deltaMod	ite@Complex,Dvd.dvd@Int.decidableDvd
@@ -1988,7 +1982,6 @@ Ising2D.det_mul_v0_eq_zero	Matrix.det@Fin@instDecidableEqFin,Fin.fintype,Complex
 Ising2D.det_mul_v1_eq_zero	Matrix.det@Fin@instDecidableEqFin,Fin.fintype,Complex.commRing
 Ising2D.det_two_by_two_def	Matrix.det@Fin@instDecidableEqFin,Fin.fintype,Complex.commRing
 Ising2D.dgammaK	Real.sinh
-Ising2D.dgammaK_eq_sinh_div_sinh	Real.sinh
 Ising2D.diagExp	DecidableEq
 Ising2D.diagExp	Matrix.diagonal@?,Real@?,Real.instZero
 Ising2D.diagExp	Matrix@?,?,Real
@@ -2720,7 +2713,6 @@ Ising2D.halfK1SmulD	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Mat
 Ising2D.halfK1SmulD_eq_diagonal	Matrix.diagonal@Ising2D.Conf,Complex@?,Complex.instZero
 Ising2D.halfSign	ite@Real,Eq@instDecidableEqFin
 Ising2D.hasDerivAt_Kstar	Real.sinh
-Ising2D.hasDerivAt_Qfun	Real.sinh
 Ising2D.hasDerivAt_Sfun	Real.sinh
 Ising2D.hasDerivAt_arsinh_form	Real.arsinh
 Ising2D.hasDerivAt_hCoshOverSinhSq	Real.cosh
@@ -4281,7 +4273,6 @@ Ising2D.sinh_is_odd	Real.sinh
 Ising2D.sinh_le_mul_cosh_of_nonneg	Real.cosh
 Ising2D.sinh_le_mul_cosh_of_nonneg	Real.sinh
 Ising2D.sinh_le_sinh_of_le	Real.sinh
-Ising2D.sinh_sq_div_four_le_Qfun	Real.sinh
 Ising2D.sinh_strictly_increasing	Real.sinh
 Ising2D.sinh_sub_formula	Real.cosh
 Ising2D.sinh_sub_formula	Real.sinh

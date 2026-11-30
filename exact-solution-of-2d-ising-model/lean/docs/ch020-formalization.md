@@ -140,12 +140,12 @@
 | --- | --- | --- |
 | `Ising2D.Sfun` / `Qfun` / `gammaK` | `S(θ,κ) := sinh²(κ/2)+sin²(θ/2)`、`Q := S(1+S)`、`γ := 2 arcsinh√S` | (1) |
 | `Ising2D.Sfun_nonneg` / `Sfun_pos_of_ne_zero` / `Qfun_pos_of_ne_zero` / `sqrt_Qfun_pos` | 正値性（`κ ≠ 0` で `S > 0`） | (1) |
-| `Ising2D.sinh_half_gammaK` / `cosh_half_gammaK` / `sinh_gammaK` / `cosh_gammaK` | **`sinh(γ/2)=√S`, `sinh γ = 2√Q`, `cosh γ = 1+2S`** | (1) |
-| `Ising2D.hasDerivAt_Sfun` / `hasDerivAt_Qfun` / `hasDerivAt_gammaK` | `∂S/∂κ`, `∂Q/∂κ`, `∂γ/∂κ` の存在と値 | (2) |
-| `Ising2D.dgammaK` / `dgammaK_eq_sinh_div_sinh` | **`∂γ/∂κ = sinh κ / sinh γ`** | (2) 第 1 式 |
+| `Ising2D.sinh_half_gammaK` / `cosh_half_gammaK` / `sinh_gammaK` / `cosh_gammaK` | **`sinh(γ/2)=√S`, `cosh(γ/2)=√(1+S)`, `sinh γ = 2rt = 2√Q`, `cosh γ = 1+2S`** | (1) |
+| `Ising2D.hasDerivAt_Sfun` / `hasDerivAt_gammaK` | `∂S/∂κ`, `∂γ/∂κ` の存在と値 | (2) |
+| `Ising2D.dgammaK` | **`∂γ/∂κ = sinh κ / sinh γ`**（定義） | (2) 第 1 式 |
 | `Ising2D.abs_dgammaK_le_one` | **`\|∂γ/∂κ\| ≤ 1`** | (3) |
-| `Ising2D.hasDerivAt_dgammaK` / `d2gammaK` / `d2gammaK_eq` | **`∂²γ/∂κ² = cosh κ/sinh γ - sinh²κ cosh γ/sinh³γ`** | (4) |
-| `Ising2D.sinh_sq_div_four_le_Qfun` | `sinh²(κ/2)·(…)/4 ≤ Q`（下界評価） | (4) の評価 |
+| `Ising2D.hasDerivAt_dgammaK` / `d2gammaK` | **`∂²γ/∂κ² = cosh κ/sinh γ - sinh²κ cosh γ/sinh³γ`**（定義） | (2) 第 2 式 |
+| `Ising2D.abs_dgammaK_le_one` の証明の中 | `sinh²γ - sinh²κ = 4 sin²(θ/2)(1+S+sinh²(κ/2)) ≥ 0` | (3) |
 | `Ising2D.continuous_*`（10 本） | `S, Q, γ, ∂γ/∂κ, ∂²γ/∂κ²` の（2 変数・1 変数固定の）連続性 | (R5) 適用のため |
 
 ### 1.5 `MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimElementarySineBounds.lean`（ラベル `elementary_sine_bounds`・`sine_half_angle_linear_bounds`・`def_sine_bound_constant`）

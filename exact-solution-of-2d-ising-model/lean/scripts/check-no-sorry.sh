@@ -2666,21 +2666,15 @@ targets=(
   Ising2D.Sfun_pos_of_ne_zero
   Ising2D.Qfun_pos_of_ne_zero
   Ising2D.sqrt_Qfun_pos
-  Ising2D.gammaK_nonneg
   Ising2D.sinh_half_gammaK
   Ising2D.cosh_half_gammaK
   Ising2D.sinh_gammaK
   Ising2D.cosh_gammaK
   Ising2D.hasDerivAt_Sfun
-  Ising2D.hasDerivAt_Qfun
   Ising2D.hasDerivAt_gammaK
-  Ising2D.dgammaK_eq_sinh_div_sinh
   Ising2D.hasDerivAt_dgammaK
-  Ising2D.d2gammaK_eq
-  Ising2D.sinh_sq_div_four_le_Qfun
   Ising2D.abs_dgammaK_le_one
   Ising2D.continuous_Sfun
-  Ising2D.continuous_Qfun
   Ising2D.continuous_gammaK
   Ising2D.continuousOn_dgammaK
   Ising2D.continuousOn_d2gammaK
