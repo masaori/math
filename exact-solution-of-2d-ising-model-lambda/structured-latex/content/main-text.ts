@@ -20827,7 +20827,7 @@ p(\tau(j))&=\upsilon(\tau(\tau(j)))&&\bigl(\because\ \blkref{def_matching_pair_s
                       paragraph(["が成り立つ。"]),
                     ],
                     proof: [
-                      paragraph(["任意の ", math(String.raw`i\in\mathcal J`), " を固定し、", math(String.raw`S:=\operatorname{Orb}_\sigma(i)`), "、", math(String.raw`m:=m_\sigma(i)`), "、", math(String.raw`D:=C_{\tau,\upsilon}`), " と略す。", ref("claim_matching_pair_reverse_orbit"), " と有限集合の最小元の一意性により"]),
+                      paragraph([ref("claim_even_orbit_coloring"), " の一歩ごとの色反転を ", ref("claim_alternating_neighbor_matchings"), " に適用すると、", math(String.raw`\tau,\upsilon`), " は不動点のない対合である。任意の ", math(String.raw`i\in\mathcal J`), " を固定し、", math(String.raw`S:=\operatorname{Orb}_\sigma(i)`), "、", math(String.raw`m:=m_\sigma(i)`), "、", math(String.raw`D:=C_{\tau,\upsilon}`), " と略す。", ref("claim_matching_pair_reverse_orbit"), " と有限集合の最小元の一意性により"]),
                       displayMath(String.raw`\begin{aligned}
 m_{\tau,\upsilon}(i)&=m_\sigma(i)&&\bigl(\because\ \blkref{claim_matching_pair_reverse_orbit},\ \blkref{def_matching_pair_component_minimum},\ \blkref{def_even_orbit_minimum}\bigr)\\
 &=m&&\bigl(\because\ m\text{ の略記}\bigr)
@@ -108176,7 +108176,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
 \rho_{\overline{\mathbb Q}\to\mathbb C}(z^0)
 &=\rho_{\overline{\mathbb Q}\to\mathbb C}(1)&&\bigl(\because\ \overline{\mathbb Q}\text{ の零乗}\bigr)\\
 &=1&&\bigl(\because\ \blkref{claim_complex_realization_preserves_multiplication}\text{ の単位元保存}\bigr)\\
-&=\rho_{\overline{\mathbb Q}\to\mathbb C}(z)^0&&\bigl(\because\ \mathbb C\text{ の零乗}\bigr).
+&=\rho_{\overline{\mathbb Q}\to\mathbb C}(z)^0&&\bigl(\because\ \mathbb C\text{ の零乗}\bigr)
 \end{aligned}`),
                   paragraph([
                     math(String.raw`n`), " で等式が成り立つと仮定すると、",
@@ -108186,7 +108186,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
 &=\rho_{\overline{\mathbb Q}\to\mathbb C}(z^n z)&&\bigl(\because\ \overline{\mathbb Q}\text{ の冪の定義}\bigr)\\
 &=\rho_{\overline{\mathbb Q}\to\mathbb C}(z^n)\rho_{\overline{\mathbb Q}\to\mathbb C}(z)&&\bigl(\because\ \blkref{claim_complex_realization_preserves_multiplication}\bigr)\\
 &=\rho_{\overline{\mathbb Q}\to\mathbb C}(z)^n\rho_{\overline{\mathbb Q}\to\mathbb C}(z)&&\bigl(\because\ \text{帰納法の仮定}\bigr)\\
-&=\rho_{\overline{\mathbb Q}\to\mathbb C}(z)^{n+1}&&\bigl(\because\ \mathbb C\text{ の冪の定義}\bigr).
+&=\rho_{\overline{\mathbb Q}\to\mathbb C}(z)^{n+1}&&\bigl(\because\ \mathbb C\text{ の冪の定義}\bigr)
 \end{aligned}`),
                   paragraph([
                     "次に ", math(String.raw`c\in\{0,1\}`), " と置く。",
@@ -108201,7 +108201,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
 &=\rho_{R\to\mathbb R}((-1)^c)+i\rho_{R\to\mathbb R}(0)
 &&\bigl(\because\ \blkref{def_complex_algebraic_realization}\text{ と }(-1)^c=(-1)^c+0\omega\bigr)\\
 &=(-1)^c+i0&&\bigl(\because\ \blkref{claim_cut_realization_agrees_on_rationals}\bigr)\\
-&=(-1)^c&&\bigl(\because\ \mathbb C\text{ の零元}\bigr).
+&=(-1)^c&&\bigl(\because\ \mathbb C\text{ の零元}\bigr)
 \end{aligned}`),
                   paragraph([
                     math(String.raw`\varpi\in\mathcal U_a`), " と ",
@@ -108219,7 +108219,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
 \rho_{\overline{\mathbb Q}\to\mathbb C}(\varsigma)^L
 &=\rho_{\overline{\mathbb Q}\to\mathbb C}(\varsigma^L)&&\bigl(\because\ \text{上の帰納法}\bigr)\\
 &=\rho_{\overline{\mathbb Q}\to\mathbb C}((-1)^b)&&\bigl(\because\ \blkref{def_vertical_twisted_modes}\bigr)\\
-&=(-1)^b&&\bigl(\because\ b\in\{0,1\}\text{ と上の有理数の実現}\bigr).
+&=(-1)^b&&\bigl(\because\ b\in\{0,1\}\text{ と上の有理数の実現}\bigr)
 \end{aligned}`),
                 ],
               },
