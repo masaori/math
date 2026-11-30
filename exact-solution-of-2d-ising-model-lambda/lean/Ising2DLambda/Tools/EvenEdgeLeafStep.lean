@@ -56,7 +56,8 @@ theorem evenEdge_leafStep (n : ℕ) (A E F : Finset (Sym2 (Fin n)))
       exact ⟨w, hwf, by simp [hwU]⟩
   -- The one-edge toggle is confined to F.
   · by_cases hb' : b
-    · simpa [hb'] using treeEdge_toggle_outside n A E F e heF
+    · simpa [hb'] using treeEdge_toggles_outside n A E F [e]
+        (by intro f hf; simpa using (show f = e from by simpa using hf) ▸ heF)
     · simp [hb']
   · by_cases hb' : b
     · exact Or.inr (by simp [hb'])

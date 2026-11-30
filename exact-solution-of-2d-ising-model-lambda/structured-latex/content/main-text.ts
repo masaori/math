@@ -25413,7 +25413,7 @@ b&=0&&\bigl(\because\ 0\le b,\ b\le0,\ \text{順序の反対称性}\bigr).
                               displayMath(String.raw`\neg(b<0)\qquad\bigl(\because\ 0\le b,\ \text{順序の三分律}\bigr)`),
                               paragraph(["逆元側の第三条件から ", math(String.raw`b<0`), " でもあり、矛盾する。"]),
                               paragraph([math(String.raw`(a,b)`), " が第二条件、", math(String.raw`(-a,-b)`), " が第一条件のとき。"]),
-                              displayMath(String.raw`\neg(0<a)\qquad\bigl(\because\ a\le0,\ \text{順序の三分律}\bigr).`),
+                              displayMath(String.raw`\neg(0<a)\qquad\bigl(\because\ a\le0,\ \text{順序の三分律}\bigr)`),
                               paragraph(["元の組の第二条件から ", math(String.raw`0<a`), " でもあり、矛盾する。"]),
                               paragraph(["両方が第二条件のとき。"]),
                               displayMath(String.raw`\neg(a<0)\qquad\bigl(\because\ 0<a,\ \text{順序の三分律からの非対称性}\bigr).`),
