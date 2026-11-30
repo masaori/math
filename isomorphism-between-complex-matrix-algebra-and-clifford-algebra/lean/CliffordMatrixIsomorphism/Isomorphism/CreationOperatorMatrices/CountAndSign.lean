@@ -6,8 +6,9 @@
   本文のラベル                                                 このファイル
   def_count_of_subset_elements_below_index                     countBelow・countBelow_one・
                                                                countBelow_succ_succ_of_mem・countBelow_succ_succ_of_not_mem
-  claim_count_below_index_after_adding_one_element             unionSingleton・mem_unionSingleton_iff_of_ne・
-                                                               self_mem_unionSingleton・countBelow_unionSingleton
+  claim_count_below_index_after_adding_one_element             countBelow_unionSingleton
+  def_power_set_of_first_m_positive_integers                   unionSingleton（T ∪ {j} ∈ P_M）・
+                                                               mem_unionSingleton_iff_of_ne・self_mem_unionSingleton
   claim_count_below_index_vanishes_without_smaller_elements    countBelow_eq_zero_of_forall_ge
 
 表し方:
@@ -47,7 +48,7 @@ theorem countBelow_succ_succ_of_not_mem {M : ℕ} (T : PowerSet M) (k : ℕ) (h 
     countBelow T (k + 2) = countBelow T (k + 1) := by
   rw [countBelow, if_neg h]
 
-/-- 本文 `claim_count_below_index_after_adding_one_element` の準備：T ⊆ {1,…,M} と j ∈ {1,…,M} から
+/-- 本文 `def_power_set_of_first_m_positive_integers` の P_M の定義から：T ⊆ {1,…,M} と j ∈ {1,…,M} から
 T ∪ {j} ⊆ {1,…,M} なので、T ∪ {j} ∈ P_M。 -/
 def unionSingleton {M : ℕ} (T : PowerSet M) (j : ℕ) (hj : 1 ≤ j ∧ j ≤ M) : PowerSet M :=
   ⟨T.1 ∪ {j}, fun t ht => by
@@ -58,8 +59,9 @@ def unionSingleton {M : ℕ} (T : PowerSet M) (j : ℕ) (hj : 1 ≤ j ∧ j ≤ 
       rw [htj]
       exact hj⟩
 
-/-- 本文 `claim_count_below_index_after_adding_one_element` の準備（⋆）：t ≠ j なら t ∈ T ∪ {j} と t ∈ T は同値
-（和集合と {j} の定義）。 -/
+/-- 本文 `def_power_set_of_first_m_positive_integers` の P_M の元 T ∪ {j} について、和集合と一元集合の定義から：
+t ≠ j なら t ∈ T ∪ {j} と t ∈ T は同値。
+本文 claim_count_below_index_after_adding_one_element の証明の（⋆）に当たる。 -/
 theorem mem_unionSingleton_iff_of_ne {M : ℕ} (T : PowerSet M) (j : ℕ) (hj : 1 ≤ j ∧ j ≤ M) (t : ℕ)
     (htj : t ≠ j) : t ∈ (unionSingleton T j hj).1 ↔ t ∈ T.1 := by
   constructor
@@ -71,7 +73,8 @@ theorem mem_unionSingleton_iff_of_ne {M : ℕ} (T : PowerSet M) (j : ℕ) (hj : 
   · intro ht
     exact Or.inl ht
 
-/-- 本文 `claim_count_below_index_after_adding_one_element` の準備：j ∈ T ∪ {j}。 -/
+/-- 本文 `def_power_set_of_first_m_positive_integers` の P_M の元 T ∪ {j} について、和集合と一元集合の定義から：
+j ∈ T ∪ {j}。 -/
 theorem self_mem_unionSingleton {M : ℕ} (T : PowerSet M) (j : ℕ) (hj : 1 ≤ j ∧ j ≤ M) :
     j ∈ (unionSingleton T j hj).1 :=
   -- j ∈ {j} は j = j（{j} の定義）

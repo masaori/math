@@ -200,9 +200,10 @@ theorem homomorphismFromMatrix_isHom :
     IsComplexAlgebraHomomorphism D.matrixAlgebra D.space.cliffordAlgebra D.homomorphismFromMatrix := by
   let A := D.space.cliffordAlgebra
   let Av := A.toComplexVectorSpace
-  let B := D.matrixAlgebra
-  let Bv := B.toComplexVectorSpace
   let hX := isFiniteSet_powerSet D.M
+  -- B := Mat_{P_M}(ℂ) は ℂ-代数（claim_matrices_indexed_by_finite_set_form_complex_algebra）
+  let B := matricesComplexAlgebra hX
+  let Bv := B.toComplexVectorSpace
   let E := D.matrixUnitElement
   let Ψ := D.homomorphismFromMatrix
   have hΨ : IsComplexLinearMap Bv Av Ψ := D.homomorphismFromMatrix_isLinearMap

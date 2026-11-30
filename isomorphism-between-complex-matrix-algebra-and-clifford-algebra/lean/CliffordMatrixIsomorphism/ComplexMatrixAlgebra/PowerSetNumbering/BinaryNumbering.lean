@@ -5,11 +5,10 @@
   本文のラベル                                         このファイル
   def_binary_numbering_of_power_set                    twoPower（2^M）・twoPower_succ（2^M = 2^{M-1} + 2^{M-1}）・
                                                        binaryNumbering（e_M）・
-                                                       binaryNumbering_succ_of_le・binaryNumbering_succ_of_gt（e_M の二つの場合）
-  claim_binary_numbering_is_numbering_of_power_set     not_mem_binaryNumbering_succ_of_le（（ア））・
-                                                       mem_binaryNumbering_succ_of_gt（（イ））・
-                                                       mem_binaryNumbering_succ_iff_of_gt（（ウ））・
-                                                       binaryNumbering_isNumbering・isFiniteSet_powerSet
+                                                       binaryNumbering_succ_of_le・binaryNumbering_succ_of_gt（e_M の二つの場合）・
+                                                       not_mem_binaryNumbering_succ_of_le・mem_binaryNumbering_succ_of_gt・
+                                                       mem_binaryNumbering_succ_iff_of_gt（定め方から従う、次の主張の証明の（ア）（イ）（ウ））
+  claim_binary_numbering_is_numbering_of_power_set     binaryNumbering_isNumbering・isFiniteSet_powerSet
 
 Lean の帰納的定義は M + 1 の段を M の段から作るので、本文の e_{M-1}・2^{M-1}・{1,…,M-1} は
 e_M・2^M・{1,…,M} と読み、本文の e_M・{M} は e_{M+1}・{M+1} と読む。
@@ -75,7 +74,7 @@ theorem binaryNumbering_succ_of_gt (M : ℕ) (k : Idx (twoPower (M + 1))) (hk : 
       = (binaryNumbering M ⟨k.1 - twoPower M, sub_twoPower_mem k hk⟩).1 ∪ {M + 1} := by
   simp only [binaryNumbering, dif_neg hk]
 
-/-- 本文 `claim_binary_numbering_is_numbering_of_power_set` の（ア）：k ≤ h なら M ∉ e_M(k)。 -/
+/-- 本文 `def_binary_numbering_of_power_set` の定め方から（本文 claim_binary_numbering_is_numbering_of_power_set の証明の（ア））：k ≤ h なら M ∉ e_M(k)。 -/
 theorem not_mem_binaryNumbering_succ_of_le (M : ℕ) (k : Idx (twoPower (M + 1)))
     (hk : k.1 ≤ twoPower M) : M + 1 ∉ (binaryNumbering (M + 1) k).1 := by
   -- e_M(k) = e_{M-1}(k) ⊆ {1,…,M-1} であり、M ∉ {1,…,M-1}
@@ -84,14 +83,14 @@ theorem not_mem_binaryNumbering_succ_of_le (M : ℕ) (k : Idx (twoPower (M + 1))
   have h := ((binaryNumbering M ⟨k.1, k.2.1, hk⟩).2 (M + 1) hM).2
   omega
 
-/-- 本文 `claim_binary_numbering_is_numbering_of_power_set` の（イ）：k > h なら M ∈ e_M(k)。 -/
+/-- 本文 `def_binary_numbering_of_power_set` の定め方から（本文 claim_binary_numbering_is_numbering_of_power_set の証明の（イ））：k > h なら M ∈ e_M(k)。 -/
 theorem mem_binaryNumbering_succ_of_gt (M : ℕ) (k : Idx (twoPower (M + 1)))
     (hk : ¬ k.1 ≤ twoPower M) : M + 1 ∈ (binaryNumbering (M + 1) k).1 := by
   -- e_M(k) = e_{M-1}(k - h) ∪ {M} であり、M ∈ {M}
   rw [binaryNumbering_succ_of_gt M k hk]
   exact Or.inr rfl
 
-/-- 本文 `claim_binary_numbering_is_numbering_of_power_set` の（ウ）：k > h なら、
+/-- 本文 `def_binary_numbering_of_power_set` の定め方から（本文 claim_binary_numbering_is_numbering_of_power_set の証明の（ウ））：k > h なら、
 すべての t ∈ {1,…,M-1} について t ∈ e_M(k) ⟺ t ∈ e_{M-1}(k - h)。 -/
 theorem mem_binaryNumbering_succ_iff_of_gt (M : ℕ) (k : Idx (twoPower (M + 1)))
     (hk : ¬ k.1 ≤ twoPower M) (t : ℕ) (ht : t ≤ M) :

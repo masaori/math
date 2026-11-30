@@ -239,7 +239,8 @@ theorem matrixValuedMap_isLinearMap :
 theorem matrixValuedMap_mul_self (p : W × DualSpace D.spaceW) :
     D.matrixAlgebra.mul (D.matrixValuedMap p) (D.matrixValuedMap p)
       = D.matrixAlgebra.smul (D.space.form p) D.matrixAlgebra.one := by
-  let B := D.matrixAlgebra
+  -- B := Mat_{P_M}(ℂ) は ℂ-代数（claim_matrices_indexed_by_finite_set_form_complex_algebra。P_M は有限集合）
+  let B := matricesComplexAlgebra (isFiniteSet_powerSet D.M)
   let Bv := B.toComplexVectorSpace
   let x := p.1
   let g := p.2
@@ -367,8 +368,9 @@ theorem existsUnique_homomorphismToMatrix :
       ∀ Φ' : D.space.Cl → Mat (PowerSet D.M),
         (IsComplexAlgebraHomomorphism D.space.cliffordAlgebra D.matrixAlgebra Φ' ∧
           ∀ v, Φ' (D.space.γ v) = D.matrixValuedMap v) → Φ' = Φ :=
-  D.space.universalProperty D.matrixAlgebra D.matrixValuedMap D.matrixValuedMap_isLinearMap
-    D.matrixValuedMap_mul_self
+  -- 代数 A := Mat_{P_M}(ℂ)（claim_matrices_indexed_by_finite_set_form_complex_algebra。P_M は有限集合）に普遍性を当てる
+  D.space.universalProperty (matricesComplexAlgebra (isFiniteSet_powerSet D.M)) D.matrixValuedMap
+    D.matrixValuedMap_isLinearMap D.matrixValuedMap_mul_self
 
 /-- 本文 `def_homomorphism_from_clifford_algebra_to_matrix_algebra`：存在と一意性の主張のただ一つの準同型 Φ。 -/
 def homomorphismToMatrix : D.space.Cl → Mat (PowerSet D.M) :=

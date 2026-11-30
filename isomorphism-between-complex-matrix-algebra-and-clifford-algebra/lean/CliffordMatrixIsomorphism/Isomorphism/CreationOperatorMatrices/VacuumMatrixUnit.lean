@@ -433,7 +433,9 @@ open Classical in
 /-- 本文 `claim_vacuum_matrix_unit_times_reverse_ordered_product_of_selected_annihilation_matrices` の
 z_t := c_t^T（t ∈ T）、1_{Mat}（t ∉ T）。 -/
 noncomputable def selectedAnnihilation (M : ℕ) (T : PowerSet M) (t : ℕ) : Mat (PowerSet M) :=
-  if h : t ∈ T.1 then annihilationMatrix M t (T.2 t h) else Mat.one
+  -- 番号 t を先に束ねるのは、t ≤ M の証明が selectedCreation の同じ型の補助の証明と共有されないようにするため
+  -- （共有されると、検査はこの定義が selectedCreation を使うと数える）。
+  (fun (t' : ℕ) (T' : PowerSet M) => if h : t' ∈ T'.1 then annihilationMatrix M t' (T'.2 t' h) else Mat.one) t T
 
 /-- 本文の番号を逆順に並べ直した族 ž_k := z_{M+1-k}。 -/
 noncomputable def reversedSelectedAnnihilation (M : ℕ) (T : PowerSet M) (k : ℕ) : Mat (PowerSet M) :=

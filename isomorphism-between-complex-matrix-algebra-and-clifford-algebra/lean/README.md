@@ -99,6 +99,10 @@ import されていること、字面に `sorry`・`admit` が無いこと、名
 - **一対一** `bash scripts/text-and-concrete-one-to-one/check.sh`: 本文の定義・主張・定理の全てに具体版の宣言があり、本文の主張・定理が
   証明と主張で引く主張・定理と、具体版の証明が使う主張・定理が一致すること。たどり方は `scripts/text-and-concrete-one-to-one/compare.ts`。
   台帳は `text-and-concrete-one-to-one-ledger.txt`。
+  定義から直ちに従う補題（T ∪ {j} ∈ P_M、e_M の場合ごとの所属など）は、その定義のブロックのラベルを docstring の最初に書く。
+  主張のラベルの下に置くと、使う側の証明がその主張を使うと数えられる。型の同じ補助の証明（`_proof_1`）は宣言をまたいで
+  共有されるので、ある定義が別の定義の補助の証明を使い回すと、その定義を使ったと数えられる。束縛の順を変えると共有を断てる
+  （`VacuumMatrixUnit.lean` の `selectedAnnihilation`）。
 - **未定義の記号** `bash scripts/mathlib-symbols-undefined-in-text/check.sh`: 具体版の定義と主張に出る mathlib・Lean 本体の記号が、
   許可の一覧 `mathlib-symbols-defined-or-declared-in-text.txt` に載るものだけであること。載せてよいのは、本文が定義して具体版が本文の定義どおりに
   定めている記号か、本文の定義のブロックが外から持ち込むと宣言し、使う性質を列挙した記号だけで、行にそのブロックのラベルを書く。

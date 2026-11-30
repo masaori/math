@@ -35,7 +35,7 @@
   a_{T,≤m} の分解は本文の m ∈ {1,…,M} を Lean では m + 1 と書き、M による上限を使わない。
 - 本文が番号の上限を書き換える行（i - 1 + 1 = i、p - 1 = M - i、M - p = i - 1、(m - 1) + 1 - r = m - r など）は、整数の計算として `omega` で書く。
 - 符号 ς は `sign`、N_i(T) は `countBelow T i`（`Isomorphism/CreationOperatorMatrices/`）。
-  本文の「ℂ の計算 (-1_ℂ)·(-1_ℂ) = 1_ℂ」は `neg_one_mul_neg_one`（`Sign.lean`）を引く。
+  本文の「ℂ の計算 (-1_ℂ)·(-1_ℂ) = 1_ℂ」は ℂ の計算（`norm_num`）で書く。
 
 必要十分版は `NecSuf/Isomorphism/LocalIdentities/LocalIdentities.lean`、導出版は `LocalIdentitiesFromNecSuf.lean`。
 -/
@@ -135,7 +135,7 @@ theorem annihilation_commute_vacuumFactor {i j : ℕ} (hi : 1 ≤ i ∧ i ≤ D.
     _ = A.smul ((-1) * (-1)) (A.mul (D.annihilation j) (A.mul (D.creation j) (D.annihilation i))) :=
         (A.smul_assoc _ _ _).symm
     _ = A.smul 1 (A.mul (D.annihilation j) (A.mul (D.creation j) (D.annihilation i))) := by
-        rw [neg_one_mul_neg_one]
+        rw [show (-1 : ℂ) * (-1) = 1 by norm_num]
     _ = A.mul (D.annihilation j) (A.mul (D.creation j) (D.annihilation i)) := A.one_smul _
     _ = A.mul (A.mul (D.annihilation j) (D.creation j)) (D.annihilation i) := (A.mul_assoc _ _ _).symm
     _ = A.mul (D.vacuumFactor j) (D.annihilation i) := rfl
@@ -170,7 +170,7 @@ theorem creation_commute_vacuumFactor {i j : ℕ} (hi : 1 ≤ i ∧ i ≤ D.M) (
     _ = A.smul ((-1) * (-1)) (A.mul (D.annihilation j) (A.mul (D.creation j) (D.creation i))) :=
         (A.smul_assoc _ _ _).symm
     _ = A.smul 1 (A.mul (D.annihilation j) (A.mul (D.creation j) (D.creation i))) := by
-        rw [neg_one_mul_neg_one]
+        rw [show (-1 : ℂ) * (-1) = 1 by norm_num]
     _ = A.mul (D.annihilation j) (A.mul (D.creation j) (D.creation i)) := A.one_smul _
     _ = A.mul (A.mul (D.annihilation j) (D.creation j)) (D.creation i) := (A.mul_assoc _ _ _).symm
     _ = A.mul (D.vacuumFactor j) (D.creation i) := rfl
@@ -190,73 +190,81 @@ theorem creation_mul_initialCreationProduct {i : ℕ} (T : PowerSet D.M) :
               (D.creation i)) := by
   let A := D.space.cliffordAlgebra
   let y := D.selectedCreationFactor T
-  intro m
-  induction m with
-  | zero =>
-    intro _
-    calc A.mul (D.creation i) (ComplexAlgebra.orderedProduct A 0 y)
-        = A.mul (D.creation i) A.one := rfl
-      _ = D.creation i := A.mul_one _
-      _ = A.smul 1 (D.creation i) := (A.one_smul _).symm
-      _ = A.smul 1 (A.mul A.one (D.creation i)) := by rw [A.one_mul (D.creation i)]
-      _ = A.smul (sign 0) (A.mul A.one (D.creation i)) := by rw [sign_zero]
-      _ = A.smul (sign (countBelow T 1)) (A.mul A.one (D.creation i)) := by rw [countBelow_one]
-      _ = A.smul (sign (countBelow T (0 + 1))) (A.mul (ComplexAlgebra.orderedProduct A 0 y) (D.creation i)) := rfl
-  | succ m ih =>
-    intro hm
-    have ih' := ih (by omega)
-    by_cases hmT : m + 1 ∈ T.1
-    · -- m + 1 ∈ T のとき y_{m+1} = a†_{m+1}
-      have hy : y (m + 1) = D.creation (m + 1) := D.selectedCreationFactor_of_mem hmT
-      calc A.mul (D.creation i) (ComplexAlgebra.orderedProduct A (m + 1) y)
-          = A.mul (D.creation i) (A.mul (ComplexAlgebra.orderedProduct A m y) (D.creation (m + 1))) := by
-            rw [show ComplexAlgebra.orderedProduct A (m + 1) y = A.mul (ComplexAlgebra.orderedProduct A m y) (y (m + 1)) from rfl, hy]
-        _ = A.mul (A.mul (D.creation i) (ComplexAlgebra.orderedProduct A m y)) (D.creation (m + 1)) :=
-            (A.mul_assoc _ _ _).symm
-        _ = A.mul (A.smul (sign (countBelow T (m + 1))) (A.mul (ComplexAlgebra.orderedProduct A m y) (D.creation i)))
-              (D.creation (m + 1)) := by rw [ih']
-        _ = A.smul (sign (countBelow T (m + 1)))
-              (A.mul (A.mul (ComplexAlgebra.orderedProduct A m y) (D.creation i)) (D.creation (m + 1))) :=
-            (A.smul_mul_left _ _ _).symm
-        _ = A.smul (sign (countBelow T (m + 1)))
-              (A.mul (ComplexAlgebra.orderedProduct A m y) (A.mul (D.creation i) (D.creation (m + 1)))) := by
-            rw [A.mul_assoc (ComplexAlgebra.orderedProduct A m y) (D.creation i) (D.creation (m + 1))]
-        _ = A.smul (sign (countBelow T (m + 1)))
-              (A.mul (ComplexAlgebra.orderedProduct A m y) (A.smul (-1) (A.mul (D.creation (m + 1)) (D.creation i)))) := by
-            rw [mul_eq_neg_one_smul_swap A (D.creation i) (D.creation (m + 1)) (D.creation_anticommute i (m + 1))]
-        _ = A.smul (sign (countBelow T (m + 1)))
-              (A.smul (-1) (A.mul (ComplexAlgebra.orderedProduct A m y) (A.mul (D.creation (m + 1)) (D.creation i)))) := by
-            rw [← A.smul_mul_right (-1) (ComplexAlgebra.orderedProduct A m y) (A.mul (D.creation (m + 1)) (D.creation i))]
-        _ = A.smul (sign (countBelow T (m + 1)) * (-1))
-              (A.mul (ComplexAlgebra.orderedProduct A m y) (A.mul (D.creation (m + 1)) (D.creation i))) :=
-            (A.smul_assoc _ _ _).symm
-        _ = A.smul ((-1) * sign (countBelow T (m + 1)))
-              (A.mul (ComplexAlgebra.orderedProduct A m y) (A.mul (D.creation (m + 1)) (D.creation i))) := by
-            rw [mul_comm (sign (countBelow T (m + 1))) (-1)]
-        _ = A.smul (sign (countBelow T (m + 1) + 1))
-              (A.mul (ComplexAlgebra.orderedProduct A m y) (A.mul (D.creation (m + 1)) (D.creation i))) := by
-            rw [sign_succ]
-        _ = A.smul (sign (countBelow T (m + 2)))
-              (A.mul (ComplexAlgebra.orderedProduct A m y) (A.mul (D.creation (m + 1)) (D.creation i))) := by
-            rw [countBelow_succ_succ_of_mem T m hmT]
-        _ = A.smul (sign (countBelow T (m + 2)))
-              (A.mul (A.mul (ComplexAlgebra.orderedProduct A m y) (D.creation (m + 1))) (D.creation i)) := by
-            rw [A.mul_assoc (ComplexAlgebra.orderedProduct A m y) (D.creation (m + 1)) (D.creation i)]
-        _ = A.smul (sign (countBelow T (m + 1 + 1))) (A.mul (ComplexAlgebra.orderedProduct A (m + 1) y) (D.creation i)) := by
-            rw [show ComplexAlgebra.orderedProduct A (m + 1) y = A.mul (ComplexAlgebra.orderedProduct A m y) (y (m + 1)) from rfl, hy]
-    · -- m + 1 ∉ T のとき y_{m+1} = 1_A
-      have hy : y (m + 1) = A.one := D.selectedCreationFactor_of_not_mem hmT
-      calc A.mul (D.creation i) (ComplexAlgebra.orderedProduct A (m + 1) y)
-          = A.mul (D.creation i) (A.mul (ComplexAlgebra.orderedProduct A m y) A.one) := by
-            rw [show ComplexAlgebra.orderedProduct A (m + 1) y = A.mul (ComplexAlgebra.orderedProduct A m y) (y (m + 1)) from rfl, hy]
-        _ = A.mul (D.creation i) (ComplexAlgebra.orderedProduct A m y) := by rw [A.mul_one (ComplexAlgebra.orderedProduct A m y)]
-        _ = A.smul (sign (countBelow T (m + 1))) (A.mul (ComplexAlgebra.orderedProduct A m y) (D.creation i)) := ih'
-        _ = A.smul (sign (countBelow T (m + 2))) (A.mul (ComplexAlgebra.orderedProduct A m y) (D.creation i)) := by
-            rw [countBelow_succ_succ_of_not_mem T m hmT]
-        _ = A.smul (sign (countBelow T (m + 2))) (A.mul (A.mul (ComplexAlgebra.orderedProduct A m y) A.one) (D.creation i)) := by
-            rw [A.mul_one (ComplexAlgebra.orderedProduct A m y)]
-        _ = A.smul (sign (countBelow T (m + 1 + 1))) (A.mul (ComplexAlgebra.orderedProduct A (m + 1) y) (D.creation i)) := by
-            rw [show ComplexAlgebra.orderedProduct A (m + 1) y = A.mul (ComplexAlgebra.orderedProduct A m y) (y (m + 1)) from rfl, hy]
+  -- 本文の Π_m（族 y_1,…,y_M の def_ordered_product_in_algebra の帰納的な定義の m 番目の元）について、m の帰納法で示す。
+  have key : ∀ m : ℕ, m ≤ i - 1 →
+      A.mul (D.creation i) (ComplexAlgebra.partialOrderedProduct A y m)
+        = A.smul (sign (countBelow T (m + 1))) (A.mul (ComplexAlgebra.partialOrderedProduct A y m) (D.creation i)) := by
+    intro m
+    induction m with
+    | zero =>
+      intro _
+      calc A.mul (D.creation i) (ComplexAlgebra.partialOrderedProduct A y 0)
+          = A.mul (D.creation i) A.one := rfl
+        _ = D.creation i := A.mul_one _
+        _ = A.smul 1 (D.creation i) := (A.one_smul _).symm
+        _ = A.smul 1 (A.mul A.one (D.creation i)) := by rw [A.one_mul (D.creation i)]
+        _ = A.smul (sign 0) (A.mul A.one (D.creation i)) := by rw [sign_zero]
+        _ = A.smul (sign (countBelow T 1)) (A.mul A.one (D.creation i)) := by rw [countBelow_one]
+        _ = A.smul (sign (countBelow T (0 + 1))) (A.mul (ComplexAlgebra.partialOrderedProduct A y 0) (D.creation i)) := rfl
+    | succ m ih =>
+      intro hm
+      have ih' := ih (by omega)
+      by_cases hmT : m + 1 ∈ T.1
+      · -- m + 1 ∈ T のとき y_{m+1} = a†_{m+1}
+        have hy : y (m + 1) = D.creation (m + 1) := D.selectedCreationFactor_of_mem hmT
+        calc A.mul (D.creation i) (ComplexAlgebra.partialOrderedProduct A y (m + 1))
+            = A.mul (D.creation i) (A.mul (ComplexAlgebra.partialOrderedProduct A y m) (D.creation (m + 1))) := by
+              rw [show ComplexAlgebra.partialOrderedProduct A y (m + 1) = A.mul (ComplexAlgebra.partialOrderedProduct A y m) (y (m + 1)) from rfl, hy]
+          _ = A.mul (A.mul (D.creation i) (ComplexAlgebra.partialOrderedProduct A y m)) (D.creation (m + 1)) :=
+              (A.mul_assoc _ _ _).symm
+          _ = A.mul (A.smul (sign (countBelow T (m + 1))) (A.mul (ComplexAlgebra.partialOrderedProduct A y m) (D.creation i)))
+                (D.creation (m + 1)) := by rw [ih']
+          _ = A.smul (sign (countBelow T (m + 1)))
+                (A.mul (A.mul (ComplexAlgebra.partialOrderedProduct A y m) (D.creation i)) (D.creation (m + 1))) :=
+              (A.smul_mul_left _ _ _).symm
+          _ = A.smul (sign (countBelow T (m + 1)))
+                (A.mul (ComplexAlgebra.partialOrderedProduct A y m) (A.mul (D.creation i) (D.creation (m + 1)))) := by
+              rw [A.mul_assoc (ComplexAlgebra.partialOrderedProduct A y m) (D.creation i) (D.creation (m + 1))]
+          _ = A.smul (sign (countBelow T (m + 1)))
+                (A.mul (ComplexAlgebra.partialOrderedProduct A y m) (A.smul (-1) (A.mul (D.creation (m + 1)) (D.creation i)))) := by
+              rw [mul_eq_neg_one_smul_swap A (D.creation i) (D.creation (m + 1)) (D.creation_anticommute i (m + 1))]
+          _ = A.smul (sign (countBelow T (m + 1)))
+                (A.smul (-1) (A.mul (ComplexAlgebra.partialOrderedProduct A y m) (A.mul (D.creation (m + 1)) (D.creation i)))) := by
+              rw [← A.smul_mul_right (-1) (ComplexAlgebra.partialOrderedProduct A y m) (A.mul (D.creation (m + 1)) (D.creation i))]
+          _ = A.smul (sign (countBelow T (m + 1)) * (-1))
+                (A.mul (ComplexAlgebra.partialOrderedProduct A y m) (A.mul (D.creation (m + 1)) (D.creation i))) :=
+              (A.smul_assoc _ _ _).symm
+          _ = A.smul ((-1) * sign (countBelow T (m + 1)))
+                (A.mul (ComplexAlgebra.partialOrderedProduct A y m) (A.mul (D.creation (m + 1)) (D.creation i))) := by
+              rw [mul_comm (sign (countBelow T (m + 1))) (-1)]
+          _ = A.smul (sign (countBelow T (m + 1) + 1))
+                (A.mul (ComplexAlgebra.partialOrderedProduct A y m) (A.mul (D.creation (m + 1)) (D.creation i))) := by
+              rw [sign_succ]
+          _ = A.smul (sign (countBelow T (m + 2)))
+                (A.mul (ComplexAlgebra.partialOrderedProduct A y m) (A.mul (D.creation (m + 1)) (D.creation i))) := by
+              rw [countBelow_succ_succ_of_mem T m hmT]
+          _ = A.smul (sign (countBelow T (m + 2)))
+                (A.mul (A.mul (ComplexAlgebra.partialOrderedProduct A y m) (D.creation (m + 1))) (D.creation i)) := by
+              rw [A.mul_assoc (ComplexAlgebra.partialOrderedProduct A y m) (D.creation (m + 1)) (D.creation i)]
+          _ = A.smul (sign (countBelow T (m + 1 + 1))) (A.mul (ComplexAlgebra.partialOrderedProduct A y (m + 1)) (D.creation i)) := by
+              rw [show ComplexAlgebra.partialOrderedProduct A y (m + 1) = A.mul (ComplexAlgebra.partialOrderedProduct A y m) (y (m + 1)) from rfl, hy]
+      · -- m + 1 ∉ T のとき y_{m+1} = 1_A
+        have hy : y (m + 1) = A.one := D.selectedCreationFactor_of_not_mem hmT
+        calc A.mul (D.creation i) (ComplexAlgebra.partialOrderedProduct A y (m + 1))
+            = A.mul (D.creation i) (A.mul (ComplexAlgebra.partialOrderedProduct A y m) A.one) := by
+              rw [show ComplexAlgebra.partialOrderedProduct A y (m + 1) = A.mul (ComplexAlgebra.partialOrderedProduct A y m) (y (m + 1)) from rfl, hy]
+          _ = A.mul (D.creation i) (ComplexAlgebra.partialOrderedProduct A y m) := by rw [A.mul_one (ComplexAlgebra.partialOrderedProduct A y m)]
+          _ = A.smul (sign (countBelow T (m + 1))) (A.mul (ComplexAlgebra.partialOrderedProduct A y m) (D.creation i)) := ih'
+          _ = A.smul (sign (countBelow T (m + 2))) (A.mul (ComplexAlgebra.partialOrderedProduct A y m) (D.creation i)) := by
+              rw [countBelow_succ_succ_of_not_mem T m hmT]
+          _ = A.smul (sign (countBelow T (m + 2))) (A.mul (A.mul (ComplexAlgebra.partialOrderedProduct A y m) A.one) (D.creation i)) := by
+              rw [A.mul_one (ComplexAlgebra.partialOrderedProduct A y m)]
+          _ = A.smul (sign (countBelow T (m + 1 + 1))) (A.mul (ComplexAlgebra.partialOrderedProduct A y (m + 1)) (D.creation i)) := by
+              rw [show ComplexAlgebra.partialOrderedProduct A y (m + 1) = A.mul (ComplexAlgebra.partialOrderedProduct A y m) (y (m + 1)) from rfl, hy]
+  intro m hm
+  -- claim_partial_product_is_ordered_product_of_restricted_family（n := M）：∏_{A,t=1}^{m} y_t = Π_m
+  rw [ComplexAlgebra.orderedProduct_of_restricted_family A y y m fun _ _ _ => rfl]
+  exact key m hm
 
 /-- 本文 `claim_creation_generator_times_ordered_creation_product_without_index`：
 i ∉ T なら a†_i ·_{Cl} a†_T = ς(N_i(T)) ∗_{Cl} a†_{T∪{i}}。 -/
@@ -444,9 +452,19 @@ theorem initialReverseAnnihilationProduct_mul_annihilation {i : ℕ} (T : PowerS
         _ = A.smul (sign (countBelow T (m + 1 + 1))) (A.mul (D.annihilation i) (α (m + 1))) := by
             rw [hsplit]
 
-/-- 本文 `claim_reverse_ordered_annihilation_product_times_annihilation_generator_without_index` と
-`claim_reverse_ordered_annihilation_product_times_annihilation_generator_with_index_is_zero` の証明が共通に置く記号：
-p := M + 1 - i、L := ∏_{k=1}^{M-i} ž^T_k、α := a_{T,≤i-1} で、a_T = L ·_A (ž^T_p ·_A α)。 -/
+/-- 本文 `claim_reverse_ordered_annihilation_product_times_annihilation_generator_without_index` の証明の
+α := a_{T,≤i-1} = ∏_{A,r=1}^{i-1} ž^T_{p+r}（p := M + 1 - i）。α を定める族と r ↦ ž^T_{p+r} は {1,…,i-1} で等しい
+（M + 1 - (p + r) = (i - 1) + 1 - r）。 -/
+theorem initialReverseAnnihilationProduct_eq_shifted {i : ℕ} (hi : 1 ≤ i ∧ i ≤ D.M) (T : PowerSet D.M) :
+    ComplexAlgebra.orderedProduct D.space.cliffordAlgebra (D.M - (D.M + 1 - i))
+        (fun r => D.reversedSelectedAnnihilationFactor T (D.M + 1 - i + r))
+      = D.initialReverseAnnihilationProduct T (i - 1) := by
+  rw [show D.M - (D.M + 1 - i) = i - 1 by omega]
+  exact orderedProduct_congr D.space.cliffordAlgebra (i - 1) _ _ fun r _ _ =>
+    congrArg (D.selectedAnnihilationFactor T) (by omega)
+
+/-- 本文 `claim_reverse_ordered_annihilation_product_times_annihilation_generator_without_index` の証明の分解：
+p := M + 1 - i、L := ∏_{k=1}^{M-i} ž^T_k、α := a_{T,≤i-1} で、a_T = L ·_A (z^T_i ·_A α)。 -/
 theorem reverseOrderedAnnihilationProduct_singleOut {i : ℕ} (hi : 1 ≤ i ∧ i ≤ D.M) (T : PowerSet D.M) :
     D.reverseOrderedAnnihilationProduct T
       = D.space.cliffordAlgebra.mul
@@ -460,16 +478,12 @@ theorem reverseOrderedAnnihilationProduct_singleOut {i : ℕ} (hi : 1 ≤ i ∧ 
   have hpM : p ≤ D.M := by omega
   -- ž^T_p = z^T_i（M + 1 - p = i）
   have hžp : ž p = D.selectedAnnihilationFactor T i := congrArg (D.selectedAnnihilationFactor T) (by omega)
-  -- α を定める族と r ↦ ž^T_{p+r} は {1,…,i-1} で等しい（M + 1 - (p + r) = (i - 1) + 1 - r）
-  have hα : ComplexAlgebra.orderedProduct A (D.M - p) (fun r => ž (p + r)) = D.initialReverseAnnihilationProduct T (i - 1) := by
-    rw [show D.M - p = i - 1 by omega]
-    exact orderedProduct_congr A (i - 1) _ _ fun r _ _ => congrArg (D.selectedAnnihilationFactor T) (by omega)
   calc D.reverseOrderedAnnihilationProduct T
       = A.mul (ComplexAlgebra.orderedProduct A (p - 1) ž) (A.mul (ž p) (ComplexAlgebra.orderedProduct A (D.M - p) (fun r => ž (p + r)))) :=
         orderedProduct_singleOut A D.M p hp1 hpM ž
     _ = A.mul (ComplexAlgebra.orderedProduct A (D.M - i) ž)
           (A.mul (D.selectedAnnihilationFactor T i) (D.initialReverseAnnihilationProduct T (i - 1))) := by
-        rw [show p - 1 = D.M - i by omega, hžp, hα]
+        rw [show p - 1 = D.M - i by omega, hžp, D.initialReverseAnnihilationProduct_eq_shifted hi T]
 
 /-- 本文 `claim_reverse_ordered_annihilation_product_times_annihilation_generator_without_index`：
 i ∉ T なら a_T ·_{Cl} a_i = ς(N_i(T)) ∗_{Cl} a_{T∪{i}}。 -/
@@ -526,10 +540,21 @@ theorem reverseOrderedAnnihilationProduct_mul_annihilation_of_mem {i : ℕ} (hi 
   let α := D.initialReverseAnnihilationProduct T (i - 1)
   have hpass := D.initialReverseAnnihilationProduct_mul_annihilation (i := i) T (i - 1) le_rfl
   rw [Nat.sub_add_cancel hi.1] at hpass
+  let ž := D.reversedSelectedAnnihilationFactor T
+  let p := D.M + 1 - i
+  have hp1 : 1 ≤ p := by omega
+  have hpM : p ≤ D.M := by omega
   calc A.mul (D.reverseOrderedAnnihilationProduct T) (D.annihilation i)
-      = A.mul (A.mul L (A.mul (D.selectedAnnihilationFactor T i) α)) (D.annihilation i) := by
-        -- 本文の一行目（ž^T_p を取り出す）と二行目（ž^T_p = z^T_i）は共通の分解の補題が持つ
-        rw [D.reverseOrderedAnnihilationProduct_singleOut hi T]
+      -- n := M（claim_ordered_product_in_algebra_with_one_factor_singled_out）
+      = A.mul (A.mul (ComplexAlgebra.orderedProduct A (p - 1) ž)
+          (A.mul (ž p) (ComplexAlgebra.orderedProduct A (D.M - p) (fun r => ž (p + r))))) (D.annihilation i) := by
+        rw [show D.reverseOrderedAnnihilationProduct T = _ from orderedProduct_singleOut A D.M p hp1 hpM ž]
+    -- L と α（claim_reverse_ordered_annihilation_product_times_annihilation_generator_without_index の証明と同じく）
+    _ = A.mul (A.mul L (A.mul (ž p) α)) (D.annihilation i) := by
+        rw [show p - 1 = D.M - i by omega, D.initialReverseAnnihilationProduct_eq_shifted hi T]
+    -- M + 1 - p = i（def_reverse_numbered_selected_annihilation_factor）
+    _ = A.mul (A.mul L (A.mul (D.selectedAnnihilationFactor T i) α)) (D.annihilation i) := by
+        rw [show ž p = D.selectedAnnihilationFactor T i from congrArg (D.selectedAnnihilationFactor T) (by omega)]
     _ = A.mul (A.mul L (A.mul (D.annihilation i) α)) (D.annihilation i) := by
         rw [D.selectedAnnihilationFactor_of_mem hiT]
     _ = A.mul L (A.mul (A.mul (D.annihilation i) α) (D.annihilation i)) := A.mul_assoc _ _ _

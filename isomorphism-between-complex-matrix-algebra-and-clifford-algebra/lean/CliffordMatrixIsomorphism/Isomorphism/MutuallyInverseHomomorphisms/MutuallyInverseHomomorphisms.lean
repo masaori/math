@@ -69,10 +69,10 @@ theorem homomorphismToMatrix_matrixUnitElement (S T : PowerSet D.M) :
     · calc Φ (D.selectedAnnihilationFactor T t) = Φ (D.annihilation t) := by
             rw [D.selectedAnnihilationFactor_of_mem h]
         _ = annihilationMatrix D.M t ⟨ht1, htM⟩ := D.homomorphismToMatrix_annihilation ⟨ht1, htM⟩
-        _ = selectedAnnihilation D.M T t := by unfold selectedAnnihilation; rw [dif_pos h]
+        _ = selectedAnnihilation D.M T t := by unfold selectedAnnihilation; beta_reduce; rw [dif_pos h]
     · calc Φ (D.selectedAnnihilationFactor T t) = Φ A.one := by rw [D.selectedAnnihilationFactor_of_not_mem h]
         _ = B.one := hΦ.map_one
-        _ = selectedAnnihilation D.M T t := by unfold selectedAnnihilation; rw [dif_neg h]; rfl
+        _ = selectedAnnihilation D.M T t := by unfold selectedAnnihilation; beta_reduce; rw [dif_neg h]; rfl
   -- Φ(ž^T_k) = Ž_k
   have hZr : ∀ k : ℕ, 1 ≤ k → k ≤ D.M → Φ (D.reversedSelectedAnnihilationFactor T k) = Zr k := by
     intro k hk1 hkM
@@ -357,7 +357,9 @@ theorem γ_pair_eq_creation_add_annihilation (x : W) (g : DualSpace D.spaceW) :
         congrArg (fun y => D.space.γ (embedFirst SWd y)) (linearCombination_coordinate SW D.M D.w D.isBasis x).symm
     _ = linearCombination Av D.M (fun k => coordinate SW D.M D.w D.isBasis k x)
           (fun k => D.space.γ (embedFirst SWd (D.w k))) := h1.map_linearCombination _ _ _
-    _ = linearCombination Av D.M (fun k => coordinate SW D.M D.w D.isBasis k x) D.creation := rfl
+    -- 各 k で合成の定義と def_creation_generator_of_split_clifford_algebra（claim_linear_combinations_with_equal_terms_are_equal）
+    _ = linearCombination Av D.M (fun k => coordinate SW D.M D.w D.isBasis k x) D.creation :=
+        linearCombination_eq_of_terms_eq Av D.M _ _ _ _ fun _ _ _ => rfl
   have hsecond : D.space.γ (embedSecond SW g)
       = linearCombination Av D.M (fun k => g.1 (D.w k)) D.annihilation := calc
     D.space.γ (embedSecond SW g) = (fun h => D.space.γ (embedSecond SW h)) g := rfl
@@ -365,7 +367,9 @@ theorem γ_pair_eq_creation_add_annihilation (x : W) (g : DualSpace D.spaceW) :
         congrArg (fun h => D.space.γ (embedSecond SW h)) (dualBasis_spans SW D.M D.w D.isBasis D.f D.isDualBasis g)
     _ = linearCombination Av D.M (fun k => g.1 (D.w k)) (fun k => D.space.γ (embedSecond SW (D.f k))) :=
         h2.map_linearCombination _ _ _
-    _ = linearCombination Av D.M (fun k => g.1 (D.w k)) D.annihilation := rfl
+    -- 各 k で合成の定義と def_annihilation_generator_of_split_clifford_algebra（claim_linear_combinations_with_equal_terms_are_equal）
+    _ = linearCombination Av D.M (fun k => g.1 (D.w k)) D.annihilation :=
+        linearCombination_eq_of_terms_eq Av D.M _ _ _ _ fun _ _ _ => rfl
   calc D.space.γ (x, g)
       = D.space.γ (DirectSum.add SW SWd (embedFirst SWd x) (embedSecond SW g)) :=
         congrArg D.space.γ (pair_eq_add_embed SW SWd x g)

@@ -33,8 +33,8 @@
   一般の ℂ-代数 B についての主張なので名前空間 `ComplexAlgebra` に置く。
 - 本文の m ∈ {1,…,M} の段（m - 1 からの段）は、Lean では m + 1（m + 1 ≤ M）と書く。
 - 本文の「族を {1,…,m} に制限した番号順の積」は、Lean では同じ族の `ComplexAlgebra.orderedProduct A m` であり、
-  本文 claim_partial_product_is_ordered_product_of_restricted_family が与える Π_m との一致は定義どおりの等式（rfl）になる。
-  したがって a†_{U,≤m}・P_{≤m} の分解の主張の Π_m を経る行は `rfl` である。
+  本文の Π_m は `ComplexAlgebra.partialOrderedProduct A x m` である。二つの一致は定義どおりの等式だが、本文が
+  claim_partial_product_is_ordered_product_of_restricted_family を引く行では、Lean も `orderedProduct_of_restricted_family` を引く。
 - 部分集合の和の主張の v^S_i は、S ∈ P_M の ℕ の部分集合としての中身 S.1 だけで決まるので、ℕ の部分集合 S について
   定める（`selectedFactorBySubset`）。本文の P_m ⊆ P_M は、P_m・P_M の元をどちらも ℕ の部分集合 `.1` として読むことに当たる。
   本文の前提 M と m ≤ M は、主張の文に残す（帰納法の仮定へ m ≤ M を渡すだけで、式変形の行には現れない）。
@@ -78,6 +78,29 @@ theorem linearCombination_selectedProducts_eq (SB : ComplexAlgebra B) (M : ℕ) 
   let S := SB.toComplexVectorSpace
   let F : ℕ → Set ℕ → B := fun m T => orderedProduct SB m (selectedFactorBySubset g h T)
   let Pr : ℕ → B := fun m => orderedProduct SB m (fun i => SB.add (h i) (g i))
+  -- claim_partial_product_is_ordered_product_of_restricted_family（n := M）により、F_m(T) と Π_m は族 v^T_1,…,v^T_M と
+  -- 族 h_1 +_B g_1,…,h_M +_B g_M の def_ordered_product_in_algebra の帰納的な定義の m 番目の元に等しいので、
+  -- F_{m+1}(T) = F_m(T) ·_B v^T_{m+1}、Π_{m+1} = Π_m ·_B (h_{m+1} +_B g_{m+1}) である。
+  have hF : ∀ (m : ℕ) (T : Set ℕ), F (m + 1) T = SB.mul (F m T) (selectedFactorBySubset g h T (m + 1)) := by
+    intro m T
+    show orderedProduct SB (m + 1) (selectedFactorBySubset g h T)
+      = SB.mul (orderedProduct SB m (selectedFactorBySubset g h T)) (selectedFactorBySubset g h T (m + 1))
+    calc orderedProduct SB (m + 1) (selectedFactorBySubset g h T)
+        = partialOrderedProduct SB (selectedFactorBySubset g h T) (m + 1) :=
+          orderedProduct_of_restricted_family SB _ _ (m + 1) fun _ _ _ => rfl
+      _ = SB.mul (partialOrderedProduct SB (selectedFactorBySubset g h T) m) (selectedFactorBySubset g h T (m + 1)) := rfl
+      _ = SB.mul (orderedProduct SB m (selectedFactorBySubset g h T)) (selectedFactorBySubset g h T (m + 1)) := by
+          rw [orderedProduct_of_restricted_family SB (selectedFactorBySubset g h T) _ m fun _ _ _ => rfl]
+  have hPr : ∀ m : ℕ, Pr (m + 1) = SB.mul (Pr m) (SB.add (h (m + 1)) (g (m + 1))) := by
+    intro m
+    show orderedProduct SB (m + 1) (fun i => SB.add (h i) (g i))
+      = SB.mul (orderedProduct SB m (fun i => SB.add (h i) (g i))) (SB.add (h (m + 1)) (g (m + 1)))
+    calc orderedProduct SB (m + 1) (fun i => SB.add (h i) (g i))
+        = partialOrderedProduct SB (fun i => SB.add (h i) (g i)) (m + 1) :=
+          orderedProduct_of_restricted_family SB _ _ (m + 1) fun _ _ _ => rfl
+      _ = SB.mul (partialOrderedProduct SB (fun i => SB.add (h i) (g i)) m) (SB.add (h (m + 1)) (g (m + 1))) := rfl
+      _ = SB.mul (orderedProduct SB m (fun i => SB.add (h i) (g i))) (SB.add (h (m + 1)) (g (m + 1))) := by
+          rw [orderedProduct_of_restricted_family SB (fun i => SB.add (h i) (g i)) _ m fun _ _ _ => rfl]
   intro m
   induction m with
   | zero =>
@@ -113,7 +136,7 @@ theorem linearCombination_selectedProducts_eq (SB : ComplexAlgebra B) (M : ℕ) 
       have hstep : F (m + 1) (binaryNumbering (m + 1) kk).1 = SB.mul (Y k) (h (m + 1)) := calc
         F (m + 1) (binaryNumbering (m + 1) kk).1
             = SB.mul (F m (binaryNumbering (m + 1) kk).1)
-                (selectedFactorBySubset g h (binaryNumbering (m + 1) kk).1 (m + 1)) := rfl
+                (selectedFactorBySubset g h (binaryNumbering (m + 1) kk).1 (m + 1)) := hF m _
         _ = SB.mul (F m (binaryNumbering (m + 1) kk).1) (h (m + 1)) := by
             rw [selectedFactorBySubset_of_not_mem hnot]
         _ = SB.mul (F m (binaryNumbering m ⟨k, hk1, hkn⟩).1) (h (m + 1)) := by rw [heq]
@@ -149,7 +172,7 @@ theorem linearCombination_selectedProducts_eq (SB : ComplexAlgebra B) (M : ℕ) 
       have hstep : F (m + 1) (binaryNumbering (m + 1) kk).1 = SB.mul (Y j) (g (m + 1)) := calc
         F (m + 1) (binaryNumbering (m + 1) kk).1
             = SB.mul (F m (binaryNumbering (m + 1) kk).1)
-                (selectedFactorBySubset g h (binaryNumbering (m + 1) kk).1 (m + 1)) := rfl
+                (selectedFactorBySubset g h (binaryNumbering (m + 1) kk).1 (m + 1)) := hF m _
         _ = SB.mul (F m (binaryNumbering (m + 1) kk).1) (g (m + 1)) := by
             rw [selectedFactorBySubset_of_mem hmem]
         _ = SB.mul (F m (binaryNumbering m ⟨j, hj1, hjn⟩).1) (g (m + 1)) := by
@@ -180,7 +203,7 @@ theorem linearCombination_selectedProducts_eq (SB : ComplexAlgebra B) (M : ℕ) 
       _ = SB.add (SB.mul (Pr m) (h (m + 1))) (SB.mul (Pr m) (g (m + 1))) := by
           rw [show linearCombination S n (fun _ => 1) Y = Pr m from ih (by omega)]
       _ = SB.mul (Pr m) (SB.add (h (m + 1)) (g (m + 1))) := (SB.left_distrib _ _ _).symm
-      _ = Pr (m + 1) := rfl
+      _ = Pr (m + 1) := (hPr m).symm
 
 end CliffordMatrixIsomorphism.ComplexAlgebra
 
@@ -227,7 +250,7 @@ theorem annihilation_commute_reversedPair {i j : ℕ} (hi : 1 ≤ i ∧ i ≤ D.
     _ = A.smul ((-1) * (-1)) (A.mul (D.creation j) (A.mul (D.annihilation j) (D.annihilation i))) :=
         (A.smul_assoc _ _ _).symm
     _ = A.smul 1 (A.mul (D.creation j) (A.mul (D.annihilation j) (D.annihilation i))) := by
-        rw [neg_one_mul_neg_one]
+        rw [show (-1 : ℂ) * (-1) = 1 by norm_num]
     _ = A.mul (D.creation j) (A.mul (D.annihilation j) (D.annihilation i)) := A.one_smul _
     _ = A.mul (A.mul (D.creation j) (D.annihilation j)) (D.annihilation i) := (A.mul_assoc _ _ _).symm
 
@@ -312,9 +335,17 @@ theorem initialCreationProduct_succ (U : PowerSet D.M) (m : ℕ) :
       = D.space.cliffordAlgebra.mul (D.initialCreationProduct U m) (D.selectedCreationFactor U (m + 1)) :=
   calc D.initialCreationProduct U (m + 1)
       = ComplexAlgebra.orderedProduct D.space.cliffordAlgebra (m + 1) (D.selectedCreationFactor U) := rfl
+    -- claim_partial_product_is_ordered_product_of_restricted_family（n := M）：Π_{m+1}
+    _ = ComplexAlgebra.partialOrderedProduct D.space.cliffordAlgebra (D.selectedCreationFactor U) (m + 1) :=
+          ComplexAlgebra.orderedProduct_of_restricted_family _ _ _ (m + 1) fun _ _ _ => rfl
     -- Π_{m+1} = Π_m ·_A y^U_{m+1}（def_ordered_product_in_algebra）
-    _ = D.space.cliffordAlgebra.mul (ComplexAlgebra.orderedProduct D.space.cliffordAlgebra m (D.selectedCreationFactor U))
+    _ = D.space.cliffordAlgebra.mul
+          (ComplexAlgebra.partialOrderedProduct D.space.cliffordAlgebra (D.selectedCreationFactor U) m)
           (D.selectedCreationFactor U (m + 1)) := rfl
+    -- claim_partial_product_is_ordered_product_of_restricted_family（m := m）を右辺から左辺へ読む
+    _ = D.space.cliffordAlgebra.mul (ComplexAlgebra.orderedProduct D.space.cliffordAlgebra m (D.selectedCreationFactor U))
+          (D.selectedCreationFactor U (m + 1)) := by
+          rw [ComplexAlgebra.orderedProduct_of_restricted_family _ _ _ m fun _ _ _ => rfl]
     _ = D.space.cliffordAlgebra.mul (D.initialCreationProduct U m) (D.selectedCreationFactor U (m + 1)) := rfl
 
 /-- 本文 `claim_initial_ordered_creation_product_up_to_last_number_is_whole_product`：a†_{U,≤M} = a†_U。 -/
@@ -334,9 +365,16 @@ theorem initialVacuumPart_succ (m : ℕ) :
     D.initialVacuumPart (m + 1) = D.space.cliffordAlgebra.mul (D.initialVacuumPart m) (D.vacuumFactor (m + 1)) :=
   calc D.initialVacuumPart (m + 1)
       = ComplexAlgebra.orderedProduct D.space.cliffordAlgebra (m + 1) D.vacuumFactor := rfl
+    -- claim_partial_product_is_ordered_product_of_restricted_family（n := M）：Π_{m+1}
+    _ = ComplexAlgebra.partialOrderedProduct D.space.cliffordAlgebra D.vacuumFactor (m + 1) :=
+          ComplexAlgebra.orderedProduct_of_restricted_family _ _ _ (m + 1) fun _ _ _ => rfl
     -- Π_{m+1} = Π_m ·_A x_{m+1}（def_ordered_product_in_algebra）
-    _ = D.space.cliffordAlgebra.mul (ComplexAlgebra.orderedProduct D.space.cliffordAlgebra m D.vacuumFactor)
+    _ = D.space.cliffordAlgebra.mul (ComplexAlgebra.partialOrderedProduct D.space.cliffordAlgebra D.vacuumFactor m)
           (D.vacuumFactor (m + 1)) := rfl
+    -- claim_partial_product_is_ordered_product_of_restricted_family（m := m）を右辺から左辺へ読む
+    _ = D.space.cliffordAlgebra.mul (ComplexAlgebra.orderedProduct D.space.cliffordAlgebra m D.vacuumFactor)
+          (D.vacuumFactor (m + 1)) := by
+          rw [ComplexAlgebra.orderedProduct_of_restricted_family _ _ _ m fun _ _ _ => rfl]
     _ = D.space.cliffordAlgebra.mul (D.initialVacuumPart m) (D.vacuumFactor (m + 1)) := rfl
 
 /-- 本文 `claim_initial_part_of_vacuum_element_up_to_last_number_is_vacuum_element`：P_{≤M} = P。 -/
@@ -763,73 +801,81 @@ theorem initialParts_product_eq_orderedProduct (S : PowerSet D.M) :
           (D.initialReverseAnnihilationProduct S m)
         = ComplexAlgebra.orderedProduct D.space.cliffordAlgebra m (D.selectedNumberFactor S) := by
   let A := D.space.cliffordAlgebra
-  intro m
-  induction m with
-  | zero =>
-    intro _
-    have hc : D.initialCreationProduct S 0 = A.one := rfl
-    have hP : D.initialVacuumPart 0 = A.one := rfl
-    have ha : D.initialReverseAnnihilationProduct S 0 = A.one := rfl
-    calc A.mul (A.mul (D.initialCreationProduct S 0) (D.initialVacuumPart 0)) (D.initialReverseAnnihilationProduct S 0)
-        = A.mul (A.mul A.one A.one) A.one := by rw [hc, hP, ha]
-      _ = A.mul A.one A.one := congrArg (fun t => A.mul t A.one) (A.one_mul A.one)
-      _ = A.one := A.one_mul A.one
-      _ = ComplexAlgebra.orderedProduct A 0 (D.selectedNumberFactor S) := rfl
-  | succ m ih =>
-    intro hm
-    let κ := D.initialCreationProduct S m
-    let P' := D.initialVacuumPart m
-    let α := D.initialReverseAnnihilationProduct S m
-    let x := D.vacuumFactor (m + 1)
-    let y := D.selectedCreationFactor S (m + 1)
-    let z := D.selectedAnnihilationFactor S (m + 1)
-    let u := D.selectedNumberFactor S (m + 1)
-    have hmM : 1 ≤ m + 1 ∧ m + 1 ≤ D.M := ⟨Nat.succ_pos m, hm⟩
-    -- （イ）y ·_A P' = P' ·_A y
-    have hyP : A.mul y P' = A.mul P' y := by
-      apply commute_orderedProduct A y m D.vacuumFactor
-      intro j hj1 hjm
-      show A.mul (D.selectedCreationFactor S (m + 1)) (D.vacuumFactor j)
-        = A.mul (D.vacuumFactor j) (D.selectedCreationFactor S (m + 1))
-      by_cases hmS : m + 1 ∈ S.1
-      · rw [D.selectedCreationFactor_of_mem hmS]
-        exact D.creation_commute_vacuumFactor hmM ⟨hj1, by omega⟩ (by omega)
-      · rw [D.selectedCreationFactor_of_not_mem hmS, A.one_mul, A.mul_one]
-    -- （ロ）u ·_A α = α ·_A u
-    have huα : A.mul u α = A.mul α u := by
-      apply commute_orderedProduct A u m (fun k => D.selectedAnnihilationFactor S (m + 1 - k))
-      intro k hk1 hkm
-      show A.mul u (D.selectedAnnihilationFactor S (m + 1 - k)) = A.mul (D.selectedAnnihilationFactor S (m + 1 - k)) u
-      have ht : 1 ≤ m + 1 - k ∧ m + 1 - k ≤ D.M := ⟨by omega, by omega⟩
-      have htm : m + 1 - k ≠ m + 1 := by omega
-      by_cases htS : m + 1 - k ∈ S.1
-      · rw [D.selectedAnnihilationFactor_of_mem htS]
+  -- claim_partial_product_is_ordered_product_of_restricted_family（n := M）により右辺は Π_m（族 u^S_1,…,u^S_M の
+  -- def_ordered_product_in_algebra の帰納的な定義の m 番目の元）なので、左辺が Π_m に等しいことを m の帰納法で示す。
+  have key : ∀ m : ℕ, m ≤ D.M →
+      A.mul (A.mul (D.initialCreationProduct S m) (D.initialVacuumPart m)) (D.initialReverseAnnihilationProduct S m)
+        = ComplexAlgebra.partialOrderedProduct A (D.selectedNumberFactor S) m := by
+    intro m
+    induction m with
+    | zero =>
+      intro _
+      have hc : D.initialCreationProduct S 0 = A.one := rfl
+      have hP : D.initialVacuumPart 0 = A.one := rfl
+      have ha : D.initialReverseAnnihilationProduct S 0 = A.one := rfl
+      calc A.mul (A.mul (D.initialCreationProduct S 0) (D.initialVacuumPart 0)) (D.initialReverseAnnihilationProduct S 0)
+          = A.mul (A.mul A.one A.one) A.one := by rw [hc, hP, ha]
+        _ = A.mul A.one A.one := congrArg (fun t => A.mul t A.one) (A.one_mul A.one)
+        _ = A.one := A.one_mul A.one
+        _ = ComplexAlgebra.partialOrderedProduct A (D.selectedNumberFactor S) 0 := rfl
+    | succ m ih =>
+      intro hm
+      let κ := D.initialCreationProduct S m
+      let P' := D.initialVacuumPart m
+      let α := D.initialReverseAnnihilationProduct S m
+      let x := D.vacuumFactor (m + 1)
+      let y := D.selectedCreationFactor S (m + 1)
+      let z := D.selectedAnnihilationFactor S (m + 1)
+      let u := D.selectedNumberFactor S (m + 1)
+      have hmM : 1 ≤ m + 1 ∧ m + 1 ≤ D.M := ⟨Nat.succ_pos m, hm⟩
+      -- （イ）y ·_A P' = P' ·_A y
+      have hyP : A.mul y P' = A.mul P' y := by
+        apply commute_orderedProduct A y m D.vacuumFactor
+        intro j hj1 hjm
+        show A.mul (D.selectedCreationFactor S (m + 1)) (D.vacuumFactor j)
+          = A.mul (D.vacuumFactor j) (D.selectedCreationFactor S (m + 1))
         by_cases hmS : m + 1 ∈ S.1
-        · rw [show u = A.mul (D.creation (m + 1)) (D.annihilation (m + 1)) from if_pos hmS]
-          exact (D.annihilation_commute_reversedPair ht hmM htm).symm
-        · rw [show u = A.mul (D.annihilation (m + 1)) (D.creation (m + 1)) from if_neg hmS]
-          exact (D.annihilation_commute_vacuumFactor ht hmM htm).symm
-      · rw [D.selectedAnnihilationFactor_of_not_mem htS, A.mul_one, A.one_mul]
-    calc A.mul (A.mul (D.initialCreationProduct S (m + 1)) (D.initialVacuumPart (m + 1)))
-          (D.initialReverseAnnihilationProduct S (m + 1))
-        = A.mul (A.mul (A.mul κ y) (D.initialVacuumPart (m + 1))) (D.initialReverseAnnihilationProduct S (m + 1)) := by
-          rw [D.initialCreationProduct_succ S m]
-      _ = A.mul (A.mul (A.mul κ y) (A.mul P' x)) (D.initialReverseAnnihilationProduct S (m + 1)) := by
-          rw [D.initialVacuumPart_succ m]
-      _ = A.mul (A.mul (A.mul κ y) (A.mul P' x)) (A.mul z α) := by
-          rw [D.initialReverseAnnihilationProduct_succ S m]
-      _ = A.mul (A.mul κ (A.mul y (A.mul P' x))) (A.mul z α) := by rw [A.mul_assoc κ y (A.mul P' x)]
-      _ = A.mul (A.mul κ (A.mul (A.mul y P') x)) (A.mul z α) := by rw [A.mul_assoc y P' x]
-      _ = A.mul (A.mul κ (A.mul (A.mul P' y) x)) (A.mul z α) := by rw [hyP]
-      _ = A.mul (A.mul κ (A.mul P' (A.mul y x))) (A.mul z α) := by rw [A.mul_assoc P' y x]
-      _ = A.mul (A.mul (A.mul κ P') (A.mul y x)) (A.mul z α) := by rw [A.mul_assoc κ P' (A.mul y x)]
-      _ = A.mul (A.mul κ P') (A.mul (A.mul y x) (A.mul z α)) := A.mul_assoc _ _ _
-      _ = A.mul (A.mul κ P') (A.mul (A.mul (A.mul y x) z) α) := by rw [A.mul_assoc (A.mul y x) z α]
-      _ = A.mul (A.mul κ P') (A.mul u α) := by rw [D.creation_vacuum_annihilation_factor S hmM]
-      _ = A.mul (A.mul κ P') (A.mul α u) := by rw [huα]
-      _ = A.mul (A.mul (A.mul κ P') α) u := (A.mul_assoc _ _ _).symm
-      _ = A.mul (ComplexAlgebra.orderedProduct A m (D.selectedNumberFactor S)) u := by rw [ih (by omega)]
-      _ = ComplexAlgebra.orderedProduct A (m + 1) (D.selectedNumberFactor S) := rfl
+        · rw [D.selectedCreationFactor_of_mem hmS]
+          exact D.creation_commute_vacuumFactor hmM ⟨hj1, by omega⟩ (by omega)
+        · rw [D.selectedCreationFactor_of_not_mem hmS, A.one_mul, A.mul_one]
+      -- （ロ）u ·_A α = α ·_A u
+      have huα : A.mul u α = A.mul α u := by
+        apply commute_orderedProduct A u m (fun k => D.selectedAnnihilationFactor S (m + 1 - k))
+        intro k hk1 hkm
+        show A.mul u (D.selectedAnnihilationFactor S (m + 1 - k)) = A.mul (D.selectedAnnihilationFactor S (m + 1 - k)) u
+        have ht : 1 ≤ m + 1 - k ∧ m + 1 - k ≤ D.M := ⟨by omega, by omega⟩
+        have htm : m + 1 - k ≠ m + 1 := by omega
+        by_cases htS : m + 1 - k ∈ S.1
+        · rw [D.selectedAnnihilationFactor_of_mem htS]
+          by_cases hmS : m + 1 ∈ S.1
+          · rw [show u = A.mul (D.creation (m + 1)) (D.annihilation (m + 1)) from if_pos hmS]
+            exact (D.annihilation_commute_reversedPair ht hmM htm).symm
+          · rw [show u = A.mul (D.annihilation (m + 1)) (D.creation (m + 1)) from if_neg hmS]
+            exact (D.annihilation_commute_vacuumFactor ht hmM htm).symm
+        · rw [D.selectedAnnihilationFactor_of_not_mem htS, A.mul_one, A.one_mul]
+      calc A.mul (A.mul (D.initialCreationProduct S (m + 1)) (D.initialVacuumPart (m + 1)))
+            (D.initialReverseAnnihilationProduct S (m + 1))
+          = A.mul (A.mul (A.mul κ y) (D.initialVacuumPart (m + 1))) (D.initialReverseAnnihilationProduct S (m + 1)) := by
+            rw [D.initialCreationProduct_succ S m]
+        _ = A.mul (A.mul (A.mul κ y) (A.mul P' x)) (D.initialReverseAnnihilationProduct S (m + 1)) := by
+            rw [D.initialVacuumPart_succ m]
+        _ = A.mul (A.mul (A.mul κ y) (A.mul P' x)) (A.mul z α) := by
+            rw [D.initialReverseAnnihilationProduct_succ S m]
+        _ = A.mul (A.mul κ (A.mul y (A.mul P' x))) (A.mul z α) := by rw [A.mul_assoc κ y (A.mul P' x)]
+        _ = A.mul (A.mul κ (A.mul (A.mul y P') x)) (A.mul z α) := by rw [A.mul_assoc y P' x]
+        _ = A.mul (A.mul κ (A.mul (A.mul P' y) x)) (A.mul z α) := by rw [hyP]
+        _ = A.mul (A.mul κ (A.mul P' (A.mul y x))) (A.mul z α) := by rw [A.mul_assoc P' y x]
+        _ = A.mul (A.mul (A.mul κ P') (A.mul y x)) (A.mul z α) := by rw [A.mul_assoc κ P' (A.mul y x)]
+        _ = A.mul (A.mul κ P') (A.mul (A.mul y x) (A.mul z α)) := A.mul_assoc _ _ _
+        _ = A.mul (A.mul κ P') (A.mul (A.mul (A.mul y x) z) α) := by rw [A.mul_assoc (A.mul y x) z α]
+        _ = A.mul (A.mul κ P') (A.mul u α) := by rw [D.creation_vacuum_annihilation_factor S hmM]
+        _ = A.mul (A.mul κ P') (A.mul α u) := by rw [huα]
+        _ = A.mul (A.mul (A.mul κ P') α) u := (A.mul_assoc _ _ _).symm
+        _ = A.mul (ComplexAlgebra.partialOrderedProduct A (D.selectedNumberFactor S) m) u := by rw [ih (by omega)]
+        _ = ComplexAlgebra.partialOrderedProduct A (D.selectedNumberFactor S) (m + 1) := rfl
+  intro m hm
+  rw [ComplexAlgebra.orderedProduct_of_restricted_family A (D.selectedNumberFactor S) _ m fun _ _ _ => rfl]
+  exact key m hm
 
 /-- 本文 `claim_decomposition_of_unity_in_split_clifford_algebra`：
 Σ_{S∈P_M} 1_ℂ ∗_A ((a†_S ·_A P) ·_A a_S) = 1_A。 -/

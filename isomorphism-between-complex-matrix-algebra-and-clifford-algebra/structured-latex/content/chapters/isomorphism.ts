@@ -869,6 +869,10 @@ A_{S,T}\cdot_{\mathbb{C}^{\mathrm{vec}}}(c_j)_{T,U}
         "）とする。",
         math(String.raw`i=j`),
         " の場合も含めて、",
+        math(String.raw`\mathcal{P}_M`),
+        " は有限集合なので（",
+        ref("claim_binary_numbering_is_numbering_of_power_set"),
+        "）、",
         math(String.raw`\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`),
         " の中で次が成り立つ（演算と零行列は ",
         ref("def_matrices_indexed_by_finite_set"),
@@ -1722,6 +1726,10 @@ c_j^{\mathsf T}\cdot_{\mathrm{Mat}_{\mathcal{P}_M}}c_i^{\mathsf T}
         " の二元のクロネッカーのデルタ（",
         ref("def_kronecker_delta"),
         "）とする。",
+        math(String.raw`\mathcal{P}_M`),
+        " は有限集合なので（",
+        ref("claim_binary_numbering_is_numbering_of_power_set"),
+        "）、",
         math(String.raw`\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`),
         " の中で次が成り立つ（演算と単位行列は ",
         ref("def_matrices_indexed_by_finite_set"),
@@ -4015,7 +4023,8 @@ E_{\emptyset,\emptyset}\cdot_{\mathrm{Mat}_{\mathcal{P}_M}}\Bigl(\prod_{\mathrm{
     statement: [
       paragraph([
         math(String.raw`M\in\mathbb{Z}_{\ge 1}`), " とし、", math(String.raw`i\in\{1,\dots,M\}`), " について ", math(String.raw`c_i\in\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`),
-        " を生成作用素の行列（", ref("def_creation_operator_matrix"), "）とする。", math(String.raw`\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`),
+        " を生成作用素の行列（", ref("def_creation_operator_matrix"), "）とする。", math(String.raw`\mathcal{P}_M`), " は有限集合なので（",
+        ref("claim_binary_numbering_is_numbering_of_power_set"), "）、", math(String.raw`\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`),
         " の中で次が成り立つ（演算と零行列は ", ref("def_matrices_indexed_by_finite_set"), "）。",
       ]),
       displayMath(String.raw`c_i\cdot_{\mathrm{Mat}_{\mathcal{P}_M}}c_i=0_{\mathrm{Mat}_{\mathcal{P}_M}}`),
@@ -4160,8 +4169,7 @@ E_{\emptyset,\emptyset}\cdot_{\mathrm{Mat}_{\mathcal{P}_M}}\Bigl(\prod_{\mathrm{
         "準備。", math(String.raw`\beta^{w}_k`), " は線型形式なので（", ref("claim_coordinate_map_is_linear_form"), "、", ref("def_linear_form"), "）、各 ",
         math(String.raw`k`), " で ", math(String.raw`\beta^{w}_k(x+_W x')\ast_B c_k=(\beta^{w}_k(x)+_{\mathbb{C}}\beta^{w}_k(x'))\ast_B c_k`), " と ",
         math(String.raw`\beta^{w}_k(\lambda\cdot_W x)\ast_B c_k=(\lambda\cdot_{\mathbb{C}}\beta^{w}_k(x))\ast_B c_k`), " が成り立つ。",
-        math(String.raw`W^{*}`), " の演算の定義（", ref("def_dual_space"), "、", ref("claim_pointwise_sum_of_linear_forms_is_linear_form"), "、",
-        ref("claim_pointwise_scalar_multiple_of_linear_form_is_linear_form"), "）により、各 ", math(String.raw`k`), " で ",
+        "ℂ-線型空間 ", math(String.raw`W^{*}`), "（", ref("claim_dual_space_is_complex_vector_space"), "）の演算の定義（", ref("def_dual_space"), "）により、各 ", math(String.raw`k`), " で ",
         math(String.raw`(g+_{W^{*}}g')(w_k)=g(w_k)+_{\mathbb{C}}g'(w_k)`), " と ", math(String.raw`(\lambda\cdot_{W^{*}}g)(w_k)=\lambda\cdot_{\mathbb{C}}g(w_k)`),
         " が成り立つ。これらを使って四つの等式を示す。",
       ]),
@@ -4248,7 +4256,7 @@ D(\lambda\cdot_{W^{*}}g)
     proof: [
       paragraph([
         "式を短くするため ", math(String.raw`B:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " と置き、その演算と単位元を ",
-        math(String.raw`+_B,\ \cdot_B,\ \ast_B,\ 0_B,\ 1_B`), " と書く。", math(String.raw`B`), " は ℂ-代数である（",
+        math(String.raw`+_B,\ \cdot_B,\ \ast_B,\ 0_B,\ 1_B`), " と書く。", math(String.raw`\mathcal{P}_M`), " は有限集合なので（", ref("claim_binary_numbering_is_numbering_of_power_set"), "）、", math(String.raw`B`), " は ℂ-代数である（",
         ref("claim_matrices_indexed_by_finite_set_form_complex_algebra"), "）。", math(String.raw`v=(x,g)`), "（", math(String.raw`x\in W`), "、",
         math(String.raw`g\in W^{*}`), "）と書き、", math(String.raw`k\in\{1,\dots,M\}`), " について ", math(String.raw`\lambda_k:=\beta^{w}_k(x)\in\mathbb{C}`), "、",
         math(String.raw`\mu_k:=g(w_k)\in\mathbb{C}`), "、", math(String.raw`C:=\sum_{k=1}^{M}\lambda_k\ast_B c_k`), "、", math(String.raw`D:=\sum_{k=1}^{M}\mu_k\ast_B c_k^{\mathsf T}`),
@@ -4392,7 +4400,7 @@ g(x)\ast_B 1_B
     proof: [
       paragraph([
         "クリフォード代数の普遍性（", ref("claim_universal_property_of_clifford_algebra"), "）の代数に ", math(String.raw`\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`),
-        "、線型写像に ", math(String.raw`\varphi`), " を当てる。", math(String.raw`A:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " と置く。", math(String.raw`A`), " は ℂ-代数であり（", ref("claim_matrices_indexed_by_finite_set_form_complex_algebra"),
+        "、線型写像に ", math(String.raw`\varphi`), " を当てる。", math(String.raw`A:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " と置く。", math(String.raw`\mathcal{P}_M`), " は有限集合なので（", ref("claim_binary_numbering_is_numbering_of_power_set"), "）、", math(String.raw`A`), " は ℂ-代数であり（", ref("claim_matrices_indexed_by_finite_set_form_complex_algebra"),
         "）、", math(String.raw`\varphi`), " は ", math(String.raw`V`), " から ", math(String.raw`U_{\mathrm{vec}}(A)`), " への線型写像であり（",
         ref("claim_matrix_valued_map_on_split_quadratic_space_is_linear_map"), "）、すべての ", math(String.raw`v\in V`), " について ",
         math(String.raw`\varphi(v)\cdot_A\varphi(v)=q(v)\ast_A 1_A`), " が成り立つ（", ref("claim_square_of_matrix_valued_map_on_split_quadratic_space"),
@@ -4430,7 +4438,8 @@ g(x)\ast_B 1_B
     proof: [
       paragraph([
         math(String.raw`B:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " と置く。準備として、各 ", math(String.raw`k\in\{1,\dots,M\}`), " について項の二つの等式を示す。",
-        math(String.raw`z_W`), " は ", ref("claim_zero_map_is_linear_form"), " の零写像である。",
+        math(String.raw`\beta^{w}_k`), " は座標の写像（", ref("claim_coordinate_map_is_linear_form"), "）、", math(String.raw`0_{W^{*}}`), " は ℂ-線型空間 ", math(String.raw`W^{*}`), "（",
+        ref("claim_dual_space_is_complex_vector_space"), "）の加法の単位元、", math(String.raw`z_W`), " は ", ref("claim_zero_map_is_linear_form"), " の零写像である。",
       ]),
       displayMath(String.raw`\begin{aligned}
 \beta^{w}_k(w_i)\ast_B c_k
@@ -4872,7 +4881,7 @@ a^{\dagger}_i\cdot_A\Pi_m
         math(String.raw`i\in S`), " なので ", math(String.raw`y^{S}_i=a^{\dagger}_i`), " である。", math(String.raw`L:=\prod_{A,\,t=1}^{i-1}y^{T}_t`), "、",
         math(String.raw`R:=\prod_{A,\,r=1}^{M-i}y^{T}_{i+r}`), " と置く。", math(String.raw`t\le i-1`), " と ", math(String.raw`i+r\ge i+1`),
         " の番号では二つの族の値が等しいので、族 ", math(String.raw`y^{S}`), " で同じ式を作っても同じ族の番号順の積であり、", math(String.raw`L=\prod_{A,\,t=1}^{i-1}y^{S}_t`),
-        "、", math(String.raw`R=\prod_{A,\,r=1}^{M-i}y^{S}_{i+r}`), " である（", ref("def_ordered_product_in_algebra"), "）。",
+        "、", math(String.raw`R=\prod_{A,\,r=1}^{M-i}y^{S}_{i+r}`), " である（", ref("claim_ordered_products_with_equal_factors_are_equal"), "）。",
       ]),
       displayMath(String.raw`\begin{aligned}
 a^{\dagger}_i\cdot_A a^{\dagger}_T
@@ -5766,7 +5775,7 @@ Q^{T,U}_m
       displayMath(String.raw`Q^{T,U}_m=a_m\cdot_A\bigl(Q^{T,U}_{m-1}\cdot_A a^{\dagger}_m\bigr)`),
     ],
     proof: [
-      paragraph([math(String.raw`x:=x_m`), "、", math(String.raw`P':=P_{\le m-1}`), "、", math(String.raw`\alpha:=a_{T,\le m-1}`), "、", math(String.raw`\kappa:=a^{\dagger}_{U,\le m-1}`), "、", math(String.raw`G:=\alpha\cdot_A\kappa`), " と置き、", math(String.raw`y^{U}_t`), " を ", ref("def_selected_creation_factor"), "、", math(String.raw`z^{T}_t`), " を ", ref("def_selected_annihilation_factor"), " のもの（", math(String.raw`t\in\{1,\dots,M\}`), "）とする。", math(String.raw`z:=z^{T}_m`), "、", math(String.raw`y:=y^{U}_m`), " と置く。準備として次の三つが成り立つ。（イ）", math(String.raw`P_{\le m}=P'\cdot_A x`), " であり（", ref("claim_initial_part_of_vacuum_element_splits_off_last_factor"), "）、", math(String.raw`j\in\{1,\dots,m-1\}`), " なら ", math(String.raw`j\neq m`), " なので ", math(String.raw`x\cdot_A x_j=x_j\cdot_A x`), " であるから（", ref("claim_vacuum_factors_with_different_numbers_commute"), "）、", ref("claim_element_commuting_with_each_factor_commutes_with_ordered_product"), " を ", math(String.raw`u:=x`), " と族 ", math(String.raw`x_1,\dots,x_{m-1}`), " に当てて ", math(String.raw`x\cdot_A P'=P'\cdot_A x`), " である。（ロ）", math(String.raw`j\in\{1,\dots,m-1\}`), " なら ", math(String.raw`j\neq m`), " なので ", math(String.raw`a_m\cdot_A x_j=x_j\cdot_A a_m`), "、", math(String.raw`a^{\dagger}_m\cdot_A x_j=x_j\cdot_A a^{\dagger}_m`), " であるから（", ref("claim_annihilation_generator_commutes_with_other_number_pair"), "、", ref("claim_creation_generator_commutes_with_other_number_pair"), " の ", math(String.raw`i,j`), " に ", math(String.raw`m,j`), " を当てる）、", ref("claim_element_commuting_with_each_factor_commutes_with_ordered_product"), " を族 ", math(String.raw`x_1,\dots,x_{m-1}`), " に当てて ", math(String.raw`a_m\cdot_A P'=P'\cdot_A a_m`), "、", math(String.raw`a^{\dagger}_m\cdot_A P'=P'\cdot_A a^{\dagger}_m`), " である。（ハ）次が成り立つ。"]),
+      paragraph([math(String.raw`x:=x_m`), "、", math(String.raw`P':=P_{\le m-1}`), "、", math(String.raw`\alpha:=a_{T,\le m-1}`), "、", math(String.raw`\kappa:=a^{\dagger}_{U,\le m-1}`), "、", math(String.raw`G:=\alpha\cdot_A\kappa`), " と置き、", math(String.raw`y^{U}_t`), " を ", ref("def_selected_creation_factor"), "、", math(String.raw`z^{T}_t`), " を ", ref("def_selected_annihilation_factor"), " のもの（", math(String.raw`t\in\{1,\dots,M\}`), "）とする。", math(String.raw`z:=z^{T}_m`), "、", math(String.raw`y:=y^{U}_m`), " と置く。準備として次の三つが成り立つ。（イ）", math(String.raw`P_{\le m}=P'\cdot_A x`), " である（", ref("claim_initial_part_of_vacuum_element_splits_off_last_factor"), "）。（ロ）", math(String.raw`j\in\{1,\dots,m-1\}`), " なら ", math(String.raw`j\neq m`), " なので ", math(String.raw`a_m\cdot_A x_j=x_j\cdot_A a_m`), "、", math(String.raw`a^{\dagger}_m\cdot_A x_j=x_j\cdot_A a^{\dagger}_m`), " であるから（", ref("claim_annihilation_generator_commutes_with_other_number_pair"), "、", ref("claim_creation_generator_commutes_with_other_number_pair"), " の ", math(String.raw`i,j`), " に ", math(String.raw`m,j`), " を当てる）、", ref("claim_element_commuting_with_each_factor_commutes_with_ordered_product"), " を族 ", math(String.raw`x_1,\dots,x_{m-1}`), " に当てて ", math(String.raw`a_m\cdot_A P'=P'\cdot_A a_m`), "、", math(String.raw`a^{\dagger}_m\cdot_A P'=P'\cdot_A a^{\dagger}_m`), " である。（ハ）次が成り立つ。"]),
       displayMath(String.raw`\begin{aligned}
 a_{T,\le m}\cdot_A a^{\dagger}_{U,\le m}
 &=\bigl(z\cdot_A\alpha\bigr)\cdot_A a^{\dagger}_{U,\le m}
@@ -6217,7 +6226,7 @@ F_m\bigl(e_m(n+j)\bigr)
 &=\sum_{S\in\mathcal{P}_M}1_{\mathbb{C}}\ast_A\prod_{A,\,i=1}^{M}u^{S}_i
 &&\left(\because\ \text{（イ）。}\blkref{claim_sum_over_finite_set_depends_only_on_terms}\right)\\
 &=\sum_{k=1}^{2^M}1_{\mathbb{C}}\ast_A\prod_{A,\,i=1}^{M}u^{e_M(k)}_i
-&&\left(\because\ \text{番号付け}\ (2^M,e_M)\text{。}\blkref{claim_binary_numbering_is_numbering_of_power_set}\text{、}\blkref{def_sum_over_finite_set}\right)\\
+&&\left(\because\ \text{番号付け}\ (2^M,e_M)\text{。}\blkref{claim_binary_numbering_is_numbering_of_power_set}\text{、}\blkref{def_sum_over_finite_set}\text{。各項の係数は}\ 1_{\mathbb{C}}\text{。}\blkref{claim_linear_combinations_with_equal_terms_are_equal}\right)\\
 &=\prod_{A,\,i=1}^{M}\Bigl(\bigl(a_i\cdot_A a^{\dagger}_i\bigr)+_A\bigl(a^{\dagger}_i\cdot_A a_i\bigr)\Bigr)
 &&\left(\because\ \text{（ロ）。}\blkref{claim_sum_over_subsets_of_selected_products_is_product_of_sums}\right)\\
 &=\prod_{A,\,i=1}^{M}1_A
@@ -6452,14 +6461,15 @@ F_m\bigl(e_m(n+j)\bigr)
       paragraph([
         math(String.raw`A`), "、", math(String.raw`B`), "、", math(String.raw`\Psi`), " を ", ref("def_homomorphism_from_matrix_algebra_to_clifford_algebra"), " のものとし、",
         math(String.raw`E_{S,T}\in B`), " を行列単位（", ref("def_matrix_unit"), "）、", math(String.raw`\cdot_B`), " を行列の積（", ref("def_matrices_indexed_by_finite_set"),
-        "）とする。すべての ", math(String.raw`S,T,U,R\in\mathcal{P}_M`), " について次が成り立つ。",
+        "。", math(String.raw`\mathcal{P}_M`), " は有限集合である。", ref("claim_binary_numbering_is_numbering_of_power_set"), "）とする。すべての ", math(String.raw`S,T,U,R\in\mathcal{P}_M`), " について次が成り立つ。",
       ]),
       displayMath(String.raw`\Psi\bigl(E_{S,T}\cdot_B E_{U,R}\bigr)=\Psi(E_{S,T})\cdot_A\Psi(E_{U,R})`),
     ],
     proof: [
       paragraph([
         math(String.raw`\delta_{T,U}`), " は ", math(String.raw`\mathcal{P}_M`), " の二元についてのクロネッカーのデルタ（", ref("def_kronecker_delta"), "）、",
-        math(String.raw`\mathcal{E}_{S,T}`), " は ", ref("def_matrix_unit_element_of_split_clifford_algebra"), " のものである。",
+        math(String.raw`\mathcal{E}_{S,T}`), " は ", ref("def_matrix_unit_element_of_split_clifford_algebra"), " のものである。", math(String.raw`\ast_B`), " は ℂ-線型空間 ", math(String.raw`\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), "（",
+        ref("claim_matrices_indexed_by_finite_set_form_complex_vector_space"), "）のスカラー倍である。",
       ]),
       displayMath(String.raw`\begin{aligned}
 \Psi\bigl(E_{S,T}\cdot_B E_{U,R}\bigr)
@@ -6580,7 +6590,7 @@ F_m\bigl(e_m(n+j)\bigr)
       paragraph([
         math(String.raw`\Phi`), " を ", ref("def_homomorphism_from_clifford_algebra_to_matrix_algebra"), " の準同型、", math(String.raw`\mathcal{E}_{S,T}`), " を ",
         ref("def_matrix_unit_element_of_split_clifford_algebra"), " のもの、", math(String.raw`E_{S,T}\in\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " を行列単位（",
-        ref("def_matrix_unit"), "）とする。すべての ", math(String.raw`S,T\in\mathcal{P}_M`), " について次が成り立つ。",
+        ref("def_matrix_unit"), "。", math(String.raw`\mathcal{P}_M`), " は有限集合である。", ref("claim_binary_numbering_is_numbering_of_power_set"), "）とする。すべての ", math(String.raw`S,T\in\mathcal{P}_M`), " について次が成り立つ。",
       ]),
       displayMath(String.raw`\Phi(\mathcal{E}_{S,T})=E_{S,T}`),
     ],
@@ -6728,7 +6738,8 @@ E_{S,\emptyset}\cdot_B E_{\emptyset,\emptyset}
     ],
     proof: [
       paragraph([
-        "この証明の ", math(String.raw`\mathcal{P}_M`), " の上の和は、ℂ-線型空間の中の有限集合の上の和（", ref("def_sum_over_finite_set"), "）であり、", math(String.raw`\mathcal{P}_M`),
+        "この証明の ", math(String.raw`\mathcal{P}_M`), " の上の和は、ℂ-線型空間の中の有限集合の上の和（", ref("def_sum_over_finite_set"), "）であり（", math(String.raw`U_{\mathrm{vec}}(B)`),
+        " は行列の和とスカラー倍の ℂ-線型空間 ", math(String.raw`\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " である。", ref("claim_matrices_indexed_by_finite_set_form_complex_vector_space"), "）、", math(String.raw`\mathcal{P}_M`),
         " の番号付けには 2 進の番号付け（", ref("claim_binary_numbering_is_numbering_of_power_set"), "）をとる。",
       ]),
       paragraph([
@@ -6759,7 +6770,7 @@ E_{S,\emptyset}\cdot_B E_{\emptyset,\emptyset}
         math(String.raw`M`), "、", math(String.raw`A:=\mathrm{Cl}(V,q)`), "、", math(String.raw`\mathcal{E}_{S,T}`), " を ", ref("def_matrix_unit_element_of_split_clifford_algebra"), "、",
         math(String.raw`a^{\dagger}_i`), " を ", ref("def_creation_generator_of_split_clifford_algebra"), " のもの、", math(String.raw`c_i`), " を生成作用素の行列（",
         ref("def_creation_operator_matrix"), "）とする。すべての ", math(String.raw`i\in\{1,\dots,M\}`), " と ", math(String.raw`T\in\mathcal{P}_M`), " について、",
-        math(String.raw`U_{\mathrm{vec}}(A)`), " の中の有限集合の上の和（", ref("def_sum_over_finite_set"), "）で次が成り立つ。",
+        math(String.raw`U_{\mathrm{vec}}(A)`), " の中の有限集合 ", math(String.raw`\mathcal{P}_M`), "（", ref("claim_binary_numbering_is_numbering_of_power_set"), "）の上の和（", ref("def_sum_over_finite_set"), "）で次が成り立つ。",
       ]),
       displayMath(String.raw`\sum_{S\in\mathcal{P}_M}(c_i)_{S,T}\ast_A \mathcal{E}_{S,T}=a^{\dagger}_i\cdot_A \mathcal{E}_{T,T}`),
     ],
@@ -6900,7 +6911,7 @@ a^{\dagger}_i\cdot_A \mathcal{E}_{T,T}
         math(String.raw`M`), "、", math(String.raw`A:=\mathrm{Cl}(V,q)`), "、", math(String.raw`\mathcal{E}_{S,T}`), " を ", ref("def_matrix_unit_element_of_split_clifford_algebra"), "、",
         math(String.raw`a_i`), " を ", ref("def_annihilation_generator_of_split_clifford_algebra"), " のもの、", math(String.raw`c_i^{\mathsf T}`), " を消滅作用素の行列（",
         ref("def_annihilation_operator_matrix"), "）とする。すべての ", math(String.raw`i\in\{1,\dots,M\}`), " と ", math(String.raw`S\in\mathcal{P}_M`), " について、",
-        math(String.raw`U_{\mathrm{vec}}(A)`), " の中の有限集合の上の和（", ref("def_sum_over_finite_set"), "）で次が成り立つ。",
+        math(String.raw`U_{\mathrm{vec}}(A)`), " の中の有限集合 ", math(String.raw`\mathcal{P}_M`), "（", ref("claim_binary_numbering_is_numbering_of_power_set"), "）の上の和（", ref("def_sum_over_finite_set"), "）で次が成り立つ。",
       ]),
       displayMath(String.raw`\sum_{T\in\mathcal{P}_M}(c_i^{\mathsf T})_{S,T}\ast_A \mathcal{E}_{S,T}=\mathcal{E}_{S,S}\cdot_A a_i`),
     ],
@@ -7050,7 +7061,8 @@ a^{\dagger}_i\cdot_A \mathcal{E}_{T,T}
     proof: [
       paragraph([
         "準備として、", math(String.raw`\gamma\circ\mathrm{in}_1:W\to U_{\mathrm{vec}}(A)`), " と ", math(String.raw`\gamma\circ\mathrm{in}_2:W^{*}\to U_{\mathrm{vec}}(A)`),
-        " は線型写像である。", math(String.raw`\mathrm{in}_1`), " と ", math(String.raw`\mathrm{in}_2`), " が線型写像であり（", ref("claim_embedding_into_first_component_is_linear_map"),
+        " は線型写像である。", math(String.raw`W^{*}`), " と ", math(String.raw`V=W\oplus W^{*}`), " は ℂ-線型空間であり（", ref("claim_dual_space_is_complex_vector_space"), "、",
+        ref("claim_direct_sum_of_two_vector_spaces_is_complex_vector_space"), "）、", math(String.raw`\mathrm{in}_1`), " と ", math(String.raw`\mathrm{in}_2`), " が線型写像であり（", ref("claim_embedding_into_first_component_is_linear_map"),
         "、", ref("claim_embedding_into_second_component_is_linear_map"), "）、", math(String.raw`\gamma`), " が線型写像であり（", ref("claim_clifford_generator_map_is_linear_map"),
         "）、線型写像の合成は線型写像だからである（", ref("claim_composition_of_linear_maps_is_linear_map"), "）。",
       ]),
@@ -7137,7 +7149,7 @@ a^{\dagger}_i\cdot_A \mathcal{E}_{T,T}
       paragraph([
         math(String.raw`v\in V`), " をとる。", math(String.raw`V=W\oplus W^{*}`), " の元は順序対なので、", math(String.raw`v=(x,g)`), " となる ", math(String.raw`x\in W`), " と ",
         math(String.raw`g\in W^{*}`), " がある（", ref("def_direct_sum_of_two_vector_spaces"), "）。", math(String.raw`\beta^{w}_k`), " は ",
-        ref("claim_clifford_generator_of_split_space_is_linear_combination_of_creation_and_annihilation_generators"), " のものである。",
+        ref("claim_clifford_generator_of_split_space_is_linear_combination_of_creation_and_annihilation_generators"), " のもの（座標の写像。", ref("claim_coordinate_map_is_linear_form"), "）である。",
       ]),
       displayMath(String.raw`\begin{aligned}
 (\Psi\circ\Phi)\bigl(\gamma((x,g))\bigr)
@@ -7182,14 +7194,12 @@ a^{\dagger}_i\cdot_A \mathcal{E}_{T,T}
         math(String.raw`A:=\mathrm{Cl}(V,q)`), "、", math(String.raw`B:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " と書く。",
       ]),
       paragraph([
-        math(String.raw`\varphi:V\to B`), " を ", ref("def_matrix_valued_map_on_split_quadratic_space"), " の写像、", math(String.raw`c_i`), " を生成作用素の行列（", ref("def_creation_operator_matrix"),
-        "）、", math(String.raw`c_i^{\mathsf T}`), " を消滅作用素の行列（", ref("def_annihilation_operator_matrix"), "）、", math(String.raw`a^{\dagger}_S`), "・", math(String.raw`a_T`), "・",
+        math(String.raw`\varphi:V\to B`), " を ", ref("def_matrix_valued_map_on_split_quadratic_space"), " の写像、", math(String.raw`a^{\dagger}_S`), "・", math(String.raw`a_T`), "・",
         math(String.raw`P`), " を ", ref("def_ordered_product_of_selected_creation_generators"), "・", ref("def_reverse_ordered_product_of_selected_annihilation_generators"), "・",
         ref("def_vacuum_element_of_split_clifford_algebra"), " のものとする。", math(String.raw`\Phi:A\to B`), " を、", math(String.raw`\Phi\circ\gamma=\varphi`), " を満たすただ一つの ℂ-代数の準同型（", ref("def_homomorphism_from_clifford_algebra_to_matrix_algebra"),
-        "。", math(String.raw`\Phi(a^{\dagger}_i)=c_i`), "、", math(String.raw`\Phi(a_i)=c_i^{\mathsf T}`), " を満たす。", ref("claim_homomorphism_to_matrix_algebra_sends_creation_generator_to_creation_operator_matrix"), "、",
-        ref("claim_homomorphism_to_matrix_algebra_sends_annihilation_generator_to_annihilation_operator_matrix"), "）、", math(String.raw`\Psi:B\to A`), " を、",
+        "）、", math(String.raw`\Psi:B\to A`), " を、",
         math(String.raw`F\in B`), " に ", math(String.raw`\sum_{S\in\mathcal{P}_M}1_{\mathbb{C}}\ast_A\bigl(\sum_{T\in\mathcal{P}_M}F_{S,T}\ast_A((a^{\dagger}_S\cdot_A P)\cdot_A a_T)\bigr)`),
-        " を与える写像（", ref("def_homomorphism_from_matrix_algebra_to_clifford_algebra"), "。和は ", math(String.raw`U_{\mathrm{vec}}(A)`), " の中の有限集合 ", math(String.raw`\mathcal{P}_M`), "（", ref("claim_binary_numbering_is_numbering_of_power_set"), "）の上の和（", ref("def_sum_over_finite_set"), "）である）とする。このとき次が成り立つ。",
+        " を与える写像（", ref("def_homomorphism_from_matrix_algebra_to_clifford_algebra"), "。和は同じ定義のとおり ", math(String.raw`U_{\mathrm{vec}}(A)`), " の中の ", math(String.raw`\mathcal{P}_M`), " の上の和（", ref("def_sum_over_finite_set"), "）である）とする。このとき次が成り立つ。",
       ]),
       list([
         [math(String.raw`\Phi`), " と ", math(String.raw`\Psi`), " はどちらも ℂ-代数の準同型（", ref("def_complex_algebra_homomorphism"), "）である。"],
