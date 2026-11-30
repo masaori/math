@@ -19689,8 +19689,9 @@ p_\sigma(m_\sigma(b))&=p_\sigma(b)
 &&\bigl(\because\ \blkref{def_finite_map_iteration}\text{ の零回の定義}\bigr)\\
 &=b&&\bigl(\because\ m_\sigma(b)=b\bigr)
 \end{aligned}`),
+                      paragraph([ref("claim_finite_permutation_positive_return"), " の正の帰還により最小周期は定義され、"]),
                       displayMath(String.raw`0<p\qquad\bigl(\because\ \blkref{def_finite_permutation_minimal_period}\bigr)`),
-                      paragraph(["零は座標の条件を満たすので、"]),
+                      paragraph(["零は座標の条件を満たす。座標の存在は ", ref("claim_finite_permutation_orbit_enumeration"), "、一意性は ", ref("claim_finite_permutation_period_injective"), " によるので、"]),
                       displayMath(String.raw`\begin{aligned}
 r_\sigma(b)&=0&&\bigl(\because\ \blkref{def_even_orbit_coordinate}\text{ の座標の一意性}\bigr)\\
 r_\sigma(b)\bmod2&=0\bmod2&&\bigl(\because\ r_\sigma(b)=0\text{ の代入}\bigr)\\
@@ -19712,7 +19713,6 @@ r_\sigma(b)\bmod2&=0\bmod2&&\bigl(\because\ r_\sigma(b)=0\text{ の代入}\bigr)
                     labels: ["claim_even_orbit_coloring"],
                     habitat: "N",
                     lean: [
-                      "Ising2DLambda.AlgebraicEigenvalue.finitePermutationOrbitMinimum_eq_of_mem",
                       "Ising2DLambda.AlgebraicEigenvalue.finitePermutationEvenColor_alternates",
                       "Ising2DLambda.NecSuf.AlgebraicEigenvalue.cyclicCoordinates_alternate_necSuf",
                       "Ising2DLambda.AlgebraicEigenvalue.finitePermutationEvenColor_alternates_from_necSuf",
