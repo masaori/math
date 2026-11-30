@@ -13,11 +13,12 @@
   `ClaimIdentityScalarMultipleAndDifferenceOnVectors.lean` の `matrix_smul_apply`（`def_matrix_scalar_multiple`）・
   `matrix_zero_apply`（`def_zero_matrix`）である。
 * 成分の鎖の 4 行は `matrix_smul_zero_matrix_apply` の `calc` の 4 段と 1 対 1 である。
-  `complex_times_zero_is_zero`（`z 0_ℂ = 0_ℂ`）は、本文の他の箇所の Lean と同じく `mul_zero` で出す。
+  `complex_times_zero_is_zero`（`z 0_ℂ = 0_ℂ`）は具体版 `complex_times_zero_is_zero` で出す。
   最後の「行列の等号は成分ごと」は `Matrix.ext`。
 * 人手の `m, n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、主張はそのまま成り立つ）。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 
 namespace Ising2D
 
@@ -29,7 +30,7 @@ theorem matrix_smul_zero_matrix_apply {m n : ℕ} (a : ℂ) (i : Fin m) (k : Fin
   calc (a • (0 : Matrix (Fin m) (Fin n) ℂ)) i k
       = a * (0 : Matrix (Fin m) (Fin n) ℂ) i k := matrix_smul_apply _ _ _ _   -- `def_matrix_scalar_multiple`
     _ = a * 0 := by rw [matrix_zero_apply]                                     -- `def_zero_matrix`
-    _ = 0 := mul_zero a                                                        -- `complex_times_zero_is_zero`（`z = a`）
+    _ = 0 := complex_times_zero_is_zero a                                      -- `complex_times_zero_is_zero`（`z = a`）
     _ = (0 : Matrix (Fin m) (Fin n) ℂ) i k := (matrix_zero_apply i k).symm    -- `def_zero_matrix`
 
 /-- **`scalar_multiple_of_zero_matrix`**: `aO = O`。 -/

@@ -23,6 +23,7 @@
 * 人手の `m, n, p ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、どの主張もそのまま成り立つ）。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 
 namespace Ising2D
 
@@ -69,7 +70,7 @@ theorem mul_identity_matrix_apply {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) (
         · refine Finset.sum_congr rfl fun j hj => ?_
           rw [kroneckerDelta_of_ne (Finset.ne_of_mem_erase hj)]                        -- `δ` の値
     _ = A i k + ∑ j ∈ Finset.univ.erase k, A i j * 0 := by rw [mul_one]               -- `1` は積の単位元
-    _ = A i k + ∑ j ∈ Finset.univ.erase k, (0 : ℂ) := by simp only [mul_zero]          -- `z·0 = 0` を各項へ
+    _ = A i k + ∑ j ∈ Finset.univ.erase k, (0 : ℂ) := by simp only [complex_times_zero_is_zero]  -- `complex_times_zero_is_zero` を各項へ
     _ = A i k := by rw [Finset.sum_const_zero, add_zero]                               -- `0` は加法の単位元
 
 /-- **`identity_matrix_is_right_unit_of_mat_mult`**: `A I_{Mat(n,ℂ)} = A`。 -/

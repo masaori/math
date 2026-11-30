@@ -30,6 +30,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimOnePlusOneIsTwoInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 
 namespace Ising2D
 
@@ -80,7 +81,7 @@ theorem matrix_eq_zero_of_add_self_eq_zero_apply {m p : ℕ} (X : Matrix (Fin m)
     _ = complexTwo⁻¹ * (X + X) i k := by rw [matrix_sum_apply]                     -- `def_matrix_sum`
     _ = complexTwo⁻¹ * (0 : Matrix (Fin m) (Fin p) ℂ) i k := by rw [h]            -- 仮定 `X + X = O`
     _ = complexTwo⁻¹ * 0 := by rw [matrix_zero_apply]                              -- `def_zero_matrix`
-    _ = 0 := mul_zero _                                                            -- `complex_times_zero_is_zero`
+    _ = 0 := complex_times_zero_is_zero _                                          -- `complex_times_zero_is_zero`
     _ = (0 : Matrix (Fin m) (Fin p) ℂ) i k := (matrix_zero_apply _ _).symm        -- `def_zero_matrix`
 
 /-- **`matrix_sum_with_itself_zero_implies_zero`**: `X + X = O` なら `X = O`。 -/

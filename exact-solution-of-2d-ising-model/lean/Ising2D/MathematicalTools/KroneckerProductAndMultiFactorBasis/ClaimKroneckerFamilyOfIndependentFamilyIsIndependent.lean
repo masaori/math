@@ -41,6 +41,7 @@
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerFamilyOfSpanningFamilySpans
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteDoubleSumOfMatricesInterchange
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 
 namespace Ising2D
 
@@ -310,7 +311,7 @@ theorem suffixLetterIndicator_eq (p τ : Fin M → Fin 4) :
             = (if p ⟨s, hs⟩ = τ ⟨s, hs⟩ then (1 : ℂ) else 0) * suffixLetterIndicator p τ (s + 1) :=
               suffixLetterIndicator_of_lt p τ s hs                     -- `χ^{(s-1)}_q` の定義
           _ = (if p ⟨s, hs⟩ = τ ⟨s, hs⟩ then (1 : ℂ) else 0) * 0 := by rw [ih, if_neg hrest]   -- 帰納法の仮定 `E(s)`
-          _ = 0 := mul_zero _                                          -- `complex_times_zero_is_zero`
+          _ = 0 := complex_times_zero_is_zero _                        -- `complex_times_zero_is_zero`
     · -- 場合 2: `π(q)_s ≠ a`
       have hnot : ¬ ∀ k : Fin M, s ≤ (k : ℕ) → p k = τ k := fun hall => ha (hall ⟨s, hs⟩ le_rfl)
       rw [if_neg hnot]
@@ -345,8 +346,8 @@ theorem kronecker_family_of_independent_family_is_independent (b : Fin 4 → Mat
       d p * (prefixEntryProduct b p U₀ U₀ 0 * suffixLetterIndicator p p₀ 0) = 0 := fun p hp => by
     calc d p * (prefixEntryProduct b p U₀ U₀ 0 * suffixLetterIndicator p p₀ 0)
         = d p * (prefixEntryProduct b p U₀ U₀ 0 * 0) := by rw [hE p, if_neg hp]   -- `E(0)` と `q ≠ q_0`
-      _ = d p * 0 := by rw [mul_zero]                                  -- `complex_times_zero_is_zero`
-      _ = 0 := mul_zero _                                              -- `complex_times_zero_is_zero`
+      _ = d p * 0 := by rw [complex_times_zero_is_zero]                -- `complex_times_zero_is_zero`
+      _ = 0 := complex_times_zero_is_zero _                            -- `complex_times_zero_is_zero`
   calc d p₀
       = d p₀ * 1 := (mul_one _).symm                                   -- 積の単位元を右辺から左辺へ
     _ = d p₀ * (1 * 1) := by rw [mul_one (1 : ℂ)]                      -- 積の単位元を右辺から左辺へ
