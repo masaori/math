@@ -25006,7 +25006,7 @@ b
 &=-0
 &&\bigl(\because\ \text{背理法の仮定}\ (-a,-b)=(0,0)\text{ の第二成分の代入}\bigr)\\
 &=0
-&&\bigl(\because\ \text{零元の加法の逆元}\bigr).
+&&\bigl(\because\ \text{零元の加法の逆元}\bigr)
 \end{aligned}`),
                               paragraph([
                                 "ゆえに ",
