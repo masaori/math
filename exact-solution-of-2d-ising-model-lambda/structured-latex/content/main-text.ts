@@ -20538,7 +20538,7 @@ e_{n+1}\in C&\Longleftrightarrow e_n\notin C
 &=\tau(\upsilon(j))&&\bigl(\because\ \blkref{def_matching_pair_successor},\ \upsilon(j)\in C\bigr)\\
 &=p^{-1}(j)&&\bigl(\because\ \blkref{def_matching_pair_step}\text{ の逆置換}\bigr)
 \end{aligned}`),
-                      paragraph([ref("claim_matching_pair_permutation"), " より ", math(String.raw`\eta=\sigma^{-1}`), " である。", math(String.raw`j\in C`), " なら ", math(String.raw`\eta(j)=\upsilon(j)\notin C`), "、", math(String.raw`j\notin C`), " なら ", math(String.raw`\eta(j)=\tau(j)\in C`), " だから、逆向きの二歩も計算できる。"]),
+                      paragraph([ref("claim_matching_pair_permutation"), " より ", math(String.raw`\eta=\sigma^{-1}`), " である。", math(String.raw`j\in C`), " なら ", ref("claim_matching_pair_second_coloring_alternates"), " により ", math(String.raw`\eta(j)=\upsilon(j)\notin C`), "、", math(String.raw`j\notin C`), " なら ", ref("claim_matching_pair_coloring_alternates"), " により ", math(String.raw`\eta(j)=\tau(j)\in C`), " だから、逆向きの二歩も計算できる。"]),
                       displayMath(String.raw`\begin{aligned}
 j\in C\quad\Longrightarrow\quad\eta^{[2]}(j)
 &=\eta(\upsilon(j))&&\bigl(\because\ \blkref{def_finite_map_iteration},\ \blkref{def_matching_pair_predecessor}\bigr)\\
@@ -20549,7 +20549,7 @@ j\notin C\quad\Longrightarrow\quad\eta^{[2]}(j)
 &=\upsilon(\tau(j))&&\bigl(\because\ \tau(j)\in C,\ \blkref{def_matching_pair_predecessor}\bigr)\\
 &=p(j)&&\bigl(\because\ \blkref{def_matching_pair_step}\bigr)
 \end{aligned}`),
-                      paragraph(["四つの二歩の等式と ", ref("claim_finite_permutation_orbit_invariant"), " により ", math(String.raw`\operatorname{Orb}_\sigma(i)`), " は ", math(String.raw`p`), " と ", math(String.raw`p^{-1}`), " の両方で閉じる。"]),
+                      paragraph(["四つの二歩の等式と ", ref("claim_finite_permutation_orbit_invariant"), " により ", math(String.raw`\operatorname{Orb}_\sigma(i)`), " は ", math(String.raw`p`), " と ", math(String.raw`p^{-1}`), " の両方で閉じる。逆向きの反復でも閉じるのは ", ref("claim_invariant_subset_reversal_orbit"), " で示した逆置換の軌道の台の一致による。"]),
                       paragraph(["任意の ", math(String.raw`j\in\mathcal J`), " について、", math(String.raw`j\in C`), " なら ", math(String.raw`\tau(j)=\sigma(j)`), "、", math(String.raw`j\notin C`), " なら ", math(String.raw`\tau(j)=\sigma^{-1}(j)`), " である。後者は ", ref("def_matching_pair_predecessor"), " と ", ref("claim_matching_pair_permutation"), " による。よって ", math(String.raw`i,\tau(i)\in\operatorname{Orb}_\sigma(i)`), " であり、二歩で得る点も同じ軌道に属するから"]),
                       displayMath(String.raw`\begin{aligned}
 \mathcal B_{\tau,\upsilon}(i)

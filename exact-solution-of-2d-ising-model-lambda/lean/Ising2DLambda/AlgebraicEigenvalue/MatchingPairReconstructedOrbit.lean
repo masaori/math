@@ -32,12 +32,16 @@ theorem matchingPairSuccessor_two_steps (τ υ : FixedPointFreeInvolution J) (j 
       else (matchingPairStep τ υ).symm j := by
   classical
   by_cases hj : j ∈ matchingPairColor τ υ
-  · have htau : τ.val j ∉ matchingPairColor τ υ :=
-      fun h => (matchingPairColor_alternates τ υ j).mp h hj
+  · have htau : τ.val j ∉ matchingPairColor τ υ := by
+      intro h
+      have hs : matchingPairSuccessor τ υ j ∈ matchingPairColor τ υ := by
+        simpa [matchingPairSuccessor, hj] using h
+      exact (matchingPairSuccessor_color τ υ j).mp hs hj
     simp [hj, htau, matchingPairPermutation, matchingPairSuccessor,
       matchingPairStep]
-  · have hupsilon : υ.val j ∈ matchingPairColor τ υ :=
-      (matchingPairSecondColor_alternates τ υ j).mpr hj
+  · have hupsilon : υ.val j ∈ matchingPairColor τ υ := by
+      have hs := (matchingPairSuccessor_color τ υ j).mpr hj
+      simpa [matchingPairSuccessor, hj] using hs
     simp [hj, hupsilon, matchingPairPermutation, matchingPairSuccessor,
       matchingPairStep]
 
