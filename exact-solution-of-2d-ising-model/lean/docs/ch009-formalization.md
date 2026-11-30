@@ -160,17 +160,19 @@
 
 | 人手証明のラベル | 具体版 | 必要十分版 |
 | --- | --- | --- |
-| `def_number_operator` | `Ising2D.FermiSetup.nOp`（`Mat(2^M,ℂ)`） | `Ising2D.NecSuf.num`（任意の環、任意の添字型） |
+| `def_number_operator` | `Ising2D.FermiSetup.nOp`（`Mat(2^M,ℂ)`） | `Ising2D.NecSuf.num`（任意の環、任意の添字型。この行と次の 2 行の特殊化は導出 `DefinitionNumberOperatorFromNecSuf.lean` の `*_of_necSuf`） |
 | `number_operator_idempotent` | `FermiSetup.cre_sq` / `ann_sq` / `ann_mul_cre` / `nOp_mul_self` | `NecSuf.sq_eq_zero_of_acomm_self` / `ann_mul_cre` / `num_mul_num` |
-| `number_operators_commute` | `FermiSetup.commute_cre_nOp` / `commute_ann_nOp` / `commute_nOp_nOp` | `NecSuf.commute_cre_num` / `commute_ann_num` / `commute_num_num` |
+| `number_operators_commute` | `FermiSetup.commute_cre_nOp` / `commute_ann_nOp` / `nOp_mul_nOp_of_ne`（`commute_nOp_nOp` は `μ = ν` を足した `Commute` の形） | `NecSuf.commute_cre_num` / `commute_ann_num` / `commute_num_num` |
 | `trace_of_number_operator_product` | `FermiSetup.two_pow_mul_trace_Qproj`（`Matrix.trace`） | `NecSuf.tau_num_mul_add_self` / `two_pow_smul_tau_projOn`（加法的かつ巡回的な汎関数） |
 | `joint_eigenspace_decomposition` (1)(2)(3)(4) | `FermiSetup.Qproj_*` / `sum_Qproj` / `nOp_mul_Qproj` / `trace_Qproj` | `NecSuf.projOn_*` / `sum_projOn` / `num_mul_projOn` / `two_pow_smul_tau_projOn` |
 | `eigenvalues_of_Vprime` Step 2/3 | `FermiSetup.Vprime_mul_Qproj` | `NecSuf.pow_mul_eq_of_mul_eq_smul` / `exp_mul_eq_of_mul_eq_smul` |
 | `joint_eigenspace_decomposition` (5) | `FermiSetup.isInternal_range_Qproj` / `iSup_range_Qproj_eq_top` / `iSupIndep_range_Qproj`（既存の `sum_Qproj_mulVec` / `eq_zero_of_sum_eq_zero` が人手証明の書き方に 1 対 1 で対応する版） | `NecSuf.isInternal_range_proj` / `isInternal_range_matrix_proj`（任意の環上の加群、有限個の直交射影だけ） |
 | `eigenvalues_of_Vprime` / `eigenvalues_of_V`（対角化可能） | `FermiSetup.exists_eigenBasis_Vprime` / `exists_conj_diagonal_Vprime` / `exists_conj_diagonal_Vmat` | `NecSuf.exists_eigenBasis_of_matrix_proj` / `exists_conj_diagonal_of_matrix_proj`（任意の体上の有限次元、固有関係 `f Q_ε = c_ε Q_ε` だけ） |
 
-具体版はいずれも**必要十分版を特殊化して導出している**（`DefinitionNumberOperator.lean` /
-`ClaimJointEigenspaceDecomposition.lean` / `ClaimEigenvaluesAndTraceOfVprime.lean` を参照）。
+`DefinitionNumberOperator.lean` の具体版（`def_number_operator`・`number_operator_idempotent`・`number_operators_commute`）は
+ノートの人手の鎖を `TensorPow M` の具体版の法則でたどり、必要十分版の特殊化であることは導出
+`DefinitionNumberOperatorFromNecSuf.lean`（`*_of_necSuf`）だけが述べる。
+`ClaimJointEigenspaceDecomposition.lean` / `ClaimEigenvaluesAndTraceOfVprime.lean` の具体版は、まだ**必要十分版を特殊化して導出している**。
 そのうえで、人手証明と 1 対 1 に対応する形の主張を具体版として別に立ててある。
 
 ### 必要十分版で判明した本質

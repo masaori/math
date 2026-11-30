@@ -86,21 +86,13 @@ DEP	concrete	Ising2D.FermiSetup.Qproj
 DEP	concrete	Ising2D.FermiSetup.Qproj_mul_Qproj_of_ne
 DEP	concrete	Ising2D.FermiSetup.Qproj_mul_self
 DEP	concrete	Ising2D.FermiSetup.Vprime_mul_Qproj
-DEP	concrete	Ising2D.FermiSetup.ann_mul_cre
-DEP	concrete	Ising2D.FermiSetup.ann_sq
-DEP	concrete	Ising2D.FermiSetup.commute_ann_nOp
-DEP	concrete	Ising2D.FermiSetup.commute_cre_nOp
-DEP	concrete	Ising2D.FermiSetup.commute_nOp_nOp
-DEP	concrete	Ising2D.FermiSetup.cre_sq
 DEP	concrete	Ising2D.FermiSetup.exists_conj_diagonal_Vmat
 DEP	concrete	Ising2D.FermiSetup.exists_conj_diagonal_Vprime
 DEP	concrete	Ising2D.FermiSetup.exists_eigenBasis_Vprime
 DEP	concrete	Ising2D.FermiSetup.iSupIndep_range_Qproj
 DEP	concrete	Ising2D.FermiSetup.iSup_range_Qproj_eq_top
 DEP	concrete	Ising2D.FermiSetup.isInternal_range_Qproj
-DEP	concrete	Ising2D.FermiSetup.nOp
 DEP	concrete	Ising2D.FermiSetup.nOp_mul_Qproj
-DEP	concrete	Ising2D.FermiSetup.nOp_mul_self
 DEP	concrete	Ising2D.FermiSetup.sum_Qproj
 DEP	concrete	Ising2D.FermiSetup.two_pow_mul_trace_Qproj
 DEP	concrete	Ising2D.H1_plus_in_sigma_z_form
@@ -242,7 +234,6 @@ IMPORT	concrete	Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimDirectSumAndDiagon
 IMPORT	concrete	Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimTVActionsOnHatZHatY	derivation	Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTActionsOnCheckFromNecSuf
 IMPORT	concrete	Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimTVActionsOnHatZHatY	necsuf	Ising2D.NecSuf.TVAction
 IMPORT	concrete	Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimTVActionsOnHatZHatY	necsuf	Ising2D.NecSuf.TVActionSandwich
-IMPORT	concrete	Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionNumberOperator	necsuf	Ising2D.NecSuf.NumberOperator
 IMPORT	concrete	Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimZYLinearlyIndependent	derivation	Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrixFromNecSuf
 IMPORT	concrete	Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimZYLinearlyIndependent	derivation	Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrixFromNecSuf
 IMPORT	concrete	Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimZYLinearlyIndependent	derivation	Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarSumAndFiniteSumOfMatrixSumsFromNecSuf
