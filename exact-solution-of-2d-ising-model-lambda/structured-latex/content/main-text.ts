@@ -18149,7 +18149,8 @@ d&<p&&\bigl(\because\ d\le t\text{ と }t\in I_p\text{ の条件 }t<p\bigr)
                       paragraph(["二点 ", math(String.raw`\sigma^{[d]}(i),i\in\mathcal J`), " に反復の単射性を適用すると、"]),
                       displayMath(String.raw`\begin{aligned}
 \sigma^{[d]}(i)&=i&&\bigl(\because\ \blkref{claim_finite_permutation_iterate_injective}\text{ を直前の等式に適用}\bigr)\\
-p&\le d&&\bigl(\because\ 0<d\text{ と帰還の等式、}\blkref{def_finite_permutation_minimal_period}\text{ の最小性}\bigr)
+K_\sigma(i)&\ne\varnothing&&\bigl(\because\ \blkref{claim_finite_permutation_positive_return}\bigr)\\
+p&\le d&&\bigl(\because\ 0<d\text{ と帰還の等式、空でない }K_\sigma(i)\text{ の最小元としての }\blkref{def_finite_permutation_minimal_period}\text{ の最小性}\bigr)
 \end{aligned}`),
                       displayMath(String.raw`p\le d<p\qquad\bigl(\because\ \text{直前の }p\le d\text{ と先に得た }d<p\bigr)`),
                       paragraph(["これは自然数の大小に矛盾する。よって"]),
@@ -18338,6 +18339,8 @@ j\in\operatorname{Orb}_{\rho}(i)
                       paragraph(["が成り立つ。長さは ", ref("def_finite_permutation_orbit_length"), " の意味である。"]),
                     ],
                     proof: [
+                      displayMath(String.raw`\rho\in\operatorname{Perm}(\mathcal J)
+\qquad\bigl(\because\ \blkref{claim_invariant_subset_reversal}\bigr)`),
                       displayMath(String.raw`\begin{aligned}
 \operatorname{len}_{\rho}(i)
 &=\left|\operatorname{Orb}_{\rho}(i)\right|
@@ -18607,7 +18610,7 @@ i\in\operatorname{Orb}_{\sigma}(j)
                       paragraph(["となる。反復・軌道の台・軌道長はそれぞれ ", ref("def_finite_map_iteration"), "、", ref("def_finite_permutation_orbit"), "、", ref("def_finite_permutation_orbit_length"), " の意味である。"]),
                     ],
                     proof: [
-                      paragraph(["各 ", math(String.raw`r\in\mathbb N`), " に対して ", math(String.raw`e_r:=\sigma^{[r]}(i)\in\mathcal J`), " と置き、", math(String.raw`C:=\{e_r\mid r\in I_p\}\subseteq\mathcal J`), " とする。まず、", math(String.raw`0<p`), "（", ref("def_finite_permutation_minimal_period"), "）であり、"]),
+                      paragraph(["各 ", math(String.raw`r\in\mathbb N`), " に対して ", math(String.raw`e_r:=\sigma^{[r]}(i)\in\mathcal J`), " と置き、", math(String.raw`C:=\{e_r\mid r\in I_p\}\subseteq\mathcal J`), " とする。最小周期の帰還時刻の集合は空でないので（", ref("claim_finite_permutation_positive_return"), "）、", math(String.raw`p`), " はその最小元として定まり、", math(String.raw`0<p`), "（", ref("def_finite_permutation_minimal_period"), "）であり、"]),
                       displayMath(String.raw`\begin{aligned}
 e_0&=i&&\bigl(\because\ \blkref{def_finite_map_iteration}\text{ の零回の定義}\bigr),\\
 e_p&=i&&\bigl(\because\ \blkref{def_finite_permutation_minimal_period}\text{ の帰還条件}\bigr),\\
@@ -18748,6 +18751,8 @@ p&=|I_p|&&\bigl(\because\ 0,\ldots,p-1\text{ の個数}\bigr)\\
                       paragraph(["が成り立つ。"]),
                     ],
                     proof: [
+                      displayMath(String.raw`\tau\in\operatorname{Perm}(\mathcal J)
+\qquad\bigl(\because\ \blkref{claim_invariant_subset_reversal}\bigr)`),
                       paragraph([math(String.raw`O:=\operatorname{OddPts}(\sigma)`), "、", math(String.raw`O':=\operatorname{OddPts}(\tau)`), " と略す。任意の ", math(String.raw`j\in\mathcal J`), " について、"]),
                       displayMath(String.raw`\begin{aligned}
 j\in O'
@@ -18876,7 +18881,17 @@ m'&\preceq m&&\bigl(\because\ m\in O'\text{ と }\blkref{def_odd_orbit_selection
                       paragraph(["が成り立つ。二度適用すると元に戻る自己写像を対合という。"]),
                     ],
                     proof: [
-                      paragraph([math(String.raw`C:=\operatorname{OddOrb}(\sigma)`), "、", math(String.raw`\tau:=R_{\mathrm{odd}}(\sigma)=\rho_C(\sigma)\in\operatorname{Perm}(\mathcal J)`), " と置く（", ref("def_selected_odd_orbit_reversal"), "）。まず各点の不動性を比較する。", math(String.raw`i\in C`), " なら、"]),
+                      paragraph([math(String.raw`m:=\operatorname{oddmin}(\sigma)\in\mathcal J`), "、", math(String.raw`C:=\operatorname{OddOrb}(\sigma)`), " と置く（", ref("def_odd_orbit_selection"), "）。任意の ", math(String.raw`i\in\mathcal J`), " について、"]),
+                      displayMath(String.raw`\begin{aligned}
+\sigma(i)\in C
+ &\ \Longleftrightarrow\ \sigma(i)\in\operatorname{Orb}_{\sigma}(m)
+ &&\bigl(\because\ \blkref{def_odd_orbit_selection}\bigr)\\
+ &\ \Longleftrightarrow\ i\in\operatorname{Orb}_{\sigma}(m)
+ &&\bigl(\because\ \blkref{claim_finite_permutation_orbit_invariant}\bigr)\\
+ &\ \Longleftrightarrow\ i\in C
+ &&\bigl(\because\ \blkref{def_odd_orbit_selection}\bigr)
+\end{aligned}`),
+                      paragraph(["この不変性の下で ", math(String.raw`\tau:=R_{\mathrm{odd}}(\sigma)=\rho_C(\sigma)\in\operatorname{Perm}(\mathcal J)`), " と置く（", ref("def_selected_odd_orbit_reversal"), "）。まず各点の不動性を比較する。", math(String.raw`i\in C`), " なら、"]),
                       displayMath(String.raw`\begin{aligned}
 \tau(i)=i
  &\ \Longleftrightarrow\ \sigma^{-1}(i)=i
@@ -19006,7 +19021,10 @@ k+k&\ge1+k&&\bigl(\because\ 1\le k\text{ に右から }k\text{ を加える}\big
  &\ge2+1&&\bigl(\because\ 2\le k+k\text{ に右から }1\text{ を加える}\bigr)\\
  &=3&&\bigl(\because\ \mathbb N\text{ の加法}\bigr)
 \end{aligned}`),
-                    paragraph(["次に ", math(String.raw`\tau:=\rho_C(\sigma)\in\operatorname{Perm}(\mathcal J)`), " と置き、背理法のため ", math(String.raw`\tau=\sigma`), " と仮定する。", math(String.raw`m\in C`), " なので、"]),
+                    paragraph(["次に ", math(String.raw`C`), " の不変性を確かめる。任意の ", math(String.raw`i\in\mathcal J`), " について、"]),
+                    displayMath(String.raw`\sigma(i)\in C\ \Longleftrightarrow\ i\in C
+\qquad\bigl(\because\ C=\operatorname{Orb}_{\sigma}(m)\text{ と }\blkref{claim_finite_permutation_orbit_invariant}\bigr)`),
+                    paragraph(["よって ", math(String.raw`\tau:=\rho_C(\sigma)\in\operatorname{Perm}(\mathcal J)`), " と置ける（", ref("claim_invariant_subset_reversal"), "）。背理法のため ", math(String.raw`\tau=\sigma`), " と仮定する。", math(String.raw`m\in C`), " なので、"]),
                     displayMath(String.raw`\begin{aligned}
 \sigma^{-1}(m)
  &=\rho_C(\sigma)(m)&&\bigl(\because\ \blkref{def_invariant_subset_reversal}\text{ と }m\in C\bigr)\\
@@ -19101,7 +19119,7 @@ R_{\mathrm{odd}}(\sigma)
                       paragraph(["を満たす。有限集合と部分集合はいずれも空を許す。特に奇数軌道を持つ対象集合が空のとき、後半は全称命題として成り立つ。"]),
                     ],
                     proof: [
-                      paragraph([math(String.raw`\tau:=\rho_C(\sigma)\in\operatorname{Perm}(\mathcal J)`), " と置く。まず、各 ", math(String.raw`i\in\mathcal J`), " について、"]),
+                      paragraph([math(String.raw`\tau:=\rho_C(\sigma)\in\operatorname{Perm}(\mathcal J)`), " と置く（", ref("claim_invariant_subset_reversal"), " により置換である）。まず、各 ", math(String.raw`i\in\mathcal J`), " について、"]),
                       displayMath(String.raw`\begin{aligned}
 \sigma^{-1}(i)\in C
  &\ \Longleftrightarrow\ \sigma(\sigma^{-1}(i))\in C
@@ -19174,7 +19192,17 @@ q(p(i))&=q(i)&&\bigl(\because\ p\text{ の定義},\ i\notin C\bigr)\\
  &=1\cdot\mathrm{sgn}(\sigma)&&\bigl(\because\ \text{上で示した符号の平方}\bigr)\\
  &=\mathrm{sgn}(\sigma)&&\bigl(\because\ \text{整数の積の単位元}\bigr)
 \end{aligned}`),
-                      paragraph(["最後に ", math(String.raw`\sigma\in\operatorname{DerOdd}(\mathcal J)`), " を取る。", ref("def_selected_odd_orbit_reversal"), " により ", math(String.raw`\operatorname{OddOrb}(\sigma)`), " は不変なので、"]),
+                      paragraph(["最後に ", math(String.raw`\sigma\in\operatorname{DerOdd}(\mathcal J)`), " を取り、", math(String.raw`m:=\operatorname{oddmin}(\sigma)\in\mathcal J`), " と置く（", ref("def_odd_orbit_selection"), "）。任意の ", math(String.raw`i\in\mathcal J`), " について、"]),
+                      displayMath(String.raw`\begin{aligned}
+\sigma(i)\in\operatorname{OddOrb}(\sigma)
+ &\ \Longleftrightarrow\ \sigma(i)\in\operatorname{Orb}_{\sigma}(m)
+ &&\bigl(\because\ \blkref{def_odd_orbit_selection}\bigr)\\
+ &\ \Longleftrightarrow\ i\in\operatorname{Orb}_{\sigma}(m)
+ &&\bigl(\because\ \blkref{claim_finite_permutation_orbit_invariant}\bigr)\\
+ &\ \Longleftrightarrow\ i\in\operatorname{OddOrb}(\sigma)
+ &&\bigl(\because\ \blkref{def_odd_orbit_selection}\bigr)
+\end{aligned}`),
+                      paragraph(["よって ", math(String.raw`\operatorname{OddOrb}(\sigma)`), " は不変なので、"]),
                       displayMath(String.raw`\begin{aligned}
 \mathrm{sgn}(R_{\mathrm{odd}}(\sigma))
  &=\mathrm{sgn}(\rho_{\operatorname{OddOrb}(\sigma)}(\sigma))&&\bigl(\because\ \blkref{def_selected_odd_orbit_reversal}\bigr)\\
@@ -19259,8 +19287,12 @@ c_\tau\prod_{i\in\mathcal J}A_{i,\tau(i)}
 \sigma(\sigma^{-1}(i))&=i&&\bigl(\because\ \text{逆写像の右逆性}\bigr)
 \end{aligned}`),
                       paragraph(["なので、この二つの制限は互いに逆の全単射である。選んだ反転と不変部分集合上の反転の接続は、"]),
-                      displayMath(String.raw`\tau=\rho_C(\sigma)
-\qquad\bigl(\because\ \blkref{def_selected_odd_orbit_reversal}\bigr)`),
+                      displayMath(String.raw`\begin{aligned}
+\tau&=\rho_C(\sigma)
+&&\bigl(\because\ \blkref{def_selected_odd_orbit_reversal}\bigr)\\
+&\in\operatorname{Perm}(\mathcal J)
+&&\bigl(\because\ \blkref{claim_invariant_subset_reversal}\bigr)
+\end{aligned}`),
                       paragraph(["内側の積では、上で示した全単射によって ", math(String.raw`i=\sigma(j)`), " と再添字付けする。"]),
                       displayMath(String.raw`\begin{aligned}
 \prod_{i\in C}A_{i,\tau(i)}
