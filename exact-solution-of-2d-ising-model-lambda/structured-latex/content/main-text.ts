@@ -20853,7 +20853,7 @@ m&\in C_\sigma&&\bigl(\because\ \blkref{claim_even_orbit_minimum_color}\bigr)
                       paragraph(["が成り立つ。"]),
                     ],
                     proof: [
-                      paragraph(["任意の ", math(String.raw`i\in\mathcal J`), " を取る。", ref("claim_matching_pair_reverse_color"), " により、復元した第一色への所属は ", math(String.raw`i\in C_{\tau,\upsilon}\Longleftrightarrow i\in C_\sigma`), " である。まず ", math(String.raw`i\in C_\sigma`), " の場合、"]),
+                      paragraph([ref("claim_even_orbit_coloring"), " により ", math(String.raw`C_\sigma`), " は軌道ごとに一歩で色を反転する。", ref("claim_alternating_neighbor_matchings"), " により ", math(String.raw`\tau,\upsilon`), " は不動点のない対合であり、", ref("claim_matching_pair_permutation"), " により ", math(String.raw`\sigma_{\tau,\upsilon}`), " は置換である。任意の ", math(String.raw`i\in\mathcal J`), " を取る。", ref("claim_matching_pair_reverse_color"), " により、復元した第一色への所属は ", math(String.raw`i\in C_{\tau,\upsilon}\Longleftrightarrow i\in C_\sigma`), " である。まず ", math(String.raw`i\in C_\sigma`), " の場合、"]),
                       displayMath(String.raw`\begin{aligned}
 \sigma_{\tau,\upsilon}(i)
 &=\tau(i)&&\bigl(\because\ \blkref{def_matching_pair_successor},\ i\in C_{\tau,\upsilon}\bigr)\\
