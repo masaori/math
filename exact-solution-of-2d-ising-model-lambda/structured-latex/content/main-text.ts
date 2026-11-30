@@ -22080,14 +22080,14 @@ F_i&=F_{i-1}\cup\{e\}\quad\bigl(\because\ \text{辺選択の規則}\bigr)\\
                           "各 ", math(String.raw`k\in\{j+1,\ldots,m\}`),
                           " について、辺選択のどちらの場合も ",
                         ]),
-                        displayMath(String.raw`F_{k-1}\subseteq F_k\qquad\bigl(\because\ \blkref{claim_forest_edge_scan_invariant}\text{ の辺選択の規則}\bigr)`),
+                        displayMath(String.raw`F_{k-1}\subseteq F_k\qquad\bigl(\because\ \text{辺選択の規則}\bigr)`),
                         paragraph([
                           "である。", math(String.raw`j=m`), " なら ",
                           math(String.raw`F_j=F_m`), " である。", math(String.raw`j<m`),
                           " なら辺選択の規則を ", math(String.raw`j+1,\ldots,m`),
                           " に繰り返すと",
                         ]),
-                        displayMath(String.raw`F_j\subseteq F_{j+1}\subseteq\cdots\subseteq F_m\qquad\bigl(\because\ \blkref{claim_forest_edge_scan_invariant}\text{ の辺選択の規則を反復}\bigr)`),
+                        displayMath(String.raw`F_j\subseteq F_{j+1}\subseteq\cdots\subseteq F_m\qquad\bigl(\because\ \text{辺選択の規則を反復}\bigr)`),
                         paragraph([
                           "である。いずれの場合も ", math(String.raw`F_j\subseteq F_m`),
                           " であり、位置 ", math(String.raw`j`),
@@ -104344,7 +104344,7 @@ D^{a,b}_L(x)
                   ]),
                   displayMath(String.raw`\left(T\big|_{\mathcal J_m\times\mathcal J_m}\right)_{d_m^{-1}(\delta),d_m^{-1}(\delta')}
 =\bigl(I_{\mathbb Z/4\mathbb Z}-x\widehat{\breve M(\varpi,\varsigma)}\bigr)_{\delta,\delta'}
-\quad(\because\ \blkref{claim_fourier_mode_block_entries}).`),
+\quad(\because\ \blkref{claim_fourier_mode_block_entries})`),
                   paragraph([
                     "行列式の ", ref("def_qbar_polynomial_determinant"),
                     " の有限和を、置換 ", math(String.raw`\sigma\in\operatorname{Perm}(\mathcal J_m)`),
