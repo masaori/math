@@ -41,6 +41,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 
 namespace Ising2D
 
@@ -79,7 +80,7 @@ theorem mul_adjTwo_apply_01 (B : Matrix (Fin 2) (Fin 2) ℂ) :
     _ = (-(B 0 0 * B 0 1)) + B 0 1 * B 0 0 := by rw [mul_neg_eq_neg_mul_complex] -- `complex_times_negation_is_negation_of_product_in_cc`
     _ = (-(B 0 0 * B 0 1)) + B 0 0 * B 0 1 := by rw [mul_comm (B 0 1) (B 0 0)] -- 積の可換律
     _ = 0 := neg_add_self_complex _                                            -- `negation_plus_self_is_zero_in_cc`
-    _ = B.det * 0 := (mul_zero _).symm                                         -- `complex_times_zero_is_zero` を右辺から左辺へ
+    _ = B.det * 0 := (complex_times_zero_is_zero _).symm  -- `complex_times_zero_is_zero` を右辺から左辺へ
     _ = B.det * kroneckerDelta (0 : Fin 2) 1 := by rw [kroneckerDelta_of_ne (by decide)] -- `def_kronecker_delta` を右辺から左辺へ
     _ = B.det * (1 : Matrix (Fin 2) (Fin 2) ℂ) 0 1 := by rw [identity_matrix_apply] -- `def_identity_matrix` を右辺から左辺へ
     _ = (B.det • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 0 1 := (matrix_smul_apply _ _ _ _).symm
@@ -94,7 +95,7 @@ theorem mul_adjTwo_apply_10 (B : Matrix (Fin 2) (Fin 2) ℂ) :
     _ = B 1 0 * B 1 1 + (-(B 1 0 * B 1 1)) := by rw [mul_comm (B 1 1) (B 1 0)] -- 積の可換律
     _ = (-(B 1 0 * B 1 1)) + B 1 0 * B 1 1 := add_comm _ _                     -- 加法の可換律
     _ = 0 := neg_add_self_complex _                                            -- `negation_plus_self_is_zero_in_cc`
-    _ = B.det * 0 := (mul_zero _).symm                                         -- `complex_times_zero_is_zero` を右辺から左辺へ
+    _ = B.det * 0 := (complex_times_zero_is_zero _).symm  -- `complex_times_zero_is_zero` を右辺から左辺へ
     _ = B.det * kroneckerDelta (1 : Fin 2) 0 := by rw [kroneckerDelta_of_ne (by decide)] -- `def_kronecker_delta` を右辺から左辺へ
     _ = B.det * (1 : Matrix (Fin 2) (Fin 2) ℂ) 1 0 := by rw [identity_matrix_apply] -- `def_identity_matrix` を右辺から左辺へ
     _ = (B.det • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 1 0 := (matrix_smul_apply _ _ _ _).symm
@@ -153,7 +154,7 @@ theorem adjTwo_mul_apply_01 (B : Matrix (Fin 2) (Fin 2) ℂ) :
     _ = B 1 1 * B 0 1 + (-(B 1 1 * B 0 1)) := by rw [mul_comm (B 0 1) (B 1 1)] -- 積の可換律
     _ = (-(B 1 1 * B 0 1)) + B 1 1 * B 0 1 := add_comm _ _                     -- 加法の可換律
     _ = 0 := neg_add_self_complex _                                            -- `negation_plus_self_is_zero_in_cc`
-    _ = B.det * 0 := (mul_zero _).symm                                         -- `complex_times_zero_is_zero` を右辺から左辺へ
+    _ = B.det * 0 := (complex_times_zero_is_zero _).symm  -- `complex_times_zero_is_zero` を右辺から左辺へ
     _ = B.det * kroneckerDelta (0 : Fin 2) 1 := by rw [kroneckerDelta_of_ne (by decide)] -- `def_kronecker_delta` を右辺から左辺へ
     _ = B.det * (1 : Matrix (Fin 2) (Fin 2) ℂ) 0 1 := by rw [identity_matrix_apply] -- `def_identity_matrix` を右辺から左辺へ
     _ = (B.det • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 0 1 := (matrix_smul_apply _ _ _ _).symm
@@ -167,7 +168,7 @@ theorem adjTwo_mul_apply_10 (B : Matrix (Fin 2) (Fin 2) ℂ) :
     _ = (-(B 1 0 * B 0 0)) + B 0 0 * B 1 0 := by rw [neg_mul_eq_neg_mul_complex] -- `negation_times_complex_is_negation_of_product_in_cc`
     _ = (-(B 1 0 * B 0 0)) + B 1 0 * B 0 0 := by rw [mul_comm (B 0 0) (B 1 0)] -- 積の可換律
     _ = 0 := neg_add_self_complex _                                            -- `negation_plus_self_is_zero_in_cc`
-    _ = B.det * 0 := (mul_zero _).symm                                         -- `complex_times_zero_is_zero` を右辺から左辺へ
+    _ = B.det * 0 := (complex_times_zero_is_zero _).symm  -- `complex_times_zero_is_zero` を右辺から左辺へ
     _ = B.det * kroneckerDelta (1 : Fin 2) 0 := by rw [kroneckerDelta_of_ne (by decide)] -- `def_kronecker_delta` を右辺から左辺へ
     _ = B.det * (1 : Matrix (Fin 2) (Fin 2) ℂ) 1 0 := by rw [identity_matrix_apply] -- `def_identity_matrix` を右辺から左辺へ
     _ = (B.det • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 1 0 := (matrix_smul_apply _ _ _ _).symm

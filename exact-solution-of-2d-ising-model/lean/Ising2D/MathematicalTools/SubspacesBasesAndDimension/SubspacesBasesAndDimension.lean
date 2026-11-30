@@ -28,6 +28,7 @@ import Mathlib.Data.Nat.Find
 import Mathlib.Data.Complex.Basic
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWords
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 
 namespace Ising2D
 
@@ -206,7 +207,7 @@ theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
       rw [hchain]
       by_cases hj : j = j₀
       · subst hj
-        simp only [hg₀, mul_zero, Finset.sum_const_zero]      -- `g_{kj_0} = 0`・`complex_times_zero_is_zero`・`finite_sum_of_complex_zeros`
+        simp only [hg₀, complex_times_zero_is_zero, Finset.sum_const_zero]  -- `g_{kj_0} = 0`・`complex_times_zero_is_zero`・`finite_sum_of_complex_zeros`
       · obtain ⟨l, rfl⟩ := Fin.exists_succAbove_eq hj         -- `index_skipping_map_reaches_every_other_index`
         exact hc' l                                           -- `c'` の取り方
 
@@ -300,8 +301,12 @@ theorem matUnit_linComb_apply {N : ℕ} (π : Fin N ≃ ι × κ) (b : Fin N →
     have hne : π t ≠ (k, l) := fun h => ht (by rw [← h, Equiv.symm_apply_apply])
     by_cases h1 : (π t).1 = k
     · have h2 : (π t).2 ≠ l := fun h2 => hne (Prod.ext h1 h2)
-      simp [h2]                                               -- `complex_times_zero_is_zero`
-    · simp [h1]                                               -- `complex_zero_times_is_zero`
+      rw [if_neg h2,                                          -- `δ_{π_2(t)l} = 0_ℂ`（`def_kronecker_delta`）
+        complex_times_zero_is_zero,                           -- `δ_{π_1(t)k} 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
+        complex_times_zero_is_zero]                           -- `b_t 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
+    · rw [if_neg h1,                                          -- `δ_{π_1(t)k} = 0_ℂ`（`def_kronecker_delta`）
+        zero_mul,                                             -- `0_ℂ δ_{π_2(t)l} = 0_ℂ`（`complex_zero_times_is_zero`）
+        complex_times_zero_is_zero]                           -- `b_t 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
   · intro h; exact absurd (Finset.mem_univ _) h
 
 /-- **`matrix_units_form_basis`**: どの全単射 `π : {1,…,N} → {1,…,m}×{1,…,n}` で並べても基底。 -/
@@ -536,7 +541,7 @@ theorem matrix_of_basis_columns_has_inverse {n : ℕ} (v : Fin n → Matrix (Fin
     have hy : ∀ t, y t 0 = 0 := hv.2 _ (by rw [← hL]; exact hPy)   -- (L) と線型独立性
     have hcol : ((C * P) * e l) j 0 = (C * P) j l := by        -- `finite_sum_with_single_nonzero_term`
       rw [Matrix.mul_apply]
-      simp only [e, Matrix.of_apply, mul_ite, mul_one, mul_zero]
+      simp only [e, Matrix.of_apply, mul_ite, mul_one, complex_times_zero_is_zero]  -- `k ≠ l` の項は `(CP)_{jk} 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
       rw [Finset.sum_ite_eq]
       simp
     have h := hy j
