@@ -34,6 +34,7 @@ import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimTensorPowE
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowPositiveDefiniteCongruenceRealMultipleAndTrace
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.DefinitionConjugateTransposeAndHermitian
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -79,8 +80,8 @@ theorem VPlus_eq_smul (s2 : ℝ) (K1 K2star : ℂ) :
     _ = matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)) * V2H2Form M s2 K2star
           * matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)) := by
         -- `(V_1^{(+)})^{1/2}` の鎖の 7 行目 `scalar_multiple_is_associative`（`a → (1/2)_ℂ`、`b → i(K_1)_ℂ`、`A → H_1^{(+)}`。
-        -- Lean の具体版は無く、mathlib の `smul_smul`）。8・9 行目は書き換えが要らない
-        rw [← smul_smul]
+        -- 具体版 `scalar_multiple_is_associative_tensorPow` を右辺から左辺へ）。8・9 行目は書き換えが要らない
+        rw [← scalar_multiple_is_associative_tensorPow]
     _ = matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))
           * (((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) • matExp ((Complex.I * K2star) • H2 M))
           * matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)) := by
@@ -216,8 +217,8 @@ theorem VPlus_mul_VPlusInv {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2) :
         -- `scalar_multiple_factors_out_of_right_factor`
         rw [mul_smul_matrix_tensorPow]
     _ = ((a : ℂ) * ((a⁻¹ : ℝ) : ℂ)) • ((Ep * Ap * Ep) * (Em * Am * Em)) := by
-        -- `scalar_multiple_is_associative`（Lean の具体版は無く、mathlib の `smul_smul`）
-        rw [smul_smul]
+        -- `scalar_multiple_is_associative`
+        rw [scalar_multiple_is_associative_tensorPow]
     _ = ((a * a⁻¹ : ℝ) : ℂ) • ((Ep * Ap * Ep) * (Em * Am * Em)) := by
         -- `real_inclusion_preserves_product`（`a → a`、`b → a^{-1}`。具体版 `real_inclusion_mul`）
         rw [real_inclusion_mul]
@@ -275,8 +276,8 @@ theorem VPlusInv_mul_VPlus {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2) :
         -- `scalar_multiple_factors_out_of_right_factor`
         rw [mul_smul_matrix_tensorPow]
     _ = (((a⁻¹ : ℝ) : ℂ) * (a : ℂ)) • ((Em * Am * Em) * (Ep * Ap * Ep)) := by
-        -- `scalar_multiple_is_associative`（Lean の具体版は無く、mathlib の `smul_smul`）
-        rw [smul_smul]
+        -- `scalar_multiple_is_associative`
+        rw [scalar_multiple_is_associative_tensorPow]
     _ = ((a⁻¹ * a : ℝ) : ℂ) • ((Em * Am * Em) * (Ep * Ap * Ep)) := by
         -- `real_inclusion_preserves_product`（`a → a^{-1}`、`b → a`。具体版 `real_inclusion_mul`）
         rw [real_inclusion_mul]

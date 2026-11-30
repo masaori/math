@@ -43,6 +43,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAtLeastOne
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -355,9 +356,9 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigen (F : CheckFermiSetup M) (g : C
 `d := Λ̌_{ε'} − Λ̌_max` について `d(Q̌_{ε'}x) = O` の 4 行、`Q̌_{ε'}x = O` の 5 行を人手の順に示す。
 `d ≠ 0` は人手と同じく (2)（`checkBigLambda_lt_checkBigLambda_univ`）と `ι_{ℝ→ℂ}` の単射性
 （mathlib の `Complex.ofReal_injective`）と加法の群構造（`sub_eq_zero`）から出す。
-Lean の数ベクトルは `Conf M → ℂ` で、零ベクトルは `0`。`difference_of_scalar_multiples_of_one_matrix`・
-`scalar_multiple_by_one`・`scalar_multiple_is_associative`・`scalar_multiple_of_zero_matrix`（いずれも `n → 1`）は
-この型の具体版が無いので、mathlib の `sub_smul`・`one_smul`・`mul_smul`・`smul_zero` で受ける。 -/
+Lean の数ベクトルは `Conf M → ℂ` で、零ベクトルは `0`。`scalar_multiple_is_associative`（`n → 1`）は
+この型の具体版 `scalar_multiple_is_associative_confVec` を使う。`difference_of_scalar_multiples_of_one_matrix`・
+`scalar_multiple_by_one`・`scalar_multiple_of_zero_matrix`（いずれも `n → 1`）は mathlib の `sub_smul`・`one_smul`・`smul_zero` で受ける。 -/
 theorem Qproj_mulVec_eq_zero_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     (hgpos : ∀ i, 0 < g i) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
@@ -386,7 +387,8 @@ theorem Qproj_mulVec_eq_zero_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M �
   calc v
       = (1 : ℂ) • v := (one_smul ℂ v).symm              -- `scalar_multiple_by_one` を右辺から左辺へ
     _ = (d⁻¹ * d) • v := by rw [inv_mul_cancel₀ hd]     -- `d^{-1}d = 1_ℂ`（`complex_numbers_form_a_field` の逆元）を右辺から左辺へ
-    _ = d⁻¹ • (d • v) := mul_smul _ _ _                 -- `scalar_multiple_is_associative` を右辺から左辺へ
+    _ = d⁻¹ • (d • v) := (scalar_multiple_is_associative_confVec _ _ _).symm
+                                                        -- `scalar_multiple_is_associative`（`n → 1`。数ベクトルの具体版）を右辺から左辺へ
     _ = d⁻¹ • (0 : Conf M → ℂ) := by rw [hdv]          -- 上の鎖 `d(Q̌_{ε'}x) = O`
     _ = 0 := smul_zero _                                -- `scalar_multiple_of_zero_matrix`
 

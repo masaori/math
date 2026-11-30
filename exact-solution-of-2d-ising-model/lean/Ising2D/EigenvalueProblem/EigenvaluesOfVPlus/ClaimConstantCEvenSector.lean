@@ -52,6 +52,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.De
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceSimilarityInvariant
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsCyclic
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -203,8 +204,8 @@ theorem VPlus_mul_W (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     _ = c • (c⁻¹ • ((u : TensorPow M) * ((u⁻¹ : (TensorPow M)ˣ) : TensorPow M))) := by
         rw [mul_smul_matrix_tensorPow]                                -- `scalar_multiple_factors_out_of_right_factor`
     _ = (c * c⁻¹) • ((u : TensorPow M) * ((u⁻¹ : (TensorPow M)ˣ) : TensorPow M)) := by
-        -- `scalar_multiple_is_associative`（Lean の具体版は無く、mathlib の `smul_smul`）
-        rw [smul_smul]
+        -- `scalar_multiple_is_associative`
+        rw [scalar_multiple_is_associative_tensorPow]
     _ = (1 : ℂ) • ((u : TensorPow M) * ((u⁻¹ : (TensorPow M)ˣ) : TensorPow M)) := by
         rw [mul_inv_cancel₀ hcne]                                     -- `c^{-1}` は `c` の逆元
     _ = (1 : ℂ) • (1 : TensorPow M) := by rw [Units.mul_inv]          -- `def_invertible_elements_of_R` の `(V̌')^{-1}`
@@ -225,8 +226,8 @@ theorem W_mul_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     _ = c⁻¹ • (c • (((u⁻¹ : (TensorPow M)ˣ) : TensorPow M) * (u : TensorPow M))) := by
         rw [mul_smul_matrix_tensorPow]                                -- `scalar_multiple_factors_out_of_right_factor`
     _ = (c⁻¹ * c) • (((u⁻¹ : (TensorPow M)ˣ) : TensorPow M) * (u : TensorPow M)) := by
-        -- `scalar_multiple_is_associative`（mathlib の `smul_smul`）
-        rw [smul_smul]
+        -- `scalar_multiple_is_associative`
+        rw [scalar_multiple_is_associative_tensorPow]
     _ = (1 : ℂ) • (((u⁻¹ : (TensorPow M)ˣ) : TensorPow M) * (u : TensorPow M)) := by
         rw [inv_mul_cancel₀ hcne]                                     -- `c^{-1}` は `c` の逆元
     _ = (1 : ℂ) • (1 : TensorPow M) := by rw [Units.inv_mul]          -- `def_invertible_elements_of_R` の `(V̌')^{-1}`

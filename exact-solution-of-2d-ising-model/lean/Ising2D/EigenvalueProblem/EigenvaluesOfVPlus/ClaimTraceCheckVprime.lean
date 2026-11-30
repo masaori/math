@@ -77,6 +77,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesHalfIsQuotientByTwo
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwiceQuotientByTwoIsOriginal
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -117,7 +118,7 @@ theorem Vprime_neg_mul_Vprime (g : CheckIdx M → ℝ) :
 人手の `(V̌')^{-1}`（`def_check_Vprime` (2) の `V̌' ∈ R^×` の逆元）が Lean の `↑(F.VprimeUnits g)⁻¹`、人手の `Q̌_ε` が `F.Qproj T`
 （`ε` と `T` は `finsetOfBinWord` で対応する）、人手の `ǧ(ε)` が `F.gval g T` である。
 人手が引く `scalar_exp_product`・`scalar_exp_zero` は、`real_exp_positive` の具体版と同じく mathlib の `Real.exp_add`・`Real.exp_zero` で表す
-（`def_scalar_exp` の Lean の具体版は無い）。`scalar_multiple_is_associative` は Lean の具体版が無いので mathlib の `smul_smul` を 1 回使う。
+（`def_scalar_exp` の Lean の具体版は無い）。`scalar_multiple_is_associative` は `Mat(2^M, ℂ)` の場合の具体版 `scalar_multiple_is_associative_tensorPow` を 1 回使う。
 `mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を 1 回使う。 -/
 theorem Vprime_inv_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
     (((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M) * F.Qproj T
@@ -141,7 +142,7 @@ theorem Vprime_inv_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) 
                                                         -- （`a → exp(−ǧ(ε))`、`b → exp(ǧ(ε))`）を右辺から左辺へ
     _ = (((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
           * (((Real.exp (-(F.gval g T)) : ℝ) : ℂ) • (((Real.exp (F.gval g T) : ℝ) : ℂ) • F.Qproj T)) := by
-        rw [smul_smul]                                  -- `scalar_multiple_is_associative`
+        rw [scalar_multiple_is_associative_tensorPow] -- `scalar_multiple_is_associative`
                                                         -- （`a → (exp(−ǧ(ε)))_ℂ`、`b → (exp(ǧ(ε)))_ℂ`、`A → Q̌_ε`）を右辺から左辺へ
     _ = ((Real.exp (-(F.gval g T)) : ℝ) : ℂ)
           • ((((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M)

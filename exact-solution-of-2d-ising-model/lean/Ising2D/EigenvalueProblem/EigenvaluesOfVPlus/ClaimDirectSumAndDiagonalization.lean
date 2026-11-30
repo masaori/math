@@ -27,6 +27,7 @@ import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlus
 import Ising2D.NecSuf.JointEigenspaceDecomposition
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.TheoremMaxEigenvalueSimple
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -160,9 +161,9 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigenvalue (F : CheckFermiSetup M) (
 `(Λ̌_ε)_ℂ ≠ λ` なら `Q̌_εx = O`。`d_ε := (Λ̌_ε)_ℂ − λ ≠ 0` は人手と同じく加法の群構造（`sub_eq_zero`）から出す。
 `max_eigenvalue_of_V_plus_simple` (3) の `Qproj_mulVec_eq_zero_of_eigen` と同じ行で、`d ≠ 0` の出どころだけが違う
 （あちらは (2) の狭義の不等号、ここは仮定 `(Λ̌_ε)_ℂ ≠ λ`）。
-`difference_of_scalar_multiples_of_one_matrix`・`scalar_multiple_by_one`・`scalar_multiple_is_associative`・
-`scalar_multiple_of_zero_matrix`（いずれも `n → 1`）は数ベクトルの型の具体版が無いので、mathlib の
-`sub_smul`・`one_smul`・`mul_smul`・`smul_zero` で受ける（`Qproj_mulVec_eq_zero_of_eigen` と同じ）。 -/
+`scalar_multiple_is_associative`（`n → 1`）は数ベクトルの具体版 `scalar_multiple_is_associative_confVec` を使う。
+`difference_of_scalar_multiples_of_one_matrix`・`scalar_multiple_by_one`・`scalar_multiple_of_zero_matrix`（いずれも `n → 1`）は
+mathlib の `sub_smul`・`one_smul`・`smul_zero` で受ける（`Qproj_mulVec_eq_zero_of_eigen` と同じ）。 -/
 theorem Qproj_mulVec_eq_zero_of_ne_eigenvalue (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
@@ -185,7 +186,8 @@ theorem Qproj_mulVec_eq_zero_of_ne_eigenvalue (F : CheckFermiSetup M) (g : Check
   calc v
       = (1 : ℂ) • v := (one_smul ℂ v).symm              -- `scalar_multiple_by_one` を右辺から左辺へ
     _ = (d⁻¹ * d) • v := by rw [inv_mul_cancel₀ hd]     -- `d_ε^{-1}d_ε = 1_ℂ`（`complex_numbers_form_a_field` の逆元）を右辺から左辺へ
-    _ = d⁻¹ • (d • v) := mul_smul _ _ _                 -- `scalar_multiple_is_associative` を右辺から左辺へ
+    _ = d⁻¹ • (d • v) := (scalar_multiple_is_associative_confVec _ _ _).symm
+                                                        -- `scalar_multiple_is_associative`（`n → 1`。数ベクトルの具体版）を右辺から左辺へ
     _ = d⁻¹ • (0 : Conf M → ℂ) := by rw [hdv]          -- 上の鎖 `d_ε(Q̌_εx) = O`
     _ = 0 := smul_zero _                                -- `scalar_multiple_of_zero_matrix`
 

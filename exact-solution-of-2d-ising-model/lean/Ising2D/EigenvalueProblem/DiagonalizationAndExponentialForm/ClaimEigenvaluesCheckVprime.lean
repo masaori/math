@@ -40,6 +40,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -296,8 +297,8 @@ theorem Xop_mul_Qproj_step1 {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckId
         Finset.sum_congr rfl fun j _ => by rw [F.nOp_sub_half_mul_Qproj (checkIdxOfFin j) T]
                                                         -- `μ` ごとの左の等式を各項へ
     _ = ∑ j, (γ j * H j) • Q :=
-        Finset.sum_congr rfl fun j _ => smul_smul _ _ _
-                                                        -- `scalar_multiple_is_associative` を各項へ（Lean の具体版は無く、mathlib の `smul_smul`）
+        Finset.sum_congr rfl fun j _ => scalar_multiple_is_associative_tensorPow _ _ _
+                                                        -- `scalar_multiple_is_associative` を各項へ
     _ = (∑ j, γ j * H j) • Q := finite_sum_smul_one_tensorPow r _ Q
                                                         -- `finite_sum_of_scalar_multiples_of_one_matrix`
     _ = (∑ i : CheckIdx (r + 1), ((g i : ℂ)) * ((halfSign (binOfMem T i) : ℝ) : ℂ)) • Q := by
@@ -345,8 +346,8 @@ theorem Qproj_mul_Xop_step1 {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckId
         Finset.sum_congr rfl fun j _ => by rw [F.Qproj_mul_nOp_sub_half (checkIdxOfFin j) T]
                                                         -- `μ` ごとの右の等式を各項へ
     _ = ∑ j, (γ j * H j) • Q :=
-        Finset.sum_congr rfl fun j _ => smul_smul _ _ _
-                                                        -- `scalar_multiple_is_associative` を各項へ（Lean の具体版は無く、mathlib の `smul_smul`）
+        Finset.sum_congr rfl fun j _ => scalar_multiple_is_associative_tensorPow _ _ _
+                                                        -- `scalar_multiple_is_associative` を各項へ
     _ = (∑ j, γ j * H j) • Q := finite_sum_smul_one_tensorPow r _ Q
                                                         -- `finite_sum_of_scalar_multiples_of_one_matrix`
     _ = (∑ i : CheckIdx (r + 1), ((g i : ℂ)) * ((halfSign (binOfMem T i) : ℝ) : ℂ)) • Q := by
@@ -404,8 +405,8 @@ theorem Xop_pow_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) (k 
                                                         -- `scalar_multiple_factors_out_of_right_factor`
       _ = (((F.gval g T : ℝ) : ℂ)) • ((((F.gval g T : ℝ) : ℂ)) ^ k • F.Qproj T) := by rw [ih]
                                                         -- 帰納法の仮定
-      _ = ((((F.gval g T : ℝ) : ℂ)) * (((F.gval g T : ℝ) : ℂ)) ^ k) • F.Qproj T := smul_smul _ _ _
-                                                        -- `scalar_multiple_is_associative`（Lean の具体版は無く、mathlib の `smul_smul`）
+      _ = ((((F.gval g T : ℝ) : ℂ)) * (((F.gval g T : ℝ) : ℂ)) ^ k) • F.Qproj T := scalar_multiple_is_associative_tensorPow _ _ _
+                                                        -- `scalar_multiple_is_associative`
       _ = ((((F.gval g T : ℝ) : ℂ)) ^ k * (((F.gval g T : ℝ) : ℂ))) • F.Qproj T := by
             rw [mul_comm (((F.gval g T : ℝ) : ℂ))]
                                                         -- ℂ の積の交換律（`complex_numbers_form_a_field`）
@@ -442,8 +443,8 @@ theorem Qproj_mul_Xop_pow (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) (k 
       _ = (((F.gval g T : ℝ) : ℂ)) ^ k • ((((F.gval g T : ℝ) : ℂ)) • F.Qproj T) := by
             rw [F.Qproj_mul_Xop g T]
                                                         -- Step 1 の右から掛ける形
-      _ = ((((F.gval g T : ℝ) : ℂ)) ^ k * (((F.gval g T : ℝ) : ℂ))) • F.Qproj T := smul_smul _ _ _
-                                                        -- `scalar_multiple_is_associative`（mathlib の `smul_smul`）
+      _ = ((((F.gval g T : ℝ) : ℂ)) ^ k * (((F.gval g T : ℝ) : ℂ))) • F.Qproj T := scalar_multiple_is_associative_tensorPow _ _ _
+                                                        -- `scalar_multiple_is_associative`
       _ = (((F.gval g T : ℝ) : ℂ)) ^ (k + 1) • F.Qproj T := by rw [pow_succ]
                                                         -- `ǧ(ε)^{k+1} := ǧ(ε)^k ǧ(ε)`
 
@@ -478,8 +479,8 @@ theorem partialExpSum_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M
         Finset.sum_congr rfl fun j _ => by rw [F.Xop_pow_mul_Qproj g T]
                                                         -- Step 2（`k → j − 1`）を各項へ
     _ = ∑ j : Fin (K + 1), ((1 / ((j : ℕ).factorial : ℂ)) * G ^ (j : ℕ)) • Q :=
-        Finset.sum_congr rfl fun j _ => smul_smul _ _ _
-                                                        -- `scalar_multiple_is_associative` を各項へ（Lean の具体版は無く、mathlib の `smul_smul`）
+        Finset.sum_congr rfl fun j _ => scalar_multiple_is_associative_tensorPow _ _ _
+                                                        -- `scalar_multiple_is_associative` を各項へ
     _ = (∑ j : Fin (K + 1), (1 / ((j : ℕ).factorial : ℂ)) * G ^ (j : ℕ)) • Q := finite_sum_smul_one_tensorPow K _ Q
                                                         -- `finite_sum_of_scalar_multiples_of_one_matrix`（`r → K + 1`）
     _ = (∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) * G ^ k) • Q := by
@@ -509,8 +510,8 @@ theorem Qproj_mul_partialExpSum (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M
         Finset.sum_congr rfl fun j _ => by rw [F.Qproj_mul_Xop_pow g T]
                                                         -- Step 3' の帰納法（`k → j − 1`）を各項へ
     _ = ∑ j : Fin (K + 1), ((1 / ((j : ℕ).factorial : ℂ)) * G ^ (j : ℕ)) • Q :=
-        Finset.sum_congr rfl fun j _ => smul_smul _ _ _
-                                                        -- `scalar_multiple_is_associative` を各項へ（mathlib の `smul_smul`）
+        Finset.sum_congr rfl fun j _ => scalar_multiple_is_associative_tensorPow _ _ _
+                                                        -- `scalar_multiple_is_associative` を各項へ
     _ = (∑ j : Fin (K + 1), (1 / ((j : ℕ).factorial : ℂ)) * G ^ (j : ℕ)) • Q := finite_sum_smul_one_tensorPow K _ Q
                                                         -- `finite_sum_of_scalar_multiples_of_one_matrix`（`r → K + 1`）
     _ = (∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) * G ^ k) • Q := by

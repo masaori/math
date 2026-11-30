@@ -54,7 +54,7 @@ Step 3 の最後の文（`S_1^{(+)}`・`S_2` は実対称なので `real_symmetr
 - 人手の `G` は主張で行列の有限積 `∏_{j=1}^{M_col}F_j^{(G)}` と定めてあるが、Lean の `G` は、サイトごとの因子の族 `boundaryYXYFamily` をクロネッカー積 `siteProd` に入れたものとして書く
   （`EigenvectorOfMaxEigenvalue/ClaimH1PlusInSigmaZForm.lean`）。両者が等しいことは、人手の準備の `G` の表示の 4 行と 1 対 1 の `boundaryG_kronecker_form` が示す。`Y_last_mul_Z_zero` の右辺は人手どおり有限積の `G` で、
 `S_1^{(+)}` の鎖と Step 3 の鎖は、Lean の `G`（`siteProd`）で述べる（`S1plus_eq_K1_smul_sub` の「上で得た `Y_{M_col}Z_1 = (-i)G`」の段で `boundaryG_kronecker_form` により読み替える）。同じ文字の `boundaryG`（`σ^z_{M_col}σ^z_1`）とは別のものである。
-- `scalar_multiple_is_associative` の Lean の具体版は無く、mathlib の `smul_smul` を使う（状態台帳に記録がある）。
+- `scalar_multiple_is_associative` は `Mat(2^M, ℂ)` の場合の具体版 `scalar_multiple_is_associative_tensorPow` を使う。
   ℂ の積の結合律・交換律・単位元（`complex_numbers_form_a_field`）は `mul_assoc`・`mul_comm`・`one_mul`、`i·(-i) = 1_ℂ` は `I_mul_neg_I`
   （`PartitionFunction/ProjectionAndJordanWigner/DefinitionTransferMatrixSymbols.lean`）。
 
@@ -75,6 +75,7 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimPositiveDefinite
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimHermitianAndTransposeInvariantMatrixIsRealSymmetric
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -154,7 +155,7 @@ theorem S2_eq_K2star_smul_sum_sigmaX (K2star : ℂ) (r : ℕ) :
       = (Complex.I * K2star) • ((-Complex.I) • ∑ m : Fin (r + 1), sigmaX m) := by
         rw [H2_eq_neg_I_smul_sum_sigmaX]                                     -- 上で得た `H_2` の表示
     _ = ((Complex.I * K2star) * (-Complex.I)) • ∑ m : Fin (r + 1), sigmaX m :=
-        smul_smul _ _ _                                                      -- `scalar_multiple_is_associative`（`a → iK_2^*`, `b → -i`）
+        scalar_multiple_is_associative_tensorPow _ _ _                       -- `scalar_multiple_is_associative`（`a → iK_2^*`, `b → -i`）
     _ = (Complex.I * (K2star * (-Complex.I))) • ∑ m : Fin (r + 1), sigmaX m := by
         rw [mul_assoc]                                                       -- ℂ の積の結合律
     _ = (Complex.I * ((-Complex.I) * K2star)) • ∑ m : Fin (r + 1), sigmaX m := by
@@ -434,7 +435,7 @@ theorem S1plus_eq_K1_smul_sub (K1 : ℂ) (r : ℕ) :
     _ = (Complex.I * K1) • ((-Complex.I) • (D - G)) := by
         rw [smul_sub_tensorPow (-Complex.I) D G]                             -- `scalar_multiple_distributes_over_matrix_difference`（`c → -i`, `A → Σσ^zσ^z`, `B → G`）を右辺から左辺へ
     _ = ((Complex.I * K1) * (-Complex.I)) • (D - G) :=
-        smul_smul _ _ _                                                      -- `scalar_multiple_is_associative`（`a → iK_1`, `b → -i`）
+        scalar_multiple_is_associative_tensorPow _ _ _                       -- `scalar_multiple_is_associative`（`a → iK_1`, `b → -i`）
     _ = (Complex.I * (K1 * (-Complex.I))) • (D - G) := by
         rw [mul_assoc]                                                       -- ℂ の積の結合律
     _ = (Complex.I * ((-Complex.I) * K1)) • (D - G) := by
@@ -654,7 +655,7 @@ theorem boundaryYXY_transpose (r : ℕ) :
       exact siteProd_update_smul _ (Fin.last (r + 1)) (-1 : ℂ) pauliY
                                                         -- `kronecker_multilinear` の `r = 1` の場合（`j → M_col`, `c → -1_ℂ`, `A_1 → σ^y`, `A_k → σ^x`, `A_{M_col} → σ^y`）。同上
     _ = ((-1 : ℂ) * (-1)) • siteProd (r + 2) (F pauliY pauliY) :=
-      smul_smul _ _ _                                   -- `scalar_multiple_is_associative`（`a, b → -1_ℂ`。Lean の具体版は無く、mathlib の `smul_smul`）
+      scalar_multiple_is_associative_tensorPow _ _ _    -- `scalar_multiple_is_associative`（`a, b → -1_ℂ`）
     _ = (1 : ℂ) • siteProd (r + 2) (F pauliY pauliY) := by
       rw [mul_neg_one, neg_neg]                         -- ℂ で `(-1)·(-1) = 1`（`definition_of_cc` の積）
     _ = siteProd (r + 2) (F pauliY pauliY) :=
@@ -714,7 +715,7 @@ theorem boundaryYXY_eq_neg_one_smul_real (r : ℕ) :
       exact siteProd_update_smul _ (Fin.last (r + 1)) Complex.I pauliYReal
                                                         -- `kronecker_multilinear` の `r = 1` の場合（`j → M_col`, `c → i`, `A_1 → R^y`, `A_k → σ^x`, `A_{M_col} → R^y`）。同上
     _ = (Complex.I * Complex.I) • siteProd (r + 2) (F pauliYReal pauliYReal) :=
-      smul_smul _ _ _                                   -- `scalar_multiple_is_associative`（`a, b → i`。Lean の具体版は無く、mathlib の `smul_smul`）
+      scalar_multiple_is_associative_tensorPow _ _ _    -- `scalar_multiple_is_associative`（`a, b → i`）
     _ = (-1 : ℂ) • siteProd (r + 2) (F pauliYReal pauliYReal) := by
       rw [Complex.I_mul_I]                              -- ℂ で `i·i = -1`（`definition_of_cc` の積）
     _ = ((-1 : ℝ) : ℂ) • siteProd (r + 2) (F pauliYReal pauliYReal) := by
