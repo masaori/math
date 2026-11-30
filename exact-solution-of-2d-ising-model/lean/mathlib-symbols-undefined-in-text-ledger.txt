@@ -696,7 +696,6 @@ Ising2D.Conjugation.units_mul_inv_rev_matrix	Units.val@Matrix[Fin,Fin,Complex]@M
 Ising2D.Conjugation.units_mul_inv_rev_matrix	Units@Matrix[Fin,Fin,Complex]@Matrix.semiring
 Ising2D.Dnbhd	Set
 Ising2D.Dnbhd	Set.Icc@Real@Real.instPreorder
-Ising2D.Dnbhd_convex	Convex@Real,Real@Real.semiring,Real.partialOrder,Real.instAddCommMonoid,instSMulOfMul
 Ising2D.E	Matrix.single@Ising2D.Conf,Ising2D.Conf,Complex@?,?,Complex.instZero
 Ising2D.E_eq_siteProd_single	DFunLike.coe@MultilinearMap,→[Fin,Matrix[Fin,Fin,Complex]],fun@MultilinearMap.instFunLikeForall
 Ising2D.E_eq_siteProd_single	Matrix.single@Fin,Fin,Complex@instDecidableEqFin,instDecidableEqFin,Complex.instZero
@@ -840,8 +839,6 @@ Ising2D.K1SmulD_eq_diagonal	Matrix.diagonal@Ising2D.Conf,Complex@?,Complex.instZ
 Ising2D.Kc	Real.arsinh
 Ising2D.Kc_eq_half_log_and_unique	Real.log
 Ising2D.Kc_eq_half_log_and_unique	Real.sinh
-Ising2D.Kc_mem_Dnbhd	Membership.mem@Real,Set@Set.instMembership
-Ising2D.Kc_mem_Dnbhd	Set
 Ising2D.Kstar	Real.log
 Ising2D.Kstar	Real.tanh
 Ising2D.LambdaM	Finset.Icc@Nat@Nat.instPreorder,Nat.instLocallyFiniteOrder
@@ -1863,8 +1860,6 @@ Ising2D.continuousOn_dgammaK	SProd.sprod@Set,Set,Set@Set.instSProd
 Ising2D.continuousOn_dgammaK	Set
 Ising2D.continuousOn_dgammaK	Set.univ
 Ising2D.continuousOn_dgammaK	setOf
-Ising2D.continuousOn_kappaDerivSq	ContinuousOn@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
-Ising2D.continuousOn_kappaK	ContinuousOn@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
 Ising2D.continuous_Iintegrand	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
 Ising2D.continuous_Jintegrand	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
 Ising2D.continuous_Qfun_fixed	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
@@ -1968,8 +1963,6 @@ Ising2D.d2gammaK_two_pi_sub	Real.pi
 Ising2D.deltaMod	Dvd.dvd@Int@Int.instDvd
 Ising2D.deltaMod	ite@Complex,Dvd.dvd@Int.decidableDvd
 Ising2D.deltaMod_add_one_eq	ite@Complex,Eq@Int.instDecidableEq
-Ising2D.deriv_kappaK_on	Membership.mem@Real,Set@Set.instMembership
-Ising2D.deriv_kappaK_on	Set
 Ising2D.detInv_smul_adjTwo_mul	Matrix.det@Fin@instDecidableEqFin,Fin.fintype,Complex.commRing
 Ising2D.det_AMat_eq_gamma1_sq_add	Matrix.det@Fin@instDecidableEqFin,Fin.fintype,Complex.commRing
 Ising2D.det_AMat_sub_smul_eq_zero_iff	Matrix.det@Fin@instDecidableEqFin,Fin.fintype,Complex.commRing
@@ -2012,10 +2005,6 @@ Ising2D.diagonal_bound_odd	Matrix.IsSymm
 Ising2D.diagonal_bound_odd	OfNat.ofNat@→[Ising2D.Conf,Real],0@Zero.toOfNat0
 Ising2D.diagonal_bound_odd	Pi.single@Ising2D.Conf,fun@?,?
 Ising2D.diagonal_entry_via_standard_basis	Pi.single@Ising2D.Conf,fun@?,?
-Ising2D.differentiableOn_kappaDerivSq	DifferentiableOn@Real@DenselyNormedField.toNontriviallyNormedField,Real.instAddCommGroup,Semiring.toModule,Real.pseudoMetricSpace,Real.instAddCommGroup,Semiring.toModule,Real.pseudoMetricSpace
-Ising2D.differentiableOn_kappaDerivSq	interior@Real@Real.pseudoMetricSpace
-Ising2D.differentiableOn_kappaK	DifferentiableOn@Real@DenselyNormedField.toNontriviallyNormedField,Real.instAddCommGroup,Semiring.toModule,Real.pseudoMetricSpace,Real.instAddCommGroup,Semiring.toModule,Real.pseudoMetricSpace
-Ising2D.differentiableOn_kappaK	interior@Real@Real.pseudoMetricSpace
 Ising2D.dim_of_direct_sum_of_two	Fintype
 Ising2D.dim_of_direct_sum_of_two	Matrix@?,?,Complex
 Ising2D.dim_of_direct_sum_of_two	Set
@@ -2926,9 +2915,6 @@ Ising2D.integral_inv_sqrt_pi_bounds	MeasureTheory.MeasureSpace.volume@Real@Real.
 Ising2D.integral_inv_sqrt_pi_bounds	Real.log
 Ising2D.integral_inv_sqrt_pi_bounds	Real.pi
 Ising2D.integral_inv_sqrt_pi_bounds	intervalIntegral@Real@Real.normedAddCommGroup,RCLike.toInnerProductSpaceReal
-Ising2D.interior_Dnbhd	Set
-Ising2D.interior_Dnbhd	Set.Ioo@Real@Real.instPreorder
-Ising2D.interior_Dnbhd	interior@Real@Real.pseudoMetricSpace
 Ising2D.inv_M_log_LambdaM	Finset.Icc@Nat@Nat.instPreorder,Nat.instLocallyFiniteOrder
 Ising2D.inv_M_log_LambdaM	Finset.sum@Nat,Real@Real.instAddCommMonoid
 Ising2D.inv_M_log_LambdaM	Real.log
@@ -3441,9 +3427,6 @@ Ising2D.max_eigenvector_in_even_sector	setOf
 Ising2D.max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus	Real.cosh
 Ising2D.max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus	Real.exp
 Ising2D.max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus	Real.sinh
-Ising2D.mem_Dnbhd_of_mem_interior	Membership.mem@Real,Set@Set.instMembership
-Ising2D.mem_Dnbhd_of_mem_interior	Set
-Ising2D.mem_Dnbhd_of_mem_interior	interior@Real@Real.pseudoMetricSpace
 Ising2D.mem_checkIdxFinset	Finset
 Ising2D.mem_checkIdxFinset	Membership.mem@Int,Finset@SetLike.instMembership
 Ising2D.moment_even_pos	OfNat.ofNat@→[Ising2D.Conf,Real],0@Zero.toOfNat0

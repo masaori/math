@@ -7,6 +7,8 @@
 （人手のラベルは `kappa_of_K_basic` (5)）。
 数値の下準備 `cosh_02_bounds` の主張を、必要十分版 `Ising2D/NecSuf/HyperbolicBounds.lean` の
 `one_add_sq_div_two_le_cosh` と `cosh_le_inv_one_sub_sq_div_two` の `t = 0.2` への特殊化から得る（`cosh_02_bounds_of_necSuf`）。
+必要十分版の仮定を `D = Dnbhd` で満たす補題（`Dnbhd_convex`・`continuousOn_kappaK`・`deriv_kappaK_on` など）もこのファイルに置く。
+具体版はそれらを使わない。
 -/
 import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.ClaimKappaOfKBasic
 import Ising2D.NecSuf.MeanValueTwoSided
@@ -15,6 +17,49 @@ import Ising2D.NecSuf.HyperbolicBounds
 namespace Ising2D
 
 open Real
+
+/-! ## 必要十分版の仮定を具体の対象で満たす補題
+
+`NecSuf.abs_sub_bounds_of_deriv_bounds`・`NecSuf.abs_sub_le_of_abs_deriv_le` が取る仮定（`D` の凸性、`f` の `D` 上の連続性と
+内部での微分可能性、内部での `deriv f` の評価、`K_c ∈ D`、`κ'(K_c)² = 16`）を `D = Dnbhd`、`f = κ`・`κ'²` で満たす。
+具体版の `abs_kappaK_bounds`・`abs_kappaDerivSq_sub_le` は人手の (R3)(R4) の鎖で示し、これらを使わない。 -/
+
+theorem Dnbhd_convex : Convex ℝ Dnbhd := convex_Icc _ _
+
+theorem interior_Dnbhd : interior Dnbhd = Set.Ioo (Kc - 1/10) (Kc + 1/10) := by
+  simp only [Dnbhd, interior_Icc]
+
+theorem mem_Dnbhd_of_mem_interior {K : ℝ} (hK : K ∈ interior Dnbhd) : K ∈ Dnbhd := by
+  rw [interior_Dnbhd] at hK
+  exact ⟨hK.1.le, hK.2.le⟩
+
+theorem Kc_mem_Dnbhd : Kc ∈ Dnbhd := Set.mem_Icc.2 ⟨by linarith, by linarith⟩
+
+theorem deriv_kappaK_on {K : ℝ} (hK : K ∈ Dnbhd) : deriv kappaK K = kappaDeriv K :=
+  -- def_derivative_of_real_function の κ'(K) の定め方
+  real_deriv_eq_of_hasDerivAt (hasDerivAt_kappaK (pos_of_mem_Dnbhd hK))
+
+theorem continuousOn_kappaK : ContinuousOn kappaK Dnbhd := by
+  intro K hK
+  exact ((hasDerivAt_kappaK (pos_of_mem_Dnbhd hK)).continuousAt).continuousWithinAt
+
+theorem differentiableOn_kappaK : DifferentiableOn ℝ kappaK (interior Dnbhd) := by
+  intro K hK
+  exact ((hasDerivAt_kappaK
+    (pos_of_mem_Dnbhd (mem_Dnbhd_of_mem_interior hK))).differentiableAt).differentiableWithinAt
+
+theorem kappaDerivSq_Kc : kappaDerivSq Kc = 16 := by
+  simp only [kappaDerivSq, kappaDeriv, sinh_two_Kc]
+  norm_num
+
+theorem continuousOn_kappaDerivSq : ContinuousOn kappaDerivSq Dnbhd := by
+  intro K hK
+  exact ((hasDerivAt_kappaDerivSq (pos_of_mem_Dnbhd hK)).continuousAt).continuousWithinAt
+
+theorem differentiableOn_kappaDerivSq : DifferentiableOn ℝ kappaDerivSq (interior Dnbhd) := by
+  intro K hK
+  exact ((hasDerivAt_kappaDerivSq
+    (pos_of_mem_Dnbhd (mem_Dnbhd_of_mem_interior hK))).differentiableAt).differentiableWithinAt
 
 /-- `cosh_02_bounds` を、`NecSuf.one_add_sq_div_two_le_cosh` と `NecSuf.cosh_le_inv_one_sub_sq_div_two` の
 `t = 0.2` への特殊化から得る（`1 + 0.02 ≤ cosh 0.2 ≤ (1 − 0.02)⁻¹ = 1/0.98`）。 -/

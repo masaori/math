@@ -214,8 +214,6 @@ theorem kappaK_eq_zero_iff {K : ℝ} (hK : 0 < K) : kappaK K = 0 ↔ K = Kc := b
 /-- 原文 (4)(5) が考える近傍 `|K - K_c| ≤ 1/10`。 -/
 noncomputable def Dnbhd : Set ℝ := Set.Icc (Kc - 1/10) (Kc + 1/10)
 
-theorem Dnbhd_convex : Convex ℝ Dnbhd := convex_Icc _ _
-
 theorem pos_of_mem_Dnbhd {K : ℝ} (hK : K ∈ Dnbhd) : 0 < K := by
   have h : Kc - 1/10 ≤ K := hK.1
   linarith [Kc_gt_tenth]
@@ -456,28 +454,6 @@ theorem abs_kappaSecond_le {K : ℝ} (hK : K ∈ Dnbhd) : |kappaSecond K| ≤ 9.
 
 /-! ## 増分の評価（原文 (5)） -/
 
-theorem interior_Dnbhd : interior Dnbhd = Set.Ioo (Kc - 1/10) (Kc + 1/10) := by
-  simp only [Dnbhd, interior_Icc]
-
-theorem mem_Dnbhd_of_mem_interior {K : ℝ} (hK : K ∈ interior Dnbhd) : K ∈ Dnbhd := by
-  rw [interior_Dnbhd] at hK
-  exact ⟨hK.1.le, hK.2.le⟩
-
-theorem Kc_mem_Dnbhd : Kc ∈ Dnbhd := Set.mem_Icc.2 ⟨by linarith, by linarith⟩
-
-theorem deriv_kappaK_on {K : ℝ} (hK : K ∈ Dnbhd) : deriv kappaK K = kappaDeriv K :=
-  -- def_derivative_of_real_function の κ'(K) の定め方
-  real_deriv_eq_of_hasDerivAt (hasDerivAt_kappaK (pos_of_mem_Dnbhd hK))
-
-theorem continuousOn_kappaK : ContinuousOn kappaK Dnbhd := by
-  intro K hK
-  exact ((hasDerivAt_kappaK (pos_of_mem_Dnbhd hK)).continuousAt).continuousWithinAt
-
-theorem differentiableOn_kappaK : DifferentiableOn ℝ kappaK (interior Dnbhd) := by
-  intro K hK
-  exact ((hasDerivAt_kappaK
-    (pos_of_mem_Dnbhd (mem_Dnbhd_of_mem_interior hK))).differentiableAt).differentiableWithinAt
-
 /-- **人手証明 `kappa_of_K_basic` (5) の第 1 式**:
 `3.52|K-K_c| ≤ |κ(K)| ≤ 4.74|K-K_c| ≤ 0.474`（原文の定数は `3.53`・`4.72`・`0.472`）。
 人手の準備（`a := min{K, K_c}`、`b := max{K, K_c}`、`b − a = |K − K_c|`、`[a, b]` の点で (4) を使えること、
@@ -615,10 +591,6 @@ theorem hasDerivAt_kappaDerivSq {K : ℝ} (hK : 0 < K) :
   rw [hfun]
   exact h
 
-theorem kappaDerivSq_Kc : kappaDerivSq Kc = 16 := by
-  simp only [kappaDerivSq, kappaDeriv, sinh_two_Kc]
-  norm_num
-
 theorem abs_deriv_kappaDerivSq_le {K : ℝ} (hK : K ∈ Dnbhd) :
     |2 * kappaDeriv K * kappaSecond K| ≤ 88.2 := by
   obtain ⟨h1, h2⟩ := kappaDeriv_bounds hK
@@ -627,15 +599,6 @@ theorem abs_deriv_kappaDerivSq_le {K : ℝ} (hK : K ∈ Dnbhd) :
   rw [abs_mul, abs_mul, abs_of_nonneg (by norm_num : (0:ℝ) ≤ (2:ℝ)),
     abs_of_nonneg hpos]
   nlinarith [h2, h3, abs_nonneg (kappaSecond K)]
-
-theorem continuousOn_kappaDerivSq : ContinuousOn kappaDerivSq Dnbhd := by
-  intro K hK
-  exact ((hasDerivAt_kappaDerivSq (pos_of_mem_Dnbhd hK)).continuousAt).continuousWithinAt
-
-theorem differentiableOn_kappaDerivSq : DifferentiableOn ℝ kappaDerivSq (interior Dnbhd) := by
-  intro K hK
-  exact ((hasDerivAt_kappaDerivSq
-    (pos_of_mem_Dnbhd (mem_Dnbhd_of_mem_interior hK))).differentiableAt).differentiableWithinAt
 
 /-- **人手証明 `kappa_of_K_basic` (5) の第 2 式**: `|κ'(K)² - 16| ≤ 25.1 |κ(K)|`（原文の定数は `24.7`）。
 人手の準備（`a`・`b` は第 1 式と同じ、`G := κ'²` の `G' = 2κ'κ''` とその連続、`κ'(K_c) = 4` の 3 行の鎖、

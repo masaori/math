@@ -115,7 +115,6 @@ Ising2D.Conjugation.mulUnitOfChains
 Ising2D.Conjugation.mulUnitOfChains_eq_mul
 Ising2D.Conjugation.mul_mul_inv_rev_matrix
 Ising2D.Conjugation.units_mul_inv_rev_matrix
-Ising2D.Dnbhd_convex
 Ising2D.EvenSectorBridge.cvec_reVec_add
 Ising2D.EvenSectorBridge.exists_maximizer
 Ising2D.Gsecond_ge
@@ -129,7 +128,6 @@ Ising2D.IsMaxValueOfRealFamily
 Ising2D.IsSimpleEigenvalue
 Ising2D.IsSubspaceMat
 Ising2D.IsSubspaceMat.toSubmodule
-Ising2D.Kc_mem_Dnbhd
 Ising2D.MatIsBasis
 Ising2D.MatIsBasisIndexed
 Ising2D.MatIsLinComb
@@ -299,15 +297,12 @@ Ising2D.conj_index_sub
 Ising2D.conj_neg_matrix
 Ising2D.conj_smul_matrix
 Ising2D.conj_sub_matrix
-Ising2D.continuousOn_kappaDerivSq
-Ising2D.continuousOn_kappaK
 Ising2D.cosh_addition_and_half_angle_five
 Ising2D.cosh_gammaTilde
 Ising2D.cosh_sinh_basic_properties_1
 Ising2D.cvec_apply
 Ising2D.cvec_ne_zero
 Ising2D.cvec_smul
-Ising2D.deriv_kappaK_on
 Ising2D.detInv_smul_adjTwo_mul
 Ising2D.det_AMat_eq_gamma1_sq_add
 Ising2D.det_AMat_sub_smul_eq_zero_iff
@@ -322,8 +317,6 @@ Ising2D.diagExp_isSymm
 Ising2D.diagExp_isUnit
 Ising2D.diagExp_mul_self
 Ising2D.diagExp_posDef
-Ising2D.differentiableOn_kappaDerivSq
-Ising2D.differentiableOn_kappaK
 Ising2D.dim_of_direct_sum_of_two
 Ising2D.dimension_of_matrix_space
 Ising2D.dotProduct_mulVec_comm
@@ -432,7 +425,6 @@ Ising2D.independenceStepCoeff
 Ising2D.independenceStepMatrix
 Ising2D.independenceStep_B_eq_sum
 Ising2D.independenceStep_B_eq_zero
-Ising2D.interior_Dnbhd
 Ising2D.invertible_product_isUnit
 Ising2D.invertible_product_left_inverse
 Ising2D.invertible_product_right_inverse
@@ -451,7 +443,6 @@ Ising2D.isUnit_V2H2Form
 Ising2D.isUnit_VPlus
 Ising2D.isUnit_checkVprime
 Ising2D.jw_mul_jw_same
-Ising2D.kappaDerivSq_Kc
 Ising2D.kernel_of_matrix_is_subspace
 Ising2D.kronecker_family_of_independent_family_is_independent
 Ising2D.lambdaPlusR_ne_lambdaMinusR
@@ -541,7 +532,6 @@ Ising2D.maxOfRealFamily_eq
 Ising2D.max_eigenvector_in_even_sector
 Ising2D.max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus
 Ising2D.maximum_value_of_real_family_is_unique
-Ising2D.mem_Dnbhd_of_mem_interior
 Ising2D.moment_log_convexity_physical
 Ising2D.moving_one_factor_of_finite_product_to_the_end
 Ising2D.moving_one_factor_of_finite_product_to_the_end_two_first

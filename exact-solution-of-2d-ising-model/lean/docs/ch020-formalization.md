@@ -121,7 +121,7 @@
 | `Ising2D.hasDerivAt_kappaK` / `kappaDeriv` | **`κ'(K) = 2 + 2/sinh 2K`** | (1) |
 | `Ising2D.hasDerivAt_kappaDeriv` / `kappaSecond` | **`κ''(K)`** | (3) |
 | `Ising2D.kappaK_Kc` / `kappaK_eq_zero_iff` | **`κ(K_c) = 0`、`κ(K) = 0 ⟺ K = K_c`**（`critical_point_iff_kappa_zero` の (1) ⟺ (3) と `sinh` の単射性） | (2) |
-| `Ising2D.Dnbhd` / `Dnbhd_convex` / `Kc_mem_Dnbhd` | 近傍 `D = [K_c-0.1, K_c+0.1]`（凸、`K_c` を含む） | (4) |
+| `Ising2D.Dnbhd` / `pos_of_mem_Dnbhd` | 近傍 `D = [K_c-0.1, K_c+0.1]` と、その点が正であること | (4) |
 | `Ising2D.sinh_two_Kc_sub_fifth` / `sinh_two_Kc_sub_fifth_ge` / `two_Kc_sub_fifth_pos` | 端点の式 `sinh(2K_c − 1/5) = cosh(1/5) − √2 sinh(1/5)`、`sinh(2K_c − 1/5) ≥ 0.7313`（原文は `0.7353`）、`2K_c − 1/5 > 0` | (4) |
 | `Ising2D.sinh_two_K_bounds` | `D` 上での `sinh 2K` の上下界 | (4) |
 | `Ising2D.kappaDeriv_bounds` | **`D` 上で `3.52 ≤ κ' ≤ 4.74`**（原文は `[3.53, 4.72]`） | (4) |
@@ -129,6 +129,7 @@
 | `Ising2D.cosh_two_Kc_sub_fifth_le` | `cosh(2K_c − 1/5) ≤ 1.2431`（原文は `1.2413`） | (4) の証明 |
 | `Ising2D.abs_kappaSecond_le` | **`D` 上で `\|κ''\| ≤ 9.3`**（原文は `9.19`。`4h(2K) ≤ 4h(2K_c − 1/5)` の鎖） | (4) |
 | `Ising2D.abs_kappaK_bounds` | **`3.52\|K-K_c\| ≤ \|κ(K)\| ≤ 4.74\|K-K_c\|`**（人手の準備 `a = min{K,K_c}`, `b = max{K,K_c}` と (R3)(R4) の鎖を証明の中の段で 1 対 1 に書き、必要十分版を使わない） | (5) |
+| `Ising2D.Dnbhd_convex` / `interior_Dnbhd` / `mem_Dnbhd_of_mem_interior` / `Kc_mem_Dnbhd` / `deriv_kappaK_on` / `continuousOn_kappaK` / `differentiableOn_kappaK` / `kappaDerivSq_Kc` / `continuousOn_kappaDerivSq` / `differentiableOn_kappaDerivSq`（`ClaimKappaOfKBasicFromNecSuf.lean`） | 必要十分版の平均値の評価が取る仮定（`D` の凸性、連続性と内部での微分可能性、`deriv` の値、`K_c ∈ D`、`κ'(K_c)² = 16`）を `D = Dnbhd` で満たす導出だけの補題。具体版は使わない | (5) の導出 |
 | `Ising2D.abs_kappaK_bounds_of_necSuf`（`ClaimKappaOfKBasicFromNecSuf.lean`） | `abs_kappaK_bounds` を `NecSuf.abs_sub_bounds_of_deriv_bounds` の `D = Dnbhd`, `f = κ`, `c_lo = 3.52`, `c_hi = 4.74` への特殊化として導出した版 | (5) |
 | `Ising2D.kappaDerivSq` / `abs_deriv_kappaDerivSq_le` | `(κ'²)'` と **`\|(κ'²)'\| ≤ 88.2`**（原文は `87`） | (4) |
 | `Ising2D.abs_kappaDerivSq_sub_le` | **`\|κ'(K)² - 16\| ≤ 25.1\|κ(K)\|`**（原文は `24.7`。人手の `G = κ'²`・`κ'(K_c) = 4`・`∫_a^b G'` の挟み込みと 7 行の鎖を証明の中の段で 1 対 1 に書き、必要十分版を使わない） | (5) |
