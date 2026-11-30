@@ -11,7 +11,6 @@ Mat_{1,…,2^M}(ℂ) へ移した写像 Ω̂ := ν_{r_M} ∘ Ω・Ω̂' := Ω' �
   theorem_homomorphism_to_matrices_indexed_by_numbers_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix
                                                                                      numberedHomomorphismToMatrix_second
   theorem_homomorphisms_between_general_clifford_algebra_and_matrices_indexed_by_numbers_are_mutually_inverse_isomorphisms
-                                                                                     numberedHomomorphisms_mutually_inverse_of_family・
                                                                                      numberedHomomorphisms_mutually_inverse
 
 表し方:
@@ -30,7 +29,7 @@ Mat_{1,…,2^M}(ℂ) へ移した写像 Ω̂ := ν_{r_M} ∘ Ω・Ω̂' := Ω' �
   claim_reindexing_of_jordan_wigner_z_matrix_is_jordan_wigner_z_matrix_indexed_by_numbers           firstSiteHighestReindexMatrix_jordanWignerZ
   claim_reindexing_of_jordan_wigner_y_matrix_is_jordan_wigner_y_matrix_indexed_by_numbers           firstSiteHighestReindexMatrix_jordanWignerY
   theorem_conjugated_homomorphisms_between_general_clifford_algebra_and_matrix_algebra_are_mutually_inverse_isomorphisms
-                                                                                     conjugatedHomomorphisms_mutually_inverse_of_family
+                                                                                     conjugatedHomomorphisms_mutually_inverse
   claim_reindexing_of_matrices_by_numbering_is_algebra_homomorphism                 reindexMatrix_isComplexAlgebraHomomorphism
   claim_reindexing_of_matrices_by_inverse_numbering_is_algebra_homomorphism         inverseReindexMatrix_isComplexAlgebraHomomorphism
   claim_composition_of_algebra_homomorphisms_is_algebra_homomorphism                IsComplexAlgebraHomomorphism.comp
@@ -99,10 +98,13 @@ theorem numberedHomomorphismToMatrix_second (QY : Clifford.QuadraticSpaceWithBas
 
 /-! ### 系の定理 -/
 
-/-- 系の定理の本体：e が三つの条件を満たす任意の族のとき、Ω̂ と Ω̂' は互いに逆な ℂ-代数の準同型である。
-本文の定理は e := `orthonormalBasis` の場合（`numberedHomomorphisms_mutually_inverse`）。 -/
-theorem numberedHomomorphisms_mutually_inverse_of_family (QY : Clifford.QuadraticSpaceWithBasis Y) (e : ℕ → Y)
-    (he : IsOrthonormalBasisFamily QY.space QY.form (D.M + D.M) e) :
+/-- 本文 `theorem_homomorphisms_between_general_clifford_algebra_and_matrices_indexed_by_numbers_are_mutually_inverse_isomorphisms`：
+e := `orthonormalBasis` のとき、Ω̂ := ν_{r_M} ∘ Ω と Ω̂' := Ω' ∘ μ_{r_M} は ℂ-代数の準同型で、互いに逆であり、
+Ω̂ は全単射でその逆写像は Ω̂' である。 -/
+theorem numberedHomomorphisms_mutually_inverse (QY : Clifford.QuadraticSpaceWithBasis Y)
+    (hdim : QY.dim = D.M + D.M) (hQ : IsNondegenerateQuadraticForm QY.space QY.form) :
+    let e := D.orthonormalBasis QY hdim hQ
+    let he := D.orthonormalBasis_spec QY hdim hQ
     IsComplexAlgebraHomomorphism QY.cliffordAlgebra (numberedMatrixAlgebra D.M)
         (D.numberedHomomorphismToMatrix QY e he) ∧
       IsComplexAlgebraHomomorphism (numberedMatrixAlgebra D.M) QY.cliffordAlgebra
@@ -113,6 +115,7 @@ theorem numberedHomomorphisms_mutually_inverse_of_family (QY : Clifford.Quadrati
       Function.Bijective (D.numberedHomomorphismToMatrix QY e he) ∧
       (∀ (G : Mat (Idx (twoPower D.M))) (a : QY.Cl),
         D.numberedHomomorphismToMatrix QY e he a = G → a = D.numberedHomomorphismFromMatrix QY e he G) := by
+  intro e he
   let ν := firstSiteHighestReindexMatrix D.M
   let μ := firstSiteHighestInverseReindexMatrix D.M
   let Ω := D.conjugatedHomomorphismToMatrix QY e he
@@ -121,7 +124,7 @@ theorem numberedHomomorphisms_mutually_inverse_of_family (QY : Clifford.Quadrati
   let Ω₁' := D.numberedHomomorphismFromMatrix QY e he
   -- Ω と Ω' は ℂ-代数の準同型で、互いに逆である
   -- （theorem_conjugated_homomorphisms_between_general_clifford_algebra_and_matrix_algebra_are_mutually_inverse_isomorphisms）
-  obtain ⟨hΩ, hΩ', hΩ'Ω, hΩΩ', -, -⟩ := D.conjugatedHomomorphisms_mutually_inverse_of_family QY e he
+  obtain ⟨hΩ, hΩ', hΩ'Ω, hΩΩ', -, -⟩ := D.conjugatedHomomorphisms_mutually_inverse QY hdim hQ
   -- ν_{r_M} と μ_{r_M} は ℂ-代数の準同型（claim_reindexing_of_matrices_by_numbering_is_algebra_homomorphism、
   -- claim_reindexing_of_matrices_by_inverse_numbering_is_algebra_homomorphism）
   have hν : IsComplexAlgebraHomomorphism D.matrixAlgebra (numberedMatrixAlgebra D.M) ν :=
@@ -172,24 +175,6 @@ theorem numberedHomomorphisms_mutually_inverse_of_family (QY : Clifford.Quadrati
       _ = Ω₁ (Ω₁' G) := (hΩ₁Ω₁' G).symm
   exact ⟨hΩ₁, hΩ₁', hΩ₁'Ω₁, hΩ₁Ω₁', ⟨hinj, hsurj⟩, hinv⟩
 
-/-- 本文 `theorem_homomorphisms_between_general_clifford_algebra_and_matrices_indexed_by_numbers_are_mutually_inverse_isomorphisms`：
-e := `orthonormalBasis` のとき、Ω̂ := ν_{r_M} ∘ Ω と Ω̂' := Ω' ∘ μ_{r_M} は ℂ-代数の準同型で、互いに逆であり、
-Ω̂ は全単射でその逆写像は Ω̂' である。 -/
-theorem numberedHomomorphisms_mutually_inverse (QY : Clifford.QuadraticSpaceWithBasis Y)
-    (hdim : QY.dim = D.M + D.M) (hQ : IsNondegenerateQuadraticForm QY.space QY.form) :
-    let e := D.orthonormalBasis QY hdim hQ
-    let he := D.orthonormalBasis_spec QY hdim hQ
-    IsComplexAlgebraHomomorphism QY.cliffordAlgebra (numberedMatrixAlgebra D.M)
-        (D.numberedHomomorphismToMatrix QY e he) ∧
-      IsComplexAlgebraHomomorphism (numberedMatrixAlgebra D.M) QY.cliffordAlgebra
-        (D.numberedHomomorphismFromMatrix QY e he) ∧
-      (∀ a : QY.Cl, D.numberedHomomorphismFromMatrix QY e he (D.numberedHomomorphismToMatrix QY e he a) = a) ∧
-      (∀ G : Mat (Idx (twoPower D.M)),
-        D.numberedHomomorphismToMatrix QY e he (D.numberedHomomorphismFromMatrix QY e he G) = G) ∧
-      Function.Bijective (D.numberedHomomorphismToMatrix QY e he) ∧
-      (∀ (G : Mat (Idx (twoPower D.M))) (a : QY.Cl),
-        D.numberedHomomorphismToMatrix QY e he a = G → a = D.numberedHomomorphismFromMatrix QY e he G) :=
-  D.numberedHomomorphisms_mutually_inverse_of_family QY _ (D.orthonormalBasis_spec QY hdim hQ)
 
 end
 

@@ -12468,7 +12468,7 @@ D_{2,2}
     statement: [
       paragraph([
         math(String.raw`K`), " を ", ref("def_matrix_exchanging_pauli_z_and_x"), "、", math(String.raw`K'`), " を ", ref("def_half_of_matrix_exchanging_pauli_z_and_x"),
-        " の行列とする。", math(String.raw`K\cdot_{\mathrm{Mat}_{\{1,2\}}}K'=1_{\mathrm{Mat}_{\{1,2\}}}`), " である。",
+        " の行列とする。", math(String.raw`\{1,2\}`), " は有限集合である（", ref("claim_two_element_set_is_finite_set"), "）。", math(String.raw`K\cdot_{\mathrm{Mat}_{\{1,2\}}}K'=1_{\mathrm{Mat}_{\{1,2\}}}`), " である。",
       ]),
     ],
     proof: [
@@ -12534,7 +12534,7 @@ h+_{\mathbb{C}}h
     statement: [
       paragraph([
         math(String.raw`K`), " を ", ref("def_matrix_exchanging_pauli_z_and_x"), "、", math(String.raw`K'`), " を ", ref("def_half_of_matrix_exchanging_pauli_z_and_x"),
-        " の行列とする。", math(String.raw`K'\cdot_{\mathrm{Mat}_{\{1,2\}}}K=1_{\mathrm{Mat}_{\{1,2\}}}`), " である。",
+        " の行列とする。", math(String.raw`\{1,2\}`), " は有限集合である（", ref("claim_two_element_set_is_finite_set"), "）。", math(String.raw`K'\cdot_{\mathrm{Mat}_{\{1,2\}}}K=1_{\mathrm{Mat}_{\{1,2\}}}`), " である。",
       ]),
     ],
     proof: [
@@ -12600,7 +12600,7 @@ h+_{\mathbb{C}}h
     statement: [
       paragraph([
         math(String.raw`K`), " を ", ref("def_matrix_exchanging_pauli_z_and_x"), "、", math(String.raw`\sigma^{x}`), " を ", ref("def_pauli_matrix_x"), "、", math(String.raw`\sigma^{z}`), " を ",
-        ref("def_pauli_matrix_z"), " の行列とする。", math(String.raw`K\cdot_{\mathrm{Mat}_{\{1,2\}}}\sigma^{z}=\sigma^{x}\cdot_{\mathrm{Mat}_{\{1,2\}}}K`), " である。",
+        ref("def_pauli_matrix_z"), " の行列とする。", math(String.raw`\{1,2\}`), " は有限集合である（", ref("claim_two_element_set_is_finite_set"), "）。", math(String.raw`K\cdot_{\mathrm{Mat}_{\{1,2\}}}\sigma^{z}=\sigma^{x}\cdot_{\mathrm{Mat}_{\{1,2\}}}K`), " である。",
       ]),
     ],
     proof: [
@@ -12675,7 +12675,7 @@ h+_{\mathbb{C}}h
       ]),
       displayMath(String.raw`G:=(1_{\mathbb{C}}\ast_{\mathrm{Mat}_{\{1,2\}}}E_{2,1})+_{\mathrm{Mat}_{\{1,2\}}}(1_{\mathbb{C}}\ast_{\mathrm{Mat}_{\{1,2\}}}E_{1,2})`),
       paragraph([
-        "このとき ", math(String.raw`K\cdot_{\mathrm{Mat}_{\{1,2\}}}G=\sigma^{z}\cdot_{\mathrm{Mat}_{\{1,2\}}}K`), " である。",
+        math(String.raw`\{1,2\}`), " は有限集合である（", ref("claim_two_element_set_is_finite_set"), "）。", "このとき ", math(String.raw`K\cdot_{\mathrm{Mat}_{\{1,2\}}}G=\sigma^{z}\cdot_{\mathrm{Mat}_{\{1,2\}}}K`), " である。",
       ]),
     ],
     proof: [
@@ -12754,7 +12754,7 @@ h+_{\mathbb{C}}h
       ]),
       displayMath(String.raw`G':=\bigl((-_{\mathbb{C}}\mathrm{i})\ast_{\mathrm{Mat}_{\{1,2\}}}E_{2,1}\bigr)+_{\mathrm{Mat}_{\{1,2\}}}(\mathrm{i}\ast_{\mathrm{Mat}_{\{1,2\}}}E_{1,2})`),
       paragraph([
-        "このとき ", math(String.raw`K\cdot_{\mathrm{Mat}_{\{1,2\}}}G'=\sigma^{y}\cdot_{\mathrm{Mat}_{\{1,2\}}}K`), " である。",
+        math(String.raw`\{1,2\}`), " は有限集合である（", ref("claim_two_element_set_is_finite_set"), "）。", "このとき ", math(String.raw`K\cdot_{\mathrm{Mat}_{\{1,2\}}}G'=\sigma^{y}\cdot_{\mathrm{Mat}_{\{1,2\}}}K`), " である。",
       ]),
     ],
     proof: [
@@ -13120,7 +13120,7 @@ P_{i-1}
     statement: [
       paragraph([
         math(String.raw`U`), " を ", ref("def_kronecker_power_of_matrix_exchanging_pauli_z_and_x"), "、", math(String.raw`U'`), " を ", ref("def_kronecker_power_of_half_of_matrix_exchanging_pauli_z_and_x"),
-        " の行列とする。", math(String.raw`U\cdot_{\mathrm{Mat}_{\mathcal{P}_M}}U'=1_{\mathrm{Mat}_{\mathcal{P}_M}}`), " である。",
+        " の行列とする。", math(String.raw`\mathcal{P}_M`), " は有限集合であり（", ref("claim_binary_numbering_is_numbering_of_power_set"), "）、", math(String.raw`\{1,2\}`), " も有限集合である（", ref("claim_two_element_set_is_finite_set"), "）。", math(String.raw`U\cdot_{\mathrm{Mat}_{\mathcal{P}_M}}U'=1_{\mathrm{Mat}_{\mathcal{P}_M}}`), " である。",
       ]),
     ],
     proof: [
@@ -13143,7 +13143,7 @@ U\cdot_{\mathrm{Mat}_{\mathcal{P}_M}}U'
     statement: [
       paragraph([
         math(String.raw`U`), " を ", ref("def_kronecker_power_of_matrix_exchanging_pauli_z_and_x"), "、", math(String.raw`U'`), " を ", ref("def_kronecker_power_of_half_of_matrix_exchanging_pauli_z_and_x"),
-        " の行列とする。", math(String.raw`U'\cdot_{\mathrm{Mat}_{\mathcal{P}_M}}U=1_{\mathrm{Mat}_{\mathcal{P}_M}}`), " である。",
+        " の行列とする。", math(String.raw`\mathcal{P}_M`), " は有限集合であり（", ref("claim_binary_numbering_is_numbering_of_power_set"), "）、", math(String.raw`\{1,2\}`), " も有限集合である（", ref("claim_two_element_set_is_finite_set"), "）。", math(String.raw`U'\cdot_{\mathrm{Mat}_{\mathcal{P}_M}}U=1_{\mathrm{Mat}_{\mathcal{P}_M}}`), " である。",
       ]),
     ],
     proof: [
@@ -13178,6 +13178,7 @@ U'\cdot_{\mathrm{Mat}_{\mathcal{P}_M}}U
     proof: [
       paragraph([
         math(String.raw`A:=\mathrm{Cl}(V,q)`), " と書き、", math(String.raw`u`), " を ", ref("def_family_in_split_space_for_isometry"), " の族とする。",
+        math(String.raw`W^{*}`), " は ℂ-線型空間である（", ref("claim_dual_space_is_complex_vector_space"), "）。", math(String.raw`\theta`), " は等長写像である（", ref("claim_map_to_split_quadratic_space_is_isometry"), "）。",
       ]),
       displayMath(String.raw`\begin{aligned}
 \Phi_Y\bigl(\gamma_Y(e_m)\bigr)
@@ -13209,9 +13210,13 @@ U'\cdot_{\mathrm{Mat}_{\mathcal{P}_M}}U
     labels: ["claim_homomorphism_from_general_space_on_second_half_of_orthonormal_basis"],
     statement: [
       paragraph([
-        math(String.raw`M`), "、", math(String.raw`e`), "、", math(String.raw`\gamma_Y`), "、", math(String.raw`\Phi_Y`), "、", math(String.raw`c_m`), "、",
-        math(String.raw`c_m^{\mathsf T}`), "、", math(String.raw`B`), " を ", ref("claim_homomorphism_from_general_space_on_first_half_of_orthonormal_basis"), " のもの、",
-        math(String.raw`\mathrm{i}`), " を ", ref("def_imaginary_unit"), " の元とする。すべての ",
+        math(String.raw`M`), " を ", ref("def_setting_of_general_even_dimensional_corollary"), "、", math(String.raw`\gamma_Y`), " を ", ref("def_general_even_dimensional_nondegenerate_quadratic_space"), "、",
+        math(String.raw`e`), " を ", ref("def_orthonormal_basis_of_general_even_dimensional_space"), " のもの、",
+        math(String.raw`\Phi_Y:\mathrm{Cl}(Y,Q)\to\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " を ",
+        ref("theorem_clifford_algebra_of_general_even_dimensional_nondegenerate_quadratic_space_is_isomorphic_to_matrix_algebra"), " の準同型 ",
+        math(String.raw`\Phi_Y=\Phi\circ\mathrm{Cl}(\theta)`), " とする。", math(String.raw`c_m`), " を生成作用素の行列（", ref("def_creation_operator_matrix"), "）、",
+        math(String.raw`c_m^{\mathsf T}`), " を消滅作用素の行列（", ref("def_annihilation_operator_matrix"), "）、", math(String.raw`\mathrm{i}`), " を ", ref("def_imaginary_unit"),
+        " の元とし、", math(String.raw`B:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " と書く。すべての ",
         math(String.raw`m\in\{1,\dots,M\}`), " について次が成り立つ。",
       ]),
       displayMath(String.raw`\Phi_Y\bigl(\gamma_Y(e_{M+m})\bigr)=\bigl((-_{\mathbb{C}}\mathrm{i})\ast_B c_m\bigr)+_B\bigl(\mathrm{i}\ast_B c_m^{\mathsf T}\bigr)`),
@@ -13219,6 +13224,7 @@ U'\cdot_{\mathrm{Mat}_{\mathcal{P}_M}}U
     proof: [
       paragraph([
         math(String.raw`A:=\mathrm{Cl}(V,q)`), " と書き、", math(String.raw`u`), " を ", ref("def_family_in_split_space_for_isometry"), " の族とする。",
+        math(String.raw`W^{*}`), " は ℂ-線型空間である（", ref("claim_dual_space_is_complex_vector_space"), "）。", math(String.raw`V=W\oplus W^{*}`), " は ℂ-線型空間である（", ref("claim_direct_sum_of_two_vector_spaces_is_complex_vector_space"), "）。", math(String.raw`\theta`), " は等長写像である（", ref("claim_map_to_split_quadratic_space_is_isometry"), "）。",
       ]),
       displayMath(String.raw`\begin{aligned}
 &\Phi_Y\bigl(\gamma_Y(e_{M+m})\bigr)\\
@@ -13256,7 +13262,7 @@ U'\cdot_{\mathrm{Mat}_{\mathcal{P}_M}}U
     labels: ["claim_conjugation_of_sum_of_creation_and_annihilation_matrices_is_jordan_wigner_z_matrix"],
     statement: [
       paragraph([
-        math(String.raw`M\in\mathbb{Z}_{\ge 1}`), "、", math(String.raw`m\in\{1,\dots,M\}`), "、", math(String.raw`B:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " とし、",
+        math(String.raw`M\in\mathbb{Z}_{\ge 1}`), "、", math(String.raw`m\in\{1,\dots,M\}`), "、", math(String.raw`B:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " とする。", math(String.raw`\mathcal{P}_M`), " は有限集合であり（", ref("claim_binary_numbering_is_numbering_of_power_set"), "）、", math(String.raw`\{1,2\}`), " も有限集合である（", ref("claim_two_element_set_is_finite_set"), "）。", 
         math(String.raw`c_m`), " を ", ref("def_creation_operator_matrix"), "、", math(String.raw`c_m^{\mathsf T}`), " を ", ref("def_annihilation_operator_matrix"), "、",
         math(String.raw`Z_m`), " を ", ref("def_jordan_wigner_z_matrix"), "、", math(String.raw`U`), " を ", ref("def_kronecker_power_of_matrix_exchanging_pauli_z_and_x"), "、",
         math(String.raw`U'`), " を ", ref("def_kronecker_power_of_half_of_matrix_exchanging_pauli_z_and_x"), " の行列、", math(String.raw`\kappa_{U,U'}`), " を ",
@@ -13326,18 +13332,19 @@ c_m+_B c_m^{\mathsf T}
     labels: ["claim_conjugation_of_imaginary_combination_of_creation_and_annihilation_matrices_is_jordan_wigner_y_matrix"],
     statement: [
       paragraph([
-        math(String.raw`M`), "、", math(String.raw`m`), "、", math(String.raw`B`), "、", math(String.raw`c_m`), "、", math(String.raw`c_m^{\mathsf T}`), "、", math(String.raw`U`), "、",
-        math(String.raw`U'`), "、", math(String.raw`\kappa_{U,U'}`), " を ", ref("claim_conjugation_of_sum_of_creation_and_annihilation_matrices_is_jordan_wigner_z_matrix"), " のもの、",
-        math(String.raw`\mathrm{i}`), " を ", ref("def_imaginary_unit"), " の元、", math(String.raw`Y_m`), " を ", ref("def_jordan_wigner_y_matrix"),
-        " の行列とする。次が成り立つ。",
+        math(String.raw`M\in\mathbb{Z}_{\ge 1}`), "、", math(String.raw`m\in\{1,\dots,M\}`), "、", math(String.raw`B:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " とする。", math(String.raw`\mathcal{P}_M`), " は有限集合であり（", ref("claim_binary_numbering_is_numbering_of_power_set"), "）、", math(String.raw`\{1,2\}`), " も有限集合である（", ref("claim_two_element_set_is_finite_set"), "）。", 
+        math(String.raw`c_m`), " を ", ref("def_creation_operator_matrix"), "、", math(String.raw`c_m^{\mathsf T}`), " を ", ref("def_annihilation_operator_matrix"), "、",
+        math(String.raw`Y_m`), " を ", ref("def_jordan_wigner_y_matrix"), "、", math(String.raw`U`), " を ", ref("def_kronecker_power_of_matrix_exchanging_pauli_z_and_x"), "、",
+        math(String.raw`U'`), " を ", ref("def_kronecker_power_of_half_of_matrix_exchanging_pauli_z_and_x"), " の行列、", math(String.raw`\kappa_{U,U'}`), " を ",
+        ref("def_conjugation_of_matrices"), " の写像、", math(String.raw`\mathrm{i}`), " を ", ref("def_imaginary_unit"), " の元とする。次が成り立つ。",
       ]),
       displayMath(String.raw`\kappa_{U,U'}\Bigl(\bigl((-_{\mathbb{C}}\mathrm{i})\ast_B c_m\bigr)+_B\bigl(\mathrm{i}\ast_B c_m^{\mathsf T}\bigr)\Bigr)=Y_m`),
     ],
     proof: [
       paragraph([
-        math(String.raw`A_k`), "、", math(String.raw`A'_k`), "、", math(String.raw`E_{2,1}`), "、", math(String.raw`E_{1,2}`), "、", math(String.raw`K`), "、", math(String.raw`I_2`),
-        " を ", ref("claim_conjugation_of_sum_of_creation_and_annihilation_matrices_is_jordan_wigner_z_matrix"), " の証明のものとし、",
-        math(String.raw`\sigma^{x},\sigma^{y}`), " を Pauli 行列（", ref("def_pauli_matrix_x"), "、", ref("def_pauli_matrix_y"), "）とする。", math(String.raw`H:=\bigl((-_{\mathbb{C}}\mathrm{i})\ast_B c_m\bigr)+_B\bigl(\mathrm{i}\ast_B c_m^{\mathsf T}\bigr)`),
+        math(String.raw`A_k`), " と ", math(String.raw`A'_k`), " を ", ref("claim_creation_operator_matrix_is_kronecker_product"), " と ", ref("claim_annihilation_operator_matrix_is_kronecker_product"),
+        " の族、", math(String.raw`E_{2,1},E_{1,2}`), " を行列単位、", math(String.raw`\sigma^{x},\sigma^{y}`), " を Pauli 行列（", ref("def_pauli_matrix_x"), "、", ref("def_pauli_matrix_y"),
+        "）、", math(String.raw`K`), " を ", ref("def_matrix_exchanging_pauli_z_and_x"), " の行列、", math(String.raw`I_2:=1_{\mathrm{Mat}_{\{1,2\}}}`), " とする。", math(String.raw`H:=\bigl((-_{\mathbb{C}}\mathrm{i})\ast_B c_m\bigr)+_B\bigl(\mathrm{i}\ast_B c_m^{\mathsf T}\bigr)`),
         " と書く。", math(String.raw`k\neq m`), " なら ", math(String.raw`G'_k:=A_k`), "、", math(String.raw`G'_m:=\bigl((-_{\mathbb{C}}\mathrm{i})\ast_{\mathrm{Mat}_{\{1,2\}}}E_{2,1}\bigr)+_{\mathrm{Mat}_{\{1,2\}}}(\mathrm{i}\ast_{\mathrm{Mat}_{\{1,2\}}}E_{1,2})`),
         " と置き、", math(String.raw`F'_k`), " を ", ref("def_jordan_wigner_y_matrix"), " の右辺の第 ", math(String.raw`k`), " 因子（", math(String.raw`k<m`), " なら ",
         math(String.raw`\sigma^{x}`), "、", math(String.raw`k=m`), " なら ", math(String.raw`\sigma^{y}`), "、", math(String.raw`k>m`), " なら ", math(String.raw`I_2`), "）とする。",
@@ -13432,6 +13439,12 @@ H
       displayMath(String.raw`\Omega\bigl(\gamma_Y(e_m)\bigr)=Z_m`),
     ],
     proof: [
+      paragraph([
+        math(String.raw`\Phi_Y`), " を ", ref("theorem_clifford_algebra_of_general_even_dimensional_nondegenerate_quadratic_space_is_isomorphic_to_matrix_algebra"),
+        " の準同型、", math(String.raw`U`), "、", math(String.raw`U'`), "、", math(String.raw`\kappa_{U,U'}`), " を ", ref("def_homomorphism_from_general_clifford_algebra_conjugated_by_kronecker_power"),
+        " のものとし、", math(String.raw`B:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " と書く。", math(String.raw`\mathcal{P}_M`), " は有限集合である（",
+        ref("claim_binary_numbering_is_numbering_of_power_set"), "）。",
+      ]),
       displayMath(String.raw`\begin{aligned}
 \Omega\bigl(\gamma_Y(e_m)\bigr)
 &=\kappa_{U,U'}\Bigl(\Phi_Y\bigl(\gamma_Y(e_m)\bigr)\Bigr)
@@ -13458,6 +13471,12 @@ H
       displayMath(String.raw`\Omega\bigl(\gamma_Y(e_{M+m})\bigr)=Y_m`),
     ],
     proof: [
+      paragraph([
+        math(String.raw`\Phi_Y`), " を ", ref("theorem_clifford_algebra_of_general_even_dimensional_nondegenerate_quadratic_space_is_isomorphic_to_matrix_algebra"),
+        " の準同型、", math(String.raw`U`), "、", math(String.raw`U'`), "、", math(String.raw`\kappa_{U,U'}`), " を ", ref("def_homomorphism_from_general_clifford_algebra_conjugated_by_kronecker_power"),
+        " のものとし、", math(String.raw`B:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " と書く。", math(String.raw`\mathcal{P}_M`), " は有限集合である（",
+        ref("claim_binary_numbering_is_numbering_of_power_set"), "）。",
+      ]),
       displayMath(String.raw`\begin{aligned}
 \Omega\bigl(\gamma_Y(e_{M+m})\bigr)
 &=\kappa_{U,U'}\Bigl(\Phi_Y\bigl(\gamma_Y(e_{M+m})\bigr)\Bigr)
@@ -13494,6 +13513,7 @@ H
     ],
     proof: [
       paragraph([
+        math(String.raw`\mathcal{P}_M`), " は有限集合である（", ref("claim_binary_numbering_is_numbering_of_power_set"), "）。",
         math(String.raw`U\cdot_B U'=1_B`), "（", ref("claim_kronecker_power_of_k_times_that_of_its_half_is_identity"), "）と ", math(String.raw`U'\cdot_B U=1_B`), "（",
         ref("claim_kronecker_power_of_half_of_k_times_that_of_k_is_identity"), "）なので、", ref("claim_conjugation_by_mutually_inverse_matrices_is_algebra_homomorphism"),
         " を ", math(String.raw`(U,U')`), " と ", math(String.raw`(U',U)`), " に当てると、", math(String.raw`\kappa_{U,U'}`), " と ", math(String.raw`\kappa_{U',U}`),
@@ -13616,7 +13636,8 @@ a
     proof: [
       paragraph([
         math(String.raw`B:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), "、", math(String.raw`\widehat{B}:=\mathrm{Mat}_{\{1,\dots,2^M\}}(\mathbb{C})`), "、",
-        math(String.raw`I_2:=1_{\mathrm{Mat}_{\{1,2\}}}`), " と書く。",
+        math(String.raw`I_2:=1_{\mathrm{Mat}_{\{1,2\}}}`), " と書く。", math(String.raw`\mathcal{P}_M`), " は有限集合なので（", ref("claim_binary_numbering_is_numbering_of_power_set"),
+        "）、", math(String.raw`B`), " は ℂ-代数である（", ref("claim_matrices_indexed_by_finite_set_form_complex_algebra"), "）。",
         math(String.raw`t\in\{1,\dots,M\}`), " について ", math(String.raw`\mathfrak{z}_t:=\sigma^{x}`), "（", math(String.raw`t<m`), "）、", math(String.raw`\mathfrak{z}_m:=\sigma^{z}`),
         "、", math(String.raw`\mathfrak{z}_t:=I_2`), "（", math(String.raw`t>m`), "）と置く。", math(String.raw`Z_m=\mathop{\boxtimes}_{t=1}^{M}\mathfrak{z}_t`), " である（", ref("def_jordan_wigner_z_matrix"),
         "）。", ref("def_single_site_family_of_matrices"), " と ", ref("def_initial_part_family_of_matrices"), " を族 ", math(String.raw`\mathfrak{z}`), " に当てた族を ",
@@ -13736,7 +13757,8 @@ a
     proof: [
       paragraph([
         math(String.raw`B:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), "、", math(String.raw`\widehat{B}:=\mathrm{Mat}_{\{1,\dots,2^M\}}(\mathbb{C})`), "、",
-        math(String.raw`I_2:=1_{\mathrm{Mat}_{\{1,2\}}}`), " と書く。",
+        math(String.raw`I_2:=1_{\mathrm{Mat}_{\{1,2\}}}`), " と書く。", math(String.raw`\mathcal{P}_M`), " は有限集合なので（", ref("claim_binary_numbering_is_numbering_of_power_set"),
+        "）、", math(String.raw`B`), " は ℂ-代数である（", ref("claim_matrices_indexed_by_finite_set_form_complex_algebra"), "）。",
         math(String.raw`t\in\{1,\dots,M\}`), " について ", math(String.raw`\mathfrak{y}_t:=\sigma^{x}`), "（", math(String.raw`t<m`), "）、", math(String.raw`\mathfrak{y}_m:=\sigma^{y}`),
         "、", math(String.raw`\mathfrak{y}_t:=I_2`), "（", math(String.raw`t>m`), "）と置く。", math(String.raw`Y_m=\mathop{\boxtimes}_{t=1}^{M}\mathfrak{y}_t`), " である（", ref("def_jordan_wigner_y_matrix"),
         "）。", ref("def_single_site_family_of_matrices"), " と ", ref("def_initial_part_family_of_matrices"), " を族 ", math(String.raw`\mathfrak{y}`), " に当てた族を ",
@@ -13947,6 +13969,8 @@ a
       paragraph([
         math(String.raw`\Omega`), " と ", math(String.raw`\Omega'`), " は ℂ-代数の準同型で、互いに逆である（",
         ref("theorem_conjugated_homomorphisms_between_general_clifford_algebra_and_matrix_algebra_are_mutually_inverse_isomorphisms"), "）。",
+        math(String.raw`\mathcal{P}_M`), " は有限集合であり（", ref("claim_binary_numbering_is_numbering_of_power_set"), "）、", math(String.raw`(2^M,r_M)`), " は ", math(String.raw`\mathcal{P}_M`),
+        " の番号付けなので（", ref("claim_numbering_with_first_site_as_highest_digit_is_numbering_of_power_set"), "）、",
         math(String.raw`\nu_{r_M}`), "（", ref("def_reindexing_of_matrices_by_numbering_with_first_site_as_highest_digit"), "）と ", math(String.raw`\mu_{r_M}`), "（",
         ref("def_reindexing_of_matrices_by_inverse_of_numbering_with_first_site_as_highest_digit"), "）は ℂ-代数の準同型であり（", ref("claim_reindexing_of_matrices_by_numbering_is_algebra_homomorphism"), "、",
         ref("claim_reindexing_of_matrices_by_inverse_numbering_is_algebra_homomorphism"), "）、合成 ", math(String.raw`\widehat{\Omega}`), " と ", math(String.raw`\widehat{\Omega}'`),

@@ -6,7 +6,7 @@
   numberedHomomorphismToMatrix（Ω̂）                              numberedHomomorphismToMatrix_eq_necSuf（Ω̂ = Ω̂_N ∘ T_Y）
   numberedHomomorphismFromMatrix（Ω̂'）                           toCl_numberedHomomorphismFromMatrix（T_Y ∘ Ω̂' = Ω̂'_N）
   numberedHomomorphismToMatrix_first・…_second                   …_of_necSuf
-  numberedHomomorphisms_mutually_inverse_of_family               …_of_necSuf（必要十分版の本体を特殊化し、T_Y・S_Y で引き戻す）
+  （具体版に無い。e を任意の族にした本体）   numberedHomomorphisms_mutually_inverse_of_family_of_necSuf（必要十分版の本体を特殊化し、T_Y・S_Y で引き戻す）
   numberedHomomorphisms_mutually_inverse                         …_of_necSuf（本体の導出版を固定した e に当てる）
 
 運び方: 前半の導出版（`ConjugatedIsomorphismFromNecSuf.lean` の冒頭）と同じく、具体版の Cl(Y,Q) と必要十分版の Cl(Y,Q) の間の
@@ -105,7 +105,7 @@ theorem numberedHomomorphismToMatrix_second_of_necSuf (QY : QuadraticSpaceWithBa
 
 /-! ### 系の定理 -/
 
-/-- 系の定理の本体（`numberedHomomorphisms_mutually_inverse_of_family`）を、必要十分版の系の定理の本体を
+/-- e を三つの条件を満たす任意の族にした系の定理の本体を、必要十分版の系の定理の本体を
 `D.toNecSuf`・`QY.toNecSuf` と ℂ の性質に特殊化し、互いに逆な準同型 T_Y・S_Y で引き戻して得たもの。
 具体版の Ω̂ は Ω̂_N ∘ T_Y、Ω̂' は S_Y ∘ Ω̂'_N に等しい。 -/
 theorem numberedHomomorphisms_mutually_inverse_of_family_of_necSuf (QY : QuadraticSpaceWithBasis Y) (e : ℕ → Y)

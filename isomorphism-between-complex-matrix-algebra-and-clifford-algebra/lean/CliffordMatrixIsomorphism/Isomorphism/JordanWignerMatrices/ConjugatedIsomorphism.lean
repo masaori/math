@@ -13,7 +13,6 @@
   claim_conjugated_homomorphism_sends_second_half_of_orthonormal_basis_to_jordan_wigner_y_matrix
                                                                                      conjugatedHomomorphismToMatrix_second
   theorem_conjugated_homomorphisms_between_general_clifford_algebra_and_matrix_algebra_are_mutually_inverse_isomorphisms
-                                                                                     conjugatedHomomorphisms_mutually_inverse_of_family・
                                                                                      conjugatedHomomorphisms_mutually_inverse
 
 表し方:
@@ -185,10 +184,13 @@ theorem conjugatedHomomorphismToMatrix_second (QY : Clifford.QuadraticSpaceWithB
 
 /-! ### 系の定理 -/
 
-/-- 系の定理の本体：e が三つの条件を満たす任意の族のとき、Ω と Ω' は互いに逆な ℂ-代数の準同型である。
-本文の定理は e := `orthonormalBasis` の場合（`conjugatedHomomorphisms_mutually_inverse`）。 -/
-theorem conjugatedHomomorphisms_mutually_inverse_of_family (QY : Clifford.QuadraticSpaceWithBasis Y) (e : ℕ → Y)
-    (he : IsOrthonormalBasisFamily QY.space QY.form (D.M + D.M) e) :
+/-- 本文 `theorem_conjugated_homomorphisms_between_general_clifford_algebra_and_matrix_algebra_are_mutually_inverse_isomorphisms`：
+e := `orthonormalBasis` のとき、Ω := κ_{U,U'} ∘ Φ_Y と Ω' := Ψ_Y ∘ κ_{U',U} は ℂ-代数の準同型で、互いに逆であり、
+Ω は全単射でその逆写像は Ω' である。 -/
+theorem conjugatedHomomorphisms_mutually_inverse (QY : Clifford.QuadraticSpaceWithBasis Y)
+    (hdim : QY.dim = D.M + D.M) (hQ : IsNondegenerateQuadraticForm QY.space QY.form) :
+    let e := D.orthonormalBasis QY hdim hQ
+    let he := D.orthonormalBasis_spec QY hdim hQ
     IsComplexAlgebraHomomorphism QY.cliffordAlgebra D.matrixAlgebra (D.conjugatedHomomorphismToMatrix QY e he) ∧
       IsComplexAlgebraHomomorphism D.matrixAlgebra QY.cliffordAlgebra (D.conjugatedHomomorphismFromMatrix QY e he) ∧
       (∀ a : QY.Cl, D.conjugatedHomomorphismFromMatrix QY e he (D.conjugatedHomomorphismToMatrix QY e he a) = a) ∧
@@ -197,6 +199,7 @@ theorem conjugatedHomomorphisms_mutually_inverse_of_family (QY : Clifford.Quadra
       Function.Bijective (D.conjugatedHomomorphismToMatrix QY e he) ∧
       (∀ (F : Mat (PowerSet D.M)) (a : QY.Cl),
         D.conjugatedHomomorphismToMatrix QY e he a = F → a = D.conjugatedHomomorphismFromMatrix QY e he F) := by
+  intro e he
   let hX := isFiniteSet_powerSet D.M
   let U := kroneckerPowerOfExchange D.M
   let U' := kroneckerPowerOfHalfExchange D.M
@@ -204,7 +207,9 @@ theorem conjugatedHomomorphisms_mutually_inverse_of_family (QY : Clifford.Quadra
   let ΨY := D.homomorphismFromMatrixOfGeneral QY e he
   let Ω := D.conjugatedHomomorphismToMatrix QY e he
   let Ω' := D.conjugatedHomomorphismFromMatrix QY e he
-  obtain ⟨hΦY, hΨY, hΨΦ, hΦΨ, -, -⟩ := D.generalCliffordAlgebra_isomorphic_matrixAlgebra_of_family QY e he
+  -- Φ_Y と Ψ_Y は ℂ-代数の準同型で、互いに逆である
+  -- （theorem_clifford_algebra_of_general_even_dimensional_nondegenerate_quadratic_space_is_isomorphic_to_matrix_algebra）
+  obtain ⟨hΦY, hΨY, hΨΦ, hΦΨ, -, -⟩ := D.generalCliffordAlgebra_isomorphic_matrixAlgebra QY hdim hQ
   -- U ·_B U' = 1_B と U' ·_B U = 1_B
   have hUU' : Mat.mul hX U U' = Mat.one := kroneckerPowerOfExchange_mul_half D.M
   have hU'U : Mat.mul hX U' U = Mat.one := kroneckerPowerOfHalfExchange_mul D.M
@@ -247,22 +252,6 @@ theorem conjugatedHomomorphisms_mutually_inverse_of_family (QY : Clifford.Quadra
       _ = Ω (Ω' F) := (hΩΩ' F).symm
   exact ⟨hΩ, hΩ', hΩ'Ω, hΩΩ', ⟨hinj, hsurj⟩, hinv⟩
 
-/-- 本文 `theorem_conjugated_homomorphisms_between_general_clifford_algebra_and_matrix_algebra_are_mutually_inverse_isomorphisms`：
-e := `orthonormalBasis` のとき、Ω := κ_{U,U'} ∘ Φ_Y と Ω' := Ψ_Y ∘ κ_{U',U} は ℂ-代数の準同型で、互いに逆であり、
-Ω は全単射でその逆写像は Ω' である。 -/
-theorem conjugatedHomomorphisms_mutually_inverse (QY : Clifford.QuadraticSpaceWithBasis Y)
-    (hdim : QY.dim = D.M + D.M) (hQ : IsNondegenerateQuadraticForm QY.space QY.form) :
-    let e := D.orthonormalBasis QY hdim hQ
-    let he := D.orthonormalBasis_spec QY hdim hQ
-    IsComplexAlgebraHomomorphism QY.cliffordAlgebra D.matrixAlgebra (D.conjugatedHomomorphismToMatrix QY e he) ∧
-      IsComplexAlgebraHomomorphism D.matrixAlgebra QY.cliffordAlgebra (D.conjugatedHomomorphismFromMatrix QY e he) ∧
-      (∀ a : QY.Cl, D.conjugatedHomomorphismFromMatrix QY e he (D.conjugatedHomomorphismToMatrix QY e he a) = a) ∧
-      (∀ F : Mat (PowerSet D.M),
-        D.conjugatedHomomorphismToMatrix QY e he (D.conjugatedHomomorphismFromMatrix QY e he F) = F) ∧
-      Function.Bijective (D.conjugatedHomomorphismToMatrix QY e he) ∧
-      (∀ (F : Mat (PowerSet D.M)) (a : QY.Cl),
-        D.conjugatedHomomorphismToMatrix QY e he a = F → a = D.conjugatedHomomorphismFromMatrix QY e he F) :=
-  D.conjugatedHomomorphisms_mutually_inverse_of_family QY _ (D.orthonormalBasis_spec QY hdim hQ)
 
 end
 
