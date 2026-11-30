@@ -62,6 +62,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimTensorCommutationFromAllSites
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMinusOneTimesMinusOneIsOneInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
@@ -320,8 +321,8 @@ theorem pauliX_eq : pauliX = (-Complex.I) • (pauliY * pauliZ) := by
                                                         -- `scalar_multiple_by_one`（`A → σ^x`）を右辺から左辺へ
     _ = ((-Complex.I) * Complex.I) • pauliX := by rw [complex_neg_I_mul_I]
                                                         -- `negative_i_times_i_is_one_in_cc` を右辺から左辺へ
-    _ = (-Complex.I) • (Complex.I • pauliX) := (smul_smul _ _ _).symm
-                                                        -- `scalar_multiple_is_associative`（`a → -i`, `b → i`, `A → σ^x`）を右辺から左辺へ。具体版が無いので mathlib の `smul_smul`
+    _ = (-Complex.I) • (Complex.I • pauliX) := (scalar_multiple_is_associative _ _ _).symm
+                                                        -- `scalar_multiple_is_associative`（`a → -i`, `b → i`, `A → σ^x`）を右辺から左辺へ
     _ = (-Complex.I) • (pauliY * pauliZ) := by rw [pauliY_mul_pauliZ]
                                                         -- 第 2 式を右辺から左辺へ
 

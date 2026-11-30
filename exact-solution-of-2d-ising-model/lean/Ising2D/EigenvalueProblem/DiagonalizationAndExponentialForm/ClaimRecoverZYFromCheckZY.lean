@@ -34,9 +34,10 @@
   `antiperiodic_exp_sum` の Lean の形 `∑ exp(i n_ℂ θ~_ℂ)` に直す段（`exp_I_mul_int_mul_real`）は人手の行ではなく読みである。
 * 指数法則 `scalar_exp_product` の行は、`def_scalar_exp` の具体版が Lean に無いので mathlib の `Complex.exp_add` で表す
   （`ClaimConjugateIndex.lean`・`ClaimAnticommutatorCheckZY.lean` と同じ扱い）。
-  `finite_sum_of_scalar_multiples`・`scalar_multiple_is_associative`・`finite_double_sum_of_matrices_interchange`・
-  `finite_sum_of_scalar_multiples_of_one_matrix`・`finite_sum_of_matrices_with_single_nonzero_term` の行も具体版が無く、
-  mathlib の `Finset.smul_sum`・`smul_smul`・`Finset.sum_comm`・`Finset.sum_smul`・`Finset.sum_eq_single_of_mem` で表す。
+  `finite_sum_of_scalar_multiples`・`finite_sum_of_scalar_multiples_of_one_matrix` の行は `TensorPow M` に当てられる具体版が無く、
+  mathlib の `Finset.smul_sum`・`Finset.sum_smul` で表す。`finite_sum_of_matrices_with_single_nonzero_term` の行は
+  mathlib の `Finset.sum_eq_single_of_mem` で表し、具体版を当てていない。`scalar_multiple_is_associative`・
+  `finite_double_sum_of_matrices_interchange` の行は具体版 `scalar_multiple_is_associative_tensorPow`・`finite_double_sum_of_matrices_interchange` を当てる。
 * 準備 2 の 2 本の鎖が実際に使うのは、実数の鎖では環の等式（`-(yx) = (-y)x`、分配律、差は加法の逆元の和。可換性は使わない）と
   `ℤ` からの環準同型が差を保つこと（`x` は任意の実数でよく、ℝ の順序・完備性は使わない）、複素数の鎖では `(-i)z = -(iz)` と
   `i(-θ)_ℂ = -(iθ_ℂ)`（既存の主張の具体版 2 本。後者の中で ℂ の積の交換律を 1 回と、包含が積を保つこと
@@ -48,6 +49,8 @@
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimConjugateIndex
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimAnticommutatorCheckZY
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimZYGenerateAlgebra
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteDoubleSumOfMatricesInterchange
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimCosSinAndITimesAtNegatedReal
@@ -146,11 +149,11 @@ theorem inverse_dft_check (hM : M ≠ 0) (x : Fin M → TensorPow M) (m : Fin M)
       -- (∵ scalar_multiple_is_associative を N^2 個の項へ同時適用)
     _ = ∑ μ : Fin M, ∑ j : Fin M, (checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ)
           * checkPhase M (finIndexToZZ M j) (finIndexToZZ M μ)) • x j := by
-        simp_rw [smul_smul]
+        simp_rw [scalar_multiple_is_associative_tensorPow]
       -- (∵ finite_double_sum_of_matrices_interchange (r = s = N))
     _ = ∑ j : Fin M, ∑ μ : Fin M, (checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ)
           * checkPhase M (finIndexToZZ M j) (finIndexToZZ M μ)) • x j :=
-        Finset.sum_comm
+        finite_double_sum_of_matrices_interchange _
       -- (∵ finite_sum_of_scalar_multiples_of_one_matrix を各 k へ同時適用)
     _ = ∑ j : Fin M, (∑ μ : Fin M, checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ)
           * checkPhase M (finIndexToZZ M j) (finIndexToZZ M μ)) • x j := by
@@ -214,13 +217,15 @@ theorem recover_checkY (hM : M ≠ 0) (m : Fin M) :
 theorem Z_eq_inverse_dft_check (hM : M ≠ 0) (m : Fin M) :
     Z m = ((M : ℂ))⁻¹ • ∑ μ : Fin M,
       checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ) • checkZ M (finIndexToZZ M μ) := by
-  rw [recover_checkZ hM, smul_smul, inv_mul_cancel₀ (Nat.cast_ne_zero.2 hM), one_smul]
+  rw [recover_checkZ hM, scalar_multiple_is_associative_tensorPow, inv_mul_cancel₀ (Nat.cast_ne_zero.2 hM), one_smul]
+                                    -- `scalar_multiple_is_associative`、`c` は逆元、`scalar_multiple_by_one`
 
 /-- **原文第 2 式**: `Y_j = (1/M) ∑_{μ=1}^{M} check(Y)_μ e^{ij θ~_μ}`。 -/
 theorem Y_eq_inverse_dft_check (hM : M ≠ 0) (m : Fin M) :
     Y m = ((M : ℂ))⁻¹ • ∑ μ : Fin M,
       checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ) • checkY M (finIndexToZZ M μ) := by
-  rw [recover_checkY hM, smul_smul, inv_mul_cancel₀ (Nat.cast_ne_zero.2 hM), one_smul]
+  rw [recover_checkY hM, scalar_multiple_is_associative_tensorPow, inv_mul_cancel₀ (Nat.cast_ne_zero.2 hM), one_smul]
+                                    -- `scalar_multiple_is_associative`、`c` は逆元、`scalar_multiple_by_one`
 
 /-! ## 生成性 -/
 

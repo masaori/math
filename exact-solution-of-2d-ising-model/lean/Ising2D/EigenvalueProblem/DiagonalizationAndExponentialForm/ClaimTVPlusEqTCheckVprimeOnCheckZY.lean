@@ -21,6 +21,7 @@
 
 申し送り: 人手の準備 2 は行列の組の積の結合律を使わず、成分の和の入れ替えの鎖で `X_l = q_{1l}Ψ_1 + q_{2l}Ψ_2` を示す。
 Lean の `checkZY_row_eq_rowMul_checkPmat_inv` は旧い Step 1（`rowMul_one`・`rowMul_rowMul`）のままで、1 対 1 の対応の見直しが要る。
+本文の準備 2 が引く `scalar_multiple_is_associative`・`finite_double_sum_of_matrices_interchange` は、Lean では `rowMul_rowMul` の中で使われるだけで、本文の行とは対応しない。
 本体は人手が一本の鎖（`T_{(V^{(+)})}(X_l)` から `T_{(V̌')}(X_l)` まで）で書き、Lean は Step 2 と Step 3 の `calc` に分けている。
 
 人手の proof 冒頭の段落（`V_plus_factors_invertible`・`T_V_plus_is_conjugation`・`def_check_Vprime` (2)・`mat_conj` から

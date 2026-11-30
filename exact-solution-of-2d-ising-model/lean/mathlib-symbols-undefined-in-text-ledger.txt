@@ -4148,8 +4148,6 @@ Ising2D.rowMulCol_rowMul_assoc	Prod.mk
 Ising2D.rowMul_one	AddCommMonoid
 Ising2D.rowMul_one	Module@Complex,?@Complex.instSemiring,?
 Ising2D.rowMul_one	Prod
-Ising2D.rowMul_rowMul	AddCommMonoid
-Ising2D.rowMul_rowMul	Module@Complex,?@Complex.instSemiring,?
 Ising2D.rowMul_rowMul	Prod
 Ising2D.row_configuration_numbering_bijective	HPow.hPow@Int,Nat,Int@NPow.toPow
 Ising2D.row_configuration_numbering_bijective	OfNat.ofNat@Int,2@instOfNat

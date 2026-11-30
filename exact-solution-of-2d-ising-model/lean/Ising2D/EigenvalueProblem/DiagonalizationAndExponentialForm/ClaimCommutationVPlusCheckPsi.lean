@@ -13,7 +13,7 @@
 
 | 人手の箇所 | Lean |
 | --- | --- |
-| 準備 1（組と `2×2` 行列の積の成分 `pr_l((X_1, X_2)G) = g_{1l}X_1 + g_{2l}X_2`） | `rowMul` の定義（`rfl`） |
+| 準備 1（組と `2×2` 行列の積の成分 `pr_l((X_1, X_2)G) = g_{1l}X_1 + g_{2l}X_2`） | `rowMul_rowMul` の証明の中の `rowPr_rowMul`（`pr_l` は `rowPr`） |
 | 準備 2（結合律 `((X_1, X_2)G)H = (X_1, X_2)(GH)`） | `rowMul_rowMul` |
 | 準備 3（`T` を組へ当てる `(T(pr_1((X_1, X_2)G)), T(pr_2(…))) = (T(X_1), T(X_2))G`） | `rowApply_rowMul` |
 | `def_check_fermi` の `(ψ̌_μ^†, ψ̌_μ) = (Ž_μ, Y̌_μ) P̌_μ` | `checkPsiDag_eq_checkPmat_col`・`checkPsi_eq_checkPmat_col`・`checkPsi_row_eq_rowMul_checkPmat` |
@@ -39,6 +39,9 @@
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimAnticommutatorCheckPsi
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenATildeDiag
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTgAndTV
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteDoubleSumOfMatricesInterchange
 
 namespace Ising2D
 
@@ -51,15 +54,6 @@ variable {M : ℕ}
 section RowVector
 
 variable {A : Type*} [AddCommMonoid A] [Module ℂ A]
-
-/-- **人手 proof の準備 2（結合律）**: `((A_0, B_0) G) H = (A_0, B_0)(G H)`。
-
-第 `l` 列は左辺が `Σ_k h_{kl}(g_{1k}A_0 + g_{2k}B_0)`、右辺が `(Σ_k g_{1k}h_{kl})A_0 + (Σ_k g_{2k}h_{kl})B_0` で、
-`ℂ` 上のスカラー倍の分配律で一致する。 -/
-theorem rowMul_rowMul (p : A × A) (G H : Matrix (Fin 2) (Fin 2) ℂ) :
-    rowMul (rowMul p G) H = rowMul p (G * H) := by
-  simp only [rowMul, Matrix.mul_apply, Fin.sum_univ_two, Prod.mk.injEq]
-  constructor <;> module
 
 /-- 行ベクトルと単位行列の積: `(A_0, B_0) I = (A_0, B_0)`（行ベクトルと `2×2` 行列の積の定義）。
 `T_V_plus_eq_T_check_Vprime_on_check_Z_Y` の Step 1 が使う。 -/
@@ -77,6 +71,43 @@ theorem rowApply_rowMul (T : A →ₗ[ℂ] A) (p : A × A) (G : Matrix (Fin 2) (
     _ = rowMul (rowApply T p) G := rfl                                  -- 行ベクトルと `2×2` 行列の積の定義
 
 end RowVector
+
+/-! ## 人手 proof の準備 1・準備 2（`R = Mat(2,ℂ)^{⊗M}` の元の組） -/
+
+/-- **人手 proof の準備 2（結合律）**: `((X_1, X_2)G)H = (X_1, X_2)(GH)`。人手の第 `l` 成分の鎖と 1 段ずつ対応する。
+`finite_sum_of_scalar_multiples`・`finite_sum_of_scalar_multiples_of_one_matrix` の行は `TensorPow M` に当てられる具体版が無く、
+mathlib の `Finset.smul_sum`・`Finset.sum_smul` で表す。積の可換律（`complex_numbers_form_a_field`）は `mul_comm`。 -/
+theorem rowMul_rowMul (p : TensorPow M × TensorPow M) (G H : Matrix (Fin 2) (Fin 2) ℂ) :
+    rowMul (rowMul p G) H = rowMul p (G * H) := by
+  -- 人手の組の第 `l` 成分 `pr_l`（人手の `l = 1, 2` は Lean の `l : Fin 2` の `0, 1`）
+  let rowPr : TensorPow M × TensorPow M → Fin 2 → TensorPow M := fun q => ![q.1, q.2]
+  -- 準備 1: `pr_l((X_1, X_2)G) = Σ_{i=1}^{2} g_{il}X_i`（組と `2×2` 行列の積の定め方と、2 項の和の定義）
+  have rowPr_rowMul : ∀ (q : TensorPow M × TensorPow M) (G' : Matrix (Fin 2) (Fin 2) ℂ) (l : Fin 2),
+      rowPr (rowMul q G') l = ∑ i, G' i l • rowPr q i := by
+    intro q G' l
+    fin_cases l <;> simp [rowPr, rowMul, Fin.sum_univ_two]
+  have hcol : ∀ l : Fin 2, rowPr (rowMul (rowMul p G) H) l = rowPr (rowMul p (G * H)) l := fun l =>
+    calc rowPr (rowMul (rowMul p G) H) l
+        = ∑ k, H k l • rowPr (rowMul p G) k := rowPr_rowMul _ _ _          -- 準備 1
+      _ = ∑ k, H k l • ∑ i, G i k • rowPr p i := by simp_rw [rowPr_rowMul] -- 準備 1 を `k = 1, 2` の 2 か所へ
+      _ = ∑ k, ∑ i, H k l • (G i k • rowPr p i) := by
+          simp_rw [Finset.smul_sum]                -- `finite_sum_of_scalar_multiples` を右辺から左辺へ、2 か所
+      _ = ∑ k, ∑ i, (H k l * G i k) • rowPr p i := by
+          simp_rw [scalar_multiple_is_associative_tensorPow]  -- `scalar_multiple_is_associative` を 4 か所へ
+      _ = ∑ i, ∑ k, (H k l * G i k) • rowPr p i :=
+          finite_double_sum_of_matrices_interchange _  -- `finite_double_sum_of_matrices_interchange`
+      _ = ∑ i, (∑ k, H k l * G i k) • rowPr p i := by
+          simp_rw [Finset.sum_smul]                -- `finite_sum_of_scalar_multiples_of_one_matrix` を 2 か所へ
+      _ = ∑ i, (∑ k, G i k * H k l) • rowPr p i := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          congr 1
+          exact Finset.sum_congr rfl fun k _ => mul_comm _ _  -- 積の可換律を 4 か所へ（`complex_numbers_form_a_field`）
+      _ = ∑ i, (G * H) i l • rowPr p i := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [matrix_mul_apply_sum]                -- `mat_mult` を 2 か所へ
+      _ = rowPr (rowMul p (G * H)) l := (rowPr_rowMul _ _ _).symm  -- 準備 1 を右辺から左辺へ
+  exact Prod.ext (by simpa [rowPr] using hcol 0) (by simpa [rowPr] using hcol 1)
+
 
 /-! ## `def_check_fermi` の行ベクトル記法 `(ψ̌_μ^†, ψ̌_μ) = (Ž_μ, Y̌_μ) P̌_μ` -/
 
