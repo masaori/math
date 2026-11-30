@@ -1,19 +1,13 @@
 /-
 具体版が必要十分版の特殊化として得られることの明示（`lean/README.md` の要件 4）。
 
-必要十分版 `NecSuf.AlgebraicEigenvalue.sign_comp` に
+必要十分版の符号の定義に
   α  := 行配位の集合 RowConfig L
   lt := 辞書式順序 rowConfigLess L
-  三分律 := rowConfigLess_trichotomy（主張「行配位の辞書式順序は線形順序である」の前半）
-を代入すると、具体版 `AlgebraicEigenvalue.permSign_comp` が出る。
-転倒数・符号の定義はどちらも同じ形なので、代入したあとに残るのは記法の一致だけである。
-
-このことは、具体版の証明が次を使っていないという主張の裏取りになっている。
-行配位であること・格子の形・スピンの値が `{+1,-1}` であること・順序が辞書式であること。
-**とくに、必要十分版は三分律しか仮定していない。** 具体版が引く
-`claim_row_config_order_linear` は三分律と推移律の両方を述べているが、
-符号の乗法性が使っているのは三分律だけである（推移律を仮定に足さずに通ることが、
-使っていないことの検査になっている）。
+を代入すると、行配位の上の転倒数・符号の定義が出る。恒等置換の符号は、さらに
+三分律 := rowConfigLess_trichotomy（主張「行配位の辞書式順序は線形順序である」の前半）
+を代入して必要十分版 `sign_one` から出る。符号の乗法性の導出は、本文の主張が一般の
+有限線型順序集合で述べられているので `PermutationSignFiniteOrderedSetFromNecSuf.lean` に置く。
 
 住処: ℤ のみ。ℝ / ℂ は現れない。
 -/
@@ -41,13 +35,7 @@ theorem permSign_eq_necSuf (φ : Equiv.Perm (RowConfig L)) :
 
 variable {L}
 
-/-- 具体版の乗法性を、必要十分版から導いたもの。 -/
-theorem permSign_comp_from_necSuf (φ ψ : Equiv.Perm (RowConfig L)) :
-    permSign L (φ * ψ) = permSign L φ * permSign L ψ := by
-  rw [permSign_eq_necSuf, permSign_eq_necSuf, permSign_eq_necSuf]
-  exact NecSuf.AlgebraicEigenvalue.sign_comp (rowConfigLess L) (rowConfigLess_trichotomous L) φ ψ
-
-/-- 恒等置換の符号も同じく必要十分版から出る。 -/
+/-- 恒等置換の符号は必要十分版から出る。 -/
 theorem permSign_id_from_necSuf :
     permSign L (1 : Equiv.Perm (RowConfig L)) = 1 := by
   rw [permSign_eq_necSuf]

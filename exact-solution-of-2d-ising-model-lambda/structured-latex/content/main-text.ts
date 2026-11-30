@@ -4840,8 +4840,6 @@ h_N\cdot h_N
                         labels: ["claim_permutation_sign_mul"],
                         habitat: "Z",
                         lean: [
-                          "Ising2DLambda.AlgebraicEigenvalue.permSign_comp",
-                          "Ising2DLambda.AlgebraicEigenvalue.permSign_comp_from_necSuf",
                           "Ising2DLambda.AlgebraicEigenvalue.IndependentFiniteOrderedSign.finiteOrderedPairMap",
                           "Ising2DLambda.AlgebraicEigenvalue.IndependentFiniteOrderedSign.finiteOrderedInversionCount_eq_card_pairMap",
                           "Ising2DLambda.AlgebraicEigenvalue.IndependentFiniteOrderedSign.finiteOrdered_parity_at_pair",
