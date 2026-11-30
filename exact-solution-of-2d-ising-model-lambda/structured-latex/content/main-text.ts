@@ -66895,11 +66895,11 @@ C_{L,\mathrm{v}}:=\{n_{\mathrm{v}}(\operatorname{red}(-1),j)\mid j\in\mathbb{Z}/
 a'&=\varepsilon_{L,\mathrm{h}}(A)
 &&\bigl(\because\ \blkref{def_torus_homology_sector},\ A\in\mathcal{E}^{a',b'}_L\bigr)\\
 &=a
-&&\bigl(\because\ \blkref{def_torus_homology_sector},\ A\in\mathcal{E}^{a,b}_L\bigr),\\
+&&\bigl(\because\ \blkref{def_torus_homology_sector},\ A\in\mathcal{E}^{a,b}_L\bigr)\\
 b'&=\varepsilon_{L,\mathrm{v}}(A)
 &&\bigl(\because\ \blkref{def_torus_homology_sector},\ A\in\mathcal{E}^{a',b'}_L\bigr)\\
 &=b
-&&\bigl(\because\ \blkref{def_torus_homology_sector},\ A\in\mathcal{E}^{a,b}_L\bigr).
+&&\bigl(\because\ \blkref{def_torus_homology_sector},\ A\in\mathcal{E}^{a,b}_L\bigr)
 \end{aligned}`),
                         displayMath(String.raw`(a',b')=(a,b)\quad\bigl(\because\ \text{順序対の二成分がそれぞれ等しい}\bigr)`),
                         paragraph(["したがって四つのセクターは偶部分グラフ全体を重なりなく覆う。全過程は有限集合と自然数の偶奇だけで閉じる。"]),
