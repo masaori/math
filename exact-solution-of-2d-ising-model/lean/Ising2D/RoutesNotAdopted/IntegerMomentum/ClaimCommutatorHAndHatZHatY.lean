@@ -7,8 +7,11 @@
 * もと `TV1_hatZ_hatY_001_claim_commutator_H_Z_Y`（ラベル `commutator_of_H_and_Z_Y`）
 
 **必要十分版**は `Ising2D/NecSuf/CommutatorClifford.lean`（名前空間 `Ising2D.NecSuf`、
-同じラベル `<commutator_of_H_and_Z_Y>`）。本ファイルの 6 本はすべて必要十分版
-`Ising2D.NecSuf.CliffordTriple.lie_sum_*` の系として導く。
+同じラベル `<commutator_of_H_and_Z_Y>`）。本ファイルの 6 本は、参照用ノートの人手の鎖
+（交換子の定義 → 有限和と積の分配 → `hat(Z)` と `hat(Y)` の反交換で並べ替え → 反交換子の値の代入）を
+`Mat(2^M, ℂ)`（`TensorPow M`）の具体版の法則でたどる。必要十分版
+`Ising2D.NecSuf.CliffordTriple.lie_sum_*` の系として得られることは導出
+`ClaimCommutatorHAndHatZHatYFromNecSuf.lean` だけが述べ、本ファイルはそれも必要十分版も import しない。
 
 ## 原文の主張（`μ ∈ ℳ`、`θ_μ := 2πμ/M`）
 
@@ -61,7 +64,17 @@ Lean では「`M` を法として合同なら `hat(Z)`, `hat(Y)`, 位相因子�
 -/
 import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimH1H2ViaHatZHatY
 import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimAnticommutatorHatZHatY
-import Ising2D.NecSuf.CommutatorClifford
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixEqualsNegationIfSumIsZero
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationDistributesOverTensorPowSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixDifference
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleOfNegatedMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
 
 namespace Ising2D
 
@@ -246,45 +259,133 @@ theorem sum_expPhase_neg_smul_hatY (hM : M ≠ 0) :
   · intro k _ hk
     rw [if_neg hk, mul_zero, zero_smul]
 
-/-! ## 必要十分版への橋渡し: `hat(Z)^{(±)}, hat(Y)` は Clifford 型の 3 族をなす -/
+/-! ## 人手の鎖の共通部分（`Mat(2^M, ℂ)` の具体版の法則による）
 
-/-- `hat(Z)^{(η)}`, `hat(Z)^{(-η)}`, `hat(Y)` を必要十分版
-`Ising2D.NecSuf.CliffordTriple` の 3 族として与える
-（反交換関係は `<anticommutator_of_hat_Z_and_hat_Y>` の 4 式）。 -/
-noncomputable def hatCliffordTriple (M : ℕ) (hM : M ≠ 0) (η : ℂ) (hη : η * η = 1) :
-    NecSuf.CliffordTriple ℂ (TensorPow M) ℤ where
-  z := fun μ => hatZ M η μ
-  z' := fun μ => hatZ M (-η) μ
-  y := fun μ => hatY M μ
-  Dz := fun μ ν => 2 * (M : ℂ) * deltaMod M (μ + ν) 0
-  Dz' := fun μ ν => 2 * (M : ℂ) * deltaMod M (μ + ν) 0 - 4 * expPhase M (μ + ν)
-  Dy := fun μ ν => 2 * (M : ℂ) * deltaMod M (μ + ν) 0
-  acomm_z_z := fun a b => acomm_hatZ_hatZ_same hM hη a b
-  acomm_z_z' := fun a b => acomm_hatZ_hatZ_opp hM hη a b
-  acomm_z_y := fun a b => acomm_hatZ_hatY η a b
-  acomm_z'_y := fun a b => acomm_hatZ_hatY (-η) a b
-  acomm_y_y := fun a b => acomm_hatY_hatY hM a b
+ノートの証明 (1)・(2)・(3)・(4.1)・(4.2)・(5)（主張の (1)・(2)・(3)・(4)・(5)・(6) の順）は、どれも同じ形の 3 段からなる。
 
-@[simp] theorem hatCliffordTriple_z (hM : M ≠ 0) (η : ℂ) (hη : η * η = 1) :
-    (hatCliffordTriple M hM η hη).z = fun μ => hatZ M η μ := rfl
+* 交換子の定義と有限和・スカラー倍の分配で、`[ (1/M) ∑ⱼ γⱼ (aⱼ bⱼ), w ]` を `(1/M) ∑ⱼ γⱼ [aⱼ bⱼ, w]` にする
+  （`lie_smul_left_tensorPow`・`lie_sum_smul_left_tensorPow`）。
+* 積の 2 つの因子のうち一方が `w` と反可換なので、`[aⱼ bⱼ, w]` を残りの因子と `w` の反交換子で書く
+  （`lie_mul_of_acomm_left_eq_zero_tensorPow`・`lie_mul_of_acomm_right_eq_zero_tensorPow`）。
+* 反交換子の値（`<anticommutator_of_hat_Z_and_hat_Y>`、スカラー倍の単位行列）を代入し、単位行列との積を整理する
+  （`lie_sum_mul_of_acomm_left_eq_zero_tensorPow`・`lie_sum_mul_of_acomm_right_eq_zero_tensorPow`）。 -/
 
-@[simp] theorem hatCliffordTriple_z' (hM : M ≠ 0) (η : ℂ) (hη : η * η = 1) :
-    (hatCliffordTriple M hM η hη).z' = fun μ => hatZ M (-η) μ := rfl
+/-- 交換子はスカラー倍を外へ出す: `[c X, W] = c [X, W]`（`c ∈ ℂ`、`X, W ∈ Mat(2^M, ℂ)`）。 -/
+theorem lie_smul_left_tensorPow (c : ℂ) (X W : TensorPow M) : ⁅c • X, W⁆ = c • ⁅X, W⁆ :=
+  calc ⁅c • X, W⁆
+      = (c • X) * W - W * (c • X) := Ring.lie_def _ _              -- 交換子の定義
+    _ = c • (X * W) - c • (W * X) := by
+          rw [smul_mul_matrix_tensorPow, mul_smul_matrix_tensorPow]
+                                                                      -- スカラー倍は積の左右の因子から外へ出る
+    _ = c • (X * W - W * X) := (smul_sub_tensorPow c _ _).symm       -- スカラー倍の差への分配（右辺から左辺へ）
+    _ = c • ⁅X, W⁆ := by rw [Ring.lie_def]                          -- 交換子の定義
 
-@[simp] theorem hatCliffordTriple_y (hM : M ≠ 0) (η : ℂ) (hη : η * η = 1) :
-    (hatCliffordTriple M hM η hη).y = fun μ => hatY M μ := rfl
+/-- 交換子は第 1 引数の有限線型結合を外へ出す: `[∑ⱼ γⱼ Xⱼ, W] = ∑ⱼ γⱼ [Xⱼ, W]`（`j ∈ {1,…,M}`）。
+ノートの「有限和と行列の積の分配律」「有限和どうしの差は項ごとの差の和」「分配律」の 3 行に当たる。 -/
+theorem lie_sum_smul_left_tensorPow (γ : Fin M → ℂ) (X : Fin M → TensorPow M) (W : TensorPow M) :
+    ⁅∑ j, γ j • X j, W⁆ = ∑ j, γ j • ⁅X j, W⁆ :=
+  calc ⁅∑ j, γ j • X j, W⁆
+      = (∑ j, γ j • X j) * W - W * (∑ j, γ j • X j) := Ring.lie_def _ _
+                                                                      -- 交換子の定義
+    _ = (∑ j, (γ j • X j) * W) - ∑ j, W * (γ j • X j) := by
+          rw [Finset.sum_mul, Finset.mul_sum]                        -- 有限和と行列の積の分配律
+    _ = (∑ j, γ j • (X j * W)) - ∑ j, γ j • (W * X j) := by
+          simp only [smul_mul_matrix_tensorPow, mul_smul_matrix_tensorPow]
+                                                                      -- スカラー倍は積の左右の因子から外へ出る（各項）
+    _ = ∑ j, (γ j • (X j * W) - γ j • (W * X j)) := (Finset.sum_sub_distrib _ _).symm
+                                                                      -- 有限和どうしの差は項ごとの差の和
+    _ = ∑ j, γ j • (X j * W - W * X j) := by
+          simp only [← smul_sub_tensorPow]                           -- 分配律（各項）
+    _ = ∑ j, γ j • ⁅X j, W⁆ := by simp only [Ring.lie_def]           -- 交換子の定義（各項）
 
-@[simp] theorem hatCliffordTriple_Dz (hM : M ≠ 0) (η : ℂ) (hη : η * η = 1) :
-    (hatCliffordTriple M hM η hη).Dz
-      = fun μ ν => 2 * (M : ℂ) * deltaMod M (μ + ν) 0 := rfl
+/-- 左の因子が `W` と反可換なら `[A B, W] = A [B, W]₊`。ノートの証明 (1)・(2)・(5) の各項の鎖
+（`W A = -A W` で `- W A B` を `+ A W B` に替え、`A` をくくり出す）に当たる。 -/
+theorem lie_mul_of_acomm_left_eq_zero_tensorPow (A B W : TensorPow M) (h : acomm W A = 0) :
+    ⁅A * B, W⁆ = A * acomm B W := by
+  have hWA : W * A = -(A * W) := eq_neg_of_add_eq_zero_tensorPow _ _ h
+                                                                      -- `[W, A]₊ = 0` を移項
+  calc ⁅A * B, W⁆
+      = A * B * W - W * (A * B) := Ring.lie_def _ _                 -- 交換子の定義
+    _ = A * B * W - W * A * B := by rw [mat_mult_associative_tensorPow W A B]
+                                                                      -- 行列の積の結合律
+    _ = A * B * W - (-(A * W)) * B := by rw [hWA]                     -- `W A = -A W`
+    _ = A * B * W - (-(A * W * B)) := by rw [neg_mul_matrix_tensorPow]
+                                                                      -- 符号反転は左の因子から外へ出る
+    _ = A * B * W + (-(-(A * W * B))) := sub_eq_add_neg_tensorPow _ _
+                                                                      -- 行列の差は符号反転との和
+    _ = A * B * W + A * W * B := by rw [neg_neg_tensorPow]            -- 二重の符号反転
+    _ = A * (B * W) + A * (W * B) := by
+          rw [mat_mult_associative_tensorPow A B W, mat_mult_associative_tensorPow A W B]
+                                                                      -- 行列の積の結合律（2 か所）
+    _ = A * (B * W + W * B) := (mul_add_matrix_tensorPow _ _ _).symm  -- 分配律（右辺から左辺へ）
+    _ = A * acomm B W := rfl                                          -- 反交換子の定義
 
-@[simp] theorem hatCliffordTriple_Dz' (hM : M ≠ 0) (η : ℂ) (hη : η * η = 1) :
-    (hatCliffordTriple M hM η hη).Dz'
-      = fun μ ν => 2 * (M : ℂ) * deltaMod M (μ + ν) 0 - 4 * expPhase M (μ + ν) := rfl
+/-- 右の因子が `W` と反可換なら `[A B, W] = -([A, W]₊ B)`。ノートの証明 (3)・(4.1)・(4.2) の各項の鎖
+（`B W = -W B` で `A B W` を `-A W B` に替え、`B` をくくり出す）に当たる。 -/
+theorem lie_mul_of_acomm_right_eq_zero_tensorPow (A B W : TensorPow M) (h : acomm B W = 0) :
+    ⁅A * B, W⁆ = -(acomm A W * B) := by
+  have hBW : B * W = -(W * B) := eq_neg_of_add_eq_zero_tensorPow _ _ h
+                                                                      -- `[B, W]₊ = 0` を移項
+  calc ⁅A * B, W⁆
+      = A * B * W - W * (A * B) := Ring.lie_def _ _                 -- 交換子の定義
+    _ = A * (B * W) - W * A * B := by
+          rw [mat_mult_associative_tensorPow A B W, mat_mult_associative_tensorPow W A B]
+                                                                      -- 行列の積の結合律（2 か所）
+    _ = A * (-(W * B)) - W * A * B := by rw [hBW]                     -- `B W = -W B`
+    _ = -(A * (W * B)) - W * A * B := by rw [mul_neg_matrix_tensorPow]
+                                                                      -- 符号反転は右の因子から外へ出る
+    _ = -(A * W * B) - W * A * B := by rw [mat_mult_associative_tensorPow A W B]
+                                                                      -- 行列の積の結合律（右辺から左辺へ）
+    _ = -(A * W * B) + (-(W * A * B)) := sub_eq_add_neg_tensorPow _ _
+                                                                      -- 行列の差は符号反転との和
+    _ = -(A * W * B + W * A * B) := (neg_add_tensorPow _ _).symm      -- 符号反転の和への分配（右辺から左辺へ）
+    _ = -((A * W + W * A) * B) := by rw [add_mul_matrix_tensorPow]    -- 分配律（右辺から左辺へ）
+    _ = -(acomm A W * B) := rfl                                       -- 反交換子の定義
 
-@[simp] theorem hatCliffordTriple_Dy (hM : M ≠ 0) (η : ℂ) (hη : η * η = 1) :
-    (hatCliffordTriple M hM η hη).Dy
-      = fun μ ν => 2 * (M : ℂ) * deltaMod M (μ + ν) 0 := rfl
+/-- 左の因子が `W` と反可換で、右の因子と `W` の反交換子がスカラー倍の単位行列 `Dⱼ I` なら
+`[∑ⱼ γⱼ (Aⱼ Bⱼ), W] = ∑ⱼ (γⱼ Dⱼ) Aⱼ`。ノートの証明 (1)・(2)・(5) の鎖のうち、交換子の展開から
+「単位行列との積とスカラーの整理」の行までに当たる。 -/
+theorem lie_sum_mul_of_acomm_left_eq_zero_tensorPow (γ : Fin M → ℂ) (A B : Fin M → TensorPow M)
+    (W : TensorPow M) (D : Fin M → ℂ) (hA : ∀ j, acomm W (A j) = 0)
+    (hB : ∀ j, acomm (B j) W = D j • (1 : TensorPow M)) :
+    ⁅∑ j, γ j • (A j * B j), W⁆ = ∑ j, (γ j * D j) • A j :=
+  calc ⁅∑ j, γ j • (A j * B j), W⁆
+      = ∑ j, γ j • ⁅A j * B j, W⁆ := lie_sum_smul_left_tensorPow _ _ _
+                                                                      -- 交換子の展開（上の補題）
+    _ = ∑ j, γ j • (A j * acomm (B j) W) := by
+          simp only [lie_mul_of_acomm_left_eq_zero_tensorPow _ _ _ (hA _)]
+                                                                      -- 左の因子の反可換性（各項）
+    _ = ∑ j, γ j • (A j * (D j • (1 : TensorPow M))) := by simp only [hB]
+                                                                      -- 反交換子の値（各項）
+    _ = ∑ j, γ j • (D j • (A j * (1 : TensorPow M))) := by simp only [mul_smul_matrix_tensorPow]
+                                                                      -- スカラー倍は右の因子から外へ出る
+    _ = ∑ j, γ j • (D j • A j) := by simp only [mul_identity_matrix_tensorPow]
+                                                                      -- 単位行列は右からの積の単位元
+    _ = ∑ j, (γ j * D j) • A j := by simp only [smul_smul]           -- スカラー倍の結合律
+
+/-- 右の因子が `W` と反可換で、左の因子と `W` の反交換子がスカラー倍の単位行列 `Dⱼ I` なら
+`[∑ⱼ γⱼ (Aⱼ Bⱼ), W] = -∑ⱼ (γⱼ Dⱼ) Bⱼ`。ノートの証明 (3)・(4.1)・(4.2) の鎖のうち、交換子の展開から
+「単位行列との積とスカラーの整理」の行までに当たる。 -/
+theorem lie_sum_mul_of_acomm_right_eq_zero_tensorPow (γ : Fin M → ℂ) (A B : Fin M → TensorPow M)
+    (W : TensorPow M) (D : Fin M → ℂ) (hA : ∀ j, acomm (A j) W = D j • (1 : TensorPow M))
+    (hB : ∀ j, acomm (B j) W = 0) :
+    ⁅∑ j, γ j • (A j * B j), W⁆ = -∑ j, (γ j * D j) • B j :=
+  calc ⁅∑ j, γ j • (A j * B j), W⁆
+      = ∑ j, γ j • ⁅A j * B j, W⁆ := lie_sum_smul_left_tensorPow _ _ _
+                                                                      -- 交換子の展開（上の補題）
+    _ = ∑ j, γ j • (-(acomm (A j) W * B j)) := by
+          simp only [lie_mul_of_acomm_right_eq_zero_tensorPow _ _ _ (hB _)]
+                                                                      -- 右の因子の反可換性（各項）
+    _ = ∑ j, γ j • (-((D j • (1 : TensorPow M)) * B j)) := by simp only [hA]
+                                                                      -- 反交換子の値（各項）
+    _ = ∑ j, γ j • (-(D j • ((1 : TensorPow M) * B j))) := by simp only [smul_mul_matrix_tensorPow]
+                                                                      -- スカラー倍は左の因子から外へ出る
+    _ = ∑ j, γ j • (-(D j • B j)) := by simp only [identity_matrix_mul_tensorPow]
+                                                                      -- 単位行列は左からの積の単位元
+    _ = ∑ j, (-(γ j • (D j • B j))) := by simp only [smul_neg_matrix_tensorPow]
+                                                                      -- 符号反転した行列のスカラー倍
+    _ = ∑ j, (-((γ j * D j) • B j)) := by simp only [smul_smul]       -- スカラー倍の結合律
+    _ = -∑ j, (γ j * D j) • B j := Finset.sum_neg_distrib _          -- 有限和の符号反転
 
 /-! ## 原文 (1)〜(6) -/
 
@@ -292,12 +393,14 @@ noncomputable def hatCliffordTriple (M : ℕ) (hM : M ≠ 0) (η : ℂ) (hη : �
 theorem lie_H1_hatZ_same (hM : M ≠ 0) {η : ℂ} (hη : η * η = 1) (μ : ℤ) :
     ⁅H1 M η, hatZ M η μ⁆ = (2 * expPhase M μ) • hatY M μ := by
   have hMC : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hM
-  have key := (hatCliffordTriple M hM η hη).lie_sum_yz_z
-      (fun j : Fin M => expPhase M (((j : ℕ) : ℤ) + 1))
-      (fun j : Fin M => ((j : ℕ) : ℤ) + 1)
-      (fun j : Fin M => -(((j : ℕ) : ℤ) + 1)) μ
-  simp only [hatCliffordTriple_z, hatCliffordTriple_y, hatCliffordTriple_Dz] at key
-  rw [H1_eq_hat_sum hM, NecSuf.lie_smul_left, key]
+  have key := lie_sum_mul_of_acomm_left_eq_zero_tensorPow (fun j : Fin M => expPhase M (((j : ℕ) : ℤ) + 1))
+      (fun j : Fin M => hatY M (((j : ℕ) : ℤ) + 1))
+      (fun j : Fin M => hatZ M η (-(((j : ℕ) : ℤ) + 1)))
+      (hatZ M η μ) (fun j => 2 * (M : ℂ) * deltaMod M (-(((j : ℕ) : ℤ) + 1) + μ) 0)
+      (fun j => acomm_hatZ_hatY η μ _) (fun j => acomm_hatZ_hatZ_same hM hη _ μ)
+                                              -- 交換子の展開・反可換性・反交換子の値（<anticommutator_of_hat_Z_and_hat_Y>）
+  beta_reduce at key
+  rw [H1_eq_hat_sum hM, lie_smul_left_tensorPow, key]
   have hterm : ∀ j : Fin M,
       (expPhase M (((j : ℕ) : ℤ) + 1) *
         (2 * (M : ℂ) * deltaMod M (-(((j : ℕ) : ℤ) + 1) + μ) 0)) • hatY M (((j : ℕ) : ℤ) + 1)
@@ -318,12 +421,14 @@ theorem lie_H1_hatZ_same (hM : M ≠ 0) {η : ℂ} (hη : η * η = 1) (μ : ℤ
 theorem lie_H1_hatY (hM : M ≠ 0) {η : ℂ} (hη : η * η = 1) (μ : ℤ) :
     ⁅H1 M η, hatY M μ⁆ = (-2 * expPhase M (-μ)) • hatZ M η μ := by
   have hMC : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hM
-  have key := (hatCliffordTriple M hM η hη).lie_sum_yz_y
-      (fun j : Fin M => expPhase M (((j : ℕ) : ℤ) + 1))
-      (fun j : Fin M => ((j : ℕ) : ℤ) + 1)
-      (fun j : Fin M => -(((j : ℕ) : ℤ) + 1)) μ
-  simp only [hatCliffordTriple_z, hatCliffordTriple_y, hatCliffordTriple_Dy] at key
-  rw [H1_eq_hat_sum hM, NecSuf.lie_smul_left, key]
+  have key := lie_sum_mul_of_acomm_right_eq_zero_tensorPow (fun j : Fin M => expPhase M (((j : ℕ) : ℤ) + 1))
+      (fun j : Fin M => hatY M (((j : ℕ) : ℤ) + 1))
+      (fun j : Fin M => hatZ M η (-(((j : ℕ) : ℤ) + 1)))
+      (hatY M μ) (fun j => 2 * (M : ℂ) * deltaMod M ((((j : ℕ) : ℤ) + 1) + μ) 0)
+      (fun j => acomm_hatY_hatY hM _ μ) (fun j => acomm_hatZ_hatY η _ μ)
+                                              -- 交換子の展開・反可換性・反交換子の値（<anticommutator_of_hat_Z_and_hat_Y>）
+  beta_reduce at key
+  rw [H1_eq_hat_sum hM, lie_smul_left_tensorPow, key]
   have hterm : ∀ j : Fin M,
       (expPhase M (((j : ℕ) : ℤ) + 1) *
         (2 * (M : ℂ) * deltaMod M ((((j : ℕ) : ℤ) + 1) + μ) 0)) •
@@ -349,13 +454,14 @@ theorem lie_H1_hatZ_opp (hM : M ≠ 0) {η : ℂ} (hη : η * η = 1) (μ : ℤ)
     ⁅H1 M η, hatZ M (-η) μ⁆
       = (2 * expPhase M μ) • hatY M μ - (4 * expPhase M μ) • Y (lastSite M hM) := by
   have hMC : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hM
-  have key := (hatCliffordTriple M hM η hη).lie_sum_yz_z'
-      (fun j : Fin M => expPhase M (((j : ℕ) : ℤ) + 1))
-      (fun j : Fin M => ((j : ℕ) : ℤ) + 1)
-      (fun j : Fin M => -(((j : ℕ) : ℤ) + 1)) μ
-  simp only [hatCliffordTriple_z, hatCliffordTriple_z', hatCliffordTriple_y,
-    hatCliffordTriple_Dz'] at key
-  rw [H1_eq_hat_sum hM, NecSuf.lie_smul_left, key]
+  have key := lie_sum_mul_of_acomm_left_eq_zero_tensorPow (fun j : Fin M => expPhase M (((j : ℕ) : ℤ) + 1))
+      (fun j : Fin M => hatY M (((j : ℕ) : ℤ) + 1))
+      (fun j : Fin M => hatZ M η (-(((j : ℕ) : ℤ) + 1)))
+      (hatZ M (-η) μ) (fun j => 2 * (M : ℂ) * deltaMod M (-(((j : ℕ) : ℤ) + 1) + μ) 0 - 4 * expPhase M (-(((j : ℕ) : ℤ) + 1) + μ))
+      (fun j => acomm_hatZ_hatY (-η) μ _) (fun j => acomm_hatZ_hatZ_opp hM hη _ μ)
+                                              -- 交換子の展開・反可換性・反交換子の値（<anticommutator_of_hat_Z_and_hat_Y>）
+  beta_reduce at key
+  rw [H1_eq_hat_sum hM, lie_smul_left_tensorPow, key]
   have hterm : ∀ j : Fin M,
       (expPhase M (((j : ℕ) : ℤ) + 1) *
         (2 * (M : ℂ) * deltaMod M (-(((j : ℕ) : ℤ) + 1) + μ) 0
@@ -388,12 +494,17 @@ theorem lie_H1_hatZ_opp (hM : M ≠ 0) {η : ℂ} (hη : η * η = 1) (μ : ℤ)
 theorem lie_H2_hatZMinus (hM : M ≠ 0) (μ : ℤ) :
     ⁅H2 M, hatZ M 1 μ⁆ = (-2 : ℂ) • hatY M μ := by
   have hMC : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hM
-  have key := (hatCliffordTriple M hM 1 (by norm_num)).lie_sum_zy_z
-      (fun _ : Fin M => (1 : ℂ))
-      (fun j : Fin M => ((j : ℕ) : ℤ) + 1)
-      (fun j : Fin M => -(((j : ℕ) : ℤ) + 1)) μ
-  simp only [hatCliffordTriple_z, hatCliffordTriple_y, hatCliffordTriple_Dz] at key
-  rw [H2_eq_hat_sum hM, NecSuf.lie_smul_left,
+  have key := lie_sum_mul_of_acomm_right_eq_zero_tensorPow (fun _ : Fin M => (1 : ℂ))
+      (fun j : Fin M => hatZ M 1 (-(((j : ℕ) : ℤ) + 1)))
+      (fun j : Fin M => hatY M (((j : ℕ) : ℤ) + 1))
+      (hatZ M 1 μ) (fun j => 2 * (M : ℂ) * deltaMod M (-(((j : ℕ) : ℤ) + 1) + μ) 0)
+      (fun j => by
+        rw [acomm_comm, acomm_hatZ_hatZ_same hM (by norm_num) μ _, add_comm μ])
+                                              -- 反交換子の引数の入れ替え（ノート (4)）と `[hat(Z)^{(-)}, hat(Z)^{(-)}]₊` の値と、δ の添字の和 `μ + (-j)` を `-j + μ` へ並べ直す ℤ の和の可換律
+      (fun j => acomm_hatY_hatZ 1 _ μ)
+                                              -- 交換子の展開・反可換性・反交換子の値（<anticommutator_of_hat_Z_and_hat_Y>）
+  beta_reduce at key
+  rw [H2_eq_hat_sum hM, lie_smul_left_tensorPow,
     Finset.sum_congr rfl fun j (_ : j ∈ Finset.univ) => (one_smul ℂ _).symm, key]
   have hterm : ∀ j : Fin M,
       ((1 : ℂ) * (2 * (M : ℂ) * deltaMod M (-(((j : ℕ) : ℤ) + 1) + μ) 0)) •
@@ -415,12 +526,14 @@ theorem lie_H2_hatZMinus (hM : M ≠ 0) (μ : ℤ) :
 theorem lie_H2_hatY (hM : M ≠ 0) (μ : ℤ) :
     ⁅H2 M, hatY M μ⁆ = (2 : ℂ) • hatZ M 1 μ := by
   have hMC : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hM
-  have key := (hatCliffordTriple M hM 1 (by norm_num)).lie_sum_zy_y
-      (fun _ : Fin M => (1 : ℂ))
-      (fun j : Fin M => ((j : ℕ) : ℤ) + 1)
-      (fun j : Fin M => -(((j : ℕ) : ℤ) + 1)) μ
-  simp only [hatCliffordTriple_z, hatCliffordTriple_y, hatCliffordTriple_Dy] at key
-  rw [H2_eq_hat_sum hM, NecSuf.lie_smul_left,
+  have key := lie_sum_mul_of_acomm_left_eq_zero_tensorPow (fun _ : Fin M => (1 : ℂ))
+      (fun j : Fin M => hatZ M 1 (-(((j : ℕ) : ℤ) + 1)))
+      (fun j : Fin M => hatY M (((j : ℕ) : ℤ) + 1))
+      (hatY M μ) (fun j => 2 * (M : ℂ) * deltaMod M ((((j : ℕ) : ℤ) + 1) + μ) 0)
+      (fun j => acomm_hatY_hatZ 1 μ _) (fun j => acomm_hatY_hatY hM _ μ)
+                                              -- 交換子の展開・反可換性・反交換子の値（<anticommutator_of_hat_Z_and_hat_Y>）
+  beta_reduce at key
+  rw [H2_eq_hat_sum hM, lie_smul_left_tensorPow,
     Finset.sum_congr rfl fun j (_ : j ∈ Finset.univ) => (one_smul ℂ _).symm, key]
   have hterm : ∀ j : Fin M,
       ((1 : ℂ) * (2 * (M : ℂ) * deltaMod M ((((j : ℕ) : ℤ) + 1) + μ) 0)) •
@@ -446,13 +559,19 @@ theorem lie_H2_hatZPlus (hM : M ≠ 0) (μ : ℤ) :
     ⁅H2 M, hatZ M (-1) μ⁆
       = (-2 : ℂ) • hatY M μ + (4 * expPhase M μ) • Y (firstSite M hM) := by
   have hMC : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hM
-  have key := (hatCliffordTriple M hM 1 (by norm_num)).lie_sum_zy_z'
-      (fun _ : Fin M => (1 : ℂ))
-      (fun j : Fin M => ((j : ℕ) : ℤ) + 1)
-      (fun j : Fin M => -(((j : ℕ) : ℤ) + 1)) μ
-  simp only [hatCliffordTriple_z, hatCliffordTriple_z', hatCliffordTriple_y,
-    hatCliffordTriple_Dz'] at key
-  rw [H2_eq_hat_sum hM, NecSuf.lie_smul_left,
+  have key := lie_sum_mul_of_acomm_right_eq_zero_tensorPow (fun _ : Fin M => (1 : ℂ))
+      (fun j : Fin M => hatZ M 1 (-(((j : ℕ) : ℤ) + 1)))
+      (fun j : Fin M => hatY M (((j : ℕ) : ℤ) + 1))
+      (hatZ M (-1) μ) (fun j => 2 * (M : ℂ) * deltaMod M (-(((j : ℕ) : ℤ) + 1) + μ) 0 - 4 * expPhase M (-(((j : ℕ) : ℤ) + 1) + μ))
+      (fun j => by
+        have h := acomm_hatZ_hatZ_opp hM (η := -1) (by norm_num) μ (-(((j : ℕ) : ℤ) + 1))
+        rw [neg_neg] at h
+        rw [acomm_comm, h, add_comm μ])
+                                              -- 反交換子の引数の入れ替え（ノート (4)）と `[hat(Z)^{(+)}, hat(Z)^{(-)}]₊` の値（`η = -1`、`ν = -j`。`-(-1) = 1` は ℂ の二重の符号反転）と、添字の和 `μ + (-j)` を `-j + μ` へ並べ直す ℤ の和の可換律
+      (fun j => acomm_hatY_hatZ (-1) _ μ)
+                                              -- 交換子の展開・反可換性・反交換子の値（<anticommutator_of_hat_Z_and_hat_Y>）
+  beta_reduce at key
+  rw [H2_eq_hat_sum hM, lie_smul_left_tensorPow,
     Finset.sum_congr rfl fun j (_ : j ∈ Finset.univ) => (one_smul ℂ _).symm, key]
   have hterm : ∀ j : Fin M,
       ((1 : ℂ) * (2 * (M : ℂ) * deltaMod M (-(((j : ℕ) : ℤ) + 1) + μ) 0

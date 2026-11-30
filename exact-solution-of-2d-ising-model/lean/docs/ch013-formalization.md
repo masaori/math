@@ -189,8 +189,9 @@
    `H` を `check(Z), check(Y)` の和で表してから `NecSuf.CliffordTriple`（3 族 `z, z', y` と反交換子の値 `Dz, Dz', Dy`）に
    `z = z' = check(Z)`, `y = check(Y)`, `Dz = Dz' = Dy = 2M δ^M_{μ+ν,1}` を渡しても (A)〜(D) は出るが、
    その経路は参照用ノートへ退避した `H1_H2_via_check_Z_Y` を使い、人手証明と 1 対 1 でないので採らない。
-   整数運動量版（`RoutesNotAdopted/IntegerMomentum/ClaimCommutatorHAndHatZHatY.lean` の 6 本）は、
-   同じ構造に `z = hat(Z)^{(±)}`, `z' = hat(Z)^{(∓)}`, `Dz ≠ Dz'` を渡したものである。
+   整数運動量版（`RoutesNotAdopted/IntegerMomentum/ClaimCommutatorHAndHatZHatY.lean` の 6 本）も、具体版は参照用ノートの人手の鎖を
+   `Mat(2^M, ℂ)` の具体版の法則でたどり、同じ構造に `z = hat(Z)^{(±)}`, `z' = hat(Z)^{(∓)}`, `Dz ≠ Dz'` を渡した特殊化は
+   導出 `RoutesNotAdopted/IntegerMomentum/ClaimCommutatorHAndHatZHatYFromNecSuf.lean` だけが述べる。
 
 6. **「`(+)` セクターで 008 章が壊れる」ことの正体は、`CliffordTriple` の言葉では `Dz ≠ Dz'` の 1 点である。**
    `why_008_applies_only_to_minus_sector` の余分な項 `4 e^{-iθ_μ} Y_1` は、

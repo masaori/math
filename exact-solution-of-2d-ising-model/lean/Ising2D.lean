@@ -372,6 +372,7 @@ import Ising2D.NecSuf.Fermion
 import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimAnticommutatorPsiFromNecSuf
 import Ising2D.NecSuf.CommutatorClifford
 import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimCommutatorHAndHatZHatY
+import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimCommutatorHAndHatZHatYFromNecSuf
 import Ising2D.NecSuf.ExpConjugation
 import Ising2D.NecSuf.IteratedCommutatorSmul
 import Ising2D.NecSuf.NestedCommutatorTwoDim

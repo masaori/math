@@ -124,25 +124,11 @@ DEP	concrete	Ising2D.exists_conj_diagonal_VPlus
 DEP	concrete	Ising2D.exists_eigenBasis_VPlus
 DEP	concrete	Ising2D.halfK1D_transpose
 DEP	concrete	Ising2D.hasSum_matExp_conj_aux
-DEP	concrete	Ising2D.hatCliffordTriple
-DEP	concrete	Ising2D.hatCliffordTriple.congr_simp
-DEP	concrete	Ising2D.hatCliffordTriple_Dy
-DEP	concrete	Ising2D.hatCliffordTriple_Dz
-DEP	concrete	Ising2D.hatCliffordTriple_Dz'
-DEP	concrete	Ising2D.hatCliffordTriple_y
-DEP	concrete	Ising2D.hatCliffordTriple_z
-DEP	concrete	Ising2D.hatCliffordTriple_z'
 DEP	concrete	Ising2D.idempotent_mul_columns_eq
 DEP	concrete	Ising2D.idempotent_sq_eq_mul_self
 DEP	concrete	Ising2D.idempotent_sub_mem_ker
 DEP	concrete	Ising2D.isPdPair_of_matrix
 DEP	concrete	Ising2D.isPsdPair_of_matrix
-DEP	concrete	Ising2D.lie_H1_hatY
-DEP	concrete	Ising2D.lie_H1_hatZ_opp
-DEP	concrete	Ising2D.lie_H1_hatZ_same
-DEP	concrete	Ising2D.lie_H2_hatY
-DEP	concrete	Ising2D.lie_H2_hatZMinus
-DEP	concrete	Ising2D.lie_H2_hatZPlus
 DEP	concrete	Ising2D.lie_checkX_checkPsi
 DEP	concrete	Ising2D.lie_checkX_checkPsiDag
 DEP	concrete	Ising2D.matExp_conjTranspose_of_conjTranspose_eq
@@ -229,7 +215,6 @@ IMPORT	concrete	Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefi
 IMPORT	concrete	Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.RealMatrixBilinearFormAndNorm	necsuf	Ising2D.NecSuf.RayleighMoments
 IMPORT	concrete	Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRiemannSumToIntegral	necsuf	Ising2D.NecSuf.RiemannSum
 IMPORT	concrete	Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionV1PlusSquareRoot	derivation	Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrixFromNecSuf
-IMPORT	concrete	Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimCommutatorHAndHatZHatY	necsuf	Ising2D.NecSuf.CommutatorClifford
 IMPORT	concrete	Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimDirectSumAndDiagonalizationOfV	necsuf	Ising2D.NecSuf.JointEigenspaceDecomposition
 IMPORT	concrete	Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimTVActionsOnHatZHatY	derivation	Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTActionsOnCheckFromNecSuf
 IMPORT	concrete	Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimTVActionsOnHatZHatY	necsuf	Ising2D.NecSuf.TVAction
