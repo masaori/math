@@ -2419,7 +2419,10 @@ p_M(m)
 &=\bigl(\nu_e(F)+_{B'}\nu_e(G)\bigr)_{k,l}
 &&\left(\because\ \text{行列の和。}\blkref{def_matrices_indexed_by_finite_set}\right).
 \end{aligned}`),
-      paragraph(["乗法を保つこと。"]),
+      paragraph([
+        "乗法を保つこと。以下の和は ℂ-線型空間 ", math(String.raw`\mathbb{C}^{\mathrm{vec}}`), "（", ref("def_complex_numbers_as_complex_vector_space"),
+        "。ℂ-線型空間であることは ", ref("claim_complex_numbers_as_vector_space_is_complex_vector_space"), "）の中の有限集合の上の和（", ref("def_sum_over_finite_set"), "）である。",
+      ]),
       displayMath(String.raw`\begin{aligned}
 \nu_e(F\cdot_B G)_{k,l}
 &=(F\cdot_B G)_{e(k),e(l)}
@@ -2630,7 +2633,9 @@ p_M(m)
         math(String.raw`B`),
         " と ",
         math(String.raw`B'`),
-        " は ℂ-代数であり、",
+        " は ℂ-代数であり（",
+        ref("claim_matrices_indexed_by_finite_set_form_complex_algebra"),
+        "）、",
         math(String.raw`\nu_e:B\to B'`),
         " は ℂ-代数の準同型である（",
         ref("claim_reindexing_of_matrices_by_numbering_is_algebra_homomorphism"),
@@ -2723,7 +2728,9 @@ p_M(m)
           math(String.raw`\nu_{e_M}`),
           " と ",
           math(String.raw`\mu_{e_M}`),
-          " はどちらも ℂ-代数の準同型（",
+          " はどちらも ℂ-代数（",
+          ref("claim_matrices_indexed_by_finite_set_form_complex_algebra"),
+          "）の間の ℂ-代数の準同型（",
           ref("def_complex_algebra_homomorphism"),
           "）である。",
         ],
@@ -3091,7 +3098,10 @@ F_m\bigl(e_m(n+j)\bigr)
     statement: [
       paragraph([
         math(String.raw`M\in\mathbb{Z}_{\ge 1}`), " とし、", math(String.raw`\{1,\dots,M\}`), " の各元 ", math(String.raw`k`), " に ", math(String.raw`\mathrm{Mat}_{\{1,2\}}(\mathbb{C})`),
-        " の元 ", math(String.raw`A_k`), " と ", math(String.raw`B_k`), " が一つずつ与えられているとする。クロネッカー積（", ref("def_kronecker_product_indexed_by_power_set"),
+        " の元 ", math(String.raw`A_k`), " と ", math(String.raw`B_k`), " が一つずつ与えられているとする。", math(String.raw`\mathcal{P}_M`), " と ",
+        math(String.raw`\{1,2\}`), " は有限集合なので（", ref("claim_binary_numbering_is_numbering_of_power_set"), "、", ref("claim_two_element_set_is_finite_set"),
+        "）、", math(String.raw`\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " と ", math(String.raw`\mathrm{Mat}_{\{1,2\}}(\mathbb{C})`), " の積が定まる（",
+        ref("def_matrices_indexed_by_finite_set"), "）。クロネッカー積（", ref("def_kronecker_product_indexed_by_power_set"),
         "）について、", math(String.raw`\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " の中で次が成り立つ。",
       ]),
       displayMath(String.raw`\Bigl(\mathop{\boxtimes}\limits_{k=1}^{M}A_k\Bigr)\cdot_{\mathrm{Mat}_{\mathcal{P}_M}}\Bigl(\mathop{\boxtimes}\limits_{k=1}^{M}B_k\Bigr)=\mathop{\boxtimes}\limits_{k=1}^{M}\bigl(A_k\cdot_{\mathrm{Mat}_{\{1,2\}}}B_k\bigr)`),
@@ -3135,7 +3145,8 @@ y_k+_{\mathbb{C}}x_k
 &&\left(\because\ \blkref{claim_entry_of_product_of_matrices_indexed_by_two_element_set}\right).
 \end{aligned}`),
       paragraph([
-        "和は ", math(String.raw`\mathbb{C}^{\mathrm{vec}}`), " の中の有限集合の上の和（", ref("def_sum_over_finite_set"), "）である。",
+        "和は ℂ-線型空間 ", math(String.raw`\mathbb{C}^{\mathrm{vec}}`), "（", ref("def_complex_numbers_as_complex_vector_space"), "。ℂ-線型空間であることは ",
+        ref("claim_complex_numbers_as_vector_space_is_complex_vector_space"), "）の中の有限集合の上の和（", ref("def_sum_over_finite_set"), "）である。",
       ]),
       displayMath(String.raw`\begin{aligned}
 \bigl(\mathbb{A}\cdot_{\mathrm{Mat}_{\mathcal{P}_M}}\mathbb{B}\bigr)_{S,T}
@@ -4069,7 +4080,7 @@ I
 &=\prod_{\mathbb{C},\,t=1}^{M}\bigl(A_t\bigr)_{I(t),\,J(t)}
 &&\left(\because\ \blkref{def_tuple_of_membership_indices}\right)\\
 &=\Bigl(\mathop{\widehat{\boxtimes}}\limits_{t=1}^{M}A_t\Bigr)_{\mathrm{num}_M(I),\,\mathrm{num}_M(J)}
-&&\left(\because\ \blkref{def_kronecker_product_indexed_by_numbers}\right)\\
+&&\left(\because\ \blkref{def_kronecker_product_indexed_by_numbers}\text{。}\mathrm{num}_M(I),\ \mathrm{num}_M(J)\in\{1,\dots,2^M\}\ \text{は}\ \blkref{claim_number_of_tuple_with_first_site_as_highest_digit_is_bijection}\right)\\
 &=\Bigl(\mathop{\widehat{\boxtimes}}\limits_{t=1}^{M}A_t\Bigr)_{k,l}
 &&\left(\because\ \blkref{claim_number_of_membership_tuple_after_numbering_with_first_site_as_highest_digit}\ \text{から}\ \mathrm{num}_M(I)=k,\ \mathrm{num}_M(J)=l\right).
 \end{aligned}`),
@@ -4181,7 +4192,8 @@ I
       paragraph([
         math(String.raw`M`), "、", math(String.raw`f_t`), " を ", ref("def_single_site_family_of_matrices"), " のもの、", math(String.raw`f^{[j]}`), " を ",
         ref("def_single_site_family_of_matrices"), "、", math(String.raw`f^{[\le p]}`), " を ", ref("def_initial_part_family_of_matrices"), " の族とし、",
-        math(String.raw`B:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " と書く。", math(String.raw`j\in\{1,\dots,M\}`), " について ",
+        math(String.raw`B:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " と書く。", math(String.raw`\mathcal{P}_M`), " は有限集合なので（", ref("claim_binary_numbering_is_numbering_of_power_set"),
+        "）、", math(String.raw`B`), " は ℂ-代数である（", ref("claim_matrices_indexed_by_finite_set_form_complex_algebra"), "）。", math(String.raw`j\in\{1,\dots,M\}`), " について ",
         math(String.raw`x_j:=\mathop{\boxtimes}_{t=1}^{M}f^{[j]}_t\in B`), "（", ref("def_kronecker_product_indexed_by_power_set"), "）と置く。すべての ",
         math(String.raw`p\in\{0,1,\dots,M\}`), " について、族を ", math(String.raw`\{1,\dots,p\}`), " に制限した番号順の積（", ref("def_ordered_product_of_restricted_family"),
         "）について次が成り立つ。",
@@ -4210,7 +4222,8 @@ I
       paragraph([
         math(String.raw`1\le p\le M`), " とし、", math(String.raw`p-1`), " で成り立つとする（帰納法の仮定）。準備として、すべての ", math(String.raw`t\in\{1,\dots,M\}`),
         " について ", math(String.raw`f^{[\le p-1]}_t\cdot_{\mathrm{Mat}_{\{1,2\}}}f^{[p]}_t=f^{[\le p]}_t`), " を示す（", ref("def_single_site_family_of_matrices"), "、",
-        ref("def_initial_part_family_of_matrices"), "）。",
+        ref("def_initial_part_family_of_matrices"), "）。", math(String.raw`\{1,2\}`), " は有限集合なので（", ref("claim_two_element_set_is_finite_set"), "）、",
+        math(String.raw`\mathrm{Mat}_{\{1,2\}}(\mathbb{C})`), " の積 ", math(String.raw`\cdot_{\mathrm{Mat}_{\{1,2\}}}`), " が定まる（", ref("def_matrices_indexed_by_finite_set"), "）。",
       ]),
       paragraph([
         math(String.raw`t<p`), " のとき：", math(String.raw`f^{[\le p-1]}_t=f_t`), "、", math(String.raw`f^{[p]}_t=I_2`), " である。",

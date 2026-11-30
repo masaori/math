@@ -475,6 +475,8 @@ s
     proof: [
       paragraph([
         math(String.raw`A:=\mathrm{Cl}(V,q)`), " と置き、", math(String.raw`z_W:W\to\mathbb{C}`), " を ", ref("claim_zero_map_is_linear_form"), " の零写像とする。",
+        math(String.raw`W^{*}`), " は ℂ-線型空間であり（", ref("claim_dual_space_is_complex_vector_space"), "）、", math(String.raw`\mathrm{in}_1`), "・", math(String.raw`\mathrm{in}_2`), " は ", ref("def_embedding_into_first_component_of_direct_sum"), "・",
+        ref("def_embedding_into_second_component_of_direct_sum"), " を ", math(String.raw`V_1:=W`), "、", math(String.raw`V_2:=W^{*}`), " に当てた写像である。",
       ]),
       displayMath(String.raw`\begin{aligned}
 &a_i\cdot_A a^{\dagger}_j+_A a^{\dagger}_j\cdot_A a_i\\
@@ -513,6 +515,8 @@ s
     proof: [
       paragraph([
         math(String.raw`A:=\mathrm{Cl}(V,q)`), " と置き、", math(String.raw`z_W:W\to\mathbb{C}`), " を ", ref("claim_zero_map_is_linear_form"), " の零写像とする。",
+        math(String.raw`W^{*}`), " は ℂ-線型空間であり（", ref("claim_dual_space_is_complex_vector_space"), "）、", math(String.raw`\mathrm{in}_1`), " は ", ref("def_embedding_into_first_component_of_direct_sum"), " を ",
+        math(String.raw`V_1:=W`), "、", math(String.raw`V_2:=W^{*}`), " に当てた写像である。",
       ]),
       displayMath(String.raw`\begin{aligned}
 &a^{\dagger}_i\cdot_A a^{\dagger}_j+_A a^{\dagger}_j\cdot_A a^{\dagger}_i\\
@@ -583,7 +587,10 @@ s
       displayMath(String.raw`a^{\dagger}_i\cdot_{\mathrm{Cl}(V,q)}a^{\dagger}_i=0_{\mathrm{Cl}(V,q)}`),
     ],
     proof: [
-      paragraph([math(String.raw`A:=\mathrm{Cl}(V,q)`), " と置く。"]),
+      paragraph([
+        math(String.raw`A:=\mathrm{Cl}(V,q)`), " と置く。", math(String.raw`W^{*}`), " は ℂ-線型空間であり（", ref("claim_dual_space_is_complex_vector_space"), "）、", math(String.raw`\mathrm{in}_1`), " は ",
+        ref("def_embedding_into_first_component_of_direct_sum"), " を ", math(String.raw`V_1:=W`), "、", math(String.raw`V_2:=W^{*}`), " に当てた写像である。",
+      ]),
       displayMath(String.raw`\begin{aligned}
 a^{\dagger}_i\cdot_A a^{\dagger}_i
 &=\gamma\bigl(\mathrm{in}_1(w_i)\bigr)\cdot_A\gamma\bigl(\mathrm{in}_1(w_i)\bigr)

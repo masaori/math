@@ -77,18 +77,17 @@ noncomputable def cliffordAlgebra : ComplexAlgebra Q.Cl := quotientAlgebra Q.ide
 /-- 本文 `def_clifford_algebra` の π_{I_q} : T(V) → Cl(V,q)。 -/
 def proj (x : Q.TV) : Q.Cl := projection Q.TA Q.ideal x
 
-/-- 本文 `def_clifford_algebra`：π_{I_q} は ℂ-代数の準同型である（`claim_projection_onto_quotient_algebra_is_algebra_homomorphism`）。 -/
-theorem proj_isHom : IsComplexAlgebraHomomorphism Q.TA Q.cliffordAlgebra Q.proj :=
-  projection_isComplexAlgebraHomomorphism Q.ideal_isTwoSidedIdeal
-
 /-- 本文 `def_clifford_generator_map`：γ(v) := π_{I_q}(ι(v))。 -/
 def γ (v : V) : Q.Cl := Q.proj (Q.ι v)
 
 /-- 本文 `claim_clifford_generator_map_is_linear_map`：γ は V から U_vec(Cl(V,q)) への線型写像である。
 ι は線型写像（`claim_embedding_of_vector_space_into_tensor_algebra_is_linear_map`）、π_{I_q} は準同型なので
 U_vec の間の線型写像で、γ = π_{I_q} ∘ ι は二つの線型写像の合成である（`claim_composition_of_linear_maps_is_linear_map`）。 -/
-theorem γ_isLinearMap : IsComplexLinearMap Q.space (underlyingVectorSpace Q.cliffordAlgebra) Q.γ :=
-  IsComplexLinearMap.comp (g := Q.proj) Q.tensorPowers.embedVector_isLinearMap Q.proj_isHom.isLinearMap_underlying
+theorem γ_isLinearMap : IsComplexLinearMap Q.space (underlyingVectorSpace Q.cliffordAlgebra) Q.γ := by
+  -- claim_projection_onto_quotient_algebra_is_algebra_homomorphism：π_{I_q} は ℂ-代数の準同型
+  have hπ : IsComplexAlgebraHomomorphism Q.TA Q.cliffordAlgebra Q.proj :=
+    projection_isComplexAlgebraHomomorphism Q.ideal_isTwoSidedIdeal
+  exact IsComplexLinearMap.comp (g := Q.proj) Q.tensorPowers.embedVector_isLinearMap hπ.isLinearMap_underlying
 
 /-- γ が加法を保つこと（`claim_clifford_generator_map_is_linear_map` を Cl(V,q) の演算で書いたもの）。 -/
 theorem γ_add (x y : V) : Q.γ (Q.space.add x y) = Q.cliffordAlgebra.add (Q.γ x) (Q.γ y) :=
@@ -105,6 +104,9 @@ theorem γ_mul_self (v : V) :
   let l : ℂ := Q.form v
   have hmem : T.add x (T.smul (-l) T.one) ∈ Q.ideal :=
     subset_generatedIdeal Q.TA Q.idealGenerators ⟨v, rfl⟩
+  -- claim_projection_onto_quotient_algebra_is_algebra_homomorphism：π_{I_q} は ℂ-代数の準同型
+  have hπ : IsComplexAlgebraHomomorphism Q.TA Q.cliffordAlgebra Q.proj :=
+    projection_isComplexAlgebraHomomorphism hI
   calc C.mul (Q.γ v) (Q.γ v)
       = C.mul (Q.proj (Q.ι v)) (Q.proj (Q.ι v)) := rfl
     _ = Q.proj x := (projection_mul hI (Q.ι v) (Q.ι v)).symm
@@ -122,7 +124,7 @@ theorem γ_mul_self (v : V) :
     _ = C.add (Q.proj (T.smul l T.one)) C.zero := C.add_comm C.zero _
     _ = Q.proj (T.smul l T.one) := C.add_zero _
     _ = C.smul l (Q.proj T.one) := projection_smul hI l T.one
-    _ = C.smul l C.one := congrArg (fun X => C.smul l X) Q.proj_isHom.map_one
+    _ = C.smul l C.one := congrArg (fun X => C.smul l X) hπ.map_one
     _ = C.smul (Q.form v) C.one := rfl
 
 /-- 本文 `claim_anticommutator_of_clifford_generator_images_is_polarization`：
@@ -182,23 +184,26 @@ theorem γ_anticommutator (x y : V) :
 ι(V) が T(V) を生成すること（`claim_image_of_embedding_generates_tensor_algebra`）と射影の全射性で B = Cl(V,q) を得る。 -/
 theorem γ_generates : GeneratesAlgebra Q.cliffordAlgebra (Set.range Q.γ) := by
   intro B hB hsub
+  -- claim_projection_onto_quotient_algebra_is_algebra_homomorphism：π_{I_q} は ℂ-代数の準同型
+  have hπ : IsComplexAlgebraHomomorphism Q.TA Q.cliffordAlgebra Q.proj :=
+    projection_isComplexAlgebraHomomorphism Q.ideal_isTwoSidedIdeal
   let B' : Set Q.TV := {x | Q.proj x ∈ B}
   have hB' : IsSubalgebra Q.TA B' := {
     one_mem := by
       show Q.proj Q.TA.one ∈ B
-      rw [Q.proj_isHom.map_one]
+      rw [hπ.map_one]
       exact hB.one_mem
     add_mem := fun x y hx hy => by
       show Q.proj (Q.TA.add x y) ∈ B
-      rw [Q.proj_isHom.map_add x y]
+      rw [hπ.map_add x y]
       exact hB.add_mem _ _ hx hy
     mul_mem := fun x y hx hy => by
       show Q.proj (Q.TA.mul x y) ∈ B
-      rw [Q.proj_isHom.map_mul x y]
+      rw [hπ.map_mul x y]
       exact hB.mul_mem _ _ hx hy
     smul_mem := fun l x hx => by
       show Q.proj (Q.TA.smul l x) ∈ B
-      rw [Q.proj_isHom.map_smul l x]
+      rw [hπ.map_smul l x]
       exact hB.smul_mem _ _ hx }
   have hιB' : Set.range Q.tensorPowers.embedVector ⊆ B' := by
     rintro _ ⟨v, rfl⟩
