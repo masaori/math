@@ -1,16 +1,20 @@
 /-
 # 必要十分版: 2 次元を保つ交換子の `n` 重の入れ子（偶奇の閉じた形）
 
-対応する人手証明のラベル: **`nesting_of_commutator_of_H_and_check_Z`**。
-具体版は `EigenvalueProblem/ReductionToATheta/ClaimNestedCommutator.lean` の `nesting_*_even` / `_odd`、
-具体版をこのファイルの特殊化として得る定理は `EigenvalueProblem/ReductionToATheta/ClaimNestedCommutatorFromNecSuf.lean` の
-`nesting_*_of_necSuf` である。
+対応する人手証明のラベル: **`nesting_of_commutator_of_H_and_check_Z`**（本文）と
+**`nesting_of_commutator_of_H_and_Z`**（参照用ノート `integer_momentum_route_not_adopted.ts` へ退避した整数運動量の経路）。
+具体版は、前者が `EigenvalueProblem/ReductionToATheta/ClaimNestedCommutator.lean`、後者が
+`RoutesNotAdopted/IntegerMomentum/ClaimNestingCommutatorHatZHatY.lean` の `nesting_*_even` / `_odd`、
+具体版をこのファイルの特殊化として得る定理は、それぞれ `EigenvalueProblem/ReductionToATheta/ClaimNestedCommutatorFromNecSuf.lean` と
+`RoutesNotAdopted/IntegerMomentum/ClaimNestingCommutatorHatZHatYFromNecSuf.lean` の `nesting_*_of_necSuf` である。
 
 ## 手順の対応
 
 `h, z, y ∈ A` が `[h, z] = 2p y`、`[h, y] = -2q z`、`pq = 1` を満たすとし、`X := K h` の入れ子交換子を考える。
 具体版の (h1.z)(h1.y) は `(h, z, y, p, q) = (H_1^{(+)}, check(Z)_μ, check(Y)_μ, e^{-iθ~_μ}, e^{iθ~_μ})`、
 (h2.z)(h2.y) は `(H_2, check(Z)_μ, check(Y)_μ, -1, -1)` の場合である。
+整数運動量の経路の (h1.z)(h1.y) は `(H_1^{(±)}, hat(Z)_μ^{(±)}, hat(Y)_μ, e^{-iθ_μ}, e^{iθ_μ})`（`θ_μ = 2πμ/M`）、
+(h2.z−)(h2.y) は `(H_2, hat(Z)_μ^{(-)}, hat(Y)_μ, -1, -1)` の場合である。
 
 | 具体版 | 必要十分版 |
 | --- | --- |
