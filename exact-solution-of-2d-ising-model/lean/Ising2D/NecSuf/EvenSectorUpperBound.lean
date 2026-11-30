@@ -34,7 +34,7 @@ README 4 節の要件を次のとおり満たさない。
 本ファイルは、`(−)` セクターの記録 `NecSuf/PermSector.lean` と同じく形式化の記録として残し、ビルドは通し続ける。
 通しの定理 `Ising2D.onsager_exact_solution_end_to_end` は本ファイルを使わない。本ファイルを使うのは、任意の橋渡しの `W`
 について述べた `Ising2D.onsager_step3_c_le_two_c_plus`・`EvenSectorBridge.rayleighSup_le_two_mul_LambdaM`・
-`EvenSectorBridge.rayleighSup_sandwich_LambdaM`（`TheoremOnsagerExactSolution.lean`）だけで、これらも記録である。
+`EvenSectorBridge.rayleighSup_sandwich_LambdaM`（導出 `TheoremOnsagerExactSolutionFromNecSuf.lean`）だけで、これらも記録である。
 
 ## 本ファイルの証明の手順（Step 2 の前の形）
 

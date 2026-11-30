@@ -26,13 +26,10 @@
 具体版 `c_le_twice_c_plus_physical` は、具体的な `W_ℝ = ϱ(W)`（`M_col = n + 1`）と `ε_ℝ = epsilonReal n` について、
 その準備の各行と鎖の各行を同じ順に引く。
 
-`onsager_step3_c_le_two_c_plus` と `EvenSectorBridge.rayleighSup_le_two_mul_LambdaM`・`rayleighSup_sandwich_LambdaM` は、
-任意の橋渡し `EvenSectorBridge` の `W` について、記録 `NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup`
-（`NecSuf/EvenSectorUpperBound.lean`。人手の Step 2 が `W_ℝ`・`ε_ℝ` で書き直される前の形の形式化で、今の Step 2 の必要十分版ではない）を
-`ε = epsilonR M` で特殊化したもので、人手の鎖と 1 対 1 ではない。形式化の記録として残し、通しの定理はこれらを使わない。
-記録は `c(M)`・`c_+(M)` を必要十分版の側の同じ式の定義 `NecSuf.rayleighSup'`・`evenSectorRayleighSup'` で述べる。
-`onsager_step3_c_le_two_c_plus` はそれを具体版の `rayleighSup`・`evenSectorRayleighSup` の主張として受け取る（同じ式なので
-定義を開けば一致する。一致を述べる補題は導出 `DefinitionSectorRayleighSupFromNecSuf.lean` にある）。
+任意の橋渡し `EvenSectorBridge` の `W` について Step 2 を必要十分版の記録 `NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup`
+の特殊化として述べた形式化の記録 `onsager_step3_c_le_two_c_plus`・`EvenSectorBridge.rayleighSup_le_two_mul_LambdaM`・
+`EvenSectorBridge.rayleighSup_sandwich_LambdaM` は、導出 `TheoremOnsagerExactSolutionFromNecSuf.lean` にある。
+人手の鎖と 1 対 1 ではなく、通しの定理はこれらを使わない。
 
 以前の形式化は、本文から参照用ノート `structured-latex/notes/minus_sector_not_adopted.ts` へ退避した
 章 019 の `c_equals_c_plus`（`c(M) = max(c_+, c_-) = c_+(M)`）を使って挟み撃ちなしに
@@ -50,7 +47,6 @@
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremCPlusEqualsLambda
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimCPlusLeC
-import Ising2D.NecSuf.EvenSectorUpperBound
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimLimitInNRow
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremOnsagerFreeEnergy
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonRealCommutesWithWRealAndWRealHasPositiveEntries
@@ -73,20 +69,6 @@ open scoped Topology
 variable {M : ℕ}
 
 /-! ## `c_between_Lambda_half_and_twice_Lambda_half` の Step 2 の不等式 `c(M) ≤ 2c_+(M)` -/
-
-/-- 人手 `c_between_Lambda_half_and_twice_Lambda_half` Step 2 の主張を、成分が正で `ε` と可換な実対称行列 `W` 一般について
-記録 `NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup`（Step 2 の前の形の形式化。今の Step 2 の必要十分版ではない）から
-`ε = epsilonR M`（成分ごとに `permMat flipConf` に等しい）で特殊化したもの（形式化の記録）。
-人手の鎖と 1 対 1 の具体版は `c_le_twice_c_plus_physical`（下）で、通しの定理はそちらを引く。 -/
-theorem onsager_step3_c_le_two_c_plus {W : Matrix (Conf M) (Conf M) ℝ} (hW : W.IsSymm)
-    (hpos : ∀ k l, 0 < W k l)
-    (hcomm : epsilonR M * W = W * epsilonR M) :
-    rayleighSup W ≤ 2 * evenSectorRayleighSup W (epsilonR M) := by
-  have h : epsilonR M = NecSuf.permMat (flipConf (M := M)) :=
-    Matrix.ext fun l k => by rw [epsilonR_apply, NecSuf.permMat_apply]
-  rw [h] at hcomm ⊢
-  exact NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup hW (fun k l => (hpos k l).le)
-    flipConf_involutive hcomm
 
 /-- **人手証明 `c_between_Lambda_half_and_twice_Lambda_half` Step 2 の具体版**（人手の準備と 3 つの鎖と 1 対 1）:
 `d = 2^{M_col}`、`M_col = n + 1`、`W_ℝ = ϱ(W)`（`def_W_real`）、`ε_ℝ`（`def_epsilon_real`）について、
@@ -219,36 +201,6 @@ theorem LambdaM_le_rayleighSup (P : IsingParam)
       = evenSectorRayleighSup B.W (epsilonR M) := by
         rw [B.c_plus_equals_lamMax htr, lamMax_eq_LambdaM P hC hgam]
     _ ≤ rayleighSup B.W := c_plus_le_c B.W
-
-/-- 人手 `c_between_Lambda_half_and_twice_Lambda_half` Step 2 の `c(M) ≤ 2c_+(M) = 2Λ^{(1/2)}_M` を、任意の橋渡しの `W` について
-記録の特殊化 `onsager_step3_c_le_two_c_plus` から出したもの（形式化の記録。人手の鎖と 1 対 1 ではない。具体的な `W` では
-`rayleighSup_sandwich_LambdaM_physical` が `c_le_twice_c_plus_physical` を引く）。 -/
-theorem rayleighSup_le_two_mul_LambdaM (P : IsingParam)
-    (htr : 0 < ((epsilon M * D.V).trace).re)
-    (hpos : ∀ k l, 0 < B.W k l)
-    (hcomm : epsilonR M * B.W = B.W * epsilonR M)
-    (hC : D.C = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2))
-    (hgam : ∑ μ : Fin M, D.gam μ
-      = ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint (1 / 2) M μ)) :
-    rayleighSup B.W ≤ 2 * LambdaM P (1 / 2) M :=
-  calc rayleighSup B.W
-      ≤ 2 * evenSectorRayleighSup B.W (epsilonR M) :=
-        onsager_step3_c_le_two_c_plus B.hWsymm hpos hcomm
-    _ = 2 * LambdaM P (1 / 2) M := by
-        rw [B.c_plus_equals_lamMax htr, lamMax_eq_LambdaM P hC hgam]
-
-/-- 人手 `c_between_Lambda_half_and_twice_Lambda_half`（Step 1・Step 2 を合わせた挟み撃ち）を任意の橋渡しの `W` について述べたもの:
-`Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M`。Step 2 は記録の特殊化 `onsager_step3_c_le_two_c_plus` を通す（形式化の記録）。
-通しの定理は具体的な `W` の `rayleighSup_sandwich_LambdaM_physical` を引き、これを使わない。 -/
-theorem rayleighSup_sandwich_LambdaM (P : IsingParam)
-    (htr : 0 < ((epsilon M * D.V).trace).re)
-    (hpos : ∀ k l, 0 < B.W k l)
-    (hcomm : epsilonR M * B.W = B.W * epsilonR M)
-    (hC : D.C = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2))
-    (hgam : ∑ μ : Fin M, D.gam μ
-      = ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint (1 / 2) M μ)) :
-    LambdaM P (1 / 2) M ≤ rayleighSup B.W ∧ rayleighSup B.W ≤ 2 * LambdaM P (1 / 2) M :=
-  ⟨B.LambdaM_le_rayleighSup P htr hC hgam, B.rayleighSup_le_two_mul_LambdaM P htr hpos hcomm hC hgam⟩
 
 end EvenSectorBridge
 

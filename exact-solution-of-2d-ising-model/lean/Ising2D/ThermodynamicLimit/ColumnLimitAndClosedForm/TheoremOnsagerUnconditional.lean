@@ -6,7 +6,7 @@
 
 `Ising2D.onsager_exact_solution`（`TheoremOnsagerExactSolution.lean`）は、
 挟み撃ち `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M` を仮定 `hc` として受け取る。その `hc` を与える
-`Ising2D.EvenSectorBridge.rayleighSup_sandwich_LambdaM` は、章 018 の形式化時点では
+`Ising2D.EvenSectorBridge.rayleighSup_sandwich_LambdaM`（いまは導出 `TheoremOnsagerExactSolutionFromNecSuf.lean`）は、章 018 の形式化時点では
 `Ising2D.CheckFermi`（章 016）と `Ising2D.VPlusData`（章 015・017）を
 **構成できないまま仮定として**受け取っていた。
 

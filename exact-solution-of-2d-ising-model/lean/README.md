@@ -315,7 +315,7 @@ cd exact-solution-of-2d-ising-model/lean
   残してあり（ビルドは通し続ける）、対応先は本文ではなくそのノートである。本文の主張の Lean はこれらに依存しない。
   `NecSuf/EvenSectorUpperBound.lean`（`c_between_Lambda_half_and_twice_Lambda_half` の Step 2 が `W_ℝ`・`ε_ℝ` で書き直される前の形の形式化）と、
   それを特殊化した `onsager_step3_c_le_two_c_plus`・`EvenSectorBridge.rayleighSup_le_two_mul_LambdaM`・`EvenSectorBridge.rayleighSup_sandwich_LambdaM`
-  （`ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerExactSolution.lean`）も形式化の記録として残す。通しの定理はこれらを使わない。
+  （導出 `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerExactSolutionFromNecSuf.lean`）も形式化の記録として残す。通しの定理はこれらを使わない。
   本文の主張も使う部分（`V_1` の `𝓕^{(+)}` への制限の補題、実行列 `epsilonR` と `ε` の成分表示、
   置換行列 `permMat`）は、`PartitionFunction/ProjectionAndJordanWigner/ClaimV1RestrictionToEigenspaces.lean`,
   `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonIsRealSymmetric.lean`, `NecSuf/PermMatrix.lean` へ移した。

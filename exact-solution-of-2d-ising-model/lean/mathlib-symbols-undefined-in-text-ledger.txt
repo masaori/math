@@ -743,14 +743,6 @@ Ising2D.EvenSectorBridge.quad_Vr_eq_sum	Finset
 Ising2D.EvenSectorBridge.quad_Vr_eq_sum	Finset.sum@Finset,Real@Real.instAddCommMonoid
 Ising2D.EvenSectorBridge.quad_Vr_eq_sum	Finset.univ@Finset@Finset.fintype
 Ising2D.EvenSectorBridge.quad_Vr_eq_sum	MonoidWithZeroHom@Complex,Real@instMulZeroOneClassOfSemiring,instMulZeroOneClassOfSemiring
-Ising2D.EvenSectorBridge.rayleighSup_le_two_mul_LambdaM	Finset.Icc@Nat@Nat.instPreorder,Nat.instLocallyFiniteOrder
-Ising2D.EvenSectorBridge.rayleighSup_le_two_mul_LambdaM	Finset.sum@Nat,Real@Real.instAddCommMonoid
-Ising2D.EvenSectorBridge.rayleighSup_le_two_mul_LambdaM	HPow.hPow@Real,Real,Real@Real.instPow
-Ising2D.EvenSectorBridge.rayleighSup_le_two_mul_LambdaM	Real.sinh
-Ising2D.EvenSectorBridge.rayleighSup_sandwich_LambdaM	Finset.Icc@Nat@Nat.instPreorder,Nat.instLocallyFiniteOrder
-Ising2D.EvenSectorBridge.rayleighSup_sandwich_LambdaM	Finset.sum@Nat,Real@Real.instAddCommMonoid
-Ising2D.EvenSectorBridge.rayleighSup_sandwich_LambdaM	HPow.hPow@Real,Real,Real@Real.instPow
-Ising2D.EvenSectorBridge.rayleighSup_sandwich_LambdaM	Real.sinh
 Ising2D.EvenSectorBridge.reVec_eigen	Fintype
 Ising2D.EvenSectorBridge.reVec_eigen	HSMul.hSMul@Complex,→[?,Complex],→[?,Complex]@Function.hasSMul
 Ising2D.EvenSectorBridge.reVec_eigen	HSMul.hSMul@Real,→[?,Real],→[?,Real]@Function.hasSMul
@@ -3769,7 +3761,6 @@ Ising2D.onsager_limit_in_N_row_physical	Filter.Tendsto
 Ising2D.onsager_limit_in_N_row_physical	Filter.atTop@Nat@Nat.instPreorder
 Ising2D.onsager_limit_in_N_row_physical	Real.log
 Ising2D.onsager_limit_in_N_row_physical	nhds@Real@Real.pseudoMetricSpace
-Ising2D.onsager_step3_c_le_two_c_plus	Matrix.IsSymm
 Ising2D.openChainD0	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.openChainD0_apply_configBasisIso	DFunLike.coe@Equiv,Ising2D.SpinConf,fun@EquivLike.toFunLike
 Ising2D.openChainD0_apply_configBasisIso	Equiv
