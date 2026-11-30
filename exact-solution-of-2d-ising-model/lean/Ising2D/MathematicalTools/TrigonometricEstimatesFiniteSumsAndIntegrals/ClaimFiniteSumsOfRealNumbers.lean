@@ -46,7 +46,7 @@
 * `finite_sum_of_real_numbers_triangle_inequality_succ` と `finite_sum_of_real_numbers_is_monotone_succ` は、`m = 1` の 2 行・3 行と帰納法の段の 4 行が
   人手の行と 1 対 1 の `calc` である（三角不等式の `m = 1` は人手の等号の 2 行に、`≤` へ移す `le_rfl` を 1 段足した）。
   帰納法の段の三角不等式は `real_abs_triangle_inequality`（`ClaimRealAbsoluteValueBoundsTriangleAndProduct.lean`）を引く。
-  `m = 0`（空の和）は人手の 3 行・2 行と 1 対 1 の `calc` に、`≤` へ移す `le_rfl` を 1 段足した（`|0| = 0` は `def_real_absolute_value` の `q ≥ 0` の場合で、`abs_of_nonneg`）。
+  `m = 0`（空の和）は人手の 3 行・2 行と 1 対 1 の `calc` に、`≤` へ移す `le_rfl` を 1 段足した（`|0| = 0` は `def_real_absolute_value` の `q ≥ 0` の場合で、その具体版 `real_abs_of_nonneg_and_of_neg` の一つ目の成分）。
   `_fintype` 版は `finite_sum_of_nonnegative_reals_ge_term_fintype` と同じく、有限型の添字に番号を付けて当てる。
 * `finite_sum_of_real_numbers_moves_one_term_to_end` は人手の `m ≥ 1` を Lean の `n + 1` で書き、`δ^{m}_{k}` は `skipIndex k`
   （`DefinitionIndexSkippingMap.lean`）である。人手と同じく `m = 1` を `k = 1`（Lean の `castSucc 0`）・`k = 2`（`last 1`）に、
@@ -59,6 +59,7 @@
   `k = m + 1` の前置き（`r_1, …, r_m` と `1` が帰納法の仮定の仮定を満たすこと、`r_1 = 0`）は、帰納法の仮定へ渡す関数と `have` である。
   「`0` は `ℝ` の和の単位元」は `zero_add`・`add_zero`（`finite_sum_of_nonnegative_reals_ge_term_succ` と同じ扱い）。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Real.Basic
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
@@ -421,7 +422,7 @@ theorem finite_sum_of_real_numbers_triangle_inequality (m : ℕ) (a : Fin m → 
   | zero =>
     calc |∑ j : Fin 0, a j|
         = |(0 : ℝ)| := by rw [finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 a]   -- `def_finite_sum_of_real_numbers` の `Σ_{j=1}^{0} r_j := 0`（`r_j → a_j`）
-      _ = 0 := abs_of_nonneg le_rfl                                           -- `def_real_absolute_value`（`q → 0`）の `q ≥ 0` の場合
+      _ = 0 := (real_abs_of_nonneg_and_of_neg _).1 le_rfl                     -- `def_real_absolute_value`（`q → 0`）の `q ≥ 0` の場合
       _ = ∑ j : Fin 0, |a j| := (finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 (fun j => |a j|)).symm
                                                                               -- `def_finite_sum_of_real_numbers` の `Σ_{j=1}^{0} r_j := 0`（`r_j → |a_j|`）を右辺から左辺へ
       _ ≤ ∑ j : Fin 0, |a j| := le_rfl                                        -- 人手の「だから成り立つ」（等号の鎖を `≤` へ移す。`m = 1` の段と同じ扱い）

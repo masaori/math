@@ -44,6 +44,7 @@
 `NecSuf/RiemannSum.lean` の `tendsto_riemann_sum`）を章 012 が既に系として使っており、本ファイルは
 それらの具体版を接続するだけだからである。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremCPlusEqualsLambda
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimCPlusLeC
@@ -100,7 +101,7 @@ theorem c_le_twice_c_plus_physical (n : ℕ) {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 :
     set v : Conf (n + 1) → ℝ := fun k => u k + (epsilonReal n *ᵥ u) k with hv
     set vhat : Conf (n + 1) → ℝ := fun k => v k / vecNorm v with hvhat
     -- 準備: `def_real_absolute_value`（`q → x_k`）の `|q| ≥ 0` より `u_k ≥ 0`
-    have hunn : ∀ k, 0 ≤ u k := fun k => abs_nonneg (x k)
+    have hunn : ∀ k, 0 ≤ u k := fun k => (real_abs_of_nonneg_and_of_neg (x k)).2.2
     -- 準備: `real_bilinear_value_at_most_value_at_absolute_vector`（`P → W_ℝ`）より `x^⊤W_ℝx ≤ u^⊤W_ℝu`
     have hxu : x ⬝ᵥ W *ᵥ x ≤ u ⬝ᵥ W *ᵥ u :=
       real_bilinear_value_at_most_value_at_absolute_vector W hWnn x

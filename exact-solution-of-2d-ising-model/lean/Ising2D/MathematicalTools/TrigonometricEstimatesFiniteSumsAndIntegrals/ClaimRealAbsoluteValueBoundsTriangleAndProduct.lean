@@ -12,8 +12,8 @@
 
 ## 人手証明との対応
 
-* 人手 `def_real_absolute_value`（`q ≥ 0` なら `|q| = q`、`q < 0` なら `|q| = -q`）は、Lean の `|q|`（mathlib では `max q (-q)`）を
-  mathlib の `abs_of_nonneg`・`abs_of_neg` で場合分けの形へ開いて読む。この 2 つが定義の 2 つの場合の行に当たる。
+* 人手 `def_real_absolute_value`（`q ≥ 0` なら `|q| = q`、`q < 0` なら `|q| = -q`）の 2 つの場合の行は、その具体版
+  `real_abs_of_nonneg_and_of_neg`（`DefinitionRealAbsoluteValue.lean`）の一つ目・二つ目の成分を引く。
 * 各定理は人手と同じ場合分けをし、各場合の鎖を人手の行と 1 対 1 の `calc` にした
   （`real_number_is_at_most_its_absolute_value` は 1 行・3 行、`negative_absolute_value_is_at_most_real_number` は 3 行・2 行、
   `real_absolute_value_of_nonpositive` の `q = 0` は 4 行、`real_abs_triangle_inequality` は前置きの 2 本の 2 行と 3 行・4 行、
@@ -25,6 +25,7 @@
   前置きの `ab = -(-(ab))` は `real_double_negation` の文字を `p` に替えた `-(-p) = p` を、それぞれ右辺から左辺へ当てる。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesIsNegationOfProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesNegationIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
@@ -40,34 +41,34 @@ theorem real_number_is_at_most_its_absolute_value (q : ℝ) : q ≤ |q| := by
   rcases le_or_gt 0 q with hq | hq
   · -- `q ≥ 0` のとき
     calc q
-        = |q| := (abs_of_nonneg hq).symm                                      -- `def_real_absolute_value`（`q ≥ 0`）
+        = |q| := ((real_abs_of_nonneg_and_of_neg _).1 hq).symm                -- `def_real_absolute_value`（`q ≥ 0`）
       _ ≤ |q| := le_rfl
   · -- `q < 0` のとき
     exact (calc q
         < 0 := hq                                                             -- `q < 0`
       _ < -q := neg_pos.mpr hq                                                -- `q < 0` の両辺の符号を反転する
-      _ = |q| := (abs_of_neg hq).symm).le                                     -- `def_real_absolute_value`（`q < 0`）
+      _ = |q| := ((real_abs_of_nonneg_and_of_neg _).2.1 hq).symm).le            -- `def_real_absolute_value`（`q < 0`）
 
 /-- **`negative_absolute_value_is_at_most_real_number`**: `q ∈ ℝ` について `-|q| ≤ q`。 -/
 theorem negative_absolute_value_is_at_most_real_number (q : ℝ) : -|q| ≤ q := by
   rcases le_or_gt 0 q with hq | hq
   · -- `q ≥ 0` のとき
     calc -|q|
-        = -q := by rw [abs_of_nonneg hq]                                      -- `def_real_absolute_value`（`q ≥ 0`）
+        = -q := by rw [(real_abs_of_nonneg_and_of_neg _).1 hq]                -- `def_real_absolute_value`（`q ≥ 0`）
       _ ≤ 0 := neg_nonpos.mpr hq                                              -- `q ≥ 0` の両辺の符号を反転する
       _ ≤ q := hq                                                             -- `q ≥ 0`
   · -- `q < 0` のとき
     calc -|q|
-        = -(-q) := by rw [abs_of_neg hq]                                      -- `def_real_absolute_value`（`q < 0`）
+        = -(-q) := by rw [(real_abs_of_nonneg_and_of_neg _).2.1 hq]             -- `def_real_absolute_value`（`q < 0`）
       _ = q := neg_neg q                                                      -- ℝ で `-(-q) = q`
       _ ≤ q := le_rfl
 
 /-- **`real_absolute_value_of_nonpositive`**: `q ≤ 0` なら `|q| = -q`（`q < 0` は定義そのもの、`q = 0` は 4 行の鎖）。 -/
 theorem real_absolute_value_of_nonpositive {q : ℝ} (hq : q ≤ 0) : |q| = -q := by
   rcases lt_or_eq_of_le hq with hlt | heq
-  · exact abs_of_neg hlt                                                      -- `def_real_absolute_value`（`q < 0`）
+  · exact (real_abs_of_nonneg_and_of_neg _).2.1 hlt                             -- `def_real_absolute_value`（`q < 0`）
   · calc |q|
-        = q := abs_of_nonneg heq.ge                                           -- `def_real_absolute_value`（`q ≥ 0`）
+        = q := (real_abs_of_nonneg_and_of_neg _).1 heq.ge                     -- `def_real_absolute_value`（`q ≥ 0`）
       _ = 0 := heq                                                            -- `q = 0`
       _ = -0 := real_negation_of_zero_is_zero.symm                            -- `real_negation_of_zero_is_zero` を右辺から左辺へ
       _ = -q := by rw [heq]                                                   -- `q = 0`
@@ -89,12 +90,12 @@ theorem real_abs_triangle_inequality (a b : ℝ) : |a + b| ≤ |a| + |b| := by
   rcases le_or_gt 0 (a + b) with hab | hab
   · -- `a + b ≥ 0` のとき
     calc |a + b|
-        = a + b := abs_of_nonneg hab                                          -- `def_real_absolute_value`（`a + b ≥ 0`）
+        = a + b := (real_abs_of_nonneg_and_of_neg _).1 hab                    -- `def_real_absolute_value`（`a + b ≥ 0`）
       _ ≤ |a| + b := add_le_add ha le_rfl                                     -- `a ≤ |a|` の両辺に `b` を足す
       _ ≤ |a| + |b| := add_le_add le_rfl hb                                   -- `b ≤ |b|` の両辺に `|a|` を足す
   · -- `a + b < 0` のとき
     calc |a + b|
-        = -(a + b) := abs_of_neg hab                                          -- `def_real_absolute_value`（`a + b < 0`）
+        = -(a + b) := (real_abs_of_nonneg_and_of_neg _).2.1 hab                 -- `def_real_absolute_value`（`a + b < 0`）
       _ = (-a) + (-b) := real_negation_of_sum_is_sum_of_negations a b         -- `real_negation_of_sum_is_sum_of_negations`（`x → a, y → b`）
       _ ≤ |a| + (-b) := add_le_add hna le_rfl                                 -- `-a ≤ |a|` の両辺に `-b` を足す
       _ ≤ |a| + |b| := add_le_add le_rfl hnb                                  -- `-b ≤ |b|` の両辺に `|a|` を足す
@@ -105,9 +106,9 @@ theorem real_abs_of_product (a b : ℝ) : |a * b| = |a| * |b| := by
   · -- `a ≥ 0` かつ `b ≥ 0`
     have hab : 0 ≤ a * b := mul_nonneg ha hb                                  -- 非負の実数の積は非負
     calc |a * b|
-        = a * b := abs_of_nonneg hab                                          -- `def_real_absolute_value`（`ab ≥ 0`）
-      _ = |a| * b := by rw [abs_of_nonneg ha]                                 -- `def_real_absolute_value`（`a ≥ 0`）
-      _ = |a| * |b| := by rw [abs_of_nonneg hb]                               -- `def_real_absolute_value`（`b ≥ 0`）
+        = a * b := (real_abs_of_nonneg_and_of_neg _).1 hab                    -- `def_real_absolute_value`（`ab ≥ 0`）
+      _ = |a| * b := by rw [(real_abs_of_nonneg_and_of_neg _).1 ha]           -- `def_real_absolute_value`（`a ≥ 0`）
+      _ = |a| * |b| := by rw [(real_abs_of_nonneg_and_of_neg _).1 hb]         -- `def_real_absolute_value`（`b ≥ 0`）
   · -- `a ≥ 0` かつ `b < 0`
     have h0 : 0 ≤ a * (-b) := mul_nonneg ha (neg_pos.mpr hb).le              -- `-b > 0` なので非負の実数の積
     have hab : a * b ≤ 0 :=
@@ -118,8 +119,8 @@ theorem real_abs_of_product (a b : ℝ) : |a * b| = |a| * |b| := by
     calc |a * b|
         = -(a * b) := real_absolute_value_of_nonpositive hab                  -- `real_absolute_value_of_nonpositive`（`q → ab`）
       _ = a * (-b) := (real_times_negation_is_negation_of_product a b).symm   -- `real_times_negation_is_negation_of_product`（`x → a`、`t → b`）を右辺から左辺へ
-      _ = |a| * (-b) := by rw [abs_of_nonneg ha]                              -- `def_real_absolute_value`（`a ≥ 0`）
-      _ = |a| * |b| := by rw [abs_of_neg hb]                                  -- `def_real_absolute_value`（`b < 0`）
+      _ = |a| * (-b) := by rw [(real_abs_of_nonneg_and_of_neg _).1 ha]        -- `def_real_absolute_value`（`a ≥ 0`）
+      _ = |a| * |b| := by rw [(real_abs_of_nonneg_and_of_neg _).2.1 hb]         -- `def_real_absolute_value`（`b < 0`）
   · -- `a < 0` かつ `b ≥ 0`
     have h0 : 0 ≤ (-a) * b := mul_nonneg (neg_pos.mpr ha).le hb              -- `-a > 0` なので非負の実数の積
     have hab : a * b ≤ 0 :=
@@ -130,17 +131,17 @@ theorem real_abs_of_product (a b : ℝ) : |a * b| = |a| * |b| := by
     calc |a * b|
         = -(a * b) := real_absolute_value_of_nonpositive hab                  -- `real_absolute_value_of_nonpositive`（`q → ab`）
       _ = (-a) * b := (real_negation_times_is_negation_of_product a b).symm   -- `real_negation_times_is_negation_of_product`（`x → a`、`t → b`）を右辺から左辺へ
-      _ = |a| * b := by rw [abs_of_neg ha]                                    -- `def_real_absolute_value`（`a < 0`）
-      _ = |a| * |b| := by rw [abs_of_nonneg hb]                               -- `def_real_absolute_value`（`b ≥ 0`）
+      _ = |a| * b := by rw [(real_abs_of_nonneg_and_of_neg _).2.1 ha]           -- `def_real_absolute_value`（`a < 0`）
+      _ = |a| * |b| := by rw [(real_abs_of_nonneg_and_of_neg _).1 hb]         -- `def_real_absolute_value`（`b ≥ 0`）
   · -- `a < 0` かつ `b < 0`
     have hab : 0 ≤ a * b :=
       calc a * b
           = (-a) * (-b) := (real_negation_times_negation_is_product a b).symm -- `real_negation_times_negation_is_product`（`a → a`、`b → b`）を右辺から左辺へ
         _ ≥ 0 := mul_nonneg (neg_pos.mpr ha).le (neg_pos.mpr hb).le          -- `-a > 0`、`-b > 0` なので非負の実数の積
     calc |a * b|
-        = a * b := abs_of_nonneg hab                                          -- `def_real_absolute_value`（`ab ≥ 0`）
+        = a * b := (real_abs_of_nonneg_and_of_neg _).1 hab                    -- `def_real_absolute_value`（`ab ≥ 0`）
       _ = (-a) * (-b) := (real_negation_times_negation_is_product a b).symm   -- `real_negation_times_negation_is_product`（`a → a`、`b → b`）を右辺から左辺へ
-      _ = |a| * (-b) := by rw [abs_of_neg ha]                                 -- `def_real_absolute_value`（`a < 0`）
-      _ = |a| * |b| := by rw [abs_of_neg hb]                                  -- `def_real_absolute_value`（`b < 0`）
+      _ = |a| * (-b) := by rw [(real_abs_of_nonneg_and_of_neg _).2.1 ha]        -- `def_real_absolute_value`（`a < 0`）
+      _ = |a| * |b| := by rw [(real_abs_of_nonneg_and_of_neg _).2.1 hb]         -- `def_real_absolute_value`（`b < 0`）
 
 end Ising2D

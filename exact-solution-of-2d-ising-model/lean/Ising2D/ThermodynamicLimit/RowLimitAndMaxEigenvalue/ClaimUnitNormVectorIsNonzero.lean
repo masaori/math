@@ -21,6 +21,7 @@
 `ℝ` の完備性も使わない。ノルムの形（`√` と `|·|^2` の和）そのものが主張の中身で、ほどく構造が無い
 （`ClaimSqrtOfRealZeroIsZero.lean` と同じ扱い）。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.RealMatrixBilinearFormAndNorm
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealAbsoluteValueAndOfRealSum
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfRealZeroIsZero
@@ -43,7 +44,7 @@ theorem ne_zero_of_unit_norm {x : n → ℝ} (hx : vecNorm x = 1) : x ≠ 0 := b
                                                                             -- Lean の `vecNormSq`（`Σ x_j^2`）と `def_matrix_norm`（`Σ|x_j|^2`）の書き方の差を埋める段
       _ = Real.sqrt (∑ _j : n, |(0 : ℝ)| ^ 2) := rfl                         -- `x_j = 0` を各項へ
       _ = Real.sqrt (∑ _j : n, (0 : ℝ) ^ 2) := by
-          rw [abs_of_nonneg (le_refl (0 : ℝ))]                              -- `def_real_absolute_value` の `0 ≥ 0` の場合 `|0| = 0` を各項へ
+          rw [(real_abs_of_nonneg_and_of_neg _).1 (le_refl (0 : ℝ))]        -- `def_real_absolute_value` の `0 ≥ 0` の場合 `|0| = 0` を各項へ
       _ = Real.sqrt (∑ _j : n, (0 : ℝ)) := by rw [zero_pow two_ne_zero]      -- `ℝ` で `0^2 = 0` を各項へ
       _ = Real.sqrt 0 := by rw [Finset.sum_const_zero]                      -- `def_finite_sum_of_real_numbers` の和と `0 + 0 = 0`（具体版が無いので mathlib）
       _ = 0 := sqrt_of_real_zero_is_zero                                    -- `sqrt_of_real_zero_is_zero`

@@ -6395,6 +6395,7 @@ i
     kind: "definition",
     title: { text: "実数の絶対値" },
     labels: ["def_real_absolute_value"],
+    lean: ["Ising2D.real_abs_of_nonneg_and_of_neg"],
     statement: [
       paragraph([
         math(String.raw`q \in \mathbb{R}`),
@@ -6429,6 +6430,7 @@ q & (q \geq 0),\\
       status: "added",
       notes: [
         "2026-11-06: 原文（Typst）に対応ブロックは無い。本文の各所が「実数の絶対値の定め方」を名前だけで使っていたが、引ける定義のブロックが無かった。def_rayleigh_sup の上に有界であることの鎖を引ける形にするために足した主張（real_number_is_at_most_its_absolute_value ほか）が引けるよう、先に置いた。既存の名前だけの箇所は、それぞれのブロックを扱うときに参照へ替える。",
+        "2026-11-30（Lean の点検の直し（並列）、未定義の記号の行「臨界点の主張を通しの定理に書くのに要る記号」の ℝ の絶対値）: 定義の式は不変。欄 lean に具体版 Ising2D.real_abs_of_nonneg_and_of_neg（MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionRealAbsoluteValue.lean）を置いた。mathlib の ℝ の |q| は束の上限 q ⊔ (−q) として定められており、場合分けの式と定義として等しくはないので、def_int_absolute_value と同じく、場合分けの二つの式と、定義に続けて述べる |q| ∈ ℝ_{≥0} が成り立つことを補題一本で示す（非負性は本文と同じく二つの場合の式から示す）。",
       ],
     },
   },

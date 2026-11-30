@@ -36,6 +36,7 @@
 `dotProduct_mulVec_eq_real_bilinear_value`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/RealMatrixBilinearFormAndNorm.lean`）が mathlib の `⬝ᵥ`・`*ᵥ` の定義を人手の和の形へ開く（`def_real_bilinear_value` の行に当たる）。
 有限和の主張は、添字が有限型 `n` の和に当てる `_fintype` 版（`ClaimFiniteSumsOfRealNumbers.lean`）を引く。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimPsdCauchySchwarz
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
@@ -159,12 +160,12 @@ theorem vecNorm_single (i₁ : n) : vecNorm (Pi.single i₁ (1 : ℝ)) = 1 := by
   have hoff : ∀ i, i ≠ i₁ → |(Pi.single i₁ (1 : ℝ) : n → ℝ) i| ^ 2 = 0 := fun i hi =>
     calc |(Pi.single i₁ (1 : ℝ) : n → ℝ) i| ^ 2
         = |(0 : ℝ)| ^ 2 := by rw [Pi.single_eq_of_ne hi]                    -- `i ≠ 1` なので `(e_1)_i = 0`
-      _ = (0 : ℝ) ^ 2 := by rw [abs_of_nonneg (le_refl (0 : ℝ))]     -- `def_real_absolute_value` の `0 ≥ 0` の場合 `|0| = 0`
+      _ = (0 : ℝ) ^ 2 := by rw [(real_abs_of_nonneg_and_of_neg _).1 (le_refl (0 : ℝ))] -- `def_real_absolute_value` の `0 ≥ 0` の場合 `|0| = 0`
       _ = 0 := zero_pow two_ne_zero                                         -- `ℝ` で `0^2 = 0`
   have hon : |(Pi.single i₁ (1 : ℝ) : n → ℝ) i₁| ^ 2 = 1 :=
     calc |(Pi.single i₁ (1 : ℝ) : n → ℝ) i₁| ^ 2
         = |(1 : ℝ)| ^ 2 := by rw [Pi.single_eq_same]                        -- `(e_1)_1 = 1`
-      _ = (1 : ℝ) ^ 2 := by rw [abs_of_nonneg (zero_le_one' ℝ)]      -- `def_real_absolute_value` の `1 ≥ 0` の場合 `|1| = 1`
+      _ = (1 : ℝ) ^ 2 := by rw [(real_abs_of_nonneg_and_of_neg _).1 (zero_le_one' ℝ)] -- `def_real_absolute_value` の `1 ≥ 0` の場合 `|1| = 1`
       _ = 1 := power_of_real_one_is_one 2                                   -- `power_of_real_one_is_one`（`m → 2`）
   calc vecNorm (Pi.single i₁ (1 : ℝ))
       = Real.sqrt (∑ i, |(Pi.single i₁ (1 : ℝ) : n → ℝ) i| ^ 2) := by

@@ -56,6 +56,7 @@
 - 人手の `ℝ` の分配律・結合律・交換律と、同類項の加法は `ring` で、商と順序の行は mathlib の `div_le_div_of_nonneg_right`・
   `mul_div_cancel_*`・`mul_le_mul_of_nonneg_left` で書く（人手のこれらの行には参照が無い）。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimMomentLogConvexity
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
@@ -78,14 +79,14 @@ variable {M : ℕ}
 theorem abs_sq_of_real_number_nonneg (q : ℝ) : |q| ^ 2 ≥ 0 :=
   calc |q| ^ 2
       = |q| * |q| := square_of_real_number_is_product |q|                   -- `square_of_real_number_is_product`（`r → |z_j|`）
-    _ ≥ 0 := mul_nonneg (abs_nonneg q) (abs_nonneg q)                       -- `def_real_absolute_value`（`q → z_j`）の `|q| ≥ 0` と、ℝ の順序で非負の数の積は非負
+    _ ≥ 0 := mul_nonneg (real_abs_of_nonneg_and_of_neg q).2.2 (real_abs_of_nonneg_and_of_neg q).2.2                   -- `def_real_absolute_value`（`q → z_j`）の `|q| ≥ 0` と、ℝ の順序で非負の数の積は非負
 
 /-- 人手【`(W_ℝ)^n` の半正定値性】の `z_{j_0} ≠ 0` なら `|z_{j_0}| > 0`（`def_real_absolute_value` の場合分け）。 -/
 theorem abs_pos_of_real_number_ne_zero {q : ℝ} (hq : q ≠ 0) : |q| > 0 := by
   rcases lt_or_gt_of_ne hq.symm with h | h
-  · rw [abs_of_nonneg h.le]                                                 -- `q > 0` なので `q ≥ 0` で `|q| = q`（`def_real_absolute_value` の `q ≥ 0` の場合）
+  · rw [(real_abs_of_nonneg_and_of_neg _).1 h.le]                           -- `q > 0` なので `q ≥ 0` で `|q| = q`（`def_real_absolute_value` の `q ≥ 0` の場合）
     exact h
-  · rw [abs_of_neg h]                                                       -- `q < 0` なら `|q| = -q`（`def_real_absolute_value`）
+  · rw [(real_abs_of_nonneg_and_of_neg _).2.1 h]                              -- `q < 0` なら `|q| = -q`（`def_real_absolute_value`）
     exact neg_pos.mpr h                                                     -- `-q > 0`
 
 /-- 人手【`(W_ℝ)^n` の半正定値性】の `z_{j_0} ≠ 0` なら `‖z‖^2 > 0`（4 行）。 -/

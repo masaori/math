@@ -21,7 +21,7 @@
 | 7 行目: 各辺を `ι(M_col)ι(N_row) ∈ ℝ_{>0}` で割る | `s7` |
 | 8 行目: ℝ の四則（共通の因子 `ι(N_row)`、`ι(M_col)` を約す） | `e1`〜`e3` と `s8` |
 | 9 行目: 各辺から `(1/ι(M_col)) log c` を引く | `s9` |
-| 10 行目: `def_real_absolute_value` の `q ≥ 0` の場合を 9 行目の `0 ≤ …` に | `abs_of_nonneg s9.1` |
+| 10 行目: `def_real_absolute_value` の `q ≥ 0` の場合を 9 行目の `0 ≤ …` に | `(real_abs_of_nonneg_and_of_neg _).1 s9.1` |
 | 準備: `log 2 > log 1 = log(exp 0) = 0` | `log_two_pos` の 3 段の `calc` |
 | `ε > 0` を取り、`log 2/ε > 0`（正の数を正の数で割る） | `intro ε hε`、`ht` |
 | アルキメデス性を `t = log 2/ε` に使い、`log 2/ε < ι(N_0)` の `N_0 ∈ ℤ` を取る | `exists_int_gt`（`N_0` は `ℤ` の `n`、`ι(N_0)` は `Int.cast`） |
@@ -40,7 +40,7 @@
 
 人手の `log` は `def_real_logarithm_positive` で、Lean は mathlib の `Real.log` で表す（具体版は無い）。
 準備の `scalar_exp_zero`・`def_real_logarithm_positive` の `log(exp x) = x` は mathlib の `Real.exp_zero`・`Real.log_exp`、
-人手の `def_real_absolute_value` は mathlib の `|·|` で表し、`q ≥ 0` の場合を `abs_of_nonneg` で引く。ℝ のアルキメデス性（`t < ι(m)` となる `m ∈ ℤ`）は mathlib の `exists_int_gt` で表す。人手の `ι_{ℤ→ℝ}` は `inclusion_zz_to_rr` で、
+人手の `def_real_absolute_value` は mathlib の `|·|` で表し、`q ≥ 0` の場合をその具体版 `real_abs_of_nonneg_and_of_neg` の一つ目の成分で引く。ℝ のアルキメデス性（`t < ι(m)` となる `m ∈ ℤ`）は mathlib の `exists_int_gt` で表す。人手の `ι_{ℤ→ℝ}` は `inclusion_zz_to_rr` で、
 `ℤ_{≥1}` の `M_col`・`N_row` は Lean の `ℕ` の埋め込み `(M : ℝ)`・`(N : ℝ)`、`N_0 ∈ ℤ` は `Int.cast` で書く（`ClaimInclusionOfIntegersIntoRealNumbers.lean`）。実数列の収束（`def_matrix_norm` の 1 行 1 列の行列のノルムは絶対値）は
 mathlib の距離 `dist x y = |x − y|` による `Metric.tendsto_atTop` で表す。
 人手の主張のとおり、ここで実対数と極限による ℝ 脱出をする。
@@ -57,6 +57,7 @@ mathlib の距離 `dist x y = |x − y|` による `Metric.tendsto_atTop` で表
 * `def_rayleigh_sup`: `c(M) > 0`
   → 仮定 `hc`
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRealLogStrictlyIncreasing
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimRealLogOfPower
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
@@ -131,7 +132,7 @@ theorem abs_log_Z_sub_log_c_le
       ∧ 1 / ((M : ℝ) * N) * Real.log (Z N) - 1 / (M : ℝ) * Real.log c ≤ Real.log 2 / N :=
     ⟨sub_nonneg.2 s8.1, sub_le_iff_le_add'.2 s8.2⟩
   -- 10 行目: `def_real_absolute_value` の `q ≥ 0` の場合を 9 行目の `0 ≤ …` に
-  rw [abs_of_nonneg s9.1]
+  rw [(real_abs_of_nonneg_and_of_neg _).1 s9.1]                                -- `def_real_absolute_value` の `q ≥ 0` の場合
   exact s9.2
 
 /-- **`log 2 > 0`**（人手証明 `limit_of_log_Z_in_N_row` の準備）。 -/

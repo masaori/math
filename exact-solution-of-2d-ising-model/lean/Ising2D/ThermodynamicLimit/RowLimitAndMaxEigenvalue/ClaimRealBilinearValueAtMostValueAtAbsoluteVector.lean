@@ -10,7 +10,7 @@
 | 人手 | Lean |
 | --- | --- |
 | 準備: 各 `k` の `\|Σ_l x_kP_klx_l\| ≤ Σ_l\|x_kP_klx_l\|`（`finite_sum_of_real_numbers_triangle_inequality`） | `abs_real_bilinear_row_le_row_abs_sum` |
-| 準備: `P_kl ≥ 0` なので `\|P_kl\| = P_kl`（`def_real_absolute_value` の `q ≥ 0` の場合） | `abs_of_nonneg (hP k l)` |
+| 準備: `P_kl ≥ 0` なので `\|P_kl\| = P_kl`（`def_real_absolute_value` の `q ≥ 0` の場合） | `(real_abs_of_nonneg_and_of_neg _).1 (hP k l)` |
 | 主張の 9 行の鎖 | `real_bilinear_value_at_most_value_at_absolute_vector` の `calc` の 9 段 |
 
 - 人手の `x^⊤Px`（`def_real_bilinear_value` の `Σ_kΣ_l (x_kP_kl)x_l`）は Lean の `x ⬝ᵥ P *ᵥ x` で、
@@ -25,6 +25,7 @@
 `NecSuf/PermMatrix.lean` の `quad_le_quad_absVec` は、`c_between_Lambda_half_and_twice_Lambda_half` の Step 2 の前の形の形式化の記録（`NecSuf/EvenSectorUpperBound.lean`）と
 `(−)` セクターの必要十分版の記録（`NecSuf/PermSector.lean`）の部品で、係数が ℝ に固定されているので、この主張の必要十分版には当てない。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.DefinitionRayleighSup
 
 set_option linter.unusedSectionVars false
@@ -63,7 +64,7 @@ theorem real_bilinear_value_at_most_value_at_absolute_vector (P : Matrix n n ℝ
           rw [real_abs_of_product (x k) (P k l)]                     -- `real_abs_of_product`（`a → x_k`、`b → P_kl`）を各項へ
     _ = ∑ k, ∑ l, |x k| * P k l * |x l| :=
         Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by
-          rw [abs_of_nonneg (hP k l)]                                -- `|P_kl| = P_kl`（準備。`def_real_absolute_value` の `q ≥ 0` の場合）を各項へ
+          rw [(real_abs_of_nonneg_and_of_neg _).1 (hP k l)]          -- `|P_kl| = P_kl`（準備。`def_real_absolute_value` の `q ≥ 0` の場合）を各項へ
     _ = ∑ k, ∑ l, (fun k => |x k|) k * P k l * (fun k => |x k|) l :=
         rfl                                                          -- `u_k := |x_k|` を各項へ
     _ = (fun k => |x k|) ⬝ᵥ P *ᵥ (fun k => |x k|) :=

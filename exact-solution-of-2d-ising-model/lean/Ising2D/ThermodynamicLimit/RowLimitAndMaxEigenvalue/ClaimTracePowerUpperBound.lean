@@ -49,6 +49,7 @@
   本文に対応する主張は `finite_sum_with_single_nonzero_term`（係数 `ℂ`）で、`ℝ` の版は本文に無い）。
 - 人手の `ℝ` の冪の指数法則・平方の単調性は mathlib の `pow_mul`・`pow_succ'`・`pow_le_pow_left₀` で書く。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimOperatorBound
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimNormOfNormalizedRealVectorIsOne
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealMatrixOfRealEntryMatrixPreservesProductAndPower
@@ -74,7 +75,7 @@ theorem norm_of_standard_basis_vector (k : Conf M) : vecNorm (Pi.single k (1 : �
   have hoff : ∀ i, i ≠ k → |(Pi.single k (1 : ℝ) : Conf M → ℝ) i| ^ 2 = 0 := fun i hi =>
     calc |(Pi.single k (1 : ℝ) : Conf M → ℝ) i| ^ 2
         = |(0 : ℝ)| ^ 2 := by rw [Pi.single_eq_of_ne hi]                    -- `i ≠ k` なので `(e_k)_i = 0`
-      _ = (0 : ℝ) ^ 2 := by rw [abs_of_nonneg (le_refl (0 : ℝ))]            -- `def_real_absolute_value` の `0 ≥ 0` の場合 `|0| = 0`
+      _ = (0 : ℝ) ^ 2 := by rw [(real_abs_of_nonneg_and_of_neg _).1 (le_refl (0 : ℝ))] -- `def_real_absolute_value` の `0 ≥ 0` の場合 `|0| = 0`
       _ = 0 := zero_pow two_ne_zero                                         -- `ℝ` で `0^2 = 0`
   calc vecNorm (Pi.single k (1 : ℝ))
       = Real.sqrt (∑ i, |(Pi.single k (1 : ℝ) : Conf M → ℝ) i| ^ 2) := by
@@ -90,7 +91,7 @@ theorem norm_of_standard_basis_vector (k : Conf M) : vecNorm (Pi.single k (1 : �
         rw [Finset.sum_ite_eq' Finset.univ k, if_pos (Finset.mem_univ k)]
                                                                             -- `ℝ` で `0 + a = a` と `a + 0 = a` を左から順に（`def_finite_sum_of_real_numbers`。具体版が無いので mathlib。`vecNorm_single` と同じ）
     _ = Real.sqrt (|(1 : ℝ)| ^ 2) := by rw [Pi.single_eq_same]              -- `(e_k)_k = 1`
-    _ = Real.sqrt ((1 : ℝ) ^ 2) := by rw [abs_of_nonneg (zero_le_one' ℝ)]   -- `def_real_absolute_value` の `1 ≥ 0` の場合 `|1| = 1`
+    _ = Real.sqrt ((1 : ℝ) ^ 2) := by rw [(real_abs_of_nonneg_and_of_neg _).1 (zero_le_one' ℝ)] -- `def_real_absolute_value` の `1 ≥ 0` の場合 `|1| = 1`
     _ = Real.sqrt 1 := by rw [power_of_real_one_is_one 2]                   -- `power_of_real_one_is_one`（`m → 2`）
     _ = 1 := sqrt_of_real_one_is_one                                        -- `sqrt_of_real_one_is_one`
 
