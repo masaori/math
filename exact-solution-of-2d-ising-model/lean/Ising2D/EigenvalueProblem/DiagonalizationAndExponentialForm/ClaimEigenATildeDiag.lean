@@ -79,6 +79,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTwoSidedInverseOfTwoByTwo
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatColumnwise
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimColumnMatrixTimesDiagonalMatrix
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
@@ -874,7 +875,7 @@ Step 4 の冒頭は `two_sided_inverse_of_two_by_two_with_nonzero_det`（`B → 
 その逆元とする。Lean の `(checkPmat …)⁻¹` は mathlib の逆行列なので、それが `h` に等しいこと（人手の逆元の一意性。
 mathlib との接点は `P̌⁻¹ P̌ = I` の 1 段）を `inv_eq_detInv_smul_adjTwo` で、`P̌_μ h = I` を具体版 `mul_detInv_smul_adjTwo` で受ける（2 段目）。
 人手の右辺 `P̌_μ Ď_μ P̌_μ^{-1}` は `(P̌_μ Ď_μ) P̌_μ^{-1}` と読み（statement）、Lean の積は左結合なので鎖の最後の辺がそのまま右辺である。
-`mat_mult_associative` は具体版が無く、既存の慣行どおり mathlib の `Matrix.mul_assoc` を引く。 -/
+本文 `mat_mult_associative` は、その具体版を `m, n, p, q → 2` で引く。 -/
 theorem AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv
     (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     AMat P.const (thetaTilde M μ)
@@ -889,8 +890,8 @@ theorem AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv
           -- 2 行目: `def_invertible_elements_of_R`（`M → 1`、`g → P̌_μ`）の `g g^{-1} = I` を右辺から左辺へ
           -- （`P̌_μ^{-1} = h` は逆元の一意性、`P̌_μ h = I` は `two_sided_inverse_of_two_by_two_with_nonzero_det`）
     _ = (AMat P.const (thetaTilde M μ) * checkPmat P.const M μ) * (checkPmat P.const M μ)⁻¹ :=
-        (Matrix.mul_assoc _ _ _).symm
-          -- 3 行目: `mat_mult_associative`（`A → A(θ~_μ)`、`B → P̌_μ`、`C → P̌_μ^{-1}`）を右辺から左辺へ
+        (mat_mult_associative _ _ _).symm
+          -- 3 行目: `mat_mult_associative`（`m, n, p, q → 2`、`A → A(θ~_μ)`、`B → P̌_μ`、`C → P̌_μ^{-1}`）を右辺から左辺へ
     _ = (checkPmat P.const M μ * checkDmat P.const M μ) * (checkPmat P.const M μ)⁻¹ := by
         rw [AMat_mul_checkPmat P hM μ]
           -- 4 行目: Step 2 の `A(θ~_μ) P̌_μ = P̌_μ Ď_μ`

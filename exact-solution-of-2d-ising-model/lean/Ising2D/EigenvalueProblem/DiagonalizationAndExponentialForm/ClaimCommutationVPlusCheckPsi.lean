@@ -131,8 +131,8 @@ theorem rowApply_checkPsi_row (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : �
             * checkPmat P.const M μ) := by
         rw [← AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv P hM μ] -- `A = P̌ Ď P̌^{-1}`
     _ = rowMul (checkZ M μ, checkY M μ) (checkPmat P.const M μ * checkDmat P.const M μ) := by
-        rw [Matrix.mul_assoc (checkPmat P.const M μ * checkDmat P.const M μ),
-          Matrix.nonsing_inv_mul _ hdet, Matrix.mul_one]                -- `P̌^{-1} P̌ = I`
+        rw [mat_mult_associative (checkPmat P.const M μ * checkDmat P.const M μ),
+          Matrix.nonsing_inv_mul _ hdet, Matrix.mul_one]                -- `mat_mult_associative`（`m, n, p, q → 2`）と `P̌^{-1} P̌ = I`
     _ = rowMul (rowMul (checkZ M μ, checkY M μ) (checkPmat P.const M μ)) (checkDmat P.const M μ) :=
         (rowMul_rowMul _ _ _).symm                                      -- 準備 2（結合律）
     _ = rowMul (checkPsiDag P.const M μ, checkPsi P.const M μ) (checkDmat P.const M μ) := by

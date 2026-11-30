@@ -41,7 +41,7 @@ Lean の `TVPlus_apply_checkZ`・`TVPlus_apply_checkY` の `calc` の 12 段と�
 | 2 列を並べる鎖の行と根拠 | Lean |
 | --- | --- |
 | 1 行目 (z)・(y) の鎖 | `TVPlus_apply_checkZ`・`TVPlus_apply_checkY` |
-| 2 行目 `mat_mult_associative` を 2 成分へ | `Matrix.mulVec_mulVec` |
+| 2 行目 `mat_mult_associative` を 2 成分へ | 具体版 `mat_mult_associative_mulVec`（`q → 1`） |
 | 3 行目 準備の `(A, B)w` の約束（`w` の成分を取る） | `rfl` |
 | 4 行目 `mat_mult` を 4 成分へ | `rfl`（`Matrix.mulVec` の成分） |
 | 5 行目 `(β_j)_{l1} = (B_1(θ~))_{lj}` | `rfl` |
@@ -68,6 +68,7 @@ Lean の `TVPlus_apply_checkZ`・`TVPlus_apply_checkY` の `calc` の 12 段と�
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTActionsOnCheck
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimFactorizationATheta
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionVPlus
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimPairTimesMatrixTimesColumnAssociative
 
@@ -213,8 +214,8 @@ theorem TVPlus_checkZ_checkY (hM : M ≠ 0) (K : IsingConst) (μ : ℤ) (K1 K2st
                     -- 1 行目: (z)・(y) の鎖
       _ = (rowMulCol (checkZ M μ, checkY M μ) ((B1 * B2) *ᵥ β₁),
             rowMulCol (checkZ M μ, checkY M μ) ((B1 * B2) *ᵥ β₂)) := by
-          rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec]
-                    -- 2 行目: `mat_mult_associative` を 2 成分へ同時適用
+          rw [← mat_mult_associative_mulVec, ← mat_mult_associative_mulVec]
+                    -- 2 行目: `mat_mult_associative`（`m, n, p → 2`、`q → 1`）を右辺から左辺へ、2 成分へ同時適用
       _ = (rowMulCol (checkZ M μ, checkY M μ) (fun i => ((B1 * B2) *ᵥ β₁) i),
             rowMulCol (checkZ M μ, checkY M μ) (fun i => ((B1 * B2) *ᵥ β₂) i)) := rfl
                     -- 3 行目: 準備の `(A, B)w` の約束（`w` の成分を取る）を 2 成分へ同時適用

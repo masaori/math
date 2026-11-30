@@ -34,6 +34,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimE
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerFamilyOfSpanningFamilySpans
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteProductOfMatrices
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimTwiceTimesInverseOfTwoIsOriginalInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimSumPlusAndMinusDifferenceInCC
@@ -102,7 +103,7 @@ theorem sigmaXPrefixProduct_eq_finiteMatrixProduct :
 /-- 人手 Step 2 の可換の式 `σ_k^xP_r = P_rσ_k^x`（`r ∈ {0, …, k-1}`）。
 人手の 1 始まりのサイト `k` は Lean の `k : Fin M`（0 始まり）の `k + 1` なので、人手の `r ≤ k - 1` は Lean の `r ≤ k`。
 `r = 0` の 4 行と、一段の 7 行の鎖と 1 段ずつの `calc`。
-`mat_mult_associative` の Lean の具体版は無いので、その段は `mul_assoc`（行列の積の結合律）で閉じる。 -/
+`mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を引く。 -/
 theorem sigmaX_mul_sigmaXPrefixProduct_comm (k : Fin M) :
     ∀ r : ℕ, r ≤ (k : ℕ) → sigmaX k * sigmaXPrefixProduct M r = sigmaXPrefixProduct M r * sigmaX k
   | 0, _ =>
@@ -122,15 +123,15 @@ theorem sigmaX_mul_sigmaXPrefixProduct_comm (k : Fin M) :
     calc sigmaX k * sigmaXPrefixProduct M (r + 1)
         = sigmaX k * (sigmaXPrefixProduct M r * sigmaX ⟨r, hrM⟩) := by
           rw [sigmaXPrefixProduct_succ_of_lt r hrM]                -- `P_{r+1}` の定義
-      _ = (sigmaX k * sigmaXPrefixProduct M r) * sigmaX ⟨r, hrM⟩ := (mul_assoc _ _ _).symm
+      _ = (sigmaX k * sigmaXPrefixProduct M r) * sigmaX ⟨r, hrM⟩ := (mat_mult_associative_tensorPow _ _ _).symm
                                   -- `mat_mult_associative`（`A → σ_k^x`, `B → P_r`, `C → σ_{r+1}^x`）を右辺から左辺へ
       _ = (sigmaXPrefixProduct M r * sigmaX k) * sigmaX ⟨r, hrM⟩ := by rw [ih]   -- 帰納法の仮定
-      _ = sigmaXPrefixProduct M r * (sigmaX k * sigmaX ⟨r, hrM⟩) := mul_assoc _ _ _
+      _ = sigmaXPrefixProduct M r * (sigmaX k * sigmaX ⟨r, hrM⟩) := mat_mult_associative_tensorPow _ _ _
                                   -- `mat_mult_associative`（`A → P_r`, `B → σ_k^x`, `C → σ_{r+1}^x`）
       _ = sigmaXPrefixProduct M r * (sigmaX ⟨r, hrM⟩ * sigmaX k) := by
           rw [sigmaX, sigmaX, siteOp_mul_comm hne]
                                   -- `distinct_site_pauli_matrices_commute`（`j → k`, `k → r+1`, `a, b → x`）
-      _ = (sigmaXPrefixProduct M r * sigmaX ⟨r, hrM⟩) * sigmaX k := (mul_assoc _ _ _).symm
+      _ = (sigmaXPrefixProduct M r * sigmaX ⟨r, hrM⟩) * sigmaX k := (mat_mult_associative_tensorPow _ _ _).symm
                                   -- `mat_mult_associative`（`A → P_r`, `B → σ_{r+1}^x`, `C → σ_k^x`）を右辺から左辺へ
       _ = sigmaXPrefixProduct M (r + 1) * sigmaX k := by
           rw [sigmaXPrefixProduct_succ_of_lt r hrM]                -- `P_{r+1}` の定義を右辺から左辺へ
@@ -151,15 +152,15 @@ theorem sigmaXPrefixProduct_mul_self : ∀ r : ℕ, r ≤ M → sigmaXPrefixProd
         = (sigmaXPrefixProduct M r * sigmaX ⟨r, hrM⟩) * (sigmaXPrefixProduct M r * sigmaX ⟨r, hrM⟩) := by
           rw [sigmaXPrefixProduct_succ_of_lt r hrM]                -- `P_{r+1}` の定義を 2 か所へ
       _ = sigmaXPrefixProduct M r * (sigmaX ⟨r, hrM⟩ * (sigmaXPrefixProduct M r * sigmaX ⟨r, hrM⟩)) :=
-          mul_assoc _ _ _
+          mat_mult_associative_tensorPow _ _ _
                                   -- `mat_mult_associative`（`A → P_r`, `B → σ_{r+1}^x`, `C → P_rσ_{r+1}^x`）
       _ = sigmaXPrefixProduct M r * ((sigmaX ⟨r, hrM⟩ * sigmaXPrefixProduct M r) * sigmaX ⟨r, hrM⟩) := by
-          rw [mul_assoc (sigmaX ⟨r, hrM⟩)]
+          rw [mat_mult_associative_tensorPow (sigmaX ⟨r, hrM⟩)]
                                   -- `mat_mult_associative`（`A → σ_{r+1}^x`, `B → P_r`, `C → σ_{r+1}^x`）を右辺から左辺へ
       _ = sigmaXPrefixProduct M r * ((sigmaXPrefixProduct M r * sigmaX ⟨r, hrM⟩) * sigmaX ⟨r, hrM⟩) := by
           rw [hcomm]                                                -- 可換の式（`k → r+1`）
       _ = sigmaXPrefixProduct M r * (sigmaXPrefixProduct M r * (sigmaX ⟨r, hrM⟩ * sigmaX ⟨r, hrM⟩)) := by
-          rw [mul_assoc (sigmaXPrefixProduct M r) (sigmaX ⟨r, hrM⟩)]
+          rw [mat_mult_associative_tensorPow (sigmaXPrefixProduct M r) (sigmaX ⟨r, hrM⟩)]
                                   -- `mat_mult_associative`（`A → P_r`, `B → σ_{r+1}^x`, `C → σ_{r+1}^x`）
       _ = sigmaXPrefixProduct M r * (sigmaXPrefixProduct M r * (1 : TensorPow M)) := by
           rw [sigmaX_mul_self]                                      -- Step 1 の `σ_k^xσ_k^x = I`（`k → r+1`）
@@ -226,7 +227,7 @@ theorem sigmaZ_eq_sigmaXPrefixProduct_mul (r : ℕ) (h : r + 1 < M) :
       = sigmaXPrefixProduct M (r + 1) * (sigmaXPrefixProduct M (r + 1) * sigmaZ ⟨r + 1, h⟩) := by
         rw [Z_eq_sigmaXPrefixProduct_mul]                           -- 直前の `Z_m = P_{m-1}σ_m^z`
     _ = (sigmaXPrefixProduct M (r + 1) * sigmaXPrefixProduct M (r + 1)) * sigmaZ ⟨r + 1, h⟩ :=
-        (mul_assoc _ _ _).symm
+        (mat_mult_associative_tensorPow _ _ _).symm
                                   -- `mat_mult_associative`（`A, B → P_{m-1}`, `C → σ_m^z`）を右辺から左辺へ
     _ = (1 : TensorPow M) * sigmaZ ⟨r + 1, h⟩ := by
         rw [sigmaXPrefixProduct_mul_self (r + 1) (le_of_lt h)]      -- 二乗の式（`r → m-1`）
@@ -241,7 +242,7 @@ theorem sigmaY_eq_sigmaXPrefixProduct_mul (r : ℕ) (h : r + 1 < M) :
       = sigmaXPrefixProduct M (r + 1) * (sigmaXPrefixProduct M (r + 1) * sigmaY ⟨r + 1, h⟩) := by
         rw [Y_eq_sigmaXPrefixProduct_mul]                           -- 直前の `Y_m = P_{m-1}σ_m^y`
     _ = (sigmaXPrefixProduct M (r + 1) * sigmaXPrefixProduct M (r + 1)) * sigmaY ⟨r + 1, h⟩ :=
-        (mul_assoc _ _ _).symm
+        (mat_mult_associative_tensorPow _ _ _).symm
                                   -- `mat_mult_associative`（`A, B → P_{m-1}`, `C → σ_m^y`）を右辺から左辺へ
     _ = (1 : TensorPow M) * sigmaY ⟨r + 1, h⟩ := by
         rw [sigmaXPrefixProduct_mul_self (r + 1) (le_of_lt h)]      -- 二乗の式（`r → m-1`）

@@ -105,6 +105,7 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAntiperiodicExpSum
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimDualityC2StarEqS2StarC2
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesDifference
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionB1B2
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
@@ -699,7 +700,7 @@ theorem factorization_step5_P21_real (K1 θ K2star c2 : ℝ)
 
 | 人手 | calc |
 | --- | --- |
-| 「主張の左辺は `mat_mult_associative` により `B_1(θ)(B_2B_1(θ))` に等しい」 | 1 段目（mathlib `Matrix.mul_assoc`） |
+| 「主張の左辺は `mat_mult_associative` により `B_1(θ)(B_2B_1(θ))` に等しい」 | 1 段目（具体版 `mat_mult_associative`。`m, n, p, q → 2`） |
 | 証明冒頭の「この記号で `B_1(θ) = …`、`B_2 = …`」 | 2 段目（`factorization_B1mat_eq_symbols`・`factorization_B2mat_eq_symbols`） |
 | 「`= P`、Step 2〜5 で `P` の 4 成分が…」 | 3 段目（`2×2` 行列を 4 成分で書き、Step 2〜5 の `_real` 版を当てる） |
 | Step 2〜5 の末尾「これは `A(θ)` の (i,j) 成分である」 | (1,1)・(2,2) は 3 段目で済む（Step 2・3 の `_real` 版の右辺が、末尾の 3 行 `factorization_A_diag_as_inclusion` で実数の像になっている）。(2,1) は 4 段目（Step 5 の最後の行。指数 `(-i)(θ)_ℂ = -(i(θ)_ℂ)`。その前の `e_-` の定義を開く行は、`_real` 版が `e_-` を `exp((-i)(θ)_ℂ)` のまま置くので段を置かない）。5 段目は `def_A_theta` の定義と仮定 `hc1`〜`hs2star` | -/
@@ -714,7 +715,7 @@ theorem factorization_of_A_theta_general (K : IsingConst) (K1 K2star θ : ℝ)
     rw [neg_I_mul_eq_neg_of_I_mul]                                 -- `negative_i_times_complex_is_negation_of_i_times`（`z → (θ)_ℂ`）
   calc B1mat (K1 : ℂ) (θ : ℂ) * B2mat (K2star : ℂ) * B1mat (K1 : ℂ) (θ : ℂ)
       = B1mat (K1 : ℂ) (θ : ℂ) * (B2mat (K2star : ℂ) * B1mat (K1 : ℂ) (θ : ℂ)) :=
-        Matrix.mul_assoc _ _ _                                     -- `mat_mult_associative`
+        mat_mult_associative _ _ _                                 -- `mat_mult_associative`（`m, n, p, q → 2`）
     _ = factorizationB1Symbols ((Real.cosh K1 : ℝ) : ℂ) ((Real.sinh K1 : ℝ) : ℂ)
           (Complex.exp (Complex.I * (θ : ℂ))) (Complex.exp ((-Complex.I) * (θ : ℂ)))
         * (factorizationB2Symbols ((Real.cosh (2 * K2star) : ℝ) : ℂ) ((Real.sinh (2 * K2star) : ℝ) : ℂ)
