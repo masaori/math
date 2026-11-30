@@ -117,7 +117,8 @@ theorem homomorphismToMatrixOfGeneral_second (QY : Clifford.QuadraticSpaceWithBa
         rw [show θ (e (D.M + m)) = D.splitFamily (D.M + m) from
           mapByCoordinates_basis QY.space D.space.space (D.M + D.M) e he.isBasis D.splitFamily (D.M + m) (by omega)
             (by omega)]
-    _ = Φ (D.space.γ (D.spaceW.smul (-i) (D.w m), S₂.smul i (D.f m))) := by rw [D.splitFamily_second m hm.1]
+    _ = Φ (D.space.γ (D.spaceW.smul (-i) (D.w m), S₂.smul i (D.f m))) :=
+        congrArg (fun p => Φ (D.space.γ p)) (D.splitFamily_second m hm.1)
     _ = Φ (D.space.γ (SV.add (embedFirst S₂ (D.spaceW.smul (-i) (D.w m)))
           (embedSecond D.spaceW (S₂.smul i (D.f m))))) :=
         congrArg (fun p => Φ (D.space.γ p))

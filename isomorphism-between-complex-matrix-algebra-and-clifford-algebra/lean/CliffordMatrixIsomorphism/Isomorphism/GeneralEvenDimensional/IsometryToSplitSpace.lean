@@ -149,7 +149,7 @@ theorem orthonormalBasis_spec (QY : Clifford.QuadraticSpaceWithBasis Y) (hdim : 
 def splitFamily (k : ℕ) : W × DualSpace D.spaceW :=
   if k ≤ D.M then (D.w k, D.f k)
   else (D.spaceW.smul (-imaginaryUnit) (D.w (k - D.M)),
-    (dualSpaceVectorSpace D.spaceW).smul imaginaryUnit (D.f (k - D.M)))
+    DualSpace.smul D.spaceW imaginaryUnit (D.f (k - D.M)))
 
 /-- 本文 `def_family_in_split_space_for_isometry`：u_m = (w_m, f_m)（m ≤ M）。 -/
 theorem splitFamily_first (m : ℕ) (hmM : m ≤ D.M) : D.splitFamily m = (D.w m, D.f m) := by
@@ -159,7 +159,7 @@ theorem splitFamily_first (m : ℕ) (hmM : m ≤ D.M) : D.splitFamily m = (D.w m
 /-- 本文 `def_family_in_split_space_for_isometry`：u_{M+m} = ((-_ℂ i) ·_W w_m, i ·_{W^*} f_m)（1 ≤ m）。 -/
 theorem splitFamily_second (m : ℕ) (hm1 : 1 ≤ m) :
     D.splitFamily (D.M + m)
-      = (D.spaceW.smul (-imaginaryUnit) (D.w m), (dualSpaceVectorSpace D.spaceW).smul imaginaryUnit (D.f m)) := by
+      = (D.spaceW.smul (-imaginaryUnit) (D.w m), DualSpace.smul D.spaceW imaginaryUnit (D.f m)) := by
   unfold splitFamily
   rw [if_neg (by omega), Nat.add_sub_cancel_left]
 
@@ -180,9 +180,11 @@ theorem form_splitFamily (k : ℕ) (hk1 : 1 ≤ k) (hk : k ≤ D.M + D.M) : D.sp
   · -- k = M + m の場合
     calc D.space.form (D.splitFamily (D.M + m))
         = splitQuadraticForm D.spaceW
-            (D.spaceW.smul (-imaginaryUnit) (D.w m), (dualSpaceVectorSpace D.spaceW).smul imaginaryUnit (D.f m)) := by
+            (D.spaceW.smul (-imaginaryUnit) (D.w m), DualSpace.smul D.spaceW imaginaryUnit (D.f m)) := by
           rw [D.splitFamily_second m hm1]; rfl
-      _ = ((dualSpaceVectorSpace D.spaceW).smul imaginaryUnit (D.f m)).1 (D.spaceW.smul (-imaginaryUnit) (D.w m)) := rfl
+      _ = (DualSpace.smul D.spaceW imaginaryUnit (D.f m)).1 (D.spaceW.smul (-imaginaryUnit) (D.w m)) := rfl
+      -- ·_{W^*} は各点ごとのスカラー倍（`def_dual_space`、`claim_pointwise_scalar_multiple_of_linear_form_is_linear_form`）
+      _ = pointwiseScalarMultiple imaginaryUnit (D.f m).1 (D.spaceW.smul (-imaginaryUnit) (D.w m)) := rfl
       _ = imaginaryUnit * (D.f m).1 (D.spaceW.smul (-imaginaryUnit) (D.w m)) := rfl
       _ = imaginaryUnit * ((-imaginaryUnit) * (D.f m).1 (D.w m)) := by rw [(D.f m).2.map_smul (-imaginaryUnit) (D.w m)]
       _ = imaginaryUnit * ((-imaginaryUnit) * kroneckerDelta m m) := by rw [D.isDualBasis m m hm1 hmM hm1 hmM]
@@ -204,12 +206,14 @@ theorem polarization_splitFamily_first_second (m m' : ℕ) (hm1 : 1 ≤ m) (hmM 
   let i := imaginaryUnit
   calc polarization D.space.space D.space.form (D.splitFamily m) (D.splitFamily (D.M + m'))
       = polarization (splitSpace D.spaceW) (splitQuadraticForm D.spaceW) (D.w m, D.f m)
-          (D.spaceW.smul (-i) (D.w m'), (dualSpaceVectorSpace D.spaceW).smul i (D.f m')) := by
+          (D.spaceW.smul (-i) (D.w m'), DualSpace.smul D.spaceW i (D.f m')) := by
         rw [D.splitFamily_first m hmM, D.splitFamily_second m' hm'1]; rfl
-    _ = (D.f m).1 (D.spaceW.smul (-i) (D.w m')) + ((dualSpaceVectorSpace D.spaceW).smul i (D.f m')).1 (D.w m) :=
+    _ = (D.f m).1 (D.spaceW.smul (-i) (D.w m')) + (DualSpace.smul D.spaceW i (D.f m')).1 (D.w m) :=
         polarization_splitQuadraticForm D.spaceW _ _ _ _
-    _ = (-i) * (D.f m).1 (D.w m') + ((dualSpaceVectorSpace D.spaceW).smul i (D.f m')).1 (D.w m) := by
+    _ = (-i) * (D.f m).1 (D.w m') + (DualSpace.smul D.spaceW i (D.f m')).1 (D.w m) := by
         rw [(D.f m).2.map_smul (-i) (D.w m')]
+    -- ·_{W^*} は各点ごとのスカラー倍（`def_dual_space`、`claim_pointwise_scalar_multiple_of_linear_form_is_linear_form`）
+    _ = (-i) * (D.f m).1 (D.w m') + pointwiseScalarMultiple i (D.f m').1 (D.w m) := rfl
     _ = (-i) * (D.f m).1 (D.w m') + i * (D.f m').1 (D.w m) := rfl
     _ = (-i) * kroneckerDelta m m' + i * kroneckerDelta m' m := by
         rw [D.isDualBasis m m' hm1 hmM hm'1 hm'M, D.isDualBasis m' m hm'1 hm'M hm1 hmM]
@@ -244,12 +248,15 @@ theorem polarization_splitFamily (k l : ℕ) (hk1 : 1 ≤ k) (hk : k ≤ D.M + D
     have hmm' : m ≠ m' := fun h => hkl (by rw [h])
     calc polarization D.space.space D.space.form (D.splitFamily (D.M + m)) (D.splitFamily (D.M + m'))
         = polarization (splitSpace D.spaceW) (splitQuadraticForm D.spaceW)
-            (D.spaceW.smul (-i) (D.w m), (dualSpaceVectorSpace D.spaceW).smul i (D.f m))
-            (D.spaceW.smul (-i) (D.w m'), (dualSpaceVectorSpace D.spaceW).smul i (D.f m')) := by
+            (D.spaceW.smul (-i) (D.w m), DualSpace.smul D.spaceW i (D.f m))
+            (D.spaceW.smul (-i) (D.w m'), DualSpace.smul D.spaceW i (D.f m')) := by
           rw [D.splitFamily_second m hm1, D.splitFamily_second m' hm'1]; rfl
-      _ = ((dualSpaceVectorSpace D.spaceW).smul i (D.f m)).1 (D.spaceW.smul (-i) (D.w m'))
-            + ((dualSpaceVectorSpace D.spaceW).smul i (D.f m')).1 (D.spaceW.smul (-i) (D.w m)) :=
+      _ = (DualSpace.smul D.spaceW i (D.f m)).1 (D.spaceW.smul (-i) (D.w m'))
+            + (DualSpace.smul D.spaceW i (D.f m')).1 (D.spaceW.smul (-i) (D.w m)) :=
           polarization_splitQuadraticForm D.spaceW _ _ _ _
+      -- ·_{W^*} は各点ごとのスカラー倍（二か所に適用。`def_dual_space`、`claim_pointwise_scalar_multiple_of_linear_form_is_linear_form`）
+      _ = pointwiseScalarMultiple i (D.f m).1 (D.spaceW.smul (-i) (D.w m'))
+            + pointwiseScalarMultiple i (D.f m').1 (D.spaceW.smul (-i) (D.w m)) := rfl
       _ = i * (D.f m).1 (D.spaceW.smul (-i) (D.w m')) + i * (D.f m').1 (D.spaceW.smul (-i) (D.w m)) := rfl
       _ = i * ((-i) * (D.f m).1 (D.w m')) + i * ((-i) * (D.f m').1 (D.w m)) := by
           rw [(D.f m).2.map_smul (-i) (D.w m'), (D.f m').2.map_smul (-i) (D.w m)]
@@ -455,7 +462,7 @@ theorem mapToSplit_inverseFamily (QY : Clifford.QuadraticSpaceWithBasis Y) (e : 
       _ = SV.smul h (SV.add (θ (e l)) (SV.smul i (θ e'))) := by rw [hθ.map_smul i e']
       _ = SV.smul h (SV.add (D.splitFamily l) (SV.smul i (D.splitFamily (D.M + l)))) := by
           rw [hθe l hl1 (by omega), hθe (D.M + l) (by omega) (by omega)]
-      _ = SV.smul h (SV.add (D.w l, D.f l) (SV.smul i (SW.smul (-i) (D.w l), SF.smul i (D.f l)))) := by
+      _ = SV.smul h (SV.add (D.w l, D.f l) (SV.smul i (SW.smul (-i) (D.w l), DualSpace.smul SW i (D.f l)))) := by
           rw [D.splitFamily_first l hlM, D.splitFamily_second l hl1]
       _ = SV.smul h (SV.add (D.w l, D.f l) (SW.smul i (SW.smul (-i) (D.w l)), SF.smul i (SF.smul i (D.f l)))) := rfl
       _ = SV.smul h (SW.add (D.w l) (SW.smul i (SW.smul (-i) (D.w l))),
@@ -487,7 +494,7 @@ theorem mapToSplit_inverseFamily (QY : Clifford.QuadraticSpaceWithBasis Y) (e : 
       _ = SV.smul h (SV.add (θ (e m)) (SV.smul (-i) (θ e'))) := by rw [hθ.map_smul (-i) e']
       _ = SV.smul h (SV.add (D.splitFamily m) (SV.smul (-i) (D.splitFamily (D.M + m)))) := by
           rw [hθe m hm1 (by omega), hθe (D.M + m) (by omega) (by omega)]
-      _ = SV.smul h (SV.add (D.w m, D.f m) (SV.smul (-i) (SW.smul (-i) (D.w m), SF.smul i (D.f m)))) := by
+      _ = SV.smul h (SV.add (D.w m, D.f m) (SV.smul (-i) (SW.smul (-i) (D.w m), DualSpace.smul SW i (D.f m)))) := by
           rw [D.splitFamily_first m hmM, D.splitFamily_second m hm1]
       _ = SV.smul h (SV.add (D.w m, D.f m)
             (SW.smul (-i) (SW.smul (-i) (D.w m)), SF.smul (-i) (SF.smul i (D.f m)))) := rfl

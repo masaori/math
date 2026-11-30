@@ -7679,11 +7679,7 @@ a
         math(String.raw`p_M(m)=(S_m,T_m)`),
         " を ",
         ref("def_numbering_of_pairs_of_subsets"),
-        " の ",
-        math(String.raw`\mathcal{P}_M\times\mathcal{P}_M`),
-        " の番号付け（",
-        ref("claim_numbering_of_pairs_of_subsets_is_numbering"),
-        "）とする。族 ",
+        " のものとする。族 ",
         math(String.raw`b:\{1,\dots,N_M\}\to\mathrm{Cl}(V,q)`),
         "、",
         math(String.raw`b_m:=\mathcal{E}_{S_m,T_m}`),
@@ -9207,6 +9203,7 @@ L_{b,u}(\lambda\cdot_V x)
     proof: [
       paragraph([
         math(String.raw`\delta_{k,j}\in\mathbb{C}`), " を ", math(String.raw`\{1,\dots,n\}`), " の二元についてのクロネッカーのデルタ（", ref("def_kronecker_delta"),
+        "）とする。", math(String.raw`\beta^{b}_k`), " を ", math(String.raw`b`), " についての第 ", math(String.raw`k`), " 座標の写像（", ref("claim_coordinate_map_is_linear_form"),
         "）とする。座標の写像の族 ", math(String.raw`\beta^{b}`), " は ", math(String.raw`b`), " の双対基底なので（", ref("claim_coordinate_maps_form_dual_basis"),
         "）、各 ", math(String.raw`k`), " について ", math(String.raw`\beta^{b}_k(b_j)=\delta_{k,j}`), " である（", ref("def_dual_basis"), "）。",
       ]),
@@ -9343,9 +9340,13 @@ g(v)\cdot_A g(v)
     labels: ["claim_homomorphisms_induced_by_inverse_isometries_compose_to_identity"],
     statement: [
       paragraph([
-        math(String.raw`V`), "、", math(String.raw`V'`), "、", math(String.raw`b`), "、", math(String.raw`b'`), "、", math(String.raw`q`), "、", math(String.raw`q'`), "、",
-        math(String.raw`\mathrm{Cl}(V,q)`), "、", math(String.raw`\mathrm{Cl}(V',q')`), "、", math(String.raw`\gamma`), "、", math(String.raw`\gamma'`), " を ",
-        ref("claim_existence_and_uniqueness_of_homomorphism_of_clifford_algebras_induced_by_isometry"), " のものとする。", math(String.raw`\sigma:V\to V'`), " を ",
+        math(String.raw`(V,+_V,\cdot_V,0_V)`), " と ", math(String.raw`(V',+_{V'},\cdot_{V'},0_{V'})`), " を ℂ-線型空間（", ref("def_complex_vector_space"),
+        "）、", math(String.raw`n,n'\in\mathbb{Z}_{\ge 0}`), "、", math(String.raw`b:\{1,\dots,n\}\to V`), " と ", math(String.raw`b':\{1,\dots,n'\}\to V'`),
+        " を基底（", ref("def_basis"), "）、", math(String.raw`q`), " を ", math(String.raw`V`), " 上の二次形式、", math(String.raw`q'`), " を ", math(String.raw`V'`),
+        " 上の二次形式（", ref("def_quadratic_form"), "）とする。", math(String.raw`\mathrm{Cl}(V,q)`), " を基底 ", math(String.raw`b`), " で、",
+        math(String.raw`\mathrm{Cl}(V',q')`), " を基底 ", math(String.raw`b'`), " で構成したクリフォード代数（", ref("def_clifford_ideal"), "、",
+        ref("def_clifford_algebra"), "）、", math(String.raw`\gamma:V\to\mathrm{Cl}(V,q)`), " と ", math(String.raw`\gamma':V'\to\mathrm{Cl}(V',q')`), " を ",
+        ref("def_clifford_generator_map"), " の写像とする。", math(String.raw`\sigma:V\to V'`), " を ",
         math(String.raw`(V,q)`), " から ", math(String.raw`(V',q')`), " への等長写像、", math(String.raw`\tau:V'\to V`), " を ", math(String.raw`(V',q')`), " から ",
         math(String.raw`(V,q)`), " への等長写像（", ref("def_isometry_of_quadratic_spaces"), "）とし、すべての ", math(String.raw`x\in V`), " について ",
         math(String.raw`\tau(\sigma(x))=x`), " であるとする。", math(String.raw`\mathrm{Cl}(\sigma)`), " と ", math(String.raw`\mathrm{Cl}(\tau)`), " を、",
@@ -9414,7 +9415,8 @@ g(v)\cdot_A g(v)
     ],
     proof: [
       paragraph([
-        math(String.raw`d`), " は、", ref("claim_basis_of_direct_sum_of_two_vector_spaces"), " で ", math(String.raw`V_1:=W`), "、", math(String.raw`V_2:=W^{*}`), "、",
+        math(String.raw`d`), " は、", ref("claim_basis_of_direct_sum_of_two_vector_spaces"), " で ", math(String.raw`V_1:=W`), "、", math(String.raw`V_2:=W^{*}`), "（ℂ-線型空間。",
+        ref("claim_dual_space_is_complex_vector_space"), "）、",
         math(String.raw`n=n':=M`), "、", math(String.raw`b:=w`), "、", math(String.raw`b':=f`), " としたときの族 ", math(String.raw`c`), " である（",
         ref("def_clifford_algebra_of_split_quadratic_space"), "、", ref("def_setting_of_general_even_dimensional_corollary"), "）。",
       ]),
@@ -9700,9 +9702,9 @@ q\bigl(\theta(x)\bigr)
 &=\sum_{\mathbb{C},\,k=1}^{2M}\nu_k\cdot_{\mathbb{C}}\bigl(\nu_k\cdot_{\mathbb{C}}q(u_k)\bigr)
 &&\left(\because\ \blkref{claim_quadratic_form_of_linear_combination_of_orthogonal_family}\right)\\
 &=\sum_{\mathbb{C},\,k=1}^{2M}\nu_k\cdot_{\mathbb{C}}\bigl(\nu_k\cdot_{\mathbb{C}}1_{\mathbb{C}}\bigr)
-&&\left(\because\ \blkref{claim_quadratic_form_on_family_in_split_space_is_one}\ \text{を各項に適用}\right)\\
+&&\left(\because\ \blkref{claim_quadratic_form_on_family_in_split_space_is_one}\ \text{を各項に適用。}\blkref{claim_ordered_sums_in_complex_numbers_with_equal_terms_are_equal}\right)\\
 &=\sum_{\mathbb{C},\,k=1}^{2M}\nu_k\cdot_{\mathbb{C}}\bigl(\nu_k\cdot_{\mathbb{C}}Q(e_k)\bigr)
-&&\left(\because\ Q(e_k)=1_{\mathbb{C}}\ \text{を各項に適用。}\blkref{def_orthonormal_basis_of_general_even_dimensional_space}\right)\\
+&&\left(\because\ Q(e_k)=1_{\mathbb{C}}\ \text{を各項に適用。}\blkref{def_orthonormal_basis_of_general_even_dimensional_space}\text{、}\blkref{claim_ordered_sums_in_complex_numbers_with_equal_terms_are_equal}\right)\\
 &=Q\left(\sum_{k=1}^{2M}\nu_k\cdot_Y e_k\right)
 &&\left(\because\ \blkref{claim_quadratic_form_of_linear_combination_of_orthogonal_family}\right)\\
 &=Q(x)
@@ -9756,6 +9758,8 @@ q\bigl(\theta(x)\bigr)
     ],
     proof: [
       paragraph([
+        math(String.raw`W^{*}`), " は ℂ-線型空間であり（", ref("claim_dual_space_is_complex_vector_space"), "）、", math(String.raw`V=W\oplus W^{*}`),
+        " は ℂ-線型空間である（", ref("claim_direct_sum_of_two_vector_spaces_is_complex_vector_space"), "）。",
         math(String.raw`\theta'`), " は線型写像であり（", ref("claim_map_by_coordinates_and_family_is_linear_map"), "）、すべての ", math(String.raw`l`), " について ",
         math(String.raw`\theta'(d_l)=v_l`), " である（", ref("claim_map_by_coordinates_and_family_sends_basis_member_to_family_member"), "）。", math(String.raw`m\in\{1,\dots,M\}`),
         " を固定し、", math(String.raw`e':=e_{M+m}`), " と書く。準備として、", math(String.raw`\mathbb{C}`), " の中の次の四つの等式を置く。一つ目は ",
@@ -9898,6 +9902,7 @@ u_{M+m}
     ],
     proof: [
       paragraph([
+        math(String.raw`W^{*}`), " は ℂ-線型空間である（", ref("claim_dual_space_is_complex_vector_space"), "）。",
         math(String.raw`\theta`), " は線型写像であり（", ref("claim_map_by_coordinates_and_family_is_linear_map"), "）、すべての ", math(String.raw`k`), " について ",
         math(String.raw`\theta(e_k)=u_k`), " である（", ref("claim_map_by_coordinates_and_family_sends_basis_member_to_family_member"), "）。", math(String.raw`m\in\{1,\dots,M\}`),
         " を固定し、", math(String.raw`e':=e_{M+m}`), " と書く。", math(String.raw`\mathbb{C}`), " の中で ", math(String.raw`(-_{\mathbb{C}}\mathrm{i})\cdot_{\mathbb{C}}\mathrm{i}=1_{\mathbb{C}}`),
@@ -10071,7 +10076,7 @@ u_{M+m}
 &&\left(\because\ \blkref{claim_map_to_split_quadratic_space_sends_family_to_basis}\right).
 \end{aligned}`),
       paragraph([
-        math(String.raw`d`), " は ", math(String.raw`V`), " の基底なので（", ref("claim_basis_of_direct_sum_of_two_vector_spaces"), "）、",
+        math(String.raw`d`), " は ", math(String.raw`V`), " の基底なので（", ref("def_setting_of_general_even_dimensional_corollary"), "）、",
         ref("claim_linear_map_fixing_basis_members_is_identity"), " により、すべての ", math(String.raw`y\in V`), " について ", math(String.raw`\theta(\theta'(y))=y`),
         " である。",
       ]),
@@ -10113,9 +10118,8 @@ u_{M+m}
         ref("def_orthonormal_basis_of_general_even_dimensional_space"), " の基底とし、", math(String.raw`B:=\mathrm{Mat}_{\mathcal{P}_M}(\mathbb{C})`), " と書く。",
       ]),
       paragraph([
-        math(String.raw`\Phi:\mathrm{Cl}(V,q)\to B`), " と ", math(String.raw`\Psi:B\to\mathrm{Cl}(V,q)`), " を主定理（",
-        ref("theorem_clifford_algebra_of_split_quadratic_space_is_isomorphic_to_matrix_algebra"), "）の互いに逆な ℂ-代数の準同型（", ref("def_homomorphism_from_clifford_algebra_to_matrix_algebra"),
-        "、", ref("def_homomorphism_from_matrix_algebra_to_clifford_algebra"), "）とする。", math(String.raw`\theta:Y\to V`), " を ", ref("def_map_to_split_quadratic_space"), "、",
+        math(String.raw`\Phi:\mathrm{Cl}(V,q)\to B`), " と ", math(String.raw`\Psi:B\to\mathrm{Cl}(V,q)`), " を ", ref("def_homomorphism_from_clifford_algebra_to_matrix_algebra"),
+        " と ", ref("def_homomorphism_from_matrix_algebra_to_clifford_algebra"), " の写像とする。", math(String.raw`\theta:Y\to V`), " を ", ref("def_map_to_split_quadratic_space"), "、",
         math(String.raw`\theta':V\to Y`), " を ", ref("def_map_from_split_quadratic_space"), " の写像とする。これらは等長写像なので（",
         ref("claim_map_to_split_quadratic_space_is_isometry"), "、", ref("claim_map_from_split_quadratic_space_is_isometry"), "）、誘導する準同型 ",
         math(String.raw`\mathrm{Cl}(\theta):\mathrm{Cl}(Y,Q)\to\mathrm{Cl}(V,q)`), " と ", math(String.raw`\mathrm{Cl}(\theta'):\mathrm{Cl}(V,q)\to\mathrm{Cl}(Y,Q)`), " が定まる（",
