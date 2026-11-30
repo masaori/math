@@ -3581,7 +3581,7 @@ g\!\left(\tfrac1e\right)
       tex: String.raw`\sinh 2K_c = 1\text{ と }\left|\frac{d^2f}{dK^2}(K) - \frac{8}{\pi}\log\frac{1}{|K-K_c|}\right| \leq 49`,
     },
     labels: ["critical_point_sinh_K_c_and_second_derivative_log_divergence"],
-    lean: ["Ising2D.critical_point_sinh_K_c_and_second_derivative_log_divergence", "Ising2D.Kc_eq_half_log_and_unique"],
+    lean: ["Ising2D.critical_point_sinh_K_c_and_second_derivative_log_divergence", "Ising2D.Kc_eq_half_log_and_unique", "Ising2D.onsager_exact_solution_end_to_end"],
     statement: [
       paragraph([
         math(String.raw`K \in \mathbb{R}_{>0}`),
@@ -3640,7 +3640,9 @@ g\!\left(\tfrac1e\right)
           math(String.raw`f`),
           " は ",
           math(String.raw`K`),
-          " で 2 回微分可能で ",
+          " で 2 回微分可能で（",
+          ref("def_second_derivative_of_real_function"),
+          "）",
           math(String.raw`\displaystyle\left|\frac{d^2f}{dK^2}(K) - \frac{8}{\pi}\log\frac{1}{\left|K-K_c\right|}\right| \leq 49`),
           " である。",
         ],
@@ -3733,6 +3735,7 @@ f(K)
       status: "added",
       notes: [
         "2026-10-31: 章立ての組み直しで、臨界点の章のゴールの式（sinh 2K_c = 1 と |f''(K) − (8/π)log(1/|K−K_c|)| ≤ 49）を一つの主張として立てた。既存の主張 kappa_of_K_basic・specific_heat_log_divergence を並べ、f を M→∞ の極限と閉形式の章のゴールの主張の右辺で書き直しただけで、新しい評価は無い。",
+        "2026-11-30（Lean の点検の直し（並列）、未定義の記号の行「臨界点の主張を通しの定理に書くのに要る記号」の微分と、繋がりの行「臨界点の章の到達点を通しの定理に含め…」の型を強める単位）: 主張の式は不変。「2 回微分可能」に def_second_derivative_of_real_function を引いた。欄 lean に通しの定理 Ising2D.onsager_exact_solution_end_to_end を足した（onsager_exact_solution の欄から移した）。通しの定理は、f を定める c_plus_value_c_sandwich_and_double_limit_of_log_Z (3) を全ての K_1, K_2 > 0 で述べ、f を def_gamma_theta の閉形式そのもので書いて (1)・(2) を述べる。",
       ],
     },
   },

@@ -250,7 +250,8 @@
 | Lean | 内容 | 人手 |
 | --- | --- | --- |
 | `Ising2D.Kc_eq_half_log_and_unique` | `K_c = (1/2)log(1+√2)`、`K_c > 0`、`sinh 2K_c = 1`、`sinh 2K = 1` を満たす正の `K` は `K_c` だけ | (1) |
-| `Ising2D.critical_point_sinh_K_c_and_second_derivative_log_divergence` | (1) と、(2) `0 < \|K-K_c\| ≤ 1/10` で `(1/2)log(2 sinh 2K) + (1/4π)∫γ = fFun K`（証明 (2) の式変形）、2 回微分可能、`\|d²f/dK² - (8/π)log(1/\|K-K_c\|)\| ≤ 49` | 主張全体 |
+| `Ising2D.critical_point_sinh_K_c_and_second_derivative_log_divergence` | (1) と、全ての `K > 0` で `(1/2)log(2 sinh 2K) + (1/4π)∫γ = fFun K`（証明 (2) の式変形）と、(2) `0 < \|K-K_c\| ≤ 1/10` で 2 回微分可能（`K` のまわりの開区間の各点で `HasDerivAt fFun (deriv fFun y) y`、`HasDerivAt (deriv fFun) (deriv (deriv fFun) K) K`。人手 `def_derivative_of_real_function`・`def_second_derivative_of_real_function`）、`\|d²f/dK² - (8/π)log(1/\|K-K_c\|)\| ≤ 49` | 主張全体 |
+| `Ising2D.onsager_exact_solution_end_to_end`（`TheoremOnsagerExactSolutionEndToEnd.lean`） | 通しの定理（`scripts/check-end-to-end.sh` が固定する型）。全ての `K_1, K_2 > 0` での 2 重極限と閉形式（人手 `c_plus_value_c_sandwich_and_double_limit_of_log_Z` (3)）と、`f` を閉形式そのもので書いた (1)・(2)。`K > 0` の近くで閉形式と `fFun` が等しいことから `F'`・`F''` を `fFun` のものへ移す | 主張全体（本文の到達点） |
 
 ## 2. 具体版と必要十分版の 2 本立ての対応
 

@@ -35,6 +35,7 @@ import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.ClaimKappaOfKBasic
 import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.TheoremSecondDerivativeLogDivergence
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremOnsagerExactSolution
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSecondDerivativeOfRealFunction
 
 namespace Ising2D
 
@@ -167,11 +168,14 @@ theorem hasDerivAt_deriv_fFun {K : ℝ} (hK : 0 < K) (hKc : K ≠ Kc) :
   have hκ : kappaK K ≠ 0 := fun h => hKc ((kappaK_eq_zero_iff hK).1 h)
   have heq : deriv fFun =ᶠ[𝓝 K] fFirst := by
     filter_upwards [eventually_hasDerivAt_fFun hK hKc] with x hx
-    exact hx.deriv
+    -- def_derivative_of_real_function の f'(x) の定め方
+    exact real_deriv_eq_of_hasDerivAt hx
   exact (hasDerivAt_fFirst hK hκ).congr_of_eventuallyEq heq
 
 theorem deriv_deriv_fFun {K : ℝ} (hK : 0 < K) (hKc : K ≠ Kc) :
-    deriv (deriv fFun) K = fSecond K := (hasDerivAt_deriv_fFun hK hKc).deriv
+    deriv (deriv fFun) K = fSecond K :=
+  -- def_second_derivative_of_real_function の f''(K) := (f')'(K) の定め方
+  real_second_deriv_eq_of_hasDerivAt (hasDerivAt_deriv_fFun hK hKc)
 
 /-! ## 3. 各項の評価（人手証明 Step 2, 3, 4, 5） -/
 

@@ -235,6 +235,13 @@ abs@Real@Real.lattice,Real.instAddGroup	def_real_absolute_value
 # mathlib の Real.sqrt x は NNReal.sqrt (Real.toNNReal x)（Real.toNNReal x の値は max x 0）として定められており条件から定めたものではないが、x ≥ 0 の Real.sqrt x が条件 y ≥ 0 ∧ y^2 = x を満たすことを
 # 補題一本 real_sqrt_nonneg_and_sq（DefinitionSqrtOfNonnegativeReal.lean）で示した。人手の √ の定義域は ℝ_{≥0} で、Real.sqrt の負の数での値（0）は人手の √ に対応しない。
 Real.sqrt	definition_of_sqrt_r_positive
+# 実数の関数の微分係数: def_derivative_of_real_function が命題「f は x で微分可能で微分係数は c」を実数解析の定義として外から持ち込み、使う性質
+# （微分係数の一意性と、remark_real_analysis_facts_R3_R4・remark_real_analysis_escape_chapter_E に挙げた微分の公式・(R4)・(R5)・(R6)）を列挙し、f'(x) をその c と定める
+# （f''(x) := (f')'(x) は def_second_derivative_of_real_function。具体版は deriv (deriv f) x で、補題 real_second_deriv_eq_of_hasDerivAt）。
+# 命題は mathlib の HasDerivAt f c x、f'(x) は mathlib の deriv f x である。deriv は条件から定めたものではない（微分可能でない点では 0）が、
+# HasDerivAt f c x のとき deriv f x = c であることを補題一本 real_deriv_eq_of_hasDerivAt（DefinitionDerivativeOfRealFunction.lean）で示した。deriv の微分可能でない点での値は人手の f' に対応しない。
+HasDerivAt@Real@DenselyNormedField.toNontriviallyNormedField,Real.instAddCommGroup,Semiring.toModule,Real.pseudoMetricSpace,IsModuleTopology.toContinuousSMul	def_derivative_of_real_function
+deriv@Real@DenselyNormedField.toNontriviallyNormedField,Real.instAddCommGroup,Semiring.toModule,Real.pseudoMetricSpace	def_derivative_of_real_function
 # ℤ から ℝ への包含写像: inclusion_zz_to_rr が ℤ_{≥0} の帰納法で ι(0_ℤ) := 0_ℝ・ι(n + 1_ℤ) := ι(n) + 1_ℝ、ℤ_{≥1} の元 n で ι(-n) := -ι(n) と定める。
 # 具体版 inclusionZZtoRR は同じ式を Int の二つの形（Int.ofNat n と Int.negSucc n）の場合分けと Nat.rec で定め、Lean の Int.cast との一致を補題一本
 # inclusionZZtoRR_eq_intCast で示した（DefinitionInclusionOfIntegersIntoRealNumbers.lean）。載せる前に台帳に在った Int.cast の 36 行は、本文が ι_{ℤ→ℝ} を

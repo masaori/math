@@ -41,6 +41,7 @@ import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.DefinitionKappaAndCri
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionDerivativeOfRealFunction
 
 namespace Ising2D
 
@@ -465,7 +466,8 @@ theorem mem_Dnbhd_of_mem_interior {K : ℝ} (hK : K ∈ interior Dnbhd) : K ∈ 
 theorem Kc_mem_Dnbhd : Kc ∈ Dnbhd := Set.mem_Icc.2 ⟨by linarith, by linarith⟩
 
 theorem deriv_kappaK_on {K : ℝ} (hK : K ∈ Dnbhd) : deriv kappaK K = kappaDeriv K :=
-  (hasDerivAt_kappaK (pos_of_mem_Dnbhd hK)).deriv
+  -- def_derivative_of_real_function の κ'(K) の定め方
+  real_deriv_eq_of_hasDerivAt (hasDerivAt_kappaK (pos_of_mem_Dnbhd hK))
 
 theorem continuousOn_kappaK : ContinuousOn kappaK Dnbhd := by
   intro K hK

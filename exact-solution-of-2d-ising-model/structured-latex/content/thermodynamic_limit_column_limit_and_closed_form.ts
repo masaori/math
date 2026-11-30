@@ -6660,7 +6660,7 @@ c(M_{\mathrm{col}})
     origin: { path: "structured-latex/content/018_even_sector_closing.ts", ordinal: 12 },
     title: { text: "2 次元 Ising 模型の厳密解（Onsager の自由エネルギー）" },
     labels: ["onsager_exact_solution"],
-    lean: ["Ising2D.onsager_exact_solution_end_to_end", "Ising2D.onsager_exact_solution_unconditional"],
+    lean: ["Ising2D.onsager_exact_solution_unconditional"],
     statement: [
       paragraph([
         ref("partition_function_via_transfer_matrix"),
@@ -6765,6 +6765,7 @@ c(M_{\mathrm{col}})
         "2026-09-26: V_1, V_2 の定義を分配関数の章の成分定義 1 つにし、パウリ行列表示を転送行列の章の主張にした（記号を M_col, N_row, K_1, K_2 に統一）。参照を新しいラベル（<partition_function_via_transfer_matrix>・<def_transfer_matrix>・<config_numbering_equals_kronecker_numbering>・<def_row_configurations>）へ付け替え、Z(J,J') を Z(K_1,K_2) にし、読み替えの断り書きを除いた。",
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。",
         "2026-10-31: 章立ての組み直しで、M→∞ の極限と閉形式の章へ移した。証明の Step 2（下からの評価）と Step 3（上からの評価）を、内容を変えずに主張 c_between_Lambda_half_and_twice_Lambda_half の証明の Step 1・Step 2 へ移し、ここではそれを引く。旧 Step 4 を Step 3 にした。",
+        "2026-11-30（Lean の点検の直し（並列））: 欄 lean から通しの定理 Ising2D.onsager_exact_solution_end_to_end を外し、critical_point_sinh_K_c_and_second_derivative_log_divergence の欄へ移した。通しの定理は臨界点の主張まで述べる形に強めたためである。このブロックの具体版は Ising2D.onsager_exact_solution_unconditional である。",
       ],
     },
   },

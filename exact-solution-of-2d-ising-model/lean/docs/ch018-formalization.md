@@ -491,7 +491,7 @@ OK: 主要定理はいずれも sorryAx に依存していない
 | `ThermodynamicLimit/ColumnLimitAndClosedForm/PhysicalEvenSectorBridge.lean` | 具体的な `W = physicalSymTransferR M K_1 K_2` と `vPlusDataOf` の `V^{(+)}` についての `Ising2D.EvenSectorBridge`（`Ising2D.physicalEvenSectorBridge`）。欄 `hWsymm`・`hWpsd` は章 011 `W_is_real_symmetric_positive_definite` の具体版 `physicalSymTransferR_isSymm`・`physicalSymTransferR_posDef`（`x = 0` を足した `Ising2D.physicalSymTransferR_nonneg`）、`Vr`・`hVr` は人手の書き直し前の Step 2（いまの人手は使わない。`ClaimVPlusRealEntries.lean` の冒頭）、`hWV` は Step 0 |
 | `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerExactSolutionFromNecSuf.lean` | 導出（形式化の記録）。必要十分版の記録 `Ising2D.NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup` を `ε = epsilonR M` で特殊化した `Ising2D.onsager_step3_c_le_two_c_plus` と、それを通す任意の橋渡しの `W` についての `Ising2D.EvenSectorBridge.rayleighSup_le_two_mul_LambdaM`・`Ising2D.EvenSectorBridge.rayleighSup_sandwich_LambdaM`。人手の鎖と 1 対 1 ではなく、通しの定理は使わない |
 | `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerUnconditional.lean` | 仮定を取らない挟み撃ち `Ising2D.rayleighSup_sandwich_LambdaM_physical`、Step 1 `Ising2D.onsager_limit_in_N_row_physical`（`c(M) > 0` は人手 `limit_of_log_Z_in_N_row` と同じく `def_rayleigh_sup` から `rayleighSup_pos` で出す）と、`Ising2D.onsager_exact_solution_unconditional`（入力は結合定数の組だけ） |
-| `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerExactSolutionEndToEnd.lean` | 通しの定理 `Ising2D.onsager_exact_solution_end_to_end`（`scripts/check-end-to-end.sh` が固定する型。入力は `K_1, K_2` とその正値性だけ）と、被積分関数を `gammaFn` を経ずに書いた `Ising2D.gammaFn_eq_arcosh_Kstar` |
+| （通しの定理 `Ising2D.onsager_exact_solution_end_to_end` は臨界点の主張まで述べ、`CriticalPoint/CriticalPointAndLogDivergence/TheoremOnsagerExactSolutionEndToEnd.lean` にある。対応表は `ch020-formalization.md`） | |
 
 ### 6.2 消えた仮定（何で埋めたか）
 
