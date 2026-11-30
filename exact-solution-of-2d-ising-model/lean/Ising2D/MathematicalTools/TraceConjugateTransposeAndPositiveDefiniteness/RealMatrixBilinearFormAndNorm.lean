@@ -33,6 +33,7 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
 set_option linter.unusedSectionVars false
 
@@ -145,10 +146,11 @@ theorem vecNormSq_smul (c : ℝ) (x : n → ℝ) :
 theorem vecNormSq_single (i : n) : vecNormSq (Pi.single i (1 : ℝ)) = 1 := by
   simp [vecNormSq]
 
-theorem vecNorm_nonneg (x : n → ℝ) : 0 ≤ vecNorm x := Real.sqrt_nonneg _
+theorem vecNorm_nonneg (x : n → ℝ) : 0 ≤ vecNorm x :=
+  (real_sqrt_nonneg_and_sq _ (vecNormSq_nonneg x)).1   -- `definition_of_sqrt_r_positive` の `y ≥ 0`
 
 theorem vecNorm_sq (x : n → ℝ) : vecNorm x ^ 2 = vecNormSq x :=
-  Real.sq_sqrt (vecNormSq_nonneg x)
+  (real_sqrt_nonneg_and_sq _ (vecNormSq_nonneg x)).2   -- `definition_of_sqrt_r_positive` の `y^2 = x`
 
 /-- `‖x‖^2 = 1` から `‖x‖ = √1 = 1`。人手の行ではない（`vecNormSq` で単位ベクトルを作る Lean の証明が、
 人手の `𝓡`・`𝓡_+` の条件 `‖x‖ = 1`（`rayleighSet`・`evenSectorSet`）へ渡すための読み替え）。 -/

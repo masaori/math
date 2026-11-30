@@ -2115,6 +2115,7 @@ y^2>x\ \land\ x>0
     origin: { path: "_old/typst/parts/000_計算公式/001_definition_非負実数のsqrt.typ", ordinal: 2 },
     title: { tex: "\\sqrt{\\cdot}" },
     labels: ["definition_of_sqrt_r_positive"],
+    lean: ["Ising2D.real_sqrt_nonneg_and_sq"],
     statement: [
       paragraph([
         math(String.raw`\sqrt{\cdot}^{(\mathbb{R}_{\ge 0})}:\mathbb{R}_{\ge 0}\to\mathbb{R}_{\ge 0}`),
@@ -2142,6 +2143,7 @@ y^2>x\ \land\ x>0
       status: "converted",
       notes: [
         "2026-11-08（Lean の通しの証明のゴールラインの確認）: 二乗 y^2 が def_power_of_real_number の冪か積 yy かを定義の中に書いていなかったので、冪（m = 2）と明記した。積の形が要る行は square_of_real_number_is_product を引く。引く def_power_of_real_number は 020_critical_point.ts にあり、文書の並びでは後に来る（square_of_real_number_is_product と同じ扱い。def_power_of_real_number は平方根を使わないので循環しない）。",
+        "2026-11-30（Lean の点検の直し（並列）、未定義の記号の行「臨界点の主張を通しの定理に書くのに要る記号」の平方根）: 定義の式は不変。欄 lean に具体版 Ising2D.real_sqrt_nonneg_and_sq（MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionSqrtOfNonnegativeReal.lean）を置いた。mathlib の Real.sqrt x は NNReal.sqrt (Real.toNNReal x) として定められており、条件 y ≥ 0 ∧ y^2 = x から定めたものではないので、def_real_absolute_value と同じく、x ≥ 0 の Real.sqrt x が定義の条件を満たすことを補題一本で示す。条件を満たす y がただ一つであること（sqrt_nonnegative_existence_uniqueness）は補題に入れない。",
       ],
     },
   },

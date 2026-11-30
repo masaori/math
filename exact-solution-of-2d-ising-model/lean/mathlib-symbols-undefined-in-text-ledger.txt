@@ -787,7 +787,6 @@ Ising2D.H2_transpose	Matrix.transpose
 Ising2D.I_smul_H2_eq_sum_sigmaX	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.Iint	MeasureTheory.MeasureSpace.volume@Real@Real.measureSpace
 Ising2D.Iint	Real.pi
-Ising2D.Iint	Real.sqrt
 Ising2D.Iint	intervalIntegral@Real@Real.normedAddCommGroup,RCLike.toInnerProductSpaceReal
 Ising2D.IndependenceStatement	Finset.sum@→[Fin,Fin],Complex@Complex.instAddCommMonoid
 Ising2D.IndependenceStatement	Finset.univ@→[Fin,Fin]@Pi.instFintype
@@ -823,7 +822,6 @@ Ising2D.IsingParam.const	Real.cosh
 Ising2D.IsingParam.const	Real.sinh
 Ising2D.Jint	MeasureTheory.MeasureSpace.volume@Real@Real.measureSpace
 Ising2D.Jint	Real.pi
-Ising2D.Jint	Real.sqrt
 Ising2D.Jint	intervalIntegral@Real@Real.normedAddCommGroup,RCLike.toInnerProductSpaceReal
 Ising2D.K1D_hasRealEntries	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
 Ising2D.K1D_hasRealEntries_succ	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
@@ -842,7 +840,6 @@ Ising2D.K1SmulD_eq_diagonal	Matrix.diagonal@Ising2D.Conf,Complex@?,Complex.instZ
 Ising2D.Kc	Real.arsinh
 Ising2D.Kc_eq_half_log_and_unique	Real.log
 Ising2D.Kc_eq_half_log_and_unique	Real.sinh
-Ising2D.Kc_eq_half_log_and_unique	Real.sqrt
 Ising2D.Kc_mem_Dnbhd	Membership.mem@Real,Set@Set.instMembership
 Ising2D.Kc_mem_Dnbhd	Set
 Ising2D.Kstar	Real.log
@@ -1072,7 +1069,6 @@ Ising2D.T_V_plus_check_Z_Y_via_B1_B2_B1	Units@Ising2D.TensorPow@Matrix.semiring
 Ising2D.Tint	MeasureTheory.MeasureSpace.volume@Real@Real.measureSpace
 Ising2D.Tint	Real.pi
 Ising2D.Tint	Real.sinh
-Ising2D.Tint	Real.sqrt
 Ising2D.Tint	intervalIntegral@Real@Real.normedAddCommGroup,RCLike.toInnerProductSpaceReal
 Ising2D.Tint_le	Real.cosh
 Ising2D.UflipUnit	Units.mk@Ising2D.TensorPow@Matrix.semiring
@@ -1321,11 +1317,9 @@ Ising2D.Z_transpose	Matrix.transpose
 Ising2D.Z_zero	Fin.mk
 Ising2D.Zflat	Fin.mk
 Ising2D.Zflat	dite@Ising2D.TensorPow,And@instDecidableAnd
-Ising2D.aPlus	Real.sqrt
 Ising2D.absGamma2	Complex.normSq
 Ising2D.absGamma2	DFunLike.coe@MonoidWithZeroHom,Complex,fun@MonoidWithZeroHom.funLike
 Ising2D.absGamma2	MonoidWithZeroHom@Complex,Real@instMulZeroOneClassOfSemiring,instMulZeroOneClassOfSemiring
-Ising2D.absGamma2	Real.sqrt
 Ising2D.absGamma2_sq	Complex.normSq
 Ising2D.absGamma2_sq	DFunLike.coe@MonoidWithZeroHom,Complex,fun@MonoidWithZeroHom.funLike
 Ising2D.absGamma2_sq	MonoidWithZeroHom@Complex,Real@instMulZeroOneClassOfSemiring,instMulZeroOneClassOfSemiring
@@ -1479,7 +1473,6 @@ Ising2D.antiperiodic_exp_sum_dvd	HPow.hPow@Complex,Int,Complex@ZPow.toPow
 Ising2D.antiperiodic_exp_sum_not_dvd	Dvd.dvd@Int@Int.instDvd
 Ising2D.arsinh_eq_log_form	Real.arsinh
 Ising2D.arsinh_eq_log_form	Real.log
-Ising2D.arsinh_eq_log_form	Real.sqrt
 Ising2D.arsinh_log_bounds	Real.arsinh
 Ising2D.arsinh_log_bounds	Real.log
 Ising2D.bases_of_subspace_have_same_number_of_elements	Fintype
@@ -1722,7 +1715,6 @@ Ising2D.checkQ_mul_checkQ	OfNat.ofNat@Complex,4@instOfNatAtLeastTwo
 Ising2D.checkR	Complex.normSq
 Ising2D.checkR	DFunLike.coe@MonoidWithZeroHom,Complex,fun@MonoidWithZeroHom.funLike
 Ising2D.checkR	MonoidWithZeroHom@Complex,Real@instMulZeroOneClassOfSemiring,instMulZeroOneClassOfSemiring
-Ising2D.checkR	Real.sqrt
 Ising2D.checkU	ite@Real,Eq@instDecidableEqFin
 Ising2D.checkU_prod_eq_neg_one_pow	Finset.card
 Ising2D.checkU_prod_eq_neg_one_pow	Finset.prod@Fin,Real@Real.instCommMonoid
@@ -1874,9 +1866,7 @@ Ising2D.continuousOn_dgammaK	setOf
 Ising2D.continuousOn_kappaDerivSq	ContinuousOn@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
 Ising2D.continuousOn_kappaK	ContinuousOn@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
 Ising2D.continuous_Iintegrand	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
-Ising2D.continuous_Iintegrand	Real.sqrt
 Ising2D.continuous_Jintegrand	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
-Ising2D.continuous_Jintegrand	Real.sqrt
 Ising2D.continuous_Qfun	Continuous@Prod,Real@instTopologicalSpaceProd,Real.pseudoMetricSpace
 Ising2D.continuous_Qfun	Prod
 Ising2D.continuous_Qfun	Prod.fst
@@ -1889,7 +1879,6 @@ Ising2D.continuous_Sfun	Prod.snd
 Ising2D.continuous_Sfun_fixed	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
 Ising2D.continuous_Tintegrand	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
 Ising2D.continuous_Tintegrand	Real.sinh
-Ising2D.continuous_Tintegrand	Real.sqrt
 Ising2D.continuous_d2gammaK_fixed	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
 Ising2D.continuous_dgammaK_fixed	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
 Ising2D.continuous_gamma1R	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
@@ -1899,12 +1888,9 @@ Ising2D.continuous_gammaK	Prod.fst
 Ising2D.continuous_gammaK	Prod.snd
 Ising2D.continuous_gammaK_fixed	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
 Ising2D.continuous_quadIntegrand	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
-Ising2D.continuous_quadIntegrand	Real.sqrt
 Ising2D.continuous_sineIntegrand	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
 Ising2D.continuous_sineIntegrand	Real.sin
-Ising2D.continuous_sineIntegrand	Real.sqrt
 Ising2D.continuous_sqrtQfun_fixed	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
-Ising2D.continuous_sqrtQfun_fixed	Real.sqrt
 Ising2D.cos_sq_add_sin_sq_complex_chain	Real.cos
 Ising2D.cos_sq_add_sin_sq_complex_chain	Real.sin
 Ising2D.cos_thetaTilde_eq_neg_one_of_sin_eq_zero	Real.cos
@@ -1927,7 +1913,6 @@ Ising2D.cosh_gammaFn	Real.cosh
 Ising2D.cosh_gammaK	Real.cosh
 Ising2D.cosh_gammaTilde	Real.cosh
 Ising2D.cosh_half_gammaK	Real.cosh
-Ising2D.cosh_half_gammaK	Real.sqrt
 Ising2D.cosh_is_even	Real.cosh
 Ising2D.cosh_pos_of_two_cosh_pos	Real.cosh
 Ising2D.cosh_sinh_basic_properties_1	Real.cosh
@@ -1947,7 +1932,6 @@ Ising2D.cosh_sub_sinh_eq_exp_neg	Real.sinh
 Ising2D.cosh_sub_sinh_pos	Real.cosh
 Ising2D.cosh_sub_sinh_pos	Real.sinh
 Ising2D.cosh_two_Kc	Real.cosh
-Ising2D.cosh_two_Kc	Real.sqrt
 Ising2D.cosh_two_Kc_sub_fifth_le	Bool.true
 Ising2D.cosh_two_Kc_sub_fifth_le	OfScientific.ofScientific@Real@NNRatCast.toOfScientific
 Ising2D.cosh_two_Kc_sub_fifth_le	Real.cosh
@@ -1955,14 +1939,12 @@ Ising2D.cosh_two_Kstar_eq_half_inv_tanh_add_tanh	Real.cosh
 Ising2D.cosh_two_Kstar_eq_half_inv_tanh_add_tanh	Real.tanh
 Ising2D.cosh_two_eq_cosh_sq_add_sinh_sq	Real.cosh
 Ising2D.cosh_two_eq_cosh_sq_add_sinh_sq	Real.sinh
-Ising2D.coshgamma_div_sinhgamma_cube_le	Real.sqrt
 Ising2D.critical_point_iff_kappa_zero	Real.sinh
 Ising2D.critical_point_sinh_K_c_and_second_derivative_log_divergence	HasDerivAt@Real@DenselyNormedField.toNontriviallyNormedField,Real.instAddCommGroup,Semiring.toModule,Real.pseudoMetricSpace,IsModuleTopology.toContinuousSMul
 Ising2D.critical_point_sinh_K_c_and_second_derivative_log_divergence	MeasureTheory.MeasureSpace.volume@Real@Real.measureSpace
 Ising2D.critical_point_sinh_K_c_and_second_derivative_log_divergence	Real.log
 Ising2D.critical_point_sinh_K_c_and_second_derivative_log_divergence	Real.pi
 Ising2D.critical_point_sinh_K_c_and_second_derivative_log_divergence	Real.sinh
-Ising2D.critical_point_sinh_K_c_and_second_derivative_log_divergence	Real.sqrt
 Ising2D.critical_point_sinh_K_c_and_second_derivative_log_divergence	deriv@Real@DenselyNormedField.toNontriviallyNormedField,Real.instAddCommGroup,Semiring.toModule,Real.pseudoMetricSpace
 Ising2D.critical_point_sinh_K_c_and_second_derivative_log_divergence	intervalIntegral@Real@Real.normedAddCommGroup,RCLike.toInnerProductSpaceReal
 Ising2D.cvec_dotProduct	Fintype
@@ -1988,7 +1970,6 @@ Ising2D.cvec_smul	HSMul.hSMul@Complex,→[?,Complex],→[?,Complex]@Function.has
 Ising2D.cvec_smul	HSMul.hSMul@Real,→[?,Real],→[?,Real]@Function.hasSMul
 Ising2D.d2gammaK	Real.cosh
 Ising2D.d2gammaK	Real.sinh
-Ising2D.d2gammaK	Real.sqrt
 Ising2D.d2gammaK_eq	Real.cosh
 Ising2D.d2gammaK_eq	Real.sinh
 Ising2D.d2gammaK_two_pi_sub	Real.pi
@@ -2011,7 +1992,6 @@ Ising2D.det_mul_v0_eq_zero	Matrix.det@Fin@instDecidableEqFin,Fin.fintype,Complex
 Ising2D.det_mul_v1_eq_zero	Matrix.det@Fin@instDecidableEqFin,Fin.fintype,Complex.commRing
 Ising2D.det_two_by_two_def	Matrix.det@Fin@instDecidableEqFin,Fin.fintype,Complex.commRing
 Ising2D.dgammaK	Real.sinh
-Ising2D.dgammaK	Real.sqrt
 Ising2D.dgammaK_eq_sinh_div_sinh	Real.sinh
 Ising2D.diagExp	DecidableEq
 Ising2D.diagExp	Matrix.diagonal@?,Real@?,Real.instZero
@@ -2309,8 +2289,6 @@ Ising2D.evenSectorSet_subset	LE.le@Set@Set.instLE
 Ising2D.evenSectorSet_subset	Matrix@?,?,Real
 Ising2D.evenSectorSet_subset	Set
 Ising2D.evenUnit	Finset.prod@Fin,Real@Real.instCommMonoid
-Ising2D.evenUnit_apply	Real.sqrt
-Ising2D.evenUnit_apply_succ	Real.sqrt
 Ising2D.eventually_hasDerivAt_fFun	Filter.Eventually
 Ising2D.eventually_hasDerivAt_fFun	HasDerivAt@Real@DenselyNormedField.toNontriviallyNormedField,Real.instAddCommGroup,Semiring.toModule,Real.pseudoMetricSpace,IsModuleTopology.toContinuousSMul
 Ising2D.eventually_hasDerivAt_fFun	nhds@Real@Real.pseudoMetricSpace
@@ -2380,7 +2358,6 @@ Ising2D.exp_I_mul_exp_neg_I_mul	Complex.exp
 Ising2D.exp_I_mul_int_mul_real	Complex.exp
 Ising2D.exp_I_mul_int_mul_real	Int.cast@Complex@Complex.instIntCast
 Ising2D.exp_Kstar	Real.exp
-Ising2D.exp_Kstar	Real.sqrt
 Ising2D.exp_Kstar	Real.tanh
 Ising2D.exp_epsilon_mul_boundaryG	Real.cosh
 Ising2D.exp_epsilon_mul_boundaryG	Real.sinh
@@ -2388,7 +2365,6 @@ Ising2D.exp_neg_I_mul_real_eq_cos_sub_I_mul_sin	Complex.exp
 Ising2D.exp_neg_I_mul_real_eq_cos_sub_I_mul_sin	Real.cos
 Ising2D.exp_neg_I_mul_real_eq_cos_sub_I_mul_sin	Real.sin
 Ising2D.exp_neg_Kstar	Real.exp
-Ising2D.exp_neg_Kstar	Real.sqrt
 Ising2D.exp_neg_Kstar	Real.tanh
 Ising2D.exp_neg_two_Kstar_eq_tanh	Real.exp
 Ising2D.exp_neg_two_Kstar_eq_tanh	Real.tanh
@@ -2714,14 +2690,11 @@ Ising2D.gammaFn_eq_arcosh_Kstar	Real.cos
 Ising2D.gammaFn_eq_arcosh_Kstar	Real.cosh
 Ising2D.gammaFn_eq_arcosh_Kstar	Real.sinh
 Ising2D.gammaFn_eq_two_arsinh	Real.arsinh
-Ising2D.gammaFn_eq_two_arsinh	Real.sqrt
 Ising2D.gammaFn_isoParam	Real.arsinh
 Ising2D.gammaFn_isoParam	Real.sin
 Ising2D.gammaFn_isoParam	Real.sinh
-Ising2D.gammaFn_isoParam	Real.sqrt
 Ising2D.gammaFn_periodic	Real.pi
 Ising2D.gammaK	Real.arsinh
-Ising2D.gammaK	Real.sqrt
 Ising2D.gamma_is_continuous	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
 Ising2D.geom_sum_two	Finset.range
 Ising2D.geom_sum_two	Finset.sum@Nat,Int@Int.instAddCommMonoid
@@ -2762,7 +2735,6 @@ Ising2D.hasDerivAt_Sfun	HasDerivAt@Real@DenselyNormedField.toNontriviallyNormedF
 Ising2D.hasDerivAt_Sfun	Real.sinh
 Ising2D.hasDerivAt_arsinh_form	HasDerivAt@Real@DenselyNormedField.toNontriviallyNormedField,Real.instAddCommGroup,Semiring.toModule,Real.pseudoMetricSpace,IsModuleTopology.toContinuousSMul
 Ising2D.hasDerivAt_arsinh_form	Real.arsinh
-Ising2D.hasDerivAt_arsinh_form	Real.sqrt
 Ising2D.hasDerivAt_deriv_fFun	HasDerivAt@Real@DenselyNormedField.toNontriviallyNormedField,Real.instAddCommGroup,Semiring.toModule,Real.pseudoMetricSpace,IsModuleTopology.toContinuousSMul
 Ising2D.hasDerivAt_deriv_fFun	deriv@Real@DenselyNormedField.toNontriviallyNormedField,Real.instAddCommGroup,Semiring.toModule,Real.pseudoMetricSpace
 Ising2D.hasDerivAt_dgammaK	HasDerivAt@Real@DenselyNormedField.toNontriviallyNormedField,Real.instAddCommGroup,Semiring.toModule,Real.pseudoMetricSpace,IsModuleTopology.toContinuousSMul
@@ -2978,17 +2950,14 @@ Ising2D.integral_gammaFn_isoParam	Real.pi
 Ising2D.integral_gammaFn_isoParam	intervalIntegral@Real@Real.normedAddCommGroup,RCLike.toInnerProductSpaceReal
 Ising2D.integral_inv_pow_three_half_pi	MeasureTheory.MeasureSpace.volume@Real@Real.measureSpace
 Ising2D.integral_inv_pow_three_half_pi	Real.pi
-Ising2D.integral_inv_pow_three_half_pi	Real.sqrt
 Ising2D.integral_inv_pow_three_half_pi	intervalIntegral@Real@Real.normedAddCommGroup,RCLike.toInnerProductSpaceReal
 Ising2D.integral_inv_sqrt_pi	MeasureTheory.MeasureSpace.volume@Real@Real.measureSpace
 Ising2D.integral_inv_sqrt_pi	Real.arsinh
 Ising2D.integral_inv_sqrt_pi	Real.pi
-Ising2D.integral_inv_sqrt_pi	Real.sqrt
 Ising2D.integral_inv_sqrt_pi	intervalIntegral@Real@Real.normedAddCommGroup,RCLike.toInnerProductSpaceReal
 Ising2D.integral_inv_sqrt_pi_bounds	MeasureTheory.MeasureSpace.volume@Real@Real.measureSpace
 Ising2D.integral_inv_sqrt_pi_bounds	Real.log
 Ising2D.integral_inv_sqrt_pi_bounds	Real.pi
-Ising2D.integral_inv_sqrt_pi_bounds	Real.sqrt
 Ising2D.integral_inv_sqrt_pi_bounds	intervalIntegral@Real@Real.normedAddCommGroup,RCLike.toInnerProductSpaceReal
 Ising2D.interior_Dnbhd	Set
 Ising2D.interior_Dnbhd	Set.Ioo@Real@Real.instPreorder
@@ -2999,9 +2968,7 @@ Ising2D.inv_M_log_LambdaM	Real.log
 Ising2D.inv_M_log_LambdaM	Real.sinh
 Ising2D.inv_eq_detInv_smul_adjTwo	Inv.inv@Matrix[Fin,Fin,Complex]@Matrix.inv
 Ising2D.inv_eq_detInv_smul_adjTwo	Matrix.det@Fin@instDecidableEqFin,Fin.fintype,Complex.commRing
-Ising2D.inv_pow_three_half_mono	Real.sqrt
 Ising2D.inv_sqrt_diff_S_Q	Real.cosh
-Ising2D.inv_sqrt_diff_S_Q	Real.sqrt
 Ising2D.inverse_dft_check	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.invertible_product_isUnit	IsUnit@Matrix[Fin,Fin,Complex]@Matrix.semiring
 Ising2D.isCompl_range_ker_of_idempotent	DFunLike.coe@LinearEquiv,Matrix[?,?,Complex],fun@EquivLike.toFunLike
@@ -4202,13 +4169,11 @@ Ising2D.rowsToLattice_apply	Prod.fst
 Ising2D.rowsToLattice_apply	Prod.snd
 Ising2D.rowsToLattice_apply	Subtype.val
 Ising2D.rpow_half_pow	HPow.hPow@Real,Real,Real@Real.instPow
-Ising2D.rpow_half_pow	Real.sqrt
 Ising2D.rpow_two_s2_ne_zero	HPow.hPow@Real,Real,Real@Real.instPow
 Ising2D.s2star_eq_inv_s2	Real.sinh
 Ising2D.sameSiteSpinProductSum	Subtype.val
 Ising2D.secondTransferEntry	Real.exp
 Ising2D.secondTransferPrefactor	Real.sinh
-Ising2D.secondTransferPrefactor	Real.sqrt
 Ising2D.secondTransferPrefactor_eq_rpow	HPow.hPow@Real,Real,Real@Real.instPow
 Ising2D.secondTransferPrefactor_eq_rpow	Real.sinh
 Ising2D.second_derivative_log_divergence	Real.log
@@ -4315,7 +4280,6 @@ Ising2D.sine_integral_two_sided	MeasureTheory.MeasureSpace.volume@Real@Real.meas
 Ising2D.sine_integral_two_sided	Real.log
 Ising2D.sine_integral_two_sided	Real.pi
 Ising2D.sine_integral_two_sided	Real.sin
-Ising2D.sine_integral_two_sided	Real.sqrt
 Ising2D.sine_integral_two_sided	intervalIntegral@Real@Real.normedAddCommGroup,RCLike.toInnerProductSpaceReal
 Ising2D.single_dotProduct_mulVec_single	DecidableEq
 Ising2D.single_dotProduct_mulVec_single	Fintype
@@ -4335,11 +4299,9 @@ Ising2D.sinh_eq_iff_eq_arsinh	Real.sinh
 Ising2D.sinh_eq_two_sinh_half_mul_cosh_half	Real.cosh
 Ising2D.sinh_eq_two_sinh_half_mul_cosh_half	Real.sinh
 Ising2D.sinh_gammaK	Real.sinh
-Ising2D.sinh_gammaK	Real.sqrt
 Ising2D.sinh_gammaTilde	Real.sinh
 Ising2D.sinh_half_gammaFn_sq	Real.sinh
 Ising2D.sinh_half_gammaK	Real.sinh
-Ising2D.sinh_half_gammaK	Real.sqrt
 Ising2D.sinh_injective_real	Function.Injective
 Ising2D.sinh_injective_real	Real.sinh
 Ising2D.sinh_is_odd	Real.sinh
@@ -4361,7 +4323,6 @@ Ising2D.sinh_two_Kc_sub_fifth	Bool.true
 Ising2D.sinh_two_Kc_sub_fifth	OfScientific.ofScientific@Real@NNRatCast.toOfScientific
 Ising2D.sinh_two_Kc_sub_fifth	Real.cosh
 Ising2D.sinh_two_Kc_sub_fifth	Real.sinh
-Ising2D.sinh_two_Kc_sub_fifth	Real.sqrt
 Ising2D.sinh_two_Kc_sub_fifth_ge	Bool.true
 Ising2D.sinh_two_Kc_sub_fifth_ge	OfScientific.ofScientific@Real@NNRatCast.toOfScientific
 Ising2D.sinh_two_Kc_sub_fifth_ge	Real.sinh
@@ -4609,28 +4570,18 @@ Ising2D.spin_sums_combination_eq_closed_form	Real.cosh
 Ising2D.spin_sums_combination_eq_closed_form	Real.exp
 Ising2D.spin_sums_combination_eq_closed_form	Real.sinh
 Ising2D.spin_sums_combination_eq_closed_form	Subtype.val
-Ising2D.sqrtM	Real.sqrt
-Ising2D.sqrt_Qfun_pos	Real.sqrt
 Ising2D.sqrt_normSq_mk_eq_sqrt_sq_add_sq	Complex.normSq
 Ising2D.sqrt_normSq_mk_eq_sqrt_sq_add_sq	DFunLike.coe@MonoidWithZeroHom,Complex,fun@MonoidWithZeroHom.funLike
 Ising2D.sqrt_normSq_mk_eq_sqrt_sq_add_sq	MonoidWithZeroHom@Complex,Real@instMulZeroOneClassOfSemiring,instMulZeroOneClassOfSemiring
-Ising2D.sqrt_normSq_mk_eq_sqrt_sq_add_sq	Real.sqrt
-Ising2D.sqrt_of_positive_real_is_positive	Real.sqrt
-Ising2D.sqrt_of_real_one_is_one	Real.sqrt
-Ising2D.sqrt_of_real_zero_is_zero	Real.sqrt
 Ising2D.sqrt_two_bounds	Bool.true
 Ising2D.sqrt_two_bounds	OfScientific.ofScientific@Real@NNRatCast.toOfScientific
-Ising2D.sqrt_two_bounds	Real.sqrt
 Ising2D.sqrt_two_s2_eq	Real.cosh
 Ising2D.sqrt_two_s2_eq	Real.sinh
-Ising2D.sqrt_two_s2_eq	Real.sqrt
 Ising2D.sqrt_two_s2_mul_cosh_Kstar	Real.cosh
 Ising2D.sqrt_two_s2_mul_cosh_Kstar	Real.exp
 Ising2D.sqrt_two_s2_mul_cosh_Kstar	Real.sinh
-Ising2D.sqrt_two_s2_mul_cosh_Kstar	Real.sqrt
 Ising2D.sqrt_two_s2_mul_sinh_Kstar	Real.exp
 Ising2D.sqrt_two_s2_mul_sinh_Kstar	Real.sinh
-Ising2D.sqrt_two_s2_mul_sinh_Kstar	Real.sqrt
 Ising2D.sqrt_two_s2_smul_exp_Kstar_pauliX	DFunLike.coe@Equiv,→[Fin,→[Fin,Complex]],fun@EquivLike.toFunLike
 Ising2D.sqrt_two_s2_smul_exp_Kstar_pauliX	Equiv
 Ising2D.sqrt_two_s2_smul_exp_Kstar_pauliX	Matrix.of
@@ -4639,7 +4590,6 @@ Ising2D.sqrt_two_s2_smul_exp_Kstar_pauliX	Matrix.vecEmpty
 Ising2D.sqrt_two_s2_smul_exp_Kstar_pauliX	NormedSpace.exp@Matrix[Fin,Fin,Complex]@Matrix.instRing,instTopologicalSpaceMatrix,Matrix.topologicalRing
 Ising2D.sqrt_two_s2_smul_exp_Kstar_pauliX	Real.cosh
 Ising2D.sqrt_two_s2_smul_exp_Kstar_pauliX	Real.sinh
-Ising2D.sqrt_two_s2_smul_exp_Kstar_pauliX	Real.sqrt
 Ising2D.squareRootV1DiagonalEntry	Real.exp
 Ising2D.standard_basis_real_bilinear_value	Pi.single@Ising2D.Conf,fun@?,?
 Ising2D.star_cvec	Star.star@→[?,Complex]@Pi.instStarForall
@@ -4943,7 +4893,6 @@ Ising2D.two_Kc_sub_fifth_pos	Bool.true
 Ising2D.two_Kc_sub_fifth_pos	OfScientific.ofScientific@Real@NNRatCast.toOfScientific
 Ising2D.two_by_two_transfer_identity	NormedSpace.exp@Matrix[Fin,Fin,Complex]@Matrix.instRing,instTopologicalSpaceMatrix,Matrix.topologicalRing
 Ising2D.two_by_two_transfer_identity	Real.sinh
-Ising2D.two_by_two_transfer_identity	Real.sqrt
 Ising2D.two_cosh_pos	Real.cosh
 Ising2D.two_pi_mul_Gsecond	Real.cosh
 Ising2D.two_pi_mul_Gsecond	Real.pi
@@ -4984,7 +4933,6 @@ Ising2D.vecKron_update_sum_smul_apply	Finset.sum@?,→[Ising2D.Conf,Complex]@Pi.
 Ising2D.vecKron_update_sum_smul_apply	Function.update@Fin,fun@instDecidableEqFin
 Ising2D.vecKron_update_sum_smul_apply	HSMul.hSMul@Complex,→[Fin,Complex],→[Fin,Complex]@Function.hasSMul
 Ising2D.vecNorm	Fintype
-Ising2D.vecNorm	Real.sqrt
 Ising2D.vecNormSq	Fintype
 Ising2D.vecNormSq	dotProduct@?,Real@?,Real.instMul,Real.instAddCommMonoid
 Ising2D.vecNormSq_eq_one_of_vecNorm_eq_one	DecidableEq
@@ -5013,7 +4961,6 @@ Ising2D.vecNorm_eq_sqrt_sum_abs_sq	DecidableEq
 Ising2D.vecNorm_eq_sqrt_sum_abs_sq	Finset.sum@?,Real@Real.instAddCommMonoid
 Ising2D.vecNorm_eq_sqrt_sum_abs_sq	Finset.univ@?@?
 Ising2D.vecNorm_eq_sqrt_sum_abs_sq	Fintype
-Ising2D.vecNorm_eq_sqrt_sum_abs_sq	Real.sqrt
 Ising2D.vecNorm_mulVec_sq_eq_bilinear	DecidableEq
 Ising2D.vecNorm_mulVec_sq_eq_bilinear	Fintype
 Ising2D.vecNorm_mulVec_sq_eq_bilinear	Matrix.mulVec@?,?,Real@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring,?

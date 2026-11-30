@@ -44,6 +44,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealAbsoluteValueAndOfRealSum
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfRealOneIsOne
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimUnitNormVectorIsNonzero
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
 set_option linter.unusedSectionVars false
 
@@ -69,7 +70,7 @@ theorem abs_component_le_one_of_unit (x : n → ℝ) (hx : vecNorm x = 1) (i : n
     calc |x i| ^ 2
         ≤ ∑ k, |x k| ^ 2 := hge                                             -- 1 行目: `finite_sum_of_nonnegative_reals_is_at_least_each_term`（`a_j → |x_j|^2`、`k → i`）
       _ = Real.sqrt (∑ k, |x k| ^ 2) ^ 2 :=
-          (Real.sq_sqrt hsum_nonneg).symm                                   -- 2 行目: `definition_of_sqrt_r_positive` の `y^2 = x`
+          (real_sqrt_nonneg_and_sq _ hsum_nonneg).2.symm                    -- 2 行目: `definition_of_sqrt_r_positive` の `y^2 = x`
       _ = vecNorm x ^ 2 := by                                               -- 3 行目: `def_matrix_norm` の `‖w‖`
           rw [vecNorm, vecNormSq_eq_sum]
           simp only [square_of_real_absolute_value]                         -- `square_of_real_absolute_value` は人手の行ではない。Lean の `vecNormSq`（`x⬝x = Σ x_k^2`）と

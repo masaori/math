@@ -18,7 +18,7 @@
 - 人手の `M_col` は Lean の `n + 1`、`ε_ℝ` は `epsilonReal n`、`ℝ^d` の元は `Conf (n + 1) → ℝ`、`‖·‖` は `vecNorm`（`def_matrix_norm` の `K = ℝ`）である。
 - 人手の `def_matrix_norm` の `‖w‖ = √(Σ|w_k|^2)` は、Lean の `vecNorm w = √(w ⬝ᵥ w)` を `vecNormSq_eq_sum` で `√(Σ w_k^2)` に開き、
   `square_of_real_absolute_value` で `√(Σ|w_k|^2)` に書いたものである（`ClaimEpsilonRealPreservesNorm.lean` と同じ。そちらは同じ段を mathlib の `sq_abs` で埋めている）。
-- 人手の `definition_of_sqrt_r_positive`（`√x` は `y ≥ 0, y^2 = x` を満たす `y`）は Lean では `Real.sqrt` で、その `y^2 = x` の行は `Real.sq_sqrt` である。
+- 人手の `definition_of_sqrt_r_positive`（`√x` は `y ≥ 0, y^2 = x` を満たす `y`）は Lean では `Real.sqrt` で、その `y^2 = x` の行は `real_sqrt_nonneg_and_sq`（`DefinitionSqrtOfNonnegativeReal.lean`）の二つ目の成分である。
 - 人手の和の添字は `{1, …, d}` で、Lean の和の添字は `Conf (n + 1)`（本文の `𝓘_{M_col}`）である。有限和の段は、本文の主張を `𝓘_M` の上の和へ当てた
   `finite_sum_over_multi_indices_of_real_numbers_is_monotone`・`finite_sum_over_multi_indices_of_real_sums`・`finite_sum_over_multi_indices_of_real_scalar_multiples`
   （`ClaimFiniteSumsOverMultiIndices.lean`）で当てる。

@@ -51,6 +51,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfSumIsSumOfNegations
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
 namespace Ising2D
 
@@ -401,8 +402,8 @@ theorem sqrtM_ne_zero {M : ℕ} (hM : M ≠ 0) : sqrtM M ≠ 0 := by
 theorem sqrtM_sq (M : ℕ) : sqrtM M ^ 2 = (M : ℂ) :=
   calc sqrtM M ^ 2 = ((Real.sqrt M ^ 2 : ℝ) : ℂ) := (Complex.ofReal_pow _ _).symm
                                       -- `s` の定義と、`(·)_ℂ` が冪を保つこと
-    _ = ((M : ℝ) : ℂ) := by rw [Real.sq_sqrt (Nat.cast_nonneg M)]
-                                      -- 根号の中 `ι_{ℤ→ℝ}(M_col) ≥ 0` の平方根の 2 乗
+    _ = ((M : ℝ) : ℂ) := by rw [(real_sqrt_nonneg_and_sq _ (Nat.cast_nonneg M)).2]
+                                      -- `definition_of_sqrt_r_positive` の `y^2 = x`（`x → M_col`。根号の中 `ι_{ℤ→ℝ}(M_col) ≥ 0`）
     _ = inclusionNNtoCC M := by
           rw [inclusionNNtoCC, inclusionNNtoZZ_eq_natCast, inclusionZZtoRR_eq_intCast, Int.cast_natCast]
                                       -- `inclusion_nn_to_cc`: `(ι_{ℤ→ℝ}(ι_{ℕ→ℤ}(M)))_ℂ = ι_{ℕ→ℂ}(M)`（Lean の `(M : ℝ)` は `ι_{ℤ→ℝ}(ι_{ℕ→ℤ}(M))`）

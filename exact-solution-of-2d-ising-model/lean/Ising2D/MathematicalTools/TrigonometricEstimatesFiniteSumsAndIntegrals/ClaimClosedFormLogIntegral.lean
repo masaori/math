@@ -30,6 +30,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
 namespace Ising2D
 
@@ -39,10 +40,10 @@ open Real MeasureTheory
 `∫_0^π dθ/√(δ² + θ²/4) = 2 arcsinh(π/(2δ))`。
 
 人手の準備・`F'` の鎖・`F(0)` の鎖・積分の鎖と 1 対 1 に書く。人手が引く主張のうち
-`definition_of_sqrt_r_positive`・`sqrt_nonnegative_existence_uniqueness`・`remark_real_analysis_facts_R3_R4`・
+`sqrt_nonnegative_existence_uniqueness`・`remark_real_analysis_facts_R3_R4`・
 `scalar_exp_zero`・`def_real_logarithm_positive` には具体版の宣言が無いので、証明の中の段で受ける。
 `arcsinh_derivative` にも具体版の宣言が無いので、`hasDerivAt_arsinh_form`（mathlib の `Real.hasDerivAt_arsinh` の
-言い換え）で受ける。`W(θ)² = δ²+θ²/4` は mathlib の `Real.sq_sqrt`、平方根の一意性は `Real.sqrt_eq_iff_eq_sq`、
+言い換え）で受ける。`W(θ)² = δ²+θ²/4` は `definition_of_sqrt_r_positive` の具体版 `real_sqrt_nonneg_and_sq` の二つ目の成分、平方根の一意性は `Real.sqrt_eq_iff_eq_sq`、
 微分の公式は mathlib の `hasDerivAt_id`・`hasDerivAt_id'`・`HasDerivAt.mul`・`HasDerivAt.div_const`・`HasDerivAt.const_add`・
 `HasDerivAt.const_mul`・`HasDerivAt.comp`・`HasDerivAt.sqrt`・`HasDerivAt.inv`、「微分可能な関数は連続」は
 `HasDerivAt.continuousAt`、(R4) は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、`exp 0 = 1` は
@@ -118,7 +119,7 @@ theorem integral_inv_sqrt_pi {δ : ℝ} (hδ : 0 < δ) :
   -- `0 ≤ δ² + θ²/4` なので `W(θ) := √(δ² + θ²/4)` と置く
   set W : ℝ → ℝ := fun θ => Real.sqrt (δ ^ 2 + θ ^ 2 / 4) with hW_def
   -- `W(θ)² = δ² + θ²/4`（`definition_of_sqrt_r_positive`）
-  have hWsq : ∀ θ : ℝ, W θ ^ 2 = δ ^ 2 + θ ^ 2 / 4 := fun θ => Real.sq_sqrt (hrad_le θ)
+  have hWsq : ∀ θ : ℝ, W θ ^ 2 = δ ^ 2 + θ ^ 2 / 4 := fun θ => (real_sqrt_nonneg_and_sq _ (hrad_le θ)).2
   -- `0 < W(θ)`、したがって `0 ≤ W(θ)` と `W(θ) ≠ 0`
   have hWpos : ∀ θ : ℝ, 0 < W θ := fun θ => sqrt_of_positive_real_is_positive _ (hrad θ)
                                         -- `sqrt_of_positive_real_is_positive`（`x → δ² + θ²/4`）と `W` の置き方
@@ -225,10 +226,10 @@ theorem integral_inv_sqrt_pi {δ : ℝ} (hδ : 0 < δ) :
 /-- **人手証明 `arcsinh_two_sided_log_bounds`**: `log(2y) ≤ arcsinh y ≤ log(2y) + 1/(4y²)`。
 
 人手の準備・下からの評価・上からの評価の鎖と 1 対 1 に書く。人手が引く主張のうち
-`definition_of_sqrt_r_positive`・`sqrt_of_square_plus_one_is_positive`・`arcsinh_argument_times_conjugate_is_one`・
+`sqrt_of_square_plus_one_is_positive`・`arcsinh_argument_times_conjugate_is_one`・
 `arcsinh_argument_is_positive`・`arcsinh_argument_two_sided_bounds`・`log_one_plus_at_most_argument` には具体版の宣言が
 無いので、証明の中の段で受ける。`arcsinh_argument_times_conjugate_is_one`・`arcsinh_argument_is_positive`・
-`arcsinh_argument_two_sided_bounds` は人手の証明の鎖どおりに書き、`s² = y²+1` は mathlib の `Real.sq_sqrt`、
+`arcsinh_argument_two_sided_bounds` は人手の証明の鎖どおりに書き、`s² = y²+1` は `definition_of_sqrt_r_positive` の具体版 `real_sqrt_nonneg_and_sq` の二つ目の成分、
 `s > 0` は mathlib の `Real.sqrt_pos`、`log(1+x) ≤ x` は mathlib の `Real.log_le_sub_one_of_pos` で受ける。 -/
 theorem arsinh_log_bounds {y : ℝ} (hy : 0 < y) :
     Real.log (2 * y) ≤ Real.arsinh y ∧ Real.arsinh y ≤ Real.log (2 * y) + 1 / (4 * y ^ 2) := by
@@ -238,7 +239,7 @@ theorem arsinh_log_bounds {y : ℝ} (hy : 0 < y) :
                                         -- `sqrt_of_square_plus_one_is_positive` の `s > 0`
   have h2y : 0 < 2 * y := by positivity
   -- `arcsinh_argument_times_conjugate_is_one`: `(y+s)(s-y) = 1`
-  have hsq : s ^ 2 = y ^ 2 + 1 := Real.sq_sqrt (by positivity)
+  have hsq : s ^ 2 = y ^ 2 + 1 := (real_sqrt_nonneg_and_sq _ (by positivity)).2
                                         -- `definition_of_sqrt_r_positive` の `s² = y²+1`
   have hconj : (y + s) * (s - y) = 1 :=
     calc (y + s) * (s - y) = y * s - y ^ 2 + s ^ 2 - s * y := by ring
@@ -351,8 +352,8 @@ theorem integral_inv_sqrt_pi_bounds {δ : ℝ} (hδ : 0 < δ) :
 
 人手の準備・`w'`・`r'`・`G'` の鎖・`G'` の連続性・正値性の段・背理法の鎖・`1/r(π)` の鎖・積分の鎖と 1 対 1 に書く。
 3/2 乗は `def_three_halves_power` どおり `w·√w` と書く。人手が引く主張のうち `pi_is_positive`・
-`definition_of_sqrt_r_positive`・`remark_real_analysis_facts_R3_R4`・`set_and_algebra_notation` には具体版の宣言が
-無いので、証明の中の段で受ける。`π > 0` は mathlib の `Real.pi_pos`、`r(θ)² = w(θ)` は mathlib の `Real.sq_sqrt`、
+`remark_real_analysis_facts_R3_R4`・`set_and_algebra_notation` には具体版の宣言が
+無いので、証明の中の段で受ける。`π > 0` は mathlib の `Real.pi_pos`、`r(θ)² = w(θ)` は `definition_of_sqrt_r_positive` の具体版 `real_sqrt_nonneg_and_sq` の二つ目の成分、
 微分の公式は mathlib の `hasDerivAt_id'`・`HasDerivAt.mul`・`HasDerivAt.const_mul`・`HasDerivAt.div_const`・
 `HasDerivAt.const_add`・`HasDerivAt.sqrt`・`HasDerivAt.div`・`HasDerivAt.inv`（商 `1/x` を逆数で書く）、「微分可能な関数は連続」は
 `HasDerivAt.continuousAt`、(R4) は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、
@@ -421,7 +422,7 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
   -- `0 ≤ w(θ)` なので `r(θ) := √w(θ)` と置く
   set r : ℝ → ℝ := fun θ => Real.sqrt (w θ) with hr_def
   -- `r(θ)² = w(θ)`（`definition_of_sqrt_r_positive`）
-  have hrsq : ∀ θ : ℝ, r θ ^ 2 = w θ := fun θ => Real.sq_sqrt (hw_le θ)
+  have hrsq : ∀ θ : ℝ, r θ ^ 2 = w θ := fun θ => (real_sqrt_nonneg_and_sq _ (hw_le θ)).2
   -- `0 < r(θ)`、`r(θ) ≠ 0`、`0 < δ² r(θ)`、`δ² r(θ) ≠ 0` の鎖
   have hrpos : ∀ θ : ℝ, 0 < r θ := fun θ => sqrt_of_positive_real_is_positive _ (hw θ)
                                         -- `sqrt_of_positive_real_is_positive`（`x → w(θ)`）と `r` の置き方

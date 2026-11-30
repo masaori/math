@@ -91,6 +91,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimD
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfComplexNumberIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
 namespace Ising2D
 
@@ -685,7 +686,7 @@ theorem sqrtM_mul_sqrtM (M : ℕ) : sqrtM M * sqrtM M = (M : ℂ) := by
                                         -- 2 行目: `real_inclusion_preserves_product`（`a, b → √M`）
     _ = ((Real.sqrt M ^ 2 : ℝ) : ℂ) := by rw [sq]
                                         -- 3 行目: `square_of_real_number_is_product`（`r → √M`）を右辺から左辺へ
-    _ = (((M : ℝ)) : ℂ) := by rw [Real.sq_sqrt (Nat.cast_nonneg M)]
+    _ = (((M : ℝ)) : ℂ) := by rw [(real_sqrt_nonneg_and_sq _ (Nat.cast_nonneg M)).2]
                                         -- 4 行目: `definition_of_sqrt_r_positive` の `y^2 = x`
     _ = (M : ℂ) := Complex.ofReal_natCast M
                                         -- 5 行目: `ℓ` の定義（`ι_{ℤ→ℝ}` と `inclusion_rr_to_cc` の合成）

@@ -32,6 +32,7 @@ Leibniz 則（`Ising2D/NecSuf/DiffUnderIntegral.lean`）を必要十分版とし
 -/
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
 namespace Ising2D
 
@@ -75,7 +76,7 @@ theorem sqrt_Qfun_pos {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) : 0 < Real.sqrt (Qf
 theorem gammaK_nonneg (θ κ : ℝ) : 0 ≤ gammaK θ κ := by
   simp only [gammaK]
   have : 0 ≤ Real.arsinh (Real.sqrt (Sfun θ κ)) :=
-    Real.arsinh_nonneg_iff.2 (Real.sqrt_nonneg _)
+    Real.arsinh_nonneg_iff.2 (real_sqrt_nonneg_and_sq _ (Sfun_nonneg θ κ)).1  -- `definition_of_sqrt_r_positive` の `√S ≥ 0`
   linarith
 
 /-- 人手証明 (1): `sinh(γ/2) = √S`。 -/
@@ -92,7 +93,7 @@ theorem cosh_half_gammaK (θ κ : ℝ) :
   rw [show 2 * Real.arsinh (Real.sqrt (Sfun θ κ)) / 2
       = Real.arsinh (Real.sqrt (Sfun θ κ)) by ring, Real.cosh_arsinh]
   congr 1
-  rw [Real.sq_sqrt (Sfun_nonneg θ κ)]
+  rw [(real_sqrt_nonneg_and_sq _ (Sfun_nonneg θ κ)).2]
 
 /-- 人手証明 (1): `sinh γ = 2√(S(1+S))`。 -/
 theorem sinh_gammaK (θ κ : ℝ) : Real.sinh (gammaK θ κ) = 2 * Real.sqrt (Qfun θ κ) := by
@@ -103,7 +104,7 @@ theorem sinh_gammaK (θ κ : ℝ) : Real.sinh (gammaK θ κ) = 2 * Real.sqrt (Qf
 
 /-- 人手証明 (1): `cosh γ = 1 + 2S`。 -/
 theorem cosh_gammaK (θ κ : ℝ) : Real.cosh (gammaK θ κ) = 1 + 2 * Sfun θ κ := by
-  rw [cosh_eq_one_add_two_sinh_half_sq, sinh_half_gammaK, Real.sq_sqrt (Sfun_nonneg θ κ)]
+  rw [cosh_eq_one_add_two_sinh_half_sq, sinh_half_gammaK, (real_sqrt_nonneg_and_sq _ (Sfun_nonneg θ κ)).2]
 
 /-! ## 原文 (2): 導関数 -/
 
@@ -143,7 +144,7 @@ theorem hasDerivAt_gammaK {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) :
     (hasDerivAt_Sfun θ κ).sqrt (ne_of_gt hS0)
   have harc := hroot.arsinh
   have h := harc.const_mul (2 : ℝ)
-  have hsq : Real.sqrt (Sfun θ κ) ^ 2 = Sfun θ κ := Real.sq_sqrt (Sfun_nonneg θ κ)
+  have hsq : Real.sqrt (Sfun θ κ) ^ 2 = Sfun θ κ := (real_sqrt_nonneg_and_sq _ (Sfun_nonneg θ κ)).2
   have hs1 : Real.sqrt (1 + Real.sqrt (Sfun θ κ) ^ 2) = Real.sqrt (1 + Sfun θ κ) := by
     rw [hsq]
   have h1S : 0 < Real.sqrt (1 + Sfun θ κ) := Real.sqrt_pos.2 (by linarith)
@@ -166,7 +167,7 @@ theorem hasDerivAt_dgammaK {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) :
     HasDerivAt (fun x => dgammaK θ x) (d2gammaK θ κ) κ := by
   have hQ0 : 0 < Qfun θ κ := Qfun_pos_of_ne_zero θ hκ
   have hsQ : 0 < Real.sqrt (Qfun θ κ) := Real.sqrt_pos.2 hQ0
-  have hsq : Real.sqrt (Qfun θ κ) ^ 2 = Qfun θ κ := Real.sq_sqrt hQ0.le
+  have hsq : Real.sqrt (Qfun θ κ) ^ 2 = Qfun θ κ := (real_sqrt_nonneg_and_sq _ hQ0.le).2
   have hroot : HasDerivAt (fun x => Real.sqrt (Qfun θ x))
       ((1 + 2 * Sfun θ κ) * (Real.sinh κ / 2) / (2 * Real.sqrt (Qfun θ κ))) κ :=
     (hasDerivAt_Qfun θ κ).sqrt (ne_of_gt hQ0)
@@ -193,7 +194,7 @@ theorem d2gammaK_eq {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) :
       - Real.sinh κ ^ 2 * Real.cosh (gammaK θ κ) / Real.sinh (gammaK θ κ) ^ 3 := by
   have hQ0 : 0 < Qfun θ κ := Qfun_pos_of_ne_zero θ hκ
   have hsQ : 0 < Real.sqrt (Qfun θ κ) := Real.sqrt_pos.2 hQ0
-  have hsq : Real.sqrt (Qfun θ κ) ^ 2 = Qfun θ κ := Real.sq_sqrt hQ0.le
+  have hsq : Real.sqrt (Qfun θ κ) ^ 2 = Qfun θ κ := (real_sqrt_nonneg_and_sq _ hQ0.le).2
   rw [sinh_gammaK, cosh_gammaK, d2gammaK]
   have h3 : (2 * Real.sqrt (Qfun θ κ)) ^ 3 = 8 * Qfun θ κ * Real.sqrt (Qfun θ κ) := by
     have hx : (2 * Real.sqrt (Qfun θ κ)) ^ 3
@@ -222,7 +223,7 @@ theorem sinh_sq_div_four_le_Qfun (θ κ : ℝ) : Real.sinh κ ^ 2 / 4 ≤ Qfun �
 theorem abs_dgammaK_le_one {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) : |dgammaK θ κ| ≤ 1 := by
   have hQ0 : 0 < Qfun θ κ := Qfun_pos_of_ne_zero θ hκ
   have hsQ : 0 < Real.sqrt (Qfun θ κ) := Real.sqrt_pos.2 hQ0
-  have hsq : Real.sqrt (Qfun θ κ) ^ 2 = Qfun θ κ := Real.sq_sqrt hQ0.le
+  have hsq : Real.sqrt (Qfun θ κ) ^ 2 = Qfun θ κ := (real_sqrt_nonneg_and_sq _ hQ0.le).2
   have hbig : Real.sinh κ ^ 2 / 4 ≤ Qfun θ κ := sinh_sq_div_four_le_Qfun θ κ
   have habs : |Real.sinh κ| ≤ 2 * Real.sqrt (Qfun θ κ) := by
     nlinarith [sq_abs (Real.sinh κ), abs_nonneg (Real.sinh κ), hsq, hsQ]

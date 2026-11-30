@@ -21,7 +21,7 @@
   `Real.sqrt_eq_zero` を合わせたものである（`matrix_norm_triangle_inequality` の `K^n` の具体版は Lean に無い）。
 - 人手の二乗は `def_power_of_real_number` の冪で、Lean の `^ 2`（`Monoid.npow`）である。積の形との行き来は `square_of_real_number_is_product` で引き、
   mathlib の `sq`・`pow_two`・`div_pow` は使わない。
-- 人手の `definition_of_sqrt_r_positive`（`√x` は `y ≥ 0, y^2 = x` を満たす `y`）は Lean では `Real.sqrt` で、その `y^2 = x` の行は `Real.sq_sqrt`、
+- 人手の `definition_of_sqrt_r_positive`（`√x` は `y ≥ 0, y^2 = x` を満たす `y`）は Lean では `Real.sqrt` で、その `y^2 = x` の行は `real_sqrt_nonneg_and_sq`（`DefinitionSqrtOfNonnegativeReal.lean`）の二つ目の成分、
   `√1 = 1` の行は `sqrt_of_real_one_is_one`（`ClaimSqrtOfRealOneIsOne.lean`）である。
 - 人手の「`ℝ` の四則演算」の 2 行（`(a/b)(a/b) = (1/(bb))(aa)`、`(1/b)b = 1`）は `div_mul_div_comm`・`div_eq_mul_one_div`・`mul_comm`・`one_div_mul_cancel` で埋める。
 - 人手は `ℝ^n` の元の実数倍を定めず、`v̂` を成分の等式 `v̂_k = v_k/‖v‖` で与える。Lean も同じく仮定 `hvhat` に置く
@@ -35,6 +35,7 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealAbsoluteValueAndOfRealSum
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfRealOneIsOne
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
 set_option linter.unusedSectionVars false
 
@@ -50,7 +51,7 @@ theorem vecNorm_sq_eq_sum_abs_sq {ι : Type*} [Fintype ι] [DecidableEq ι] (x :
         rw [vecNorm, vecNormSq_eq_sum]
         simp only [square_of_real_absolute_value]                   -- `def_matrix_norm`（`w → x`）。`square_of_real_absolute_value` は書き方の差を埋める段
     _ = ∑ k, |x k| ^ 2 :=
-        Real.sq_sqrt (Finset.sum_nonneg fun k _ => sq_nonneg |x k|) -- `definition_of_sqrt_r_positive` の `y^2 = x`（根号の中は非負）
+        (real_sqrt_nonneg_and_sq _ (Finset.sum_nonneg fun k _ => sq_nonneg |x k|)).2 -- `definition_of_sqrt_r_positive` の `y^2 = x`（根号の中は非負）
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 

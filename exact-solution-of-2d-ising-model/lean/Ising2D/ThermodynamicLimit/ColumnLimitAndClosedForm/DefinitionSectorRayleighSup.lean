@@ -78,6 +78,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfInversesIsInverseOfProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfPositiveRealIsPositive
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimFiniteSumsOverMultiIndices
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
 set_option linter.unusedSectionVars false
 
@@ -216,7 +217,7 @@ theorem vecNorm_sq_evenUnit_succ (n : ℕ) : vecNorm (evenUnit (n + 1)) ^ 2 = 1 
         rw [vecNorm_eq_sqrt_sum_abs_sq]
                           -- `def_matrix_norm` の数ベクトルのノルム（`w → x^{(+)}`）。Lean の `vecNorm` をその形に書くのは `vecNorm_eq_sqrt_sum_abs_sq`
     _ = ∑ I, |evenUnit (n + 1) I| ^ 2 :=
-        Real.sq_sqrt (Finset.sum_nonneg fun I _ => sq_nonneg _)
+        (real_sqrt_nonneg_and_sq _ (Finset.sum_nonneg fun I _ => sq_nonneg _)).2
                           -- `definition_of_sqrt_r_positive` の `y^2 = x`（根号の中は非負実数の有限和）
     _ = ∑ I, (evenUnit (n + 1) I) ^ 2 :=
         Finset.sum_congr rfl fun I _ => square_of_real_absolute_value _
@@ -262,7 +263,7 @@ theorem vecNorm_sq_evenUnit_succ (n : ℕ) : vecNorm (evenUnit (n + 1)) ^ 2 = 1 
         rw [← square_of_real_number_is_product]
                           -- `square_of_real_number_is_product`（`r → √2`）を右辺から左辺へ
     _ = (2 : ℝ) ^ (n + 1) * (1 / 2) ^ (n + 1) := by
-        rw [Real.sq_sqrt h2]
+        rw [(real_sqrt_nonneg_and_sq _ h2).2]
                           -- `definition_of_sqrt_r_positive` の `y^2 = x`（`x → 2_ℝ`）
     _ = (2 * (1 / 2) : ℝ) ^ (n + 1) :=
         product_of_real_powers_is_power_of_product (n + 1) 2 (1 / 2)

@@ -18,6 +18,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimClosedFormLogIntegral
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
 namespace Ising2D
 
@@ -94,12 +95,14 @@ theorem sine_integral_two_sided (hδ : 0 < δ) :
     have hp0 : 0 ≤ p := by rw [hp]; linarith
     have hcs : c0 * p ≤ s := hlin.1                          -- `c₀ p ≤ s`
     have hsp : s ≤ p := hlin.2                               -- `s ≤ p`
-    -- 人手 `definition_of_sqrt_r_positive` には具体版の宣言が無いので、mathlib の
-    -- `Real.sqrt_nonneg`・`Real.sq_sqrt` で受ける（`D₁, D₂ ≥ 0`、`D₁² = δ²+p²`、`D₂² = δ²+s²`）
-    have hD1nn : 0 ≤ D1 := Real.sqrt_nonneg _
-    have hD2nn : 0 ≤ D2 := Real.sqrt_nonneg _
-    have hD1sq : D1 ^ 2 = δ ^ 2 + p ^ 2 := Real.sq_sqrt (by positivity)
-    have hD2sq : D2 ^ 2 = δ ^ 2 + s ^ 2 := Real.sq_sqrt (by positivity)
+    -- 人手 `definition_of_sqrt_r_positive` の `y ≥ 0`・`y^2 = x` を `real_sqrt_nonneg_and_sq` で受ける
+    -- （`D₁, D₂ ≥ 0`、`D₁² = δ²+p²`、`D₂² = δ²+s²`）
+    have hD1def := real_sqrt_nonneg_and_sq (δ ^ 2 + p ^ 2) (by positivity)
+    have hD2def := real_sqrt_nonneg_and_sq (δ ^ 2 + s ^ 2) (by positivity)
+    have hD1nn : 0 ≤ D1 := hD1def.1
+    have hD2nn : 0 ≤ D2 := hD2def.1
+    have hD1sq : D1 ^ 2 = δ ^ 2 + p ^ 2 := hD1def.2
+    have hD2sq : D2 ^ 2 = δ ^ 2 + s ^ 2 := hD2def.2
     -- `p² = θ²/4` なので `D₁ = √(δ²+θ²/4)`
     have hD1eq : D1 = Real.sqrt (δ ^ 2 + θ ^ 2 / 4) := by
       rw [hD1, hp]

@@ -29,6 +29,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealStrictOrder
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
 namespace Ising2D
 
@@ -263,8 +264,8 @@ theorem inv_sqrt_diff_S_Q {θ κ : ℝ} (hκ : κ ≠ 0) :
   set a : ℝ := Real.sqrt (Sfun θ κ) with ha
   set v : ℝ := Real.sqrt (1 + Sfun θ κ) with hv
   have hapos : 0 < a := Real.sqrt_pos.2 hS
-  have hasq : a ^ 2 = Sfun θ κ := Real.sq_sqrt hS.le
-  have hvsq : v ^ 2 = 1 + Sfun θ κ := Real.sq_sqrt (by linarith)
+  have hasq : a ^ 2 = Sfun θ κ := (real_sqrt_nonneg_and_sq _ hS.le).2  -- `definition_of_sqrt_r_positive` の `r^2 = S`
+  have hvsq : v ^ 2 = 1 + Sfun θ κ := (real_sqrt_nonneg_and_sq _ (by linarith)).2  -- `definition_of_sqrt_r_positive` の `t^2 = 1 + S`
   have hv1 : 1 ≤ v := by
     rw [hv]
     have : Real.sqrt 1 ≤ Real.sqrt (1 + Sfun θ κ) := Real.sqrt_le_sqrt (by linarith)
@@ -332,8 +333,8 @@ theorem coshgamma_div_sinhgamma_cube_le {θ κ : ℝ} (hκ : κ ≠ 0) :
   set a : ℝ := Real.sqrt (Sfun θ κ) with ha
   set v : ℝ := Real.sqrt (1 + Sfun θ κ) with hv
   have hapos : 0 < a := Real.sqrt_pos.2 hS
-  have hasq : a ^ 2 = Sfun θ κ := Real.sq_sqrt hS.le
-  have hvsq : v ^ 2 = 1 + Sfun θ κ := Real.sq_sqrt (by linarith)
+  have hasq : a ^ 2 = Sfun θ κ := (real_sqrt_nonneg_and_sq _ hS.le).2  -- `definition_of_sqrt_r_positive` の `r^2 = S`
+  have hvsq : v ^ 2 = 1 + Sfun θ κ := (real_sqrt_nonneg_and_sq _ (by linarith)).2  -- `definition_of_sqrt_r_positive` の `t^2 = 1 + S`
   have hv1 : 1 ≤ v := by
     rw [hv]
     have : Real.sqrt 1 ≤ Real.sqrt (1 + Sfun θ κ) := Real.sqrt_le_sqrt (by linarith)

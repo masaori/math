@@ -23,6 +23,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealOneMinusHalfIsHalf
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
 namespace Ising2D
 
@@ -449,7 +450,7 @@ theorem checkBigLambda_max_mul_min (F : CheckFermiSetup M) (g : CheckIdx M → �
     _ = (Real.sqrt (2 * s2) ^ 2) ^ M := by
         rw [← square_of_real_number_is_product (Real.sqrt (2 * s2))]  -- 19 行目: `square_of_real_number_is_product`（`r → √(2 sinh 2K_2)`）を右辺から左辺へ
     _ = (2 * s2) ^ M := by
-        rw [Real.sq_sqrt h2s2]                          -- 20 行目: `definition_of_sqrt_r_positive`（`x → 2 sinh 2K_2`）の `y^2 = x`
+        rw [(real_sqrt_nonneg_and_sq _ h2s2).2]         -- 20 行目: `definition_of_sqrt_r_positive`（`x → 2 sinh 2K_2`）の `y^2 = x`
 
 open CheckFermiSetup in
 /-- **原文 `eigenvalues_of_V_plus` (2) の `(Λ̌_max Λ̌_min)_ℂ = c^2` の鎖**。人手の 8 行と 1 対 1 の calc。

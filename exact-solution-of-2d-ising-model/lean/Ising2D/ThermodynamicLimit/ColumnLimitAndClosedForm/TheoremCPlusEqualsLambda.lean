@@ -36,6 +36,7 @@
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.TheoremMaxEigenvectorInEvenSector
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.DefinitionSectorRayleighSup
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealVectorInclusion
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
 namespace Ising2D
 
@@ -260,7 +261,7 @@ theorem c_plus_equals_lamMax (htr : 0 < ((epsilon M * D.V).trace).re) :
   have ha : 0 < vecNormSq y := vecNormSq_pos hy0
   set a := vecNormSq y with hadef
   set c : ℝ := (Real.sqrt a)⁻¹ with hcdef
-  have hsq : Real.sqrt a ^ 2 = a := Real.sq_sqrt ha.le
+  have hsq : Real.sqrt a ^ 2 = a := (real_sqrt_nonneg_and_sq _ ha.le).2   -- `definition_of_sqrt_r_positive` の `y^2 = x`
   have hc2 : c ^ 2 = a⁻¹ := by rw [hcdef, inv_pow, hsq]
   have hunit : vecNormSq (c • y) = 1 := by
     rw [vecNormSq_smul, ← hadef, hc2, inv_mul_cancel₀ (ne_of_gt ha)]
@@ -287,7 +288,7 @@ theorem exists_maximizer (htr : 0 < ((epsilon M * D.V).trace).re) :
   have ha : 0 < vecNormSq y := vecNormSq_pos hy0
   set a := vecNormSq y with hadef
   set c : ℝ := (Real.sqrt a)⁻¹ with hcdef
-  have hsq : Real.sqrt a ^ 2 = a := Real.sq_sqrt ha.le
+  have hsq : Real.sqrt a ^ 2 = a := (real_sqrt_nonneg_and_sq _ ha.le).2   -- `definition_of_sqrt_r_positive` の `y^2 = x`
   have hc2 : c ^ 2 = a⁻¹ := by rw [hcdef, inv_pow, hsq]
   have hunit : vecNormSq (c • y) = 1 := by
     rw [vecNormSq_smul, ← hadef, hc2, inv_mul_cancel₀ (ne_of_gt ha)]
