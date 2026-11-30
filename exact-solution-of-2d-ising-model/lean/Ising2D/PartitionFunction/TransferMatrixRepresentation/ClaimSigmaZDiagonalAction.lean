@@ -22,7 +22,8 @@ Lean の定理との対応:
 * `sigmaZ_mul_sigmaZ_apply_of_ne` ↔ `site_sigma_z_product_is_diagonal`（成分で述べた形。人手の準備と 3 行と同じ順）
 * `sigmaZ_mul_sigmaZ_apply_configBasisIso_self` ↔ `site_sigma_z_product_diagonal_entry`（人手の 8 行と同じ順）
 * `sigmaZ_mul_sigmaZ_mulVec_basisVec` ↔ `sigma_z_product_action`（人手の 6 行と同じ順:
-  `mat_mult_associative_mulVec_tensorPow`（`mat_mult_associative`）→ 作用 → `mulVec_smul` → 作用 → `smul_smul` → `mul_comm`）
+  `mat_mult_associative_mulVec_tensorPow`（`mat_mult_associative`）→ 作用 → `mulVec_smul` → 作用 →
+  `scalar_multiple_is_associative_confVec`（`scalar_multiple_is_associative`）→ `mul_comm`）
 
 人手と 1 対 1 でないのは `sigmaZ_eq_diagonal`・`sigmaZ_mulVec_basisVec` の 2 つである（`sigmaZ_mul_sigmaZ_eq_diagonal` は人手の主張の具体版ではない。`site_sigma_z_product_is_diagonal`・`site_sigma_z_product_diagonal_entry` の具体版は `sigmaZ_mul_sigmaZ_apply_of_ne`・`sigmaZ_mul_sigmaZ_apply_configBasisIso_self` に置いた）。
 人手は、場合分け（`σ^z e_{i_m} = μ(m)_ℂ e_{i_m}`）から固有ベクトルの等式を示し、対角性はクロネッカー積の成分の 0 の因子
@@ -39,6 +40,7 @@ import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMat
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -109,7 +111,7 @@ theorem sigmaZ_mul_sigmaZ_eq_diagonal (m m' : Fin M) :
 theorem sigmaZ_mul_sigmaZ_mulVec_basisVec (m m' : Fin M) (I : Conf M) :
     (sigmaZ m * sigmaZ m') *ᵥ basisVec I = (sgnC (I m) * sgnC (I m')) • basisVec I := by
   rw [mat_mult_associative_mulVec_tensorPow, sigmaZ_mulVec_basisVec, Matrix.mulVec_smul,
-    sigmaZ_mulVec_basisVec, smul_smul, mul_comm]
+    sigmaZ_mulVec_basisVec, scalar_multiple_is_associative_confVec, mul_comm]
 
 /-- **人手 `site_sigma_z_product_is_diagonal`**（`def_diagonal_matrix` に沿って成分で述べた形）:
 `k ≠ l` なら `(σ^z_m σ^z_{m'})_{kl} = 0_ℂ`。

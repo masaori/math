@@ -18,9 +18,14 @@
 * スカラー倍の成分を、番号の上の本文の式へ移す（`tensorPow_smul_apply`（`def_matrix_scalar_multiple`））。
 * 番号で読んだ成分の行列（`Fin n` の添字の行列）について、人手の主張の成分の鎖（`ClaimScalarMultipleIsAssociative.lean` の
   `scalar_multiple_is_associative_apply`）を引く。人手の主張は任意の `m, n` について述べてあり、ここはその `2^M` の場合である。
+* 数ベクトル `f : Conf M → ℂ`（人手の `ℂ^{2^M}`、`n = 1`）の版 `scalar_multiple_is_associative_confVec` も同じ順で、数ベクトルの等号を
+  番号で読んだ成分の等号にし（`confVec_eq_iff_entries_by_kronecker_numbering`）、スカラー倍の成分を移し（`confVec_smul_apply`）、
+  番号で読んだ成分を並べた `n` 行 1 列の行列（人手の `ℂ^{2^M} := Mat(2^M,1,ℂ)` の元。`def_complex_number_vectors`）について
+  `ClaimScalarMultipleIsAssociative.lean` の成分の鎖 `scalar_multiple_is_associative_apply` を `n → 1` で引く。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
 
 namespace Ising2D
 
@@ -42,5 +47,25 @@ theorem scalar_multiple_is_associative_tensorPow {M : ℕ} (a b : ℂ) (A : Tens
     _ = (a * b) * A (σ i) (σ k) := by
         rw [matrix_smul_apply]; simp only [hAν, Matrix.of_apply]                -- `def_matrix_scalar_multiple`、`Aν` の定義
     _ = ((a * b) • A) (σ i) (σ k) := (tensorPow_smul_apply _ _ _ _).symm        -- `def_matrix_scalar_multiple`
+
+/-- **`scalar_multiple_is_associative`**（`ℂ^{2^M}`、`n = 1`。数ベクトル）: `a(bf) = (ab)f`（`f : Conf M → ℂ` は `ℂ^{2^M}` の数ベクトルで、
+第 `k` 成分を `f (ν^{-1}(k))` として持つ。`DefinitionMatrixOperationsOverMultiIndices.lean` の冒頭）。 -/
+theorem scalar_multiple_is_associative_confVec {M : ℕ} (a b : ℂ) (f : Conf M → ℂ) :
+    a • (b • f) = (a * b) • f := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  -- 番号で読んだ成分を並べた `n` 行 1 列の行列 `f_{l1}`（`ℂ^{2^M} := Mat(2^M,1,ℂ)` の元。`def_complex_number_vectors`）
+  set fν : Matrix (Fin n) (Fin 1) ℂ := Matrix.of fun l _ => f (σ l) with hfν
+  -- 全ての成分が一致する（`def_complex_number_vectors`）
+  refine (confVec_eq_iff_entries_by_kronecker_numbering M n hord σ hσ _ _).2 fun i => ?_
+  calc (a • (b • f)) (σ i)
+      = a * (b • f) (σ i) := confVec_smul_apply _ _ _                          -- `def_matrix_scalar_multiple`（`n = 1`）
+    _ = a * (b * f (σ i)) := by rw [confVec_smul_apply]                         -- `def_matrix_scalar_multiple`（`n = 1`）
+    _ = a * (b * fν i 0) := by simp only [hfν, Matrix.of_apply]                 -- 番号で読んだ 1 列の行列 `fν` の定義
+    _ = (a • (b • fν)) i 0 := by
+        rw [matrix_smul_apply, matrix_smul_apply]                               -- `def_matrix_scalar_multiple` を 2 か所
+    _ = ((a * b) • fν) i 0 := scalar_multiple_is_associative_apply a b fν i 0   -- `scalar_multiple_is_associative`（`n → 1`）
+    _ = (a * b) * f (σ i) := by
+        rw [matrix_smul_apply]; simp only [hfν, Matrix.of_apply]                -- `def_matrix_scalar_multiple`、`fν` の定義
+    _ = ((a * b) • f) (σ i) := (confVec_smul_apply _ _ _).symm                  -- `def_matrix_scalar_multiple`（`n = 1`）
 
 end Ising2D

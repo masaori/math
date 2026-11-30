@@ -31,6 +31,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -105,7 +106,7 @@ theorem epsProjPlus_eq_epsProj : epsProjPlus M = epsProj M 1 := by
   rw [epsProjPlus, epsProj, one_smul]
 
 /-- **人手本文 `epsilon_projector_properties` (1)**: `(P^{(+)})^2 = P^{(+)}`。
-本文の鎖の各行と 1 対 1 に対応する（`scalar_multiple_is_associative` は具体版が無いので mathlib の `smul_smul`）。 -/
+本文の鎖の各行と 1 対 1 に対応する（`scalar_multiple_is_associative` は `TensorPow M` の具体版 `scalar_multiple_is_associative_tensorPow`）。 -/
 theorem epsProjPlus_sq : epsProjPlus M * epsProjPlus M = epsProjPlus M := by
   -- `ℂ` の数の等式 `(1/2)·(1/2) = 1/4`（包含で写した実数の積を `real_inclusion_preserves_product` で読む）
   have hquarter : (1 / 2 : ℂ) * (1 / 2 : ℂ) = (1 / 4 : ℂ) :=
@@ -129,7 +130,7 @@ theorem epsProjPlus_sq : epsProjPlus M * epsProjPlus M = epsProjPlus M := by
     _ = (1 / 2 : ℂ) • ((1 / 2 : ℂ) • ((1 + epsilon M) * (1 + epsilon M))) := by
           rw [mul_smul_matrix_tensorPow]                -- `scalar_multiple_factors_out_of_right_factor`
     _ = ((1 / 2 : ℂ) * (1 / 2 : ℂ)) • ((1 + epsilon M) * (1 + epsilon M)) :=
-          smul_smul _ _ _                               -- `scalar_multiple_is_associative`
+          scalar_multiple_is_associative_tensorPow _ _ _  -- `scalar_multiple_is_associative`
     _ = (1 / 4 : ℂ) • ((1 + epsilon M) * (1 + epsilon M)) := by
           rw [hquarter]         -- `real_inclusion_preserves_product` と `ℝ` での `1/2·1/2 = 1/4`
     _ = (1 / 4 : ℂ) • (1 * (1 + epsilon M) + epsilon M * (1 + epsilon M)) := by
@@ -153,7 +154,7 @@ theorem epsProjPlus_sq : epsProjPlus M * epsProjPlus M = epsProjPlus M := by
             (Matrix.ext fun I K => by rw [tensorPow_add_apply, tensorPow_smul_apply, two_mul])
                                                         -- `def_matrix_sum` と `def_matrix_scalar_multiple` により成分ごとに `z + z = 2z`
     _ = ((1 / 4 : ℂ) * (2 : ℂ)) • (1 + epsilon M) :=
-          smul_smul _ _ _                               -- `scalar_multiple_is_associative`
+          scalar_multiple_is_associative_tensorPow _ _ _  -- `scalar_multiple_is_associative`
     _ = (1 / 2 : ℂ) • (1 + epsilon M) := by
           rw [hhalf]          -- `real_inclusion_preserves_product` と `ℝ` での `1/4·2 = 1/2`
     _ = epsProjPlus M := rfl                            -- `def_epsilon_projectors`

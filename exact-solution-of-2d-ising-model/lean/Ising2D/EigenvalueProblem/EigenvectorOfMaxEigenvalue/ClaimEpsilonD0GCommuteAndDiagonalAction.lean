@@ -272,7 +272,7 @@ Lean の数ベクトルは 1 列の行列ではなく `Conf M → ℂ` なので
 `finite_sum_of_scalar_multiples_of_one_matrix` を数ベクトルへ使う段は、mathlib の `Matrix.mulVec_smul`・
 `Matrix.sum_mulVec`・`Finset.sum_smul` を引く（いずれも数ベクトルの版の具体版は無い。`finite_sum_of_scalar_multiples_of_one_matrix` の
 具体版 `finite_sum_smul_one_matrix` とその系 `finite_sum_smul_one_tensorPow` は行列の和について述べるので、数ベクトルの和には使えない）。
-`scalar_multiple_is_associative` にも Lean の具体版は無く、mathlib の `smul_smul` を引く。
+`scalar_multiple_is_associative` を数ベクトルへ使う段は、`Conf M` の数ベクトルの版の具体版 `scalar_multiple_is_associative_confVec` を引く。
 `real_inclusion_preserves_finite_sum` は具体版の主の宣言 `real_inclusion_of_finite_sum`（`Fin m` の上の和。`m → M - 1`）を引く
 （人手と同じく `M_col ≥ 2` を仮定するので `m = M_col - 1 ≥ 1` である）。`real_inclusion_preserves_product` は具体版 `real_inclusion_mul` を引く。 -/
 
@@ -295,7 +295,7 @@ theorem sigmaZ_mul_sigmaZ_mulVec_basisVec_spin (a b : Fin M) (s : SpinConf M) :
     _ = (((s b : ℝ)) : ℂ) • ((((s a : ℝ)) : ℂ) • basisVec (configBasisIso M s)) := by
         rw [sigmaZ_mulVec_basisVec_spin a s]            -- `sigma_z_diagonal_action`（`μ → s`、`m → a`）
     _ = ((((s b : ℝ)) : ℂ) * (((s a : ℝ)) : ℂ)) • basisVec (configBasisIso M s) :=
-        smul_smul _ _ _                                 -- `scalar_multiple_is_associative`
+        scalar_multiple_is_associative_confVec _ _ _    -- `scalar_multiple_is_associative`
     _ = (((s b : ℝ) * (s a : ℝ) : ℝ) : ℂ) • basisVec (configBasisIso M s) := by
         rw [real_inclusion_mul]                         -- `real_inclusion_preserves_product`
     _ = (((s a : ℝ) * (s b : ℝ) : ℝ) : ℂ) • basisVec (configBasisIso M s) := by
@@ -358,7 +358,7 @@ theorem boundaryG_mulVec_basisVec (hM : M ≠ 0) (s : SpinConf M) :
                                                         -- `sigma_z_diagonal_action`（`μ → s`、`m → M_col`）
     _ = ((((s (firstSite M hM) : ℝ)) : ℂ) * (((s (lastSite M hM) : ℝ)) : ℂ))
           • basisVec (configBasisIso M s) :=
-        smul_smul _ _ _                                 -- `scalar_multiple_is_associative`
+        scalar_multiple_is_associative_confVec _ _ _    -- `scalar_multiple_is_associative`
     _ = (((s (firstSite M hM) : ℝ) * (s (lastSite M hM) : ℝ) : ℝ) : ℂ)
           • basisVec (configBasisIso M s) := by
         rw [real_inclusion_mul]                         -- `real_inclusion_preserves_product`

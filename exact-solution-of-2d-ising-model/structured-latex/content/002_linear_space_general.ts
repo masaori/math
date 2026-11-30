@@ -2391,7 +2391,7 @@ C\Bigl(\sum_{j=1}^{r+1} X_j\Bigr)
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 1 },
     title: { text: "スカラー倍を続けて施すことは積のスカラー倍に等しい" },
     labels: ["scalar_multiple_is_associative"],
-    lean: ["Ising2D.scalar_multiple_is_associative", "Ising2D.scalar_multiple_is_associative_apply", "Ising2D.scalar_multiple_is_associative_tensorPow"],
+    lean: ["Ising2D.scalar_multiple_is_associative", "Ising2D.scalar_multiple_is_associative_apply", "Ising2D.scalar_multiple_is_associative_tensorPow", "Ising2D.scalar_multiple_is_associative_confVec"],
     statement: [
       paragraph([
         math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
