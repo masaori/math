@@ -19725,7 +19725,7 @@ r_\sigma(b)\bmod2&=0\bmod2&&\bigl(\because\ r_\sigma(b)=0\text{ の代入}\bigr)
                       paragraph(["長さ二の軌道も含める。したがって、この ", math(String.raw`C_\sigma`), " は ", ref("claim_alternating_neighbor_matchings"), " の交互の二色付けの条件を満たす。"]),
                     ],
                     proof: [
-                      paragraph(["任意の ", math(String.raw`i\in\mathcal J`), " を取り、", math(String.raw`b:=m_\sigma(i)\in\mathcal J`), "、", math(String.raw`p:=p_\sigma(b)\in\mathbb N`), " と略す。", math(String.raw`0<p`), " は ", ref("def_finite_permutation_minimal_period"), " による。"]),
+                      paragraph(["任意の ", math(String.raw`i\in\mathcal J`), " を取り、", math(String.raw`b:=m_\sigma(i)\in\mathcal J`), "、", math(String.raw`p:=p_\sigma(b)\in\mathbb N`), " と略す。", ref("claim_finite_permutation_positive_return"), " により正の帰還回数が存在し、", math(String.raw`0<p`), " は ", ref("def_finite_permutation_minimal_period"), " による。"]),
                       paragraph(["次に一歩進むときの座標を調べる。"]),
                       displayMath(String.raw`\begin{aligned}
 \sigma^{[1]}(i)&=\sigma^{[0]}(\sigma(i))
@@ -19734,6 +19734,8 @@ r_\sigma(b)\bmod2&=0\bmod2&&\bigl(\because\ r_\sigma(b)=0\text{ の代入}\bigr)
 \end{aligned}`),
                       displayMath(String.raw`\sigma(i)\in\operatorname{Orb}_\sigma(i)
 \qquad\bigl(\because\ \blkref{def_finite_permutation_orbit}\text{ の順向きの証人 }1\bigr)`),
+                      displayMath(String.raw`\operatorname{Orb}_\sigma(\sigma(i))=\operatorname{Orb}_\sigma(i)
+\qquad\bigl(\because\ \blkref{claim_finite_permutation_orbit_basepoint}\bigr)`),
                       displayMath(String.raw`\begin{aligned}
 m_\sigma(\sigma(i))&=b&&\bigl(\because\ \blkref{claim_even_orbit_minimum_color}\text{ の証明の軌道内の最小元の一致}\bigr)\\
 p_\sigma(m_\sigma(\sigma(i)))&=p_\sigma(b)
@@ -26042,7 +26044,7 @@ p\cdot p
                               ]),
                               displayMath(String.raw`\mathrm{rep}_s(\xi+\eta)
 =(a+a',b+b')
-\qquad\bigl(\because\ \blkref{claim_quadratic_addition_representation}\bigr).`),
+\qquad\bigl(\because\ \blkref{claim_quadratic_addition_representation}\bigr)`),
                               paragraph(["二つの係数の非負性は、それぞれ"]),
                               displayMath(String.raw`\begin{aligned}
 0&\le a+a'
