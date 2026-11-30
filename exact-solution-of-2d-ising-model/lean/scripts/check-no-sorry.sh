@@ -3777,7 +3777,7 @@ targets=(
   Ising2D.FermiSetup.exists_eigenBasis_Vprime
   Ising2D.FermiSetup.exists_conj_diagonal_Vprime
   Ising2D.FermiSetup.exists_conj_diagonal_Vmat
-  # --- 本文から参照用ノートへ退避した (−) セクター（全スピン反転 ε の固有値 −1 の側）の形式化の記録（RoutesNotAdopted/MinusSector/。必要十分版は NecSuf/NegatedVectorsSubmodule.lean・NecSuf/Projector.lean・NecSuf/PermSector.lean）---
+  # --- 本文から参照用ノートへ退避した (−) セクター（全スピン反転 ε の固有値 −1 の側）の形式化の記録（RoutesNotAdopted/MinusSector/。必要十分版は NecSuf/NegatedVectorsSubmodule.lean・NecSuf/Projector.lean・NecSuf/PermSector.lean。oddEigenspace_eq_negatedSubmodule は導出 DefinitionOddEigenvectorsFromNecSuf.lean）---
   Ising2D.sector_replacement_pow
   Ising2D.partition_function_sector_decomposition
   Ising2D.V1_restrictsOnSector_of_opposite_sign

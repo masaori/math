@@ -13,9 +13,10 @@
 数ベクトルへの作用だけで定義する。続いて参照用ノートのラベル
 `odd_eigenspace_is_complex_subspace` の零・和・複素スカラー倍に関する三つの計算を
 同じ順で形式化し、その集合を台集合とする複素部分加群を構成する。
+必要十分版 `NecSuf/NegatedVectorsSubmodule.lean` の特殊化であることは
+`DefinitionOddEigenvectorsFromNecSuf.lean` が述べ、本ファイルはそれを import しない。
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMatrixSymbols
-import Ising2D.NecSuf.NegatedVectorsSubmodule
 
 namespace Ising2D
 
@@ -97,12 +98,5 @@ def oddEigenspace (M : ℕ) (hM : 1 ≤ M) : Submodule ℂ (Conf M → ℂ) wher
   zero_mem' := zero_mem_oddEigenvectors M hM
   add_mem' := add_mem_oddEigenvectors M hM
   smul_mem' := smul_mem_oddEigenvectors M hM
-
-/-- 具体版は必要十分版を `R=ℂ`、`ι=Conf M`、`A=epsilon M` とした特殊化である。 -/
-theorem oddEigenspace_eq_negatedSubmodule (M : ℕ) (hM : 1 ≤ M) :
-    oddEigenspace M hM = NecSuf.negatedSubmodule (epsilon M) := by
-  apply Submodule.ext
-  intro f
-  rfl
 
 end Ising2D

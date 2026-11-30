@@ -119,7 +119,6 @@ GT	Ising2D.matrixUnitBasis_apply	Module.Basis
 GT	Ising2D.max_eigenvector_in_even_sector	LinearMap.range
 GT	Ising2D.max_eigenvector_in_even_sector	Submodule
 GT	Ising2D.oddEigenspace	Submodule
-GT	Ising2D.oddEigenspace_eq_negatedSubmodule	Submodule
 GT	Ising2D.pauliFamily_linearIndependent	LinearIndependent
 GT	Ising2D.tensorPowAlgEquiv	Module.Basis
 GT	Ising2D.tensorPowBasis	Basis
