@@ -1,8 +1,9 @@
 /-
 # `Z_m, Y_m` の線型独立性 — 具体版を必要十分版の特殊化として導出する
 
-対応する人手証明（正本は `structured-latex/content/thermodynamic_limit_column_limit_and_closed_form.ts` の
-ブロック `transfer_matrix_002_claim_Z_Y_linearly_independent`、ラベル `Z_Y_linearly_independent`）:
+対応する人手証明（もと `structured-latex/content/thermodynamic_limit_column_limit_and_closed_form.ts` の
+ブロック `transfer_matrix_002_claim_Z_Y_linearly_independent`、ラベル `Z_Y_linearly_independent`。2026-12-01 に参照用ノート
+`structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した）:
 `parts/004_転送行列/001_claim_Z_mとY_mは線型独立.typ`
 
 ## このファイルの位置づけ（README のゴール設定 4 節「2 本立て」）
@@ -24,7 +25,7 @@
 行列であること・テンソル冪であること・`Z, Y` の具体形は効いていない」ことが確認できる。
 -/
 import Ising2D.NecSuf.CliffordIndependence
-import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimZYLinearlyIndependent
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimZYLinearlyIndependent
 
 namespace Ising2D
 

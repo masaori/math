@@ -376,35 +376,6 @@ targets=(
   Ising2D.siteOp_pauliFamily_mem_adjoin_of_necSuf
   Ising2D.siteProd_mem_of_necSuf
   Ising2D.Z_Y_generate_algebra_of_necSuf
-  Ising2D.acomm_ZY
-  Ising2D.linearIndependent_of_clifford
-  Ising2D.ZY_linearIndependent
-  Ising2D.ZY_injective
-  Ising2D.ZYSet_eq_range
-  Ising2D.ZYSet_linearIndepOn
-  Ising2D.pauliComb_apply_00
-  Ising2D.pauliComb_apply_01
-  Ising2D.pauliComb_apply_10
-  Ising2D.pauliComb_apply_11
-  Ising2D.pauliComb_eq_zero_equations
-  Ising2D.pauliComb_coeff_zero_eq_zero
-  Ising2D.pauliComb_coeff_z_eq_zero
-  Ising2D.pauliComb_coeff_x_eq_zero
-  Ising2D.pauliComb_coeff_I_mul_y_eq_zero
-  Ising2D.pauliComb_coeff_y_eq_zero
-  Ising2D.pauliComb_eq_zero_coeffs
-  Ising2D.pauliFamily_linearIndependent
-  Ising2D.pauliComb_eq_sum_pauliFamily
-  Ising2D.pauliFamily_sum_eq_zero_coeffs
-  Ising2D.pauliKroneckerFamily_independent
-  Ising2D.multiIndexDelta_self
-  Ising2D.multiIndexDelta_of_ne
-  Ising2D.zy_step6_prep_t
-  Ising2D.zy_step6_prep_uv
-  Ising2D.sum_zyStep6Coeff_smul_pauliKroneckerFamily
-  Ising2D.zy_step6_alpha_eq_zero
-  Ising2D.zy_step6_beta_eq_zero
-  Ising2D.zy_step6_coeffs_eq_zero
   Ising2D.expPhase_add
   Ising2D.expPhase_neg
   Ising2D.expPhase_natCast_mul
@@ -617,8 +588,6 @@ targets=(
   Ising2D.NecSuf.exp_conj_two_dim_actsBy
   Ising2D.NecSuf.acomm_sum_smul_clifford_left
   Ising2D.NecSuf.linearIndependent_of_clifford_necSuf
-  Ising2D.smul_one_faithful_tensorPow
-  Ising2D.ZY_linearIndependent_of_necSuf
   Ising2D.NecSuf.sum_zpow_primitiveRoot
   Ising2D.zetaM
   Ising2D.isPrimitiveRoot_zetaM
@@ -3819,7 +3788,38 @@ targets=(
   Ising2D.rayleighSup_eq_of_sectorRayleighSup_pos_eq
   Ising2D.rayleighSup_attained_in_even_sector
   Ising2D.rayleighSup_mem_rayleighSet
-  # --- 本文から参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した、どの章のゴールの主張からも使われない主張の形式化の記録（RoutesNotAdopted/ClaimsUnusedByChapterGoals/。必要十分版は NecSuf/InvolutionEigenvalue.lean）---
+  # --- 本文から参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した、どの章のゴールの主張からも使われない主張の形式化の記録（RoutesNotAdopted/ClaimsUnusedByChapterGoals/。必要十分版は NecSuf/InvolutionEigenvalue.lean・NecSuf/CliffordIndependence.lean）---
+  Ising2D.acomm_ZY
+  Ising2D.linearIndependent_of_clifford
+  Ising2D.ZY_linearIndependent
+  Ising2D.ZY_injective
+  Ising2D.ZYSet_eq_range
+  Ising2D.ZYSet_linearIndepOn
+  Ising2D.pauliComb_apply_00
+  Ising2D.pauliComb_apply_01
+  Ising2D.pauliComb_apply_10
+  Ising2D.pauliComb_apply_11
+  Ising2D.pauliComb_eq_zero_equations
+  Ising2D.pauliComb_coeff_zero_eq_zero
+  Ising2D.pauliComb_coeff_z_eq_zero
+  Ising2D.pauliComb_coeff_x_eq_zero
+  Ising2D.pauliComb_coeff_I_mul_y_eq_zero
+  Ising2D.pauliComb_coeff_y_eq_zero
+  Ising2D.pauliComb_eq_zero_coeffs
+  Ising2D.pauliFamily_linearIndependent
+  Ising2D.pauliComb_eq_sum_pauliFamily
+  Ising2D.pauliFamily_sum_eq_zero_coeffs
+  Ising2D.pauliKroneckerFamily_independent
+  Ising2D.multiIndexDelta_self
+  Ising2D.multiIndexDelta_of_ne
+  Ising2D.zy_step6_prep_t
+  Ising2D.zy_step6_prep_uv
+  Ising2D.sum_zyStep6Coeff_smul_pauliKroneckerFamily
+  Ising2D.zy_step6_alpha_eq_zero
+  Ising2D.zy_step6_beta_eq_zero
+  Ising2D.zy_step6_coeffs_eq_zero
+  Ising2D.smul_one_faithful_tensorPow
+  Ising2D.ZY_linearIndependent_of_necSuf
   Ising2D.Gsecond_ge
   Ising2D.fSecond_ge
   Ising2D.tendsto_log_inv_dist_atTop

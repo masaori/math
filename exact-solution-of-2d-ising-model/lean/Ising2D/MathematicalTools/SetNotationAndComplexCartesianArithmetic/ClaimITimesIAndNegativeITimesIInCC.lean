@@ -31,7 +31,7 @@
 | 3 行目: `multiply_by_minus_one`（`z → -1_ℂ`） | 3 段目（`complex_neg_eq_ofReal_neg_one_mul`） |
 | 4 行目: `minus_one_times_minus_one_is_one_in_cc` | 4 段目（`complex_minus_one_mul_minus_one`） |
 
-- この 2 つの主張を引くのは、`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimZYLinearlyIndependent.lean` の
+- この 2 つの主張を引くのは、`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean` の
   `pauliComb_coeff_y_eq_zero`（人手 `Z_Y_linearly_independent` の Step 1 の `c_y = 0_ℂ` の鎖）と、人手 `Z_Y_generate_algebra` の
   Step 1 の第 3 式（`PartitionFunction/ProjectionAndJordanWigner/DefinitionTransferMatrixSymbols.lean` の `pauliX_eq`）・
   Step 3 の `R_{12}`・`R_{21}` の鎖（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimZYGenerateAlgebra.lean` の

@@ -1,7 +1,7 @@
 # <Z_Y_linearly_independent>: {Z_1..Z_M, Y_1..Y_M} が C-線型独立
 import os
 _dir = os.path.dirname(os.path.abspath(__file__)) if "__file__" in dir() else "."
-load(os.path.join(_dir, "../../_shared/operators.sage"))
+load(os.path.join(_dir, "../../../_shared/operators.sage"))
 import numpy as np
 rep = CheckReport("Z_Y_linearly_independent: 特異値による数値ランク")
 for M in [2,3,4,5]:

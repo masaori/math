@@ -283,7 +283,7 @@ cd exact-solution-of-2d-ising-model/lean
   | `parts/002_線型空間の一般論/003_lemma_全行列と可換な行列はスカラー.typ` | `Ising2D/MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/LemmaCentralizerIsScalar.lean`（必要十分版からの導出は同じフォルダの `LemmaCentralizerIsScalarFromNecSuf.lean`） |
   | `parts/004_転送行列/000_definition_転送行列の記号の定義.typ` と、`006_Z_Y_anticommutation.ts` の `<def_pauli_matrices>`（Pauli 行列の定義。`pauliX`・`pauliY`・`pauliZ`）・`<pauli_matrix_products>`（Pauli 行列の積の 6 式。証明の鎖と 1 段ずつ対応）、`<transpose_of_identity_matrix_of_order_two>`・`<transpose_of_pauli_x>`・`<transpose_of_pauli_z>`・`<transpose_of_pauli_y>`（2 次の行列の転置。証明の鎖と 1 段ずつ対応） | `Ising2D/PartitionFunction/ProjectionAndJordanWigner/DefinitionTransferMatrixSymbols.lean` |
   | `006_Z_Y_anticommutation.ts` の `<identity_matrix_of_order_two_has_real_entries>`・`<pauli_x_has_real_entries>`・`<pauli_z_has_real_entries>`・`<def_real_factor_of_pauli_y>`・`<pauli_y_is_i_times_real_factor>`・`<real_factor_of_pauli_y_has_real_entries>`（Typst の原本なし。2026-11-03 に本文へ足した。証明の鎖と 1 段ずつ対応） | `Ising2D/PartitionFunction/ProjectionAndJordanWigner/ClaimPauliMatricesHaveRealEntries.lean` |
-  | `parts/004_転送行列/001_claim_Z_mとY_mは線型独立.typ` | `Ising2D/ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimZYLinearlyIndependent.lean` |
+  | `parts/004_転送行列/001_claim_Z_mとY_mは線型独立.typ` | `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean` |
   | `<def_hatZ_pm>`・`<def_hatY>`・`<exp_sum>` に共通する複素位相因子 | `Ising2D/EigenvalueProblem/ReductionToATheta/DefinitionExpPhase.lean` |
   | `parts/004_転送行列/008_claim_指数関数の和とクロネッカーのデルタの関係.typ` | `Ising2D/EigenvalueProblem/ReductionToATheta/ClaimExpSum.lean` |
   | `parts/004_転送行列/009_definition_Zhat_Yhatの定義.typ` | `Ising2D/RoutesNotAdopted/IntegerMomentum/DefinitionHatZHatY.lean` |
@@ -340,7 +340,8 @@ cd exact-solution-of-2d-ising-model/lean
   形式化の記録として残してあり（ビルドは通し続ける）、対応先は本文ではなくそのノートである。
 - **`tensor_basis` の (2)（`Mat(2,ℂ)` の任意の基底のクロネッカー積の族は基底）は本文から同じノートへ退避してある（2026-11-13）。**
   `Z_Y_generate_algebra` は `kronecker_family_of_spanning_family_spans` を、`Z_Y_linearly_independent` は
-  `kronecker_family_of_independent_family_is_independent` を直接引き、(2) を引く箇所が本文に無くなったためである。
+  `kronecker_family_of_independent_family_is_independent` を直接引き、(2) を引く箇所が本文に無くなったためである
+  （`Z_Y_linearly_independent` そのものも、2026-12-01 に同じノートへ退避した）。
   本文の `tensor_basis` は (1)（行列単位の族）と (2)（もとの (3)、数ベクトルの標準基底の族）になった。
   Lean の `Ising2D.tensor_basis_kronecker_family_of_basis` は
   `RoutesNotAdopted/ClaimsUnusedByChapterGoals/TheoremTensorBasisKroneckerFamilyOfBasis.lean` に形式化の記録として残す。
@@ -352,6 +353,11 @@ cd exact-solution-of-2d-ising-model/lean
   本文でこの主張を引く臨界点の主張（`critical_point_sinh_K_c_and_second_derivative_log_divergence`）は 49 の評価と 2 回微分可能であることだけを使い、両側の評価と極限を引く箇所が本文に無いためである。
   Lean の `Ising2D.fSecond_ge`・`Ising2D.tendsto_log_inv_dist_atTop`・`Ising2D.specific_heat_ratio_tendsto` は
   `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSpecificHeatRatioTendsToEightOverPi.lean` に形式化の記録として残す。
+- **`Z_Y_linearly_independent`（`Z_1, …, Z_M, Y_1, …, Y_M` は線型独立）は、主張と証明ごと本文から同じノートへ退避してある（2026-12-01）。**
+  本文のどのブロックもこの主張を引かないためである（もとは `check_number_operator_is_hermitian` の証明が使っていたが、いまは `conjugate_index_of_check_Z_Y` を引く）。
+  Lean の `Ising2D.ZY_linearIndependent`（Clifford 関係による別証明）と人手の Step 1・2・6 を辿る補題は
+  `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean` に、必要十分版からの導出 `Ising2D.ZY_linearIndependent_of_necSuf` は
+  同じフォルダの `ClaimZYLinearlyIndependentFromNecSuf.lean` に形式化の記録として残す（Step 3〜5 の Lean は無いまま）。
 - **`W P^{(+)}` の `H_1^{(+)}`, `H_2` による指数表示の主張（`symmetrized_transfer_matrix_on_sector_exponential_form`）は
   本文から参照用ノートへ退避してある（2026-10-31）。** 射影の章の章末の主張
   （`W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`）が `W P^{(+)} = V^{(+)} P^{(+)}` と
@@ -554,7 +560,7 @@ cd exact-solution-of-2d-ising-model/lean
 | `<centralizer_is_scalar>` Step 2 の `E_{IJ}E_{KL} = δ_{JK}E_{IL}` | `Ising2D.E_mul_E`（成分の計算。必要十分版からの導出は `Ising2D.E_mul_E_of_necSuf`） | `Ising2D.NecSuf.single_mul_single_eq_ite`（任意の半環・添字は 4 つとも別の型でよい。`NecSuf/MatrixUnits.lean`） |
 | `<centralizer_is_scalar>` Step 2 の `I = Σ_P E_{PP}` | `Ising2D.one_eq_sum_E`（成分の計算。必要十分版からの導出は `Ising2D.one_eq_sum_E_of_necSuf`） | `Ising2D.NecSuf.one_eq_sum_single`（任意の半環・任意の有限添字型） |
 | `<anticommutator_of_psi>` | `Ising2D.acomm_psiDag_psiDag` / `acomm_psiDag_psi` / `acomm_psi_psi`（`Mat(2,ℂ)^{⊗M}`。必要十分版からの導出は `Ising2D.acomm_psi_relations_of_car`） | `Ising2D.NecSuf.acomm_lincomb_clifford` / `NecSuf.car_of_coeffs`（係数は任意の可換環、台は任意の環） |
-| `Z_Y_linearly_independent` | `Ising2D.ZY_linearIndependent`（`Mat(2,ℂ)^{⊗M}`。必要十分版からの導出は `Ising2D.ZY_linearIndependent_of_necSuf`、`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimZYLinearlyIndependentFromNecSuf.lean`） | `Ising2D.NecSuf.linearIndependent_of_clifford_necSuf`（係数は任意の可換環、台は任意の環。仮定は Clifford 関係＋スカラーの忠実性＋`2` の非零因子性だけ。`NecSuf/CliffordIndependence.lean`） |
+| `Z_Y_linearly_independent`（2026-12-01 に本文から参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避） | `Ising2D.ZY_linearIndependent`（`Mat(2,ℂ)^{⊗M}`。`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean`。必要十分版からの導出は `Ising2D.ZY_linearIndependent_of_necSuf`、`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependentFromNecSuf.lean`） | `Ising2D.NecSuf.linearIndependent_of_clifford_necSuf`（係数は任意の可換環、台は任意の環。仮定は Clifford 関係＋スカラーの忠実性＋`2` の非零因子性だけ。`NecSuf/CliffordIndependence.lean`） |
 | `two_by_two_transfer_identity` の中間目標「`exp(tσ^x)` の閉じた形」`exp(tσ^x) = cosh(t)I + sinh(t)σ^x` | `Ising2D.exp_smul_pauliX_eq_cosh_add_sinh`（`Mat(2,ℂ)`、`t ∈ ℂ`。必要十分版からの導出は `Ising2D.exp_smul_pauliX_eq_cosh_add_sinh_of_necSuf`、`PartitionFunction/TransferMatrixRepresentation/ClaimTwoByTwoTransferIdentityFromNecSuf.lean`） | `Ising2D.NecSuf.exp_series_sum_of_sq_eq_one`（`A^2 = 1` を満たす元を持つ `ℂ`-代数の半環で、`ContinuousAdd`・`ContinuousSMul ℂ`・`T2`。`NecSuf/ExpOfInvolution.lean`） |
 | `exp_sum` | `Ising2D.expPhase_sum`（複素指数関数。必要十分版からの導出は `Ising2D.expPhase_sum_of_necSuf`、`EigenvalueProblem/ReductionToATheta/ClaimExpSumFromNecSuf.lean`） | `Ising2D.NecSuf.sum_zpow_primitiveRoot`（任意の体と 1 の原始 `M` 乗根。`NecSuf/RootOfUnitySum.lean`） |
 | `anticommutator_of_hat_Z_and_hat_Y` | `Ising2D.acomm_hatZ_hatZ_same` / `acomm_hatZ_hatZ_opp` / `acomm_hatY_hatY` / `acomm_hatZPlus_hatZMinus`（`Mat(2,ℂ)^{⊗M}`。必要十分版からの導出は `Ising2D.acomm_hatZ_hatZ_same_of_necSuf` / `acomm_hatY_hatY_of_necSuf` / `acomm_hatZPlus_hatZMinus_of_necSuf`、`RoutesNotAdopted/IntegerMomentum/ClaimAnticommutatorHatZHatYFromNecSuf.lean`） | `Ising2D.NecSuf.acomm_fourier_clifford` / `acomm_fourier_clifford_flip` / `acomm_fourier_clifford_weights`（体上の任意の環、Clifford 関係と 1 の原始 `M` 乗根だけ。`NecSuf/FourierClifford.lean`） |
@@ -1198,7 +1204,7 @@ Step 2。結論は正しい）、根拠の欠落（章 011 の `c_±(M)` の `su
 | `parts/002_線型空間の一般論/000_theorem_...`（`<tensor_basis>`） | 「各元が基底」「添字 `m` の二重使用」 | `Ising2D/MathematicalTools/KroneckerProductAndMultiFactorBasis/TheoremTensorBasis.lean` 冒頭に修正版を明記 |
 | `parts/004_転送行列/000_definition_...`（`<def_transfer_matrix_symbols>`） | `ε = (√-1)^M Z_1 Y_1 + ⋯ + Z_M Y_M` の `+` は**積の誤り**（`M = 2` で反例） | `Ising2D/PartitionFunction/ProjectionAndJordanWigner/DefinitionTransferMatrixSymbols.lean` 冒頭に記載。`Z_mul_Y_same`（`Z_m Y_m = -√-1 σ^x_m`）と `xString_succ_eq` が積であることの根拠 |
 | `parts/006_ZとYの反交換関係/000_claim_...`（`<anticommutator_of_Z_and_Y>`） | `[Z_μ, Y_ν]₊`, `[Y_μ, Y_ν]₊` の証明が TODO のまま | Lean 側で 3 式とも証明済み（`Ising2D/EigenvalueProblem/ReductionToATheta/ClaimAnticommutatorZY.lean`） |
-| `parts/004_転送行列/001_claim_Z_mとY_mは線型独立.typ` | 形式化時点で証明が「TODO: 証明略」のままだった（その後、別経路の人手証明が追記されている）。また線型独立性は**族**の性質なのに集合 `{Z_1,…,Y_M}` で述べている | Lean 側で証明済み（`Ising2D/ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimZYLinearlyIndependent.lean`）。族の形（`ZY_linearIndependent`）と集合の形（`ZYSet_linearIndepOn`）の両方を用意 |
+| `parts/004_転送行列/001_claim_Z_mとY_mは線型独立.typ` | 形式化時点で証明が「TODO: 証明略」のままだった（その後、別経路の人手証明が追記されている）。また線型独立性は**族**の性質なのに集合 `{Z_1,…,Y_M}` で述べている | Lean 側で証明済み（`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean`）。族の形（`ZY_linearIndependent`）と集合の形（`ZYSet_linearIndepOn`）の両方を用意 |
 | `parts/007_hatZとhatYの反交換関係/000_claim_...`（`<anticommutator_of_hat_Z_and_hat_Y>`） | `[hat(Z), hat(Y)]₊` と `[hat(Y), hat(Y)]₊` を「同様」として省略（原文自身が省略と明記） | Lean 側で 4 式とも証明済み（`Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimAnticommutatorHatZHatY.lean`） |
 | `transfer_matrix_001_definition_symbols` と `transfer_matrix_011d_claim_V2_exponential_representation`（`V_2` の 2 つの表式） | （形式化時点）一方は `exp(K_2^*(σ^x_1+⋯+σ^x_M))`、他方は `exp(√-1 K_2^* H_2)` と書かれているが、一致の根拠（`√-1 Z_m Y_m = σ^x_m`）が明示されていなかった | **解消済み**。現在の本文は `V2_in_Z_Y` の Step 2 の直後にこの等式を置き、Step 3 で `second_transfer_matrix_pauli_form` から `V_2` の Jordan--Wigner 表示を導く。Lean は `I_smul_H2_eq_sum_sigmaX`（`PartitionFunction/ProjectionAndJordanWigner/DefinitionH1H2V1V2.lean`）と `V2_in_Z_Y`（`PartitionFunction/ProjectionAndJordanWigner/ClaimV2InZY.lean`） |
 | `TV1_hatZ_hatY_017_definition_A_theta`（`def_A_theta`）と `TV1_hatZ_hatY_018_claim_T_V_action`（`T_V_hatZ_hatY`） | `A(θ)` の非対角成分に `c_2` が現れるが、`B_1 B_2 B_1` を計算すると同じ位置に出るのは `c_2^*` である。一致には双対関係から従う等式 `c_2^* = s_2^* c_2` が要るのに、原文はどこにも書いていない | `Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/DefinitionTgAndTV.lean` 冒頭に記載。`B1_mul_B2_mul_B1_eq_explicit` / `B1_mul_B2_mul_B1_eq_AMat` の仮定 `hdual` として明示 |

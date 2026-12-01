@@ -1,4 +1,8 @@
-# SageMath Check: 163_Z_Y_linearly_independent
+# SageMath Check: Z_Y_linearly_independent
+
+> **退避（2026-12-01）**: 対象の主張は本文のどこからも引かれないので、本文から参照用ノート
+> `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した。それに合わせてこの検査を
+> `sagemath/check/163_Z_Y_linearly_independent/` からここへ移した。検算の記録として残す（下の記述は退避前のまま）。共有ライブラリを読む相対パスだけを直した。
 
 ## 対象
 
@@ -33,7 +37,7 @@ check_01 の許容誤差は既定の相対誤差 `1.0e-09`（成分の最大絶�
 ## 実行方法
 
 ```bash
-bash sagemath/tools/run-all-checks.sh 163
+sage sagemath/_old/claims-unused-by-chapter-goals/Z_Y_linearly_independent/check_01_rank.sage  # ほかの check も同じ形で 1 本ずつ
 ```
 
-実行ログは `sagemath/check/163_Z_Y_linearly_independent/logs/` に保存してある（この表の数値はそのログから取った）。
+実行ログは `sagemath/_old/claims-unused-by-chapter-goals/Z_Y_linearly_independent/logs/` に保存してある（この表の数値はそのログから取った）。

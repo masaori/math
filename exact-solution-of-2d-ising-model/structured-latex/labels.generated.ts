@@ -39,7 +39,6 @@ export const ALL_LABELS = [
   "W_real_is_positive_semidefinite",
   "W_real_is_symmetric",
   "Z_Y_generate_algebra",
-  "Z_Y_linearly_independent",
   "Z_equals_trace_of_W",
   "abs_basic_properties",
   "abs_of_complex_conjugate",

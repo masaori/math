@@ -4,6 +4,8 @@
 
 2026-11-30: 複素行列版イジングの Lean の一対一の行「基本の演算律の具体版」の十一単位目。本文 `complex_times_zero_is_zero` を引く部「分配関数」の 2 ブロックと部「数学的道具立て」に残っていた 2 ブロックの具体版の `mul_zero` を具体版 `complex_times_zero_is_zero` に替えた。`sigma_z_diagonal_action`（Lean が本文の段を持たない）と `V1_in_Z_Y_epsilon`・`V2_in_Z_Y`（段が共有の Pauli 積の補題にあり、先に本文 `pauli_y_times_pauli_x` 等に欄 `lean` が要る）は後。一対一の台帳 1,413→1,409。次は残り 20 ブロックのうち後に回した 3 つを除く 17 ブロックを、部「固有値問題」から章ごとに。
 
+2026-12-01（並列）: 複素行列版イジングの Lean の点検の直し。繋がり（並列）の 53 ファイルの行の一単位目。本文のどこからも引かれない `Z_Y_linearly_independent` を主張と証明ごと参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` へ退避し、`ClaimZYLinearlyIndependent.lean`・同 `FromNecSuf.lean` を `RoutesNotAdopted/ClaimsUnusedByChapterGoals/` へ、検算を `sagemath/_old/claims-unused-by-chapter-goals/Z_Y_linearly_independent/` へ移した。繋がりの台帳 687 → 651、未定義の記号 −32 行、一対一 −11 行、分離・一般論の件数は不変。次は `TheoremEigenvaluesVPlus.lean`。
+
 2026-12-01（並列）: 複素行列版イジングの Lean の点検の直し。繋がり（並列）の行「臨界点の章の到達点を通しの定理に含め…」を閉じた。`TheoremSpecificHeatLogDivergence.lean` の 5 宣言: 本文 `specific_heat_log_divergence` の両側の評価・係数 8/π の極限と Step 8 を参照用ノートへ退避して `fSecond_ge`・`tendsto_log_inv_dist_atTop`・`specific_heat_ratio_tendsto` を RoutesNotAdopted へ移し、Lean だけの橋渡し `onsager_free_energy_isoParam`・`onsager_exact_solution_isoParam` を消した。繋がりの台帳 692 → 687。次は行「宣言が一つも最終定理の依存に入らないファイルのうち…53 ファイル」。
 2026-11-30（並列）: 複素行列版イジングの Lean の点検の直し。繋がり（並列）の行「臨界点の章の到達点を通しの定理に含め…」の `TheoremSecondDerivativeLogDivergence.lean` の 2 宣言を済ませた（`abs_Gfirst_neg` を本文の Step 0・Step 1 の経路で繋ぎ、本文が引かない「G''→+∞」の側をノートへ退避して `Gsecond_ge` を RoutesNotAdopted へ移した）。繋がりの台帳 694 → 692。次は同じ行の `TheoremSpecificHeatLogDivergence.lean` の 5 宣言。
 

@@ -16,7 +16,7 @@
 
 - 人手の逆元の式 `2_ℂ 2_ℂ^{-1} = 1_ℂ` は、`multiplicative_group_of_cc` の逆元を定める `def_complex_inverse` の具体版
   `complex_mul_inv_cancel`（`DefinitionComplexInverse.lean`）で読む（`ClaimITimesInverseOfTwoIIsInverseOfTwoInCC.lean` と同じ扱い）。
-- この主張を引くのは、`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimZYLinearlyIndependent.lean` の
+- この主張を引くのは、`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean` の
   `pauliComb_coeff_zero_eq_zero`・`_z_`・`_x_`・`_I_mul_y_`（人手 `Z_Y_linearly_independent` の Step 1 の係数が零になる鎖）と、
   `EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimZYGenerateAlgebra.lean` の `pauliDecompRhs_apply_00`〜`_11`
   （人手 `Z_Y_generate_algebra` の Step 3 の `R_{11}`〜`R_{22}` の鎖の最後の行）である。

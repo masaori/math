@@ -88,7 +88,7 @@ export default defineNotes([
   },
   {
     id: "note_clifford_002_dimension_and_jordan_wigner",
-    targets: ["Z_Y_generate_algebra", "Z_Y_linearly_independent"],
+    targets: ["Z_Y_generate_algebra"],
     title: { text: "読み物：生成される代数の次元が行列全体と一致すること（Jordan–Wigner 構成）" },
     body: [
       paragraph([
@@ -150,10 +150,12 @@ Y_m = \sigma_1^x \cdots \sigma_{m-1}^x\, \sigma_m^y`,
         math(String.raw`Z, Y`),
         " が ",
         math(String.raw`\mathrm{Mat}(2^M,\mathbb{C})`),
-        " を環として生成する）と ",
-        ref("Z_Y_linearly_independent"),
+        " を環として生成する）と、",
+        "〔Z_Y_linearly_independent〕（",
+        math(String.raw`Z_1,\dots,Z_M,Y_1,\dots,Y_M`),
+        " は線型独立。本文のどこからも引かれないので、2026-12-01 に参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した）",
         " が、この同型の 2 つの側面（全射性・単射性）に対応している。",
-        "本文はこれを抽象的な同型定理としてではなく、Pauli 行列の具体的な語の計算として示している。",
+        "本文に残るのは全射性の側（Z_Y_generate_algebra）だけで、本文はそれを抽象的な同型定理としてではなく、Pauli 行列の具体的な語の計算として示している。",
       ]),
       paragraph([
         "この同型が効いているのは、次の一点である。",

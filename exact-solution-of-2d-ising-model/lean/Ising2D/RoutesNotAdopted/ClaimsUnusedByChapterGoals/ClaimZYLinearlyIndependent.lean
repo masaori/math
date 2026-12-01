@@ -3,8 +3,10 @@
 
 対応する人手証明:
 `parts/004_転送行列/001_claim_Z_mとY_mは線型独立.typ`
-（構造化TeX: `structured-latex/content/thermodynamic_limit_column_limit_and_closed_form.ts` の
-ブロック `transfer_matrix_002_claim_Z_Y_linearly_independent`、ラベル `Z_Y_linearly_independent`）
+（構造化TeX: もと `structured-latex/content/thermodynamic_limit_column_limit_and_closed_form.ts` の
+ブロック `transfer_matrix_002_claim_Z_Y_linearly_independent`、ラベル `Z_Y_linearly_independent`。
+本文のどのブロックもこの主張を引かないので、参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` の
+`note_transfer_matrix_002_claim_Z_Y_linearly_independent_unused_by_chapter_goals` へ退避してあり、このファイルはその形式化の記録である）
 
 原文の主張: `{Z_1, …, Z_M, Y_1, …, Y_M}` は線型独立。
 
