@@ -140,7 +140,7 @@ theorem nOp_mul_Qproj (ν : Fin M) (T : Finset (Fin M)) :
   by_cases hT : ν ∈ T <;> simp [hT]
 
 /-- **原文 `check_joint_eigenspace_decomposition` (3) の `ε(ν) = 1` の場合**: `ň_νQ̌_ε = Q̌_ε`（`ε(ν) = 1` は Lean の `ν ∈ T`）。
-上の `nOp_mul_Qproj`（係数を `if` で書いた形。章 017 側の `ClaimVPlusDataFromEigenvaluesOfVPlus.lean` が引く）から出す。 -/
+上の `nOp_mul_Qproj`（係数を `if` で書いた形）から出す。 -/
 theorem nOp_mul_Qproj_of_mem {ν : Fin M} {T : Finset (Fin M)} (hν : ν ∈ T) :
     F.nOp ν * F.Qproj T = F.Qproj T := by
   rw [F.nOp_mul_Qproj ν T, if_pos hν, one_smul]

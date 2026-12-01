@@ -1205,8 +1205,6 @@ Ising2D.VPlus_eq_smul_checkVprime	Units@Ising2D.TensorPow@Matrix.semiring
 Ising2D.VPlus_eq_smul_checkVprime'	AlgEquiv.toLinearMap@Complex,Ising2D.TensorPow,Ising2D.TensorPow@Complex.instCommSemiring,Matrix.instRing,Matrix.instRing,Matrix.instAlgebra,Matrix.instAlgebra
 Ising2D.VPlus_eq_smul_checkVprime'	Units.val@Ising2D.TensorPow@Matrix.semiring
 Ising2D.VPlus_eq_smul_checkVprime'	Units@Ising2D.TensorPow@Matrix.semiring
-Ising2D.VPlus_eq_smul_checkVprime_const	HPow.hPow@Real,Real,Real@Real.instPow
-Ising2D.VPlus_eq_smul_checkVprime_const	Real.sinh
 Ising2D.VPlus_eq_smul_checkVprime_of_dual	Real.sinh
 Ising2D.VPlus_isUnit_and_inv_eq	Inv.inv@Units@Units.instInv
 Ising2D.VPlus_isUnit_and_inv_eq	Units.val@Ising2D.TensorPow@Matrix.semiring
@@ -1636,9 +1634,6 @@ Ising2D.checkFermiSetupOf_Vprime	Subtype.val
 Ising2D.checkFermiSetupOf_Xop	Finset
 Ising2D.checkFermiSetupOf_Xop	Membership.mem@Int,Finset@SetLike.instMembership
 Ising2D.checkFermiSetupOf_Xop	Subtype.val
-Ising2D.checkGval	Finset
-Ising2D.checkGval	Membership.mem@Fin,Finset@SetLike.instMembership
-Ising2D.checkGval	ite@Real,Membership.mem@Finset.decidableMem
 Ising2D.checkIdxFinset	Finset
 Ising2D.checkIdxFinset	Finset.image@Nat,Int@Int.instDecidableEq
 Ising2D.checkIdxFinset	Finset.range
@@ -1704,11 +1699,8 @@ Ising2D.checkVprimeUnits_inv	Inv.inv@Units@Units.instInv
 Ising2D.checkVprimeUnits_inv	Units.val@Ising2D.TensorPow@Matrix.semiring
 Ising2D.checkVprimeUnits_inv	Units@Ising2D.TensorPow@Matrix.semiring
 Ising2D.checkVprimeUnits_val	Units.val@Ising2D.TensorPow@Matrix.semiring
-Ising2D.checkVprime_mul_Qproj	Finset
-Ising2D.checkVprime_mul_Qproj	Real.exp
 Ising2D.checkX	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.checkX_eq_carHam	Fin.rev
-Ising2D.checkX_mul_Qproj	Finset
 Ising2D.checkY	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.checkY_conj_eq	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.checkY_conj_eq	OfNat.ofNat@Int,2@instOfNat
