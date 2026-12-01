@@ -8,16 +8,13 @@
 
 ## 本ファイルの 2 つの役割
 
-1. **橋渡し**（人手証明 Step 1）。章 018 の `Ising2D.onsager_exact_solution`（および章 012 の
-   `Ising2D.onsager_free_energy_expression`）が与える自由エネルギーは
-   `1/2 log(2 sinh 2K_2) + (1/4π)∫_0^{2π} γ_P(θ) dθ` という**極限**の形をしている。
-   等方な場合 `P = isoParam K`（`K_1 = K_2 = K`）にこれを適用すると、`isotropic_gamma_in_kappa`
-   （`Ising2D.gammaFn_isoParam`）より被積分関数が `Ising2D.gammaK θ (kappaK K)` に一致するので、
-   積分項は章 020 の `Ising2D.Gfun (kappaK K)` そのものになる。これが
-   `Ising2D.fFun K := 1/2 log(2 sinh 2K) + Gfun (kappaK K)` であり、
-   `Ising2D.onsager_free_energy_isoParam` / `Ising2D.onsager_exact_solution_isoParam` が
-   「`fFun` は確かに Onsager の自由エネルギーである」ことを述べる。
-   **この橋渡しに追加の仮定は要らない**（`γ` の同一視は恒等式である）。
+1. **橋渡し**（人手証明 Step 1）。等方な場合 `P = isoParam K`（`K_1 = K_2 = K`）では、`isotropic_gamma_in_kappa`
+   （`Ising2D.gammaFn_isoParam`）より自由エネルギーの被積分関数 `γ_P(θ)` が `Ising2D.gammaK θ (kappaK K)` に一致するので、
+   積分項 `(1/4π)∫_0^{2π} γ_P(θ) dθ` は章 020 の `Ising2D.Gfun (kappaK K)` そのものになる（`Ising2D.integral_gammaFn_isoParam`）。
+   これで `Ising2D.fFun K := 1/2 log(2 sinh 2K) + Gfun (kappaK K)` が自由エネルギーの閉形式を等方な場合に書き直したものになる。
+   `fFun` が 2 重極限の値であることは、通しの定理（`TheoremOnsagerExactSolutionEndToEnd.lean`）が
+   臨界点の主張（`ClaimCriticalPointSinhKcAndSecondDerivativeLogDivergence.lean`）の `f = fFun` を通して述べる。
+   **この橋渡しに追加の仮定は要らない**（`γ` の一致は恒等式である）。
 
 2. **本体**（人手証明 Step 2〜6）。`fFun` を `K` について 2 回微分し、
    `Ising2D.second_derivative_log_divergence`（章 020）と
@@ -60,30 +57,6 @@ theorem integral_gammaFn_isoParam (K : ℝ) (hK : 0 < K) :
 /-- 人手証明の `f(K) := (1/2)log(2 sinh 2K) + G(κ(K))`。 -/
 noncomputable def fFun (K : ℝ) : ℝ :=
   1 / 2 * Real.log (2 * Real.sinh (2 * K)) + Gfun (kappaK K)
-
-/-- **人手証明 Step 1**（章 012 との橋渡し）:
-`(1/M) log Λ^{(δ)}_M → f(K)`（等方な場合）。 -/
-theorem onsager_free_energy_isoParam (K : ℝ) (hK : 0 < K) {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) :
-    Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (LambdaM (isoParam K hK) δ M)) atTop
-      (𝓝 (fFun K)) := by
-  have h := onsager_free_energy_expression (isoParam K hK) hδ0 hδ1
-  rwa [integral_gammaFn_isoParam K hK] at h
-
-/-- **人手証明 Step 1**（章 018 の結論との橋渡し）:
-Onsager の厳密解の自由エネルギーは、等方な場合ちょうど `f(K)` である。
-仮定は `Ising2D.onsager_exact_solution` と同じ 3 つだけ。 -/
-theorem onsager_exact_solution_isoParam (K : ℝ) (hK : 0 < K) {Z : ℕ → ℕ → ℝ} {cM : ℕ → ℝ}
-    (hc : ∀ m : ℕ, 2 ≤ m → LambdaM (isoParam K hK) (1 / 2) m ≤ cM m
-      ∧ cM m ≤ 2 * LambdaM (isoParam K hK) (1 / 2) m)
-    (hZ1 : ∀ m : ℕ, 2 ≤ m → ∀ N, 1 ≤ N → cM m ^ N ≤ Z m N)
-    (hZ2 : ∀ m : ℕ, 2 ≤ m → ∀ N, 1 ≤ N → Z m N ≤ 2 ^ m * cM m ^ N) :
-    (∀ m : ℕ, 2 ≤ m →
-        Tendsto (fun N : ℕ => 1 / ((m : ℝ) * N) * Real.log (Z m N)) atTop
-          (𝓝 (1 / (m : ℝ) * Real.log (cM m))))
-      ∧ Tendsto (fun m : ℕ => 1 / (m : ℝ) * Real.log (cM m)) atTop (𝓝 (fFun K)) := by
-  have h := onsager_exact_solution (isoParam K hK) hc hZ1 hZ2
-  rw [integral_gammaFn_isoParam K hK] at h
-  exact h
 
 /-! ## 2. `f` の 1 階・2 階導関数（人手証明 Step 2, 3） -/
 
@@ -413,7 +386,7 @@ theorem abs_fSecond_sub_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ Kc) :
 
   `|d²f/dK²(K) - (8/π) log(1/|κ(K)|)| ≤ 45`。
 
-`f` は `Ising2D.fFun`（= Onsager の自由エネルギー、`Ising2D.onsager_exact_solution_isoParam`）。 -/
+`f` は `Ising2D.fFun`（等方な場合の自由エネルギーの閉形式。`Ising2D.integral_gammaFn_isoParam`）。 -/
 theorem specific_heat_log_divergence {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ Kc) :
     HasDerivAt (deriv fFun) (fSecond K) K
       ∧ deriv (deriv fFun) K = fSecond K
@@ -423,14 +396,7 @@ theorem specific_heat_log_divergence {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ K
   rw [deriv_deriv_fFun hKpos hKc]
   exact abs_fSecond_sub_le hK hKc
 
-/-- **人手証明 `specific_heat_log_divergence` の帰結（下からの発散）**:
-`d²f/dK² ≥ (8/π)log(1/|κ(K)|) - 45`。`K → K_c` で `|κ(K)| → 0` なので右辺は `+∞` に発散する。 -/
-theorem fSecond_ge {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ Kc) :
-    (8 / Real.pi) * Real.log (1 / |kappaK K|) - 45 ≤ deriv (deriv fFun) K := by
-  have h := (specific_heat_log_divergence hK hKc).2.2
-  linarith [(abs_le.1 h).1]
-
-/-! ## 5. `|K - K_c|` による表示（人手証明 Step 7）と極限（Step 8） -/
+/-! ## 5. `|K - K_c|` による表示（人手証明 Step 7） -/
 
 /-- `log 4.74 ≤ 1.5636`（外部の数値を持ち込まず `log 2` と `log y ≤ y - 1` だけから）。 -/
 theorem log_474_le : Real.log 4.74 ≤ 1.5636 := by
@@ -500,60 +466,5 @@ theorem specific_heat_log_divergence_dist {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K 
         simpa using this
     _ ≤ 45 + 3.9821 := by linarith
     _ ≤ 49 := by norm_num
-
-/-- `K → K_c`（`K ≠ K_c`）のとき `log(1/|K-K_c|) → +∞`。 -/
-theorem tendsto_log_inv_dist_atTop :
-    Tendsto (fun K : ℝ => Real.log (1 / |K - Kc|)) (𝓝[≠] Kc) atTop := by
-  have habs : Tendsto (fun K : ℝ => |K - Kc|) (𝓝[≠] Kc) (𝓝[>] 0) := by
-    rw [tendsto_nhdsWithin_iff]
-    constructor
-    · have hs : Tendsto (fun K : ℝ => K - Kc) (𝓝 Kc) (𝓝 0) := by
-        have h := (Filter.tendsto_id (x := 𝓝 Kc)).sub
-          (tendsto_const_nhds (x := Kc) (f := 𝓝 Kc))
-        simpa using h
-      have h2 : Tendsto (fun K : ℝ => K - Kc) (𝓝[≠] Kc) (𝓝 0) :=
-        hs.mono_left (nhdsWithin_le_nhds (s := {Kc}ᶜ))
-      simpa using h2.abs
-    · filter_upwards [self_mem_nhdsWithin] with K hK
-      exact abs_pos.2 (sub_ne_zero.2 hK)
-  have hinv : Tendsto (fun x : ℝ => 1 / x) (𝓝[>] (0:ℝ)) atTop := by
-    simpa [one_div] using tendsto_inv_nhdsGT_zero
-  exact Real.tendsto_log_atTop.comp (hinv.comp habs)
-
-/-- **人手証明 Step 8**（対数発散の係数）:
-
-  `lim_{K → K_c} (d²f/dK²)(K) / log(1/|K-K_c|) = 8/π`。
-
-台は `D \ {K_c}`（`D = [K_c - 1/10, K_c + 1/10]`）に制限する。 -/
-theorem specific_heat_ratio_tendsto :
-    Tendsto (fun K : ℝ => deriv (deriv fFun) K / Real.log (1 / |K - Kc|))
-      (𝓝[Dnbhd \ {Kc}] Kc) (𝓝 (8 / Real.pi)) := by
-  have hsub : 𝓝[Dnbhd \ {Kc}] Kc ≤ 𝓝[≠] Kc :=
-    nhdsWithin_mono _ (fun x hx => hx.2)
-  have hlog : Tendsto (fun K : ℝ => Real.log (1 / |K - Kc|)) (𝓝[Dnbhd \ {Kc}] Kc) atTop :=
-    tendsto_log_inv_dist_atTop.mono_left hsub
-  -- |ratio - 8/π| ≤ 49 / log(1/|K-K_c|)（log > 0 の範囲で）
-  have hbound : ∀ᶠ K in 𝓝[Dnbhd \ {Kc}] Kc,
-      |deriv (deriv fFun) K / Real.log (1 / |K - Kc|) - 8 / Real.pi|
-        ≤ 49 / Real.log (1 / |K - Kc|) := by
-    filter_upwards [self_mem_nhdsWithin, hlog.eventually_gt_atTop 0] with K hK hpos
-    have hKD : K ∈ Dnbhd := hK.1
-    have hKc : K ≠ Kc := hK.2
-    have h49 := specific_heat_log_divergence_dist hKD hKc
-    set L : ℝ := Real.log (1 / |K - Kc|) with hL
-    have hdiff : deriv (deriv fFun) K / L - 8 / Real.pi
-        = (deriv (deriv fFun) K - (8 / Real.pi) * L) / L := by
-      field_simp
-    rw [hdiff, abs_div, abs_of_pos hpos]
-    gcongr
-  have hzero : Tendsto (fun K : ℝ => (49:ℝ) / Real.log (1 / |K - Kc|))
-      (𝓝[Dnbhd \ {Kc}] Kc) (𝓝 0) := by
-    have h0 : Tendsto (fun K : ℝ => (Real.log (1 / |K - Kc|))⁻¹)
-        (𝓝[Dnbhd \ {Kc}] Kc) (𝓝 0) := hlog.inv_tendsto_atTop
-    have h1 := h0.const_mul (49:ℝ)
-    rw [mul_zero] at h1
-    exact h1.congr (fun K => (div_eq_mul_inv (49:ℝ) _).symm)
-  rw [← tendsto_sub_nhds_zero_iff]
-  exact squeeze_zero_norm' (by simpa [Real.norm_eq_abs] using hbound) hzero
 
 end Ising2D

@@ -365,7 +365,6 @@ Ising2D.expPhase_sum_zero_based
 Ising2D.exp_two_Kstar_eq_inv_tanh
 Ising2D.expansion_of_finite_product_of_two_term_sums
 Ising2D.extending_independent_family_by_element_outside_span
-Ising2D.fSecond_ge
 Ising2D.factor_identity_thetaTilde
 Ising2D.factorizationConst
 Ising2D.factorization_of_A_theta_general_of_coupling
@@ -560,9 +559,7 @@ Ising2D.neg_thetaTilde_add_int_mul
 Ising2D.one_dimensional_subspace_is_multiples_of_nonzero_element
 Ising2D.one_le_gamma1R_thetaTilde
 Ising2D.onsager_exact_solution
-Ising2D.onsager_exact_solution_isoParam
 Ising2D.onsager_free_energy_expression_indep_delta
-Ising2D.onsager_free_energy_isoParam
 Ising2D.onsager_limit_in_N_row
 Ising2D.openChainEnergy_mem_int
 Ising2D.partition_function_sandwich_and_limit_in_N_row
@@ -628,7 +625,6 @@ Ising2D.smul_mem_evenEigenvectors
 Ising2D.smul_mul_matrix
 Ising2D.smul_neg_matrix
 Ising2D.smul_sub_smul_matrix
-Ising2D.specific_heat_ratio_tendsto
 Ising2D.spinBit_eq
 Ising2D.spinBit_eq_zero_iff
 Ising2D.sq_I_absGamma2
@@ -647,7 +643,6 @@ Ising2D.symTransfer_entry_pos
 Ising2D.symTransfer_isSymm
 Ising2D.symTransfer_posDef
 Ising2D.symmetrized_transfer_matrix_on_sector_exponential_form
-Ising2D.tendsto_log_inv_dist_atTop
 Ising2D.tendsto_modulus_gamma
 Ising2D.tensorPowAlgEquiv
 Ising2D.tensorPowAlgEquiv_tprod

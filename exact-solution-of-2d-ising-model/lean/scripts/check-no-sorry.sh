@@ -3546,8 +3546,6 @@ targets=(
   # --- 020 章（比熱の対数発散：章の到達点）---
   Ising2D.gammaFn_isoParam_eq_gammaK
   Ising2D.integral_gammaFn_isoParam
-  Ising2D.onsager_free_energy_isoParam
-  Ising2D.onsager_exact_solution_isoParam
   Ising2D.hasDerivAt_logTerm
   Ising2D.hasDerivAt_logTermDeriv
   Ising2D.hasDerivAt_fFun
@@ -3562,12 +3560,9 @@ targets=(
   Ising2D.abs_sixteen_Gsecond_sub_le
   Ising2D.abs_fSecond_sub_le
   Ising2D.specific_heat_log_divergence
-  Ising2D.fSecond_ge
   Ising2D.log_474_le
   Ising2D.abs_log_kappa_sub_log_dist_le
   Ising2D.specific_heat_log_divergence_dist
-  Ising2D.tendsto_log_inv_dist_atTop
-  Ising2D.specific_heat_ratio_tendsto
   Ising2D.Kc_eq_half_log_and_unique
   Ising2D.critical_point_sinh_K_c_and_second_derivative_log_divergence
   Ising2D.NecSuf.idem_of_ortho_of_sum_eq_one
@@ -3826,6 +3821,9 @@ targets=(
   Ising2D.rayleighSup_mem_rayleighSet
   # --- 本文から参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した、どの章のゴールの主張からも使われない主張の形式化の記録（RoutesNotAdopted/ClaimsUnusedByChapterGoals/。必要十分版は NecSuf/InvolutionEigenvalue.lean）---
   Ising2D.Gsecond_ge
+  Ising2D.fSecond_ge
+  Ising2D.tendsto_log_inv_dist_atTop
+  Ising2D.specific_heat_ratio_tendsto
   Ising2D.VPlusInv_posDef
   Ising2D.trace_VPlusInv_pos
   Ising2D.NecSuf.eigenvalue_eq_one_or_neg_one_of_involution

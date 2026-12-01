@@ -578,7 +578,7 @@ c(M)=\sup\left\{x^\top Wx\ \middle|\ x\in\mathbb R^{2^M},\ \lVert x\rVert=1\righ
         math(String.raw`\frac{8}{\pi}\log\frac{1}{\lvert K-K_c\rvert}`),
         " との差を ",
         math(String.raw`49`),
-        " 以内に保って発散することを示す式である。",
+        " 以内に保つことを示す式である。",
       ]),
       paragraph([
         "この章のゴールの式は次である（",

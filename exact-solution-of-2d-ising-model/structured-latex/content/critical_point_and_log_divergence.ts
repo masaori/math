@@ -3108,7 +3108,7 @@ T
     origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 14 },
     title: { tex: String.raw`\left|\frac{d^2f}{dK^2} - \frac{8}{\pi}\log\frac{1}{|\kappa(K)|}\right| \leq 45` },
     labels: ["specific_heat_log_divergence"],
-    lean: ["Ising2D.specific_heat_log_divergence", "Ising2D.abs_fSecond_sub_le", "Ising2D.fSecond_ge", "Ising2D.specific_heat_log_divergence_dist", "Ising2D.specific_heat_ratio_tendsto"],
+    lean: ["Ising2D.specific_heat_log_divergence", "Ising2D.abs_fSecond_sub_le", "Ising2D.specific_heat_log_divergence_dist"],
     statement: [
       paragraph([
         ref("onsager_exact_solution"),
@@ -3150,29 +3150,8 @@ T
         String.raw`\left|\frac{d^2f}{dK^2}(K) - \frac{8}{\pi}\log\frac{1}{\left|K-K_c\right|}\right| \ \leq\ 49`,
       ),
       paragraph([
-        "も成り立つ。とくに",
+        "も成り立つ。",
       ]),
-      displayMath(
-        String.raw`\frac{8}{\pi}\log\frac{1}{\left|K-K_c\right|} - 49
-\ \leq\ \frac{d^2f}{dK^2}(K)
-\ \leq\ \frac{8}{\pi}\log\frac{1}{\left|K-K_c\right|} + 49`,
-      ),
-      paragraph([
-        "であり、**臨界点 ",
-        math(String.raw`K \to K_c`),
-        "（",
-        math(String.raw`\sinh 2K_1\sinh 2K_2 = 1`),
-        "、",
-        ref("critical_point_iff_kappa_zero"),
-        "）で ",
-        math(String.raw`\dfrac{d^2f}{dK^2} \to +\infty`),
-        " が係数 ",
-        math(String.raw`\dfrac{8}{\pi}`),
-        " の対数発散として起こる**：",
-      ]),
-      displayMath(
-        String.raw`\lim_{K\to K_c}\ \frac{\dfrac{d^2f}{dK^2}(K)}{\log\dfrac{1}{\left|K-K_c\right|}} = \frac{8}{\pi}`,
-      ),
     ],
     proof: [
       paragraph([
@@ -3508,38 +3487,11 @@ g\!\left(\tfrac1e\right)
 &&\bigl(\because\ \mathbb R\text{ の有理数の順序}\bigr).
 \end{aligned}`,
       ),
-      paragraph([
-        "Step 8（極限）。",
-        math(String.raw`K \to K_c`),
-        " のとき ",
-        math(String.raw`\log\frac{1}{|K-K_c|} \to +\infty`),
-        " なので、Step 7 の評価の各辺を ",
-        math(String.raw`\log\frac{1}{|K-K_c|} > 0`),
-        " で割ると",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-0
-&\leq\left|\frac{\dfrac{d^2f}{dK^2}}{\log\dfrac{1}{|K-K_c|}} - \frac{8}{\pi}\right|
-&&\bigl(\because\ \text{絶対値の非負性}\bigr)\\
-&\leq\frac{49}{\log\dfrac{1}{|K-K_c|}}
-&&\bigl(\because\ \text{Step 7 の評価を正の分母で割る}\bigr),\\
-\frac{49}{\log\dfrac{1}{|K-K_c|}}
-&\xrightarrow[K\to K_c]{}0
-&&\bigl(\because\ \log(1/|K-K_c|)\to+\infty\bigr).
-\end{aligned}`,
-      ),
-      paragraph([
-        "（",
-        math(String.raw`|K-K_c| < \exp(-1)`),
-        " なら分母は正である。）これが主張の極限であり、同時に ",
-        math(String.raw`\dfrac{d^2f}{dK^2} \to +\infty`),
-        " を与える。",
-      ]),
     ],
     conversion: {
       status: "added",
       notes: [
+        "2026-12-01（Lean の点検の直し（並列）、繋がりの行「臨界点の章の到達点を通しの定理に含め…」）: 主張の「とくに (8/π)log(1/|K−K_c|) − 49 ≤ f''(K) ≤ (8/π)log(1/|K−K_c|) + 49 であり、臨界点 K → K_c で f'' → +∞ が係数 8/π の対数発散として起こる（lim f''(K)/log(1/|K−K_c|) = 8/π）」と、証明の Step 8（極限）を、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した。本文でこのブロックを引く critical_point_sinh_K_c_and_second_derivative_log_divergence は二つ目の不等式（49 の評価）と 2 回微分可能であることだけを使い、両側の評価と極限はどこからも引かれないため。Lean の具体版 fSecond_ge・tendsto_log_inv_dist_atTop・specific_heat_ratio_tendsto も RoutesNotAdopted/ClaimsUnusedByChapterGoals/ へ移した。45 と 49 の評価の主張と定数は不変。",
         "定数 45 / 49 は最適化していない（証明の各段の評価をそのまま足した結果 42.94 以下）。数値では実際の |f'' − (8/π)log(1/|κ|)| の上限は 1.6 程度である（sagemath/check/055_claim_critical_point/check_05）。",
         "2026-11-25: Step 4 の x log(1/x) ≤ 1/e は導関数の符号から言っており平均値の定理（本章の冒頭で使わないとした道具）に当たるので、g(x) := x log(1/x) に (R4)・(R3) を当てる鎖にして Step 4 の式変形の前の準備へ移した。Step 4 の 1 行目の評価から絶対値の積の性質の 1 行を分けた。主張と定数は不変。検算は sagemath/check/055_claim_critical_point/check_06_x_log_inverse_at_most_inverse_e.sage。",
       ],

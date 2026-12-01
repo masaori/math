@@ -37,7 +37,13 @@ import type { Label } from "../schema.ts";
 // その証明（末尾の G''(κ) ≥ (1/2π)log(1/|κ|) − 6/5 → +∞）を足した。理由: 本文で second_derivative_log_divergence を引く箇所
 // （specific_heat_log_divergence の Step 4・Step 5）は絶対値の評価 |G''(κ) − (1/2π)log(1/|κ|)| ≤ 6/5 だけを使い、発散の側はどこからも使われない。
 // 補足: その導出は「log(1/|κ|) → +∞」と、+∞ へ発散する関数で下から抑えられる関数の発散を、本文で定義も証明もせずに使っていた
-// （同じ使い方は本文の specific_heat_log_divergence の Step 8 に残っており、この退避はそれを解消しない）。
+// （同じ使い方をしていた specific_heat_log_divergence の Step 8 も、2026-12-01 に同じ理由でこのノートへ退避した）。
+
+// 2026-12-01 に、specific_heat_log_divergence の statement のうち「とくに両側の評価が成り立ち、臨界点 K → K_c で f'' → +∞ が
+// 係数 8/π の対数発散として起こる（lim f''(K)/log(1/|K−K_c|) = 8/π）」の側と、その証明（Step 8）を足した。理由: 本文で
+// specific_heat_log_divergence を引く箇所（critical_point_sinh_K_c_and_second_derivative_log_divergence (2)）は二つ目の不等式
+// |f''(K) − (8/π)log(1/|K−K_c|)| ≤ 49 と 2 回微分可能であることだけを使い、両側の評価と極限はどこからも使われない。
+// 補足: Step 8 は「log(1/|K−K_c|) → +∞」と、0 へ収束する関数で上から抑えた非負の関数の収束を、本文で定義も証明もせずに使っていた。
 
 const NOT_ADOPTED = paragraph<Label>([
   "【本文不採用。理由: 本文のどの章のゴールの主張の証明もこの主張を引かず、本文のどこからも使われないため。】",
@@ -977,6 +983,83 @@ G''(\kappa)
         " を本文で定めるか外部事実として数えたうえで、独立のブロックにする。Lean の形式化は ",
         math(String.raw`\texttt{Ising2D.Gsecond\_ge}`),
         "（lean/Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSecondDerivativeOfGDivergesToInfinity.lean。下からの評価の 1 行目だけ）にある。",
+      ]),
+    ],
+  },
+  {
+    id: "note_critical_012_theorem_specific_heat_log_divergence_ratio_tends_to_eight_over_pi_unused_by_chapter_goals",
+    targets: ["specific_heat_log_divergence"],
+    title: { tex: String.raw`\lim_{K\to K_c} \frac{d^2f/dK^2}{\log(1/|K-K_c|)} = \frac{8}{\pi}` },
+    origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 14 },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/critical_point_and_log_divergence.ts の定理ブロック critical_012_theorem_specific_heat_log_divergence（labels: specific_heat_log_divergence）の後半。本文にあったときの主張と証明から、両側の評価と極限に関わる文だけを抜き出した。）"]),
+      paragraph([
+        ref("specific_heat_log_divergence"),
+        " の二つ目の不等式から、とくに",
+      ]),
+      displayMath(
+        String.raw`\frac{8}{\pi}\log\frac{1}{\left|K-K_c\right|} - 49
+\ \leq\ \frac{d^2f}{dK^2}(K)
+\ \leq\ \frac{8}{\pi}\log\frac{1}{\left|K-K_c\right|} + 49`,
+      ),
+      paragraph([
+        "であり、**臨界点 ",
+        math(String.raw`K \to K_c`),
+        "（",
+        math(String.raw`\sinh 2K_1\sinh 2K_2 = 1`),
+        "、",
+        ref("critical_point_iff_kappa_zero"),
+        "）で ",
+        math(String.raw`\dfrac{d^2f}{dK^2} \to +\infty`),
+        " が係数 ",
+        math(String.raw`\dfrac{8}{\pi}`),
+        " の対数発散として起こる**：",
+      ]),
+      displayMath(
+        String.raw`\lim_{K\to K_c}\ \frac{\dfrac{d^2f}{dK^2}(K)}{\log\dfrac{1}{\left|K-K_c\right|}} = \frac{8}{\pi}`,
+      ),
+      paragraph(["証明（もとの証明の Step 8。「Step 7 の評価」は ", ref("specific_heat_log_divergence"), " の二つ目の不等式である）。"]),
+      paragraph([
+        "Step 8（極限）。",
+        math(String.raw`K \to K_c`),
+        " のとき ",
+        math(String.raw`\log\frac{1}{|K-K_c|} \to +\infty`),
+        " なので、Step 7 の評価の各辺を ",
+        math(String.raw`\log\frac{1}{|K-K_c|} > 0`),
+        " で割ると",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+0
+&\leq\left|\frac{\dfrac{d^2f}{dK^2}}{\log\dfrac{1}{|K-K_c|}} - \frac{8}{\pi}\right|
+&&\bigl(\because\ \text{絶対値の非負性}\bigr)\\
+&\leq\frac{49}{\log\dfrac{1}{|K-K_c|}}
+&&\bigl(\because\ \text{Step 7 の評価を正の分母で割る}\bigr),\\
+\frac{49}{\log\dfrac{1}{|K-K_c|}}
+&\xrightarrow[K\to K_c]{}0
+&&\bigl(\because\ \log(1/|K-K_c|)\to+\infty\bigr).
+\end{aligned}`,
+      ),
+      paragraph([
+        "（",
+        math(String.raw`|K-K_c| < \exp(-1)`),
+        " なら分母は正である。）これが主張の極限であり、同時に ",
+        math(String.raw`\dfrac{d^2f}{dK^2} \to +\infty`),
+        " を与える。",
+      ]),
+      paragraph([
+        "退避時の注記: 本文へ戻すなら、実数値関数の極限と ",
+        math(String.raw`+\infty`),
+        " への発散の定義と、",
+        math(String.raw`\log(1/|K-K_c|)\to+\infty`),
+        " を本文で定めるか外部事実として数えたうえで、独立のブロックにする。Lean の形式化は ",
+        math(String.raw`\texttt{Ising2D.specific\_heat\_ratio\_tendsto}`),
+        "・",
+        math(String.raw`\texttt{Ising2D.tendsto\_log\_inv\_dist\_atTop}`),
+        "・",
+        math(String.raw`\texttt{Ising2D.fSecond\_ge}`),
+        "（lean/Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSpecificHeatRatioTendsToEightOverPi.lean。fSecond_ge は 45 の評価からの下からの評価で、両側の評価そのものではない）にある。",
       ]),
     ],
   },

@@ -206,16 +206,14 @@
 
 ### 1.9 `CriticalPoint/CriticalPointAndLogDivergence/TheoremSpecificHeatLogDivergence.lean`（ラベル `specific_heat_log_divergence`）
 
-**章 020 の到達点。** 章 012・018 の自由エネルギー（極限で与えられる）と本章の `G ∘ κ` を
-結ぶ橋渡しを含む。
+**章 020 の到達点。** 自由エネルギーの閉形式の積分項が等方な場合に本章の `G ∘ κ` に一致するという
+橋渡しを含む。
 
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
 | `Ising2D.gammaFn_isoParam_eq_gammaK` | **橋渡しの核**: 等方な場合 `γ_P(θ) = γ(θ, κ(K))`（`gammaFn (isoParam K hK) θ = gammaK θ (kappaK K)`）。`gammaFn_isoParam` を展開すると両辺は**定義的に等しい**（`rfl`） | Step 1 |
 | `Ising2D.integral_gammaFn_isoParam` | **橋渡し**: `(1/4π)∫_0^{2π} γ_P dθ = G(κ(K))` | Step 1 |
 | `Ising2D.fFun` | **`f(K) := (1/2)log(2 sinh 2K) + G(κ(K))`** | 主張の設定 |
-| `Ising2D.onsager_free_energy_isoParam` | **橋渡し（章 012 へ）**: `(1/M)log Λ^{(δ)}_M → f(K)` | Step 1 |
-| `Ising2D.onsager_exact_solution_isoParam` | **橋渡し（章 018 へ）**: Onsager の厳密解の自由エネルギーは等方な場合ちょうど `f(K)`。仮定は `onsager_exact_solution` と同じ 3 つ（`hc`, `hZ1`, `hZ2`）だけで、**追加の仮定は無い** | Step 1 |
 | `Ising2D.fFirst` / `Ising2D.fSecond` | `f'`, `f''` の式 | Step 2, 3 |
 | `Ising2D.hasDerivAt_logTerm` / `hasDerivAt_logTermDeriv` | `((1/2)log(2 sinh 2K))' = cosh 2K/sinh 2K`、`(cosh 2K/sinh 2K)' = -2/sinh²2K` | Step 2 |
 | `Ising2D.hasDerivAt_fFun` / `hasDerivAt_fFirst` | 合成関数の 1・2 階微分（`f'' = G''κ'² + G'κ''`） | Step 3 |
@@ -227,17 +225,17 @@
 | `Ising2D.abs_sixteen_Gsecond_sub_le` | **Step 5**: `\|16G'' - (8/π)log(1/\|κ\|)\| ≤ 19.2` | Step 5 |
 | `Ising2D.abs_fSecond_sub_le` | **Step 6**: `\|f''(K) - (8/π)log(1/\|κ(K)\|)\| ≤ 45` | Step 6 |
 | `Ising2D.specific_heat_log_divergence` | **主張全体**: `K ∈ D`, `K ≠ K_c` で `f` は 2 回微分可能かつ **`\|d²f/dK² - (8/π)log(1/\|κ(K)\|)\| ≤ 45`** | **主張全体** |
-| `Ising2D.fSecond_ge` | 帰結: `d²f/dK² ≥ (8/π)log(1/\|κ\|) - 45` | 主張の帰結 |
 | `Ising2D.log_474_le` / `abs_log_kappa_sub_log_dist_le` | **Step 7**: `log 4.74 ≤ 1.5636`、`\|log(1/\|κ\|) - log(1/\|K-K_c\|)\| ≤ 1.5636` | Step 7 |
 | `Ising2D.specific_heat_log_divergence_dist` | **Step 7**: `\|d²f/dK² - (8/π)log(1/\|K-K_c\|)\| ≤ 49` | Step 7 |
-| `Ising2D.tendsto_log_inv_dist_atTop` | `K → K_c` で `log(1/\|K-K_c\|) → +∞` | Step 8 |
-| `Ising2D.specific_heat_ratio_tendsto` | **Step 8**: `lim_{K→K_c} (d²f/dK²)/log(1/\|K-K_c\|) = 8/π` | Step 8 |
+| `Ising2D.fSecond_ge`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSpecificHeatRatioTendsToEightOverPi.lean`） | `d²f/dK² ≥ (8/π)log(1/\|κ\|) - 45` | 45 の評価の下側（本文の主張ではない） |
+| `Ising2D.tendsto_log_inv_dist_atTop`（同上） | `K → K_c` で `log(1/\|K-K_c\|) → +∞` | 参照用ノートへ退避した Step 8 |
+| `Ising2D.specific_heat_ratio_tendsto`（同上） | `lim_{K→K_c} (d²f/dK²)/log(1/\|K-K_c\|) = 8/π` | 参照用ノートへ退避した Step 8 |
 
 **`specific_heat_log_divergence` が仮定しているもの**: `K ∈ Dnbhd`（`= [K_c-1/10, K_c+1/10]`）
 と `K ≠ K_c` の 2 つだけで、これは原文の `0 < |K-K_c| ≤ 1/10` そのものである。
 **橋渡しに追加の仮定は要らなかった**——`gammaFn (isoParam K hK) θ` と `gammaK θ (kappaK K)` は
 `isotropic_gamma_in_kappa`（`gammaFn_isoParam`）を展開すると定義的に等しく、
-章 012 の `onsager_free_energy_expression` の極限値の積分項がそのまま `Gfun (kappaK K)` になる。
+自由エネルギーの閉形式の積分項がそのまま `Gfun (kappaK K)` になる（`integral_gammaFn_isoParam`。通しの定理が臨界点の主張の `f = fFun` を通して使う）。
 
 `d²f/dK²` は `deriv (deriv fFun)`（mathlib の `deriv` の 2 回適用）で表した。
 `deriv fFun` は `K_c` を除いた近傍でのみ `fFirst` に一致する（`κ(K) = 0` すなわち `K = K_c` では

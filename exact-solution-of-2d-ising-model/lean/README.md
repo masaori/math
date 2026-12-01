@@ -348,6 +348,10 @@ cd exact-solution-of-2d-ising-model/lean
   本文でこの主張を引く `specific_heat_log_divergence` は絶対値の評価だけを使い、発散の側を引く箇所が本文に無いためである。
   Lean の `Ising2D.Gsecond_ge`（下からの評価）は
   `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSecondDerivativeOfGDivergesToInfinity.lean` に形式化の記録として残す。
+- **`specific_heat_log_divergence` の「とくに両側の評価と、`K → K_c` で係数 `8/π` の対数発散」の側と証明の Step 8 は本文から同じノートへ退避してある（2026-12-01）。**
+  本文でこの主張を引く臨界点の主張（`critical_point_sinh_K_c_and_second_derivative_log_divergence`）は 49 の評価と 2 回微分可能であることだけを使い、両側の評価と極限を引く箇所が本文に無いためである。
+  Lean の `Ising2D.fSecond_ge`・`Ising2D.tendsto_log_inv_dist_atTop`・`Ising2D.specific_heat_ratio_tendsto` は
+  `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSpecificHeatRatioTendsToEightOverPi.lean` に形式化の記録として残す。
 - **`W P^{(+)}` の `H_1^{(+)}`, `H_2` による指数表示の主張（`symmetrized_transfer_matrix_on_sector_exponential_form`）は
   本文から参照用ノートへ退避してある（2026-10-31）。** 射影の章の章末の主張
   （`W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`）が `W P^{(+)} = V^{(+)} P^{(+)}` と
