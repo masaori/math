@@ -50,6 +50,7 @@
 具体版をその特殊化（`R := ℂ`・`S := ℝ`・`φ := ℝ → ℂ の埋め込み`）として導出するのは
 `ClaimPhysicalWHasPositiveEntriesFromNecSuf.lean`。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.PhysicalSymTransferBridge
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimFirstTransferMatrixPauliForm
@@ -93,7 +94,7 @@ theorem squareRootV1DiagonalEntry_pos (K1 : ℝ) (μ : SpinConf M) :
 
 /-- **人手 Step 1 の `X_{pq}` の鎖**（`p ≠ q`）: `X_{pq} = 0_ℂ`。
 
-`def_matrix_scalar_multiple` は具体版が無く `Matrix.smul_apply`、`complex_times_zero_is_zero` は `mul_zero`（既存の慣行どおり）。 -/
+`def_matrix_scalar_multiple` は具体版が無く `Matrix.smul_apply`。 -/
 theorem halfK1SmulD_apply_of_ne (K1 : ℝ) {p q : Conf M} (hpq : p ≠ q) :
     halfK1SmulD M K1 p q = 0 :=
   calc halfK1SmulD M K1 p q
@@ -101,7 +102,7 @@ theorem halfK1SmulD_apply_of_ne (K1 : ℝ) {p q : Conf M} (hpq : p ≠ q) :
         rw [halfK1SmulD, Matrix.smul_apply, smul_eq_mul]      -- `def_matrix_scalar_multiple`
     _ = ((K1 / 2 : ℝ) : ℂ) * 0 := by
         rw [sum_sigmaZ_sigmaZ_apply_of_ne hpq]                -- 上の `D_{pq} = 0_ℂ`
-    _ = 0 := mul_zero _                                       -- `complex_times_zero_is_zero`
+    _ = 0 := complex_times_zero_is_zero _                     -- `complex_times_zero_is_zero`
 
 /-- 人手 Step 1 の「`X` は対角行列（`def_diagonal_matrix`）」: 非対角成分が `0_ℂ` なので、`X` は対角成分 `X_{kk}` の
 Lean の対角行列 `Matrix.diagonal` に等しい（成分ごとの比較 `Matrix.diagonal_apply` による読み替え。
@@ -186,9 +187,7 @@ theorem V2_apply_configBasisIso_eq_secondTransferEntry (K2 : ℝ) (μ μ' : Spin
 /-! ## Step 3 の補助の鎖: 和の一つを除く項は `0_ℂ` -/
 
 /-- **人手 Step 3 の補助の鎖の 1 本目**（`t ≠ l`、`k := ν(ι(μ))`、`l := ν(ι(μ'))`）:
-`(BV_2)_{kt}B_{tl} = 0_ℂ`（`B := V_1^{1/2}`）。
-
-`complex_times_zero_is_zero` は具体版が無く `mul_zero`（既存の慣行どおり）。 -/
+`(BV_2)_{kt}B_{tl} = 0_ℂ`（`B := V_1^{1/2}`）。 -/
 theorem physicalV1halfC_mul_V2_apply_mul_apply_of_ne (K1 K2 : ℝ) (μ μ' : SpinConf M)
     {t : Conf M} (htl : t ≠ configBasisIso M μ') :
     (physicalV1halfC M K1 * V2 M K2) (configBasisIso M μ) t * physicalV1halfC M K1 t (configBasisIso M μ')
@@ -196,7 +195,7 @@ theorem physicalV1halfC_mul_V2_apply_mul_apply_of_ne (K1 K2 : ℝ) (μ μ' : Spi
   calc (physicalV1halfC M K1 * V2 M K2) (configBasisIso M μ) t * physicalV1halfC M K1 t (configBasisIso M μ')
       = (physicalV1halfC M K1 * V2 M K2) (configBasisIso M μ) t * 0 := by
         rw [physicalV1halfC_apply_of_ne K1 htl]               -- Step 1 の `B_{tl} = 0_ℂ`
-    _ = 0 := mul_zero _                                       -- `complex_times_zero_is_zero`
+    _ = 0 := complex_times_zero_is_zero _                     -- `complex_times_zero_is_zero`
 
 /-- **人手 Step 3 の補助の鎖の 2 本目**（`s ≠ k`、`k := ν(ι(μ))`、`l := ν(ι(μ'))`）:
 `B_{ks}(V_2)_{sl} = 0_ℂ`（`B := V_1^{1/2}`）。

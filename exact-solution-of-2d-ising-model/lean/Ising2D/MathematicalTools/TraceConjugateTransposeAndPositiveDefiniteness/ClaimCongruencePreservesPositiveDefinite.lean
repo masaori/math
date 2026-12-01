@@ -32,6 +32,7 @@
   mathlib の `Finset.mul_sum`・`Finset.sum_mul`・`Finset.sum_comm` を、人手と同じ 1 行に当たる段の中でだけ使う。
 - 人手の `n ∈ ℤ_{≥1}` は効かないので仮定に置かない（`n = 0` でも主張は成り立つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexConjugate
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifferenceStarForm
@@ -103,7 +104,7 @@ theorem mulVec_zero_apply {n : ℕ} (B' : Matrix (Fin n) (Fin n) ℂ) (k : Fin n
   calc (B' *ᵥ (0 : Fin n → ℂ)) k
       = ∑ j, B' k j * (0 : Fin n → ℂ) j := mulVec_apply_sum B' 0 k              -- `mat_mult`
     _ = ∑ j, B' k j * (0 : ℂ) := by simp only [vec_zero_apply]                   -- `def_zero_matrix` を各項へ
-    _ = ∑ _j : Fin n, (0 : ℂ) := by simp only [mul_zero]                         -- `complex_times_zero_is_zero` を各項へ
+    _ = ∑ _j : Fin n, (0 : ℂ) := by simp only [complex_times_zero_is_zero]       -- `complex_times_zero_is_zero` を各項へ
     _ = 0 := Finset.sum_const_zero                                                -- `finite_sum_of_complex_zeros`
     _ = (0 : Fin n → ℂ) k := (vec_zero_apply k).symm                              -- `def_zero_matrix`
 

@@ -40,6 +40,7 @@ Lean の具体版が無く、mathlib の `Complex.ofReal_exp` を引く。
 一般化できるのは、行列の列の読み取りと「行の成分が 1 つを除いて `0` なら積の成分は 1 項になる」（どちらも任意の半環・任意の有限添字の行列で成り立つ自明な事実）と、
 `{±1}` の符号反転の組合せだけである。必要十分版にしても何が本質的かについて情報を与えないので、置かない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimOpenChainSpinSums
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonD0GCommuteAndDiagonalAction
@@ -143,7 +144,7 @@ theorem mulVec_basisVec_configBasisIso_apply (X : TensorPow M) (s s' : SpinConf 
           (fun hs => absurd (Finset.mem_univ _) hs)
         obtain ⟨t, rfl⟩ := (configBasisIso M).surjective l
         have hst : s ≠ t := fun hc => hl (by rw [hc])
-        rw [basisVec_configBasisIso_apply, if_neg hst, mul_zero]  -- (P5)・`complex_times_zero_is_zero`
+        rw [basisVec_configBasisIso_apply, if_neg hst, complex_times_zero_is_zero]  -- (P5)・`complex_times_zero_is_zero`
     _ = X (configBasisIso M s') (configBasisIso M s) * 1 := by
         rw [basisVec_configBasisIso_apply, if_pos rfl]  -- (P5) の `s' = s`
     _ = X (configBasisIso M s') (configBasisIso M s) := mul_one _  -- `complex_numbers_form_a_field` の積の単位元
@@ -238,7 +239,7 @@ theorem openChainD0_eq_diagonal (hM : 2 ≤ M) :
     openChainD0 M
       = Matrix.diagonal (fun I => ((openChainEnergy ((configBasisIso M).symm I) : ℝ) : ℂ)) :=
   eq_diagonal_of_apply_configBasisIso (A := openChainD0 M) (d := fun s => ((openChainEnergy s : ℝ) : ℂ))
-    (fun s s' hs => by rw [openChainD0_apply_configBasisIso hM, if_neg hs, mul_zero])
+    (fun s s' hs => by rw [openChainD0_apply_configBasisIso hM, if_neg hs, complex_times_zero_is_zero])
     (fun s => by rw [openChainD0_apply_configBasisIso hM, if_pos rfl, mul_one])
 
 /-- **人手 Step 3 (a)**: `G` は対角行列で `G_{ord(s),ord(s)} = (s(M_col)s(1))_ℂ`（`openChainD0_eq_diagonal` と同じ読み方）。 -/
@@ -249,7 +250,7 @@ theorem boundaryG_eq_diagonal (hM : M ≠ 0) :
             * (((configBasisIso M).symm I (firstSite M hM) : SpinVal) : ℝ) : ℝ) : ℂ)) :=
   eq_diagonal_of_apply_configBasisIso (A := boundaryG M hM)
     (d := fun s => (((s (lastSite M hM) : ℝ) * (s (firstSite M hM) : ℝ) : ℝ) : ℂ))
-    (fun s s' hs => by rw [boundaryG_apply_configBasisIso, if_neg hs, mul_zero])
+    (fun s s' hs => by rw [boundaryG_apply_configBasisIso, if_neg hs, complex_times_zero_is_zero])
     (fun s => by rw [boundaryG_apply_configBasisIso, if_pos rfl, mul_one])
 
 /-- **人手 Step 3 (a) の `κD_0`**（`κ := (K_1)_ℂ`）: `κD_0` は対角行列で、対角成分は
@@ -269,7 +270,7 @@ theorem smul_openChainD0_eq_diagonal (hM : 2 ≤ M) (K1 : ℝ) :
         _ = (K1 : ℂ) * 0 := by
             rw [openChainD0_eq_diagonal hM, Matrix.diagonal_apply,
               if_neg (fun hc => hs ((configBasisIso M).injective hc).symm)]  -- (a) の非対角成分
-        _ = 0 := mul_zero _)                                       -- `complex_times_zero_is_zero`
+        _ = 0 := complex_times_zero_is_zero _)                     -- `complex_times_zero_is_zero`
     (fun s => by
       calc ((K1 : ℂ) • openChainD0 M) (configBasisIso M s) (configBasisIso M s)
           = (K1 : ℂ) * ((openChainEnergy s : ℝ) : ℂ) := by
@@ -325,7 +326,7 @@ open Classical in
 theorem boundaryG_apply_configBasisIso_of_ne (hM : M ≠ 0) (s : SpinConf M) :
     ∀ t : SpinConf M, t ≠ s → boundaryG M hM (configBasisIso M s) (configBasisIso M t) = 0 := by
   intro t hts
-  rw [boundaryG_apply_configBasisIso, if_neg hts, mul_zero]
+  rw [boundaryG_apply_configBasisIso, if_neg hts, complex_times_zero_is_zero]
 
 open Classical in
 /-- 人手 Step 4 が (a) として使う `G` の対角成分: `G_{ord(s),ord(s)} = (s(M_col)s(1))_ℂ`

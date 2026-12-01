@@ -1,3 +1,5 @@
+2026-12-01: 複素行列版イジングの Lean の一対一の行「基本の演算律の具体版」の十四単位目。本文 `complex_times_zero_is_zero` を引く残りの 4 ブロック（`congruence_preserves_positive_definite`・`trace_of_epsilon_V_plus`・`W_has_positive_entries`・`even_eigenspace_is_complex_subspace`。`Z_Y_linearly_independent` は並列が本文から退避した）の具体版の `mul_zero` を具体版 `complex_times_zero_is_zero` に替え、本文 `trace_of_epsilon_V_plus` の (a) の対角性に引用を書き足した。`iH_is_real_symmetric`・`trace_of_idempotent` は後にする。一対一の台帳 −4 行。次は `complex_zero_times_is_zero` の具体版を立てる。
+
 2026-12-01: 複素行列版イジングの Lean の一対一の行「基本の演算律の具体版」の十三単位目。本文 `complex_times_zero_is_zero` を引く章「対角化と指数関数の形」の 3 ブロック（`Z_Y_generate_algebra`・`conjugate_index_of_check_Z_Y`・`eigenvector_of_A_theta_tilde`）の具体版の `mul_zero` を具体版に替えた。`anticommutator_of_check_Z_Y`・`relation_of_gamma_2_theta_tilde` は具体版に当たる段が無いので替えず、ずれの行の部品とした。一対一の台帳 1,407 → 1,404。
 
 2026-11-30: 複素行列版イジングの Lean の一対一の行「基本の演算律の具体版」の十二単位目。本文 `complex_times_zero_is_zero` を引く章「A_θ への帰着」の 2 ブロック（`antiperiodic_exp_sum`・`exponential_series_of_even_odd_power_terms`）の具体版の `mul_zero` を具体版 `complex_times_zero_is_zero` に替えた。`half_integer_phase_antiperiodicity` は具体版が本文と別の経路（2M 乗根の周期）なので後。一対一の台帳 1,409→1,407。次は残り 14 ブロックを章「対角化と指数関数の形」から章ごとに。
