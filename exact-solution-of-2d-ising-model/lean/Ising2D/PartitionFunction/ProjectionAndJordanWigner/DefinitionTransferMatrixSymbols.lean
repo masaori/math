@@ -57,6 +57,7 @@ Pauli 行列の積の 6 式（`pauliX_mul_pauliX`・`pauliY_mul_pauliY`・`pauli
 本ファイルでは `ε := σ^x_1 ⋯ σ^x_M`（左辺）を定義とし、積の形の等式を
 `epsilon_eq_i_pow_smul_zyPrefixProduct` で形式化する。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.Representation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
@@ -284,7 +285,7 @@ theorem pauliY_mul_pauliZ : pauliY * pauliZ = Complex.I • pauliX := by
       fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
     -- `complex_zero_times_is_zero`（`z → 1, 0, 0, -1`）を 4 か所へ
     _ = !![0 + (-Complex.I) * 0, 0 + (-Complex.I) * (-1);
-          Complex.I * 1 + 0, Complex.I * 0 + 0] := by simp only [zero_mul]
+          Complex.I * 1 + 0, Complex.I * 0 + 0] := by simp only [complex_zero_times_is_zero]
     -- `complex_zero_plus_is_original`（`z → (-i)·0, (-i)(-1)`）を 2 か所へ（具体版は無く `zero_add`）
     _ = !![(-Complex.I) * 0, (-Complex.I) * (-1); Complex.I * 1 + 0, Complex.I * 0 + 0] := by
       rw [zero_add, zero_add]
@@ -295,13 +296,13 @@ theorem pauliY_mul_pauliZ : pauliY * pauliZ = Complex.I • pauliX := by
     _ = !![0 * (-Complex.I), (-1) * (-Complex.I); Complex.I * 1, Complex.I * 0] := by
       rw [mul_comm (-Complex.I) 0, mul_comm (-Complex.I) (-1)]
     -- `complex_zero_times_is_zero`（`z → -i`）
-    _ = !![0, (-1) * (-Complex.I); Complex.I * 1, Complex.I * 0] := by rw [zero_mul]
+    _ = !![0, (-1) * (-Complex.I); Complex.I * 1, Complex.I * 0] := by rw [complex_zero_times_is_zero]
     -- `multiply_by_minus_one`（`z → -i`）を右辺から左辺へ
     _ = !![0, -(-Complex.I); Complex.I * 1, Complex.I * 0] := by rw [neg_one_mul]
     -- `double_negation_in_cc`（`z → i`）
     _ = !![0, Complex.I; Complex.I * 1, Complex.I * 0] := by rw [neg_neg]
     -- `complex_zero_times_is_zero`（`z → i`）を右辺から左辺へ
-    _ = !![0 * Complex.I, Complex.I; Complex.I * 1, Complex.I * 0] := by rw [zero_mul]
+    _ = !![0 * Complex.I, Complex.I; Complex.I * 1, Complex.I * 0] := by rw [complex_zero_times_is_zero]
     -- 積の可換律
     _ = !![Complex.I * 0, Complex.I; Complex.I * 1, Complex.I * 0] := by rw [mul_comm (0 : ℂ) Complex.I]
     -- 積の単位元を右辺から左辺へ
