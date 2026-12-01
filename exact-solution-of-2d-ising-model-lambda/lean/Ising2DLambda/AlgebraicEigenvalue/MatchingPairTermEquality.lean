@@ -132,6 +132,31 @@ theorem matchingPairTermData (τ υ : FixedPointFreeInvolution J)
     have h := congrArg (fun z : ℤ => Polynomial.C (z : Qbar))
       (orientationSign_sq lυ {i | i ∉ C})
     simpa only [Int.cast_mul, map_mul, Int.cast_one, map_one] using h
+  have hfirst := (matchingPairFirstEnumeration τ υ w hw hcolor).1
+  have hsecond := (matchingPairSecondEnumeration τ υ w hw hcolor).1
+  have hsetτ : lτ.toFinset = Sτ.image (concreteAscendingMatePair τ.val) := by
+    ext p
+    simp only [lτ, List.mem_toFinset, List.mem_map, Finset.mem_image,
+      Sτ, Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨i, hi, rfl⟩
+      exact ⟨i, (hcolor i).mp hi, rfl⟩
+    · rintro ⟨i, hi, rfl⟩
+      exact ⟨i, (hcolor i).mpr hi, rfl⟩
+  have hsetυ : lυ.toFinset = Sυ.image (concreteAscendingMatePair υ.val) := by
+    ext p
+    simp only [lυ, List.mem_toFinset, List.mem_map, Finset.mem_image,
+      Sυ, Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨i, hi, rfl⟩
+      exact ⟨i, (hcolor₂ i).mp hi, rfl⟩
+    · rintro ⟨i, hi, rfl⟩
+      exact ⟨i, (hcolor₂ i).mpr hi, rfl⟩
+  have hactual := matchingPairActualMonomial τ υ A w hw hcolor
+  have hactualτ : (lτ.map (fun p => A p.1 p.2)).prod =
+      matchingMatrixMonomial A (involutionToPerfectMatching τ) := hactual.1
+  have hactualυ : (lυ.map (fun p => A p.1 p.2)).prod =
+      matchingMatrixMonomial A (involutionToPerfectMatching υ) := hactual.2
   have hprod : (∏ i : J, A i (matchingPairPermutation τ υ i)) =
       (Polynomial.C ((ατ : ℤ) : Qbar) * Polynomial.C ((αυ : ℤ) : Qbar)) *
         (matchingMatrixMonomial A (involutionToPerfectMatching τ) *
@@ -140,15 +165,9 @@ theorem matchingPairTermData (τ υ : FixedPointFreeInvolution J)
     rw [matchingPairOrientationProduct τ υ A hA.2]
     rw [matchingPairSecondOrientationProduct τ υ A hA.2]
     rw [← hατ, ← hαυ]
-    rw [selectedAscendingPairs_eq_matchingOrientedPairs τ Sτ (by
-      intro i
-      simpa only [Sτ, Finset.mem_filter, Finset.mem_univ, true_and]
-        using matchingPairColor_alternates τ υ i)]
-    rw [selectedAscendingPairs_eq_matchingOrientedPairs υ Sυ (by
-      intro i
-      simpa only [Sυ, Finset.mem_filter, Finset.mem_univ, true_and]
-        using not_congr (matchingPairSecondColor_alternates τ υ i))]
-    simp only [matchingMatrixMonomial]
+    rw [← hsetτ, ← hsetυ]
+    rw [List.prod_toFinset _ hfirst.1, List.prod_toFinset _ hsecond.1]
+    rw [hactualτ, hactualυ]
     ring
   simp only [Int.cast_mul, map_mul] at hsignPoly
   refine ⟨Polynomial.C ((ατ : ℤ) : Qbar), Polynomial.C ((αυ : ℤ) : Qbar),

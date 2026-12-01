@@ -21663,7 +21663,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                       paragraph(["である。空の添字集合も含む。"]),
                     ],
                     proof: [
-                      paragraph([ref("claim_matching_pair_entry_product"), " と ", ref("claim_matching_pair_orientation_product"), " により、", math(String.raw`\alpha_\tau,\alpha_\upsilon`), " を各色の向きの整数符号の積とする。各向きの符号は ", math(String.raw`1`), " または ", math(String.raw`-1`), " なので" ]),
+                      paragraph([ref("claim_matching_pair_permutation"), " により ", math(String.raw`\sigma`), " は二色で相手写像を選ぶ。", ref("claim_matching_pair_coloring_alternates"), " と ", ref("claim_matching_pair_second_coloring_alternates"), " により、両相手写像は二色を入れ替える。", ref("claim_matching_pair_first_enumeration"), " と ", ref("claim_matching_pair_second_enumeration"), " により、二色の昇順対列は対応する完全マッチングの対を一度ずつ列挙する。", ref("claim_matching_pair_entry_product"), " と ", ref("claim_matching_pair_orientation_product"), " により、", math(String.raw`\alpha_\tau,\alpha_\upsilon`), " を各色の向きの整数符号の積とする。各向きの符号は ", math(String.raw`1`), " または ", math(String.raw`-1`), " なので" ]),
                       displayMath(String.raw`\begin{aligned}
 \alpha_\tau^2&=1&&\bigl(\because\ (\pm1)^2=1\bigr)\\
 \alpha_\upsilon^2&=1&&\bigl(\because\ (\pm1)^2=1\bigr)
