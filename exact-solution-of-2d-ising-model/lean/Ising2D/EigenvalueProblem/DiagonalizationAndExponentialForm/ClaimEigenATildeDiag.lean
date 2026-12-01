@@ -23,7 +23,7 @@
 
 * `eigenvector_of_A_theta_tilde` Step 1: 準備の因数分解の恒等式 `factor_identity_thetaTilde`［`skew2_factor_identity`］と、
   `det(A(θ) - λI)` の鎖 `charPoly_factor_thetaTilde`（先頭の 10 行は `def_matrix_difference`・`def_matrix_scalar_multiple`・
-  `def_identity_matrix`・`def_kronecker_delta`（`kroneckerDelta_self`・`kroneckerDelta_of_ne`）の成分と、`x·1 = x`・`x·0 = 0`、
+  `def_identity_matrix`・`def_kronecker_delta`（`kroneckerDelta_self`・`kroneckerDelta_of_ne`）の成分と、`x·1 = x`・`complex_times_zero_is_zero`（`z → λ`）、
   `y - 0_ℂ = y` を割った `def_complex_difference`・`multiply_by_minus_one`・`complex_times_zero_is_zero`（`z → -1_ℂ`）・加法の単位元の 4 行。成分の式は
   `MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimIdentityScalarMultipleAndDifferenceOnVectors.lean` の
   `matrix_sub_apply`・`matrix_smul_apply`・`identity_matrix_apply`）［`skew2_charPoly`・`skew2_charPoly_factor_of_monoidHom`］、零因子が無いことによる
@@ -72,6 +72,7 @@
 人手証明と同じく `γ_2 = 0` の場合分けは無い。`gamma_2_theta_tilde_nonzero`
 （`Ising2D.gamma2_thetaTilde_ne_zero`）が無条件だからである。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealTwo
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRelationGamma2Tilde
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckFermi
@@ -261,7 +262,7 @@ theorem charPoly_factor_thetaTilde (lam : ℂ) :
         simp only [mul_one]                     -- `complex_numbers_form_a_field` の積の単位元（`λ·1_ℂ = λ` を 2 成分へ）
     _ = (!![AMat K θ 0 0 - lam, AMat K θ 0 1 - 0;
             AMat K θ 1 0 - 0, AMat K θ 1 1 - lam] : Matrix (Fin 2) (Fin 2) ℂ).det := by
-        simp only [mul_zero]                    -- `complex_times_zero_is_zero`（`z → λ` を 2 成分へ）
+        rw [complex_times_zero_is_zero lam]     -- `complex_times_zero_is_zero`（`z → λ` を 2 成分へ）
     _ = (!![AMat K θ 0 0 - lam, AMat K θ 0 1 + (-0);
             AMat K θ 1 0 + (-0), AMat K θ 1 1 - lam] : Matrix (Fin 2) (Fin 2) ℂ).det := by
         rw [sub_eq_add_neg (AMat K θ 0 1) 0, sub_eq_add_neg (AMat K θ 1 0) 0]
@@ -272,7 +273,7 @@ theorem charPoly_factor_thetaTilde (lam : ℂ) :
                                 -- `multiply_by_minus_one`（`z → 0_ℂ` を 2 成分へ）
     _ = (!![AMat K θ 0 0 - lam, AMat K θ 0 1 + 0;
             AMat K θ 1 0 + 0, AMat K θ 1 1 - lam] : Matrix (Fin 2) (Fin 2) ℂ).det := by
-        rw [mul_zero (-1 : ℂ)]  -- `complex_times_zero_is_zero`（`z → -1_ℂ` を 2 成分へ）
+        rw [complex_times_zero_is_zero (-1 : ℂ)]  -- `complex_times_zero_is_zero`（`z → -1_ℂ` を 2 成分へ）
     _ = (!![AMat K θ 0 0 - lam, AMat K θ 0 1; AMat K θ 1 0, AMat K θ 1 1 - lam] :
             Matrix (Fin 2) (Fin 2) ℂ).det := by
         rw [add_zero (AMat K θ 0 1), add_zero (AMat K θ 1 0)]

@@ -20,6 +20,7 @@
 (1)(2) は `μ ∈ ℤ` 全体で成り立つので、Lean でも `μ : ℤ` のまま述べる
 （`𝓜̌` への制限は必要ない）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionCheckIndexSet
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
@@ -216,7 +217,7 @@ theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
     _ = (1 - Complex.I * 0) * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := rfl
       -- (∵ complex_times_zero_is_zero)
     _ = (1 - 0) * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
-        rw [mul_zero]
+        rw [complex_times_zero_is_zero]
       -- (∵ def_complex_difference)
     _ = (1 + (-0)) * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
         rw [sub_eq_add_neg]
@@ -225,7 +226,7 @@ theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
         rw [neg_one_mul]
       -- (∵ complex_times_zero_is_zero)
     _ = (1 + 0) * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
-        rw [mul_zero]
+        rw [complex_times_zero_is_zero]
       -- (∵ 0_ℂ は和の単位元)
     _ = 1 * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
         rw [add_zero]

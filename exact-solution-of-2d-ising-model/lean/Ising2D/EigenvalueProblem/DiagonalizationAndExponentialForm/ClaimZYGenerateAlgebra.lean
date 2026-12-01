@@ -28,6 +28,7 @@ Lean では「`S` を含む最小の ℂ-部分多元環」を mathlib の `Alge
 | Step 3 後半（`Q_1 := E_1`・`Q_{s+1} := Q_sE_{s+1}` の帰納法で `Q_s = e_1 ⊠ ⋯ ⊠ e_s ⊠ I ⊠ ⋯ ⊠ I` かつ `Q_s ∈ 𝒜`、`s = M_col` で `e_1 ⊠ ⋯ ⊠ e_M ∈ 𝒜`） | `siteFactorPrefixProduct`（`Q_s`）・`siteFactorPrefixProduct_eq_and_mem`（`s = 1` の 2 行と一段の 6 行の鎖）・`siteProd_mem`（`s = M_col`） |
 | Step 3 の結び（`Mat(2^M,ℂ) = span(𝓑^{⊠M}) ⊆ 𝒜`。`𝒜` は ℂ-線型結合について閉じる） | `Z_Y_generate_algebra` |
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMatrixSymbols
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSitePauliPrefixProductKroneckerForm
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimExpOfNegativeIRealAsCosMinusISin
@@ -409,7 +410,7 @@ theorem pauliDecompRhs_apply_00 (a b c d : ℂ) : pauliDecompRhs a b c d 0 0 = a
     _ = ((kappa0 a d * 1 + kappaX b c * 0) + kappaY b c * 0) + kappaZ a d * 1 := by
           rw [pauliX_apply_00, pauliY_apply_00, pauliZ_apply_00]        -- `def_pauli_matrices` の `σ^x, σ^y, σ^z` の `(1,1)` 成分
     _ = ((kappa0 a d * 1 + 0) + 0) + kappaZ a d * 1 := by
-          rw [mul_zero, mul_zero]                                       -- `complex_times_zero_is_zero` を 2 か所へ
+          rw [complex_times_zero_is_zero, complex_times_zero_is_zero]   -- `complex_times_zero_is_zero` を 2 か所へ
     _ = (kappa0 a d * 1 + 0) + kappaZ a d * 1 := by
           rw [add_zero (kappa0 a d * 1 + 0)]                            -- 加法の単位元（外側の `0_ℂ`。`z → κ_0 1_ℂ + 0_ℂ`）
     _ = kappa0 a d * 1 + kappaZ a d * 1 := by
@@ -445,7 +446,7 @@ theorem pauliDecompRhs_apply_01 (a b c d : ℂ) : pauliDecompRhs a b c d 0 1 = b
     _ = ((kappa0 a d * 0 + kappaX b c * 1) + kappaY b c * (-Complex.I)) + kappaZ a d * 0 := by
           rw [pauliX_apply_01, pauliY_apply_01, pauliZ_apply_01]        -- `def_pauli_matrices` の `σ^x, σ^y, σ^z` の `(1,2)` 成分
     _ = ((0 + kappaX b c * 1) + kappaY b c * (-Complex.I)) + 0 := by
-          rw [mul_zero, mul_zero]                                       -- `complex_times_zero_is_zero` を 2 か所へ
+          rw [complex_times_zero_is_zero, complex_times_zero_is_zero]   -- `complex_times_zero_is_zero` を 2 か所へ
     _ = (0 + kappaX b c * 1) + kappaY b c * (-Complex.I) := by
           rw [add_zero]                                                 -- 加法の単位元
     _ = kappaX b c * 1 + kappaY b c * (-Complex.I) := by
@@ -490,7 +491,7 @@ theorem pauliDecompRhs_apply_10 (a b c d : ℂ) : pauliDecompRhs a b c d 1 0 = c
     _ = ((kappa0 a d * 0 + kappaX b c * 1) + kappaY b c * Complex.I) + kappaZ a d * 0 := by
           rw [pauliX_apply_10, pauliY_apply_10, pauliZ_apply_10]        -- `def_pauli_matrices` の `σ^x, σ^y, σ^z` の `(2,1)` 成分
     _ = ((0 + kappaX b c * 1) + kappaY b c * Complex.I) + 0 := by
-          rw [mul_zero, mul_zero]                                       -- `complex_times_zero_is_zero` を 2 か所へ
+          rw [complex_times_zero_is_zero, complex_times_zero_is_zero]   -- `complex_times_zero_is_zero` を 2 か所へ
     _ = (0 + kappaX b c * 1) + kappaY b c * Complex.I := by
           rw [add_zero]                                                 -- 加法の単位元
     _ = kappaX b c * 1 + kappaY b c * Complex.I := by
@@ -537,7 +538,7 @@ theorem pauliDecompRhs_apply_11 (a b c d : ℂ) : pauliDecompRhs a b c d 1 1 = d
     _ = ((kappa0 a d * 1 + kappaX b c * 0) + kappaY b c * 0) + kappaZ a d * (-1) := by
           rw [pauliX_apply_11, pauliY_apply_11, pauliZ_apply_11]        -- `def_pauli_matrices` の `σ^x, σ^y, σ^z` の `(2,2)` 成分
     _ = ((kappa0 a d * 1 + 0) + 0) + kappaZ a d * (-1) := by
-          rw [mul_zero, mul_zero]                                       -- `complex_times_zero_is_zero` を 2 か所へ
+          rw [complex_times_zero_is_zero, complex_times_zero_is_zero]   -- `complex_times_zero_is_zero` を 2 か所へ
     _ = (kappa0 a d * 1 + 0) + kappaZ a d * (-1) := by
           rw [add_zero (kappa0 a d * 1 + 0)]                            -- 加法の単位元（外側の `0_ℂ`。`z → κ_0 1_ℂ + 0_ℂ`）
     _ = kappa0 a d * 1 + kappaZ a d * (-1) := by
