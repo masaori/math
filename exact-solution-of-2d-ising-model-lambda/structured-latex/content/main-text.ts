@@ -21348,7 +21348,7 @@ W_{\upsilon}(w)&:=[\tau(c_1),\upsilon(\tau(c_1)),\ldots,\tau(c_m),\upsilon(\tau(
                       paragraph(["が成り立つ。列挙との二つの一致は仮定であり、実際の二色のマッチングについては次の節で示す。空集合ではすべての列・積・符号は空の値一である。"]),
                     ],
                     proof: [
-                      paragraph([ref("claim_matching_pair_word_orientation_sign"), " を二つの向き付き列挙へ適用する。仮定した列の一致を代入すると"]),
+                      paragraph([ref("claim_matching_pair_permutation"), " により ", math(String.raw`\sigma`), " は置換である。", ref("claim_perfect_matching_sign_enumeration_independent"), " により各列挙で計算した符号は対応する完全マッチングの符号に等しい。", ref("claim_matching_pair_word_orientation_sign"), " を二つの向き付き列挙へ適用し、仮定した列の一致を代入すると"]),
                       displayMath(String.raw`\begin{aligned}
 \varepsilon(W_\tau(w))&=\alpha_{\mathcal D}\operatorname{sgn}(\mathcal D)&&\bigl(\because\ \blkref{claim_matching_pair_word_orientation_sign}\bigr)\\
 \varepsilon(W_\upsilon(w))&=\alpha_{\mathcal E}\operatorname{sgn}(\mathcal E)&&\bigl(\because\ \blkref{claim_matching_pair_word_orientation_sign}\bigr)
@@ -26117,7 +26117,7 @@ p\cdot p
 0&\le a+a'
 &&\bigl(\because\ 0\le a,\ 0\le a'\text{ と加法の単調性}\bigr),\\
 0&\le b+b'
-&&\bigl(\because\ 0\le b,\ 0\le b'\text{ と加法の単調性}\bigr).
+&&\bigl(\because\ 0\le b,\ 0\le b'\text{ と加法の単調性}\bigr)
 \end{aligned}`),
                               paragraph([
                                 "残る非零性を背理法で示す。",
