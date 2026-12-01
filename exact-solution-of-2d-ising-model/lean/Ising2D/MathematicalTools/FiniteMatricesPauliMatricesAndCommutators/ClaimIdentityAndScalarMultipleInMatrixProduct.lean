@@ -24,6 +24,7 @@
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 
 namespace Ising2D
 
@@ -48,7 +49,7 @@ theorem identity_matrix_mul_apply {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) (
         · refine Finset.sum_congr rfl fun j hj => ?_
           rw [kroneckerDelta_of_ne (Finset.ne_of_mem_erase hj).symm]                   -- `δ` の値
     _ = A i k + ∑ j ∈ Finset.univ.erase i, 0 * A j k := by rw [one_mul]               -- `1` は積の単位元
-    _ = A i k + ∑ j ∈ Finset.univ.erase i, (0 : ℂ) := by simp only [zero_mul]          -- `0·z = 0` を各項へ
+    _ = A i k + ∑ j ∈ Finset.univ.erase i, (0 : ℂ) := by simp only [complex_zero_times_is_zero]  -- `complex_zero_times_is_zero` を各項へ
     _ = A i k := by rw [Finset.sum_const_zero, add_zero]                               -- `0` は加法の単位元
 
 /-- **`identity_matrix_is_left_unit_of_mat_mult`**: `I_{Mat(m,ℂ)} A = A`。 -/

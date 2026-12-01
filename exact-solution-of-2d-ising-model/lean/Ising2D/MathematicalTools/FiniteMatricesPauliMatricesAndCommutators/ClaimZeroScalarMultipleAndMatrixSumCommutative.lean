@@ -11,7 +11,7 @@
 ## 人手証明との対応
 
 * `zero_scalar_multiple_is_zero_matrix` の成分の鎖の 3 行は `matrix_zero_smul_apply` の `calc` の 3 段と 1 対 1 である。
-  `complex_zero_times_is_zero`（`0_ℂ z = 0_ℂ`）は、本文の他の箇所の Lean と同じく `zero_mul` で出す。
+  `complex_zero_times_is_zero`（`0_ℂ z = 0_ℂ`）は具体版 `complex_zero_times_is_zero` で出す。
 * `matrix_sum_is_commutative` の成分の鎖の 3 行は `matrix_add_comm_apply` の `calc` の 3 段と 1 対 1 である。
   `ℂ` の加法の交換律（`complex_numbers_form_a_field`）は `add_comm`。
 * 成分の式との接点は `matrix_smul_apply`（`def_matrix_scalar_multiple`）・`matrix_zero_apply`（`def_zero_matrix`）・
@@ -20,6 +20,7 @@
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 
 namespace Ising2D
 
@@ -30,7 +31,7 @@ theorem matrix_zero_smul_apply {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) (i :
     ((0 : ℂ) • A) i k = (0 : Matrix (Fin m) (Fin n) ℂ) i k :=
   calc ((0 : ℂ) • A) i k
       = 0 * A i k := matrix_smul_apply _ _ _ _                                 -- `def_matrix_scalar_multiple`
-    _ = 0 := zero_mul _                                                        -- `complex_zero_times_is_zero`（`z → A_{ik}`）
+    _ = 0 := complex_zero_times_is_zero _                                      -- `complex_zero_times_is_zero`（`z → A_{ik}`）
     _ = (0 : Matrix (Fin m) (Fin n) ℂ) i k := (matrix_zero_apply i k).symm    -- `def_zero_matrix`
 
 /-- **`zero_scalar_multiple_is_zero_matrix`**: `0_ℂ A = O`。 -/

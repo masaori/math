@@ -54,6 +54,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 
 namespace Ising2D
 
@@ -742,8 +743,8 @@ theorem gamma1_sq_add_gamma2_mul_chain_second_half (c₁ s₁ c₂' s₂' u : �
         rw [show ((-1) + 1 : ℝ) = 0 by norm_num]
                           -- 52 行目: ℝ の四則 `(-1) + 1 = 0`
     _ = c₂' ^ 2 + (-1) * s₂' ^ 2 + 0 := by
-        rw [Complex.ofReal_zero, zero_mul (s₂' ^ 2 * u ^ 2)]
-                          -- 53 行目: `complex_zero_times_is_zero`（`0_ℂ` は略記 `(0)_ℂ`。具体版が無く `zero_mul`）
+        rw [Complex.ofReal_zero, complex_zero_times_is_zero (s₂' ^ 2 * u ^ 2)]
+                          -- 53 行目: `complex_zero_times_is_zero`（`0_ℂ` は略記 `(0)_ℂ`）
     _ = c₂' ^ 2 + (-1) * s₂' ^ 2 := by
         rw [add_zero]
                           -- 54 行目: `complex_numbers_form_a_field` の零元

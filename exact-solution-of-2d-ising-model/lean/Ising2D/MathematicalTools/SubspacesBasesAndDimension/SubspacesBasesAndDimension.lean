@@ -29,6 +29,7 @@ import Mathlib.Data.Complex.Basic
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWords
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 
 namespace Ising2D
 
@@ -172,7 +173,7 @@ theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
     · -- 場合 1
       refine ⟨Fin.snoc (α := fun _ => ℂ) (fun _ => 0) 1, ⟨Fin.last p', by simp⟩, fun j => ?_⟩
       rw [Fin.sum_univ_castSucc]                             -- `def_finite_sum_of_complex_numbers`（`m → p-1`）
-      simp only [Fin.snoc_castSucc, Fin.snoc_last, zero_mul,  -- `c_i` の置き方・`complex_zero_times_is_zero`
+      simp only [Fin.snoc_castSucc, Fin.snoc_last, complex_zero_times_is_zero,  -- `c_i` の置き方・`complex_zero_times_is_zero`
         Finset.sum_const_zero, zero_add, one_mul]             -- `finite_sum_of_complex_zeros`・`complex_zero_plus_is_original`・`complex_one_is_multiplicative_identity`
       exact hcase j                                           -- 場合 1 の仮定
     · -- 場合 2
@@ -305,7 +306,7 @@ theorem matUnit_linComb_apply {N : ℕ} (π : Fin N ≃ ι × κ) (b : Fin N →
         complex_times_zero_is_zero,                           -- `δ_{π_1(t)k} 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
         complex_times_zero_is_zero]                           -- `b_t 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
     · rw [if_neg h1,                                          -- `δ_{π_1(t)k} = 0_ℂ`（`def_kronecker_delta`）
-        zero_mul,                                             -- `0_ℂ δ_{π_2(t)l} = 0_ℂ`（`complex_zero_times_is_zero`）
+        complex_zero_times_is_zero,                           -- `0_ℂ δ_{π_2(t)l} = 0_ℂ`（`complex_zero_times_is_zero`）
         complex_times_zero_is_zero]                           -- `b_t 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
   · intro h; exact absurd (Finset.mem_univ _) h
 

@@ -32,6 +32,7 @@
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 
 namespace Ising2D
 
@@ -78,7 +79,7 @@ theorem neg_matrix_add_self_apply {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (k 
     _ = (⟨0, 0⟩ : ℂ) * A k l := by                                             -- ℝ の四則
         congr 1; exact Complex.ext (neg_add_cancel (1 : ℝ)) (add_zero (0 : ℝ))
     _ = 0 * A k l := rfl                                                       -- `inclusion_rr_to_cc`
-    _ = 0 := zero_mul _                                                        -- `complex_zero_times_is_zero`
+    _ = 0 := complex_zero_times_is_zero _                                      -- `complex_zero_times_is_zero`
     _ = (0 : Matrix (Fin n) (Fin n) ℂ) k l := (matrix_zero_apply _ _).symm    -- `def_zero_matrix`
 
 /-- 準備の「なので `(-A)+A = O`」。 -/

@@ -47,7 +47,7 @@ Lean でこれらを引くのは `ClaimTwoSidedInverseOfTwoByTwo.lean` の成分
 | 5 行目: `definition_of_cc` の和 | 5 段目（`rfl`） |
 | 6 行目: `ℝ` の四則 | 6 段目（`norm_num`） |
 | 7 行目: `inclusion_rr_to_cc` を右辺から左辺へ | 7 段目（`rfl`） |
-| 8 行目: `complex_zero_times_is_zero` | 8 段目（`zero_mul`） |
+| 8 行目: `complex_zero_times_is_zero` | 8 段目（具体版 `complex_zero_times_is_zero`） |
 
 - 人手 `multiply_by_minus_one`（`-z := (-1_ℂ)z`）は Lean では定義ではなく mathlib の `Neg ℂ` であり、
   両者の一致は `neg_one_mul` の 1 段で受ける（同じフォルダの `ClaimDoubleNegationAndReversedDifferenceInCC.lean` と同じ扱い）。
@@ -59,6 +59,7 @@ Lean でこれらを引くのは `ClaimTwoSidedInverseOfTwoByTwo.lean` の成分
 -/
 import Mathlib.Data.Complex.Basic
 import Mathlib.Tactic.NormNum
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 
 namespace Ising2D
 
@@ -89,6 +90,6 @@ theorem neg_add_self_complex (x : ℂ) : (-x) + x = 0 :=
     _ = (⟨-1 + 1, 0 + 0⟩ : ℂ) * x := rfl                          -- 5 行目: `definition_of_cc` の和
     _ = (⟨0, 0⟩ : ℂ) * x := by norm_num                           -- 6 行目: `ℝ` の四則
     _ = 0 * x := rfl                                              -- 7 行目: `inclusion_rr_to_cc` を右辺から左辺へ
-    _ = 0 := zero_mul _                                           -- 8 行目: `complex_zero_times_is_zero`
+    _ = 0 := complex_zero_times_is_zero _                         -- 8 行目: `complex_zero_times_is_zero`
 
 end Ising2D

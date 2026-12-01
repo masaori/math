@@ -43,6 +43,7 @@
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Complex.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 
 namespace Ising2D
 
@@ -147,7 +148,7 @@ theorem identity_matrix_mulVec_apply {n : ℕ} (v : Fin n → ℂ) (i : Fin n) :
         · refine Finset.sum_congr rfl fun j hj => ?_
           rw [kroneckerDelta_of_ne (Finset.ne_of_mem_erase hj).symm]           -- `def_kronecker_delta`
     _ = v i + ∑ j ∈ Finset.univ.erase i, 0 * v j := by rw [one_mul]           -- `1` は積の単位元
-    _ = v i + ∑ j ∈ Finset.univ.erase i, (0 : ℂ) := by simp only [zero_mul]    -- `0·z = 0` を各項へ
+    _ = v i + ∑ j ∈ Finset.univ.erase i, (0 : ℂ) := by simp only [complex_zero_times_is_zero]  -- `complex_zero_times_is_zero` を各項へ
     _ = v i := by rw [Finset.sum_const_zero, add_zero]                         -- `0` は加法の単位元
 
 /-- **`identity_matrix_is_left_unit_of_mat_mult`**（右の因子が数ベクトル）: `I v = v`。 -/

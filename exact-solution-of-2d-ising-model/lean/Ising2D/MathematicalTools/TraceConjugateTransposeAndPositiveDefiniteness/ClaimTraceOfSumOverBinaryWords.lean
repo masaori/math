@@ -15,8 +15,8 @@
 * `trace_of_scalar_multiple` の鎖（5 行）は `trace_of_scalar_multiple` の `calc` と 1 対 1 である。
 * `trace_basic_properties` (1) は `trace_linear`、`scalar_multiple_by_one` は `matrix_one_smul`、`matrix_plus_zero_matrix` は
   `matrix_add_zero_matrix`、`zero_scalar_multiple_is_zero_matrix` は `matrix_zero_smul` である。
-  `complex_numbers_form_a_field` の乗法・加法の単位元と `complex_zero_times_is_zero` は mathlib の `one_mul`・`add_zero`・`zero_mul` で受ける
-  （ℂ の体の公理の具体版は Lean に置いていない）。
+  `complex_numbers_form_a_field` の乗法・加法の単位元は mathlib の `one_mul`・`add_zero` で受ける
+  （ℂ の体の公理の具体版は Lean に置いていない）。`complex_zero_times_is_zero` は具体版 `complex_zero_times_is_zero` で受ける。
 * 添字が `Conf M` の `TensorPow M` は添字が `Fin n` の行列ではないので、同じ鎖を `TensorPow M` の系の補題で書いたものを
   `trace_add_tensorPow`・`trace_smul_tensorPow` に置く。そこでの `trace_basic_properties` (1) は `Mat(2^M, ℂ)` の場合の `tensorPow_trace_linear` である。`{0,1}^r` の上の和の系 `trace_binWordSum_tensorPow` は、
   必要十分版 `NecSuf.binWordSum_map`（`f := trace`）の特殊化として `ClaimTraceOfSumOverBinaryWordsFromNecSuf.lean` に置く。
@@ -38,6 +38,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsLinear
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 
 namespace Ising2D
 
@@ -86,7 +87,7 @@ theorem trace_of_scalar_multiple {n : ℕ} (α : ℂ) (A : Matrix (Fin n) (Fin n
                                                         -- `zero_scalar_multiple_is_zero_matrix`（`m, n → n`）を右辺から左辺へ
     _ = α * A.trace + 0 * A.trace := trace_linear α 0 A A
                                                         -- `trace_basic_properties` (1)（`β → 0_ℂ`、`B → A`）
-    _ = α * A.trace + 0 := by rw [zero_mul]             -- `complex_zero_times_is_zero`（`z → tr(A)`）
+    _ = α * A.trace + 0 := by rw [complex_zero_times_is_zero]  -- `complex_zero_times_is_zero`（`z → tr(A)`）
     _ = α * A.trace := add_zero _                       -- `0_ℂ` は加法の単位元（`complex_numbers_form_a_field`）
 
 /-- `trace_of_sum_over_binary_words` の準備の鎖の `TensorPow M` での系（同じ 3 行）。 -/
@@ -107,7 +108,7 @@ theorem trace_smul_tensorPow {M : ℕ} (α : ℂ) (A : TensorPow M) : (α • A)
                                                         -- `zero_scalar_multiple_is_zero_matrix` を右辺から左辺へ
     _ = α * A.trace + 0 * A.trace := tensorPow_trace_linear α 0 A A
                                                         -- `trace_basic_properties` (1)（`β → 0_ℂ`、`B → A`）
-    _ = α * A.trace + 0 := by rw [zero_mul]             -- `complex_zero_times_is_zero`（`z → tr(A)`）
+    _ = α * A.trace + 0 := by rw [complex_zero_times_is_zero]  -- `complex_zero_times_is_zero`（`z → tr(A)`）
     _ = α * A.trace := add_zero _                       -- `0_ℂ` は加法の単位元
 
 end Ising2D

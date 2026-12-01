@@ -58,6 +58,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfPositiveRealsIsPositive
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 
 namespace Ising2D
 
@@ -198,16 +199,14 @@ theorem physicalV1halfC_mul_V2_apply_mul_apply_of_ne (K1 K2 : ℝ) (μ μ' : Spi
     _ = 0 := complex_times_zero_is_zero _                     -- `complex_times_zero_is_zero`
 
 /-- **人手 Step 3 の補助の鎖の 2 本目**（`s ≠ k`、`k := ν(ι(μ))`、`l := ν(ι(μ'))`）:
-`B_{ks}(V_2)_{sl} = 0_ℂ`（`B := V_1^{1/2}`）。
-
-`complex_zero_times_is_zero` は具体版が無く `zero_mul`（既存の慣行どおり）。 -/
+`B_{ks}(V_2)_{sl} = 0_ℂ`（`B := V_1^{1/2}`）。 -/
 theorem physicalV1halfC_apply_mul_V2_apply_of_ne (K1 K2 : ℝ) (μ μ' : SpinConf M)
     {s : Conf M} (hsk : s ≠ configBasisIso M μ) :
     physicalV1halfC M K1 (configBasisIso M μ) s * V2 M K2 s (configBasisIso M μ') = 0 :=
   calc physicalV1halfC M K1 (configBasisIso M μ) s * V2 M K2 s (configBasisIso M μ')
       = 0 * V2 M K2 s (configBasisIso M μ') := by
         rw [physicalV1halfC_apply_of_ne K1 (Ne.symm hsk)]     -- Step 1 の `B_{ks} = 0_ℂ`
-    _ = 0 := zero_mul _                                       -- `complex_zero_times_is_zero`
+    _ = 0 := complex_zero_times_is_zero _                     -- `complex_zero_times_is_zero`
 
 /-! ## Step 3: `W` の成分の主の鎖と `w > 0` -/
 

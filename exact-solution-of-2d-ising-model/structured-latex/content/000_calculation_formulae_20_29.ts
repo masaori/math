@@ -3644,6 +3644,7 @@ a
     origin: { path: "structured-latex/content/000_calculation_formulae_20_29.ts", ordinal: 25 },
     title: { text: "複素数に 0 を左から掛けると 0 になる" },
     labels: ["complex_zero_times_is_zero"],
+    lean: ["Ising2D.complex_zero_times_is_zero"],
     statement: [
       paragraph([
         math(String.raw`z \in \mathbb{C}`),

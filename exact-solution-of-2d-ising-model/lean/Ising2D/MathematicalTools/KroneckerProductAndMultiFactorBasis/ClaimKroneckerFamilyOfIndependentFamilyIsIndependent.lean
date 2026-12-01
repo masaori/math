@@ -42,6 +42,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKronec
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteDoubleSumOfMatricesInterchange
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 
 namespace Ising2D
 
@@ -319,7 +320,7 @@ theorem suffixLetterIndicator_eq (p τ : Fin M → Fin 4) :
           = (if p ⟨s, hs⟩ = τ ⟨s, hs⟩ then (1 : ℂ) else 0) * suffixLetterIndicator p τ (s + 1) :=
             suffixLetterIndicator_of_lt p τ s hs                       -- `χ^{(s-1)}_q` の定義
         _ = 0 * suffixLetterIndicator p τ (s + 1) := by rw [if_neg ha]   -- `def_kronecker_delta` と `π(q)_s ≠ a`
-        _ = 0 := zero_mul _                                            -- `complex_zero_times_is_zero`
+        _ = 0 := complex_zero_times_is_zero _                          -- `complex_zero_times_is_zero`
 
 /-- **`<kronecker_family_of_independent_family_is_independent>` の形式化**: `b_1, …, b_4` が線型独立ならば、
 `Σ_p d_p (b_{p_1} ⊠ ⋯ ⊠ b_{p_M}) = O` となる係数はすべて `0`。

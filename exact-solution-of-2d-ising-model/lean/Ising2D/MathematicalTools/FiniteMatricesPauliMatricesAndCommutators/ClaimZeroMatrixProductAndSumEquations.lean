@@ -13,8 +13,8 @@
 ## 人手証明との対応
 
 * `zero_matrix_is_left_zero_of_mat_mult` の成分の鎖の 5 行は、`zero_matrix_mul_apply` の `calc` の 5 段と 1 対 1 である。
-  `0_ℂ z = 0_ℂ`（`complex_zero_times_is_zero`）は `zero_mul`、`Σ_{j=1}^{n} 0_ℂ = 0_ℂ`（`finite_sum_of_complex_zeros`）は
-  `Finset.sum_const_zero` で出す（どちらも人手の主張に Lean の具体版が無い。`identity_matrix_mul_apply` と同じ扱い）。
+  `0_ℂ z = 0_ℂ`（`complex_zero_times_is_zero`）は具体版 `complex_zero_times_is_zero`、`Σ_{j=1}^{n} 0_ℂ = 0_ℂ`（`finite_sum_of_complex_zeros`）は
+  `Finset.sum_const_zero` で出す（後者は人手の主張に Lean の具体版が無い。`identity_matrix_mul_apply` と同じ扱い）。
 * `matrix_sum_with_itself_zero_implies_zero` の準備の `2_ℂ = ι(2)` は `complexTwo`、成分の鎖の 4 行目が引く `one_plus_one_is_two_in_cc`
   は、具体版 `complex_one_add_one` を `complexTwo` の書き方へ読む `one_add_one_eq_complexTwo`、
   `2_ℂ ≠ 0_ℂ` の鎖は `complexTwo_ne_zero`、逆元 `2_ℂ^{-1}` の取り方（`complex_numbers_form_a_field` の逆元の存在）は `inv_mul_cancel₀` である。
@@ -31,6 +31,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimOnePlusOneIsTwoInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 
 namespace Ising2D
 
@@ -42,7 +43,7 @@ theorem zero_matrix_mul_apply {m n p : ℕ} (B : Matrix (Fin n) (Fin p) ℂ) (i 
   calc ((0 : Matrix (Fin m) (Fin n) ℂ) * B) i k
       = ∑ j, (0 : Matrix (Fin m) (Fin n) ℂ) i j * B j k := matrix_mul_apply_sum _ _ _ _  -- `mat_mult`
     _ = ∑ j, (0 : ℂ) * B j k := by simp only [matrix_zero_apply]                      -- `def_zero_matrix` を各項へ
-    _ = ∑ _j : Fin n, (0 : ℂ) := by simp only [zero_mul]                               -- `complex_zero_times_is_zero` を各項へ
+    _ = ∑ _j : Fin n, (0 : ℂ) := by simp only [complex_zero_times_is_zero]             -- `complex_zero_times_is_zero` を各項へ
     _ = 0 := Finset.sum_const_zero                                                      -- `finite_sum_of_complex_zeros`
     _ = (0 : Matrix (Fin m) (Fin p) ℂ) i k := (matrix_zero_apply _ _).symm             -- `def_zero_matrix`
 
