@@ -111,7 +111,6 @@ DEP	concrete	Ising2D.actsBy_TConj_V2H2Form
 DEP	concrete	Ising2D.adPow_eq_adCLM
 DEP	concrete	Ising2D.checkFermiOf_Qproj_eq
 DEP	concrete	Ising2D.checkPsi_car
-DEP	concrete	Ising2D.checkVprime_mul_Qproj
 DEP	concrete	Ising2D.checkX_eq_carHam
 DEP	concrete	Ising2D.colVec_eq_Qproj_mul_of_zero
 DEP	concrete	Ising2D.commute_xString_of_commute_sigmaX

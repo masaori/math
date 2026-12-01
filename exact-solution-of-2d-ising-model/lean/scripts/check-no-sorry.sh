@@ -3305,12 +3305,8 @@ targets=(
   Ising2D.checkFermiSetupOf_Xop
   Ising2D.checkFermiSetupOf_Vprime
   Ising2D.star_ofReal_self
-  Ising2D.VPlus_eq_smul_checkVprime_const
   Ising2D.checkGam
   Ising2D.checkGam_pos
-  Ising2D.checkGval
-  Ising2D.checkX_mul_Qproj
-  Ising2D.checkVprime_mul_Qproj
   Ising2D.vPlusDataOf
   Ising2D.vPlusDataOf_V
   Ising2D.vPlusDataOf_C

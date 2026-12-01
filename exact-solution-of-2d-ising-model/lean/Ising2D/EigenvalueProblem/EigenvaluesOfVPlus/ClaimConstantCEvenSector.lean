@@ -15,7 +15,7 @@
 | Step 2 の鎖 8 行（`τ' = τ`） | `tauPlusPrime_eq_tauPlus` |
 | Step 3 の `V^{(+)}W = I`・`WV^{(+)} = I` の鎖 7 行ずつ、逆元の一意性、二つのトレースの鎖 3 行ずつ | `VPlus_mul_W`・`W_mul_VPlus`・`VPlusInv_eq_W`・`trace_VPlus_eq_c_mul`・`trace_VPlusInv_eq_cinv_mul` |
 | Step 4・Step 5 の ℂ の鎖（`w`・`c^2w`・`c^2`・`c = ρ_ℂ`・`(ρρ, 0)`）と `ρ = a`、最後の第一の鎖の 2 行（`c = ρ_ℂ = a_ℂ`） | `constant_c_steps_four_five` |
-| 最後の第一の鎖の 3・4 行（`a` の定義、`s_2 = sinh 2K_2`）と第二の鎖（`V^{(+)} = cV̌'` への代入） | 主張の型の `s2`（`constant_c_value_even_sector`）と `VPlus_eq_smul_checkVprime_const`（`ClaimVPlusDataFromEigenvaluesOfVPlus.lean`。`s2 → sinh 2K_2` と `V^{(+)} = cV̌'` の書き換え） |
+| 最後の第一の鎖の 3・4 行（`a` の定義、`s_2 = sinh 2K_2`）と第二の鎖（`V^{(+)} = cV̌'` への代入） | 主張の型の `s2`（`constant_c_value_even_sector`）と使う側の `V^{(+)} = cV̌'` の書き換え（`TheoremEigenvaluesVPlus.lean` の `VPlus_mul_Qproj` の 1 段目など。`s2 → sinh 2K_2` は使う側が `s2` に `sinh 2K_2` を渡す） |
 | 主張 | `constant_c_value_even_sector` |
 
 必要十分版は `Ising2D/NecSuf/ConstantC.lean` の `NecSuf.const_eq_of_trace_chains`（Step 4・Step 5 の手順のまま、`ℂ` を零を持つ群、
@@ -397,7 +397,7 @@ theorem c_ne_zero_of_VPlus_eq_smul (F : CheckFermiSetup M) (g : CheckIdx M → �
 
 人手の準備の `t`・`r` を取り出し、Step 1〜3 の 5 つの等式を作って Step 4・Step 5 の `constant_c_steps_four_five` に渡す。
 人手の最後の第一の鎖の 3・4 行（`a` の定義、`s_2 = sinh 2K_2`）と第二の鎖（`V^{(+)} = cV̌'` への代入）は、Lean では主張の型の `s2` と、
-使う側の `VPlus_eq_smul_checkVprime_const`（`ClaimVPlusDataFromEigenvaluesOfVPlus.lean`）の書き換えが受け持つ。 -/
+使う側（`TheoremEigenvaluesVPlus.lean` の `VPlus_mul_Qproj` の 1 段目など）の書き換えが受け持つ。 -/
 theorem constant_c_value_even_sector (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2) (hcne : c ≠ 0)

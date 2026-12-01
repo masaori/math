@@ -197,45 +197,9 @@ theorem vPlusDataOf_eta_univ_eq_one (P : IsingParam) (hM2 : 2 ≤ M) :
   -- 人手 3 行目: `trace_of_epsilon_V_plus_via_check_eigenvalues` (3) の `⟸`
   exact D.eta_univ_eq_one_iff_trace_pos.mpr h2
 
-/-! ## 二つの `Q̌_ε` をつなぐ（運ぶ段）と、固有空間の言い換え
+/-! ## 固有空間の言い換え
 
-人手の `Q̌_ε` の Lean は二つある。`max_eigenvalue_of_V_plus_simple`・`check_joint_eigenspace_decomposition` と 1 対 1 の鎖は
-`CheckFermiSetup`（添字 `𝓜̌ = CheckIdx M`）の上の `CheckFermiSetup.Qproj`、この章の鎖は `CheckFermi`（添字 `Fin M`）の上の
-`CheckFermi.Qproj` である。具体的な `ψ̌` から作った二つ（`checkFermiSetupOf`・`checkFermiOf`）では、
-どちらも人手の定義 `Q̌_ε = ∏_{ν∈𝓜̌} R_ν^{(ε(ν))}`（`def_check_Q_epsilon`）の同じ行列であることを `checkFermiOf_Qproj_eq` で示す
-（添字 `j : Fin M` を写像の像 `finIndexToZZ M j ∈ 𝓜̌`（`finCheckIdxEquiv M j`。`def_index_set_from_one_to_n`）へ送る付け替えで、人手の証明の行ではない）。 -/
-
-/-- 運ぶ段: 具体的な `ψ̌` について、`CheckFermi` の `Q̌_T` と `CheckFermiSetup` の `Q̌_{e(T)}`（`e = finCheckIdxEquiv`）は
-同じ行列。どちらも人手の左から掛ける積 `∏_{ν=1}^{M_col}`（`NecSuf.finProdLeft`、人手の `M_col` が Lean の `r + 1`）に等しく、
-因子の `ň_ν` は両側で `ψ̌_ν^†ψ̌_{M_col+1−ν}` の同じ行列、`ν ∈ T ⟺ e(ν) ∈ e(T)` である。 -/
-theorem checkFermiOf_Qproj_eq (P : IsingParam) {r : ℕ} (T : Finset (Fin (r + 1))) :
-    (checkFermiOf P (Nat.succ_ne_zero r)).Qproj T
-      = (checkFermiSetupOf P (Nat.succ_ne_zero r)).Qproj (T.map (finCheckIdxEquiv (r + 1)).toEmbedding) := by
-  set F := checkFermiOf P (Nat.succ_ne_zero r)
-  set Fs := checkFermiSetupOf P (Nat.succ_ne_zero r)
-  set e := finCheckIdxEquiv (r + 1)
-  have h := NecSuf.finProdLeft_eq_noncommProd_image (NecSuf.projFactor F.nOp T)
-    (fun i j => NecSuf.commute_projFactor F.commute_nOp_nOp T T i j) r id Function.injective_id
-  rw [Finset.image_id] at h
-  have hfac : ∀ j : Fin (r + 1),
-      NecSuf.projFactor F.nOp T j
-        = NecSuf.projFactor Fs.nOp (T.map e.toEmbedding) (CheckFermiSetup.checkIdxOfFin j) := by
-    intro j
-    have hj : CheckFermiSetup.checkIdxOfFin j = e j := rfl   -- どちらも `⟨finIndexToZZ (r + 1) j, _⟩`
-    have hn : Fs.nOp (e j) = F.nOp j := rfl
-    rw [hj]
-    by_cases hT : j ∈ T
-    · rw [NecSuf.projFactor_of_mem hT, NecSuf.projFactor_of_mem (Finset.mem_map_equiv.2 (by simpa using hT)), hn]
-    · rw [NecSuf.projFactor_of_notMem hT,
-        NecSuf.projFactor_of_notMem (fun h' => hT (by simpa using Finset.mem_map_equiv.1 h')), hn]
-  calc F.Qproj T
-      = (Finset.univ : Finset (Fin (r + 1))).noncommProd (NecSuf.projFactor F.nOp T)
-          (fun i _ j _ _ => NecSuf.commute_projFactor F.commute_nOp_nOp T T i j) := rfl
-    _ = NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T j) := h.symm
-    _ = NecSuf.finProdLeft r
-          (fun j => NecSuf.projFactor Fs.nOp (T.map e.toEmbedding) (CheckFermiSetup.checkIdxOfFin j)) :=
-        congrArg (NecSuf.finProdLeft r) (funext hfac)
-    _ = Fs.Qproj (T.map e.toEmbedding) := (CheckFermiSetup.Qproj_eq_finProdLeft Fs _).symm
+二つの `Q̌_ε` の付け替え `checkFermiOf_Qproj_eq` は `EigenvalueProblem/EigenvaluesOfVPlus/ClaimVPlusDataFromEigenvaluesOfVPlus.lean` にある。 -/
 
 /-- 運ぶ段の `ε = (1,…,1)` の場合: `e((1,…,1)) = (1,…,1)`。 -/
 theorem checkFermiOf_Qproj_univ_eq (P : IsingParam) {r : ℕ} :
@@ -255,7 +219,7 @@ theorem checkFermiOf_Qproj_univ_mul_self (P : IsingParam) {r : ℕ} :
 /-- **人手 `max_eigenvalue_of_V_plus_simple` (3)** を具体的な `V^{(+)}` について集合の等号で述べたもの:
 `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)}`（`CheckFermiSetup` の `Q̌`。`Λ̌_max` は `checkBigLambda … univ`）。
 一般の `CheckFermiSetup` についての `eigenspace_VPlus_max_eq_range_Qproj_univ` を具体的な `ψ̌` へ特殊化する。
-`V^{(+)} = c V̌'` は `VPlus_eq_smul_checkVprime_const` と `checkFermiSetupOf_Vprime`、`γ(θ~_μ) > 0` は `gammaFn_thetaTilde_pos`。 -/
+`V^{(+)} = c V̌'` は `VPlus_eq_smul_checkVprime_of_dual`・`checkFermiSetupOf_Vprime` と `constant_c_value_even_sector`、`γ(θ~_μ) > 0` は `gammaFn_thetaTilde_pos`。 -/
 theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf (P : IsingParam) {r : ℕ} :
     {x : Conf (r + 1) → ℂ |
         (VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)) *ᵥ x
@@ -268,8 +232,12 @@ theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf (P : IsingPar
   have hVeq : VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
       = ((((2 * Real.sinh (2 * P.K2)) ^ (((r + 1 : ℕ) : ℝ) / 2) : ℝ) : ℂ))
           • Fs.Vprime (fun i => gammaTilde P (r + 1) i.1) := by
-    rw [VPlus_eq_smul_checkVprime_const P (Nat.succ_ne_zero r) P.c2_mul_s2star_eq_c2star,
-      checkFermiSetupOf_Vprime]
+    obtain ⟨c, hcne, hc0⟩ := VPlus_eq_smul_checkVprime_of_dual P (Nat.succ_ne_zero r) P.c2_mul_s2star_eq_c2star
+    have hVeq0 : VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
+        = c • Fs.Vprime (fun i => gammaTilde P (r + 1) i.1) := by
+      rw [hc0, checkFermiSetupOf_Vprime]
+    rw [hVeq0, constant_c_value_even_sector Fs _ (star_ofReal_self P.K1) (star_ofReal_self P.K2star)
+      (sinh_two_K2_pos P) hcne hVeq0]
   have hgpos : ∀ i : CheckIdx (r + 1), 0 < gammaTilde P (r + 1) i.1 :=
     fun i => gammaFn_thetaTilde_pos P (Nat.succ_ne_zero r) (CheckIdx.prop' i)
   exact eigenspace_VPlus_max_eq_range_Qproj_univ Fs _ hgpos (star_ofReal_self P.K1)

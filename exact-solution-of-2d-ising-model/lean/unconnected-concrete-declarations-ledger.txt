@@ -179,7 +179,6 @@ Ising2D.VPlusUnits_val
 Ising2D.VPlus_eq_smul_checkVprime
 Ising2D.VPlus_mulVec_of_mem_range
 Ising2D.VPlus_mulVec_of_mem_range_Qproj_univ
-Ising2D.VPlus_mul_Qproj
 Ising2D.V_plus_eigenvalues_with_c_value_and_strict_maximum
 Ising2D.V_plus_eq_c_exp_sum_gamma_check_number_operator
 Ising2D.V_plus_exponential_form
@@ -217,13 +216,11 @@ Ising2D.binaryWord_snoc_ne_of_ne_init
 Ising2D.binaryWord_snoc_ne_of_ne_last
 Ising2D.boundaryG_eq_diagonal
 Ising2D.c0_le_one
-Ising2D.c_ne_zero_of_VPlus_eq_smul
 Ising2D.card_conf
 Ising2D.card_eps_index
 Ising2D.card_le_of_finset
 Ising2D.centralizer_is_scalar_abstract
 Ising2D.charPoly_factor_thetaTilde
-Ising2D.checkBigLambda
 Ising2D.checkBigLambda_empty_le_checkBigLambda
 Ising2D.checkBigLambda_le_checkBigLambda_univ
 Ising2D.checkBigLambda_lt_checkBigLambda_univ
@@ -239,7 +236,6 @@ Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigenvalue
 Ising2D.checkBigLambda_univ_eq_LambdaM
 Ising2D.checkC_eq_inv
 Ising2D.checkC_ne_zero
-Ising2D.checkFermiOf_Qproj_eq
 Ising2D.checkFermiOf_Qproj_univ_eq
 Ising2D.checkFermiOf_Qproj_univ_mul_self
 Ising2D.checkFermiOf_ann
@@ -397,7 +393,6 @@ Ising2D.gammaFn_periodic
 Ising2D.gammaTilde_nonneg
 Ising2D.gval_empty_eq_neg_half_sum
 Ising2D.gval_empty_le_gval
-Ising2D.gval_eq_sum_fin_real
 Ising2D.gval_le_gval_univ
 Ising2D.gval_lt_gval_univ
 Ising2D.gval_univ_eq_half_sum
