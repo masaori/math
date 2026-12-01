@@ -21557,12 +21557,12 @@ B_{C^{\mathrm c}}(\mathcal L_\upsilon(w_2))
                       paragraph(["である。空集合ではすべての積と符号は一である。"]),
                     ],
                     proof: [
-                      paragraph([ref("claim_matching_pair_first_word_complete"), " より ", math(String.raw`W_\tau(w)`), " は ", math(String.raw`\mathcal J`), " の完全列挙である。", ref("claim_matching_pair_first_enumeration"), " と ", ref("claim_matching_pair_second_enumeration"), " より、実際の昇順対列挙はそれぞれ ", math(String.raw`\mathcal D_\tau,\mathcal D_\upsilon`), " の全対を一度ずつ含み、向き付き列との一致は"]),
+                      paragraph([ref("claim_matching_pair_first_word_complete"), " より ", math(String.raw`W_\tau(w)`), " は ", math(String.raw`\mathcal J`), " の完全列挙である。第二の列を ", math(String.raw`W_\upsilon(w):=[\tau(c),\upsilon(\tau(c))\mid c\text{ は }w\text{ の項}]`), " と置く。", ref("claim_matching_pair_first_enumeration"), " と ", ref("claim_matching_pair_second_enumeration"), " より、実際の昇順対列挙はそれぞれ ", math(String.raw`\mathcal D_\tau,\mathcal D_\upsilon`), " の全対を一度ずつ含み、向き付き列との一致は"]),
                       displayMath(String.raw`\begin{aligned}
 W_\tau(w)&=B_C(\mathcal L_\tau(w))&&\bigl(\because\ \blkref{claim_matching_pair_first_enumeration}\bigr)\\
 W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\because\ \blkref{claim_matching_pair_second_enumeration}\bigr)
 \end{aligned}`),
-                      paragraph(["ここで第二の列の ", math(String.raw`W_\upsilon(w)`), " は ", ref("claim_matching_pair_word_map"), " と同じ ", math(String.raw`[\tau(c),\upsilon(\tau(c))\mid c\text{ は }w\text{ の項}]`), " を指す。したがって ", ref("claim_matching_pair_sign_composition"), " へ、第一・第二の実際のマッチングと列挙、", math(String.raw`S=C,T=\mathcal J\setminus C`), "、上の二等式および完全列挙を代入して"]),
+                      paragraph([ref("claim_matching_pair_permutation"), " により ", math(String.raw`\sigma_{\tau,\upsilon}`), " は置換である。", ref("claim_matching_pair_sign_composition"), " へ、第一・第二の実際のマッチングと列挙、", math(String.raw`S=C,T=\mathcal J\setminus C`), "、上の二等式および完全列挙を代入して"]),
                       displayMath(String.raw`\begin{aligned}
 \operatorname{sgn}(\sigma)
 &=\alpha_{\mathcal D_\tau}\alpha_{\mathcal D_\upsilon}\operatorname{sgn}(\mathcal D_\tau)\operatorname{sgn}(\mathcal D_\upsilon)
@@ -25198,7 +25198,7 @@ a\cdot a
 &<2\cdot(b\cdot b)
 &&\bigl(\because\ \text{この場合の仮定}\bigr)\\
 &=2\cdot b\cdot b
-&&\bigl(\because\ \text{積の結合則}\bigr).
+&&\bigl(\because\ \text{積の結合則}\bigr)
 \end{aligned}`),
                               paragraph([
                                 math(String.raw`a<0`),
