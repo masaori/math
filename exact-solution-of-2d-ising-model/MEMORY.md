@@ -1,3 +1,5 @@
+2026-11-30: 複素行列版イジングの Lean の一対一の行「基本の演算律の具体版」の十二単位目。本文 `complex_times_zero_is_zero` を引く章「A_θ への帰着」の 2 ブロック（`antiperiodic_exp_sum`・`exponential_series_of_even_odd_power_terms`）の具体版の `mul_zero` を具体版 `complex_times_zero_is_zero` に替えた。`half_integer_phase_antiperiodicity` は具体版が本文と別の経路（2M 乗根の周期）なので後。一対一の台帳 1,409→1,407。次は残り 14 ブロックを章「対角化と指数関数の形」から章ごとに。
+
 2026-11-30: 複素行列版イジングの Lean の一対一の行「基本の演算律の具体版」の十一単位目。本文 `complex_times_zero_is_zero` を引く部「分配関数」の 2 ブロックと部「数学的道具立て」に残っていた 2 ブロックの具体版の `mul_zero` を具体版 `complex_times_zero_is_zero` に替えた。`sigma_z_diagonal_action`（Lean が本文の段を持たない）と `V1_in_Z_Y_epsilon`・`V2_in_Z_Y`（段が共有の Pauli 積の補題にあり、先に本文 `pauli_y_times_pauli_x` 等に欄 `lean` が要る）は後。一対一の台帳 1,413→1,409。次は残り 20 ブロックのうち後に回した 3 つを除く 17 ブロックを、部「固有値問題」から章ごとに。
 
 2026-11-30: 複素行列版イジングの Lean の一対一の行「基本の演算律の具体版」の十単位目。本文 `complex_times_zero_is_zero` を引く部「数学的道具立て」の残り 5 ブロック（二次の余因子の 2 つ、斉次一次方程式の非自明解、行列単位の基底、基底を列に並べた行列の逆行列）の具体版の `mul_zero` を具体版 `complex_times_zero_is_zero` に替えた。一対一の台帳 1,420→1,415。次は残り 24 ブロックを章ごとに（部「分配関数」から）。

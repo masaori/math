@@ -37,8 +37,10 @@
 - `real_inclusion_preserves_product` は `real_inclusion_mul`。
 - 中間目標「差」で 2 箇所へ同時に当てる `real_inclusion_preserves_difference` は具体版 `real_inclusion_sub`
   （`MathematicalTools/KroneckerProductAndMultiFactorBasis/ClaimRealInclusionPreservesDifference.lean`）。
-- `def_complex_difference`・`multiply_by_minus_one`・`complex_times_zero_is_zero` と `complex_numbers_form_a_field` の
-  積の結合律・可換律は Lean の具体版が無いので、既存の慣行どおり mathlib の `sub_eq_add_neg`・`neg_one_mul`・`mul_zero`・
+- `complex_times_zero_is_zero` は具体版 `complex_times_zero_is_zero`
+  （`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexTimesZeroIsZero.lean`）。
+- `def_complex_difference`・`multiply_by_minus_one` と `complex_numbers_form_a_field` の
+  積の結合律・可換律は Lean の具体版が無いので、既存の慣行どおり mathlib の `sub_eq_add_neg`・`neg_one_mul`・
   `mul_assoc`・`mul_comm` である。
 - `scalar_multiple_is_associative` は具体版 `scalar_multiple_is_associative`
   （`MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimScalarMultipleIsAssociative.lean`）。
@@ -75,6 +77,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Data.Matrix.Basic
@@ -167,7 +170,7 @@ theorem evenOddTerm_of_even (A B : Matrix (Fin d) (Fin d) ℂ) (x : ℝ) (c : �
     _ = ((evenOddCoeffA x n : ℝ) : ℂ) • A + (0 : ℂ) • B := by
         rw [matrix_zero_smul]                                 -- 人手 7: `zero_scalar_multiple_is_zero_matrix`
     _ = ((evenOddCoeffA x n : ℝ) : ℂ) • A + (c * 0) • B := by
-        rw [mul_zero]                                         -- 人手 8: `complex_times_zero_is_zero`
+        rw [complex_times_zero_is_zero]                       -- 人手 8: `complex_times_zero_is_zero`
     _ = ((evenOddCoeffA x n : ℝ) : ℂ) • A + (c * ((0 : ℝ) : ℂ)) • B := by
         rw [Complex.ofReal_zero]                              -- 人手 9: `inclusion_rr_to_cc` の略記 `0_ℂ = ι_{ℝ→ℂ}(0)`
     _ = ((evenOddCoeffA x n : ℝ) : ℂ) • A + (c * ((evenOddCoeffB x n : ℝ) : ℂ)) • B := by
