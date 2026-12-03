@@ -4,9 +4,9 @@ import Ising2DLambda.KacWard.LowTemperaturePartitionBounds
 import Ising2DLambda.NecSuf.RealEscape.PeriodicDensityOnsagerOfModeLimits
 
 /-!
-具体版 `periodicFreeEnergyDensity_eq_dispersionIntegral_of_modeLimits`・
-`periodicFreeEnergyDensity_onsagerForm_of_modeLimits`（周期境界の密度と Onsager 表示の合成の段。
-四つのモード和の極限だけを仮定に残す）を、必要十分版から得る導出版。
+具体版 `periodicFreeEnergyDensity_eq_dispersionIntegral_of_modeLimits`（周期境界の密度の合成の段）と、
+`periodicFreeEnergyDensity_onsagerForm`（`ShiftedModeRiemannSums.lean`）の Onsager 表示を
+四つのモード和の極限だけを仮定に残した形で、必要十分版から得る導出版。
 
 `G = Λ`、`H = Λ_ℚ`、`ι = 𝒮`、`lg = log`、`rat = rat_Λ`、`rlog = log_ℝ ∘ ι_{ℚ→ℝ}`、
 `emb_L(λ) = L^{-2}·ι(λ)`、`ρ = ρ_ℝ`、`e_L = L^{-2}`、`F(l) = sup ρ_ℝ(A(l))`、`Z_L = Z_L(q)`、

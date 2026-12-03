@@ -111672,7 +111672,6 @@ f^{\mathrm{per}}(q)
                 lean: [
                   "Ising2DLambda.RealEscape.periodicFreeEnergyDensity_onsagerForm",
                   "Ising2DLambda.RealEscape.periodicFreeEnergyDensity_onsagerForm_withoutRealClosedData",
-                  "Ising2DLambda.RealEscape.periodicFreeEnergyDensity_onsagerForm_of_modeLimits",
                   "Ising2DLambda.NecSuf.RealEscape.onsagerForm_of_signedBounds_modeLimits_necSuf",
                   "Ising2DLambda.RealEscape.periodicFreeEnergyDensity_onsagerForm_from_necSuf",
                 ],

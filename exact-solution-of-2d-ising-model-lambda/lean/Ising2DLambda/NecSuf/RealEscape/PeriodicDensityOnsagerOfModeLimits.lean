@@ -9,7 +9,7 @@ import Ising2DLambda.NecSuf.RealEscape.OnsagerHyperbolicIntegralRewrite
 対数の鎖を符号の二場合の評価から与え、成分ごとの極限 `hmode` だけを外から受ける段の必要十分版。
 
 具体版 `Ising2DLambda.RealEscape.periodicFreeEnergyDensity_eq_dispersionIntegral_of_modeLimits`・
-`periodicFreeEnergyDensity_onsagerForm_of_modeLimits` と同じ手順で示す:
+`periodicFreeEnergyDensity_onsagerForm` と同じ手順で示す:
 1. 各 `L ≥ 1` で、符号の二場合の評価から対数の鎖を得る（`partition_log_order_bounds_necSuf`）、
 2. 成分の極限から最大値の極限 `e_L · rlog(max_i |f_{L,i}|) → I` を得る（`tendsto_of_componentLimits_necSuf`）、
 3. 鎖と最大値の極限から `F x = I` を得る（`sup_eq_of_logOrderChain_necSuf`）、

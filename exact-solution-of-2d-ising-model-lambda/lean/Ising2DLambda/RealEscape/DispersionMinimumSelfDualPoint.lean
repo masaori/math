@@ -73,7 +73,6 @@ theorem cutRealization_two (data : RealClosedSubfieldData) :
 
 section
 variable (data : RealClosedSubfieldData)
-local notation "ρ" => realAlgebraicCutRealization data
 
 /-- `(2 : R)` の `Qbar` での値は `2`。 -/
 theorem realClosed_two_val : ((2 : data.carrier) : Qbar) = 2 := by
@@ -82,33 +81,33 @@ theorem realClosed_two_val : ((2 : data.carrier) : Qbar) = 2 := by
 
 /-- 第三の事実: `ρ(1 − 2ξ − ξξ) = 1 − 2r − r²`（本文の七行。`r := ρ(ξ)`）。 -/
 theorem cutRealization_selfDualQuadratic (ξ : data.carrier) :
-    ρ (1 - 2 * ξ - ξ * ξ) = 1 - 2 * ρ ξ - ρ ξ ^ 2 := by
-  calc ρ (1 - 2 * ξ - ξ * ξ)
-      = ρ (1 - 2 * ξ - ξ * ξ) + (2 * ρ ξ + ρ ξ * ρ ξ) - (2 * ρ ξ + ρ ξ * ρ ξ) := by ring
-    _ = ρ (1 - 2 * ξ - ξ * ξ) + (ρ 2 * ρ ξ + ρ ξ * ρ ξ) - (2 * ρ ξ + ρ ξ * ρ ξ) := by
+    realAlgebraicCutRealization data (1 - 2 * ξ - ξ * ξ) = 1 - 2 * realAlgebraicCutRealization data ξ - realAlgebraicCutRealization data ξ ^ 2 := by
+  calc realAlgebraicCutRealization data (1 - 2 * ξ - ξ * ξ)
+      = realAlgebraicCutRealization data (1 - 2 * ξ - ξ * ξ) + (2 * realAlgebraicCutRealization data ξ + realAlgebraicCutRealization data ξ * realAlgebraicCutRealization data ξ) - (2 * realAlgebraicCutRealization data ξ + realAlgebraicCutRealization data ξ * realAlgebraicCutRealization data ξ) := by ring
+    _ = realAlgebraicCutRealization data (1 - 2 * ξ - ξ * ξ) + (realAlgebraicCutRealization data 2 * realAlgebraicCutRealization data ξ + realAlgebraicCutRealization data ξ * realAlgebraicCutRealization data ξ) - (2 * realAlgebraicCutRealization data ξ + realAlgebraicCutRealization data ξ * realAlgebraicCutRealization data ξ) := by
         rw [cutRealization_two]
-    _ = ρ (1 - 2 * ξ - ξ * ξ) + (ρ (2 * ξ) + ρ (ξ * ξ)) - (2 * ρ ξ + ρ ξ * ρ ξ) := by
+    _ = realAlgebraicCutRealization data (1 - 2 * ξ - ξ * ξ) + (realAlgebraicCutRealization data (2 * ξ) + realAlgebraicCutRealization data (ξ * ξ)) - (2 * realAlgebraicCutRealization data ξ + realAlgebraicCutRealization data ξ * realAlgebraicCutRealization data ξ) := by
         rw [cutRealization_preserves_multiplication, cutRealization_preserves_multiplication]
-    _ = ρ (1 - 2 * ξ - ξ * ξ) + ρ (2 * ξ + ξ * ξ) - (2 * ρ ξ + ρ ξ * ρ ξ) := by
+    _ = realAlgebraicCutRealization data (1 - 2 * ξ - ξ * ξ) + realAlgebraicCutRealization data (2 * ξ + ξ * ξ) - (2 * realAlgebraicCutRealization data ξ + realAlgebraicCutRealization data ξ * realAlgebraicCutRealization data ξ) := by
         rw [cutRealization_preserves_addition data (2 * ξ) (ξ * ξ)]
-    _ = ρ ((1 - 2 * ξ - ξ * ξ) + (2 * ξ + ξ * ξ)) - (2 * ρ ξ + ρ ξ * ρ ξ) := by
+    _ = realAlgebraicCutRealization data ((1 - 2 * ξ - ξ * ξ) + (2 * ξ + ξ * ξ)) - (2 * realAlgebraicCutRealization data ξ + realAlgebraicCutRealization data ξ * realAlgebraicCutRealization data ξ) := by
         rw [cutRealization_preserves_addition data (1 - 2 * ξ - ξ * ξ) (2 * ξ + ξ * ξ)]
-    _ = ρ 1 - (2 * ρ ξ + ρ ξ * ρ ξ) := by
+    _ = realAlgebraicCutRealization data 1 - (2 * realAlgebraicCutRealization data ξ + realAlgebraicCutRealization data ξ * realAlgebraicCutRealization data ξ) := by
         rw [show (1 - 2 * ξ - ξ * ξ) + (2 * ξ + ξ * ξ) = (1 : data.carrier) by ring]
-    _ = 1 - 2 * ρ ξ - ρ ξ ^ 2 := by rw [cutRealization_one]; ring
+    _ = 1 - 2 * realAlgebraicCutRealization data ξ - realAlgebraicCutRealization data ξ ^ 2 := by rw [cutRealization_one]; ring
 
 /-- 零条件の七行の同値: `(1−2r−r²)² = 0 ↔ ξ = x_c`。 -/
 theorem dispersionMinimumGap_eq_zero_iff {s : Qbar} (hs : s * s = 2) {ξ t : data.carrier}
     (htval : (t : Qbar) = s) (hne : ξ ≠ -1 - t) :
-    (1 - 2 * ρ ξ - ρ ξ ^ 2) ^ 2 = 0 ↔ ξ = criticalPointRealClosed data s hs := by
+    (1 - 2 * realAlgebraicCutRealization data ξ - realAlgebraicCutRealization data ξ ^ 2) ^ 2 = 0 ↔ ξ = criticalPointRealClosed data s hs := by
   -- `(ξ:Qbar) = −1 − s ↔ ξ = −1 − t`（`t` は `s` の `R` での元）。
   have hcastNeg : (ξ : Qbar) = -1 - s ↔ ξ = -1 - t := by
     constructor
     · intro h; apply Subtype.ext; push_cast; rw [h, htval]
     · intro h; rw [h]; push_cast; rw [htval]
-  calc (1 - 2 * ρ ξ - ρ ξ ^ 2) ^ 2 = 0
-      ↔ 1 - 2 * ρ ξ - ρ ξ ^ 2 = 0 := pow_eq_zero_iff two_ne_zero
-    _ ↔ ρ (1 - 2 * ξ - ξ * ξ) = ρ 0 := by
+  calc (1 - 2 * realAlgebraicCutRealization data ξ - realAlgebraicCutRealization data ξ ^ 2) ^ 2 = 0
+      ↔ 1 - 2 * realAlgebraicCutRealization data ξ - realAlgebraicCutRealization data ξ ^ 2 = 0 := pow_eq_zero_iff two_ne_zero
+    _ ↔ realAlgebraicCutRealization data (1 - 2 * ξ - ξ * ξ) = realAlgebraicCutRealization data 0 := by
         rw [cutRealization_selfDualQuadratic, cutRealization_zero]
     _ ↔ 1 - 2 * ξ - ξ * ξ = 0 := (cutRealization_injective data).eq_iff
     _ ↔ (ξ : Qbar) ^ 2 + 2 * (ξ : Qbar) - 1 = 0 := by

@@ -9,7 +9,8 @@
                                                   （claim_dispersion_product_real_log_sum の具体版
                                                     `dispersion_product_real_log_sum` から）
   最初の式鎖の二〜四行目と結論の式鎖                                   `modeLogDensity_tendsto_of_realLogSum`
-  四つの (a,b) の極限から f^per(q) = I_q                            `periodicFreeEnergyDensity_eq_dispersionIntegral_of_realLogSum`
+  `claim_shifted_mode_riemann_sums`: 四つの u_{L,a,b} → I_q          `shiftedModeRiemannSums_tendsto`
+  四つの (a,b) の極限から f^per(q) = I_q                            `periodicFreeEnergyDensity_eq_dispersionIntegral`
   Onsager 表示の証明: f^per(q) = I_q（theorem_periodic_density_onsager_integral）と書換え
                                                                      `periodicFreeEnergyDensity_onsagerForm`
 
@@ -65,8 +66,9 @@ theorem periodicFreeEnergyDensity_eq_dispersionIntegral
     (data : RealClosedSubfieldData) (z : Qbar) (hz4 : z ^ 4 = -1)
     (q : ℚ) (hq0 : 0 < q) (hq1 : q < 1) :
     periodicFreeEnergyDensity q = dispersionIntegral q hq0 hq1 :=
-  periodicFreeEnergyDensity_eq_dispersionIntegral_of_realLogSum data z hz4 q hq0 hq1
-    (fun s L => realLogSum_of_dispersionProduct data z hz4 q hq0 hq1 s L)
+  periodicFreeEnergyDensity_eq_dispersionIntegral_of_modeLimits data z hz4 q hq0 hq1
+    -- 四つの列 u_{L,a,b} は I_q に収束する: claim_shifted_mode_riemann_sums
+    (fun s => shiftedModeRiemannSums_tendsto data z hz4 q hq0 hq1 s)
 
 /-- `claim_onsager_hyperbolic_integral_form` の具体版。 -/
 theorem periodicFreeEnergyDensity_onsagerForm
