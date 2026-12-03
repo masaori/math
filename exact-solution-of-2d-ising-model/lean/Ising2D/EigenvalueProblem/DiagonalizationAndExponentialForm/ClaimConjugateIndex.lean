@@ -20,6 +20,7 @@
 (1)(2) は `μ ∈ ℤ` 全体で成り立つので、Lean でも `μ : ℤ` のまま述べる
 （`𝓜̌` への制限は必要ない）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionCheckIndexSet
@@ -128,7 +129,7 @@ theorem conj_index_exponent_real_chain (hM : M ≠ 0) (k μ : ℤ) :
     _ = 2 * Real.pi * (k : ℝ) + (-((k : ℝ) * thetaTilde M μ)) := sub_eq_add_neg _ _ -- ℝ の差は加法の逆元の和
 
 /-- **(2) の準備の第二の鎖**（複素数の側）: `(-i)(-x)_ℂ = i x_ℂ`（`x ∈ ℝ`。人手では `x = j_ℝ θ~_μ`）。
-人手の 7 行に 1 段ずつ対応する。2 段目の積の像は具体版 `real_inclusion_mul`（人手 `real_inclusion_preserves_product`）を
+人手の 7 行に 1 段ずつ対応する（5 行目「ℂ の積の結合律と交換律」だけは、主張から取り出した結合律・交換律を当てる 5 段に開く）。2 段目の積の像は具体版 `real_inclusion_mul`（人手 `real_inclusion_preserves_product`）を
 右辺から左辺へ当てる。3 段目の `(-1_ℝ)_ℂ = -1_ℂ` は人手どおり、`inclusion_rr_to_cc` の `(-1_ℝ, 0_ℝ)` に
 `1_ℂ = (1_ℝ, 0_ℝ)` を `definition_of_cc` の和で足すと `(-1_ℝ + 1_ℝ, 0_ℝ + 0_ℝ) = (0_ℝ, 0_ℝ) = 0_ℂ` になるので、
 `complex_numbers_form_a_field` の加法の逆元の一意性から `1_ℂ` の加法の逆元 `-1_ℂ` である、として示す。 -/
@@ -145,10 +146,20 @@ theorem neg_I_mul_real_inclusion_neg (x : ℝ) :
                                                                             -- `(-1_ℝ)_ℂ = -1_ℂ`
     _ = ((-1 : ℂ) * Complex.I) * ((-1 : ℂ) * (x : ℂ)) := by
         rw [neg_one_mul Complex.I]                                          -- `multiply_by_minus_one`
-    _ = ((-1 : ℂ) * (-1 : ℂ)) * (Complex.I * (x : ℂ)) := mul_mul_mul_comm _ _ _ _ -- ℂ の積の結合律と交換律
+    -- ℂ の積の結合律と交換律（`complex_numbers_form_a_field`）。人手の 1 行を、結合律 4 回・交換律 1 回の 5 段に開く
+    _ = (-1 : ℂ) * (Complex.I * ((-1 : ℂ) * (x : ℂ))) :=
+        complex_numbers_form_a_field_mul_assoc _ _ _                       -- 積の結合律
+    _ = (-1 : ℂ) * ((Complex.I * (-1 : ℂ)) * (x : ℂ)) := by
+        rw [complex_numbers_form_a_field_mul_assoc Complex.I]               -- 積の結合律を右辺から左辺へ
+    _ = (-1 : ℂ) * (((-1 : ℂ) * Complex.I) * (x : ℂ)) := by
+        rw [complex_numbers_form_a_field_mul_comm Complex.I]                -- 積の交換律
+    _ = (-1 : ℂ) * ((-1 : ℂ) * (Complex.I * (x : ℂ))) := by
+        rw [complex_numbers_form_a_field_mul_assoc (-1 : ℂ) Complex.I]      -- 積の結合律
+    _ = ((-1 : ℂ) * (-1 : ℂ)) * (Complex.I * (x : ℂ)) :=
+        (complex_numbers_form_a_field_mul_assoc _ _ _).symm                -- 積の結合律を右辺から左辺へ
     _ = 1 * (Complex.I * (x : ℂ)) := by
         rw [neg_one_mul, neg_neg]          -- `(-1_ℂ)(-1_ℂ) = 1_ℂ`（`(-1)(-1) = -(-1) = 1`）
-    _ = Complex.I * (x : ℂ) := one_mul _                                    -- `1_ℂ` は積の単位元
+    _ = Complex.I * (x : ℂ) := complex_numbers_form_a_field_one_mul _       -- `1_ℂ` は積の単位元
 
 /-- **(2)**: `e^{-ij θ~_{M+1-μ}} = e^{ij θ~_μ}`（`j ∈ ℤ`）。
 
@@ -186,7 +197,7 @@ theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
       -- (∵ ℂ の分配律)
     _ = Complex.exp ((-Complex.I) * ((2 * Real.pi * (k : ℝ) : ℝ) : ℂ)
           + (-Complex.I) * ((-((k : ℝ) * thetaTilde M μ) : ℝ) : ℂ)) := by
-        rw [mul_add]
+        rw [complex_numbers_form_a_field_mul_add]
       -- (∵ 準備の第二の鎖)
     _ = Complex.exp ((-Complex.I) * ((2 * Real.pi * (k : ℝ) : ℝ) : ℂ)
           + Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
@@ -229,9 +240,9 @@ theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
         rw [complex_times_zero_is_zero]
       -- (∵ 0_ℂ は和の単位元)
     _ = 1 * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
-        rw [add_zero]
+        rw [complex_numbers_form_a_field_add_zero]
       -- (∵ 1_ℂ は積の単位元)
-    _ = Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := one_mul _
+    _ = Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := complex_numbers_form_a_field_one_mul _
       -- （読み）checkPhase は e^{-i(-k) θ~_μ} そのもの
     _ = checkPhase M (-k) μ := by
         rw [checkPhase_eq_exp hM, ← real_inclusion_mul, Complex.ofReal_intCast]

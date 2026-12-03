@@ -90,7 +90,7 @@ theorem recover_exponent_complex_chain {a b c : ℝ} (h : a + (-b) = c) :
         rw [neg_I_mul_eq_neg_of_I_mul]                                        -- `negative_i_times_complex_is_negation_of_i_times`
     _ = Complex.I * (a : ℂ) + Complex.I * ((-b : ℝ) : ℂ) := by
         rw [I_mul_real_neg_eq_neg_I_mul]                                      -- `i_times_negated_real_is_negation_of_i_times`（右辺から左辺へ）
-    _ = Complex.I * ((a : ℂ) + ((-b : ℝ) : ℂ)) := (mul_add _ _ _).symm        -- ℂ の分配律
+    _ = Complex.I * ((a : ℂ) + ((-b : ℝ) : ℂ)) := (complex_numbers_form_a_field_mul_add _ _ _).symm        -- ℂ の分配律（`complex_numbers_form_a_field`）
     _ = Complex.I * ((a + (-b) : ℝ) : ℂ) := by
         rw [real_inclusion_add]                                               -- `real_inclusion_preserves_sum`
     _ = Complex.I * (c : ℂ) := by rw [h]                                      -- 直前の実数の鎖

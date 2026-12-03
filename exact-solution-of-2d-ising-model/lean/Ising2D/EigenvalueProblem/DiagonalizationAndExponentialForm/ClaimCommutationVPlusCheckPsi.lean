@@ -36,6 +36,7 @@
   `T` を任意の `ℂ` 線型写像として受け取るので、このファイルでは引かない。`TVPlus_checkPsiDag_checkPsi` が
   可逆元 `V^{(+)}` による共役 `TConj` の線型写像を渡す。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimAnticommutatorCheckPsi
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenATildeDiag
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTgAndTV
@@ -76,7 +77,7 @@ end RowVector
 
 /-- **人手 proof の準備 2（結合律）**: `((X_1, X_2)G)H = (X_1, X_2)(GH)`。人手の第 `l` 成分の鎖と 1 段ずつ対応する。
 `finite_sum_of_scalar_multiples`・`finite_sum_of_scalar_multiples_of_one_matrix` の行は `TensorPow M` に当てられる具体版が無く、
-mathlib の `Finset.smul_sum`・`Finset.sum_smul` で表す。積の可換律（`complex_numbers_form_a_field`）は `mul_comm`。 -/
+mathlib の `Finset.smul_sum`・`Finset.sum_smul` で表す。積の可換律は主張 `complex_numbers_form_a_field` から取り出した `complex_numbers_form_a_field_mul_comm`。 -/
 theorem rowMul_rowMul (p : TensorPow M × TensorPow M) (G H : Matrix (Fin 2) (Fin 2) ℂ) :
     rowMul (rowMul p G) H = rowMul p (G * H) := by
   -- 人手の組の第 `l` 成分 `pr_l`（人手の `l = 1, 2` は Lean の `l : Fin 2` の `0, 1`）
@@ -101,7 +102,7 @@ theorem rowMul_rowMul (p : TensorPow M × TensorPow M) (G H : Matrix (Fin 2) (Fi
       _ = ∑ i, (∑ k, G i k * H k l) • rowPr p i := by
           refine Finset.sum_congr rfl fun i _ => ?_
           congr 1
-          exact Finset.sum_congr rfl fun k _ => mul_comm _ _  -- 積の可換律を 4 か所へ（`complex_numbers_form_a_field`）
+          exact Finset.sum_congr rfl fun k _ => complex_numbers_form_a_field_mul_comm _ _  -- 積の可換律を 4 か所へ（`complex_numbers_form_a_field`）
       _ = ∑ i, (G * H) i l • rowPr p i := by
           refine Finset.sum_congr rfl fun i _ => ?_
           rw [matrix_mul_apply_sum]                -- `mat_mult` を 2 か所へ

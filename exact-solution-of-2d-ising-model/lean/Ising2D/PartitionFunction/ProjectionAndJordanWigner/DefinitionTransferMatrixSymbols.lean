@@ -71,6 +71,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKronec
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionIndexSetFromOneToN
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -292,10 +293,10 @@ theorem pauliY_mul_pauliZ : pauliY * pauliZ = Complex.I • pauliX := by
       rw [complex_zero_plus_is_original, complex_zero_plus_is_original]
     -- 加法の単位元（`z + 0_ℂ = z`）を 2 か所へ
     _ = !![(-Complex.I) * 0, (-Complex.I) * (-1); Complex.I * 1, Complex.I * 0] := by
-      rw [add_zero, add_zero]
+      rw [complex_numbers_form_a_field_add_zero, complex_numbers_form_a_field_add_zero]
     -- 積の可換律を 2 か所へ
     _ = !![0 * (-Complex.I), (-1) * (-Complex.I); Complex.I * 1, Complex.I * 0] := by
-      rw [mul_comm (-Complex.I) 0, mul_comm (-Complex.I) (-1)]
+      rw [complex_numbers_form_a_field_mul_comm (-Complex.I) 0, complex_numbers_form_a_field_mul_comm (-Complex.I) (-1)]
     -- `complex_zero_times_is_zero`（`z → -i`）
     _ = !![0, (-1) * (-Complex.I); Complex.I * 1, Complex.I * 0] := by rw [complex_zero_times_is_zero]
     -- `multiply_by_minus_one`（`z → -i`）を右辺から左辺へ
@@ -305,9 +306,9 @@ theorem pauliY_mul_pauliZ : pauliY * pauliZ = Complex.I • pauliX := by
     -- `complex_zero_times_is_zero`（`z → i`）を右辺から左辺へ
     _ = !![0 * Complex.I, Complex.I; Complex.I * 1, Complex.I * 0] := by rw [complex_zero_times_is_zero]
     -- 積の可換律
-    _ = !![Complex.I * 0, Complex.I; Complex.I * 1, Complex.I * 0] := by rw [mul_comm (0 : ℂ) Complex.I]
+    _ = !![Complex.I * 0, Complex.I; Complex.I * 1, Complex.I * 0] := by rw [complex_numbers_form_a_field_mul_comm (0 : ℂ) Complex.I]
     -- 積の単位元を右辺から左辺へ
-    _ = !![Complex.I * 0, Complex.I * 1; Complex.I * 1, Complex.I * 0] := by rw [mul_one]
+    _ = !![Complex.I * 0, Complex.I * 1; Complex.I * 1, Complex.I * 0] := by rw [complex_numbers_form_a_field_mul_one]
     -- `def_matrix_scalar_multiple` を右辺から左辺へ
     _ = Complex.I • !![0, 1; 1, 0] := by
       ext i j

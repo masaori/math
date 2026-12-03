@@ -43,6 +43,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesInverseOfTwoIIsInverseOfTwoInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -413,15 +414,15 @@ theorem pauliDecompRhs_apply_00 (a b c d : ℂ) : pauliDecompRhs a b c d 0 0 = a
     _ = ((kappa0 a d * 1 + 0) + 0) + kappaZ a d * 1 := by
           rw [complex_times_zero_is_zero, complex_times_zero_is_zero]   -- `complex_times_zero_is_zero` を 2 か所へ
     _ = (kappa0 a d * 1 + 0) + kappaZ a d * 1 := by
-          rw [add_zero (kappa0 a d * 1 + 0)]                            -- 加法の単位元（外側の `0_ℂ`。`z → κ_0 1_ℂ + 0_ℂ`）
+          rw [complex_numbers_form_a_field_add_zero (kappa0 a d * 1 + 0)]                            -- 加法の単位元（外側の `0_ℂ`。`z → κ_0 1_ℂ + 0_ℂ`）
     _ = kappa0 a d * 1 + kappaZ a d * 1 := by
-          rw [add_zero (kappa0 a d * 1)]                                -- 加法の単位元（内側の `0_ℂ`。`z → κ_0 1_ℂ`）
-    _ = kappa0 a d + kappaZ a d := by rw [mul_one, mul_one]           -- 積の単位元を 2 か所へ
+          rw [complex_numbers_form_a_field_add_zero (kappa0 a d * 1)]                                -- 加法の単位元（内側の `0_ℂ`。`z → κ_0 1_ℂ`）
+    _ = kappa0 a d + kappaZ a d := by rw [complex_numbers_form_a_field_mul_one, complex_numbers_form_a_field_mul_one]           -- 積の単位元を 2 か所へ
     _ = (a + d) / 2 + (a - d) / 2 := rfl                              -- `κ_0`・`κ_z` の定義
     _ = (a + d) * 2⁻¹ + (a - d) * 2⁻¹ := by
           rw [complex_div_eq_mul_inv _ 2 complex_two_ne_zero_by_re,
             complex_div_eq_mul_inv _ 2 complex_two_ne_zero_by_re]         -- `def_complex_quotient` を 2 か所へ（`w → 2_ℂ`）
-    _ = ((a + d) + (a - d)) * 2⁻¹ := (add_mul _ _ _).symm              -- 分配律を右辺から左辺へ
+    _ = ((a + d) + (a - d)) * 2⁻¹ := (complex_numbers_form_a_field_add_mul _ _ _).symm              -- 分配律を右辺から左辺へ
     _ = (2 * a) * 2⁻¹ := by rw [complex_sum_add_difference a d]         -- `sum_plus_difference_is_twice_first_in_cc`（`a → a₁₁, b → a₂₂`）
     _ = a := complex_two_mul_mul_inv_two a                               -- `twice_times_inverse_of_two_is_original_in_cc`（`z → a₁₁`）
 
@@ -449,24 +450,24 @@ theorem pauliDecompRhs_apply_01 (a b c d : ℂ) : pauliDecompRhs a b c d 0 1 = b
     _ = ((0 + kappaX b c * 1) + kappaY b c * (-Complex.I)) + 0 := by
           rw [complex_times_zero_is_zero, complex_times_zero_is_zero]   -- `complex_times_zero_is_zero` を 2 か所へ
     _ = (0 + kappaX b c * 1) + kappaY b c * (-Complex.I) := by
-          rw [add_zero]                                                 -- 加法の単位元
+          rw [complex_numbers_form_a_field_add_zero]                                                 -- 加法の単位元
     _ = kappaX b c * 1 + kappaY b c * (-Complex.I) := by
           rw [complex_zero_plus_is_original]                            -- `complex_zero_plus_is_original`（`z → κ_x 1_ℂ`）
-    _ = kappaX b c + kappaY b c * (-Complex.I) := by rw [mul_one]             -- 積の単位元
+    _ = kappaX b c + kappaY b c * (-Complex.I) := by rw [complex_numbers_form_a_field_mul_one]             -- 積の単位元
     _ = (b + c) / 2 + ((Complex.I * (b - c)) / 2) * (-Complex.I) := rfl        -- `κ_x`・`κ_y` の定義
     _ = (b + c) * 2⁻¹ + ((Complex.I * (b - c)) * 2⁻¹) * (-Complex.I) := by
           rw [complex_div_eq_mul_inv _ 2 complex_two_ne_zero_by_re,
             complex_div_eq_mul_inv _ 2 complex_two_ne_zero_by_re]         -- `def_complex_quotient` を 2 か所へ（`w → 2_ℂ`）
     _ = (b + c) * 2⁻¹ + (-Complex.I) * ((Complex.I * (b - c)) * 2⁻¹) := by
-          rw [mul_comm ((Complex.I * (b - c)) * 2⁻¹) (-Complex.I)]             -- 積の可換律
+          rw [complex_numbers_form_a_field_mul_comm ((Complex.I * (b - c)) * 2⁻¹) (-Complex.I)]             -- 積の可換律
     _ = (b + c) * 2⁻¹ + ((-Complex.I) * (Complex.I * (b - c))) * 2⁻¹ := by
-          rw [← mul_assoc (-Complex.I) (Complex.I * (b - c))]                  -- 積の結合律を右辺から左辺へ
+          rw [← complex_numbers_form_a_field_mul_assoc (-Complex.I) (Complex.I * (b - c))]                  -- 積の結合律を右辺から左辺へ
     _ = (b + c) * 2⁻¹ + (((-Complex.I) * Complex.I) * (b - c)) * 2⁻¹ := by
-          rw [← mul_assoc (-Complex.I) Complex.I]                              -- 積の結合律を右辺から左辺へ
+          rw [← complex_numbers_form_a_field_mul_assoc (-Complex.I) Complex.I]                              -- 積の結合律を右辺から左辺へ
     _ = (b + c) * 2⁻¹ + (1 * (b - c)) * 2⁻¹ := by
           rw [complex_neg_I_mul_I]                                      -- `negative_i_times_i_is_one_in_cc`
-    _ = (b + c) * 2⁻¹ + (b - c) * 2⁻¹ := by rw [one_mul]               -- 積の単位元
-    _ = ((b + c) + (b - c)) * 2⁻¹ := (add_mul _ _ _).symm              -- 分配律を右辺から左辺へ
+    _ = (b + c) * 2⁻¹ + (b - c) * 2⁻¹ := by rw [complex_numbers_form_a_field_one_mul]               -- 積の単位元
+    _ = ((b + c) + (b - c)) * 2⁻¹ := (complex_numbers_form_a_field_add_mul _ _ _).symm              -- 分配律を右辺から左辺へ
     _ = (2 * b) * 2⁻¹ := by rw [complex_sum_add_difference b c]         -- `sum_plus_difference_is_twice_first_in_cc`（`a → a₁₂, b → a₂₁`）
     _ = b := complex_two_mul_mul_inv_two b                               -- `twice_times_inverse_of_two_is_original_in_cc`（`z → a₁₂`）
 
@@ -494,25 +495,25 @@ theorem pauliDecompRhs_apply_10 (a b c d : ℂ) : pauliDecompRhs a b c d 1 0 = c
     _ = ((0 + kappaX b c * 1) + kappaY b c * Complex.I) + 0 := by
           rw [complex_times_zero_is_zero, complex_times_zero_is_zero]   -- `complex_times_zero_is_zero` を 2 か所へ
     _ = (0 + kappaX b c * 1) + kappaY b c * Complex.I := by
-          rw [add_zero]                                                 -- 加法の単位元
+          rw [complex_numbers_form_a_field_add_zero]                                                 -- 加法の単位元
     _ = kappaX b c * 1 + kappaY b c * Complex.I := by
           rw [complex_zero_plus_is_original]                            -- `complex_zero_plus_is_original`（`z → κ_x 1_ℂ`）
-    _ = kappaX b c + kappaY b c * Complex.I := by rw [mul_one]             -- 積の単位元
+    _ = kappaX b c + kappaY b c * Complex.I := by rw [complex_numbers_form_a_field_mul_one]             -- 積の単位元
     _ = (b + c) / 2 + ((Complex.I * (b - c)) / 2) * Complex.I := rfl        -- `κ_x`・`κ_y` の定義
     _ = (b + c) * 2⁻¹ + ((Complex.I * (b - c)) * 2⁻¹) * Complex.I := by
           rw [complex_div_eq_mul_inv _ 2 complex_two_ne_zero_by_re,
             complex_div_eq_mul_inv _ 2 complex_two_ne_zero_by_re]         -- `def_complex_quotient` を 2 か所へ（`w → 2_ℂ`）
     _ = (b + c) * 2⁻¹ + Complex.I * ((Complex.I * (b - c)) * 2⁻¹) := by
-          rw [mul_comm ((Complex.I * (b - c)) * 2⁻¹) Complex.I]             -- 積の可換律
+          rw [complex_numbers_form_a_field_mul_comm ((Complex.I * (b - c)) * 2⁻¹) Complex.I]             -- 積の可換律
     _ = (b + c) * 2⁻¹ + (Complex.I * (Complex.I * (b - c))) * 2⁻¹ := by
-          rw [← mul_assoc Complex.I (Complex.I * (b - c))]                  -- 積の結合律を右辺から左辺へ
+          rw [← complex_numbers_form_a_field_mul_assoc Complex.I (Complex.I * (b - c))]                  -- 積の結合律を右辺から左辺へ
     _ = (b + c) * 2⁻¹ + ((Complex.I * Complex.I) * (b - c)) * 2⁻¹ := by
-          rw [← mul_assoc Complex.I Complex.I]                              -- 積の結合律を右辺から左辺へ
+          rw [← complex_numbers_form_a_field_mul_assoc Complex.I Complex.I]                              -- 積の結合律を右辺から左辺へ
     _ = (b + c) * 2⁻¹ + (((-1 : ℝ) : ℂ) * (b - c)) * 2⁻¹ := by
           rw [complex_I_mul_I]                                          -- `i_times_i_is_minus_one_in_cc`
     _ = (b + c) * 2⁻¹ + (-(b - c)) * 2⁻¹ := by
           rw [← complex_neg_eq_ofReal_neg_one_mul]                             -- `multiply_by_minus_one` を右辺から左辺へ
-    _ = ((b + c) + -(b - c)) * 2⁻¹ := (add_mul _ _ _).symm             -- 分配律を右辺から左辺へ
+    _ = ((b + c) + -(b - c)) * 2⁻¹ := (complex_numbers_form_a_field_add_mul _ _ _).symm             -- 分配律を右辺から左辺へ
     _ = ((b + c) - (b - c)) * 2⁻¹ := by rw [← complex_sub_eq_add_neg]  -- `def_complex_difference` を右辺から左辺へ
     _ = (2 * c) * 2⁻¹ := by rw [complex_sum_sub_difference b c]         -- `sum_minus_difference_is_twice_second_in_cc`（`a → a₁₂, b → a₂₁`）
     _ = c := complex_two_mul_mul_inv_two c                               -- `twice_times_inverse_of_two_is_original_in_cc`（`z → a₂₁`）
@@ -541,20 +542,20 @@ theorem pauliDecompRhs_apply_11 (a b c d : ℂ) : pauliDecompRhs a b c d 1 1 = d
     _ = ((kappa0 a d * 1 + 0) + 0) + kappaZ a d * (-1) := by
           rw [complex_times_zero_is_zero, complex_times_zero_is_zero]   -- `complex_times_zero_is_zero` を 2 か所へ
     _ = (kappa0 a d * 1 + 0) + kappaZ a d * (-1) := by
-          rw [add_zero (kappa0 a d * 1 + 0)]                            -- 加法の単位元（外側の `0_ℂ`。`z → κ_0 1_ℂ + 0_ℂ`）
+          rw [complex_numbers_form_a_field_add_zero (kappa0 a d * 1 + 0)]                            -- 加法の単位元（外側の `0_ℂ`。`z → κ_0 1_ℂ + 0_ℂ`）
     _ = kappa0 a d * 1 + kappaZ a d * (-1) := by
-          rw [add_zero (kappa0 a d * 1)]                                -- 加法の単位元（内側の `0_ℂ`。`z → κ_0 1_ℂ`）
-    _ = kappa0 a d + kappaZ a d * (-1) := by rw [mul_one]             -- 積の単位元
+          rw [complex_numbers_form_a_field_add_zero (kappa0 a d * 1)]                                -- 加法の単位元（内側の `0_ℂ`。`z → κ_0 1_ℂ`）
+    _ = kappa0 a d + kappaZ a d * (-1) := by rw [complex_numbers_form_a_field_mul_one]             -- 積の単位元
     _ = kappa0 a d + (-1) * kappaZ a d := by
-          rw [mul_comm (kappaZ a d) (-1)]                               -- 積の可換律
+          rw [complex_numbers_form_a_field_mul_comm (kappaZ a d) (-1)]                               -- 積の可換律
     _ = (a + d) / 2 + (-1) * ((a - d) / 2) := rfl                     -- `κ_0`・`κ_z` の定義
     _ = (a + d) * 2⁻¹ + (-1) * ((a - d) * 2⁻¹) := by
           rw [complex_div_eq_mul_inv _ 2 complex_two_ne_zero_by_re,
             complex_div_eq_mul_inv _ 2 complex_two_ne_zero_by_re]         -- `def_complex_quotient` を 2 か所へ（`w → 2_ℂ`）
     _ = (a + d) * 2⁻¹ + ((-1) * (a - d)) * 2⁻¹ := by
-          rw [← mul_assoc (-1 : ℂ) (a - d)]                             -- 積の結合律を右辺から左辺へ
+          rw [← complex_numbers_form_a_field_mul_assoc (-1 : ℂ) (a - d)]                             -- 積の結合律を右辺から左辺へ
     _ = (a + d) * 2⁻¹ + (-(a - d)) * 2⁻¹ := by rw [neg_one_mul]        -- `multiply_by_minus_one` を右辺から左辺へ
-    _ = ((a + d) + -(a - d)) * 2⁻¹ := (add_mul _ _ _).symm             -- 分配律を右辺から左辺へ
+    _ = ((a + d) + -(a - d)) * 2⁻¹ := (complex_numbers_form_a_field_add_mul _ _ _).symm             -- 分配律を右辺から左辺へ
     _ = ((a + d) - (a - d)) * 2⁻¹ := by rw [← complex_sub_eq_add_neg]  -- `def_complex_difference` を右辺から左辺へ
     _ = (2 * d) * 2⁻¹ := by rw [complex_sum_sub_difference a d]         -- `sum_minus_difference_is_twice_second_in_cc`（`a → a₁₁, b → a₂₂`）
     _ = d := complex_two_mul_mul_inv_two d                               -- `twice_times_inverse_of_two_is_original_in_cc`（`z → a₂₂`）
