@@ -245,7 +245,7 @@ theorem VPlusInv_eq_W (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
   obtain ⟨u, hu, huinv⟩ := VPlus_isUnit_and_inv_eq (M := M) (K1 := K1) (K2star := K2star) hs2
   let w : (TensorPow M)ˣ :=
     ⟨VPlus M s2 K1 K2star, constantCW F g c, VPlus_mul_W F g hcne hVeq, W_mul_VPlus F g hcne hVeq⟩
-  have huw : u = w := tensorPow_units_correspond_to_invertible_elements.2.2 u w hu
+  have huw : u = w := tensorPow_units_correspond_to_invertible_elements.2.2.1 u w hu
   calc VPlusInv M K1 s2 K2star
       = ((u⁻¹ : (TensorPow M)ˣ) : TensorPow M) := huinv.symm          -- `V_plus_is_invertible` の `(V^{(+)})^{-1} = R^{(+)}`
     _ = ((w⁻¹ : (TensorPow M)ˣ) : TensorPow M) := by rw [huw]          -- 逆元の一意性（`u = w`）

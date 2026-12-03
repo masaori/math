@@ -98,8 +98,9 @@
 - Step 3 の `W^⊤ = W` の鎖の `transpose_of_matrix_product` は、添字が `Conf M` の行列なので `TensorPow M` の系 `transpose_mul_tensorPow` を引き、
   `mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を引く。
 - 可逆性の段の `matrix_double_negation`・`exp_of_negative_is_left_inverse`・`def_invertible_elements_of_R` (ii) は、添字が `Conf M` の行列なので
-  `TensorPow M` の系 `neg_neg_tensorPow`（具体版。`ClaimTensorPowDoubleNegation.lean`）・`matExp_neg_mul_matExp_tensorPow`（具体版。`ClaimTensorPowExpOfNegativeIsLeftInverse.lean`）・`invertible_product_isUnit_tensorPow`（最後の 1 つは必要十分版の特殊化。
-  (ii) の具体版（添字 `Fin n`、人手の 2 本の 6 行の鎖と 1 対 1）は `DefinitionInvertibleElementsProduct.lean`）を引く。
+  `TensorPow M` の系 `neg_neg_tensorPow`（具体版。`ClaimTensorPowDoubleNegation.lean`）・`matExp_neg_mul_matExp_tensorPow`（具体版。`ClaimTensorPowExpOfNegativeIsLeftInverse.lean`）と、(ii) の `Mat(2^M, ℂ)` の 2 本の 6 行の鎖の具体版
+  `invertible_product_right_inverse_tensorPow`・`invertible_product_left_inverse_tensorPow`（`DefinitionTensorPowInvertibleElementsProduct.lean`）を引く。
+  本文の「`g` が可逆」と Lean の `IsUnit` の行き来は、一致の補題 `tensorPow_units_correspond_to_invertible_elements` の (4) を通す。
 
 ## 仮定について
 
@@ -129,7 +130,7 @@ import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimTensorPowE
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTransposeOfMatrixProductFromNecSuf
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimProductOfRealEntryMatricesHasRealEntries
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimExpOfRealSymmetricIsRealSymmetric
-import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionInvertibleElementsProductFromNecSuf
+import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTensorPowInvertibleElementsProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionVPlus
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
@@ -645,14 +646,20 @@ theorem physicalV1halfC_mul_physicalV1halfInvC (K1 : ℝ) :
 /-- **人手の可逆性の段の `B ∈ R^×`**（`def_invertible_elements_of_R` の `g → B`, `h → B'`。
 `BB' = I` は上の 3 行の鎖、`B'B = I` は Step 2）。 -/
 theorem physicalV1halfC_isUnit (K1 : ℝ) : IsUnit (physicalV1halfC M K1) :=
-  ⟨⟨physicalV1halfC M K1, physicalV1halfInvC M K1,
-    physicalV1halfC_mul_physicalV1halfInvC K1, physicalV1halfInvC_mul_physicalV1halfC K1⟩, rfl⟩
+  (tensorPow_units_correspond_to_invertible_elements.2.2.2 _).2               -- `def_invertible_elements_of_R` の可逆の定義
+    ⟨physicalV1halfInvC M K1,                                                    -- `g → B`, `h → B'`
+      physicalV1halfC_mul_physicalV1halfInvC K1, physicalV1halfInvC_mul_physicalV1halfC K1⟩
 
 /-- **人手の可逆性の段の `BV_2 ∈ R^×`**（`B ∈ R^×`、`V2_invertible`（Lean の `isUnit_V2`）、
 `def_invertible_elements_of_R` (ii)（`g_1 → B`, `g_2 → V_2`））。 -/
 theorem physicalV1halfC_mul_V2_isUnit (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
-    IsUnit (physicalV1halfC M K1 * V2 M K2) :=
-  invertible_product_isUnit_tensorPow (physicalV1halfC_isUnit K1) (isUnit_V2 hK2)
+    IsUnit (M := TensorPow M) (physicalV1halfC M K1 * V2 M K2) := by
+  -- `def_invertible_elements_of_R` (ii)（`g_1 → B`, `g_2 → V_2`）: `h_1 = B^{-1}`, `h_2 = V_2^{-1}`, `h := h_2h_1`
+  obtain ⟨h1, hg1, hh1⟩ := (tensorPow_units_correspond_to_invertible_elements.2.2.2 _).1 (physicalV1halfC_isUnit K1)
+  obtain ⟨h2, hg2, hh2⟩ := (tensorPow_units_correspond_to_invertible_elements.2.2.2 _).1 (isUnit_V2 hK2)
+  exact (tensorPow_units_correspond_to_invertible_elements.2.2.2 _).2
+    ⟨h2 * h1, invertible_product_right_inverse_tensorPow hg1 hg2,     -- (ii) の 1 本目の鎖 `(g_1g_2)h = I`
+      invertible_product_left_inverse_tensorPow hh1 hh2⟩               -- (ii) の 2 本目の鎖 `h(g_1g_2) = I`
 
 /-- **人手の可逆性の段の `W ∈ R^×` の 2 行**:
 `W = (BV_2)B`（`def_symmetrized_transfer_matrix`、`B = V_1^{1/2}`）`∈ R^×`
@@ -662,8 +669,13 @@ theorem physicalSymTransferC_isUnit (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
   have hW : physicalSymTransferC M K1 K2 = (physicalV1halfC M K1 * V2 M K2) * physicalV1halfC M K1 := rfl
                                                                                  -- `def_symmetrized_transfer_matrix`、`B = V_1^{1/2}`
   rw [hW]
-  exact invertible_product_isUnit_tensorPow (physicalV1halfC_mul_V2_isUnit K1 hK2)
-    (physicalV1halfC_isUnit K1)                                                  -- `def_invertible_elements_of_R` (ii)（`g_1 → BV_2`, `g_2 → B`）
+  -- `def_invertible_elements_of_R` (ii)（`g_1 → BV_2`, `g_2 → B`）: `h_1 = (BV_2)^{-1}`, `h_2 = B^{-1}`, `h := h_2h_1`
+  obtain ⟨h1, hg1, hh1⟩ :=
+    (tensorPow_units_correspond_to_invertible_elements.2.2.2 _).1 (physicalV1halfC_mul_V2_isUnit K1 hK2)
+  obtain ⟨h2, hg2, hh2⟩ := (tensorPow_units_correspond_to_invertible_elements.2.2.2 _).1 (physicalV1halfC_isUnit K1)
+  exact (tensorPow_units_correspond_to_invertible_elements.2.2.2 _).2
+    ⟨h2 * h1, invertible_product_right_inverse_tensorPow hg1 hg2,     -- (ii) の 1 本目の鎖 `(g_1g_2)h = I`
+      invertible_product_left_inverse_tensorPow hh1 hh2⟩               -- (ii) の 2 本目の鎖 `h(g_1g_2) = I`
 
 /-! ## 挟み撃ち -/
 

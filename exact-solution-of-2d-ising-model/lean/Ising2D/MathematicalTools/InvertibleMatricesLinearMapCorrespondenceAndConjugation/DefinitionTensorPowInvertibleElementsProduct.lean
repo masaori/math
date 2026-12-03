@@ -28,6 +28,8 @@
 値の等しい単元は等しい（単射）。単射の証明の中の `h_1 = h_2` は、本文の逆元の一意性の鎖の 5 行と 1 対 1 である
 （`identity_matrix_is_right_unit_of_mat_mult`・`gh_2 = I` の代入・`mat_mult_associative`・`h_1g = I` の代入・
 `identity_matrix_is_left_unit_of_mat_mult`）。
+四つ目は Lean の「`g` が可逆」`IsUnit g`（`g` を値に持つ単元がある）と本文の「`gh = I` かつ `hg = I` となる `h ∈ R` がある」の同値で、
+(→) は一つ目、(←) は二つ目から従う。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
@@ -63,16 +65,31 @@ theorem invertible_product_left_inverse_tensorPow {g1 g2 h1 h2 : TensorPow M}
     _ = 1 := hh2                                                    -- `g_2^{-1}g_2 = I`
 
 /-- **一致の補題（本文 `def_invertible_elements_of_R` の `R^×`、`R = Mat(2^M, ℂ)`）**: 値を取る写像
-`(TensorPow M)ˣ → R^×, u ↦ ↑u` は全単射である。(1) 単元の値 `↑u` は可逆（`↑u h = I` かつ `h ↑u = I` となる `h` がある）。
+`(TensorPow M)ˣ → R^×, u ↦ ↑u` は全単射であり（(1)〜(3)）、Lean の `IsUnit` は本文の「可逆」と同値である（(4)）。(1) 単元の値 `↑u` は可逆（`↑u h = I` かつ `h ↑u = I` となる `h` がある）。
 (2) 可逆な `g` と `gh = I`・`hg = I` を満たす `h` の組 `⟨g, h, _, _⟩` の値は `g`。(3) 値の等しい単元は等しい
-（逆元が本文の逆元の一意性の鎖で一致するので、組の四つの成分が一致する）。 -/
+（逆元が本文の逆元の一意性の鎖で一致するので、組の四つの成分が一致する）。(4) Lean の `IsUnit g`（`g` を値に持つ単元がある）は
+本文の「`g` が可逆」と同値（(→) は (1)、(←) は (2) の組 `⟨g, h, gh = I, hg = I⟩`）。 -/
 theorem tensorPow_units_correspond_to_invertible_elements :
     (∀ u : (TensorPow M)ˣ, ∃ h : TensorPow M, (u : TensorPow M) * h = 1 ∧ h * (u : TensorPow M) = 1) ∧
     (∀ (g h : TensorPow M) (hgh : g * h = 1) (hhg : h * g = 1),
       ((⟨g, h, hgh, hhg⟩ : (TensorPow M)ˣ) : TensorPow M) = g) ∧
-    (∀ u v : (TensorPow M)ˣ, (u : TensorPow M) = (v : TensorPow M) → u = v) := by
-  refine ⟨fun u => ⟨((u⁻¹ : (TensorPow M)ˣ) : TensorPow M), u.mul_inv, u.inv_mul⟩,
-    fun _ _ _ _ => rfl, fun u v huv => ?_⟩
+    (∀ u v : (TensorPow M)ˣ, (u : TensorPow M) = (v : TensorPow M) → u = v) ∧
+    (∀ g : TensorPow M, IsUnit g ↔ ∃ h : TensorPow M, g * h = 1 ∧ h * g = 1) := by
+  -- (1): 単元 `u` の値 `↑u` は、`h := ↑u⁻¹` で可逆の定義を満たす
+  have h1 : ∀ u : (TensorPow M)ˣ, ∃ h : TensorPow M, (u : TensorPow M) * h = 1 ∧ h * (u : TensorPow M) = 1 :=
+    fun u => ⟨((u⁻¹ : (TensorPow M)ˣ) : TensorPow M), u.mul_inv, u.inv_mul⟩
+  -- (2): 組 `⟨g, h, gh = I, hg = I⟩` の値は `g`
+  have h2 : ∀ (g h : TensorPow M) (hgh : g * h = 1) (hhg : h * g = 1),
+      ((⟨g, h, hgh, hhg⟩ : (TensorPow M)ˣ) : TensorPow M) = g := fun _ _ _ _ => rfl
+  -- (4): `IsUnit g` から (1)、可逆の定義から (2) の組
+  have h4 : ∀ g : TensorPow M, IsUnit g ↔ ∃ h : TensorPow M, g * h = 1 ∧ h * g = 1 := by
+    intro g
+    constructor
+    · rintro ⟨u, rfl⟩
+      exact h1 u
+    · rintro ⟨h, hgh, hhg⟩
+      exact ⟨⟨g, h, hgh, hhg⟩, h2 g h hgh hhg⟩
+  refine ⟨h1, h2, fun u v huv => ?_, h4⟩
   -- 本文の逆元の一意性: `g := ↑u = ↑v`、`h_1 := ↑u⁻¹`、`h_2 := ↑v⁻¹` は `gh_1 = h_1g = I`・`gh_2 = h_2g = I` を満たす
   have hgh2 : (u : TensorPow M) * ((v⁻¹ : (TensorPow M)ˣ) : TensorPow M) = 1 := by
     rw [huv]; exact v.mul_inv

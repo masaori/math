@@ -2775,14 +2775,6 @@ Ising2D.isSimpleEigenvalue_VPlus_max	Finset.univ@Ising2D.CheckIdx@Ising2D.CheckI
 Ising2D.isSubspaceMat_univ	Fintype
 Ising2D.isSubspaceMat_univ	Matrix@?,?,Complex
 Ising2D.isSubspaceMat_univ	Set.univ
-Ising2D.isUnit_V1plus	IsUnit@Ising2D.TensorPow@Matrix.semiring
-Ising2D.isUnit_V1plusHalf	IsUnit@Ising2D.TensorPow@Matrix.semiring
-Ising2D.isUnit_V1pm	IsUnit@Ising2D.TensorPow@Matrix.semiring
-Ising2D.isUnit_V1pmHalf	IsUnit@Ising2D.TensorPow@Matrix.semiring
-Ising2D.isUnit_V2	IsUnit@Ising2D.TensorPow@Matrix.semiring
-Ising2D.isUnit_V2H2Form	IsUnit@Ising2D.TensorPow@Matrix.semiring
-Ising2D.isUnit_VPlus	IsUnit@Ising2D.TensorPow@Matrix.semiring
-Ising2D.isUnit_checkVprime	IsUnit@Ising2D.TensorPow@Matrix.semiring
 Ising2D.ite_eq_one_eq_val	ite@Nat,Eq@instDecidableEqFin
 Ising2D.jwFactor	DFunLike.coe@LinearMap,Matrix[Fin,Fin,Complex],fun@LinearMap.instFunLike
 Ising2D.jwFactor	Fin.mk
@@ -3484,7 +3476,6 @@ Ising2D.physicalSymTransferC_eq_map	Complex.ofRealHom
 Ising2D.physicalSymTransferC_eq_map	DFunLike.coe@RingHom,Real,fun@RingHom.instFunLike
 Ising2D.physicalSymTransferC_eq_map	Matrix.map
 Ising2D.physicalSymTransferC_eq_map	RingHom@Real,Complex@Semiring.toNonAssocSemiring,Semiring.toNonAssocSemiring
-Ising2D.physicalSymTransferC_isUnit	IsUnit@Ising2D.TensorPow@Matrix.semiring
 Ising2D.physicalSymTransferC_transpose	Matrix.transpose
 Ising2D.physicalSymTransferR_isSymm	Matrix.IsSymm
 Ising2D.physicalSymTransferR_posDef	OfNat.ofNat@→[Ising2D.Conf,Real],0@Zero.toOfNat0
@@ -3497,10 +3488,8 @@ Ising2D.physicalV1halfC_eq_map	DFunLike.coe@RingHom,Real,fun@RingHom.instFunLike
 Ising2D.physicalV1halfC_eq_map	Matrix.map
 Ising2D.physicalV1halfC_eq_map	RingHom@Real,Complex@Semiring.toNonAssocSemiring,Semiring.toNonAssocSemiring
 Ising2D.physicalV1halfC_eq_matExp_half	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
-Ising2D.physicalV1halfC_isUnit	IsUnit@Ising2D.TensorPow@Matrix.semiring
 Ising2D.physicalV1halfC_mul_V2_apply_mul_apply_of_ne	DFunLike.coe@Equiv,Ising2D.SpinConf,fun@EquivLike.toFunLike
 Ising2D.physicalV1halfC_mul_V2_apply_mul_apply_of_ne	Equiv
-Ising2D.physicalV1halfC_mul_V2_isUnit	IsUnit@Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.semiring
 Ising2D.physicalV1halfC_transpose	Matrix.transpose
 Ising2D.physicalV1halfInvC	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
 Ising2D.physicalV1halfR_mul_self_map	Complex.ofRealHom
