@@ -9,6 +9,13 @@
 | `check_self_orbit.sage` | `i in orbit(p,i)` | PASS |
 | `check_step_orbit.sage` | `p[i] in orbit(p,i)` | PASS |
 | `check_step_component.sage` | `p[i] in component(tau,p,i)` | PASS |
+| `check_step_component_basepoint.sage` | `component(tau,p,p[i]) == component(tau,p,i)` | PASS |
+| `check_step_minimum_own.sage` | `minimum(tau,p,p[i]) in component(tau,p,p[i])` | PASS |
+| `check_step_minimum_moved.sage` | `minimum(tau,p,p[i]) in component(tau,p,i)` | PASS |
+| `check_base_minimum_own.sage` | `minimum(tau,p,i) in component(tau,p,i)` | PASS |
+| `check_base_minimum_moved.sage` | `minimum(tau,p,i) in component(tau,p,p[i])` | PASS |
+| `check_step_minimum_le.sage` | `minimum(tau,p,p[i]) <= minimum(tau,p,i)` | PASS |
+| `check_base_minimum_le.sage` | `minimum(tau,p,i) <= minimum(tau,p,p[i])` | PASS |
 | `check_step_minimum.sage` | `minimum(tau,p,p[i]) == minimum(tau,p,i)` | PASS |
 | `check_step_color_definition.sage` | `(p[i] in color(tau,p)) == (p[i] in orbit(p,minimum(tau,p,p[i])))` | PASS |
 | `check_step_color_minimum.sage` | `(p[i] in orbit(p,minimum(tau,p,p[i]))) == (p[i] in orbit(p,minimum(tau,p,i)))` | PASS |
@@ -25,3 +32,5 @@
 検証実装の修正: 初回の統合実行は共通読込先の変数が上書きされ、既存の第一色検算を列挙していた。新しい行別検算の通過とは数えず、専用のディレクトリ変数へ修正して再実行した。主張の統合比較自体は236対で通過した。
 
 再実行時の実装エラー: ディレクトリ変数の改名が `Path.is_dir()` にも及んだため AttributeError となった。メソッド名を修正した後、2026-10-24 に行別14本すべて各1,388件、統合236順序付き対・1,388始点で PASS。Lean 具体版・必要十分版・導出版の対象ビルドも通過した。
+
+2026-12-03: 最小元の一致の行を、合併の基点の主張と最小元の定義からの八行へ分けた（Lean 具体版と同じ経路）。追加の行別7本は各1,388件、統合236順序付き対・1,388始点で PASS。

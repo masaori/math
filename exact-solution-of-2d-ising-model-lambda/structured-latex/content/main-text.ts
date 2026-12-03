@@ -20288,7 +20288,14 @@ i&\in\operatorname{Orb}_p(\tau(m(i)))&&\bigl(\because\ i\in\mathcal B_{\tau,\ups
 j&\in\operatorname{Orb}_p(j)&&\bigl(\because\ \blkref{def_finite_permutation_orbit}\text{ の零回の反復}\bigr)\\
 p(j)&\in\operatorname{Orb}_p(j)&&\bigl(\because\ \blkref{claim_finite_permutation_orbit_invariant}\bigr)\\
 p(j)&\in\mathcal B_{\tau,\upsilon}(j)&&\bigl(\because\ \blkref{def_matching_pair_component}\text{ の合併}\bigr)\\
-m(p(j))&=m(j)&&\bigl(\because\ \blkref{claim_matching_pair_coloring_alternates}\text{ の証明の最小元の一致}\bigr)
+\mathcal B_{\tau,\upsilon}(p(j))&=\mathcal B_{\tau,\upsilon}(j)&&\bigl(\because\ \blkref{claim_matching_pair_component_basepoint}\bigr)\\
+m(p(j))&\in\mathcal B_{\tau,\upsilon}(p(j))&&\bigl(\because\ \blkref{def_matching_pair_component_minimum}\bigr)\\
+m(p(j))&\in\mathcal B_{\tau,\upsilon}(j)&&\bigl(\because\ \text{合併の等号による所属の移し替え}\bigr)\\
+m(j)&\in\mathcal B_{\tau,\upsilon}(j)&&\bigl(\because\ \blkref{def_matching_pair_component_minimum}\bigr)\\
+m(j)&\in\mathcal B_{\tau,\upsilon}(p(j))&&\bigl(\because\ \text{合併の等号による所属の移し替え}\bigr)\\
+m(p(j))&\preceq m(j)&&\bigl(\because\ \blkref{def_matching_pair_component_minimum}\text{ の最小性}\bigr)\\
+m(j)&\preceq m(p(j))&&\bigl(\because\ \blkref{def_matching_pair_component_minimum}\text{ の最小性}\bigr)\\
+m(p(j))&=m(j)&&\bigl(\because\ \text{順序の反対称律}\bigr)
 \end{aligned}`),
                       displayMath(String.raw`\begin{aligned}
 p(j)\in C_{\tau,\upsilon}
