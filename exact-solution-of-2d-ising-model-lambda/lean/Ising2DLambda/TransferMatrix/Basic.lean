@@ -91,13 +91,37 @@ def edgeOfRow (side : Bool) (i j : ZMod L) : Edge L :=
     have h := rowColumnIndex_lt L i j
     cases side <;> simp <;> omega⟩
 
-/-- 人手証明の Step 2（分解の一意性）の前半。番号を `L` で割った商が行番号である。 -/
+/-- 人手証明の 1 つめ: `n_h = (k ↦ k+1) ∘ ((a,b) ↦ La+b) ∘ (s × s)`（`n_v` は最後を `k ↦ L²+k+1` に替える）。
+`edgeOfRow` の番号に 1 を足したものが `def_edge_numbering` の `n_h(i,j)`・`n_v(i,j)` であり、
+横向き・縦向きの中での 0 始まりの番号は `L·s(i)+s(j)` である。 -/
 lemma edgeIndex_edgeOfRow (side : Bool) (i j : ZMod L) :
     edgeIndex L (edgeOfRow L side i j) = j.val + L * i.val := by
   have h := rowColumnIndex_lt L i j
   cases side with
-  | false => simp [edgeIndex, edgeOfRow]; omega
-  | true => simp [edgeIndex, edgeOfRow]
+  | false =>
+    -- 横向き: 番号 + 1 = n_h(i,j) = L·s(i)+s(j)+1
+    have hnum : ((edgeOfRow L false i j).val : ℤ) + 1 = horizontalEdgeNumber L (i, j) := by
+      simp [edgeOfRow, horizontalEdgeNumber, residueRepresentative]; ring
+    have hlt : (edgeOfRow L false i j).val < L ^ 2 := by simpa [edgeOfRow] using h
+    have hz : ((edgeOfRow L false i j).val : ℤ) = ((j.val + L * i.val : ℕ) : ℤ) := by
+      have := hnum
+      simp only [horizontalEdgeNumber, residueRepresentative] at this
+      push_cast
+      rw [add_right_cancel this, add_comm]
+    rw [edgeIndex, if_pos hlt]
+    exact_mod_cast hz
+  | true =>
+    -- 縦向き: 番号 + 1 = n_v(i,j) = L²+L·s(i)+s(j)+1
+    have hnum : ((edgeOfRow L true i j).val : ℤ) + 1 = verticalEdgeNumber L (i, j) := by
+      simp [edgeOfRow, verticalEdgeNumber, residueRepresentative]; ring
+    have hlt : ¬ (edgeOfRow L true i j).val < L ^ 2 := by simp [edgeOfRow]
+    have hz : ((edgeOfRow L true i j).val : ℤ) = ((L ^ 2 + (j.val + L * i.val) : ℕ) : ℤ) := by
+      have := hnum
+      simp only [verticalEdgeNumber, residueRepresentative] at this
+      push_cast
+      rw [add_right_cancel this, add_assoc, add_comm (((L : ℤ) * _)) _]
+    have hval : (edgeOfRow L true i j).val = L ^ 2 + (j.val + L * i.val) := by exact_mod_cast hz
+    rw [edgeIndex, if_neg hlt, hval, Nat.add_sub_cancel_left]
 
 lemma edgeRow_edgeOfRow (side : Bool) (i j : ZMod L) :
     edgeRow L (edgeOfRow L side i j) = i.val := by
