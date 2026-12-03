@@ -262,6 +262,25 @@ const chapter_tools = defineSection({
                       },
                       {
                         role: "prerequisiteDefinition",
+                        element: {
+                          id: "tools_definition_integer_numbers_notation",
+                          kind: "definition",
+                          title: { text: "整数の記法" },
+                          labels: ["def_integer_numbers_notation"],
+                          habitat: "Z",
+                          statement: [
+                            paragraph([
+                              "整数の集合を ",
+                              math(String.raw`\mathbb{Z}:=\{\ldots,-2,-1,0,1,2,\ldots\}`),
+                              " と書く。整数の加法・減法・乗法・順序は通常のものを用いる。Lean でこの集合に対応する型は ",
+                              math(String.raw`\texttt{Int}`),
+                              " である。",
+                            ]),
+                          ],
+                        },
+                      },
+                      {
+                        role: "prerequisiteDefinition",
                         element:
                           {
                             id: "free_entropy_definition_prime_exponent",
@@ -99210,7 +99229,11 @@ P(\mathcal D_\tau,T_P)&=P
                       displayMath(String.raw`r\in T_P\iff p(\vec e)\in P\qquad\bigl(\because\ \blkref{claim_local_pairing_matching_label_support}\bigr)`),
                       paragraph(["まず ", math(String.raw`r\in T`), " とする。", ref("claim_tagged_matching_nonzero_support"), " により ", math(String.raw`\vec e,\vec f`), " は同じ始点を持つ。もし ", math(String.raw`p(\vec e)\notin P`), " なら、", ref("def_tagged_matching_complement_edges"), " により同じ台の長い標識の対 ", math(String.raw`q\in E_D\setminus T`), " がある。", ref("claim_tagged_matching_nonzero_support"), " より ", math(String.raw`q`), " はその台の二つの向き付き辺を含み、", math(String.raw`\vec e`), " も含む。", ref("claim_perfect_matching_enumeration_complete"), " の完全列挙では各向き付き辺はただ一つの昇順対に現れるので ", math(String.raw`r=q`), " となるが、", math(String.raw`r\in T`), " と ", math(String.raw`q\notin T`), " に矛盾する。ゆえに ", math(String.raw`p(\vec e)\in P`), "、従って ", math(String.raw`r\in T_P`), " である。"]),
                       paragraph(["逆に ", math(String.raw`r\in T_P`), " とする。もし ", math(String.raw`r\notin T`), " なら ", math(String.raw`r\in E_D\setminus T`), " であり、", ref("claim_tagged_matching_nonzero_support"), " により ", math(String.raw`\vec f=\iota(\vec e)`), " である。", ref("def_edge_reversal"), " より両者の台は ", math(String.raw`p(\vec e)`), " であり、", ref("def_tagged_matching_complement_edges"), " により ", math(String.raw`p(\vec e)\notin P`), " となる。これは ", math(String.raw`r\in T_P`), " に矛盾する。従って ", math(String.raw`r\in T`), " である。"]),
-                      paragraph(["二つの包含から ", math(String.raw`T_P=T`), " を得る。共通の ", math(String.raw`E_D`), " から同じ集合を除けば長い標識の集合も等しい。辺長一で同じ二元対に二種類の寄与があっても、短い標識への所属は ", math(String.raw`T`), " で判定しており、二元対の形から推測していない。"]),
+                      displayMath(String.raw`\begin{aligned}
+T_P&=T&&\bigl(\because\ \text{上の二つの包含と集合の外延性}\bigr)\\
+E_D\setminus T_P&=E_D\setminus T&&\bigl(\because\ T_P=T\text{ と集合の差の定義}\bigr)
+\end{aligned}`),
+                      paragraph(["辺長一で同じ二元対に二種類の寄与があっても、短い標識への所属は ", math(String.raw`T`), " で判定しており、二元対の形から推測していない。"]),
                     ],
                   },
                 },

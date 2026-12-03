@@ -997,6 +997,7 @@ export const ALL_LABELS = [
   "def_integer_matrix",
   "def_integer_matrix_determinant",
   "def_integer_matrix_product",
+  "def_integer_numbers_notation",
   "def_integer_polynomial_qbar_lift",
   "def_integer_polynomial_substitution",
   "def_integer_sequence_level_crossing_counts",
