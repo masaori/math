@@ -680,7 +680,6 @@ targets=(
   Ising2D.Conjugation.conj_mul_tensorPow_of_necSuf
   Ising2D.Conjugation.conj_one_tensorPow_of_necSuf
   Ising2D.Conjugation.T_mul
-  Ising2D.Conjugation.T_one
   Ising2D.Conjugation.T_add
   Ising2D.Conjugation.T_comp
   Ising2D.Conjugation.TMonoidHom
@@ -702,14 +701,9 @@ targets=(
   Ising2D.Conjugation.matrixConjRingAutHom_nonsingInvUnit
   Ising2D.TConj
   Ising2D.TConj_apply
-  Ising2D.TConj_linear
   Ising2D.TConj_trans
   Ising2D.TV
-  Ising2D.TV_apply
   Ising2D.TV_eq_TConj
-  Ising2D.TV_linear
-  Ising2D.TV_mul
-  Ising2D.TV_one
   Ising2D.ActsBy
   Ising2D.ActsBy.comp
   Ising2D.ActsBy.eigen

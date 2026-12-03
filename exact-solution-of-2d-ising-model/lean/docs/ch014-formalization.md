@@ -117,9 +117,9 @@
 | `cosh_sinh_coefficient_conversion_for_check` | `Ising2D.conversion_H1Plus_checkZ_even` ほか 8 本（人手の補題 1・補題 2 と代入の鎖どおり） | 補題 1 は `NecSuf.iterComm_smul_left`（台は引き算と積があればよく、スカラーは任意のモノイド）。8 本は補題 1 と `NecSuf.nested_*` の特殊化から具体版と同じ手順で得る（導出は `Ising2D.adPow_smul_left_of_necSuf`・`conversion_*_of_necSuf`） |
 | `extract_taylor_coefficient_of_check_Z_Y` | `Ising2D.extract_taylor_H1Plus_checkZ` ほか 4 本（各項の鎖と `exponential_series_of_even_odd_power_terms` の適用が人手どおり） | 置かない（このファイル固有の段は ℂ の積の並べ替えと実数の積の像だけで、部品の係数変換とノルムの評価はそれぞれ既存の必要十分版を持つ） |
 | `T_actions_on_check_Z_Y` / `calc_of_TxT_check_Z_Y` | `Ising2D.actsBy_TConj_V1plusHalf` / `actsBy_TConj_V2H2Form_check` ほか | 既存の `NecSuf.twoDimConjMat` / `exp_conj_two_dim_actsBy` / `conj_smul_eq` |
-| `linearity_of_T` | `Ising2D.linearity_of_T_on_check` | 既存の `Ising2D.TConj_linear`（任意の環 + ℂ-代数） |
-| `linearity_of_T_on_check_Z_Y` | `Ising2D.linearity_of_T_V1plusHalf` | 既存の `Ising2D.TConj_linear` の半指数行列への特殊化 |
-| `linearity_of_T_V2` | `Ising2D.linearity_of_T_V2` | 既存の `Ising2D.TConj_linear` の `V_2` への特殊化 |
+| `linearity_of_T` | `Ising2D.linearity_of_T_on_check` | 置かない（必要十分版の側では `NecSuf/TVActionSandwich.lean` の `NecSuf.TConj'` の `map_add'`・`map_smul'` が線型性の証明を持ち、`ActsBy'.comp` がそれを使う） |
+| `linearity_of_T_on_check_Z_Y` | `Ising2D.linearity_of_T_V1plusHalf` | 置かない（`linearity_of_T` と同じ） |
+| `linearity_of_T_V2` | `Ising2D.linearity_of_T_V2` | 置かない（`linearity_of_T` と同じ） |
 | `def_B1_theta_B2` | 既存の `Ising2D.B1mat` / `B2mat`（最初から `θ : ℂ` 一般） | 既存の `NecSuf.twoDimConjMat` |
 | `factorization_of_A_theta_general` | `Ising2D.factorization_of_A_theta_general`（人手の準備・Step 1〜6 の calc から組み立てる。既存の `Ising2D.B1_mul_B2_mul_B1_eq_AMat` の一括計算は使わない） | （2×2 行列の計算そのもので、取り払える構造が無い） |
 | `pair_of_matrices_times_matrix_times_column_associative` | `Ising2D.rowMulCol_rowMul_assoc` | `NecSuf.rowMul2Col_rowMul2_assoc`（`Ising2D/NecSuf/PairTimesMatrixTimesColumnAssociative.lean`。係数は可換半環、台は加群。係数の積の可換性は外せない。導出は `Ising2D.rowMulCol_rowMul_assoc_of_necSuf`） |

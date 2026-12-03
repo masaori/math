@@ -109,9 +109,8 @@ Ising2D.NecSuf.Conj.conjMulAutHom : Mˣ →* MulAut M
 
 なお既存の具体版ファイルにある一般環版 `Ising2D.Conjugation.T` は、必要十分版の
 `Conj.conjMonoidHom` と**定義的に等しい**（`Ising2D.Conjugation.T_eq_conjMonoidHom` は `rfl`）。
-既存の具体版は mathlib の `ConjAct` 経由で加法性まで一括に得ていたが、その経路では
-「どの性質にどの仮定が効いているか」が `MulSemiringAction` インスタンスの中に隠れる。
-必要十分版はそこを開いて、仮定ごとに分けた形で置き直したものである。
+一般環版の側は `T_mul`・`T_add`・`T_comp` を環の公理から直接示し、`TMonoidHom`（`TConj` の材料）にまとめる。
+必要十分版は、それぞれの性質にどの仮定が効いているかを、仮定ごとに分けた形で置き直したものである。
 
 ## 5. 本文（人手証明）へは持ち込まない
 

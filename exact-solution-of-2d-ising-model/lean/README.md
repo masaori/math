@@ -940,7 +940,6 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.Conjugation.mul_mul_inv_rev_matrix` / `inv_rev_mul_mul_matrix` / `mulUnitOfChains` / `units_mul_inv_rev_matrix` | `(GH)(H^{-1}G^{-1}) = I`・`(H^{-1}G^{-1})(GH) = I`（各 5 行）、2 本から組んだ単元（`GH` は正則。`mulUnitOfChains_eq_mul` で `G * H` と同じ）、`(GH)^{-1} = H^{-1}G^{-1}`（5 行。値が `GH` のどの単元についても） | `<conjugation_is_ring_homomorphism>` 合成則の準備 |
 | `Ising2D.Conjugation.conj_comp_matrix` / `conj_comp_matrix_of_chains` | `(T_G ∘ T_H)(X) = T_{GH}(X)`（人手の合成則の鎖の 8 行。`T_{GH}` は値が `GH` の単元の共役、2 本の鎖から組んだ単元で述べたものが `_of_chains`） | `<conjugation_is_ring_homomorphism>` 合成則 |
 | `Ising2D.Conjugation.T_mul` | 共役写像は乗法的（一般の環 `R` の単元。人手と 1 対 1 ではない） | `<conjugation_is_ring_homomorphism>` (1) |
-| `Ising2D.Conjugation.T_one` | 共役写像は単位的 | `<conjugation_is_ring_homomorphism>` (2) |
 | `Ising2D.Conjugation.T_comp` | `T_A ∘ T_B = T_{AB}` | `<conjugation_is_ring_homomorphism>` (3) |
 | `Ising2D.Conjugation.TMonoidHom` | `B ↦ T_B` は群準同型 `Rˣ →* RingAut R` | (3) の言い換え |
 | `Ising2D.Conjugation.matrix_conj_*` | 一般の環の版を `Matrix.inv` の記法で述べた版（人手と 1 対 1 ではない。1 対 1 は上の `conj_*_matrix`） | 原文の記法に寄せた版 |
@@ -1010,10 +1009,10 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.V2Units` / `Ising2D.isUnit_V2` / `Ising2D.V2Units_inv_val` | **`def_transfer_matrix` の `V_2`** の単元と可逆性と逆元 `(a^{-1})_ℂ exp(-Y)`（`K_2 > 0`。人手の二つの鎖 `V2_mul_V2Inv`・`V2Inv_mul_V2` から作る。`EigenvalueProblem/ReductionToATheta/DefinitionVPlus.lean`） | `V2_invertible` |
 | `Ising2D.H1JordanWigner` / `sum_sigmaZ_sigmaZ_eq_jordanWigner` / `V1PauliForm_eq_jordanWigner` / `V1_in_Z_Y_epsilon` | `V_1 = exp(iK_1(Y_1Z_2+⋯+Y_{M-1}Z_M-εY_MZ_1))`（最後が `def_transfer_matrix` の `V_1` について） | `V1_in_Z_Y_epsilon` |
 | `Ising2D.TConj` | `T_g : X ↦ g X g⁻¹` を **ℂ-代数自己同型**として | `def_T_g` |
-| `Ising2D.TConj_linear` / `TConj_trans` | `T_g` の ℂ-線型性、`T_g ∘ T_h = T_{gh}` | `linearity_of_T`, `conjugation_is_ring_homomorphism` (3) |
+| `Ising2D.linearity_of_T_on_check` | `T_g` の ℂ-線型性（`Mat(2^M, ℂ)` の単元 `g`、人手の 6 行の鎖と 1 対 1） | `linearity_of_T` |
+| `Ising2D.TConj_trans` | `T_g ∘ T_h = T_{gh}` | `conjugation_is_ring_homomorphism` (3) |
 | `Ising2D.TV` | `T_{(V)}(X) = T_{g_1}(T_{g_2}(T_{g_1}(X)))` | `def_T_V` |
 | `Ising2D.TV_eq_TConj` | `T_{(V)} = T_{g_1 g_2 g_1}`（合成則の帰結） | `def_T_V` の系（新規） |
-| `Ising2D.TV_linear` / `TV_mul` / `TV_one` | `T_{(V)}` の ℂ-線型性・乗法性・単位性 | `linearity_of_T` |
 | `Ising2D.ActsBy` | 行ベクトル記法 `(T z, T y) = (z, y) B` | `T_V_hatZ_hatY` の記法 |
 | `Ising2D.ActsBy.comp` | 合成則 `Q P`（原文の `B_1 B_2 B_1` の根拠） | `T_V_hatZ_hatY` の証明 |
 | `Ising2D.ActsBy.eigen` | **固有ベクトルの移送**（`B v = λ v ⇒ T(v_0 z + v_1 y) = λ(⋯)`） | 整数運動量の経路（`RoutesNotAdopted/IntegerMomentum/DefinitionFermiPsi.lean`）が使う一般補題 |

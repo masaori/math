@@ -7,8 +7,7 @@
   * `TV1_hatZ_hatY_011_definition_T_g`（ラベル `def_T_g`）
     — `g ∈ (Mat(2^M,ℂ))^×` に対し `T_g : h ↦ g h g⁻¹`（`TConj`・`TConj_apply`）
   * `TV1_hatZ_hatY_015_claim_linearity_of_T`（ラベル `linearity_of_T`）
-    — `T` の ℂ-線型性。本文の 6 行の鎖と 1 対 1 の具体版は `ClaimTActionsOnCheck.lean` の `linearity_of_T_on_check`。
-      本ファイルの `TConj_linear` は任意の ℂ 上の環の上の形で、本文と 1 対 1 ではない
+    — `T` の ℂ-線型性。本文の 6 行の鎖と 1 対 1 の具体版は `ClaimTActionsOnCheck.lean` の `linearity_of_T_on_check`
   * `TV1_hatZ_hatY_017_definition_A_theta`（ラベル `def_A_theta`）— `A(θ)`。
     章立ての組み直しで `structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts` へ移った
 * 参照用ノート `structured-latex/notes/integer_momentum_route_not_adopted.ts`（整数運動量の経路。本文から退避した）
@@ -26,8 +25,7 @@
 * `T_g` は既存の `Ising2D.Conjugation.*`（`Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/ClaimConjugationIsRingHom.lean`）を
   再利用する。あちらで `T B (A) = B A B⁻¹` が環自己同型であることまで証明済みなので、
   ここでは `commutes'`（スカラーを固定すること）だけを足して **ℂ-代数自己同型 `A ≃ₐ[ℂ] A`**
-  に持ち上げる（`TConj`）。乗法性・単位性は `AlgEquiv` の構造からただちに従う
-  （ℂ-線型性の本文どおりの具体版は `linearity_of_T_on_check`）。
+  に持ち上げる（`TConj`）。ℂ-線型性の本文どおりの具体版は `linearity_of_T_on_check`。
 * 原文の行ベクトル記法 `(T z, T y) = (z, y) B` を述語 `ActsBy T z y B` として定義する。
   この記法のもとで合成則は `ActsBy T z y P → ActsBy S z y Q → ActsBy (S ∘ₗ T) z y (Q * P)`
   となる（`ActsBy.comp`）。原文が `T_{(V)} = T_{V_1^{1/2}} ∘ T_{V_2} ∘ T_{V_1^{1/2}}` の
@@ -87,17 +85,6 @@ def TConj (g : Aˣ) : A ≃ₐ[ℂ] A :=
 @[simp]
 theorem TConj_apply (g : Aˣ) (x : A) : TConj g x = (g : A) * x * ((g⁻¹ : Aˣ) : A) := rfl
 
-/-- `T_g` は ℂ-線型（任意の ℂ 上の環 `A` の上の形。本文 `linearity_of_T` の 6 行の鎖と 1 対 1 の具体版は `linearity_of_T_on_check`）。 -/
-theorem TConj_linear (g : Aˣ) (a b : ℂ) (z y : A) :
-    TConj g (a • z + b • y) = a • TConj g z + b • TConj g y := by
-  change (g : A) * (a • z + b • y) * ((g⁻¹ : Aˣ) : A)
-      = a • ((g : A) * z * ((g⁻¹ : Aˣ) : A))
-        + b • ((g : A) * y * ((g⁻¹ : Aˣ) : A))
-  rw [mul_add]
-  rw [add_mul]
-  rw [mul_smul_comm, mul_smul_comm]
-  rw [smul_mul_assoc, smul_mul_assoc]
-
 /-- 合成則 `T_g ∘ T_h = T_{g h}`（原文 `conjugation_is_ring_homomorphism` (3) の言い換え）。 -/
 theorem TConj_trans (g h : Aˣ) : (TConj h).trans (TConj g) = TConj (g * h) := by
   ext x
@@ -112,25 +99,9 @@ theorem TConj_trans (g h : Aˣ) : (TConj h).trans (TConj g) = TConj (g * h) := b
 def TV (g1 g2 : Aˣ) : A ≃ₐ[ℂ] A :=
   (TConj g1).trans ((TConj g2).trans (TConj g1))
 
-@[simp]
-theorem TV_apply (g1 g2 : Aˣ) (x : A) :
-    TV g1 g2 x = TConj g1 (TConj g2 (TConj g1 x)) := rfl
-
 /-- `T_{(V)}` は単一の共役 `T_{g_1 g_2 g_1}` に等しい（合成則の帰結）。 -/
 theorem TV_eq_TConj (g1 g2 : Aˣ) : TV g1 g2 = TConj (g1 * g2 * g1) := by
   rw [TV, TConj_trans, TConj_trans]
-
-/-- `T_{(V)}` は ℂ-線型（`T_{(V)}` が ℂ 代数の自己同型であることから `map_add`・`map_smul` で。本文 `linearity_of_T` の具体版は `linearity_of_T_on_check`）。 -/
-theorem TV_linear (g1 g2 : Aˣ) (a b : ℂ) (z y : A) :
-    TV g1 g2 (a • z + b • y) = a • TV g1 g2 z + b • TV g1 g2 y := by
-  rw [map_add, map_smul, map_smul]
-
-/-- `T_{(V)}` は乗法的。 -/
-theorem TV_mul (g1 g2 : Aˣ) (x y : A) : TV g1 g2 (x * y) = TV g1 g2 x * TV g1 g2 y :=
-  map_mul _ _ _
-
-/-- `T_{(V)}` は単位的。 -/
-theorem TV_one (g1 g2 : Aˣ) : TV g1 g2 (1 : A) = 1 := map_one _
 
 end Conj
 

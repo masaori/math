@@ -37,14 +37,11 @@
 
 ## 一般の環での形（下の節 `Ring`）
 
-本ファイルではさらに
-* 一般の環 `R` とその可逆元 `B : Rˣ` に対して定式化し（行列環はその特別な場合）、
-* さらに mathlib の `ConjAct` 作用（`MulSemiringAction (ConjAct Rˣ) R`）と一致することを示して、
-  加法性まで込めた「環準同型」であることを既存結果に接続する。
+節 `Ring` は、一般の環 `R` とその可逆元 `B : Rˣ` に対する `T` と、`T_g` を ℂ 代数の自己同型に持ち上げる
+`TConj`（`DefinitionTgAndTV.lean`）の材料 `T_mul`・`T_add`・`T_comp`・`T_T`・`TMonoidHom` だけを持つ（人手と 1 対 1 ではない）。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
-import Mathlib.Algebra.Ring.Action.ConjAct
 import Mathlib.Data.Complex.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
@@ -57,12 +54,6 @@ variable {R : Type*} [Ring R]
 /-- 共役写像 `T_B(A) = B A B⁻¹`（`B` は環 `R` の可逆元）。 -/
 def T (B : Rˣ) (A : R) : R := (B : R) * A * ((B⁻¹ : Rˣ) : R)
 
-@[simp]
-theorem T_apply (B : Rˣ) (A : R) : T B A = (B : R) * A * ((B⁻¹ : Rˣ) : R) := rfl
-
-/-- `T_B` は mathlib の共役作用 `ConjAct Rˣ ↷ R` そのものである。 -/
-theorem T_eq_conjAct_smul (B : Rˣ) (A : R) : T B A = ConjAct.toConjAct B • A := rfl
-
 /-- **(1) 乗法的**（一般の環の単元）: `T_B(A C) = T_B(A) T_B(C)`。
 
 結合律と `B⁻¹ B = I` を挿し込む計算だけで示す（mathlib の群作用の一般論には委ねない）。
@@ -74,39 +65,20 @@ theorem T_mul (B : Rˣ) (A C : R) : T B (A * C) = T B A * T B C := by
         rw [B.inv_mul]; simp only [mul_one]
     _ = T B A * T B C := by simp only [T, mul_assoc]
 
-/-- **(2) 単位的**: `T_B(1) = 1`。原文どおり `B I B⁻¹ = B B⁻¹ = I`。 -/
-theorem T_one (B : Rˣ) : T B (1 : R) = 1 := by
-  rw [T, mul_one, B.mul_inv]
-
 /-- 加法性（原文は明示していないが、「環準同型」であるために必要）。
 分配律だけで従う。 -/
 theorem T_add (B : Rˣ) (A C : R) : T B (A + C) = T B A + T B C := by
   simp only [T, mul_add, add_mul]
 
-/-- 共役写像を環準同型（実際には環自己同型）としてまとめたもの。
-中身の 3 性質は上の `T_mul` / `T_one` / `T_add`（いずれも原文の計算そのもの）で与える。 -/
-def TRingHom (B : Rˣ) : R →+* R where
-  toFun := T B
-  map_one' := T_one B
-  map_mul' := T_mul B
-  map_zero' := by simp [T]
-  map_add' := T_add B
-
-@[simp]
-theorem coe_TRingHom (B : Rˣ) : ⇑(TRingHom B) = T B := rfl
-
 /-- **(3) 合成則**: `T_A ∘ T_B = T_{A B}`。 -/
 theorem T_comp (A B : Rˣ) : T A ∘ T B = T (A * B) := by
   funext x
-  simp only [Function.comp_apply, T_apply, Units.val_mul, mul_inv_rev, Units.val_mul]
+  simp only [Function.comp_apply, T, Units.val_mul, mul_inv_rev, Units.val_mul]
   simp only [mul_assoc]
 
 /-- 合成則の各点版。 -/
 theorem T_T (A B : Rˣ) (x : R) : T A (T B x) = T (A * B) x :=
   congrFun (T_comp A B) x
-
-/-- 原文 Step 3 で用いられる逆元公式 `(A B)⁻¹ = B⁻¹ A⁻¹`（mathlib の `mul_inv_rev`）。 -/
-theorem inv_mul_rev (A B : Rˣ) : (A * B)⁻¹ = B⁻¹ * A⁻¹ := mul_inv_rev A B
 
 /-- 合成則 (3) を「`B ↦ T_B` は群準同型 `Rˣ →* RingAut R` である」という形で述べたもの。 -/
 def TMonoidHom : Rˣ →* RingAut R where
@@ -119,9 +91,6 @@ def TMonoidHom : Rˣ →* RingAut R where
       map_add' := T_add B }
   map_one' := by ext x; simp [T]
   map_mul' A B := by ext x; simpa using (T_T A B x).symm
-
-@[simp]
-theorem TMonoidHom_apply (B : Rˣ) (x : R) : TMonoidHom B x = T B x := rfl
 
 end Ring
 

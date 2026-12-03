@@ -370,12 +370,6 @@ theorem linearity_of_T_on_check (g : (TensorPow M)ˣ) (a b : ℂ) (X W : TensorP
     _ = a • TConj g X + b • TConj g W := by
         rw [TConj_apply, TConj_apply]                                            -- `def_T_g` を 2 か所
 
-/-- 具体版の主張が、任意の ℂ 上の環の上の `TConj_linear` を有限複素行列へ特殊化したものと同じであることを記録する。 -/
-theorem linearity_of_T_on_check_from_general (g : (TensorPow M)ˣ)
-    (a b : ℂ) (X W : TensorPow M) :
-    TConj g (a • X + b • W) = a • TConj g X + b • TConj g W :=
-  TConj_linear g a b X W
-
 /-- **本文 `linearity_of_T_on_check_Z_Y`**: `g = (V_1^{(+)})^{1/2}` への特殊化。
 人手は `μ ∈ M̌` について述べるが、証明（`linearity_of_T` の代入）は `μ` の範囲を使わないので、
 `T_V_plus_check_Z_Y`（`TVPlus_checkZ_checkY`）と同じく任意の `μ : ℤ` について述べる。 -/
