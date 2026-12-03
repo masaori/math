@@ -21466,7 +21466,9 @@ x&=\tau(\tau(x))&&\bigl(\because\ \blkref{def_fixed_point_free_involution}\bigr)
                       paragraph(["である。空集合では両列は空列である。"]),
                     ],
                     proof: [
-                      paragraph([ref("claim_matching_pair_coloring_alternates"), " より、各 ", math(String.raw`c\in C`), " に対して ", math(String.raw`\tau(c)\notin C`), " である。各昇順対 ", math(String.raw`q_\tau(c)`), " の二端点のうち ", math(String.raw`C`), " に入るものは ", math(String.raw`c`), " だけである。したがって ", math(String.raw`q_\tau(c)=q_\tau(d)`), " なら、第一色側の端点を取って ", math(String.raw`c=d`), " となる。", math(String.raw`w`), " に重複がないので ", math(String.raw`\mathcal L_\tau(w)`), " にも重複はない。"]),
+                      paragraph(["各 ", math(String.raw`c\in C`), " に対して"]),
+                      displayMath(String.raw`\tau(c)\notin C\quad\bigl(\because\ \blkref{claim_matching_pair_coloring_alternates}\bigr)`),
+                      paragraph(["各昇順対 ", math(String.raw`q_\tau(c)`), " の二端点のうち ", math(String.raw`C`), " に入るものは ", math(String.raw`c`), " だけである。したがって ", math(String.raw`q_\tau(c)=q_\tau(d)`), " なら、第一色側の端点を取って ", math(String.raw`c=d`), " となる。", math(String.raw`w`), " に重複がないので ", math(String.raw`\mathcal L_\tau(w)`), " にも重複はない。"]),
                       paragraph(["第一マッチング ", math(String.raw`\mathcal D_\tau`), " の任意の昇順対 ", math(String.raw`(a,b)`), " を取る。", ref("claim_matching_pair_orientation_product"), " の『選んだ端点と昇順対』の対応より、ある ", math(String.raw`c\in C`), " について ", math(String.raw`(a,b)=q_\tau(c)`), " である。", math(String.raw`w`), " は ", math(String.raw`C`), " の全元を含むので、この対は ", math(String.raw`\mathcal L_\tau(w)`), " に現れる。逆に、各 ", math(String.raw`q_\tau(c)`), " は第一マッチングの対である。よって列は全昇順対を一度ずつ含む。"]),
                       paragraph(["各 ", math(String.raw`c\in C`), " について、", math(String.raw`c\prec\tau(c)`), " なら ", math(String.raw`q_\tau(c)=(c,\tau(c))`), " で、第一色側を先にした列は ", math(String.raw`[c,\tau(c)]`), " となる。逆に ", math(String.raw`\tau(c)\prec c`), " なら ", math(String.raw`q_\tau(c)=(\tau(c),c)`), " で、", math(String.raw`\tau(c)\notin C`), " より向きを戻した列は再び ", math(String.raw`[c,\tau(c)]`), " である。列の各対に同じ操作を施して連結すると"]),
                       displayMath(String.raw`\begin{aligned}
