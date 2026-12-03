@@ -25,9 +25,10 @@
   スカラー倍 `tensorPow_smul_apply`・`matrix_conf_smul_apply`（`def_matrix_scalar_multiple`）である。
   共役転置の値は型 `Matrix (Conf M) (Conf M) ℂ` と書かれるので、その積・和・スカラー倍は `matrix_conf_*` の形を引く。
 * 複素共役の性質は `Fin n` の場合と同じ具体版 `complex_conjugate_star_finite_sum`（`complex_conjugate_of_sum` の `m = n`）・
-  `complex_conjugate_of_sum_two`（`m = 2`）・`complex_conjugate_of_product_eq` を引く。`ℂ` の積の可換性（`complex_numbers_form_a_field`）は `mul_comm`。
+  `complex_conjugate_of_sum_two`（`m = 2`）・`complex_conjugate_of_product_eq` を引く。`ℂ` の積の可換性（`complex_numbers_form_a_field`）は、主張から取り出した `complex_numbers_form_a_field_mul_comm` を引く。
 * 行列の等号は、番号で読んだ全ての成分の等号にする（`tensorPow_entries_by_kronecker_numbering`、`def_complex_matrices`）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.DefinitionConjugateTransposeAndHermitian
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifferenceStarForm
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
@@ -51,7 +52,7 @@ theorem conjTranspose_mul_tensorPow {M : ℕ} (A B : TensorPow M) : (A * B)ᴴ =
     _ = ∑ j : Fin n, star (A (σ l) (σ j)) * star (B (σ j) (σ k)) := by
         simp only [complex_conjugate_of_product_eq]                              -- `complex_conjugate_of_product` を各項へ
     _ = ∑ j : Fin n, star (B (σ j) (σ k)) * star (A (σ l) (σ j)) :=
-        Finset.sum_congr rfl fun _ _ => mul_comm _ _                             -- 積の可換性を各項へ（`complex_numbers_form_a_field`）
+        Finset.sum_congr rfl fun _ _ => complex_numbers_form_a_field_mul_comm _ _      -- 積の可換性を各項へ（`complex_numbers_form_a_field`）
     _ = ∑ j : Fin n, Bᴴ (σ k) (σ j) * Aᴴ (σ j) (σ l) := by
         simp only [matrix_conf_conjTranspose_apply]                              -- `def_hermitian_positive_definite` を各項へ
     _ = (Bᴴ * Aᴴ) (σ k) (σ l) :=

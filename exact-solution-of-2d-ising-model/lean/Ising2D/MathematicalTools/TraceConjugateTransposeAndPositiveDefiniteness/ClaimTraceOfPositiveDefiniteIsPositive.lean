@@ -31,6 +31,7 @@
   正定値は、添字 `Conf M` の行列には述語 `IsPositiveDefiniteTensorPow` を置き、添字 `Fin n` の行列には主張の中に同じ条件を書き下す。
 - 人手の `n ∈ ℤ_{≥1}` は仮定 `1 ≤ n` で受け取る。`r_1` は添字 `⟨0, _⟩ : Fin n` の `r` である。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealSymmetricMatrixIsHermitian
@@ -107,7 +108,7 @@ theorem conjugate_bilinear_value_basis_eq_diag {n : ℕ} (A : Matrix (Fin n) (Fi
     _ = ∑ i, ∑ l, (kroneckerDelta i k * A i l) * kroneckerDelta l k := by         -- `\overline{δ_{ik}} = δ_{ik}` を各項へ
         simp only [star_kroneckerDelta]
     _ = ∑ i, ∑ l, kroneckerDelta i k * (A i l * kroneckerDelta l k) :=            -- 積の結合律を各項へ（`complex_numbers_form_a_field`）
-        Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun l _ => mul_assoc _ _ _
+        Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun l _ => complex_numbers_form_a_field_mul_assoc _ _ _
     _ = ∑ i, kroneckerDelta i k * ∑ l, A i l * kroneckerDelta l k :=              -- 分配律を項の数だけ繰り返す（`complex_numbers_form_a_field`）
         Finset.sum_congr rfl fun i _ => (Finset.mul_sum _ _ _).symm
     _ = ∑ i, kroneckerDelta i k * ∑ l, A i l * (1 : Matrix (Fin n) (Fin n) ℂ) l k := by  -- `def_identity_matrix` を各項へ

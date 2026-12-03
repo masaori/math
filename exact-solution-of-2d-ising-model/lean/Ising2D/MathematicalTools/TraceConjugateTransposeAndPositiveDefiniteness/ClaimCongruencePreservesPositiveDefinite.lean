@@ -32,6 +32,7 @@
   mathlib の `Finset.mul_sum`・`Finset.sum_mul`・`Finset.sum_comm` を、人手と同じ 1 行に当たる段の中でだけ使う。
 - 人手の `n ∈ ℤ_{≥1}` は効かないので仮定に置かない（`n = 0` でも主張は成り立つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexConjugate
@@ -57,7 +58,7 @@ theorem conjugate_bilinear_value_of_congruence {n : ℕ} (A B : Matrix (Fin n) (
     _ = ∑ k, ∑ l, ∑ j, ∑ m, (star (x k) * (star (B j k) * (A j m * B m l))) * y l := by
         simp only [Finset.mul_sum, Finset.sum_mul]                                -- 分配律を項の数だけ繰り返す
     _ = ∑ k, ∑ l, ∑ j, ∑ m, star (x k) * star (B j k) * A j m * B m l * y l := by
-        simp only [← mul_assoc]                                                   -- 積の結合律を各項へ
+        simp only [← complex_numbers_form_a_field_mul_assoc]                                        -- 積の結合律を各項へ
     _ = ∑ j, ∑ m, ∑ k, ∑ l, star (x k) * star (B j k) * A j m * B m l * y l := by
         -- 加法の結合律・交換律による有限和の順序の入れ替え（`k,l,j,m` → `j,m,k,l`）
         refine (Finset.sum_congr rfl fun _ _ => Finset.sum_comm).trans ?_          -- `k,l,j,m` → `k,j,l,m`
@@ -66,9 +67,9 @@ theorem conjugate_bilinear_value_of_congruence {n : ℕ} (A B : Matrix (Fin n) (
         refine Finset.sum_comm.trans ?_                                           -- `k,j,m,l` → `j,k,m,l`
         exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm                     -- `j,k,m,l` → `j,m,k,l`
     _ = ∑ j, ∑ m, ∑ k, ∑ l, star (B j k) * star (x k) * A j m * B m l * y l := by
-        simp only [mul_comm (star (x _)) (star (B _ _))]                          -- 積の可換律を各項へ
+        simp only [complex_numbers_form_a_field_mul_comm (star (x _)) (star (B _ _))]                          -- 積の可換律を各項へ
     _ = ∑ j, ∑ m, ∑ k, ∑ l, (star (B j k) * star (x k) * A j m) * (B m l * y l) := by
-        simp only [mul_assoc (star (B _ _) * star (x _) * A _ _)]                 -- 積の結合律を各項へ
+        simp only [complex_numbers_form_a_field_mul_assoc (star (B _ _) * star (x _) * A _ _)]                 -- 積の結合律を各項へ
     _ = ∑ j, ∑ m, (∑ k, star (B j k) * star (x k)) * A j m * (∑ l, B m l * y l) := by
         -- 分配律を項の数だけ繰り返す
         refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun m _ => ?_

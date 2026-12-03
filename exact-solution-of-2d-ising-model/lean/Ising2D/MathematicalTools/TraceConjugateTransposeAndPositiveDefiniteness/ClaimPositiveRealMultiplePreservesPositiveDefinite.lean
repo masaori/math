@@ -20,12 +20,13 @@
 | `α, r ∈ ℝ_{>0}` なので `αr ∈ ℝ_{>0}`（`real_product_of_positives_is_positive`） | `real_product_of_positives_is_positive` |
 
 - 人手の鎖の「分配律を項の数だけ繰り返す」（`complex_numbers_form_a_field`）は、mathlib の `Finset.mul_sum` を、
-  人手と同じ 1 行に当たる段の中でだけ使う。積の結合律・可換律も同じ根拠で、`mul_assoc`・`mul_comm` を各項へ 1 回ずつ引く。
+  人手と同じ 1 行に当たる段の中でだけ使う。積の結合律・可換律は、主張から取り出した `complex_numbers_form_a_field_mul_assoc`・`complex_numbers_form_a_field_mul_comm` を各項へ 1 回ずつ引く。
 - 10〜13 段目（`α_ℂ r_ℂ = (αr)_ℂ`）は、`ClaimRealInclusionPreservesProduct.lean` の `real_inclusion_mul` の鎖と同じ計算である。
   人手がこのブロックの鎖の中に 4 行で書いているので、ここでも同じ 4 段で書く（`real_inclusion_mul` の 3・4 段目の ℝ の計算が、
   人手の 12 行目「ℝ の四則」の 1 段に当たる）。
 - 人手の `n ∈ ℤ_{≥1}` は効かないので仮定に置かない（`n = 0` でも主張は成り立つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimCongruencePreservesPositiveDefinite
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealMultipleOfHermitianIsHermitian
@@ -44,13 +45,13 @@ theorem conjugate_bilinear_value_of_positive_real_multiple {n : ℕ} (α : ℝ) 
       = ∑ k, ∑ l, (star (x k) * ((α : ℂ) • A) k l) * x l := rfl                 -- `def_conjugate_bilinear_value`
     _ = ∑ k, ∑ l, (star (x k) * ((α : ℂ) * A k l)) * x l := rfl                 -- `def_matrix_scalar_multiple` を各項へ
     _ = ∑ k, ∑ l, ((star (x k) * (α : ℂ)) * A k l) * x l := by
-        simp only [← mul_assoc (star (x _))]                                      -- 積の結合律を各項へ
+        simp only [← complex_numbers_form_a_field_mul_assoc (star (x _))]                                      -- 積の結合律を各項へ
     _ = ∑ k, ∑ l, (((α : ℂ) * star (x k)) * A k l) * x l := by
-        simp only [mul_comm (star (x _)) (α : ℂ)]                                 -- 積の可換律を各項へ
+        simp only [complex_numbers_form_a_field_mul_comm (star (x _)) (α : ℂ)]                                 -- 積の可換律を各項へ
     _ = ∑ k, ∑ l, ((α : ℂ) * (star (x k) * A k l)) * x l := by
-        simp only [mul_assoc (α : ℂ) (star (x _)) (A _ _)]                        -- 積の結合律を各項へ
+        simp only [complex_numbers_form_a_field_mul_assoc (α : ℂ) (star (x _)) (A _ _)]                        -- 積の結合律を各項へ
     _ = ∑ k, ∑ l, (α : ℂ) * ((star (x k) * A k l) * x l) := by
-        simp only [mul_assoc (α : ℂ) (star (x _) * A _ _)]                        -- 積の結合律を各項へ
+        simp only [complex_numbers_form_a_field_mul_assoc (α : ℂ) (star (x _) * A _ _)]                        -- 積の結合律を各項へ
     _ = (α : ℂ) * ∑ k, ∑ l, (star (x k) * A k l) * x l := by
         simp only [Finset.mul_sum]                                                -- 分配律を項の数だけ繰り返す
     _ = (α : ℂ) * conjugateBilinearValue x A x := rfl                             -- `def_conjugate_bilinear_value`

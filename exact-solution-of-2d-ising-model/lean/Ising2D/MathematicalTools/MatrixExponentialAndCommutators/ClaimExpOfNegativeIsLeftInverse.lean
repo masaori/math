@@ -29,6 +29,7 @@
   準備の `neg_matrix_mul_self_comm` をそのまま渡す）。
 - 人手の `n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、主張はそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
@@ -48,9 +49,9 @@ theorem neg_matrix_mul_self_apply {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (k 
     _ = ∑ j, ((-1) * A k j) * A j l :=                                          -- `multiply_by_minus_one` を各項へ
         Finset.sum_congr rfl (fun j _ => by rw [neg_one_mul])
     _ = ∑ j, (A k j * (-1)) * A j l :=                                          -- 積の可換律を各項へ（`complex_numbers_form_a_field`）
-        Finset.sum_congr rfl (fun j _ => by rw [mul_comm (-1 : ℂ) (A k j)])
+        Finset.sum_congr rfl (fun j _ => by rw [complex_numbers_form_a_field_mul_comm (-1 : ℂ) (A k j)])
     _ = ∑ j, A k j * ((-1) * A j l) :=                                          -- 積の結合律を各項へ（`complex_numbers_form_a_field`）
-        Finset.sum_congr rfl (fun j _ => mul_assoc _ _ _)
+        Finset.sum_congr rfl (fun j _ => complex_numbers_form_a_field_mul_assoc _ _ _)
     _ = ∑ j, A k j * (-A j l) :=                                                -- `multiply_by_minus_one` を各項へ
         Finset.sum_congr rfl (fun j _ => by rw [neg_one_mul])
     _ = ∑ j, A k j * (-A) j l :=                                                -- `def_matrix_negation` を各項へ
@@ -69,8 +70,8 @@ theorem neg_matrix_add_self_apply {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (k 
       = (-A) k l + A k l := matrix_sum_apply _ _ _ _                           -- `def_matrix_sum`
     _ = (-A k l) + A k l := by rw [matrix_neg_apply]                           -- `def_matrix_negation`
     _ = (-1) * A k l + A k l := by rw [neg_one_mul]                            -- `multiply_by_minus_one`
-    _ = (-1) * A k l + 1 * A k l := by rw [one_mul]                            -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
-    _ = ((-1) + 1) * A k l := (add_mul _ _ _).symm                             -- 分配律（`complex_numbers_form_a_field`）
+    _ = (-1) * A k l + 1 * A k l := by rw [complex_numbers_form_a_field_one_mul]                            -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
+    _ = ((-1) + 1) * A k l := (complex_numbers_form_a_field_add_mul _ _ _).symm                             -- 分配律（`complex_numbers_form_a_field`）
     _ = ((⟨-1, 0⟩ : ℂ) + ⟨1, 0⟩) * A k l := by                                -- `inclusion_rr_to_cc`
         -- `1_ℂ = (1, 0)` は定義上の等号。Lean の `-1 : ℂ` は `1_ℂ` の符号反転なので、欄は ℂ の符号反転の定義で読む
         congr 2

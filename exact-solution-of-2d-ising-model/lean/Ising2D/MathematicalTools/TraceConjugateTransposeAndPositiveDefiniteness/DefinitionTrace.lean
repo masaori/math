@@ -22,6 +22,9 @@
 係数を可換環にし、`im Q`・`ker Q` が自由加群であることと `1 ≠ 0` だけを仮定した必要十分版 `Ising2D/NecSuf/TraceOfIdempotent.lean` を置き、
 具体版をその特殊化として `ClaimTraceOfIdempotentFromNecSuf.lean` で導く。準備・Step 1〜3 の補題は、必要十分版でも同じ名前で同じ段である。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Matrix.ToLin
@@ -77,7 +80,7 @@ theorem trace_cyclic {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) : (A * B).trac
     _ = ∑ k, ∑ j, A k j * B j k :=
         Finset.sum_congr rfl fun k _ => matrix_mul_apply_sum _ _ k k      -- `mat_mult`
     _ = ∑ k, ∑ j, B j k * A k j :=
-        Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => mul_comm _ _
+        Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => complex_numbers_form_a_field_mul_comm _ _
                                     -- `ℂ` の積の交換律（`complex_numbers_form_a_field`）
     _ = ∑ j, ∑ k, B j k * A k j := Finset.sum_comm
                                     -- `ℂ` の加法の結合律・交換律による有限和の順序交換（`complex_numbers_form_a_field`）
@@ -119,18 +122,17 @@ theorem idempotent_mul_self_of_sq (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) : Q * Q 
 
 /-- **人手 `trace_of_idempotent` の Step 1 の 1 本目の鎖**: `(Qx + (x − Qx))_k = x_k`。人手の 7 行と 1 対 1 の `calc`。
 `def_matrix_sum`・`def_matrix_difference` の具体版 `matrix_sum_apply`・`matrix_sub_apply` は添字が `Fin m` に限るので、
-添字 `n` の数ベクトルでは定義そのもの（`Pi.add_apply`・`Pi.sub_apply`）で開く。`def_complex_difference` は `sub_eq_add_neg`、
-`complex_zero_plus_is_original` は添字が一般の有限型なので具体版を当てる段を後回しにし `zero_add`。 -/
+添字 `n` の数ベクトルでは定義そのもの（`Pi.add_apply`・`Pi.sub_apply`）で開く。`def_complex_difference` は `sub_eq_add_neg`。 -/
 theorem idempotent_decomposition_apply (Q : Matrix n n ℂ) (x : n → ℂ) (k : n) :
     (Q *ᵥ x + (x - Q *ᵥ x)) k = x k :=
   calc (Q *ᵥ x + (x - Q *ᵥ x)) k
       = (Q *ᵥ x) k + (x - Q *ᵥ x) k := Pi.add_apply _ _ _            -- `def_matrix_sum`
     _ = (Q *ᵥ x) k + (x k - (Q *ᵥ x) k) := by rw [Pi.sub_apply]       -- `def_matrix_difference`
     _ = (Q *ᵥ x) k + (x k + -(Q *ᵥ x) k) := by rw [sub_eq_add_neg]    -- `def_complex_difference`（`z → x_k, w → (Qx)_k`）
-    _ = (Q *ᵥ x) k + (-(Q *ᵥ x) k + x k) := by rw [add_comm (x k)]    -- `complex_numbers_form_a_field` の和の可換律
-    _ = ((Q *ᵥ x) k + -(Q *ᵥ x) k) + x k := (add_assoc _ _ _).symm    -- `complex_numbers_form_a_field` の和の結合律を右辺から左辺へ
-    _ = 0 + x k := by rw [add_neg_cancel]                              -- `complex_numbers_form_a_field` の加法の逆元
-    _ = x k := zero_add _                                               -- `complex_zero_plus_is_original`（`z → x_k`）
+    _ = (Q *ᵥ x) k + (-(Q *ᵥ x) k + x k) := by rw [complex_numbers_form_a_field_add_comm (x k)]    -- `complex_numbers_form_a_field` の和の可換律
+    _ = ((Q *ᵥ x) k + -(Q *ᵥ x) k) + x k := (complex_numbers_form_a_field_add_assoc _ _ _).symm    -- `complex_numbers_form_a_field` の和の結合律を右辺から左辺へ
+    _ = 0 + x k := by rw [complex_numbers_form_a_field_add_neg]                              -- `complex_numbers_form_a_field` の加法の逆元
+    _ = x k := complex_zero_plus_is_original _                          -- `complex_zero_plus_is_original`（`z → x_k`）
 
 /-- 人手 Step 1 の「行列の等号は成分ごとであることから `x = Qx + (x − Qx)`」。 -/
 theorem idempotent_decomposition (Q : Matrix n n ℂ) (x : n → ℂ) : x = Q *ᵥ x + (x - Q *ᵥ x) :=
@@ -227,7 +229,7 @@ def idempotentDiag (r s : ℕ) : Matrix (Fin (r + s)) (Fin (r + s)) ℂ :=
 /-- **人手 `trace_of_idempotent` の Step 2**: `P := [v_1 ⋯ v_n]`（`mat_columnwise` の列に並べた行列）について `QP = PD`。
 成分 `(i, l)` ごとに人手の 11 行と 1 対 1 の `calc`。`mat_columnwise` は具体版 `matrix_mul_columns` の添字が `Fin m` に限るので、
 必要十分版 `NecSuf.mul_cols_eq_cols_mulVec` の特殊化を引く。`k = l` の項を分ける段は `Finset.add_sum_erase`
-（人手の「加法の結合律・交換律」）、`complex_times_zero_is_zero` は `mul_zero`、積の単位元は `mul_one`。 -/
+（人手の「加法の結合律・交換律」）、`0_ℂ` の和を消す段は `Finset.sum_const_zero`（人手は根拠を書いていない）。 -/
 theorem idempotent_mul_columns_eq (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
     Q * Matrix.of (fun j l => idempotentAdaptedBasis Q hQ l j)
       = Matrix.of (fun j l => idempotentAdaptedBasis Q hQ l j)
@@ -258,15 +260,15 @@ theorem idempotent_mul_columns_eq (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
         refine Finset.sum_congr rfl fun k hk => ?_
         rw [show D k l = 0 from if_neg fun h => (Finset.ne_of_mem_erase hk) h.1]  -- `k ≠ l` では `D_{kl} = 0_ℂ`
     _ = P i l * D l l + ∑ _k ∈ Finset.univ.erase l, (0 : ℂ) := by
-        simp only [mul_zero]                                                     -- `complex_times_zero_is_zero`
-    _ = P i l * D l l := by rw [Finset.sum_const_zero, add_zero]               -- `0_ℂ` は加法の単位元
+        simp only [complex_times_zero_is_zero]                                   -- `complex_times_zero_is_zero`
+    _ = P i l * D l l := by rw [Finset.sum_const_zero, complex_numbers_form_a_field_add_zero]  -- `0_ℂ` は加法の単位元
     _ = v l i * D l l := rfl                                                     -- `P` の定め方
     _ = (if (l : ℕ) < r then v l i * 1 else v l i * 0) := by                     -- `D` の定め方
         by_cases hl : (l : ℕ) < r
         · rw [if_pos hl]; exact congrArg _ (if_pos ⟨rfl, hl⟩)
         · rw [if_neg hl]; exact congrArg _ (if_neg fun h => hl h.2)
     _ = (if (l : ℕ) < r then v l i else 0) := by                                 -- 積の単位元と `complex_times_zero_is_zero`
-        rw [mul_one, mul_zero]
+        rw [complex_numbers_form_a_field_mul_one, complex_times_zero_is_zero]
     _ = (Q *ᵥ v l) i := by                                                       -- `l ≤ r` では `Qv_l = v_l`、`l > r` では `Qv_l = 0`
         by_cases hl : (l : ℕ) < r
         · rw [if_pos hl, hQv l hl]
@@ -325,7 +327,7 @@ theorem trace_of_idempotent (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
         congr 1
         · exact Finset.sum_congr rfl fun k _ => if_pos ⟨rfl, k.isLt⟩
         · exact Finset.sum_congr rfl fun k _ => if_neg fun h => by simp at h
-    _ = ∑ _k : Fin r, (1 : ℂ) := by rw [Finset.sum_const_zero, add_zero]   -- `0_ℂ` は加法の単位元
+    _ = ∑ _k : Fin r, (1 : ℂ) := by rw [Finset.sum_const_zero, complex_numbers_form_a_field_add_zero]   -- `0_ℂ` は加法の単位元
     _ = (r : ℂ) := by                                       -- `r` の定め方と、主張の右辺の読み方（`1_ℂ` を `r` 個足した元）
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_one]
 

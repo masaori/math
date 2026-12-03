@@ -28,12 +28,13 @@
   `complex_conjugate_of_sum_two`（`m = 2`）・`complex_conjugate_of_product_eq`・`complex_conjugate_of_difference_eq`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifference.lean`）と、
   和の具体版を添字 `Fin n` へ読み替えた `complex_conjugate_star_finite_sum`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifferenceStarForm.lean`）を引く。
   `abs_of_complex_conjugate` は具体版が無く、mathlib の `norm_star` を引く。
-  `ℂ` の積の可換性（`complex_numbers_form_a_field`）は `mul_comm`、`ℝ` の有限和の順序の入れ替えは本文に主張が無く `Finset.sum_comm` を引く
+  `ℂ` の積の可換性（`complex_numbers_form_a_field`）は、主張から取り出した `complex_numbers_form_a_field_mul_comm`、`ℝ` の有限和の順序の入れ替えは本文に主張が無く `Finset.sum_comm` を引く
   （`ClaimTransposePreservesMatrixNormAndLimits.lean` と同じ扱い）。
 * ノルムは mathlib の Frobenius ノルム（`Matrix.frobenius_norm_def`）で、`def_matrix_norm` の行列ノルムと値が一致する。
   `|z|` は `ℂ` のノルム `‖z‖` である。(2)(3) で `ℝ` へ脱出する（人手の主張に書いてある）。
 * 人手の `n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いか和が空なだけで、主張はそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifferenceStarForm
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
@@ -58,7 +59,7 @@ theorem matrix_conjTranspose_mul_apply {n : ℕ} (A B : Matrix (Fin n) (Fin n) �
     _ = ∑ j, star (A l j) * star (B j k) := by
         simp only [complex_conjugate_of_product_eq]                                -- `complex_conjugate_of_product` を各項へ
     _ = ∑ j, star (B j k) * star (A l j) :=
-        Finset.sum_congr rfl fun _ _ => mul_comm _ _                          -- 積の可換性を各項へ（`complex_numbers_form_a_field`）
+        Finset.sum_congr rfl fun _ _ => complex_numbers_form_a_field_mul_comm _ _                          -- 積の可換性を各項へ（`complex_numbers_form_a_field`）
     _ = ∑ j, Bᴴ k j * Aᴴ j l := rfl                                           -- `def_hermitian_positive_definite` を各項へ
     _ = (Bᴴ * Aᴴ) k l := (matrix_mul_apply_sum _ _ _ _).symm                  -- `mat_mult`
 
