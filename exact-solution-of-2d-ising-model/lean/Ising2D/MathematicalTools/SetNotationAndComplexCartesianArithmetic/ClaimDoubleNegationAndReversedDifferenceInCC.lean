@@ -17,9 +17,9 @@ Lean の `ClaimAnticommutatorCheckPsi.lean` は準備 4 を 1 段ずつは形式
 | --- | --- |
 | 1 行目: `multiply_by_minus_one`（`z → -z`） | `calc` の 1 段目（`complex_neg_eq_ofReal_neg_one_mul`） |
 | 2 行目: `multiply_by_minus_one`（`z → z`） | 2 段目（`complex_neg_eq_ofReal_neg_one_mul z`） |
-| 3 行目: `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ | 3 段目（`mul_assoc` を右辺から左辺へ） |
+| 3 行目: `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ | 3 段目（`complex_numbers_form_a_field_mul_assoc` を右辺から左辺へ） |
 | 4 行目: `minus_one_times_minus_one_is_one_in_cc` | 4 段目（`complex_minus_one_mul_minus_one`） |
-| 5 行目: `complex_numbers_form_a_field` の積の単位元 | 5 段目（`one_mul`） |
+| 5 行目: `complex_numbers_form_a_field` の積の単位元 | 5 段目（`complex_numbers_form_a_field_one_mul`） |
 
 `complex_reversed_difference`（人手 `reversed_difference_is_negation_of_difference_in_cc` の 10 行）:
 
@@ -47,6 +47,7 @@ Lean の `ClaimAnticommutatorCheckPsi.lean` は準備 4 を 1 段ずつは形式
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMinusOneTimesMinusOneIsOneInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -56,9 +57,9 @@ theorem complex_double_negation (z : ℂ) : -(-z) = z :=
       = ((-1 : ℝ) : ℂ) * (-z) := complex_neg_eq_ofReal_neg_one_mul (-z)         -- 1 行目: `multiply_by_minus_one`（`z → -z`）
     _ = ((-1 : ℝ) : ℂ) * (((-1 : ℝ) : ℂ) * z) := by
         rw [complex_neg_eq_ofReal_neg_one_mul z]                                -- 2 行目: `multiply_by_minus_one`（`z → z`）
-    _ = (((-1 : ℝ) : ℂ) * ((-1 : ℝ) : ℂ)) * z := (mul_assoc _ _ _).symm         -- 3 行目: 積の結合律を右辺から左辺へ
+    _ = (((-1 : ℝ) : ℂ) * ((-1 : ℝ) : ℂ)) * z := (complex_numbers_form_a_field_mul_assoc _ _ _).symm         -- 3 行目: 積の結合律を右辺から左辺へ
     _ = 1 * z := by rw [complex_minus_one_mul_minus_one]                        -- 4 行目: `minus_one_times_minus_one_is_one_in_cc`
-    _ = z := one_mul z                                                          -- 5 行目: 積の単位元
+    _ = z := complex_numbers_form_a_field_one_mul z                             -- 5 行目: 積の単位元
 
 /-- **人手 `reversed_difference_is_negation_of_difference_in_cc`**: `a, b ∈ ℂ` で `b - a = -(a - b)`（人手の 10 行）。 -/
 theorem complex_reversed_difference (a b : ℂ) : b - a = -(a - b) :=

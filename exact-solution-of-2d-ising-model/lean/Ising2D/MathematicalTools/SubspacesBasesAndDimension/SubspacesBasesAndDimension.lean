@@ -31,6 +31,10 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexMultiplicationIsCommutative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexMultiplicationIsAssociative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexOneIsMultiplicativeIdentity
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 
 namespace Ising2D
 
@@ -175,7 +179,7 @@ theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
       refine ⟨Fin.snoc (α := fun _ => ℂ) (fun _ => 0) 1, ⟨Fin.last p', by simp⟩, fun j => ?_⟩
       rw [Fin.sum_univ_castSucc]                             -- `def_finite_sum_of_complex_numbers`（`m → p-1`）
       simp only [Fin.snoc_castSucc, Fin.snoc_last, complex_zero_times_is_zero,  -- `c_i` の置き方・`complex_zero_times_is_zero`
-        Finset.sum_const_zero, complex_zero_plus_is_original, one_mul] -- `finite_sum_of_complex_zeros`・`complex_zero_plus_is_original`・`complex_one_is_multiplicative_identity`
+        Finset.sum_const_zero, complex_zero_plus_is_original, complex_one_is_multiplicative_identity_left] -- `finite_sum_of_complex_zeros`・`complex_zero_plus_is_original`・`complex_one_is_multiplicative_identity`
       exact hcase j                                           -- 場合 1 の仮定
     · -- 場合 2
       push_neg at hcase
@@ -188,7 +192,7 @@ theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
         show a k.castSucc j₀ + a k.castSucc j₀ * (-(α * a (Fin.last p') j₀)) = 0
         rw [hαa,                                              -- `α a_{pj_0} = 1_ℂ`
           mul_neg,                                            -- `complex_times_negation_is_negation_of_product_in_cc`
-          mul_one,                                            -- `complex_one_is_multiplicative_identity`
+          complex_one_is_multiplicative_identity_right,       -- `complex_one_is_multiplicative_identity`
           add_neg_cancel]                                     -- `complex_numbers_form_a_field` の加法の逆元
       obtain ⟨c', ⟨k₀, hk₀⟩, hc'⟩ :=
         homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution q p' (by omega)
@@ -199,13 +203,13 @@ theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
         rw [Fin.sum_univ_castSucc]                            -- `def_finite_sum_of_complex_numbers`（`m → p-1`）
         simp only [Fin.snoc_castSucc, Fin.snoc_last]          -- `c_i` の置き方
         rw [neg_mul,                                          -- `negation_times_complex_is_negation_of_product_in_cc`
-          mul_assoc,                                          -- `complex_multiplication_is_associative`
+          complex_multiplication_is_associative,              -- `complex_multiplication_is_associative`
           ← mul_neg]                                          -- `complex_times_negation_is_negation_of_product_in_cc` を右辺から左辺へ
         show _ + S * τ j = _                                  -- `τ_j` の置き方
         rw [hS, ← finite_sum_of_complex_numbers_times_complex_number' (fun k => c' k * a k.castSucc j₀) (τ j),
           ← Finset.sum_add_distrib]                           -- `finite_sum_of_complex_sums` を右辺から左辺へ
         refine Finset.sum_congr rfl fun k _ => ?_
-        rw [mul_assoc, ← mul_add]                             -- `complex_multiplication_is_associative`・分配律を右辺から左辺へ
+        rw [complex_multiplication_is_associative, ← mul_add] -- `complex_multiplication_is_associative`・分配律を右辺から左辺へ
       rw [hchain]
       by_cases hj : j = j₀
       · subst hj
@@ -269,7 +273,10 @@ theorem extending_independent_family_by_element_outside_span {p : ℕ} {u : Fin 
       _ = (β * c (Fin.last p)) • x := by rw [inv_mul_cancel₀ hne]  -- `β c_{p+1} = 1_ℂ`
       _ = β • (c (Fin.last p) • x) := mul_smul _ _ _         -- `scalar_multiple_is_associative`
       _ = β • (-L) := by rw [hneg]                            -- `c_{p+1}x = -L`
-      _ = (-β) • L := by rw [smul_neg, neg_smul]              -- `negation_is_scalar_multiple_by_minus_one`・`complex_times_negation_is_negation_of_product_in_cc`
+      _ = β • ((-1 : ℂ) • L) := by rw [neg_one_smul]          -- `negation_is_scalar_multiple_by_minus_one`（`A → L`）
+      _ = (β * (-1 : ℂ)) • L := (mul_smul _ _ _).symm         -- `scalar_multiple_is_associative`
+      _ = (-(β * 1)) • L := by rw [mul_neg_eq_neg_mul_complex β 1]  -- `complex_times_negation_is_negation_of_product_in_cc`（`z → β, w → 1_ℂ`）
+      _ = (-β) • L := by rw [complex_one_is_multiplicative_identity_right β]  -- `complex_one_is_multiplicative_identity`
       _ = matLinComb (fun t => -β * c t.castSucc) u := by
         rw [hL]; unfold matLinComb
         rw [Finset.smul_sum]                                  -- `finite_sum_of_scalar_multiples`
@@ -298,7 +305,9 @@ theorem matUnit_linComb_apply {N : ℕ} (π : Fin N ≃ ι × κ) (b : Fin N →
   rw [Matrix.sum_apply]                                       -- `finite_sum_of_matrices_entrywise`
   simp only [Matrix.smul_apply, matUnit, Matrix.of_apply, smul_eq_mul]  -- `def_matrix_scalar_multiple`
   rw [Finset.sum_eq_single (π.symm (k, l))]                  -- `finite_sum_with_single_nonzero_term`
-  · simp                                                      -- `δ_{kk} δ_{ll} = 1_ℂ 1_ℂ`・`complex_one_is_multiplicative_identity`
+  · simp only [Equiv.apply_symm_apply, ↓reduceIte]          -- `π(t_0) = (k, l)`・`δ_{kk} δ_{ll} = 1_ℂ 1_ℂ`
+    rw [complex_one_is_multiplicative_identity_right,
+      complex_one_is_multiplicative_identity_right]           -- `complex_one_is_multiplicative_identity` を二回
   · intro t _ ht
     have hne : π t ≠ (k, l) := fun h => ht (by rw [← h, Equiv.symm_apply_apply])
     by_cases h1 : (π t).1 = k
@@ -452,7 +461,7 @@ theorem eigenvalue_equation_solution_set_is_subspace (A : Matrix κ κ ℂ) (lam
     intro a x hx
     show A * (a • x) = lam • (a • x)
     rw [Matrix.mul_smul, hx,                                  -- `scalar_multiple_factors_out_of_right_factor`
-      smul_smul, mul_comm, ← smul_smul]                       -- `scalar_multiple_is_associative`・`complex_multiplication_is_commutative`
+      smul_smul, complex_multiplication_is_commutative, ← smul_smul]  -- `scalar_multiple_is_associative`・`complex_multiplication_is_commutative`
 
 end ImageKernel
 
@@ -518,7 +527,7 @@ theorem matrix_of_basis_columns_has_inverse {n : ℕ} (v : Fin n → Matrix (Fin
     unfold matLinComb
     rw [Matrix.sum_apply]                                     -- `finite_sum_of_matrices_entrywise` を右辺から左辺へ
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [hP, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, mul_comm]
+    rw [hP, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, complex_multiplication_is_commutative]
       -- `mat_columnwise` の成分・`complex_multiplication_is_commutative`・`def_matrix_scalar_multiple`
   -- 標準基底 `e_k`（`(e_k)_i = δ_{ik}`）
   let e : Fin n → Matrix (Fin n) (Fin 1) ℂ := fun k => Matrix.of fun i _ => if k = i then 1 else 0
@@ -543,7 +552,7 @@ theorem matrix_of_basis_columns_has_inverse {n : ℕ} (v : Fin n → Matrix (Fin
     have hy : ∀ t, y t 0 = 0 := hv.2 _ (by rw [← hL]; exact hPy)   -- (L) と線型独立性
     have hcol : ((C * P) * e l) j 0 = (C * P) j l := by        -- `finite_sum_with_single_nonzero_term`
       rw [Matrix.mul_apply]
-      simp only [e, Matrix.of_apply, mul_ite, mul_one, complex_times_zero_is_zero]  -- `k ≠ l` の項は `(CP)_{jk} 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
+      simp only [e, Matrix.of_apply, mul_ite, complex_one_is_multiplicative_identity_right, complex_times_zero_is_zero]  -- `k ≠ l` の項は `(CP)_{jk} 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
       rw [Finset.sum_ite_eq]
       simp
     have h := hy j

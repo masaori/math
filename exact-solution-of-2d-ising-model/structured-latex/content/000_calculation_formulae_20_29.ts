@@ -756,6 +756,7 @@ b
       tex: "\\mathbb{C}\\text{の積の可換律}",
     },
     labels: ["complex_multiplication_is_commutative"],
+    lean: ["Ising2D.complex_multiplication_is_commutative"],
     statement: [
       paragraph([
         ref("definition_of_cc"),
@@ -817,6 +818,7 @@ w\cdot z
       tex: "\\mathbb{C}\\text{の積の結合律}",
     },
     labels: ["complex_multiplication_is_associative"],
+    lean: ["Ising2D.complex_multiplication_is_associative"],
     statement: [
       paragraph([
         ref("definition_of_cc"),
@@ -908,6 +910,7 @@ w\cdot z
       tex: "1_{\\mathbb{C}}\\text{は}\\mathbb{C}\\text{の積の単位元}",
     },
     labels: ["complex_one_is_multiplicative_identity"],
+    lean: ["Ising2D.complex_one_is_multiplicative_identity", "Ising2D.complex_one_is_multiplicative_identity_right", "Ising2D.complex_one_is_multiplicative_identity_left"],
     statement: [
       paragraph([
         ref("definition_of_cc"),
@@ -1494,6 +1497,7 @@ t
       tex: "\\mathbb{C}\\text{は体}",
     },
     labels: ["complex_numbers_form_a_field"],
+    lean: ["Ising2D.complex_numbers_form_a_field", "Ising2D.complex_numbers_form_a_field_chain_add_assoc", "Ising2D.complex_numbers_form_a_field_chain_add_comm", "Ising2D.complex_numbers_form_a_field_chain_add_zero", "Ising2D.complex_numbers_form_a_field_chain_add_neg_components", "Ising2D.complex_numbers_form_a_field_chain_neg_one_mul", "Ising2D.complex_numbers_form_a_field_chain_add_neg", "Ising2D.complex_numbers_form_a_field_chain_left_distrib", "Ising2D.complex_numbers_form_a_field_chain_right_distrib", "Ising2D.complex_numbers_form_a_field_chain_one_ne_zero", "Ising2D.complex_numbers_form_a_field_chain_exists_inv", "Ising2D.complex_numbers_form_a_field_mul_assoc", "Ising2D.complex_numbers_form_a_field_one_mul"],
     statement: [paragraph([math(String.raw`\mathbb{C}`), " は体をなす。"])],
     proof: [
       paragraph([
