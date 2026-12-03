@@ -16,6 +16,7 @@
 - `γ(θ~_μ) > 0` が狭義なので大小比較も狭義に（`TheoremMaxEigenvalueSimple.lean` の `checkBigLambda_lt_checkBigLambda_univ`）
 なる。狭義性は同じファイルの単純性の根拠である。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimConstantCEvenSector
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
@@ -475,7 +476,7 @@ theorem checkBigLambda_max_mul_min_eq_c_sq (F : CheckFermiSetup M) (g : CheckIdx
     _ = c * c := by
         rw [← hc]                                       -- 4 行目: `constant_c_value_even_sector` を右辺から左辺へ（2 か所へ同時に）
     _ = (1 * c) * c := by
-        rw [one_mul]                                    -- 5 行目: `complex_numbers_form_a_field` の `1_ℂ z = z` を右辺から左辺へ
+        rw [complex_numbers_form_a_field_one_mul]                                 -- 5 行目: `complex_numbers_form_a_field` の `1_ℂ z = z` を右辺から左辺へ
     _ = (c ^ 0 * c) * c := by
         rw [(complex_pow_zero_and_succ _).1]                                   -- 6 行目: `def_power_of_complex_number` の `z^0 := 1_ℂ` を右辺から左辺へ
     _ = c ^ 1 * c := by

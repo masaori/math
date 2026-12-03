@@ -23,6 +23,7 @@
 その特殊化が `exists_eigenBasis_VPlus`）。固有値の鎖の必要十分版は置いていない。鎖は `NecSuf.eq_proj_of_eigen` の中の `hchain` と同じ行で、
 `λ` を一般にした形と背理法の段を `NecSuf` に足すかは状態台帳に残した。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlus
 import Ising2D.NecSuf.JointEigenspaceDecomposition
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.TheoremMaxEigenvalueSimple
@@ -158,7 +159,7 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigenvalue (F : CheckFermiSetup M) (
                                                         -- `scalar_multiple_factors_out_of_right_factor`（`p → 1`）
 
 /-- **原文 `eigenvalues_of_V_plus` (1) の `d_ε(Q̌_εx) = O` の 4 行と `Q̌_εx = O` の 5 行**:
-`(Λ̌_ε)_ℂ ≠ λ` なら `Q̌_εx = O`。`d_ε := (Λ̌_ε)_ℂ − λ ≠ 0` は人手と同じく加法の群構造（`sub_eq_zero`）から出す。
+`(Λ̌_ε)_ℂ ≠ λ` なら `Q̌_εx = O`。`d_ε := (Λ̌_ε)_ℂ − λ ≠ 0` は人手と同じく加法の群構造（主張から取り出した和の結合律・可換律・零元・逆元と、`def_complex_difference` の `sub_eq_add_neg`）から出す。
 `max_eigenvalue_of_V_plus_simple` (3) の `Qproj_mulVec_eq_zero_of_eigen` と同じ行で、`d ≠ 0` の出どころだけが違う
 （あちらは (2) の狭義の不等号、ここは仮定 `(Λ̌_ε)_ℂ ≠ λ`）。
 `scalar_multiple_is_associative`（`n → 1`）は数ベクトルの具体版 `scalar_multiple_is_associative_confVec` を使う。
@@ -176,7 +177,16 @@ theorem Qproj_mulVec_eq_zero_of_ne_eigenvalue (F : CheckFermiSetup M) (g : Check
   set a : ℂ := ((checkBigLambda F g s2 T : ℝ) : ℂ)
   set v : Conf M → ℂ := (F.Qproj T).mulVec x
   set d : ℂ := a - lam with hd_def                      -- `d_ε := (Λ̌_ε)_ℂ − λ`（`def_complex_difference`）
-  have hd : d ≠ 0 := fun h => hne (sub_eq_zero.1 h)    -- `complex_numbers_form_a_field` の加法の群構造
+  have hd : d ≠ 0 := fun h => hne (                         -- `complex_numbers_form_a_field` の加法の群構造: `d = 0` なら左辺 `= d + 右辺 = 右辺`
+    calc a
+        = a + 0 := (complex_numbers_form_a_field_add_zero _).symm                -- 零元を右辺から左辺へ
+      _ = a + (lam + -lam) := by rw [complex_numbers_form_a_field_add_neg]        -- 加法の逆元を右辺から左辺へ
+      _ = a + (-lam + lam) := by rw [complex_numbers_form_a_field_add_comm lam]   -- 和の可換律
+      _ = (a + -lam) + lam := (complex_numbers_form_a_field_add_assoc _ _ _).symm  -- 和の結合律を右辺から左辺へ
+      _ = (a - lam) + lam := by rw [sub_eq_add_neg]      -- `def_complex_difference` を右辺から左辺へ
+      _ = 0 + lam := by rw [← hd_def, h]                    -- `d` の置き方と `d = 0`
+      _ = lam + 0 := complex_numbers_form_a_field_add_comm _ _                       -- 和の可換律
+      _ = lam := complex_numbers_form_a_field_add_zero _)                            -- 零元
   have hdv : d • v = 0 :=
     calc d • v
         = (a - lam) • v := by rw [hd_def]               -- `d_ε` の置き方

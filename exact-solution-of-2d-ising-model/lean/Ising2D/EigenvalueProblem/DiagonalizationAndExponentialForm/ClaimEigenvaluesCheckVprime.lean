@@ -29,6 +29,7 @@ Step 3・Step 3' の具体版 `Vprime_mul_Qproj`・`Qproj_mul_Vprime` は人手�
 `γ(θ~_μ) > 0` が要るところ（章 017 の単純性）でだけ狭義正値性を仮定に加える
 （`TheoremMaxEigenvalueSimple.lean` で `gammaFn` との同定と狭義正値性を証明する）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimCheckJointEigenspace
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesDistributesInLeftFactorFromNecSuf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesDistributesInRightFactorFromNecSuf
@@ -408,7 +409,7 @@ theorem Xop_pow_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) (k 
       _ = ((((F.gval g T : ℝ) : ℂ)) * (((F.gval g T : ℝ) : ℂ)) ^ k) • F.Qproj T := scalar_multiple_is_associative_tensorPow _ _ _
                                                         -- `scalar_multiple_is_associative`
       _ = ((((F.gval g T : ℝ) : ℂ)) ^ k * (((F.gval g T : ℝ) : ℂ))) • F.Qproj T := by
-            rw [mul_comm (((F.gval g T : ℝ) : ℂ))]
+            rw [complex_numbers_form_a_field_mul_comm (((F.gval g T : ℝ) : ℂ))]
                                                         -- ℂ の積の交換律（`complex_numbers_form_a_field`）
       _ = (((F.gval g T : ℝ) : ℂ)) ^ (k + 1) • F.Qproj T := by rw [pow_succ]
                                                         -- `ǧ(ε)^{k+1} := ǧ(ε)^k ǧ(ε)`

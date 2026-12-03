@@ -37,6 +37,7 @@
 `Ising2D.gammaFn`（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimGamma1LowerBound.lean`）が
 `def_gamma_theta` の `γ(θ) = arccosh(γ_1(θ))` である。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlus
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremOnsagerFreeEnergy
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
@@ -355,7 +356,7 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigen (F : CheckFermiSetup M) (g : C
 左から `Q̌_{ε'}` を掛ける鎖（`checkBigLambda_smul_Qproj_mulVec_of_eigen`）の両端の等式から、
 `d := Λ̌_{ε'} − Λ̌_max` について `d(Q̌_{ε'}x) = O` の 4 行、`Q̌_{ε'}x = O` の 5 行を人手の順に示す。
 `d ≠ 0` は人手と同じく (2)（`checkBigLambda_lt_checkBigLambda_univ`）と `ι_{ℝ→ℂ}` の単射性
-（mathlib の `Complex.ofReal_injective`）と加法の群構造（`sub_eq_zero`）から出す。
+（mathlib の `Complex.ofReal_injective`）と加法の群構造（主張から取り出した和の結合律・可換律・零元・逆元と、`def_complex_difference` の `sub_eq_add_neg`）から出す。
 Lean の数ベクトルは `Conf M → ℂ` で、零ベクトルは `0`。`scalar_multiple_is_associative`（`n → 1`）は
 この型の具体版 `scalar_multiple_is_associative_confVec` を使う。`difference_of_scalar_multiples_of_one_matrix`・
 `scalar_multiple_by_one`・`scalar_multiple_of_zero_matrix`（いずれも `n → 1`）は mathlib の `sub_smul`・`one_smul`・`smul_zero` で受ける。 -/
@@ -377,7 +378,16 @@ theorem Qproj_mulVec_eq_zero_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M �
   have hab : a ≠ b := fun hc =>
     ne_of_lt (checkBigLambda_lt_checkBigLambda_univ F g hgpos hs2 hT) (Complex.ofReal_injective hc)
                                                         -- (2) の `Λ̌_{ε'} < Λ̌_max` と、`(Λ̌, 0)` の第 1 成分が違うこと
-  have hd : d ≠ 0 := fun h => hab (sub_eq_zero.1 h)    -- `complex_numbers_form_a_field` の加法の群構造
+  have hd : d ≠ 0 := fun h => hab (                         -- `complex_numbers_form_a_field` の加法の群構造: `d = 0` なら左辺 `= d + 右辺 = 右辺`
+    calc a
+        = a + 0 := (complex_numbers_form_a_field_add_zero _).symm                -- 零元を右辺から左辺へ
+      _ = a + (b + -b) := by rw [complex_numbers_form_a_field_add_neg]        -- 加法の逆元を右辺から左辺へ
+      _ = a + (-b + b) := by rw [complex_numbers_form_a_field_add_comm b]   -- 和の可換律
+      _ = (a + -b) + b := (complex_numbers_form_a_field_add_assoc _ _ _).symm  -- 和の結合律を右辺から左辺へ
+      _ = (a - b) + b := by rw [sub_eq_add_neg]      -- `def_complex_difference` を右辺から左辺へ
+      _ = 0 + b := by rw [← hd_def, h]                    -- `d` の置き方と `d = 0`
+      _ = b + 0 := complex_numbers_form_a_field_add_comm _ _                       -- 和の可換律
+      _ = b := complex_numbers_form_a_field_add_zero _)                            -- 零元
   have hdv : d • v = 0 :=
     calc d • v
         = (a - b) • v := by rw [hd_def]                 -- `d` の置き方

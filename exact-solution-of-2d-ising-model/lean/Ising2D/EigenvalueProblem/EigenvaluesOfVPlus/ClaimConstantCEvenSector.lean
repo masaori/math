@@ -40,6 +40,7 @@ Lean ではそれぞれ `F.trace_Vprime_pos g`・`trace_VPlus_pos` の存在の�
 `V^{(+)}` の可逆性から `c ≠ 0` を出す `c_ne_zero_of_VPlus_eq_smul` を置く（人手の行は無い。使う側の仮定が人手の `c ∈ ℂ^×` を
 持たないことの橋渡しである）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimVPlusPositiveDefinite
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimSignFlipConjugation
@@ -73,7 +74,7 @@ theorem half_smul_add_half_smul (S : TensorPow M) : (1 / 2 : ℂ) • S + (1 / 2
       = ((1 / 2 : ℂ) • S) k l + ((1 / 2 : ℂ) • S) k l := tensorPow_add_apply _ _ _ _  -- `def_matrix_sum`
     _ = (1 / 2 : ℂ) * S k l + (1 / 2 : ℂ) * S k l := by
         rw [tensorPow_smul_apply]                                     -- `def_matrix_scalar_multiple` を 2 か所
-    _ = ((1 / 2 : ℂ) + (1 / 2 : ℂ)) * S k l := (add_mul _ _ _).symm   -- 分配律（`complex_numbers_form_a_field`）
+    _ = ((1 / 2 : ℂ) + (1 / 2 : ℂ)) * S k l := (complex_numbers_form_a_field_add_mul _ _ _).symm   -- 分配律（`complex_numbers_form_a_field`）
     _ = ((⟨1 / 2, 0⟩ : ℂ) + ⟨1 / 2, 0⟩) * S k l := by
         -- `inclusion_rr_to_cc`（Lean の `(1 / 2 : ℂ)` を人手の `(1/2)_ℂ = (1/2, 0)` に読み替える）
         rw [show (1 / 2 : ℂ) = ⟨1 / 2, 0⟩ from Complex.ext (by norm_num) (by norm_num)]
@@ -82,7 +83,7 @@ theorem half_smul_add_half_smul (S : TensorPow M) : (1 / 2 : ℂ) • S + (1 / 2
         -- ℝ の四則
         rw [show (1 / 2 + 1 / 2 : ℝ) = 1 by norm_num, add_zero]
     _ = (1 : ℂ) * S k l := rfl                                        -- `inclusion_rr_to_cc`（`1_ℂ = (1, 0)`）
-    _ = S k l := one_mul _                                            -- `1_ℂ` は乗法の単位元
+    _ = S k l := complex_numbers_form_a_field_one_mul _                                            -- `1_ℂ` は乗法の単位元
 
 /-- 人手の準備の `exp(H)exp(H) = exp(S_1)`。 -/
 theorem matExp_half_mul_matExp_half (S : TensorPow M) :
@@ -288,13 +289,13 @@ theorem constant_c_steps_four_five {c τ τ' T T' : ℂ} {a r t : ℝ} (hcne : c
   have hw : T' = ((a⁻¹ * (a⁻¹ * r) : ℝ) : ℂ) :=
     calc T' = ((a⁻¹ : ℝ) : ℂ) * τ' := hT'                              -- Step 1 の第二の鎖
       _ = ((a⁻¹ : ℝ) : ℂ) * τ := by rw [hτ]                            -- Step 2
-      _ = ((a⁻¹ : ℝ) : ℂ) * (1 * τ) := by rw [one_mul]                 -- `1_ℂ` は乗法の単位元
+      _ = ((a⁻¹ : ℝ) : ℂ) * (1 * τ) := by rw [complex_numbers_form_a_field_one_mul]                 -- `1_ℂ` は乗法の単位元
       _ = ((a⁻¹ : ℝ) : ℂ) * (((a⁻¹ * a : ℝ) : ℂ) * τ) := by
           rw [inv_mul_cancel₀ hane, Complex.ofReal_one]               -- ℝ で `a^{-1}a = 1`
       _ = ((a⁻¹ : ℝ) : ℂ) * ((((a⁻¹ : ℝ) : ℂ) * (a : ℂ)) * τ) := by
           rw [real_inclusion_mul a⁻¹ a]                               -- `real_inclusion_preserves_product` を右辺から左辺へ
       _ = ((a⁻¹ : ℝ) : ℂ) * (((a⁻¹ : ℝ) : ℂ) * ((a : ℂ) * τ)) := by
-          rw [mul_assoc ((a⁻¹ : ℝ) : ℂ) (a : ℂ) τ]                    -- 乗法の結合律
+          rw [complex_numbers_form_a_field_mul_assoc ((a⁻¹ : ℝ) : ℂ) (a : ℂ) τ]                    -- 乗法の結合律
       _ = ((a⁻¹ : ℝ) : ℂ) * (((a⁻¹ : ℝ) : ℂ) * T) := by rw [hT]        -- Step 1 の第一の鎖を右辺から左辺へ
       _ = ((a⁻¹ : ℝ) : ℂ) * (((a⁻¹ : ℝ) : ℂ) * (r : ℂ)) := by rw [hTr] -- 準備の `tr(V^{(+)}) = r_ℂ`
       _ = ((a⁻¹ : ℝ) : ℂ) * ((a⁻¹ * r : ℝ) : ℂ) := by
@@ -314,47 +315,47 @@ theorem constant_c_steps_four_five {c τ τ' T T' : ℂ} {a r t : ℝ} (hcne : c
     calc c ^ 2 * T' = (c ^ 1 * c) * T' := by rw [(complex_pow_zero_and_succ c).2 1]         -- `def_power_of_complex_number` の `z^{m+1} := z^m z`（`z → c`, `m → 1`）
       _ = ((c ^ 0 * c) * c) * T' := by rw [(complex_pow_zero_and_succ c).2 0]               -- `def_power_of_complex_number` の `z^{m+1} := z^m z`（`z → c`, `m → 0`）
       _ = ((1 * c) * c) * T' := by rw [(complex_pow_zero_and_succ c).1]                     -- `def_power_of_complex_number` の `z^0 := 1_ℂ`（`z → c`）
-      _ = (c * c) * T' := by rw [one_mul c]                            -- `1_ℂ` は乗法の単位元
+      _ = (c * c) * T' := by rw [complex_numbers_form_a_field_one_mul c]                            -- `1_ℂ` は乗法の単位元
       _ = (c * c) * (c⁻¹ * (t : ℂ)) := by rw [hT'c]                     -- Step 3 の第二の鎖
-      _ = c * (c * (c⁻¹ * (t : ℂ))) := mul_assoc _ _ _                 -- 乗法の結合律
-      _ = c * ((c * c⁻¹) * (t : ℂ)) := by rw [mul_assoc c c⁻¹]         -- 乗法の結合律
+      _ = c * (c * (c⁻¹ * (t : ℂ))) := complex_numbers_form_a_field_mul_assoc _ _ _                 -- 乗法の結合律
+      _ = c * ((c * c⁻¹) * (t : ℂ)) := by rw [complex_numbers_form_a_field_mul_assoc c c⁻¹]         -- 乗法の結合律
       _ = c * (1 * (t : ℂ)) := by rw [mul_inv_cancel₀ hcne]            -- `c^{-1}` は `c` の逆元
-      _ = c * (t : ℂ) := by rw [one_mul]                               -- `1_ℂ` は乗法の単位元
+      _ = c * (t : ℂ) := by rw [complex_numbers_form_a_field_one_mul]                               -- `1_ℂ` は乗法の単位元
       _ = T := hTc.symm                                                -- Step 3 の第一の鎖を右辺から左辺へ
       _ = (a : ℂ) * τ := hT                                            -- Step 1 の第一の鎖
-      _ = (a : ℂ) * (1 * τ) := by rw [one_mul]                         -- `1_ℂ` は乗法の単位元
+      _ = (a : ℂ) * (1 * τ) := by rw [complex_numbers_form_a_field_one_mul]                         -- `1_ℂ` は乗法の単位元
       _ = (a : ℂ) * (((a * a⁻¹ : ℝ) : ℂ) * τ) := by
           rw [mul_inv_cancel₀ hane, Complex.ofReal_one]               -- ℝ で `aa^{-1} = 1`
       _ = (a : ℂ) * (((a : ℂ) * ((a⁻¹ : ℝ) : ℂ)) * τ) := by
           rw [real_inclusion_mul a a⁻¹]                               -- `real_inclusion_preserves_product` を右辺から左辺へ
       _ = (a : ℂ) * ((a : ℂ) * (((a⁻¹ : ℝ) : ℂ) * τ)) := by
-          rw [mul_assoc (a : ℂ) ((a⁻¹ : ℝ) : ℂ) τ]                    -- 乗法の結合律
+          rw [complex_numbers_form_a_field_mul_assoc (a : ℂ) ((a⁻¹ : ℝ) : ℂ) τ]                    -- 乗法の結合律
       _ = (a : ℂ) * ((a : ℂ) * (((a⁻¹ : ℝ) : ℂ) * τ')) := by rw [hτ]   -- Step 2 を右辺から左辺へ
       _ = (a : ℂ) * ((a : ℂ) * T') := by rw [hT']                      -- Step 1 の第二の鎖を右辺から左辺へ
-      _ = ((a : ℂ) * (a : ℂ)) * T' := (mul_assoc _ _ _).symm           -- 乗法の結合律
+      _ = ((a : ℂ) * (a : ℂ)) * T' := (complex_numbers_form_a_field_mul_assoc _ _ _).symm           -- 乗法の結合律
       _ = ((a * a : ℝ) : ℂ) * T' := by
           rw [real_inclusion_mul a a]                                 -- `real_inclusion_preserves_product`（`a → a`, `b → a`）
       _ = ((a ^ 2 : ℝ) : ℂ) * T' := by
           rw [← square_of_real_number_is_product a]                   -- `square_of_real_number_is_product`（`r → a`）を右辺から左辺へ
   -- Step 4: `c^2 = (a^2)_ℂ`
   have hc2 : c ^ 2 = ((a ^ 2 : ℝ) : ℂ) :=
-    calc c ^ 2 = c ^ 2 * 1 := (mul_one _).symm                         -- `1_ℂ` は乗法の単位元
+    calc c ^ 2 = c ^ 2 * 1 := (complex_numbers_form_a_field_mul_one _).symm                         -- `1_ℂ` は乗法の単位元
       _ = c ^ 2 * (T' * T'⁻¹) := by rw [mul_inv_cancel₀ hwne]          -- `w^{-1}` は `w` の逆元
-      _ = (c ^ 2 * T') * T'⁻¹ := (mul_assoc _ _ _).symm                -- 乗法の結合律
+      _ = (c ^ 2 * T') * T'⁻¹ := (complex_numbers_form_a_field_mul_assoc _ _ _).symm                -- 乗法の結合律
       _ = (((a ^ 2 : ℝ) : ℂ) * T') * T'⁻¹ := by rw [hcw]               -- 上の鎖
-      _ = ((a ^ 2 : ℝ) : ℂ) * (T' * T'⁻¹) := mul_assoc _ _ _           -- 乗法の結合律
+      _ = ((a ^ 2 : ℝ) : ℂ) * (T' * T'⁻¹) := complex_numbers_form_a_field_mul_assoc _ _ _           -- 乗法の結合律
       _ = ((a ^ 2 : ℝ) : ℂ) * 1 := by rw [mul_inv_cancel₀ hwne]        -- `w^{-1}` は `w` の逆元
-      _ = ((a ^ 2 : ℝ) : ℂ) := mul_one _                               -- `1_ℂ` は乗法の単位元
+      _ = ((a ^ 2 : ℝ) : ℂ) := complex_numbers_form_a_field_mul_one _                               -- `1_ℂ` は乗法の単位元
   -- Step 5: `ρ := rt^{-1} ∈ ℝ_{>0}`（ℝ の順序）と `c = ρ_ℂ`
   set ρ : ℝ := r * t⁻¹ with hρdef
   have hρpos : 0 < ρ := real_product_of_positives_is_positive _ _ hr (inv_pos.2 ht)  -- `real_product_of_positives_is_positive`（`a → r, b → t^{-1}`）
   have hcρ : c = (ρ : ℂ) :=
-    calc c = c * 1 := (mul_one _).symm                                 -- `1_ℂ` は乗法の単位元
+    calc c = c * 1 := (complex_numbers_form_a_field_mul_one _).symm                                 -- `1_ℂ` は乗法の単位元
       _ = c * ((t * t⁻¹ : ℝ) : ℂ) := by
           rw [mul_inv_cancel₀ htne, Complex.ofReal_one]               -- ℝ で `tt^{-1} = 1`
       _ = c * ((t : ℂ) * ((t⁻¹ : ℝ) : ℂ)) := by
           rw [real_inclusion_mul t t⁻¹]                               -- `real_inclusion_preserves_product` を右辺から左辺へ
-      _ = (c * (t : ℂ)) * ((t⁻¹ : ℝ) : ℂ) := (mul_assoc _ _ _).symm    -- 乗法の結合律
+      _ = (c * (t : ℂ)) * ((t⁻¹ : ℝ) : ℂ) := (complex_numbers_form_a_field_mul_assoc _ _ _).symm    -- 乗法の結合律
       _ = T * ((t⁻¹ : ℝ) : ℂ) := by rw [hTc]                           -- Step 3 の第一の鎖を右辺から左辺へ
       _ = (r : ℂ) * ((t⁻¹ : ℝ) : ℂ) := by rw [hTr]                     -- 準備の `tr(V^{(+)}) = r_ℂ`
       _ = ((r * t⁻¹ : ℝ) : ℂ) := real_inclusion_mul _ _                -- `real_inclusion_preserves_product`
@@ -365,7 +366,7 @@ theorem constant_c_steps_four_five {c τ τ' T T' : ℂ} {a r t : ℝ} (hcne : c
         = ((ρ * ρ : ℝ) : ℂ) := rfl                                     -- `inclusion_rr_to_cc`
       _ = (ρ : ℂ) * (ρ : ℂ) := (real_inclusion_mul _ _).symm           -- `real_inclusion_preserves_product` を右辺から左辺へ
       _ = c * c := by rw [← hcρ]                                       -- 上の鎖の `c = ρ_ℂ`
-      _ = (1 * c) * c := by rw [one_mul c]                             -- `1_ℂ` は乗法の単位元を右辺から左辺へ
+      _ = (1 * c) * c := by rw [complex_numbers_form_a_field_one_mul c]                             -- `1_ℂ` は乗法の単位元を右辺から左辺へ
       _ = (c ^ 0 * c) * c := by rw [(complex_pow_zero_and_succ c).1]                        -- `def_power_of_complex_number` の `z^0 := 1_ℂ` を右辺から左辺へ
       _ = c ^ 1 * c := by rw [← (complex_pow_zero_and_succ c).2 0]                          -- `def_power_of_complex_number` の `z^{m+1} := z^m z`（`m → 0`）を右辺から左辺へ
       _ = c ^ 2 := by rw [← (complex_pow_zero_and_succ c).2 1]                              -- `def_power_of_complex_number` の `z^{m+1} := z^m z`（`m → 1`）を右辺から左辺へ

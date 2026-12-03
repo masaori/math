@@ -22,6 +22,7 @@
 `V^{(+)}` は `V_2` を `V2H2Form` で書いた `Ising2D.VPlus`（`EigenvalueProblem/ReductionToATheta/DefinitionVPlus.lean`。
 人手の `V_2` の値では `VPlusOfTransfer_eq_VPlus`）である。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimPositiveDefinite
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimIHPauliForm
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionVPlus
@@ -76,7 +77,7 @@ theorem VPlus_eq_smul (s2 : ℝ) (K1 K2star : ℂ) :
     _ = matExp (((1 / 2 : ℂ) * (Complex.I * K1)) • H1plus M) * V2H2Form M s2 K2star
           * matExp (((1 / 2 : ℂ) * (Complex.I * K1)) • H1plus M) := by
         -- `(V_1^{(+)})^{1/2}` の鎖の 6 行目（ℂ の積の結合律 `((1/2)_ℂ i)K_1 = (1/2)_ℂ(iK_1)`）
-        rw [mul_assoc (1 / 2 : ℂ) Complex.I K1]
+        rw [complex_numbers_form_a_field_mul_assoc (1 / 2 : ℂ) Complex.I K1]
     _ = matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)) * V2H2Form M s2 K2star
           * matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)) := by
         -- `(V_1^{(+)})^{1/2}` の鎖の 7 行目 `scalar_multiple_is_associative`（`a → (1/2)_ℂ`、`b → i(K_1)_ℂ`、`A → H_1^{(+)}`。

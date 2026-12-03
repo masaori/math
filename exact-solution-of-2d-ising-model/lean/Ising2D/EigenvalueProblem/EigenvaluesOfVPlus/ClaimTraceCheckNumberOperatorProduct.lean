@@ -26,6 +26,7 @@
 人手証明の帰納法は、相異なる添字の全ての列について、最後の因子を分けて示す。積の順序の入れ替えは使わない。
 `trace_projFactorProd` は `Finset.noncommProd`（可換性の証明を引数に取る積）で述べてある（章 009 の `NecSuf.projOn` と同じ扱い）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionCheckNumberOperator
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.DefinitionTrace
@@ -204,7 +205,7 @@ theorem trace_mul_one_sub_nOp_prep3 (P : TensorPow M) (ν : CheckIdx M) :
                                                           -- `negation_is_scalar_multiple_by_minus_one`（`A → Pň_{μ_k}`）
     _ = 1 * P.trace + (-1) * (P * F.nOp ν).trace := tensorPow_trace_linear _ _ _ _
                                                           -- `trace_basic_properties` (1)（`α → 1_ℂ`、`β → -1_ℂ`）
-    _ = P.trace + (-1) * (P * F.nOp ν).trace := by rw [one_mul]
+    _ = P.trace + (-1) * (P * F.nOp ν).trace := by rw [complex_numbers_form_a_field_one_mul]
                                                           -- `1_ℂ` は `ℂ` の積の単位元
     _ = P.trace + (-(P * F.nOp ν).trace) := by rw [neg_one_mul]
                                                           -- `multiply_by_minus_one` を右辺から左辺へ
@@ -231,29 +232,29 @@ theorem trace_mul_nOp_chain (P : TensorPow M) (ν : CheckIdx M) (hP : F.ann ν *
 /-- **人手の準備 4** の第 1 の鎖（2 行）: `2_ℂ^{-1} 2_ℂ = 2_ℂ 2_ℂ^{-1} = 1_ℂ`。 -/
 theorem inv_two_mul_two_prep4 : (2 : ℂ)⁻¹ * 2 = 1 :=
   calc (2 : ℂ)⁻¹ * 2
-      = 2 * (2 : ℂ)⁻¹ := mul_comm _ _                                -- `complex_numbers_form_a_field` の積の可換律
+      = 2 * (2 : ℂ)⁻¹ := complex_numbers_form_a_field_mul_comm _ _                                -- `complex_numbers_form_a_field` の積の可換律
     _ = 1 := mul_inv_cancel₀ two_ne_zero                              -- `complex_numbers_form_a_field` の逆元の存在
 
 /-- **人手の準備 4** の第 2 の鎖（3 行）: `2_ℂ w = (1_ℂ + 1_ℂ) w = 1_ℂ w + 1_ℂ w = w + w`。 -/
 theorem two_mul_eq_add_prep4 (w : ℂ) : 2 * w = w + w :=
   calc 2 * w
       = (1 + 1) * w := by rw [complex_one_add_one]                  -- `one_plus_one_is_two_in_cc` を右辺から左辺へ
-    _ = 1 * w + 1 * w := add_mul _ _ _                                -- `complex_numbers_form_a_field` の分配律
-    _ = w + w := by rw [one_mul]                                      -- `complex_numbers_form_a_field` の積の単位元を 2 箇所へ
+    _ = 1 * w + 1 * w := complex_numbers_form_a_field_add_mul _ _ _                                -- `complex_numbers_form_a_field` の分配律
+    _ = w + w := by rw [complex_numbers_form_a_field_one_mul]                                      -- `complex_numbers_form_a_field` の積の単位元を 2 箇所へ
 
 /-- **人手の準備 4** の第 3 の鎖（3 行）: `w = 1_ℂ w = (2_ℂ^{-1} 2_ℂ) w = 2_ℂ^{-1}(2_ℂ w)`。 -/
 theorem eq_inv_two_mul_two_mul_prep4 (w : ℂ) : w = (2 : ℂ)⁻¹ * (2 * w) :=
   calc w
-      = 1 * w := (one_mul w).symm                                     -- `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
+      = 1 * w := (complex_numbers_form_a_field_one_mul w).symm                                     -- `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
     _ = ((2 : ℂ)⁻¹ * 2) * w := by rw [inv_two_mul_two_prep4]         -- 上の `2_ℂ^{-1} 2_ℂ = 1_ℂ` を右辺から左辺へ
-    _ = (2 : ℂ)⁻¹ * (2 * w) := mul_assoc _ _ _                        -- `complex_numbers_form_a_field` の積の結合律
+    _ = (2 : ℂ)⁻¹ * (2 * w) := complex_numbers_form_a_field_mul_assoc _ _ _                        -- `complex_numbers_form_a_field` の積の結合律
 
 /-- **人手の準備 4** の第 4 の鎖（3 行）: `w = 2_ℂ^{-1}(2_ℂ w) = 2_ℂ^{-1}(w + w) = 2_ℂ^{-1} w + 2_ℂ^{-1} w`。 -/
 theorem eq_inv_two_mul_add_inv_two_mul_prep4 (w : ℂ) : w = (2 : ℂ)⁻¹ * w + (2 : ℂ)⁻¹ * w :=
   calc w
       = (2 : ℂ)⁻¹ * (2 * w) := eq_inv_two_mul_two_mul_prep4 w        -- 直前の鎖
     _ = (2 : ℂ)⁻¹ * (w + w) := by rw [two_mul_eq_add_prep4]          -- 上の `2_ℂ w = w + w`
-    _ = (2 : ℂ)⁻¹ * w + (2 : ℂ)⁻¹ * w := mul_add _ _ _                -- `complex_numbers_form_a_field` の分配律
+    _ = (2 : ℂ)⁻¹ * w + (2 : ℂ)⁻¹ * w := complex_numbers_form_a_field_mul_add _ _ _                -- `complex_numbers_form_a_field` の分配律
 
 /-- **人手の帰納段階**の `tr(Pň_{μ_k}) = 2_ℂ^{-1} tr(P)` の鎖（9 行）。`h` は直前の鎖 `tr(Pň_{μ_k}) = tr(P) - tr(Pň_{μ_k})`。 -/
 theorem trace_mul_nOp_eq_half (P : TensorPow M) (ν : CheckIdx M) (hP : F.ann ν * P = P * F.ann ν) :
@@ -269,12 +270,12 @@ theorem trace_mul_nOp_eq_half (P : TensorPow M) (ν : CheckIdx M) (hP : F.ann ν
     _ = (2 : ℂ)⁻¹ * ((P * F.nOp ν).trace + (P.trace + (-(P * F.nOp ν).trace))) := by
           rw [sub_eq_add_neg]                                         -- `def_complex_difference`
     _ = (2 : ℂ)⁻¹ * ((P * F.nOp ν).trace + ((-(P * F.nOp ν).trace) + P.trace)) := by
-          rw [add_comm P.trace]                                       -- `complex_numbers_form_a_field` の和の可換律
+          rw [complex_numbers_form_a_field_add_comm P.trace]                                       -- `complex_numbers_form_a_field` の和の可換律
     _ = (2 : ℂ)⁻¹ * (((P * F.nOp ν).trace + (-(P * F.nOp ν).trace)) + P.trace) := by
-          rw [add_assoc]                                              -- `complex_numbers_form_a_field` の和の結合律を右辺から左辺へ
-    _ = (2 : ℂ)⁻¹ * (0 + P.trace) := by rw [add_neg_cancel]          -- `complex_numbers_form_a_field` の加法の逆元
-    _ = (2 : ℂ)⁻¹ * (P.trace + 0) := by rw [add_comm (0 : ℂ)]        -- `complex_numbers_form_a_field` の和の可換律
-    _ = (2 : ℂ)⁻¹ * P.trace := by rw [add_zero]                      -- `complex_numbers_form_a_field` の零元
+          rw [complex_numbers_form_a_field_add_assoc]                                              -- `complex_numbers_form_a_field` の和の結合律を右辺から左辺へ
+    _ = (2 : ℂ)⁻¹ * (0 + P.trace) := by rw [complex_numbers_form_a_field_add_neg]          -- `complex_numbers_form_a_field` の加法の逆元
+    _ = (2 : ℂ)⁻¹ * (P.trace + 0) := by rw [complex_numbers_form_a_field_add_comm (0 : ℂ)]        -- `complex_numbers_form_a_field` の和の可換律
+    _ = (2 : ℂ)⁻¹ * P.trace := by rw [complex_numbers_form_a_field_add_zero]                      -- `complex_numbers_form_a_field` の零元
 
 /-- **人手の帰納段階**の二場合（`e_k = 1` の 2 行、`e_k = 0` の 8 行）: `tr(PR_{μ_k}^{(e_k)}) = 2_ℂ^{-1} tr(P)`。 -/
 theorem trace_mul_projFactor_eq_half (T : Finset (CheckIdx M)) (P : TensorPow M) (ν : CheckIdx M)
@@ -296,10 +297,10 @@ theorem trace_mul_projFactor_eq_half (T : Finset (CheckIdx M)) (P : TensorPow M)
                                                                        -- 準備 4 の `w = 2_ℂ^{-1} w + 2_ℂ^{-1} w` を 1 つ目の `tr(P)` へ
       _ = ((2 : ℂ)⁻¹ * P.trace + (2 : ℂ)⁻¹ * P.trace) + (-((2 : ℂ)⁻¹ * P.trace)) := sub_eq_add_neg _ _
                                                                        -- `def_complex_difference`
-      _ = (2 : ℂ)⁻¹ * P.trace + ((2 : ℂ)⁻¹ * P.trace + (-((2 : ℂ)⁻¹ * P.trace))) := add_assoc _ _ _
+      _ = (2 : ℂ)⁻¹ * P.trace + ((2 : ℂ)⁻¹ * P.trace + (-((2 : ℂ)⁻¹ * P.trace))) := complex_numbers_form_a_field_add_assoc _ _ _
                                                                        -- `complex_numbers_form_a_field` の和の結合律
-      _ = (2 : ℂ)⁻¹ * P.trace + 0 := by rw [add_neg_cancel]           -- `complex_numbers_form_a_field` の加法の逆元
-      _ = (2 : ℂ)⁻¹ * P.trace := add_zero _                            -- `complex_numbers_form_a_field` の零元
+      _ = (2 : ℂ)⁻¹ * P.trace + 0 := by rw [complex_numbers_form_a_field_add_neg]           -- `complex_numbers_form_a_field` の加法の逆元
+      _ = (2 : ℂ)⁻¹ * P.trace := complex_numbers_form_a_field_add_zero _                            -- `complex_numbers_form_a_field` の零元
 
 /-- **原文 `trace_of_check_number_operator_product`**（`k ≥ 1`。人手の帰納法と 1 対 1）:
 相異なる `μ_1, …, μ_k ∈ 𝓜̌` と `e_1, …, e_k ∈ {0,1}` について `tr(∏_{j=1}^{k} R_{μ_j}^{(e_j)}) = 2^{M_col-k}`。
@@ -328,13 +329,13 @@ theorem trace_projFactor_finProdLeft (T : Finset (CheckIdx M)) :
       _ = (2 : ℂ)⁻¹ * ((2 : ℂ) ^ (M - (0 + 1)) * 2) := by
           rw [(complex_pow_zero_and_succ _).2]
                                                                 -- `def_power_of_complex_number`（`m → M_col - k`）
-      _ = (2 : ℂ)⁻¹ * (2 * (2 : ℂ) ^ (M - (0 + 1))) := by rw [mul_comm ((2 : ℂ) ^ (M - (0 + 1)))]
+      _ = (2 : ℂ)⁻¹ * (2 * (2 : ℂ) ^ (M - (0 + 1))) := by rw [complex_numbers_form_a_field_mul_comm ((2 : ℂ) ^ (M - (0 + 1)))]
                                                                 -- `complex_numbers_form_a_field` の積の可換律
-      _ = ((2 : ℂ)⁻¹ * 2) * (2 : ℂ) ^ (M - (0 + 1)) := (mul_assoc _ _ _).symm
+      _ = ((2 : ℂ)⁻¹ * 2) * (2 : ℂ) ^ (M - (0 + 1)) := (complex_numbers_form_a_field_mul_assoc _ _ _).symm
                                                                 -- `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
       _ = 1 * (2 : ℂ) ^ (M - (0 + 1)) := by rw [inv_two_mul_two_prep4]
                                                                 -- 準備 4 の `2_ℂ^{-1} 2_ℂ = 1_ℂ`
-      _ = (2 : ℂ) ^ (M - (0 + 1)) := one_mul _                    -- `complex_numbers_form_a_field` の積の単位元
+      _ = (2 : ℂ) ^ (M - (0 + 1)) := complex_numbers_form_a_field_one_mul _                    -- `complex_numbers_form_a_field` の積の単位元
   | r + 1, μ, hμ => by
     have hle : r + 1 + 1 ≤ M := by
       simpa [CheckIdx.card] using Fintype.card_le_of_injective μ hμ   -- `k ≤ M_col`
@@ -357,13 +358,13 @@ theorem trace_projFactor_finProdLeft (T : Finset (CheckIdx M)) :
       _ = (2 : ℂ)⁻¹ * ((2 : ℂ) ^ (M - (r + 1 + 1)) * 2) := by
           rw [(complex_pow_zero_and_succ _).2]
                                                                 -- `def_power_of_complex_number`（`m → M_col - k`）
-      _ = (2 : ℂ)⁻¹ * (2 * (2 : ℂ) ^ (M - (r + 1 + 1))) := by rw [mul_comm ((2 : ℂ) ^ (M - (r + 1 + 1)))]
+      _ = (2 : ℂ)⁻¹ * (2 * (2 : ℂ) ^ (M - (r + 1 + 1))) := by rw [complex_numbers_form_a_field_mul_comm ((2 : ℂ) ^ (M - (r + 1 + 1)))]
                                                                 -- `complex_numbers_form_a_field` の積の可換律
-      _ = ((2 : ℂ)⁻¹ * 2) * (2 : ℂ) ^ (M - (r + 1 + 1)) := (mul_assoc _ _ _).symm
+      _ = ((2 : ℂ)⁻¹ * 2) * (2 : ℂ) ^ (M - (r + 1 + 1)) := (complex_numbers_form_a_field_mul_assoc _ _ _).symm
                                                                 -- `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
       _ = 1 * (2 : ℂ) ^ (M - (r + 1 + 1)) := by rw [inv_two_mul_two_prep4]
                                                                 -- 準備 4 の `2_ℂ^{-1} 2_ℂ = 1_ℂ`
-      _ = (2 : ℂ) ^ (M - (r + 1 + 1)) := one_mul _                    -- `complex_numbers_form_a_field` の積の単位元
+      _ = (2 : ℂ) ^ (M - (r + 1 + 1)) := complex_numbers_form_a_field_one_mul _                    -- `complex_numbers_form_a_field` の積の単位元
 
 /-- **原文の「とくに」**: `tr(ň_μ) = 2^{M-1}`。 -/
 theorem trace_nOp (i : CheckIdx M) : (F.nOp i).trace = ((2 ^ (M - 1) : ℕ) : ℂ) := by
