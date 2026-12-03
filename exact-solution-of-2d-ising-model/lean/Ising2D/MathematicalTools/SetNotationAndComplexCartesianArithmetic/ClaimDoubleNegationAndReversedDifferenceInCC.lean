@@ -26,13 +26,13 @@ Lean の `ClaimAnticommutatorCheckPsi.lean` は準備 4 を 1 段ずつは形式
 | 人手 | Lean |
 | --- | --- |
 | 1 行目: `def_complex_difference`（`z → b`, `w → a`） | 1 段目（`complex_sub_eq_add_neg`） |
-| 2 行目: 加法の可換律 | 2 段目（`add_comm`） |
-| 3 行目: 積の単位元を右辺から左辺へ | 3 段目（`one_mul` を右辺から左辺へ） |
+| 2 行目: 加法の可換律 | 2 段目（`complex_numbers_form_a_field_add_comm`） |
+| 3 行目: 積の単位元を右辺から左辺へ | 3 段目（`complex_numbers_form_a_field_one_mul` を右辺から左辺へ） |
 | 4 行目: `minus_one_times_minus_one_is_one_in_cc` を右辺から左辺へ | 4 段目（`complex_minus_one_mul_minus_one`） |
-| 5 行目: 積の結合律 | 5 段目（`mul_assoc`） |
+| 5 行目: 積の結合律 | 5 段目（`complex_numbers_form_a_field_mul_assoc`） |
 | 6 行目: `multiply_by_minus_one`（`z → b`）を右辺から左辺へ | 6 段目（`complex_neg_eq_ofReal_neg_one_mul b` を右辺から左辺へ） |
 | 7 行目: `multiply_by_minus_one`（`z → a`） | 7 段目（`complex_neg_eq_ofReal_neg_one_mul a`） |
-| 8 行目: 左からの分配律を右辺から左辺へ | 8 段目（`mul_add` を右辺から左辺へ） |
+| 8 行目: 左からの分配律を右辺から左辺へ | 8 段目（`complex_numbers_form_a_field_mul_add` を右辺から左辺へ） |
 | 9 行目: `multiply_by_minus_one`（`z → a + (-b)`）を右辺から左辺へ | 9 段目（`complex_neg_eq_ofReal_neg_one_mul` を右辺から左辺へ） |
 | 10 行目: `def_complex_difference`（`z → a`, `w → b`）を右辺から左辺へ | 10 段目（`complex_sub_eq_add_neg` を右辺から左辺へ） |
 
@@ -65,16 +65,16 @@ theorem complex_double_negation (z : ℂ) : -(-z) = z :=
 theorem complex_reversed_difference (a b : ℂ) : b - a = -(a - b) :=
   calc b - a
       = b + -a := complex_sub_eq_add_neg b a                                    -- 1 行目: `def_complex_difference`（`z → b`, `w → a`）
-    _ = -a + b := add_comm _ _                                                  -- 2 行目: 加法の可換律
-    _ = -a + 1 * b := by rw [one_mul]                                           -- 3 行目: 積の単位元を右辺から左辺へ
+    _ = -a + b := complex_numbers_form_a_field_add_comm _ _                                                  -- 2 行目: 加法の可換律
+    _ = -a + 1 * b := by rw [complex_numbers_form_a_field_one_mul]                                           -- 3 行目: 積の単位元を右辺から左辺へ
     _ = -a + (((-1 : ℝ) : ℂ) * ((-1 : ℝ) : ℂ)) * b := by
         rw [complex_minus_one_mul_minus_one]                                    -- 4 行目: `minus_one_times_minus_one_is_one_in_cc` を右辺から左辺へ
-    _ = -a + ((-1 : ℝ) : ℂ) * (((-1 : ℝ) : ℂ) * b) := by rw [mul_assoc]         -- 5 行目: 積の結合律
+    _ = -a + ((-1 : ℝ) : ℂ) * (((-1 : ℝ) : ℂ) * b) := by rw [complex_numbers_form_a_field_mul_assoc]         -- 5 行目: 積の結合律
     _ = -a + ((-1 : ℝ) : ℂ) * (-b) := by
         rw [← complex_neg_eq_ofReal_neg_one_mul b]                              -- 6 行目: `multiply_by_minus_one`（`z → b`）を右辺から左辺へ
     _ = ((-1 : ℝ) : ℂ) * a + ((-1 : ℝ) : ℂ) * (-b) := by
         rw [complex_neg_eq_ofReal_neg_one_mul a]                                -- 7 行目: `multiply_by_minus_one`（`z → a`）
-    _ = ((-1 : ℝ) : ℂ) * (a + -b) := (mul_add _ _ _).symm                       -- 8 行目: 左からの分配律を右辺から左辺へ
+    _ = ((-1 : ℝ) : ℂ) * (a + -b) := (complex_numbers_form_a_field_mul_add _ _ _).symm                       -- 8 行目: 左からの分配律を右辺から左辺へ
     _ = -(a + -b) := (complex_neg_eq_ofReal_neg_one_mul _).symm                 -- 9 行目: `multiply_by_minus_one`（`z → a + (-b)`）を右辺から左辺へ
     _ = -(a - b) := by rw [complex_sub_eq_add_neg]                              -- 10 行目: `def_complex_difference`（`z → a`, `w → b`）を右辺から左辺へ
 

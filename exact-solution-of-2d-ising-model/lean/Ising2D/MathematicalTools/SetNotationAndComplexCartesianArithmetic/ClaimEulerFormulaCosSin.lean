@@ -25,6 +25,7 @@
 `euler_cos_real_inclusion`・`euler_sin_real_inclusion` はこの補題を経由せず全体を mathlib で受けている（euler の証明の具体版は無い）。
 euler の具体版を人手どおりに書くときは、`ClaimCosSinAndITimesAtNegatedReal.lean` がこのファイルを import しているので、補題の置き場を移す必要がある。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 namespace Ising2D
@@ -53,7 +54,7 @@ theorem neg_I_mul_eq_neg_of_I_mul (z : ℂ) : (-Complex.I) * z = -(Complex.I * z
       = ((-1 : ℂ) * Complex.I) * z := by
         rw [neg_one_mul]                          -- 1 行目: `multiply_by_minus_one`（`z → i`）
     _ = (-1 : ℂ) * (Complex.I * z) := by
-        rw [mul_assoc]                            -- 2 行目: `complex_numbers_form_a_field` の積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc]                            -- 2 行目: `complex_numbers_form_a_field` の積の結合律
     _ = -(Complex.I * z) := by
         rw [neg_one_mul]                          -- 3 行目: `multiply_by_minus_one`（`z → iz`）を右辺から左辺へ
 

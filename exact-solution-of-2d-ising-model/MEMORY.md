@@ -1,3 +1,5 @@
+2026-12-03: 複素行列版イジングの Lean の一対一の行「ℂ が体をなすこと」の三単位目。取り出し補題 `complex_numbers_form_a_field_mul_one` を足し、本文「計算公式」（30–44 のファイル）の 13 ブロックの具体版の ℂ の演算律の段を取り出し補題に替えた。一対一の台帳 1,334→1,321。残りは状態台帳の行「ℂ が体をなすこと」。
+
 2026-12-03（並列）: 複素行列版イジングの Lean の点検の直し。行「行列とその演算」（未定義の記号（並列））の四単位目のうち、Lean の「g が可逆」`IsUnit@Ising2D.TensorPow`（10 行）を、一致の補題 `tensorPow_units_correspond_to_invertible_elements` の第四の成分（`IsUnit g` ⇔ 本文の可逆の定義）で `def_invertible_elements_of_R` と組で許可の一覧に載せた。可逆性の段の `physicalV1halfC_isUnit`・`physicalV1halfC_mul_V2_isUnit`・`physicalSymTransferC_isUnit` を導出の `invertible_product_isUnit_tensorPow` から (ii) の 2 本の鎖の具体版へ移し、導出のファイルの import を外した。未定義の記号の台帳 4,639→4,628、分離の台帳 −3 行。残りは状態台帳の行「行列とその演算」。
 
 2026-12-03: 複素行列版イジングの Lean の一対一の行「ℂ が体をなすこと」の二単位目。`complex_numbers_form_a_field` の取り出し補題 7 本を立て、本文「線型空間の一般論」の章の 17 ブロックの具体版の ℂ の演算律の段をそれに替えた。一対一の台帳 1,351→1,334。残りは状態台帳の行「ℂ が体をなすこと」。

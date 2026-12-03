@@ -205,6 +205,10 @@ theorem complex_numbers_form_a_field_mul_assoc (z w u : ℂ) : (z * w) * u = z *
 theorem complex_numbers_form_a_field_one_mul (z : ℂ) : 1 * z = z :=
   (complex_numbers_form_a_field.2.1.2.2 z).2
 
+/-- `complex_numbers_form_a_field` の積の単位元 `z·1_ℂ = z`。 -/
+theorem complex_numbers_form_a_field_mul_one (z : ℂ) : z * 1 = z :=
+  (complex_numbers_form_a_field.2.1.2.2 z).1
+
 /-- `complex_numbers_form_a_field` の左からの分配律 `z·(w + u) = z·w + z·u`。 -/
 theorem complex_numbers_form_a_field_mul_add (z w u : ℂ) : z * (w + u) = z * w + z * u :=
   complex_numbers_form_a_field.2.2.1.1 z w u

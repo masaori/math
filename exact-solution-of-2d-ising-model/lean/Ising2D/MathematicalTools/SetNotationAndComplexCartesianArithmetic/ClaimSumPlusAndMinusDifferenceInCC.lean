@@ -13,25 +13,25 @@
 | 人手 | Lean |
 | --- | --- |
 | 1 行目: `def_complex_difference`（`z → a`, `w → b`） | `calc` の 1 段目（`complex_sub_eq_add_neg`） |
-| 2 行目: 加法の結合律を右辺から左辺へ | 2 段目（`add_assoc` を右辺から左辺へ） |
-| 3 行目: 加法の結合律 | 3 段目（`add_assoc`） |
-| 4 行目: 加法の可換律 | 4 段目（`add_comm b a`） |
-| 5 行目: 加法の結合律を右辺から左辺へ | 5 段目（`add_assoc` を右辺から左辺へ） |
-| 6 行目: 加法の結合律 | 6 段目（`add_assoc`） |
-| 7 行目: 加法の逆元 | 7 段目（`add_neg_cancel`） |
-| 8 行目: 加法の単位元 | 8 段目（`add_zero`） |
-| 9 行目: 積の単位元を 2 か所へ右辺から左辺へ | 9 段目（`one_mul` を右辺から左辺へ） |
-| 10 行目: 右からの分配律を右辺から左辺へ | 10 段目（`add_mul` を右辺から左辺へ） |
+| 2 行目: 加法の結合律を右辺から左辺へ | 2 段目（`complex_numbers_form_a_field_add_assoc` を右辺から左辺へ） |
+| 3 行目: 加法の結合律 | 3 段目（`complex_numbers_form_a_field_add_assoc`） |
+| 4 行目: 加法の可換律 | 4 段目（`complex_numbers_form_a_field_add_comm b a`） |
+| 5 行目: 加法の結合律を右辺から左辺へ | 5 段目（`complex_numbers_form_a_field_add_assoc` を右辺から左辺へ） |
+| 6 行目: 加法の結合律 | 6 段目（`complex_numbers_form_a_field_add_assoc`） |
+| 7 行目: 加法の逆元 | 7 段目（`complex_numbers_form_a_field_add_neg`） |
+| 8 行目: 加法の単位元 | 8 段目（`complex_numbers_form_a_field_add_zero`） |
+| 9 行目: 積の単位元を 2 か所へ右辺から左辺へ | 9 段目（`complex_numbers_form_a_field_one_mul` を右辺から左辺へ） |
+| 10 行目: 右からの分配律を右辺から左辺へ | 10 段目（`complex_numbers_form_a_field_add_mul` を右辺から左辺へ） |
 | 11 行目: `one_plus_one_is_two_in_cc` | 11 段目（`complex_one_add_one`） |
 
 `complex_sum_sub_difference`（人手 `sum_minus_difference_is_twice_second_in_cc` の 17 行）は、各段のコメントに人手の行を書いた。
 
 - 人手 `def_complex_difference`（`z - w := z + (-w)`）は `complex_sub_eq_add_neg`、`multiply_by_minus_one`（`-z := (-1_ℂ) z`、
   `-1_ℂ` は `(-1)_ℂ`）は `complex_neg_eq_ofReal_neg_one_mul` で受ける（`DefinitionComplexNegationAndDifference.lean`。同じフォルダの
-  `ClaimDoubleNegationAndReversedDifferenceInCC.lean` と同じ扱い）。`complex_numbers_form_a_field` の各公理は mathlib の
-  `add_assoc`・`add_comm`・`add_neg_cancel`・`add_zero`・`one_mul`・`mul_assoc`・`mul_add`・`add_mul` を 1 段に 1 つずつ当てる。
+  `ClaimDoubleNegationAndReversedDifferenceInCC.lean` と同じ扱い）。`complex_numbers_form_a_field` の各公理は、
+  主張から取り出した `complex_numbers_form_a_field_add_assoc`・`_add_comm`・`_add_neg`・`_add_zero`・`_one_mul`・`_mul_assoc`・`_mul_add`・`_add_mul` を 1 段に 1 つずつ当てる。
   人手の「加法の逆元」の段の `-b` は `multiply_by_minus_one` の符号反転で、それが加法の逆元と一致することは
-  `complex_numbers_form_a_field` の証明の段落が示している。Lean の `-b` は加法の逆元そのものなので、`add_neg_cancel` の 1 段で受ける。
+  `complex_numbers_form_a_field` の証明の段落が示している。Lean の `-b` は加法の逆元そのものなので、`complex_numbers_form_a_field_add_neg` の 1 段で受ける。
 - `(a+b) + (a-b) = 2a` を `ring` の 1 行で済ませない。人手の鎖の各段と対応しなくなるためである。
 
 この 2 つの主張を引くのは、`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean` の
@@ -45,6 +45,7 @@ mathlib で受けている）。そのため、その鎖がこの 2 つの主張
 必要十分版は `Ising2D/NecSuf/SumPlusAndMinusDifference.lean`、そこからの導出は同じフォルダの
 `ClaimSumPlusAndMinusDifferenceInCCFromNecSuf.lean` にある。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMinusOneTimesMinusOneIsOneInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimOnePlusOneIsTwoInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
@@ -55,15 +56,15 @@ namespace Ising2D
 theorem complex_sum_add_difference (a b : ℂ) : (a + b) + (a - b) = 2 * a :=
   calc (a + b) + (a - b)
       = (a + b) + (a + -b) := by rw [complex_sub_eq_add_neg a b] -- 1 行目: `def_complex_difference`（`z → a`, `w → b`）
-    _ = ((a + b) + a) + -b := (add_assoc _ _ _).symm             -- 2 行目: 加法の結合律を右辺から左辺へ
-    _ = (a + (b + a)) + -b := by rw [add_assoc a b a]            -- 3 行目: 加法の結合律
-    _ = (a + (a + b)) + -b := by rw [add_comm b a]               -- 4 行目: 加法の可換律
-    _ = ((a + a) + b) + -b := by rw [← add_assoc a a b]          -- 5 行目: 加法の結合律を右辺から左辺へ
-    _ = (a + a) + (b + -b) := add_assoc _ _ _                    -- 6 行目: 加法の結合律
-    _ = (a + a) + 0 := by rw [add_neg_cancel b]                  -- 7 行目: 加法の逆元
-    _ = a + a := add_zero _                                      -- 8 行目: 加法の単位元
-    _ = 1 * a + 1 * a := by rw [one_mul a]                       -- 9 行目: 積の単位元を 2 か所へ右辺から左辺へ
-    _ = (1 + 1) * a := (add_mul _ _ _).symm                      -- 10 行目: 右からの分配律を右辺から左辺へ
+    _ = ((a + b) + a) + -b := (complex_numbers_form_a_field_add_assoc _ _ _).symm             -- 2 行目: 加法の結合律を右辺から左辺へ
+    _ = (a + (b + a)) + -b := by rw [complex_numbers_form_a_field_add_assoc a b a]            -- 3 行目: 加法の結合律
+    _ = (a + (a + b)) + -b := by rw [complex_numbers_form_a_field_add_comm b a]               -- 4 行目: 加法の可換律
+    _ = ((a + a) + b) + -b := by rw [← complex_numbers_form_a_field_add_assoc a a b]          -- 5 行目: 加法の結合律を右辺から左辺へ
+    _ = (a + a) + (b + -b) := complex_numbers_form_a_field_add_assoc _ _ _                    -- 6 行目: 加法の結合律
+    _ = (a + a) + 0 := by rw [complex_numbers_form_a_field_add_neg b]                  -- 7 行目: 加法の逆元
+    _ = a + a := complex_numbers_form_a_field_add_zero _                                      -- 8 行目: 加法の単位元
+    _ = 1 * a + 1 * a := by rw [complex_numbers_form_a_field_one_mul a]                       -- 9 行目: 積の単位元を 2 か所へ右辺から左辺へ
+    _ = (1 + 1) * a := (complex_numbers_form_a_field_add_mul _ _ _).symm                      -- 10 行目: 右からの分配律を右辺から左辺へ
     _ = 2 * a := by rw [complex_one_add_one]                     -- 11 行目: `one_plus_one_is_two_in_cc`
 
 /-- **人手 `sum_minus_difference_is_twice_second_in_cc`**: `a, b ∈ ℂ` で `(a+b) - (a-b) = 2_ℂ b`（人手の 17 行）。 -/
@@ -75,31 +76,31 @@ theorem complex_sum_sub_difference (a b : ℂ) : (a + b) - (a - b) = 2 * b :=
                                       -- 2 行目: `def_complex_difference`（`z → a`, `w → b`）
     _ = (a + b) + ((-1 : ℝ) : ℂ) * (a + (-b)) := by rw [complex_neg_eq_ofReal_neg_one_mul (a + (-b))]
                                       -- 3 行目: `multiply_by_minus_one`（`z → a+(-b)`）
-    _ = (a + b) + (((-1 : ℝ) : ℂ) * a + ((-1 : ℝ) : ℂ) * (-b)) := by rw [mul_add]
+    _ = (a + b) + (((-1 : ℝ) : ℂ) * a + ((-1 : ℝ) : ℂ) * (-b)) := by rw [complex_numbers_form_a_field_mul_add]
                                       -- 4 行目: 左からの分配律
     _ = (a + b) + (((-1 : ℝ) : ℂ) * a + ((-1 : ℝ) : ℂ) * (((-1 : ℝ) : ℂ) * b)) := by rw [complex_neg_eq_ofReal_neg_one_mul b]
                                       -- 5 行目: `multiply_by_minus_one`（`z → b`）
-    _ = (a + b) + (((-1 : ℝ) : ℂ) * a + (((-1 : ℝ) : ℂ) * ((-1 : ℝ) : ℂ)) * b) := by rw [← mul_assoc ((-1 : ℝ) : ℂ) ((-1 : ℝ) : ℂ) b]
+    _ = (a + b) + (((-1 : ℝ) : ℂ) * a + (((-1 : ℝ) : ℂ) * ((-1 : ℝ) : ℂ)) * b) := by rw [← complex_numbers_form_a_field_mul_assoc ((-1 : ℝ) : ℂ) ((-1 : ℝ) : ℂ) b]
                                       -- 6 行目: 積の結合律を右辺から左辺へ
     _ = (a + b) + (((-1 : ℝ) : ℂ) * a + 1 * b) := by rw [complex_minus_one_mul_minus_one]
                                       -- 7 行目: `minus_one_times_minus_one_is_one_in_cc`
-    _ = (a + b) + (((-1 : ℝ) : ℂ) * a + b) := by rw [one_mul b]
+    _ = (a + b) + (((-1 : ℝ) : ℂ) * a + b) := by rw [complex_numbers_form_a_field_one_mul b]
                                       -- 8 行目: 積の単位元
     _ = (a + b) + ((-a) + b) := by rw [← complex_neg_eq_ofReal_neg_one_mul a]
                                       -- 9 行目: `multiply_by_minus_one`（`z → a`）を右辺から左辺へ
-    _ = ((a + b) + (-a)) + b := (add_assoc _ _ _).symm
+    _ = ((a + b) + (-a)) + b := (complex_numbers_form_a_field_add_assoc _ _ _).symm
                                       -- 10 行目: 加法の結合律を右辺から左辺へ
-    _ = ((b + a) + (-a)) + b := by rw [add_comm a b]
+    _ = ((b + a) + (-a)) + b := by rw [complex_numbers_form_a_field_add_comm a b]
                                       -- 11 行目: 加法の可換律
-    _ = (b + (a + (-a))) + b := by rw [add_assoc b a (-a)]
+    _ = (b + (a + (-a))) + b := by rw [complex_numbers_form_a_field_add_assoc b a (-a)]
                                       -- 12 行目: 加法の結合律
-    _ = (b + 0) + b := by rw [add_neg_cancel a]
+    _ = (b + 0) + b := by rw [complex_numbers_form_a_field_add_neg a]
                                       -- 13 行目: 加法の逆元
-    _ = b + b := by rw [add_zero b]
+    _ = b + b := by rw [complex_numbers_form_a_field_add_zero b]
                                       -- 14 行目: 加法の単位元
-    _ = 1 * b + 1 * b := by rw [one_mul b]
+    _ = 1 * b + 1 * b := by rw [complex_numbers_form_a_field_one_mul b]
                                       -- 15 行目: 積の単位元を 2 か所へ右辺から左辺へ
-    _ = (1 + 1) * b := (add_mul _ _ _).symm
+    _ = (1 + 1) * b := (complex_numbers_form_a_field_add_mul _ _ _).symm
                                       -- 16 行目: 右からの分配律を右辺から左辺へ
     _ = 2 * b := by rw [complex_one_add_one]
                                       -- 17 行目: `one_plus_one_is_two_in_cc`

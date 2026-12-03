@@ -14,7 +14,7 @@
 - 人手 `def_complex_difference`（`z - w := z + (-w)`）は mathlib の `sub_eq_add_neg`、
   `multiply_by_minus_one`（`-z := (-1_ℂ) z`）は mathlib の `neg_one_mul` を右辺から左辺へ当てて受ける
   （Lean の `ℂ` の差と符号反転は mathlib の定義なので、人手の定義の式はこの 2 つの等式で読む。ほかのファイルと同じ）。
-  `complex_numbers_form_a_field` の各公理は mathlib の `add_mul`・`mul_assoc`・`mul_comm`・`one_mul` を 1 段に 1 つずつ当てる。
+  `complex_numbers_form_a_field` の各公理は、主張から取り出した `complex_numbers_form_a_field_add_mul`・`_mul_assoc`・`_mul_comm`・`_one_mul` を 1 段に 1 つずつ当てる。
 - 人手 `def_complex_quotient`（`z/w := zw^{-1}`）は具体版 `complex_div_eq_mul_inv`（`DefinitionComplexQuotient.lean`。分母が 0 でない根拠を渡す）、
   `multiplicative_group_of_cc` の逆元 `2_ℂ^{-1}2_ℂ = 1_ℂ`（主鎖の 2 行目）は `def_complex_inverse` の具体版 `complex_inv_mul_cancel`
   （`DefinitionComplexInverse.lean`）で受ける。前置きの `2_ℂ ∈ ℂ^×` は、人手 `i_times_inverse_of_two_i_is_inverse_of_two_in_cc` の主張の前置きの
@@ -26,6 +26,7 @@
 必要十分版は置かない。人手の証明は未整備の `euler_formula_cos_sin`（mathlib で受けている）を前提とし、
 残る段は体の四則を 1 回ずつ当てるだけである。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimSumPlusAndMinusDifferenceInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesInverseOfTwoIIsInverseOfTwoInCC
@@ -40,13 +41,13 @@ theorem exp_neg_I_mul_real_eq_cos_sub_I_mul_sin (θ : ℝ) :
   set a : ℂ := Complex.exp (Complex.I * (θ : ℂ))
   set b : ℂ := Complex.exp (-(Complex.I * (θ : ℂ)))
   calc b
-      = 1 * b := (one_mul b).symm
+      = 1 * b := (complex_numbers_form_a_field_one_mul b).symm
                                                   -- 1 行目: `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
     _ = ((2 : ℂ)⁻¹ * 2) * b := by rw [complex_inv_mul_cancel 2 complex_two_ne_zero_by_re]
                                                   -- 2 行目: `multiplicative_group_of_cc` の逆元（`2_ℂ ∈ ℂ^×`）を右辺から左辺へ
-    _ = (2 : ℂ)⁻¹ * (2 * b) := mul_assoc _ _ _
+    _ = (2 : ℂ)⁻¹ * (2 * b) := complex_numbers_form_a_field_mul_assoc _ _ _
                                                   -- 3 行目: `complex_numbers_form_a_field` の積の結合律
-    _ = (2 * b) * (2 : ℂ)⁻¹ := mul_comm _ _
+    _ = (2 * b) * (2 : ℂ)⁻¹ := complex_numbers_form_a_field_mul_comm _ _
                                                   -- 4 行目: `complex_numbers_form_a_field` の積の可換律
     _ = (2 * b) / 2 := (complex_div_eq_mul_inv _ _ complex_two_ne_zero_by_re).symm
                                                   -- 5 行目: `def_complex_quotient`（`z → 2_ℂb`, `w → 2_ℂ`）を右辺から左辺へ
@@ -56,11 +57,11 @@ theorem exp_neg_I_mul_real_eq_cos_sub_I_mul_sin (θ : ℝ) :
                                                   -- 7 行目: `def_complex_quotient`（`z → (a+b)-(a-b)`, `w → 2_ℂ`）
     _ = ((a + b) + (-(a - b))) * (2 : ℂ)⁻¹ := by rw [sub_eq_add_neg (a + b) (a - b)]
                                                   -- 8 行目: `def_complex_difference`（`z → a+b`, `w → a-b`）
-    _ = (a + b) * (2 : ℂ)⁻¹ + (-(a - b)) * (2 : ℂ)⁻¹ := add_mul _ _ _
+    _ = (a + b) * (2 : ℂ)⁻¹ + (-(a - b)) * (2 : ℂ)⁻¹ := complex_numbers_form_a_field_add_mul _ _ _
                                                   -- 9 行目: `complex_numbers_form_a_field` の右からの分配律
     _ = (a + b) * (2 : ℂ)⁻¹ + ((-1) * (a - b)) * (2 : ℂ)⁻¹ := by rw [neg_one_mul (a - b)]
                                                   -- 10 行目: `multiply_by_minus_one`（`z → a-b`）
-    _ = (a + b) * (2 : ℂ)⁻¹ + (-1) * ((a - b) * (2 : ℂ)⁻¹) := by rw [mul_assoc (-1 : ℂ) (a - b)]
+    _ = (a + b) * (2 : ℂ)⁻¹ + (-1) * ((a - b) * (2 : ℂ)⁻¹) := by rw [complex_numbers_form_a_field_mul_assoc (-1 : ℂ) (a - b)]
                                                   -- 11 行目: `complex_numbers_form_a_field` の積の結合律
     _ = (a + b) * (2 : ℂ)⁻¹ + (-((a - b) * (2 : ℂ)⁻¹)) := by rw [neg_one_mul ((a - b) * (2 : ℂ)⁻¹)]
                                                   -- 12 行目: `multiply_by_minus_one`（`z → (a-b)2_ℂ^{-1}`）を右辺から左辺へ
@@ -78,11 +79,11 @@ theorem exp_neg_I_mul_real_eq_cos_sub_I_mul_sin (θ : ℝ) :
     _ = ((Real.cos θ : ℝ) : ℂ) - (a - b) * (Complex.I * ((2 : ℂ) * Complex.I)⁻¹) := by
         rw [complex_I_mul_inv_two_mul_I]   -- 17 行目: `i_times_inverse_of_two_i_is_inverse_of_two_in_cc` を右辺から左辺へ
     _ = ((Real.cos θ : ℝ) : ℂ) - ((a - b) * Complex.I) * ((2 : ℂ) * Complex.I)⁻¹ := by
-        rw [mul_assoc (a - b) Complex.I]          -- 18 行目: `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
+        rw [complex_numbers_form_a_field_mul_assoc (a - b) Complex.I]          -- 18 行目: `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
     _ = ((Real.cos θ : ℝ) : ℂ) - (Complex.I * (a - b)) * ((2 : ℂ) * Complex.I)⁻¹ := by
-        rw [mul_comm (a - b) Complex.I]           -- 19 行目: `complex_numbers_form_a_field` の積の可換律
+        rw [complex_numbers_form_a_field_mul_comm (a - b) Complex.I]           -- 19 行目: `complex_numbers_form_a_field` の積の可換律
     _ = ((Real.cos θ : ℝ) : ℂ) - Complex.I * ((a - b) * ((2 : ℂ) * Complex.I)⁻¹) := by
-        rw [mul_assoc Complex.I (a - b)]          -- 20 行目: `complex_numbers_form_a_field` の積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc Complex.I (a - b)]          -- 20 行目: `complex_numbers_form_a_field` の積の結合律
     _ = ((Real.cos θ : ℝ) : ℂ) - Complex.I * ((a - b) / (2 * Complex.I)) := by
         rw [complex_div_eq_mul_inv (a - b) (2 * Complex.I) complex_two_mul_I_ne_zero] -- 21 行目: `def_complex_quotient`（`z → a-b`, `w → 2_ℂi`）を右辺から左辺へ
     _ = ((Real.cos θ : ℝ) : ℂ) - Complex.I * ((Real.sin θ : ℝ) : ℂ) := by

@@ -14,8 +14,9 @@
 - 分母の `2` は人手どおり `2_ℂ`（Lean の `(2 : ℂ)`）である。
 - 人手 `euler_formula_cos_sin` の読み `euler_cos_real_inclusion`・`euler_sin_real_inclusion` は
   同じフォルダの `ClaimEulerFormulaCosSin.lean` にある（人手が未整備のため mathlib で受けている）。
-- 人手 `multiply_by_minus_one`・`complex_numbers_form_a_field` の性質（`-z = (-1)z`・積の結合律）は
-  具体版が Lean に無く、mathlib の `neg_one_mul`・`mul_assoc` で 1 段ずつ受ける。
+- 人手 `multiply_by_minus_one`（`-z = (-1)z`）は具体版が Lean に無く、mathlib の `neg_one_mul` で 1 段ずつ受ける。
+  `complex_numbers_form_a_field` の積の結合律・可換律と和の可換律は、主張から取り出した
+  `complex_numbers_form_a_field_mul_assoc`・`_mul_comm`・`_add_comm` で 1 段ずつ受ける。
 - 人手 `double_negation_in_cc`（`-(-z) = z`）・`reversed_difference_is_negation_of_difference_in_cc`（`b - a = -(a - b)`）は、
   同じフォルダの `ClaimDoubleNegationAndReversedDifferenceInCC.lean` の `complex_double_negation`・`complex_reversed_difference` で引く。
 - 人手 `def_complex_quotient`（`z/w := zw^{-1}`）は Lean の `/` で、具体版 `complex_div_eq_mul_inv` に、人手 `sin_of_negated_real` の前置きの
@@ -25,6 +26,7 @@
 `double_negation_in_cc`（`-(-z) = z`）を 1 回ずつ当てるだけで、可換環で同じ段が通る（取り払える構造をこの説明以上に示す計算が無い）。
 `real_inclusion_cos_neg`・`real_inclusion_sin_neg` は人手が未整備の `euler_formula_cos_sin`（mathlib で受けている）を前提にするので対象にならない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
@@ -45,11 +47,11 @@ theorem I_mul_real_neg_eq_neg_I_mul (θ : ℝ) :
     _ = Complex.I * ((-1 : ℂ) * (θ : ℂ)) := by
         rw [Complex.ofReal_neg, Complex.ofReal_one] -- `(-1)_ℂ` を `-1_ℂ` と書く（`inclusion_rr_to_cc` の略記）
     _ = (Complex.I * (-1 : ℂ)) * (θ : ℂ) := by
-        rw [mul_assoc]                            -- 3 行目: `complex_numbers_form_a_field` の積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc]                            -- 3 行目: `complex_numbers_form_a_field` の積の結合律
     _ = ((-1 : ℂ) * Complex.I) * (θ : ℂ) := by
-        rw [mul_comm Complex.I (-1 : ℂ)]          -- 4 行目: `complex_numbers_form_a_field` の積の可換律
+        rw [complex_numbers_form_a_field_mul_comm Complex.I (-1 : ℂ)]          -- 4 行目: `complex_numbers_form_a_field` の積の可換律
     _ = (-1 : ℂ) * (Complex.I * (θ : ℂ)) := by
-        rw [mul_assoc]                            -- 5 行目: `complex_numbers_form_a_field` の積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc]                            -- 5 行目: `complex_numbers_form_a_field` の積の結合律
     _ = -(Complex.I * (θ : ℂ)) := by
         rw [neg_one_mul]                          -- 6 行目: `multiply_by_minus_one`（`z → iθ`）を右辺から左辺へ
 
@@ -73,7 +75,7 @@ theorem real_inclusion_cos_neg (θ : ℝ) :
     _ = (Complex.exp (-(Complex.I * (θ : ℂ))) + Complex.exp (Complex.I * (θ : ℂ))) / 2 := by
         rw [neg_I_mul_real_neg_eq_I_mul]          -- 3 行目: `negation_of_i_times_negated_real_is_i_times`
     _ = (Complex.exp (Complex.I * (θ : ℂ)) + Complex.exp (-(Complex.I * (θ : ℂ)))) / 2 := by
-        rw [add_comm]                             -- 4 行目: `complex_numbers_form_a_field` の和の可換律
+        rw [complex_numbers_form_a_field_add_comm]                             -- 4 行目: `complex_numbers_form_a_field` の和の可換律
     _ = ((Real.cos θ : ℝ) : ℂ) :=
         (euler_cos_real_inclusion θ).symm         -- 5 行目: `euler_formula_cos_sin`
 
@@ -117,7 +119,7 @@ theorem real_inclusion_sin_neg (θ : ℝ) :
         rw [neg_one_mul]                          -- 6 行目: `multiply_by_minus_one`（`z → exp(iθ) - exp(-(iθ))`）
     _ = (-1 : ℂ) * ((Complex.exp (Complex.I * (θ : ℂ)) - Complex.exp (-(Complex.I * (θ : ℂ))))
           * (2 * Complex.I)⁻¹) := by
-        rw [mul_assoc]                            -- 7 行目: `complex_numbers_form_a_field` の積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc]                            -- 7 行目: `complex_numbers_form_a_field` の積の結合律
     _ = -((Complex.exp (Complex.I * (θ : ℂ)) - Complex.exp (-(Complex.I * (θ : ℂ)))) * (2 * Complex.I)⁻¹) := by
         rw [neg_one_mul]                          -- 8 行目: `multiply_by_minus_one`（`z → (…)(2i)^{-1}`）を右辺から左辺へ
     _ = -((Complex.exp (Complex.I * (θ : ℂ)) - Complex.exp (-(Complex.I * (θ : ℂ)))) / (2 * Complex.I)) := by

@@ -23,9 +23,9 @@ Lean でこれらを引くのは `ClaimTwoSidedInverseOfTwoByTwo.lean` の成分
 | 人手 | Lean |
 | --- | --- |
 | 1 行目: `multiply_by_minus_one`（`z → w`） | 1 段目（`neg_one_mul`） |
-| 2 行目: 積の結合律を右辺から左辺へ | 2 段目（`mul_assoc` を右辺から左辺へ） |
-| 3 行目: 積の可換律 | 3 段目（`mul_comm z (-1)`） |
-| 4 行目: 積の結合律 | 4 段目（`mul_assoc`） |
+| 2 行目: 積の結合律を右辺から左辺へ | 2 段目（`complex_numbers_form_a_field_mul_assoc` を右辺から左辺へ） |
+| 3 行目: 積の可換律 | 3 段目（`complex_numbers_form_a_field_mul_comm z (-1)`） |
+| 4 行目: 積の結合律 | 4 段目（`complex_numbers_form_a_field_mul_assoc`） |
 | 5 行目: `multiply_by_minus_one`（`z → zw`）を右辺から左辺へ | 5 段目（`neg_one_mul`） |
 
 `neg_mul_eq_neg_mul_complex`（人手 `negation_times_complex_is_negation_of_product_in_cc` の 3 行）:
@@ -33,7 +33,7 @@ Lean でこれらを引くのは `ClaimTwoSidedInverseOfTwoByTwo.lean` の成分
 | 人手 | Lean |
 | --- | --- |
 | 1 行目: `multiply_by_minus_one`（`z → z`） | 1 段目（`neg_one_mul`） |
-| 2 行目: 積の結合律 | 2 段目（`mul_assoc`） |
+| 2 行目: 積の結合律 | 2 段目（`complex_numbers_form_a_field_mul_assoc`） |
 | 3 行目: `multiply_by_minus_one`（`z → zw`）を右辺から左辺へ | 3 段目（`neg_one_mul`） |
 
 `neg_add_self_complex`（人手 `negation_plus_self_is_zero_in_cc` の 8 行）:
@@ -41,8 +41,8 @@ Lean でこれらを引くのは `ClaimTwoSidedInverseOfTwoByTwo.lean` の成分
 | 人手 | Lean |
 | --- | --- |
 | 1 行目: `multiply_by_minus_one`（`z → x`） | 1 段目（`neg_one_mul`） |
-| 2 行目: 積の単位元を右辺から左辺へ | 2 段目（`one_mul`） |
-| 3 行目: 右からの分配律を右辺から左辺へ | 3 段目（`add_mul` を右辺から左辺へ） |
+| 2 行目: 積の単位元を右辺から左辺へ | 2 段目（`complex_numbers_form_a_field_one_mul`） |
+| 3 行目: 右からの分配律を右辺から左辺へ | 3 段目（`complex_numbers_form_a_field_add_mul` を右辺から左辺へ） |
 | 4 行目: `inclusion_rr_to_cc` を 2 箇所へ同時適用 | 4 段目（`Complex.ext` で成分ごと） |
 | 5 行目: `definition_of_cc` の和 | 5 段目（`rfl`） |
 | 6 行目: `ℝ` の四則 | 6 段目（`norm_num`） |
@@ -57,6 +57,7 @@ Lean でこれらを引くのは `ClaimTwoSidedInverseOfTwoByTwo.lean` の成分
 必要十分版は `Ising2D/NecSuf/NegationInProductAndNegationPlusSelf.lean`、そこからの導出は同じフォルダの
 `ClaimNegationInProductAndNegationPlusSelfInCCFromNecSuf.lean` にある。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Data.Complex.Basic
 import Mathlib.Tactic.NormNum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
@@ -67,24 +68,24 @@ namespace Ising2D
 theorem mul_neg_eq_neg_mul_complex (z w : ℂ) : z * (-w) = -(z * w) :=
   calc z * (-w)
       = z * ((-1) * w) := by rw [neg_one_mul]   -- 1 行目: `multiply_by_minus_one`（`z → w`）
-    _ = (z * (-1)) * w := (mul_assoc _ _ _).symm  -- 2 行目: 積の結合律を右辺から左辺へ
-    _ = ((-1) * z) * w := by rw [mul_comm z (-1)] -- 3 行目: 積の可換律
-    _ = (-1) * (z * w) := mul_assoc _ _ _         -- 4 行目: 積の結合律
+    _ = (z * (-1)) * w := (complex_numbers_form_a_field_mul_assoc _ _ _).symm  -- 2 行目: 積の結合律を右辺から左辺へ
+    _ = ((-1) * z) * w := by rw [complex_numbers_form_a_field_mul_comm z (-1)] -- 3 行目: 積の可換律
+    _ = (-1) * (z * w) := complex_numbers_form_a_field_mul_assoc _ _ _         -- 4 行目: 積の結合律
     _ = -(z * w) := neg_one_mul _                 -- 5 行目: `multiply_by_minus_one`（`z → zw`）を右辺から左辺へ
 
 /-- **人手 `negation_times_complex_is_negation_of_product_in_cc`**: `(-z)w = -(zw)`（人手の 3 行）。 -/
 theorem neg_mul_eq_neg_mul_complex (z w : ℂ) : (-z) * w = -(z * w) :=
   calc (-z) * w
       = ((-1) * z) * w := by rw [neg_one_mul]     -- 1 行目: `multiply_by_minus_one`（`z → z`）
-    _ = (-1) * (z * w) := mul_assoc _ _ _         -- 2 行目: 積の結合律
+    _ = (-1) * (z * w) := complex_numbers_form_a_field_mul_assoc _ _ _         -- 2 行目: 積の結合律
     _ = -(z * w) := neg_one_mul _                 -- 3 行目: `multiply_by_minus_one`（`z → zw`）を右辺から左辺へ
 
 /-- **人手 `negation_plus_self_is_zero_in_cc`**: `(-x) + x = 0_ℂ`（人手の 8 行）。 -/
 theorem neg_add_self_complex (x : ℂ) : (-x) + x = 0 :=
   calc (-x) + x
       = (-1) * x + x := by rw [neg_one_mul]                       -- 1 行目: `multiply_by_minus_one`（`z → x`）
-    _ = (-1) * x + 1 * x := by rw [one_mul]                       -- 2 行目: 積の単位元を右辺から左辺へ
-    _ = ((-1) + 1) * x := (add_mul _ _ _).symm                    -- 3 行目: 右からの分配律を右辺から左辺へ
+    _ = (-1) * x + 1 * x := by rw [complex_numbers_form_a_field_one_mul]                       -- 2 行目: 積の単位元を右辺から左辺へ
+    _ = ((-1) + 1) * x := (complex_numbers_form_a_field_add_mul _ _ _).symm                    -- 3 行目: 右からの分配律を右辺から左辺へ
     _ = ((⟨-1, 0⟩ : ℂ) + ⟨1, 0⟩) * x := by
         congr 2 <;> apply Complex.ext <;> simp                    -- 4 行目: `inclusion_rr_to_cc` を 2 箇所へ同時適用
     _ = (⟨-1 + 1, 0 + 0⟩ : ℂ) * x := rfl                          -- 5 行目: `definition_of_cc` の和
