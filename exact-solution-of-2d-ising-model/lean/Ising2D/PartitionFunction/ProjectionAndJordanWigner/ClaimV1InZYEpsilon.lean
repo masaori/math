@@ -64,7 +64,7 @@ theorem pauliY_mul_pauliX_eq : pauliY * pauliX = (-Complex.I) • pauliZ := by
     -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
     _ = !![0 + (-Complex.I) * 1, 0 + (-Complex.I) * 0;
           Complex.I * 0 + 0, Complex.I * 1 + 0] := by simp only [zero_mul]
-    -- `complex_zero_plus_is_original`（`z → (-i)·1, (-i)·0`）を 2 か所へ（具体版は無く `zero_add`）
+    -- `complex_zero_plus_is_original`（`z → (-i)·1, (-i)·0`）を 2 か所へ（共有の Pauli 積の補題なので具体版を当てず `zero_add`）
     _ = !![(-Complex.I) * 1, (-Complex.I) * 0; Complex.I * 0 + 0, Complex.I * 1 + 0] := by
       rw [zero_add, zero_add]
     -- `0_ℂ` は加法の単位元（`complex_numbers_form_a_field`。右から足す 0 を 2 か所へ）
@@ -111,7 +111,7 @@ theorem pauliX_mul_pauliY_eq : pauliX * pauliY = Complex.I • pauliZ := by
     -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
     _ = !![0 + 1 * Complex.I, 0 + 1 * 0; 1 * 0 + 0, 1 * (-Complex.I) + 0] := by
       simp only [zero_mul]
-    -- `complex_zero_plus_is_original`（`z → 1·i, 1·0`）を 2 か所へ（具体版は無く `zero_add`）
+    -- `complex_zero_plus_is_original`（`z → 1·i, 1·0`）を 2 か所へ（共有の Pauli 積の補題なので具体版を当てず `zero_add`）
     _ = !![1 * Complex.I, 1 * 0; 1 * 0 + 0, 1 * (-Complex.I) + 0] := by
       rw [zero_add, zero_add]
     -- `0_ℂ` は加法の単位元（`complex_numbers_form_a_field`。右から足す 0 を 2 か所へ）

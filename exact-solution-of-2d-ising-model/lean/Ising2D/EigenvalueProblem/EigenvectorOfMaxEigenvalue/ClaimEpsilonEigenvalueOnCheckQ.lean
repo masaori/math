@@ -51,6 +51,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
 
 namespace Ising2D
 
@@ -193,7 +194,7 @@ theorem eta_mem_of_mul_self_sub_one {η : ℂ} (hηη : η * η - 1 = 0) : η = 
                                                         -- `complex_numbers_form_a_field` の和の結合律を右辺から左辺へ
       _ = η * η + (0 + (-1)) := by rw [neg_add_self_complex η]
                                                         -- `negation_plus_self_is_zero_in_cc`（`x → η`）
-      _ = η * η + (-1) := by rw [zero_add]              -- `complex_zero_plus_is_original`（`z → -1`。具体版は無く `zero_add`）
+      _ = η * η + (-1) := by rw [complex_zero_plus_is_original] -- `complex_zero_plus_is_original`（`z → -1`）
       _ = η * η - 1 := (sub_eq_add_neg _ _).symm        -- `def_complex_difference`（`z → ηη`、`w → 1`）を右辺から左辺へ
       _ = 0 := hηη                                      -- 上で示した `ηη − 1 = 0`
   rcases mul_eq_zero.1 hfac with h | h                  -- 体 `ℂ` では `η − 1 = 0` または `η + 1 = 0`

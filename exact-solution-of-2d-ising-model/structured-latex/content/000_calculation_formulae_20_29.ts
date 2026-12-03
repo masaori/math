@@ -3755,6 +3755,7 @@ z\,0_{\mathbb{C}}
     kind: "claim",
     title: { text: "複素数に 0 を左から足しても変わらない" },
     labels: ["complex_zero_plus_is_original"],
+    lean: ["Ising2D.complex_zero_plus_is_original"],
     statement: [
       paragraph([
         math(String.raw`z \in \mathbb{C}`),

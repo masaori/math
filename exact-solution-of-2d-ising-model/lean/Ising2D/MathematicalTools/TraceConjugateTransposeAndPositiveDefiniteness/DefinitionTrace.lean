@@ -120,7 +120,7 @@ theorem idempotent_mul_self_of_sq (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) : Q * Q 
 /-- **人手 `trace_of_idempotent` の Step 1 の 1 本目の鎖**: `(Qx + (x − Qx))_k = x_k`。人手の 7 行と 1 対 1 の `calc`。
 `def_matrix_sum`・`def_matrix_difference` の具体版 `matrix_sum_apply`・`matrix_sub_apply` は添字が `Fin m` に限るので、
 添字 `n` の数ベクトルでは定義そのもの（`Pi.add_apply`・`Pi.sub_apply`）で開く。`def_complex_difference` は `sub_eq_add_neg`、
-`complex_zero_plus_is_original` は具体版が無く `zero_add`。 -/
+`complex_zero_plus_is_original` は添字が一般の有限型なので具体版を当てる段を後回しにし `zero_add`。 -/
 theorem idempotent_decomposition_apply (Q : Matrix n n ℂ) (x : n → ℂ) (k : n) :
     (Q *ᵥ x + (x - Q *ᵥ x)) k = x k :=
   calc (Q *ᵥ x + (x - Q *ᵥ x)) k

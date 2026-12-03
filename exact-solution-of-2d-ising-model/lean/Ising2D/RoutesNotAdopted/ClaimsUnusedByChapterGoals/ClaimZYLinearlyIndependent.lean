@@ -254,7 +254,7 @@ theorem pauliComb_apply_01 (c0 cx cy cz : ℂ) :
     _ = ((0 + cx * 1) + cy * (-Complex.I)) + 0 := by
           rw [mul_zero, mul_zero]                                       -- `complex_times_zero_is_zero` を 2 か所へ
     _ = (cx * 1 + cy * (-Complex.I)) + 0 := by rw [zero_add]
-          -- `complex_zero_plus_is_original`（`z → c_x 1_ℂ`。具体版は無く `zero_add`）
+          -- `complex_zero_plus_is_original`（`z → c_x 1_ℂ`。本文から退避した経路なので具体版を当てず `zero_add`）
     _ = cx * 1 + cy * (-Complex.I) := by rw [add_zero]
           -- `complex_numbers_form_a_field` の加法の単位元
     _ = cx + cy * (-Complex.I) := by rw [mul_one]                     -- 積の単位元
@@ -285,7 +285,7 @@ theorem pauliComb_apply_10 (c0 cx cy cz : ℂ) :
     _ = ((0 + cx * 1) + cy * Complex.I) + 0 := by
           rw [mul_zero, mul_zero]                                       -- `complex_times_zero_is_zero` を 2 か所へ
     _ = (cx * 1 + cy * Complex.I) + 0 := by rw [zero_add]
-          -- `complex_zero_plus_is_original`（`z → c_x 1_ℂ`。具体版は無く `zero_add`）
+          -- `complex_zero_plus_is_original`（`z → c_x 1_ℂ`。本文から退避した経路なので具体版を当てず `zero_add`）
     _ = cx * 1 + cy * Complex.I := by rw [add_zero]
           -- `complex_numbers_form_a_field` の加法の単位元
     _ = cx + cy * Complex.I := by rw [mul_one]                        -- 積の単位元
@@ -612,7 +612,7 @@ theorem zy_step6_beta_eq_zero (qZ qY : Fin M → (Fin M → Fin 4))
           (fun m hm => zy_step6_prep_uv (β m) (hYY m₀ m (Ne.symm hm)))).symm
                                     -- `finite_sum_with_single_nonzero_term`（`n → m_0`）を右辺から左辺へ。(u)
     _ = 0 + ∑ m, β m * multiIndexDelta (qY m₀) (qY m) := (zero_add _).symm
-                                    -- `complex_zero_plus_is_original`（`z → Σ_m β_mδ_{q_Y(m_0) q_Y(m)}`）を右辺から左辺へ（具体版は無く `zero_add`）
+                                    -- `complex_zero_plus_is_original`（`z → Σ_m β_mδ_{q_Y(m_0) q_Y(m)}`）を右辺から左辺へ（本文から退避した経路なので具体版を当てず `zero_add`）
     _ = α one * multiIndexDelta (qY m₀) (qZ one) + ∑ m, β m * multiIndexDelta (qY m₀) (qY m) := by
         rw [zy_step6_prep_uv (α one) (Ne.symm (hZY one m₀))]                             -- (v)（`m → 1`）を右辺から左辺へ
     _ = ∑ m, α m * multiIndexDelta (qY m₀) (qZ m) + ∑ m, β m * multiIndexDelta (qY m₀) (qY m) := by

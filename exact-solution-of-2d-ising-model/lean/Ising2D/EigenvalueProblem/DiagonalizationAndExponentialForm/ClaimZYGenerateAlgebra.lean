@@ -42,6 +42,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimS
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesInverseOfTwoIIsInverseOfTwoInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
 
 namespace Ising2D
 
@@ -450,7 +451,7 @@ theorem pauliDecompRhs_apply_01 (a b c d : ℂ) : pauliDecompRhs a b c d 0 1 = b
     _ = (0 + kappaX b c * 1) + kappaY b c * (-Complex.I) := by
           rw [add_zero]                                                 -- 加法の単位元
     _ = kappaX b c * 1 + kappaY b c * (-Complex.I) := by
-          rw [zero_add]                                                 -- `complex_zero_plus_is_original`（`z → κ_x 1_ℂ`。具体版は無く `zero_add`）
+          rw [complex_zero_plus_is_original]                            -- `complex_zero_plus_is_original`（`z → κ_x 1_ℂ`）
     _ = kappaX b c + kappaY b c * (-Complex.I) := by rw [mul_one]             -- 積の単位元
     _ = (b + c) / 2 + ((Complex.I * (b - c)) / 2) * (-Complex.I) := rfl        -- `κ_x`・`κ_y` の定義
     _ = (b + c) * 2⁻¹ + ((Complex.I * (b - c)) * 2⁻¹) * (-Complex.I) := by
@@ -495,7 +496,7 @@ theorem pauliDecompRhs_apply_10 (a b c d : ℂ) : pauliDecompRhs a b c d 1 0 = c
     _ = (0 + kappaX b c * 1) + kappaY b c * Complex.I := by
           rw [add_zero]                                                 -- 加法の単位元
     _ = kappaX b c * 1 + kappaY b c * Complex.I := by
-          rw [zero_add]                                                 -- `complex_zero_plus_is_original`（`z → κ_x 1_ℂ`。具体版は無く `zero_add`）
+          rw [complex_zero_plus_is_original]                            -- `complex_zero_plus_is_original`（`z → κ_x 1_ℂ`）
     _ = kappaX b c + kappaY b c * Complex.I := by rw [mul_one]             -- 積の単位元
     _ = (b + c) / 2 + ((Complex.I * (b - c)) / 2) * Complex.I := rfl        -- `κ_x`・`κ_y` の定義
     _ = (b + c) * 2⁻¹ + ((Complex.I * (b - c)) * 2⁻¹) * Complex.I := by

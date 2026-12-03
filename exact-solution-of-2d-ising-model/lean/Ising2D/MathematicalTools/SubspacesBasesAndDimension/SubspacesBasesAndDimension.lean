@@ -30,6 +30,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Defin
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
 
 namespace Ising2D
 
@@ -174,7 +175,7 @@ theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
       refine ⟨Fin.snoc (α := fun _ => ℂ) (fun _ => 0) 1, ⟨Fin.last p', by simp⟩, fun j => ?_⟩
       rw [Fin.sum_univ_castSucc]                             -- `def_finite_sum_of_complex_numbers`（`m → p-1`）
       simp only [Fin.snoc_castSucc, Fin.snoc_last, complex_zero_times_is_zero,  -- `c_i` の置き方・`complex_zero_times_is_zero`
-        Finset.sum_const_zero, zero_add, one_mul]             -- `finite_sum_of_complex_zeros`・`complex_zero_plus_is_original`・`complex_one_is_multiplicative_identity`
+        Finset.sum_const_zero, complex_zero_plus_is_original, one_mul] -- `finite_sum_of_complex_zeros`・`complex_zero_plus_is_original`・`complex_one_is_multiplicative_identity`
       exact hcase j                                           -- 場合 1 の仮定
     · -- 場合 2
       push_neg at hcase

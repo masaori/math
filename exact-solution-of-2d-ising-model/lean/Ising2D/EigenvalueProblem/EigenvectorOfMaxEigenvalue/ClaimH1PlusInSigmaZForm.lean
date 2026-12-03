@@ -74,7 +74,7 @@ theorem pauliX_mul_pauliZ_eq : pauliX * pauliZ = (-Complex.I) • pauliY := by
       fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
     -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
     _ = !![0 + 1 * 0, 0 + 1 * (-1); 1 * 1 + 0, 1 * 0 + 0] := by simp only [zero_mul]
-    -- `complex_zero_plus_is_original`（`z → 1·0, 1·(-1)`）を 2 か所へ（具体版は無く `zero_add`）
+    -- `complex_zero_plus_is_original`（`z → 1·0, 1·(-1)`）を 2 か所へ（共有の Pauli 積の補題なので具体版を当てず `zero_add`）
     _ = !![1 * 0, 1 * (-1); 1 * 1 + 0, 1 * 0 + 0] := by rw [zero_add, zero_add]
     -- `0_ℂ` は加法の単位元（`complex_numbers_form_a_field`。右から足す 0 を 2 か所へ）
     _ = !![1 * 0, 1 * (-1); 1 * 1, 1 * 0] := by rw [add_zero, add_zero]

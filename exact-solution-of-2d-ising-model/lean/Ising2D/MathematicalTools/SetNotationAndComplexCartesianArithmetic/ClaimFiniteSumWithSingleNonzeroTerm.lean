@@ -21,7 +21,7 @@
 - `def_finite_sum_of_complex_numbers` の 2 つの式は `Fin.sum_univ_one`・`Fin.sum_univ_castSucc`
   （`ClaimRealInclusionPreservesFiniteSum.lean` と同じ読み替え）。
 - `finite_sum_of_complex_zeros` は具体版が無く `Finset.sum_const_zero`（`ClaimSigmaZDiagonalAction.lean` と同じ扱い）。
-  `0_ℂ + z = z`（`complex_zero_plus_is_original`）は具体版が無く `zero_add`、
+  `0_ℂ + z = z`（`complex_zero_plus_is_original`）は具体版 `complex_zero_plus_is_original`、
   `complex_numbers_form_a_field` の加法の単位元（`z + 0_ℂ = z`）は `add_zero`。
 - 人手の場合分け「`n = m+1` のとき」「`n ∈ {1, …, m}` のとき」は、Lean では `n = Fin.last (m + 1)` か、
   ある `n' : Fin (m + 1)` で `n = Fin.castSucc n'` か、の場合分けである（`Fin.eq_castSucc_or_eq_last`）。
@@ -34,6 +34,7 @@
 -/
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Complex.Basic
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
 
 namespace Ising2D
 
@@ -54,7 +55,7 @@ theorem finite_sum_with_single_nonzero_term_succ :
         _ = (∑ _j : Fin (m + 1), (0 : ℂ)) + z (Fin.last (m + 1)) := by
             rw [Finset.sum_congr rfl fun j _ => hz _ (hn ▸ (Fin.castSucc_lt_last j).ne)] -- `j ≤ m` のとき `z_j = 0_ℂ` を各項へ同時に適用
         _ = 0 + z (Fin.last (m + 1)) := by rw [Finset.sum_const_zero]              -- `finite_sum_of_complex_zeros`
-        _ = z (Fin.last (m + 1)) := zero_add _                                     -- `complex_zero_plus_is_original`（`z → z_{m+1}`）
+        _ = z (Fin.last (m + 1)) := complex_zero_plus_is_original _                                 -- `complex_zero_plus_is_original`（`z → z_{m+1}`）
         _ = z n := by rw [hn]                                                      -- `n = m + 1`
     · -- 人手の `n ∈ {1, …, m}` の場合: `m + 1 ≠ n` なので `z_{m+1} = 0_ℂ`
       have hlast : z (Fin.last (m + 1)) = 0 := hz _ (Fin.castSucc_lt_last n').ne'
