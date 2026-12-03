@@ -21182,7 +21182,9 @@ W_{\upsilon}(w)&:=[\tau(c_1),\upsilon(\tau(c_1)),\ldots,\tau(c_m),\upsilon(\tau(
                       paragraph(["が成り立つ。空の第一色では両列とも空列である。"]),
                     ],
                     proof: [
-                      paragraph(["各 ", math(String.raw`c_r\in C`), " について、", ref("def_matching_pair_successor"), " から ", math(String.raw`\sigma(c_r)=\tau(c_r)`), " である。", ref("claim_matching_pair_coloring_alternates"), " より ", math(String.raw`\tau(c_r)\notin C`), " だから、同じ後続写像の第二色の場合を適用して ", math(String.raw`\sigma(\tau(c_r))=\upsilon(\tau(c_r))`), " を得る。したがって"]),
+                      paragraph(["各 ", math(String.raw`c_r\in C`), " について、", ref("claim_matching_pair_coloring_alternates"), " より ", math(String.raw`\tau(c_r)\notin C`), " である。", ref("def_matching_pair_successor"), " の二場合から"]),
+                      displayMath(String.raw`\sigma(c_r)=\tau(c_r)\quad\bigl(\because\ \blkref{def_matching_pair_successor}\text{ の第一色の場合}\bigr)`),
+                      displayMath(String.raw`\sigma(\tau(c_r))=\upsilon(\tau(c_r))\quad\bigl(\because\ \blkref{def_matching_pair_successor}\text{ の第二色の場合}\bigr)`),
                       displayMath(String.raw`\begin{aligned}
 \sigma(W_{\tau}(w))
 &=[\sigma(c_1),\sigma(\tau(c_1)),\ldots,\sigma(c_m),\sigma(\tau(c_m))]
@@ -21718,7 +21720,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                       paragraph(["が成り立つ。両辺は有限和である。"]),
                     ],
                     proof: [
-                      paragraph([ref("claim_matching_pair_bijection"), " の全単射を ", math(String.raw`F:\mathfrak P_{\mathcal J}\to\mathfrak S_{\mathcal J}`), " と書く。任意の ", math(String.raw`(D,E)\in\mathfrak P_{\mathcal J}`), " に対し、対応する第一色の元を小さい順に並べた有限列を取る。この列を使って ", ref("claim_matching_pair_term_equality"), " を適用すると、"]),
+                      paragraph([ref("claim_matching_pair_bijection"), " の全単射を ", math(String.raw`F:\mathfrak P_{\mathcal J}\to\mathfrak S_{\mathcal J}`), " と書く。任意の ", math(String.raw`(D,E)\in\mathfrak P_{\mathcal J}`), " に対し、", ref("claim_perfect_matching_involution"), " の相手写像を ", math(String.raw`\tau,\upsilon:\mathcal J\to\mathcal J`), " と置く。", ref("claim_matching_pair_permutation"), " の置換は ", math(String.raw`F(D,E)`), " である。対応する第一色の元を小さい順に並べた有限列を取る。この列を使って ", ref("claim_matching_pair_term_equality"), " を適用すると、"]),
                       displayMath(String.raw`\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(F(D,E)))}\prod_{i\in\mathcal J}A_{i,F(D,E)(i)}=(c_Dc_E)(b_Db_E)\quad(\because\ \blkref{claim_matching_pair_term_equality})`),
                       displayMath(String.raw`\begin{aligned}
 \sum_{\sigma\in\mathfrak S_{\mathcal J}}\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\sigma))}\prod_{i\in\mathcal J}A_{i,\sigma(i)}
