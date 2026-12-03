@@ -281,6 +281,41 @@ const chapter_tools = defineSection({
                       },
                       {
                         role: "prerequisiteDefinition",
+                        element: {
+                          id: "tools_definition_rational_numbers_notation",
+                          kind: "definition",
+                          title: { text: "有理数の記法" },
+                          labels: ["def_rational_numbers_notation"],
+                          habitat: "Q",
+                          statement: [
+                            paragraph([
+                              "有理数の集合を ",
+                              math(String.raw`\mathbb{Q}`),
+                              " と書く。その元は整数 ",
+                              math(String.raw`a\in\mathbb{Z}`),
+                              " と正の自然数 ",
+                              math(String.raw`b\in\mathbb{N}_{>0}`),
+                              " の組が表す分数 ",
+                              math(String.raw`a/b`),
+                              " である。さらに整数 ",
+                              math(String.raw`c\in\mathbb{Z}`),
+                              " と正の自然数 ",
+                              math(String.raw`d\in\mathbb{N}_{>0}`),
+                              " を取る。二つの分数 ",
+                              math(String.raw`a/b`),
+                              " と ",
+                              math(String.raw`c/d`),
+                              " は整数の等式 ",
+                              math(String.raw`ad=bc`),
+                              " が成り立つとき、同じ有理数を表す。有理数の加法・減法・乗法・除法（分母が零でないとき）・順序は通常のものを用いる。Lean でこの集合に対応する型は ",
+                              math(String.raw`\texttt{Rat}`),
+                              " である。",
+                            ]),
+                          ],
+                        },
+                      },
+                      {
+                        role: "prerequisiteDefinition",
                         element:
                           {
                             id: "free_entropy_definition_prime_exponent",
@@ -99411,7 +99446,8 @@ E_D\setminus T_P&=E_D\setminus T&&\bigl(\because\ T_P=T\text{ と集合の差の
                       paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " について、", ref("def_reference_long_pairs"), " の ", math(String.raw`\mathcal D_0`), " は ", ref("def_finite_perfect_matching"), " の完全マッチングである。"]),
                     ],
                     proof: [
-                      paragraph(["任意の ", math(String.raw`\vec e\in\vec E_L`), " を取る。", ref("claim_reversal_has_no_fixed_point"), " により ", math(String.raw`\iota(\vec e)\ne\vec e`), " なので、各対は二元集合である。また ", ref("claim_reversal_is_involution"), " により ", math(String.raw`\iota(\iota(\vec e))=\vec e`), " である。"]),
+                      paragraph(["任意の ", math(String.raw`\vec e\in\vec E_L`), " を取る。", ref("claim_reversal_has_no_fixed_point"), " により ", math(String.raw`\iota(\vec e)\ne\vec e`), " なので、各対は二元集合である。反転写像には次の等式が成り立つ。"]),
+                      displayMath(String.raw`\iota(\iota(\vec e))=\vec e\qquad\bigl(\because\ \blkref{claim_reversal_is_involution}\bigr)`),
                       paragraph(["対 ", math(String.raw`\{\vec e,\iota(\vec e)\}`), " は ", math(String.raw`\vec e`), " を含む。別の ", math(String.raw`\vec f\in\vec E_L`), " による対が ", math(String.raw`\vec e`), " を含むなら、二元集合への所属から ", math(String.raw`\vec e=\vec f`), " または ", math(String.raw`\vec e=\iota(\vec f)`), " である。前者では二つの対は定義から一致する。後者では"]),
                       displayMath(String.raw`\begin{aligned}
 \{\vec f,\iota(\vec f)\}

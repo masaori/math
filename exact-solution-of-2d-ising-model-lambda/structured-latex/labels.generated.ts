@@ -1134,6 +1134,7 @@ export const ALL_LABELS = [
   "def_rational_log_order_group_order",
   "def_rational_log_order_group_realization",
   "def_rational_log_order_group_sequence_lower_set",
+  "def_rational_numbers_notation",
   "def_rational_of_log",
   "def_real_algebraic_cut_realization",
   "def_real_algebraic_nonstrict_order",
