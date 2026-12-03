@@ -4355,6 +4355,7 @@ a+2b&=(a+b)+b
                             labels: ["def_residue_maps"],
                             habitat: "Z",
                             lean: [
+                              "ZMod",
                               "Ising2DLambda.PartitionPolynomial.residueProjection",
                               "Ising2DLambda.PartitionPolynomial.residueRepresentative",
                               "Ising2DLambda.PartitionPolynomial.residueRepresentative_nonneg",
@@ -4521,9 +4522,10 @@ y+_{\mathbb{Z}/L\mathbb{Z}}\bar1
 &&\bigl(\because\ L-0=L\in L\mathbb Z\text{ なので }L\text{ と }0\text{ は同じ剰余類に属する}\bigr)
 \end{aligned}`),
                           paragraph([
-                            "なので ", math(String.raw`\operatorname{red}(r)=y+_{\mathbb{Z}/L\mathbb{Z}}\bar1`),
-                            " が成り立つ。どちらの場合も全過程は整数と剰余類の加法だけで閉じ、実数体も複素数体も現れない。",
+                            "なので",
                           ]),
+                          displayMath(String.raw`\operatorname{red}(r)=y+_{\mathbb{Z}/L\mathbb{Z}}\bar1\quad\bigl(\because\ r=0\text{ と直前の式}\bigr)`),
+                          paragraph(["が成り立つ。どちらの場合も全過程は整数と剰余類の加法だけで閉じ、実数体も複素数体も現れない。"]),
                         ],
                       },
                   },
