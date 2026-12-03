@@ -1123,18 +1123,9 @@ targets=(
   Ising2D.NecSuf.bilin_nonneg_of_nonneg
   Ising2D.NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup
   Ising2D.onsager_step3_c_le_two_c_plus
-  Ising2D.symTransfer_isSymm
   Ising2D.mulVec_eq_zero_iff_of_isUnit
   Ising2D.symTransfer_posDef
   Ising2D.symTransfer_entry_pos
-  Ising2D.diagExp
-  Ising2D.diagExp_isSymm
-  Ising2D.diagExp_entry_pos
-  Ising2D.diagExp_mul_self
-  Ising2D.diagExp_isUnit
-  Ising2D.diagExp_posDef
-  Ising2D.matExp_isSymm
-  Ising2D.matExp_posDef
   Ising2D.physicalV1halfC_mul_self
   Ising2D.physicalV1halfR_mul_self_map
   Ising2D.sigmaZ_transpose

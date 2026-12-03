@@ -119,6 +119,50 @@ theorem c_minus_le_c_plus_of_nonneg {W : Matrix (Conf M) (Conf M) ℝ}
     rintro r ⟨x, hx, hx1, rfl⟩
     exact quad_le_sectorRayleighSup_pos_of_nonneg hnn hx (vecNormSq_eq_one_of_vecNorm_eq_one hx1)
 
+/-! ## 対称化転送行列の一般の形 `B V₂ B` の正定値性と成分の正値性
+
+退避した経路の特殊化 `c_minus_le_c_plus_symTransfer`（下）・`c_equals_c_plus_symTransfer`（`TheoremCEqualsCPlus.lean`）だけが使う。添字を一般の有限型に取る実行列の形で、本文の主張の Lean はこれに依存しない。 -/
+
+section GeneralIndex
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- 可逆な行列の `mulVec` は単射。 -/
+theorem mulVec_eq_zero_iff_of_isUnit {B : Matrix n n ℝ} (hB : IsUnit B) {x : n → ℝ}
+    (hx : B *ᵥ x = 0) : x = 0 := by
+  obtain ⟨u, hu⟩ := hB
+  have : (↑u⁻¹ : Matrix n n ℝ) *ᵥ (B *ᵥ x) = x := by
+    rw [Matrix.mulVec_mulVec, ← hu, ← Units.val_mul]
+    simp
+  rw [hx, Matrix.mulVec_zero] at this
+  exact this.symm
+
+/-- `B` が実対称かつ可逆で `V₂` が正定値なら、`W = B V₂ B` は正定値（合同変換）。
+具体的な `W` についての本文 `W_is_real_symmetric_positive_definite` の具体版は `Ising2D.physicalSymTransferC_posDef` である。 -/
+theorem symTransfer_posDef {B V2 : Matrix n n ℝ} (hB : B.IsSymm) (hBunit : IsUnit B)
+    (hV2 : ∀ x : n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ V2 *ᵥ x) (x : n → ℝ) (hx : x ≠ 0) :
+    0 < x ⬝ᵥ symTransfer B V2 *ᵥ x := by
+  have hBx : B *ᵥ x ≠ 0 := fun h => hx (mulVec_eq_zero_iff_of_isUnit hBunit h)
+  have hexp : x ⬝ᵥ symTransfer B V2 *ᵥ x = (B *ᵥ x) ⬝ᵥ V2 *ᵥ (B *ᵥ x) := by
+    show x ⬝ᵥ (B * V2 * B) *ᵥ x = (B *ᵥ x) ⬝ᵥ V2 *ᵥ (B *ᵥ x)
+    rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
+      mulVec_dotProduct_selfadjoint hB x (V2 *ᵥ (B *ᵥ x))]
+  rw [hexp]
+  exact hV2 _ hBx
+
+/-- `B` が正の成分をもつ対角行列で `V₂` の成分がすべて正なら、`W = B V₂ B` の成分もすべて正。
+具体的な `W` についての本文 `W_has_positive_entries` の具体版は `Ising2D.W_has_positive_entries` である。 -/
+theorem symTransfer_entry_pos {d : n → ℝ} {V2 : Matrix n n ℝ} (hd : ∀ i, 0 < d i)
+    (hV2 : ∀ i j, 0 < V2 i j) (i j : n) :
+    0 < symTransfer (diagonal d) V2 i j := by
+  have hval : symTransfer (diagonal d) V2 i j = d i * V2 i j * d j := by
+    show ((diagonal d) * V2 * (diagonal d)) i j = d i * V2 i j * d j
+    rw [Matrix.mul_assoc, Matrix.diagonal_mul, Matrix.mul_diagonal, mul_assoc]
+  rw [hval]
+  exact mul_pos (mul_pos (hd i) (hV2 i j)) (hd j)
+
+end GeneralIndex
+
 /-! ## 章 011 の `W = V_1^{1/2} V_2 V_1^{1/2}` への特殊化 -/
 
 /-- 成分がすべて正の対角行列は可逆。 -/
@@ -129,7 +173,7 @@ theorem isUnit_diagonal_of_pos {d : Conf M → ℝ} (hd : ∀ i, 0 < d i) :
 
 /-- **章 011 の対称化転送行列 `W = V_1^{1/2} V_2 V_1^{1/2}` に対する `c_-(M) ≤ c_+(M)`。**
 
-`V_1^{1/2}` が成分の正な対角行列（章 011 の `diagExp`）で、`V_2` が実対称正定値かつ
+`V_1^{1/2}` が成分の正な対角行列 `diagonal d` で、`V_2` が実対称正定値かつ
 成分がすべて正であれば、`W` は人手証明 `c_minus_le_c_plus` の仮定
 （実対称・半正定値・成分がすべて正）をすべて満たす。 -/
 theorem c_minus_le_c_plus_symTransfer {d : Conf M → ℝ} {V2 : Matrix (Conf M) (Conf M) ℝ}

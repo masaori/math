@@ -88,7 +88,7 @@
 | `Ising2D.power_comparison_of_positive_reals`（`ClaimTracePowerSandwich.lean`） | `r, s ∈ ℝ_{>0}`、`r < s`、`p ≥ 1` で (a) `0 < r^p < s^p`、(b) `s^p − r^p ≤ ps^{p−1}(s − r)`（`p` の帰納法。一歩は (a) の 4 行、(b) の 5 行） | `trace_power_sandwich` の【正の実数の冪の比較】 |
 | `Ising2D.trace_of_power_pos` / `pow_pred_pos_of_pos` / `rayleighSup_pow_le_trace_of_power` | `T ≥ m_n > 0`（`x = e_1`）/ `c^{n−1} > 0` / `c^n ≤ T`（背理法。`δ < c` の 7 行と `T > T` の 6 行） | `trace_power_sandwich` の【上限への移行】（人手と 1 対 1。極限・連続性・`n` 乗根を使わない） |
 | **`Ising2D.trace_power_sandwich`** / `trace_power_sandwich_physical`（`PhysicalPartitionFunctionSandwich.lean`） | 一般の `W : TensorPow M`（実対称、`W_ℝ := ϱ(W)` は対称で正定値）について `n ≥ 1` で `c(M)^n ≤ Σ_k ((W_ℝ)^n)_kk ≤ 2^M c(M)^n`（下は【上限への移行】、上は `trace_power_upper_bound`）/ 本文の `W` に当てたもの | **`trace_power_sandwich`** |
-| `Ising2D.symTransfer` | `W := B V₂ B`（`B = V₁^{1/2}`） | `def_symmetrized_transfer_matrix` |
+| `Ising2D.symTransfer`（`DefinitionSymmetrizedTransferMatrix.lean`） | `W := B V₂ B`（`B = V₁^{1/2}`） | `def_symmetrized_transfer_matrix` |
 | `Ising2D.open_product_pow` | `X, Y ∈ Mat(2^M, ℂ)`（Lean の `TensorPow M`）で `(X(YX)^k)Y = (XY)^{k+1}` | `Z_equals_trace_of_W` の準備 2（`k = 0` の 5 行と帰納段階の 6 行） |
 | `Ising2D.symmetrized_pow_succ` | `B, V₁, V₂, W ∈ Mat(2^M, ℂ)`（Lean の `TensorPow M`）で `BB = V₁` のもとで `((BV₂)B)^{k+1} = ((B(V₂V₁)^k)V₂)B` | 同 準備 3（`k = 0` の 6 行と帰納段階の 12 行） |
 | **`Ising2D.trace_mul_pow_eq_trace_symmetrized_pow`** | `Mat(2^{M_col}, ℂ)`（`TensorPow M`）の行列で、`n ≥ 1` なら `tr((V₁V₂)^n) = tr(((BV₂)B)^n)` | **`Z_equals_trace_of_W`** の本体（6 行） |
@@ -97,12 +97,9 @@
 | `Ising2D.physicalV1halfC` / `physicalSymTransferC` | 同じ物理的行列を複素行列として定義（`V₁^{1/2} = exp(½K₁D)` は `V1PauliForm` の `K₁/2` での値、`V₂` は `def_transfer_matrix` の `Ising2D.V2`） | 同上 |
 | **`Ising2D.physicalSymTransferC_eq_map`** | 複素側の物理的転送行列は実行列 `W` の成分ごとの複素化に一致 | **`def_symmetrized_transfer_matrix` の章間接続** |
 | **`Ising2D.symmetrized_transfer_matrix_on_sectors`** | 実行列 `W` の複素化について `W P^{(+)} = V^{(+)}P^{(+)}`（`V^{(+)}` は章 010 の `VPlusOfTransfer`。`B P = C P` を `V1_restriction_to_eigenspaces`（結合定数 `K_1/2`）と `epsilon_projector_properties` (2) から作る） | **`symmetrized_transfer_matrix_on_sectors`** |
-| `Ising2D.symTransfer_isSymm` | 実行列 `B`, `V₂` が対称なら `W = (BV₂)B` も対称（Step 3 の `W^⊤ = W` の 7 行と同じ段を係数 `ℝ` で） | `W_is_real_symmetric_positive_definite` Step 3 |
-| `Ising2D.symTransfer_posDef` | `W` は正定値（合同変換） | 同上 |
-| `Ising2D.mulVec_eq_zero_iff_of_isUnit` | 可逆行列の `mulVec` は単射（実行列の一般の形 `symTransfer_posDef` の中で使う補助） | 人手に対応する段は無い（人手の可逆性の段の形式化は、この表の可逆性の行にある） |
-| `Ising2D.diagExp` ほか（`diagExp_isSymm`, `diagExp_mul_self`, `diagExp_isUnit`, `diagExp_posDef`）（`DefinitionSymmetrizedTransferMatrix.lean`） | 正の対角行列としての `V₁^{1/2}` と `V₁^{1/2}V₁^{1/2} = V₁` | `def_transfer_matrix_square_root`, `W_has_positive_entries` Step 1 |
-| `Ising2D.matExp_isSymm` / `Ising2D.matExp_posDef` | 実対称行列の `exp` は実対称正定値 | `exp_hermitian_is_positive_definite` の実行列版（章 009 への接続点） |
-| **`Ising2D.symTransfer_entry_pos`** | `W` の成分はすべて正（`V₁^{1/2}` を一般の正の対角行列 `diagonal d`、`V₂` を成分が正の一般の行列として） | **`W_has_positive_entries`** |
+| `Ising2D.symTransfer_posDef`（`RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlus.lean`） | 一般の実行列 `B`（実対称・可逆）, `V₂`（正定値）で `W = BV₂B` は正定値（合同変換）。退避した経路の特殊化 `c_minus_le_c_plus_symTransfer`・`c_equals_c_plus_symTransfer` だけが使う。具体的な `W` の正定値性は `Ising2D.physicalSymTransferC_posDef` | `W_is_real_symmetric_positive_definite` Step 3 と同じ段 |
+| `Ising2D.mulVec_eq_zero_iff_of_isUnit`（同じファイル） | 可逆行列の `mulVec` は単射（`symTransfer_posDef` の中で使う補助） | 人手に対応する段は無い |
+| `Ising2D.symTransfer_entry_pos`（同じファイル） | `W` の成分はすべて正（`V₁^{1/2}` を一般の正の対角行列 `diagonal d`、`V₂` を成分が正の一般の行列として）。退避した経路の特殊化だけが使う | `W_has_positive_entries` と同じ結論（具体版は `Ising2D.W_has_positive_entries`） |
 | `Ising2D.adjacentSpinProductSum` / `sum_sigmaZ_sigmaZ_apply_of_ne` / `sum_sigmaZ_sigmaZ_apply_configBasisIso_self` | 準備の `d(μ)`、`D = ∑_m σ^z_mσ^z_{m+1}` の `D_{pq} = 0_ℂ`（`p ≠ q`、人手の 4 行のうち 3 段）・`D_{kk} = d(μ)_ℂ`（人手の 7 行のうち 5 段。`σ^z_{m+1} = σ^z_{m^+}`・`μ(m+1) = μ(m^+)` の 2 行は Lean の `nextSite` の読み方）。人手 `first_transfer_matrix_pauli_form` の中間目標「`D` は対角行列」「`D` の対角成分」と同じ鎖なので、置き場は `PartitionFunction/TransferMatrixRepresentation/ClaimFirstTransferMatrixPauliForm.lean` | `W_has_positive_entries` Step 1 |
 | `Ising2D.halfK1SmulD` / `squareRootV1DiagonalEntry` / `squareRootV1DiagonalEntry_pos` | 準備の `X := (½K₁)_ℂD`、`b(μ) := exp(½K₁d(μ))`、`b(μ) > 0`（`real_exp_positive`） | `W_has_positive_entries` 準備 |
 | `Ising2D.halfK1SmulD_apply_of_ne` / `halfK1SmulD_eq_diagonal` / `physicalV1halfC_eq_matExp_halfK1SmulD` / `physicalV1halfC_apply_of_ne` / `physicalV1halfC_apply_configBasisIso_self` | `X_{pq} = 0_ℂ`（`p ≠ q`、人手の 3 行を 3 段）、`X` は対角行列（`Matrix.diagonal` への読み替え）、`B = exp(X)`、`B_{pq} = (exp X)_{pq} = 0_ℂ`（2 行を 2 段）、`B_{kk} = b(μ)_ℂ`（7 行を 7 段） | `W_has_positive_entries` Step 1 |
@@ -187,7 +184,7 @@
 | `trace_power_sandwich` | `Ising2D.trace_power_sandwich`（人手の鎖と 1 対 1） | 【単位ベクトルでの評価】の `NecSuf.IsPdPair.moment_ratio_le` / `moment_pow_le`（上からの評価は `trace_power_upper_bound` の行） | 【単位ベクトルでの評価】は**はい**（`moment_ge_moment_one_pow_of_necSuf`）。【正の実数の冪の比較】・【上限への移行】・跡の段は ℝ の順序と `sup` に固有なので具体版のみ |
 | `symmetrized_transfer_matrix_on_sectors` | `Ising2D.symmetrized_transfer_matrix_on_sectors` | `Ising2D.NecSuf.sandwich_mul_proj_eq` | **はい**（最後の段 `BV_2BP = CV_2CP` を `B,C,V,P` の各因子へ特殊化。`sandwich_mul_epsProjPlus_eq_of_necSuf`、`PartitionFunction/ProjectionAndJordanWigner/PhysicalSymTransferBridgeFromNecSuf.lean`。具体版の最後の段は本文の 15 行の鎖と 1 対 1 の `calc`） |
 | `Z_equals_trace_of_W` | `Ising2D.trace_mul_pow_eq_trace_symmetrized_pow` | `Ising2D.NecSuf.trace_mul_pow_eq_trace_sandwich_pow`（`NecSuf/OpenProductPowAndCyclicTrace.lean`。モノイドと巡回的な写像） | **はい**（`trace_mul_pow_eq_trace_symmetrized_pow_of_necSuf`、`ClaimZEqualsTraceOfWFromNecSuf.lean`） |
-| `W_is_real_symmetric_positive_definite` | `Ising2D.physicalSymTransferC_isRealSymmetric` / `physicalSymTransferC_posDef` / `physicalSymTransferC_isUnit`（具体的な `W`）。`Ising2D.symTransfer_isSymm` / `symTransfer_posDef` は実行列の一般の形 | なし（下記） | — |
+| `W_is_real_symmetric_positive_definite` | `Ising2D.physicalSymTransferC_isRealSymmetric` / `physicalSymTransferC_posDef` / `physicalSymTransferC_isUnit`（具体的な `W`）。`symTransfer_posDef` は実行列の一般の形で、退避した経路（`RoutesNotAdopted/MinusSector/`）だけが使う | なし（下記） | — |
 | `W_has_positive_entries` | `Ising2D.W_has_positive_entries`（人手の主張の形。人手の Step 1〜3 の鎖と 1 対 1） / `W_has_positive_entries_physical` / `physicalSymTransferR_pos`（実成分で組んだ具体的な `W`。主張の形から導く）。`Ising2D.symTransfer_entry_pos` は一般の対角行列で挟んだ形で、人手の Step 3 の式変形は通らない | `Ising2D.NecSuf.sandwich_outer_term_of_ne` / `sandwich_inner_term_of_ne` / `sandwich_apply_eq_map` / `sandwich_weight_pos` / `sandwich_apply_pos`（`NecSuf/SandwichByDiagonal.lean`。Step 3 の補助の鎖 2 本・主の鎖・`w > 0` の鎖・主張の形を同じ並びで。添字は有限、係数 `R` は加法の可換モノイドと乗法で、`x·0 = 0`・`0·x = 0` を明示の仮定に置く。`B` は `l` 列・`k` 行の非対角成分が `0`、値は積を保つ写像 `φ : S → R` の像。正値性には `S` の「正の元どうしの積は正」だけ） | **はい**（`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimPhysicalWHasPositiveEntriesFromNecSuf.lean`。`R := ℂ`・`S := ℝ`・`φ := ℝ → ℂ の埋め込み`、`B := V₁^{1/2}`・`V := V₂`） |
 | `partition_function_sandwich` | `Ising2D.partition_function_sandwich_physical`（具体的な `Z`・`W`） | なし（`Z_equals_trace_of_W`・`trace_of_W_power_via_W_real` と `trace_power_sandwich` をつなぐだけ） | — |
 | `def_sector_rayleigh_sup` / `c_plus_le_c` | `Ising2D.evenSectorRayleighSup` / `Ising2D.c_plus_le_c` | なし（`sSup` とその単調性は ℝ の完備性そのもの） | — |
@@ -246,13 +243,13 @@
 ## 3. 他章に仮定として置いた事実
 
 章 009 / 010 などの結果は、一般の実行列について述べた次の定理では **import せず仮定として受け取っている**。
-（`PartitionFunction/ProjectionAndJordanWigner/DefinitionSymmetrizedTransferMatrix.lean` の冒頭コメントにも明記した。）
+（一般の実行列の形 `symTransfer_posDef`・`symTransfer_entry_pos` は `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlus.lean` にあり、退避した経路だけが使う。）
 具体的な `Z`・`W` についての通しの証明（`partition_function_sandwich_physical` ほか）は、これらを仮定に取らず証明して使う。
 `(Z(K_1,K_2))_ℂ = tr((V₁V₂)^{N_row})`（章 001 の `partition_function_via_transfer_matrix`）を仮定に取る定理はもう無い。`partition_function_sandwich_physical` が人手の準備 `Z(K_1,K_2) = Σ_k ((W_ℝ)^{N_row})_kk`（`partition_function_eq_sum_diag_W_real_pow`）を証明して使う。
 
 | 仮定 | 対応する人手証明 | Lean での受け取り方 |
 | --- | --- | --- |
-| `V₁^{1/2}` が正の対角行列 | `sigma_z_diagonal_action` + `exp_of_diagonal_matrix`（章 009） | `Ising2D.diagExp d`（`d : n → ℝ`）として与える。`d μ = (1/2)K₁∑_m μ(m)μ(m+1)` に対応 |
+| `V₁^{1/2}` が正の対角行列 | `sigma_z_diagonal_action` + `exp_of_diagonal_matrix`（章 009） | `symTransfer_entry_pos` の `diagonal d`（`d : n → ℝ`、成分が正）として与える。具体的な `V₁^{1/2}` については `physicalV1halfC_apply_of_ne`・`physicalV1halfC_apply_configBasisIso_self` で証明済み |
 | `V₂` の成分がすべて正 | `def_transfer_matrix`（章 001。成分は `Ising2D.physicalV2C_eq_map` で実行列と一致） | `symTransfer_entry_pos` の引数 `hV2`。具体的な `V₂` については `secondTransferEntry_pos` と `V2_apply_configBasisIso_eq_secondTransferEntry`（`(V₂)_{kl} = v(μ,μ')_ℂ`、`v(μ,μ') > 0`）で証明済み |
 | `V₂` が実対称正定値 | `iH_is_real_symmetric` + `exp_hermitian_is_positive_definite`（章 009） | `symTransfer_posDef` の引数。具体的な `W` については `partition_function_sandwich_physical` が、人手どおり `W_ℝ` の正定値性 `W_real_is_positive_definite` から `trace_power_sandwich` を引く |
 | `ε` が実対称・`ε² = 1`・`εW = Wε`（一般の `W` について） | `epsilon_is_real_symmetric`・`epsilon_square_and_eigenvalues`・`epsilon_commutes_with_W` | 物理的な `W`（`physicalSymTransferR`）と `ε`（`epsilonR`）については `epsilon_commutes_with_W` / `epsilonR_isSymm` / `epsilonR_mul_self` で証明済み。一般の `W` について述べる定理（章 018 の `EvenSectorBridge` など）は `εW = Wε` を引数で受け取る |
