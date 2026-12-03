@@ -7,9 +7,9 @@
 
 | | ファイル | 主要な宣言 |
 | --- | --- | --- |
-| 具体版（人手証明と 1 対 1） | `Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/ClaimConjugationIsRingHom.lean` | `Ising2D.Conjugation.conj_mul_matrix` / `conj_one_matrix` / `mul_mul_inv_rev_matrix` / `inv_rev_mul_mul_matrix` / `mulUnitOfChains` / `units_mul_inv_rev_matrix` / `conj_comp_matrix` / `conj_comp_matrix_of_chains`、`Mat(2^M, ℂ)` の場合の `ClaimTensorPowConjugationIsRingHom.lean` の `conj_mul_tensorPow` / `conj_one_tensorPow`（`Matrix.inv` の記法の `matrix_conj_mul` / `matrix_conj_one` / `matrix_conj_comp` は人手の鎖と 1 対 1 ではない） |
+| 具体版（人手証明と 1 対 1） | `Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/ClaimConjugationIsRingHom.lean` | `Ising2D.Conjugation.conj_mul_matrix` / `conj_one_matrix` / `mul_mul_inv_rev_matrix` / `inv_rev_mul_mul_matrix` / `mulUnitOfChains` / `units_mul_inv_rev_matrix` / `conj_comp_matrix` / `conj_comp_matrix_of_chains`、`Mat(2^M, ℂ)` の場合の `ClaimTensorPowConjugationIsRingHom.lean` の `conj_mul_tensorPow` / `conj_one_tensorPow` |
 | 必要十分版 | `Ising2D/NecSuf/Conjugation.lean` | `Ising2D.NecSuf.Conj.sandwich_mul` / `sandwich_one` / `sandwich_comp` / `sandwich_add` / `conjMulAutHom` |
-| 必要十分版からの導出 | `Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/ClaimConjugationIsRingHomFromNecSuf.lean` | `Ising2D.Conjugation.conj_mul_matrix_of_necSuf` / `conj_one_matrix_of_necSuf` / `conj_comp_matrix_of_necSuf`、`Mat(2^M, ℂ)` の場合の具体版を得る `conj_mul_tensorPow_of_necSuf` / `conj_one_tensorPow_of_necSuf`、`matrix_conj_mul_of_necSuf` ほか |
+| 必要十分版からの導出 | `Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/ClaimConjugationIsRingHomFromNecSuf.lean` | `Ising2D.Conjugation.conj_mul_matrix_of_necSuf` / `conj_one_matrix_of_necSuf` / `conj_comp_matrix_of_necSuf`、`Mat(2^M, ℂ)` の場合の具体版を得る `conj_mul_tensorPow_of_necSuf` / `conj_one_tensorPow_of_necSuf` |
 
 以下はすべて Lean で通っている証明（`lake build` と `scripts/check-no-sorry.sh` が通る状態）に
 基づく記述であり、見込みや推測ではない。
@@ -63,8 +63,8 @@ sandwich b u : a ↦ b * a * u
 - **合成則 (3) には可逆性が一切効いていない。** `a (b x b') a' = (ab) x (b'a')` は結合律だけで
   成り立つ（`Conj.sandwich_comp` は仮定なしの定理）。原文 Step 3 が `(AB)^{-1} = B^{-1}A^{-1}` を
   わざわざ確認しているのは、右側に出る `B^{-1}A^{-1}` を `(AB)^{-1}` と**書き直す**ためであって、
-  合成則そのものの証明ではない。行列側の導出 `matrix_conj_comp_of_necSuf` でも、
-  足しているのは `Matrix.mul_inv_rev` による書き直しの 1 行だけである。
+  合成則そのものの証明ではない。行列側の導出 `conj_comp_matrix_of_necSuf` でも、
+  足しているのは `units_mul_inv_rev_matrix` による書き直しの 1 段だけである。
 - **乗法性と単位性は、可逆性の別々の半分しか使っていない。** 乗法性が使うのは真ん中で
   `u * b` が消えること（左逆元）、単位性が使うのは `b * u` が消えること（右逆元）である。
   原文が「`B` は正則」と一括で仮定しているものは、性質ごとに片側ずつに分解できる。
@@ -96,13 +96,13 @@ Ising2D.NecSuf.Conj.conjMulAutHom : Mˣ →* MulAut M
 
 ## 4. 具体版が過剰な構造を要求していないかの検査
 
-具体版（`matrix_conj_mul` / `matrix_conj_one` / `matrix_conj_comp`）は、必要十分版の系として
-そのまま得られた（`matrix_conj_mul_of_necSuf` / `matrix_conj_one_of_necSuf` /
-`matrix_conj_comp_of_necSuf`）。行列側で追加した事実は
+具体版（`conj_mul_matrix` / `conj_one_matrix` / `conj_comp_matrix`）は、必要十分版の系として
+そのまま得られた（`conj_mul_matrix_of_necSuf` / `conj_one_matrix_of_necSuf` /
+`conj_comp_matrix_of_necSuf`）。行列側で追加した事実は
 
-- `Matrix.nonsing_inv_mul B hB : B⁻¹ * B = 1`（乗法性用）
-- `Matrix.mul_nonsing_inv B hB : B * B⁻¹ = 1`（単位性用）
-- `Matrix.mul_inv_rev`（合成則の書き直し用。正則性不要）
+- `B.inv_mul : B^{-1}B = I`（乗法性用）
+- `B.mul_inv : BB^{-1} = I`（単位性用）
+- `units_mul_inv_rev_matrix : (GH)^{-1} = H^{-1}G^{-1}`（合成則の書き直し用）
 
 の 3 つだけであり、成分計算・行列式・次元は使っていない。
 したがって具体版は過剰な構造を要求していない。

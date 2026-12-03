@@ -39,7 +39,6 @@
 
 本ファイルではさらに
 * 一般の環 `R` とその可逆元 `B : Rˣ` に対して定式化し（行列環はその特別な場合）、
-* 原文と同じ形（`Matrix n n ℂ` と `Matrix.inv` による `B⁻¹`）でも系として述べ、
 * さらに mathlib の `ConjAct` 作用（`MulSemiringAction (ConjAct Rˣ) R`）と一致することを示して、
   加法性まで込めた「環準同型」であることを既存結果に接続する。
 -/
@@ -125,39 +124,6 @@ def TMonoidHom : Rˣ →* RingAut R where
 theorem TMonoidHom_apply (B : Rˣ) (x : R) : TMonoidHom B x = T B x := rfl
 
 end Ring
-
-section Matrix
-
-open Matrix
-
-variable {n : Type*} [Fintype n] [DecidableEq n]
-
-/-- 原文の記法に沿った版: `B : Mat(n, ℂ)` が正則（`IsUnit B.det`）のとき、
-`Matrix.inv` による `B⁻¹` を使った共役写像が乗法的であること。 -/
-theorem matrix_conj_mul (B : Matrix n n ℂ) (hB : IsUnit B.det) (A C : Matrix n n ℂ) :
-    B * (A * C) * B⁻¹ = (B * A * B⁻¹) * (B * C * B⁻¹) := by
-  have h : B⁻¹ * B = 1 := nonsing_inv_mul B hB
-  calc B * (A * C) * B⁻¹ = B * A * (B⁻¹ * B) * C * B⁻¹ := by
-        rw [h]; simp [Matrix.mul_assoc]
-    _ = (B * A * B⁻¹) * (B * C * B⁻¹) := by simp [Matrix.mul_assoc]
-
-/-- 原文の記法に沿った版: 単位性 `T_B(I) = I`。 -/
-theorem matrix_conj_one (B : Matrix n n ℂ) (hB : IsUnit B.det) :
-    B * 1 * B⁻¹ = 1 := by
-  rw [Matrix.mul_one, mul_nonsing_inv B hB]
-
-/-- 原文の記法に沿った版: 合成則 `T_A(T_B(M)) = T_{A B}(M)`。
-
-原文 Step 3 は `A, B` の正則性を仮定しているが、mathlib の `Matrix.inv` は特異行列に対して
-`0` を返す全域関数として定義されており、`Matrix.mul_inv_rev`（`(A B)⁻¹ = B⁻¹ A⁻¹`）が
-**正則性なしで**成立する。したがってこの合成則も仮定なしで成り立つ。 -/
-theorem matrix_conj_comp (A B : Matrix n n ℂ)
-    (X : Matrix n n ℂ) :
-    A * (B * X * B⁻¹) * A⁻¹ = (A * B) * X * (A * B)⁻¹ := by
-  rw [Matrix.mul_inv_rev]
-  simp [Matrix.mul_assoc]
-
-end Matrix
 
 section ComplexMatrixChains
 

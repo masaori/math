@@ -1,5 +1,7 @@
 2026-12-03: 複素行列版イジングの Lean の一対一の行「ℂ が体をなすこと」の一単位目。ℂ の積の可換律・結合律・単位元の 3 主張の具体版・必要十分版・導出と、`complex_numbers_form_a_field` の具体版（`ClaimComplexNumbersFormAField.lean`）を立てた。引く側は部「数学的道具立て」の 5 ブロックと `double_negation_in_cc` を替えた。一対一の台帳 1,357→1,345。左からの分配律の 4 行目（`ring`）と逆元の存在の段（mathlib の体の構造）は仮置きで、状態台帳の表の行に残りを書いた。次はこの行の引く側の残り 115 ブロック。
 
+2026-12-03（並列）: 複素行列版イジングの Lean の点検の直し。行「行列とその演算」（未定義の記号（並列））の四単位目のうち、添字が任意の型の ℂ の行列で書かれ誰も使わない 4 宣言（`Conjugation.matrix_conj_mul`・`_one`・`_comp`（`Fin n` の単元の具体版 `conj_*_matrix` の重複。導出 `matrix_conj_*_of_necSuf` も）と `smul_cancel_of_matrix_ne_zero`）を消した。未定義の記号の台帳 −25 行、繋がり −4 行。次は四単位目の残り（添字が任意の型のトレースの 2 行、任意の型の ℂ・ℝ の行列とその演算、交換子）を一宣言ずつ。
+
 2026-12-03（並列）: 複素行列版イジングの Lean の点検の直し。行「行列とその演算」（未定義の記号（並列））の四単位目のうち、`DefinitionSymmetrizedTransferMatrix.lean` の添字が任意の型の ℝ の行列の 12 宣言: 誰も使わない 9 個（`symTransfer_isSymm`・`diagExp` ほか・`matExp_*`）を消し、退避した経路（固有値 −1 の側）だけが使う 3 個（`mulVec_eq_zero_iff_of_isUnit`・`symTransfer_posDef`・`symTransfer_entry_pos`）を `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlus.lean` へ移した。未定義の記号の台帳 −58 行、繋がりの台帳 −12 行。次は同じ行の四単位目の残り（添字が任意の型の ℂ・ℝ の行列とその演算、交換子）。
 
 2026-12-03（並列）: 複素行列版イジングの Lean の点検の直し。行「行列とその演算」（未定義の記号（並列））の四単位目のうち行列の反交換子: 具体版 `matAnticomm` を `TensorPow M` に絞り、本文 `def_matrix_anticommutator` の欄 `lean` の先頭に `Fin n` の版 `matAcomm` を足した。未定義の記号の台帳 −8 行。トレースの 2 行と実数の行列とベクトルの積の 2 宣言は、引く側の鍵が許可されるまで後に回した（状態台帳の日付つきの記録）。

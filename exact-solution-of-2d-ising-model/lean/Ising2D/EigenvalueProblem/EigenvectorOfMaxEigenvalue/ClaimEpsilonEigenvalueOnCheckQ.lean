@@ -59,19 +59,6 @@ open Matrix
 
 variable {M : ℕ}
 
-/-! ## 補助: 行列の等号判定とスカラーの一意性 -/
-
-/-- `Q ≠ 0` なら `η Q = η' Q ⇒ η = η'`（人手証明 (1) の「一意に定まる」）。 -/
-theorem smul_cancel_of_matrix_ne_zero {n : Type*} [Fintype n] {Q : Matrix n n ℂ} (hQ : Q ≠ 0)
-    {η η' : ℂ} (h : η • Q = η' • Q) : η = η' := by
-  obtain ⟨i, j, hij⟩ : ∃ i j, Q i j ≠ 0 := by
-    by_contra hc
-    push_neg at hc
-    exact hQ (by ext i j; simp [hc i j])
-  have hE := congrFun (congrFun h i) j
-  simp only [Matrix.smul_apply, smul_eq_mul] at hE
-  exact mul_right_cancel₀ hij hE
-
 namespace CheckFermi
 
 variable (F : CheckFermi M)

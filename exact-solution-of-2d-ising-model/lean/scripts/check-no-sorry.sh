@@ -684,9 +684,6 @@ targets=(
   Ising2D.Conjugation.T_add
   Ising2D.Conjugation.T_comp
   Ising2D.Conjugation.TMonoidHom
-  Ising2D.Conjugation.matrix_conj_mul
-  Ising2D.Conjugation.matrix_conj_one
-  Ising2D.Conjugation.matrix_conj_comp
   Ising2D.NecSuf.Conj.sandwich_comp
   Ising2D.NecSuf.Conj.sandwich_mul
   Ising2D.NecSuf.Conj.sandwich_one
@@ -700,9 +697,6 @@ targets=(
   Ising2D.NecSuf.Conj.sandwich_mul_needs_left_inv
   Ising2D.NecSuf.Conj.sandwich_one_needs_right_inv
   Ising2D.Conjugation.T_eq_conjMonoidHom
-  Ising2D.Conjugation.matrix_conj_mul_of_necSuf
-  Ising2D.Conjugation.matrix_conj_one_of_necSuf
-  Ising2D.Conjugation.matrix_conj_comp_of_necSuf
   Ising2D.Conjugation.matrix_conj_add_of_necSuf
   Ising2D.Conjugation.matrixConjRingAutHom
   Ising2D.Conjugation.matrixConjRingAutHom_nonsingInvUnit
@@ -2750,7 +2744,6 @@ targets=(
   Ising2D.epsilon_anticomm_checkY_of_necSuf
   Ising2D.IsCheckMode
   Ising2D.epsilon_anticomm_of_isCheckMode
-  Ising2D.smul_cancel_of_matrix_ne_zero
   Ising2D.CheckFermi.Qproj_eq
   Ising2D.CheckFermi.Qproj_mulVec_of_mem_range
   Ising2D.CheckFermi.finrank_range_Qproj

@@ -6,20 +6,19 @@
 (`<conjugation_is_ring_homomorphism>`)
 
 人手証明と 1 対 1 に対応する具体版は
-`Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/ClaimConjugationIsRingHom.lean`（`Ising2D.Conjugation.matrix_conj_*` ほか）にある。
+`Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/ClaimConjugationIsRingHom.lean`（`Ising2D.Conjugation.conj_mul_matrix`・`conj_one_matrix`・`conj_comp_matrix` ほか）にある。
 必要十分版は `Ising2D/NecSuf/Conjugation.lean`（`Ising2D.NecSuf.Conj.*`）にある。
 
-本ファイルは、**具体版（`Mat(n,ℂ)` と `Matrix.inv` による共役）を必要十分版の系として導出する**
+本ファイルは、**具体版（`Mat(n,ℂ)` の単元による共役）を必要十分版の系として導出する**
 （`exact-solution-of-2d-ising-model/README.md` 4 節の規約）。
 
 導出の要点は、必要十分版が仮定を最小まで削ってあるので、行列側で用意すべき事実が
 次の 3 つに限られることである。
 
-* 乗法性 (1) には `B⁻¹ * B = 1`（`Matrix.nonsing_inv_mul`）だけ。
-* 単位性 (2) には `B * B⁻¹ = 1`（`Matrix.mul_nonsing_inv`）だけ。
-* 合成則 (3) には**何も要らない**（結合律のみ）。`(AB)⁻¹ = B⁻¹A⁻¹`
-  （`Matrix.mul_inv_rev`）は、右側に出てくる `B⁻¹A⁻¹` を `(AB)⁻¹` と書き直すためだけに使う。
-  mathlib の `Matrix.inv` は特異行列に `0` を返す全域関数なので、この書き直しにも正則性は要らない。
+* 乗法性 (1) には `B^{-1}B = I`（単元の `Units.inv_mul`）だけ。
+* 単位性 (2) には `BB^{-1} = I`（単元の `Units.mul_inv`）だけ。
+* 合成則 (3) には**何も要らない**（結合律のみ）。`(GH)^{-1} = H^{-1}G^{-1}`
+  （`units_mul_inv_rev_matrix`）は、右側に出てくる `H^{-1}G^{-1}` を `(GH)^{-1}` と書き直すためだけに使う。
 -/
 import Ising2D.Basic
 import Ising2D.NecSuf.Conjugation
@@ -45,26 +44,6 @@ section Matrix
 open Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
-
-/-- **(1) 乗法性**（原文の記法）を必要十分版 `Conj.sandwich_mul` の系として得る。
-使うのは `B⁻¹ * B = 1` の 1 本だけである。 -/
-theorem matrix_conj_mul_of_necSuf (B : Matrix n n ℂ) (hB : IsUnit B.det) (A C : Matrix n n ℂ) :
-    B * (A * C) * B⁻¹ = (B * A * B⁻¹) * (B * C * B⁻¹) :=
-  Conj.sandwich_mul (b := B) (u := B⁻¹) (nonsing_inv_mul B hB) A C
-
-/-- **(2) 単位性**（原文の記法）を必要十分版 `Conj.sandwich_one` の系として得る。
-使うのは `B * B⁻¹ = 1` の 1 本だけである。 -/
-theorem matrix_conj_one_of_necSuf (B : Matrix n n ℂ) (hB : IsUnit B.det) :
-    B * 1 * B⁻¹ = 1 :=
-  Conj.sandwich_one (b := B) (u := B⁻¹) (mul_nonsing_inv B hB)
-
-/-- **(3) 合成則**（原文の記法）を必要十分版 `Conj.sandwich_comp` の系として得る。
-必要十分版の側には仮定が無く、行列側で足すのは `(AB)⁻¹ = B⁻¹A⁻¹` の書き直しだけである
-（これも正則性を要さない）。 -/
-theorem matrix_conj_comp_of_necSuf (A B X : Matrix n n ℂ) :
-    A * (B * X * B⁻¹) * A⁻¹ = (A * B) * X * (A * B)⁻¹ := by
-  rw [Matrix.mul_inv_rev]
-  exact Conj.sandwich_comp A A⁻¹ B B⁻¹ X
 
 /-- 正則行列 `B` を単元 `(Matrix n n ℂ)ˣ` として見たときの逆元は `Matrix.inv` と一致する。
 必要十分版（単元で述べてある）と原文の記法（`Matrix.inv`）をつなぐ橋。 -/
