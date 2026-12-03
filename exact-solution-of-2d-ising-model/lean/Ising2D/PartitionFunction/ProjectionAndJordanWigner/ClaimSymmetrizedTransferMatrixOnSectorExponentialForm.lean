@@ -42,7 +42,7 @@ variable {M : ℕ}
 /-- **人手 `symmetrized_transfer_matrix_on_sector_exponential_form`**。 -/
 theorem symmetrized_transfer_matrix_on_sector_exponential_form {K2 : ℝ} (K1 : ℝ)
     (hM : 2 ≤ M) (hK2 : 0 < K2) :
-    (physicalSymTransferR M K1 K2).map Complex.ofRealHom * epsProjPlus M
+    physicalSymTransferC M K1 K2 * epsProjPlus M
       = matExp (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M)
         * (((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ))
             • matExp ((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M))

@@ -110,7 +110,7 @@ theorem physicalSymTransferC_eq_map (K1 K2 : ℝ) :
 
 /-- **人手本文 `symmetrized_transfer_matrix_on_sectors`: `W P^{(+)} = V^{(+)} P^{(+)}`。**
 
-左辺では章 011 の実行列 `W` を成分ごとに `ℂ` へ埋め込む。右辺の `V^{(+)}` は章 010
+左辺の `W` は本文 `def_symmetrized_transfer_matrix` の複素行列 `physicalSymTransferC`。右辺の `V^{(+)}` は章 010
 `def_V_plus` の `VPlusOfTransfer`（`V_2` は `def_transfer_matrix` の `V_2`）。
 証明は本文と同じく、`V1_restriction_to_eigenspaces` に結合定数 `K_1/2` を代入して
 `f ∈ 𝓕^{(+)}` で `B f = C f` を得、`epsilon_projector_properties` (2) の `P^{(+)} x ∈ 𝓕^{(+)}` から
@@ -119,9 +119,8 @@ theorem physicalSymTransferC_eq_map (K1 K2 : ℝ) :
 特殊化としての導出は `PhysicalSymTransferBridgeFromNecSuf.lean` にある。 -/
 theorem symmetrized_transfer_matrix_on_sectors {K2 : ℝ} (K1 : ℝ)
     (hM : 2 ≤ M) (hK2 : 0 < K2) :
-    (physicalSymTransferR M K1 K2).map Complex.ofRealHom * epsProjPlus M
+    physicalSymTransferC M K1 K2 * epsProjPlus M
       = VPlusOfTransfer M K1 K2 * epsProjPlus M := by
-  rw [← physicalSymTransferC_eq_map K1 K2]
   let B : TensorPow M := physicalV1halfC M K1
   let C : TensorPow M := V1plusHalf M (K1 : ℂ)
   let V : TensorPow M := V2 M K2

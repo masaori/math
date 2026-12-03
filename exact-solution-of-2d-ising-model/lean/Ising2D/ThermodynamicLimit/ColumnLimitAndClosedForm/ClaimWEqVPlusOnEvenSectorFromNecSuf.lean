@@ -47,9 +47,9 @@ theorem epsProjPlus_mulVec_of_even_of_necSuf {f : Conf M → ℂ} (hf : epsilon 
 （半群は `Conf M → ℂ` 上の線型写像の環、`B, C, P` は `W, V^{(+)}, P^{(+)}` の線型写像）。 -/
 theorem W_mulVec_eq_VPlus_mulVec_of_even_of_necSuf {K2 : ℝ} (K1 : ℝ) (hM : 2 ≤ M) (hK2 : 0 < K2)
     {f : Conf M → ℂ} (hf : epsilon M *ᵥ f = f) :
-    (physicalSymTransferR M K1 K2).map Complex.ofRealHom *ᵥ f
+    physicalSymTransferC M K1 K2 *ᵥ f
       = VPlusOfTransfer M K1 K2 *ᵥ f := by
-  have hBP : ((physicalSymTransferR M K1 K2).map Complex.ofRealHom).mulVecLin * (epsProjPlus M).mulVecLin
+  have hBP : (physicalSymTransferC M K1 K2).mulVecLin * (epsProjPlus M).mulVecLin
       = (VPlusOfTransfer M K1 K2).mulVecLin * (epsProjPlus M).mulVecLin := by
     rw [Module.End.mul_eq_comp, Module.End.mul_eq_comp, ← Matrix.mulVecLin_mul, ← Matrix.mulVecLin_mul,
       symmetrized_transfer_matrix_on_sectors K1 hM hK2]

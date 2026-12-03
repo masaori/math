@@ -15,8 +15,7 @@
 
 人手の証明は既存の三つの主張を挙げるだけである。
 
-* (1): `symmetrized_transfer_matrix_on_sectors`（`W` は物理の実対称化転送行列 `physicalSymTransferR` を
-  複素行列へ写したもの）
+* (1): `symmetrized_transfer_matrix_on_sectors`（`W` は本文 `def_symmetrized_transfer_matrix` の複素行列 `physicalSymTransferC`）
 * (2): `epsilon_projector_properties` (2) の `im P^{(+)} = 𝓕^{(+)}`（`epsilon_projector_properties_image`）の両辺の入れ替え
 * (3): `V_plus_exponential_form`
 
@@ -35,7 +34,7 @@ variable {M : ℕ}
 /-- **人手 `W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`**。 -/
 theorem W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form {K2 : ℝ} (K1 : ℝ)
     (hM : 2 ≤ M) (hK2 : 0 < K2) :
-    (physicalSymTransferR M K1 K2).map Complex.ofRealHom * epsProjPlus M
+    physicalSymTransferC M K1 K2 * epsProjPlus M
         = VPlusOfTransfer M K1 K2 * epsProjPlus M
       ∧ {f : Conf M → ℂ | epsilon M *ᵥ f = f}
         = Set.range (fun x : Conf M → ℂ => epsProjPlus M *ᵥ x)

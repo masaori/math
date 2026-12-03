@@ -913,7 +913,7 @@ W
     kind: "definition",
     title: { tex: String.raw`W \text{ の実数の行列 } W_{\mathbb{R}}` },
     labels: ["def_W_real"],
-    lean: ["Ising2D.physicalSymTransferR", "Ising2D.physicalSymTransferR_eq_realMatrixOfRealEntries"],
+    lean: ["Ising2D.physicalSymTransferR", "Ising2D.physicalSymTransferR_eq_realMatrixOfRealEntries", "Ising2D.ofReal_physicalSymTransferR_apply"],
     statement: [
       paragraph([
         math(String.raw`d := 2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),

@@ -487,6 +487,13 @@ theorem physicalSymTransferR_eq_realMatrixOfRealEntries (K1 : ℝ) {K2 : ℝ} (h
   apply realMatrixOfRealEntries_apply_eq
   rw [physicalSymTransferC_eq_map, Matrix.map_apply, Complex.ofRealHom_eq_coe]
 
+/-- 人手 `def_W_real` の `((W_ℝ)_kl)_ℂ = W_kl`（`def_real_matrix_of_real_entry_matrix` の `((B_ℝ)_pq)_ℂ = B_pq`、`B → W`）を、
+実成分で組んだ `physicalSymTransferR` で読んだもの（`physicalSymTransferR_eq_realMatrixOfRealEntries`）。 -/
+theorem ofReal_physicalSymTransferR_apply (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (k l : Conf M) :
+    ((physicalSymTransferR M K1 K2 k l : ℝ) : ℂ) = physicalSymTransferC M K1 K2 k l := by
+  rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
+  exact ofReal_realMatrixOfRealEntries_apply _ _ k l
+
 /-- **人手 `def_rayleigh_sup` の `c(M_col) := sup 𝓡`、`𝓡 = {x^⊤W_ℝx | ‖x‖ = 1}`、`W_ℝ = ϱ(W)` を具体的な `W` について**:
 Lean の `rayleighSup (physicalSymTransferR …)` は `rayleighSup (ϱ(W))` に等しい。 -/
 theorem rayleighSup_physicalSymTransferR_eq (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
