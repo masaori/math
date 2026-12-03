@@ -1032,6 +1032,7 @@ export const ALL_LABELS = [
   "def_mode_block_matrix",
   "def_mode_small_matrix",
   "def_multiplicity",
+  "def_natural_numbers_notation",
   "def_nonbacktracking_edge_sequence",
   "def_nonbacktracking_successors",
   "def_odd_orbit_derangements",
