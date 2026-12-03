@@ -21,6 +21,7 @@
 `SubspacesBasesAndDimensionFromNecSuf.lean`、`def_dimension` の次元と mathlib の `Module.finrank` の一致は
 `DimensionAgreesWithFinrank.lean`。各宣言の段のコメントの根拠名は人手の行の根拠のラベルである。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Algebra.Module.BigOperators
@@ -117,7 +118,7 @@ theorem linear_combination_splits_off_last_term {p : ℕ} (c : Fin (p + 1) → �
 theorem matrix_sum_is_associative (A B C : Matrix ι κ ℂ) : (A + B) + C = A + (B + C) := by
   ext i k
   simp only [Matrix.add_apply]                               -- `def_matrix_sum`
-  exact add_assoc _ _ _                                      -- `complex_numbers_form_a_field` の和の結合律
+  exact complex_numbers_form_a_field_add_assoc _ _ _  -- `complex_numbers_form_a_field` の和の結合律
 
 /-- **`linear_combination_splits_into_two_blocks`**（`s` についての帰納法）。 -/
 theorem linear_combination_splits_into_two_blocks {r : ℕ} :

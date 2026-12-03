@@ -177,6 +177,26 @@ theorem complex_numbers_form_a_field :
     complex_numbers_form_a_field_chain_one_ne_zero,
     complex_numbers_form_a_field_chain_exists_inv⟩
 
+/-- `complex_numbers_form_a_field` の和の結合律 `(z + w) + u = z + (w + u)`。 -/
+theorem complex_numbers_form_a_field_add_assoc (z w u : ℂ) : (z + w) + u = z + (w + u) :=
+  complex_numbers_form_a_field.1.1 z w u
+
+/-- `complex_numbers_form_a_field` の和の交換律 `z + w = w + z`。 -/
+theorem complex_numbers_form_a_field_add_comm (z w : ℂ) : z + w = w + z :=
+  complex_numbers_form_a_field.1.2.1 z w
+
+/-- `complex_numbers_form_a_field` の加法の単位元 `z + 0_ℂ = z`。 -/
+theorem complex_numbers_form_a_field_add_zero (z : ℂ) : z + 0 = z :=
+  complex_numbers_form_a_field.1.2.2.1 z
+
+/-- `complex_numbers_form_a_field` の加法の逆元 `z + (−z) = 0_ℂ`。 -/
+theorem complex_numbers_form_a_field_add_neg (z : ℂ) : z + -z = 0 :=
+  complex_numbers_form_a_field.1.2.2.2 z
+
+/-- `complex_numbers_form_a_field` の積の交換律 `z·w = w·z`。 -/
+theorem complex_numbers_form_a_field_mul_comm (z w : ℂ) : z * w = w * z :=
+  complex_numbers_form_a_field.2.1.1 w z
+
 /-- `complex_numbers_form_a_field` の積の結合律 `(z·w)·u = z·(w·u)`。 -/
 theorem complex_numbers_form_a_field_mul_assoc (z w u : ℂ) : (z * w) * u = z * (w * u) :=
   complex_numbers_form_a_field.2.1.2.1 z w u
@@ -184,5 +204,13 @@ theorem complex_numbers_form_a_field_mul_assoc (z w u : ℂ) : (z * w) * u = z *
 /-- `complex_numbers_form_a_field` の積の単位元 `1_ℂ·z = z`。 -/
 theorem complex_numbers_form_a_field_one_mul (z : ℂ) : 1 * z = z :=
   (complex_numbers_form_a_field.2.1.2.2 z).2
+
+/-- `complex_numbers_form_a_field` の左からの分配律 `z·(w + u) = z·w + z·u`。 -/
+theorem complex_numbers_form_a_field_mul_add (z w u : ℂ) : z * (w + u) = z * w + z * u :=
+  complex_numbers_form_a_field.2.2.1.1 z w u
+
+/-- `complex_numbers_form_a_field` の右からの分配律 `(w + u)·z = w·z + u·z`。 -/
+theorem complex_numbers_form_a_field_add_mul (w u z : ℂ) : (w + u) * z = w * z + u * z :=
+  complex_numbers_form_a_field.2.2.1.2 z w u
 
 end Ising2D

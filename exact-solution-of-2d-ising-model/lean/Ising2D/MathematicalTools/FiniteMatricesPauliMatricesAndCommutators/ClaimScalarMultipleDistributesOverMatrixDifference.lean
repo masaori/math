@@ -15,9 +15,10 @@
   `matrix_sub_apply`（`def_matrix_difference`）である。
 * 人手の `z - w := z + (-w)`（`def_complex_difference`）は `sub_eq_add_neg`、`-z := (-1_ℂ)·z`（`multiply_by_minus_one`）は
   `neg_one_mul` で出す（Lean の `ℂ` の差・符号反転はこれらの式で定義されていない）。
-  `ℂ` の分配律・積の結合律・交換律は `mul_add`・`mul_assoc`・`mul_comm`（`complex_numbers_form_a_field`）。
+  `ℂ` の分配律・積の結合律・交換律は、主張 `complex_numbers_form_a_field` から取り出した `complex_numbers_form_a_field_mul_add`・`complex_numbers_form_a_field_mul_assoc`・`complex_numbers_form_a_field_mul_comm`。
 * 人手の `m, p ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、主張はそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 
 namespace Ising2D
@@ -31,11 +32,11 @@ theorem matrix_smul_sub_apply {m p : ℕ} (c : ℂ) (A B : Matrix (Fin m) (Fin p
       = c * (A - B) i k := matrix_smul_apply _ _ _ _                         -- `def_matrix_scalar_multiple`
     _ = c * (A i k - B i k) := by rw [matrix_sub_apply]                      -- `def_matrix_difference`
     _ = c * (A i k + -B i k) := by rw [sub_eq_add_neg]                        -- `def_complex_difference`
-    _ = c * A i k + c * (-B i k) := mul_add _ _ _                             -- 分配律
+    _ = c * A i k + c * (-B i k) := complex_numbers_form_a_field_mul_add _ _ _                             -- 分配律
     _ = c * A i k + c * ((-1) * B i k) := by rw [neg_one_mul]                 -- `multiply_by_minus_one`
-    _ = c * A i k + (c * (-1)) * B i k := by rw [mul_assoc]                   -- 積の結合律
-    _ = c * A i k + ((-1) * c) * B i k := by rw [mul_comm c (-1)]             -- 積の交換律
-    _ = c * A i k + (-1) * (c * B i k) := by rw [mul_assoc]                   -- 積の結合律
+    _ = c * A i k + (c * (-1)) * B i k := by rw [complex_numbers_form_a_field_mul_assoc]                   -- 積の結合律
+    _ = c * A i k + ((-1) * c) * B i k := by rw [complex_numbers_form_a_field_mul_comm c (-1)]             -- 積の交換律
+    _ = c * A i k + (-1) * (c * B i k) := by rw [complex_numbers_form_a_field_mul_assoc]                   -- 積の結合律
     _ = c * A i k + -(c * B i k) := by rw [neg_one_mul]                       -- `multiply_by_minus_one`
     _ = c * A i k - c * B i k := (sub_eq_add_neg _ _).symm                    -- `def_complex_difference`
     _ = (c • A) i k - (c • B) i k := by rw [matrix_smul_apply, matrix_smul_apply]  -- `def_matrix_scalar_multiple` を 2 箇所

@@ -22,10 +22,11 @@
 * `matrix_summand_from_sum_equation` の成分の鎖の 8 行は `matrix_eq_sub_of_add_eq_apply` の 8 段と 1 対 1 である。
   `0_ℂ + z = z`（`complex_zero_plus_is_original`）は具体版 `complex_zero_plus_is_original`、
   `(-x) + x = 0_ℂ`（`negation_plus_self_is_zero_in_cc`）はその具体版 `neg_add_self_complex`、
-  `ℂ` の加法の結合律・交換律（`complex_numbers_form_a_field`）は `add_assoc`・`add_comm`、
+  `ℂ` の加法の結合律・交換律（`complex_numbers_form_a_field`）は、主張から取り出した `complex_numbers_form_a_field_add_assoc`・`complex_numbers_form_a_field_add_comm`、
   `def_complex_difference` は `sub_eq_add_neg`。
 * 最後の「全ての成分が一致する」は `Matrix.ext`。人手の `m, n, p ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimOnePlusOneIsTwoInCC
@@ -97,10 +98,10 @@ theorem matrix_eq_sub_of_add_eq_apply {m p : ℕ} (A B C : Matrix (Fin m) (Fin p
   calc B i k
       = 0 + B i k := (complex_zero_plus_is_original _).symm                                -- `complex_zero_plus_is_original` を右辺から左辺へ
     _ = (-A i k + A i k) + B i k := by rw [neg_add_self_complex]         -- `negation_plus_self_is_zero_in_cc`（`x → A_{ik}`）を右辺から左辺へ
-    _ = -A i k + (A i k + B i k) := add_assoc _ _ _                      -- 加法の結合律
+    _ = -A i k + (A i k + B i k) := complex_numbers_form_a_field_add_assoc _ _ _                      -- 加法の結合律
     _ = -A i k + (A + B) i k := by rw [matrix_sum_apply]                 -- `def_matrix_sum`
     _ = -A i k + C i k := by rw [h]                                      -- 仮定 `A + B = C`
-    _ = C i k + -A i k := add_comm _ _                                   -- 加法の交換律
+    _ = C i k + -A i k := complex_numbers_form_a_field_add_comm _ _                                   -- 加法の交換律
     _ = C i k - A i k := (sub_eq_add_neg _ _).symm                       -- `def_complex_difference` を右辺から左辺へ
     _ = (C - A) i k := (matrix_sub_apply _ _ _ _).symm                   -- `def_matrix_difference`
 

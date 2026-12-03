@@ -13,9 +13,10 @@
 * 成分の式との接点は `ClaimIdentityScalarMultipleAndDifferenceOnVectors.lean` の `matrix_smul_apply`（`def_matrix_scalar_multiple`）と
   `matrix_neg_apply`（`def_matrix_negation`）である。
 * 人手の `-z := (-1_ℂ)·z`（`multiply_by_minus_one`）は、Lean の `ℂ` の符号反転が積で定義されていないので `neg_one_mul` で出す。
-  `ℂ` の積の結合律・交換律は `mul_assoc`・`mul_comm` で出す（`complex_numbers_form_a_field`）。
+  `ℂ` の積の結合律・交換律は、主張 `complex_numbers_form_a_field` から取り出した `complex_numbers_form_a_field_mul_assoc`・`complex_numbers_form_a_field_mul_comm` で出す。
 * 人手の `m, n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、主張はそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 
 namespace Ising2D
@@ -29,9 +30,9 @@ theorem smul_neg_matrix_apply {m n : ℕ} (a : ℂ) (A : Matrix (Fin m) (Fin n) 
       = a * (-A) i j := matrix_smul_apply _ _ _ _                            -- `def_matrix_scalar_multiple`
     _ = a * (-A i j) := by rw [matrix_neg_apply]                             -- `def_matrix_negation`
     _ = a * ((-1) * A i j) := by rw [neg_one_mul]                            -- `multiply_by_minus_one`
-    _ = (a * (-1)) * A i j := (mul_assoc _ _ _).symm                         -- 積の結合律
-    _ = ((-1) * a) * A i j := by rw [mul_comm a (-1)]                        -- 積の交換律
-    _ = (-1) * (a * A i j) := mul_assoc _ _ _                                -- 積の結合律
+    _ = (a * (-1)) * A i j := (complex_numbers_form_a_field_mul_assoc _ _ _).symm                         -- 積の結合律
+    _ = ((-1) * a) * A i j := by rw [complex_numbers_form_a_field_mul_comm a (-1)]                        -- 積の交換律
+    _ = (-1) * (a * A i j) := complex_numbers_form_a_field_mul_assoc _ _ _                                -- 積の結合律
     _ = -(a * A i j) := neg_one_mul _                                        -- `multiply_by_minus_one`
     _ = -((a • A) i j) := by rw [matrix_smul_apply]                          -- `def_matrix_scalar_multiple`
     _ = (-(a • A)) i j := (matrix_neg_apply _ _ _).symm                      -- `def_matrix_negation`

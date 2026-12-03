@@ -16,13 +16,14 @@
   （`finite_sum_of_complex_sums_succ`）。人手の `n ∈ ℤ_{≥1}` が Lean の `n + 1` に当たる。`def_finite_sum_of_complex_numbers` の 2 つの式は
   `Fin.sum_univ_one`・`Fin.sum_univ_castSucc` で出す（mathlib の `Finset.sum` を人手の左から足す和の定義へ読み替える段）。
   帰納法の段の結合律・交換律の 5 行（人手の `α := Σ a_j`、`β := Σ b_j`）は `finite_sum_of_complex_sums_step` の 5 段と 1 対 1 である
-  （`complex_numbers_form_a_field` の和の結合律・交換律は `add_assoc`・`add_comm`）。人手の `n ∈ ℤ_{≥0}` の `n = 0`（空の和）の 3 行は
+  （`complex_numbers_form_a_field` の和の結合律・交換律は、主張から取り出した `complex_numbers_form_a_field_add_assoc`・`complex_numbers_form_a_field_add_comm`。`n = 0` の段の加法の単位元は `complex_numbers_form_a_field_add_zero`）。人手の `n ∈ ℤ_{≥0}` の `n = 0`（空の和）の 3 行は
   `finite_sum_of_complex_sums` の `n = 0` の段の `calc` と 1 対 1 で、空の和の式は `finset_sum_fin_complex_eq_finite_sum_of_complex_numbers` の一つ目の式から引く。
 * 2 つの分配の成分の鎖の 6 行は、`mul_add_matrix_apply`・`add_mul_matrix_apply` の `calc` の 6 段と 1 対 1 である。
-  `ℂ` の分配律を各項へ同時適用する行は `Finset.sum_congr` と `mul_add`・`add_mul`（`complex_numbers_form_a_field`）で出す。
+  `ℂ` の分配律を各項へ同時適用する行は `Finset.sum_congr` と、主張 `complex_numbers_form_a_field` から取り出した `complex_numbers_form_a_field_mul_add`・`complex_numbers_form_a_field_add_mul` で出す。
   成分の式との接点は `matrix_mul_apply_sum`（`mat_mult`）と `matrix_sum_apply`（`def_matrix_sum`）である。
 * 人手の `m, n, p ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、どの主張もそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Mathlib.Algebra.BigOperators.Fin
@@ -36,11 +37,11 @@ open Matrix
 theorem finite_sum_of_complex_sums_step (α β x y : ℂ) :
     (α + β) + (x + y) = (α + x) + (β + y) :=
   calc (α + β) + (x + y)
-      = α + (β + (x + y)) := add_assoc _ _ _                                 -- 和の結合律
-    _ = α + ((β + x) + y) := by rw [add_assoc β x y]                         -- 和の結合律
-    _ = α + ((x + β) + y) := by rw [add_comm β x]                            -- 和の交換律
-    _ = α + (x + (β + y)) := by rw [add_assoc x β y]                         -- 和の結合律
-    _ = (α + x) + (β + y) := (add_assoc _ _ _).symm                          -- 和の結合律
+      = α + (β + (x + y)) := complex_numbers_form_a_field_add_assoc _ _ _                                 -- 和の結合律
+    _ = α + ((β + x) + y) := by rw [complex_numbers_form_a_field_add_assoc β x y]                         -- 和の結合律
+    _ = α + ((x + β) + y) := by rw [complex_numbers_form_a_field_add_comm β x]                            -- 和の交換律
+    _ = α + (x + (β + y)) := by rw [complex_numbers_form_a_field_add_assoc x β y]                         -- 和の結合律
+    _ = (α + x) + (β + y) := (complex_numbers_form_a_field_add_assoc _ _ _).symm                          -- 和の結合律
 
 /-- **`finite_sum_of_complex_sums`**（`n + 1` 項）: `Σ_{j=1}^{n+1}(a_j + b_j) = Σ a_j + Σ b_j`。`n` についての帰納法。 -/
 theorem finite_sum_of_complex_sums_succ (n : ℕ) (a b : Fin (n + 1) → ℂ) :
@@ -71,7 +72,7 @@ theorem finite_sum_of_complex_sums (n : ℕ) (a b : Fin n → ℂ) :
   | zero =>
     calc ∑ j : Fin 0, (a j + b j)
         = 0 := finset_sum_fin_complex_eq_finite_sum_of_complex_numbers.1 _        -- `def_finite_sum_of_complex_numbers` の `Σ_{j=1}^{0} z_j := 0_ℂ`（`z_j → a_j + b_j`）
-      _ = 0 + 0 := (add_zero 0).symm                                          -- `complex_numbers_form_a_field` の加法の単位元 `z + 0_ℂ = z`（`z → 0_ℂ`）を右辺から左辺へ
+      _ = 0 + 0 := (complex_numbers_form_a_field_add_zero 0).symm                                          -- `complex_numbers_form_a_field` の加法の単位元 `z + 0_ℂ = z`（`z → 0_ℂ`）を右辺から左辺へ
       _ = (∑ j : Fin 0, a j) + ∑ j : Fin 0, b j := by
           rw [finset_sum_fin_complex_eq_finite_sum_of_complex_numbers.1 a, finset_sum_fin_complex_eq_finite_sum_of_complex_numbers.1 b]
                                                                               -- `def_finite_sum_of_complex_numbers` の `Σ_{j=1}^{0} z_j := 0_ℂ`（`z_j → a_j`; `z_j → b_j`）を右辺から左辺へ 2 か所同時適用
@@ -85,7 +86,7 @@ theorem mul_add_matrix_apply {m n p : ℕ} (A : Matrix (Fin m) (Fin n) ℂ)
       = ∑ j, A i j * (B + C) j k := matrix_mul_apply_sum _ _ _ _              -- `mat_mult`
     _ = ∑ j, A i j * (B j k + C j k) := by simp only [matrix_sum_apply]       -- `def_matrix_sum`
     _ = ∑ j, (A i j * B j k + A i j * C j k) :=
-        Finset.sum_congr rfl fun _ _ => mul_add _ _ _                         -- `ℂ` の分配律を各項へ
+        Finset.sum_congr rfl fun _ _ => complex_numbers_form_a_field_mul_add _ _ _                         -- `ℂ` の分配律を各項へ
     _ = (∑ j, A i j * B j k) + ∑ j, A i j * C j k :=
         finite_sum_of_complex_sums n (fun j => A i j * B j k) (fun j => A i j * C j k)  -- `finite_sum_of_complex_sums`
     _ = (A * B) i k + (A * C) i k := by
@@ -105,7 +106,7 @@ theorem add_mul_matrix_apply {m n p : ℕ} (A B : Matrix (Fin m) (Fin n) ℂ)
       = ∑ j, (A + B) i j * C j k := matrix_mul_apply_sum _ _ _ _              -- `mat_mult`
     _ = ∑ j, (A i j + B i j) * C j k := by simp only [matrix_sum_apply]       -- `def_matrix_sum`
     _ = ∑ j, (A i j * C j k + B i j * C j k) :=
-        Finset.sum_congr rfl fun _ _ => add_mul _ _ _                         -- `ℂ` の分配律を各項へ
+        Finset.sum_congr rfl fun _ _ => complex_numbers_form_a_field_add_mul _ _ _                         -- `ℂ` の分配律を各項へ
     _ = (∑ j, A i j * C j k) + ∑ j, B i j * C j k :=
         finite_sum_of_complex_sums n (fun j => A i j * C j k) (fun j => B i j * C j k)  -- `finite_sum_of_complex_sums`
     _ = (A * C) i k + (B * C) i k := by

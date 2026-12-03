@@ -12,10 +12,11 @@
 * `(i, j)` 成分の鎖を人手の 6 行の順に辿り、最後に「全ての成分が一致する」で行列の等号にする。
 * 成分の式との接点は `ClaimIdentityScalarMultipleAndDifferenceOnVectors.lean` の `matrix_neg_apply`（`def_matrix_negation`）である。
 * 人手の `-z := (-1_ℂ)·z`（`multiply_by_minus_one`。`-1_ℂ` は `(-1)_ℂ`）は `complex_neg_eq_ofReal_neg_one_mul` で出す。
-  `ℂ` の積の結合律は `mul_assoc`、`(-1_ℂ)(-1_ℂ) = 1_ℂ` は人手 `minus_one_times_minus_one_is_one_in_cc` の具体版
-  `complex_minus_one_mul_minus_one`、`1_ℂ` が積の単位元であることは `one_mul` で出す。
+  `ℂ` の積の結合律は主張から取り出した `complex_numbers_form_a_field_mul_assoc`、`(-1_ℂ)(-1_ℂ) = 1_ℂ` は人手 `minus_one_times_minus_one_is_one_in_cc` の具体版
+  `complex_minus_one_mul_minus_one`、`1_ℂ` が積の単位元であることは主張から取り出した `complex_numbers_form_a_field_one_mul` で出す。
 * 人手の `m, n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、主張はそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMinusOneTimesMinusOneIsOneInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
@@ -33,9 +34,9 @@ theorem neg_neg_matrix_apply {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) (i : F
     _ = ((-1 : ℝ) : ℂ) * (((-1 : ℝ) : ℂ) * A i j) := by
         rw [complex_neg_eq_ofReal_neg_one_mul (-A i j), complex_neg_eq_ofReal_neg_one_mul (A i j)]
                                                                              -- `multiply_by_minus_one`（2 か所へ）
-    _ = (((-1 : ℝ) : ℂ) * ((-1 : ℝ) : ℂ)) * A i j := (mul_assoc _ _ _).symm          -- `ℂ` の積の結合律
+    _ = (((-1 : ℝ) : ℂ) * ((-1 : ℝ) : ℂ)) * A i j := (complex_numbers_form_a_field_mul_assoc _ _ _).symm          -- `ℂ` の積の結合律
     _ = 1 * A i j := by rw [complex_minus_one_mul_minus_one]                 -- `minus_one_times_minus_one_is_one_in_cc`
-    _ = A i j := one_mul _                                                   -- `1_ℂ` は積の単位元
+    _ = A i j := complex_numbers_form_a_field_one_mul _                                                   -- `1_ℂ` は積の単位元
 
 /-- **`matrix_double_negation`**: `-(-A) = A`。 -/
 theorem neg_neg_matrix {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) : -(-A) = A :=

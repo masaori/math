@@ -13,12 +13,13 @@
 * `difference_of_scalar_multiples_of_one_matrix` の `(i, k)` 成分の鎖の 9 行は、`smul_sub_smul_matrix_apply` の `calc` の 9 段と 1 対 1 である。
   成分の式との接点は `matrix_sub_apply`（`def_matrix_difference`）・`matrix_smul_apply`（`def_matrix_scalar_multiple`）である。
   人手の `z - w := z + (-w)`（`def_complex_difference`）は `sub_eq_add_neg`、`-z := (-1_ℂ)·z`（`multiply_by_minus_one`）は `neg_one_mul`、
-  `ℂ` の積の結合律・分配律（`complex_numbers_form_a_field`）は `mul_assoc`・`add_mul`。
+  `ℂ` の積の結合律・分配律（`complex_numbers_form_a_field`）は、主張から取り出した `complex_numbers_form_a_field_mul_assoc`・`complex_numbers_form_a_field_add_mul`。
 * `finite_sum_of_scalar_multiples_of_one_matrix` の `(i, k)` 成分の鎖の 4 行は、`finite_sum_smul_one_matrix_apply` の `calc` の 4 段と 1 対 1 である。
   人手の `r ∈ ℤ_{≥1}` が Lean の `r + 1` に当たる（`Fin (r + 1)` の上の和）。`finite_sum_of_matrices_entrywise` には Lean の具体版が無いので
   mathlib の `Matrix.sum_apply`、人手の名前だけの根拠「`ℂ` の有限和の分配律」は mathlib の `Finset.sum_mul` で出す。
 * 最後の「全ての成分が一致する」は `Matrix.ext`。人手の `m, n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Matrix.Basic
@@ -35,9 +36,9 @@ theorem smul_sub_smul_matrix_apply {m n : ℕ} (a b : ℂ) (A : Matrix (Fin m) (
     _ = a * A i k - b * A i k := by rw [matrix_smul_apply, matrix_smul_apply]  -- `def_matrix_scalar_multiple` を 2 箇所
     _ = a * A i k + -(b * A i k) := sub_eq_add_neg _ _                        -- `def_complex_difference`
     _ = a * A i k + (-1) * (b * A i k) := by rw [neg_one_mul]                 -- `multiply_by_minus_one`
-    _ = a * A i k + ((-1) * b) * A i k := by rw [mul_assoc]                   -- 積の結合律
+    _ = a * A i k + ((-1) * b) * A i k := by rw [complex_numbers_form_a_field_mul_assoc]                   -- 積の結合律
     _ = a * A i k + (-b) * A i k := by rw [neg_one_mul]                       -- `multiply_by_minus_one` を右辺から左辺へ
-    _ = (a + -b) * A i k := (add_mul _ _ _).symm                              -- 分配律を右辺から左辺へ
+    _ = (a + -b) * A i k := (complex_numbers_form_a_field_add_mul _ _ _).symm                              -- 分配律を右辺から左辺へ
     _ = (a - b) * A i k := by rw [sub_eq_add_neg]                             -- `def_complex_difference` を右辺から左辺へ
     _ = ((a - b) • A) i k := (matrix_smul_apply _ _ _ _).symm                 -- `def_matrix_scalar_multiple`
 

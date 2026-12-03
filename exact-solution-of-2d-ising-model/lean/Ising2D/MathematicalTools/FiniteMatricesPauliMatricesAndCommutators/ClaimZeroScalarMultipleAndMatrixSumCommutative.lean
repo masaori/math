@@ -13,11 +13,12 @@
 * `zero_scalar_multiple_is_zero_matrix` の成分の鎖の 3 行は `matrix_zero_smul_apply` の `calc` の 3 段と 1 対 1 である。
   `complex_zero_times_is_zero`（`0_ℂ z = 0_ℂ`）は具体版 `complex_zero_times_is_zero` で出す。
 * `matrix_sum_is_commutative` の成分の鎖の 3 行は `matrix_add_comm_apply` の `calc` の 3 段と 1 対 1 である。
-  `ℂ` の加法の交換律（`complex_numbers_form_a_field`）は `add_comm`。
+  `ℂ` の加法の交換律（`complex_numbers_form_a_field`）は、主張から取り出した `complex_numbers_form_a_field_add_comm`。
 * 成分の式との接点は `matrix_smul_apply`（`def_matrix_scalar_multiple`）・`matrix_zero_apply`（`def_zero_matrix`）・
   `matrix_sum_apply`（`def_matrix_sum`）、最後の「行列の等号は成分ごと」は `Matrix.ext`。
 * 人手の `m, n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、主張はそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
@@ -43,7 +44,7 @@ theorem matrix_add_comm_apply {m n : ℕ} (A B : Matrix (Fin m) (Fin n) ℂ) (i 
     (A + B) i k = (B + A) i k :=
   calc (A + B) i k
       = A i k + B i k := matrix_sum_apply _ _ _ _       -- `def_matrix_sum`
-    _ = B i k + A i k := add_comm _ _                   -- `ℂ` の加法の交換律（`complex_numbers_form_a_field`）
+    _ = B i k + A i k := complex_numbers_form_a_field_add_comm _ _                   -- `ℂ` の加法の交換律（`complex_numbers_form_a_field`）
     _ = (B + A) i k := (matrix_sum_apply _ _ _ _).symm  -- `def_matrix_sum` を右辺から左辺へ
 
 /-- **`matrix_sum_is_commutative`**: `A + B = B + A`。 -/

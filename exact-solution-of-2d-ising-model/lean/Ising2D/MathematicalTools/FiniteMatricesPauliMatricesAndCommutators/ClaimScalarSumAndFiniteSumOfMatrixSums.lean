@@ -12,13 +12,14 @@
 
 * `scalar_sum_distributes_over_matrix` の `(i, j)` 成分の鎖の 4 行は、`matrix_add_smul_apply` の `calc` の 4 段と 1 対 1 である。
   成分の式との接点は `matrix_smul_apply`（`def_matrix_scalar_multiple`）と `matrix_sum_apply`（`def_matrix_sum`）である。
-  `ℂ` の分配律 `(a + b)c = ac + bc`（`complex_numbers_form_a_field`）は `add_mul`。最後の「全ての成分が一致する」は `Matrix.ext`。
+  `ℂ` の分配律 `(a + b)c = ac + bc`（`complex_numbers_form_a_field`）は、主張から取り出した `complex_numbers_form_a_field_add_mul`。最後の「全ての成分が一致する」は `Matrix.ext`。
 * `finite_sum_of_matrix_sums` の `(i, k)` 成分の鎖の 5 行は、`finite_sum_of_matrix_sums_apply` の `calc` の 5 段と 1 対 1 である。
   人手の `r ∈ ℤ_{≥1}` が Lean の `r + 1` に当たる（`Fin (r + 1)` の上の和）。`finite_sum_of_matrices_entrywise` には Lean の具体版が無いので
   mathlib の `Matrix.sum_apply` で出す（兄弟の `finite_sum_smul_one_matrix_apply` と同じ扱い）。`finite_sum_of_complex_sums` は
   同じ名前の Lean の具体版（`ClaimMatMultDistributesOverSum.lean`）を引く。
 * 人手の `m, n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、どの主張もそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSum
@@ -33,7 +34,7 @@ theorem matrix_add_smul_apply {m n : ℕ} (a b : ℂ) (A : Matrix (Fin m) (Fin n
     ((a + b) • A) i j = (a • A + b • A) i j :=
   calc ((a + b) • A) i j
       = (a + b) * A i j := matrix_smul_apply _ _ _ _                         -- `def_matrix_scalar_multiple`
-    _ = a * A i j + b * A i j := add_mul _ _ _                               -- `ℂ` の分配律 `(a + b)c = ac + bc`
+    _ = a * A i j + b * A i j := complex_numbers_form_a_field_add_mul _ _ _                               -- `ℂ` の分配律 `(a + b)c = ac + bc`
     _ = (a • A) i j + (b • A) i j := by rw [matrix_smul_apply, matrix_smul_apply]  -- `def_matrix_scalar_multiple` を 2 箇所
     _ = (a • A + b • A) i j := (matrix_sum_apply _ _ _ _).symm               -- `def_matrix_sum`
 

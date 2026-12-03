@@ -11,10 +11,11 @@
 
 * 成分の鎖の 4 行は `scalar_multiple_is_associative_apply` の `calc` の 4 段と 1 対 1 である。
   1・2・4 行目は `matrix_smul_apply`（`def_matrix_scalar_multiple`）、3 行目の「`ℂ` の積の結合律」
-  （`complex_numbers_form_a_field`）は `mul_assoc`。
+  （`complex_numbers_form_a_field`）は、主張から取り出した `complex_numbers_form_a_field_mul_assoc`。
 * 最後の「全ての成分が一致する」は `Matrix.ext`。
 * 人手の `m, n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、主張はそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 
 namespace Ising2D
@@ -27,7 +28,7 @@ theorem scalar_multiple_is_associative_apply {m n : ℕ} (a b : ℂ) (A : Matrix
   calc (a • (b • A)) i j
       = a * (b • A) i j := matrix_smul_apply _ _ _ _              -- `def_matrix_scalar_multiple`
     _ = a * (b * A i j) := by rw [matrix_smul_apply]              -- `def_matrix_scalar_multiple`
-    _ = (a * b) * A i j := (mul_assoc _ _ _).symm                 -- `ℂ` の積の結合律（`complex_numbers_form_a_field`）
+    _ = (a * b) * A i j := (complex_numbers_form_a_field_mul_assoc _ _ _).symm                 -- `ℂ` の積の結合律（`complex_numbers_form_a_field`）
     _ = ((a * b) • A) i j := (matrix_smul_apply _ _ _ _).symm     -- `def_matrix_scalar_multiple`
 
 /-- **`scalar_multiple_is_associative`**: `a(bA) = (ab)A`。 -/

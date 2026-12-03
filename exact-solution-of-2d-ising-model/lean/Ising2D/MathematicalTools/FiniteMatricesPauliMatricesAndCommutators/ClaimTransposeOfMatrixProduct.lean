@@ -15,9 +15,10 @@
 | 「全ての成分が一致する」 | `Matrix.ext` |
 
 * 成分の式との接点は `matrix_transpose_apply`（`def_matrix_transpose`）・`matrix_mul_apply_sum`（`mat_mult`）である。
-* `ℂ` の積の交換律（`complex_numbers_form_a_field`）は `mul_comm` で出す。mathlib の `Matrix.transpose_mul` は使わない。
+* `ℂ` の積の交換律（`complex_numbers_form_a_field`）は、主張から取り出した `complex_numbers_form_a_field_mul_comm` で出す。mathlib の `Matrix.transpose_mul` は使わない。
 * 人手の `m, n, p ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いか和が空なだけで、主張はそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 
@@ -35,7 +36,7 @@ theorem matrix_transpose_mul_apply {m n p : ℕ} (A : Matrix (Fin m) (Fin n) ℂ
     _ = ∑ j, Aᵀ j l * Bᵀ k j := by
         simp only [matrix_transpose_apply]                                    -- `def_matrix_transpose` を各項の 2 箇所へ同時に適用
     _ = ∑ j, Bᵀ k j * Aᵀ j l :=
-        Finset.sum_congr rfl fun _ _ => mul_comm _ _                          -- `ℂ` の積の交換律を各項へ同時に適用
+        Finset.sum_congr rfl fun _ _ => complex_numbers_form_a_field_mul_comm _ _                          -- `ℂ` の積の交換律を各項へ同時に適用
     _ = (Bᵀ * Aᵀ) k l := (matrix_mul_apply_sum _ _ _ _).symm                  -- `mat_mult`（`A → B^⊤`, `B → A^⊤`, `i → k`, `k → l`）
 
 /-- **`transpose_of_matrix_product`**: `(AB)^⊤ = B^⊤A^⊤`。必要十分版は `NecSuf.transpose_mul_matrix'`（同じ段の並び）。 -/
