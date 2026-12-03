@@ -17396,7 +17396,6 @@ p&\in\mathcal D_{m_{\mathcal D}}&&\bigl(\because\ \blkref{def_fixed_point_free_i
                         habitat: "Z",
                         lean: [
                           "Ising2DLambda.AlgebraicEigenvalue.completeWord_swap",
-                          "Ising2DLambda.AlgebraicEigenvalue.matchingWordPermutation_map",
                           "Ising2DLambda.AlgebraicEigenvalue.matchingWord_swap_eq_map",
                           "Ising2DLambda.AlgebraicEigenvalue.matchingWordSign_swap",
                         ],
@@ -21292,7 +21291,7 @@ W_{\upsilon}(w)&:=[\tau(c_1),\upsilon(\tau(c_1)),\ldots,\tau(c_m),\upsilon(\tau(
                       paragraph(["が成り立つ。空集合では三つの符号は一である。"]),
                     ],
                     proof: [
-                      paragraph([ref("claim_matching_pair_word_map"), " により、", math(String.raw`W_\upsilon(w)=\sigma(W_\tau(w))`), " である。", ref("def_matching_word_sign"), " の昇順基準列の各元 ", math(String.raw`j_k\in\mathcal J`), " について"]),
+                      paragraph([ref("claim_matching_pair_permutation"), " により ", math(String.raw`\sigma\in\operatorname{Perm}(\mathcal J)`), " である。", ref("claim_matching_pair_word_map"), " により、", math(String.raw`W_\upsilon(w)=\sigma(W_\tau(w))`), " である。", ref("def_matching_word_sign"), " の昇順基準列の各元 ", math(String.raw`j_k\in\mathcal J`), " について"]),
                       displayMath(String.raw`\varphi_{\sigma(W_\tau(w))}(j_k)=\sigma(\varphi_{W_\tau(w)}(j_k))\quad\bigl(\because\ \text{列の各元への写像の定義}\bigr)`),
                       paragraph(["が成り立つ。すべての ", math(String.raw`j_k\in\mathcal J`), " で値が等しいので"]),
                       displayMath(String.raw`\varphi_{\sigma(W_\tau(w))}=\sigma\circ\varphi_{W_\tau(w)}\quad\bigl(\because\ \text{写像は各元での値が等しければ等しい}\bigr)`),
@@ -26128,7 +26127,7 @@ p\cdot p
 a+a'&=0
 &&\bigl(\because\ \text{背理仮定の第一成分}\bigr),\\
 b+b'&=0
-&&\bigl(\because\ \text{背理仮定の第二成分}\bigr).
+&&\bigl(\because\ \text{背理仮定の第二成分}\bigr)
 \end{aligned}`),
                               paragraph(["第一係数の二つの加数について、"]),
                               displayMath(String.raw`\begin{aligned}
@@ -26151,7 +26150,7 @@ a'
 &&\bigl(\because\ a+a'=0\bigr),\\
 a'
 &=0
-&&\bigl(\because\ a'\le0,\ 0\le a'\text{ と反対称性}\bigr).
+&&\bigl(\because\ a'\le0,\ 0\le a'\text{ と反対称性}\bigr)
 \end{aligned}`),
                               paragraph(["第二係数の二つの加数について、"]),
                               displayMath(String.raw`\begin{aligned}
@@ -26174,17 +26173,17 @@ b'
 &&\bigl(\because\ b+b'=0\bigr),\\
 b'
 &=0
-&&\bigl(\because\ b'\le0,\ 0\le b'\text{ と反対称性}\bigr).
+&&\bigl(\because\ b'\le0,\ 0\le b'\text{ と反対称性}\bigr)
 \end{aligned}`),
                               displayMath(String.raw`(a,b)=(0,0)
-\qquad\bigl(\because\ a=0,\ b=0\text{ と組の等号}\bigr).`),
+\qquad\bigl(\because\ a=0,\ b=0\text{ と組の等号}\bigr)`),
                               paragraph([
                                 "これは仮定 ", math(String.raw`(a,b)\ne(0,0)`), " に矛盾する。従って、",
                               ]),
                               displayMath(String.raw`(a+a',b+b')\ne(0,0)
-\qquad\bigl(\because\ \text{背理法}\bigr).`),
+\qquad\bigl(\because\ \text{背理法}\bigr)`),
                               displayMath(String.raw`\xi+\eta\in P_s
-\qquad\bigl(\because\ \blkref{def_quadratic_positive_cone}\text{ の第一条件}\bigr).`),
+\qquad\bigl(\because\ \blkref{def_quadratic_positive_cone}\text{ の第一条件}\bigr)`),
                               paragraph([
                                 "全過程は有理数の加法・順序と代数的数の加法で閉じ、実数体も複素数体も現れない。",
                               ]),
