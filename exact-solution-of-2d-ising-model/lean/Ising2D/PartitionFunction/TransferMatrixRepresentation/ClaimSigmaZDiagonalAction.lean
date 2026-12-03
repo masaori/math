@@ -36,6 +36,7 @@ Lean は対角性（`sigmaZ_eq_diagonal`）を先に示して作用をその系�
 複素数であることも効いていない。`siteProd_diagonal` の非対角成分がその特殊化であることは
 導出 `ClaimSigmaZDiagonalActionFromNecSuf.lean` が述べる。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMatrixSymbols
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
@@ -127,7 +128,7 @@ theorem sigmaZ_mul_sigmaZ_apply_of_ne (m m' : Fin M) {k l : Conf M} (hkl : k ≠
     by_cases hq : q ≠ k
     · rw [sigmaZ_eq_diagonal m, Matrix.diagonal_apply_ne _ (Ne.symm hq)]
                                                               -- `site_sigma_z_is_diagonal`
-      exact zero_mul _                                        -- `complex_zero_times_is_zero`
+      exact complex_zero_times_is_zero _                      -- `complex_zero_times_is_zero`
     · rw [not_not] at hq
       subst hq
       rw [sigmaZ_eq_diagonal m', Matrix.diagonal_apply_ne _ hkl]
@@ -143,7 +144,7 @@ theorem sigmaZ_mul_sigmaZ_apply_of_ne (m m' : Fin M) {k l : Conf M} (hkl : k ≠
 `(σ^z_m σ^z_{m'})_{kk} = μ(m)_ℂ μ(m')_ℂ`。
 
 人手の 8 行と同じ順の `calc` である。準備の「`l ≠ k` なら `(σ^z_mσ^z_{m'})_{kl}(f_{ι(μ)})_l = 0_ℂ`」は `hoff`
-（`site_sigma_z_product_is_diagonal` は `sigmaZ_mul_sigmaZ_apply_of_ne`、`complex_zero_times_is_zero` は `zero_mul`）。
+（`site_sigma_z_product_is_diagonal` は `sigmaZ_mul_sigmaZ_apply_of_ne`、`complex_zero_times_is_zero` は具体版 `complex_zero_times_is_zero`）。
 `config_basis_vector_own_component`（`(f_I)_{ν(I)} = 1_ℂ`）は具体版が無く、`basisVec` の定義 `Pi.single I 1` の
 `Pi.single_eq_same`、`finite_sum_with_single_nonzero_term` は `Finset.sum_eq_single`、`complex_numbers_form_a_field` の
 積の単位元は `mul_one` である（いずれも既存の慣行どおり）。`sigma_z_product_action` は
@@ -156,7 +157,7 @@ theorem sigmaZ_mul_sigmaZ_apply_configBasisIso_self (μ : SpinConf M) (m m' : Fi
   have hoff : ∀ l : Conf M, l ≠ k → (sigmaZ m * sigmaZ m') k l * basisVec k l = 0 :=
     fun l hl => by
       rw [sigmaZ_mul_sigmaZ_apply_of_ne m m' (Ne.symm hl)]   -- `site_sigma_z_product_is_diagonal`
-      exact zero_mul _                                        -- `complex_zero_times_is_zero`
+      exact complex_zero_times_is_zero _                      -- `complex_zero_times_is_zero`
   calc (sigmaZ m * sigmaZ m') k k
       = (sigmaZ m * sigmaZ m') k k * 1 := (mul_one _).symm   -- `complex_numbers_form_a_field` の積の単位元
     _ = (sigmaZ m * sigmaZ m') k k * basisVec k k := by

@@ -40,6 +40,7 @@ Lean の具体版が無く、mathlib の `Complex.ofReal_exp` を引く。
 一般化できるのは、行列の列の読み取りと「行の成分が 1 つを除いて `0` なら積の成分は 1 項になる」（どちらも任意の半環・任意の有限添字の行列で成り立つ自明な事実）と、
 `{±1}` の符号反転の組合せだけである。必要十分版にしても何が本質的かについて情報を与えないので、置かない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimOpenChainSpinSums
@@ -169,7 +170,7 @@ theorem mul_apply_configBasisIso_of_single_nonzero {A : TensorPow M} (X : Matrix
           (fun h => absurd (Finset.mem_univ _) h)
         obtain ⟨t, rfl⟩ := (configBasisIso M).surjective k
         have htu : t ≠ u := fun hc => hk (by rw [hc])
-        rw [hA t htu, zero_mul]                                    -- `complex_zero_times_is_zero`
+        rw [hA t htu, complex_zero_times_is_zero]                  -- `complex_zero_times_is_zero`
 
 /-! ## Step 3 (a) -/
 

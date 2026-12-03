@@ -31,7 +31,7 @@
   （`mulVec_basisVec_configBasisIso_apply` と同じ扱い）。
 - `real_inclusion_preserves_product` は `real_inclusion_mul`、`real_inclusion_preserves_finite_sum` は `𝓘_M`（Lean の `Conf M`）の上の和へ当てた `real_inclusion_of_finite_sum_over_multi_indices`、
   `finite_sum_with_single_nonzero_term` は具体版が無く `Finset.sum_eq_single`、`finite_product_of_complex_ones` は `Finset.prod_const_one`、
-  `finite_product_with_zero_factor_is_zero` は `Finset.prod_eq_zero`、`complex_zero_times_is_zero` は `zero_mul`、
+  `finite_product_with_zero_factor_is_zero` は `Finset.prod_eq_zero`、`complex_zero_times_is_zero` は具体版 `complex_zero_times_is_zero`、
   `complex_numbers_form_a_field` の積の単位元は `one_mul` である（いずれも既存の慣行どおり）。
 
 - 人手 `epsilon_entries_in_row_configuration_numbering` は `M_col ∈ ℤ_{≥1}` を置くので、Lean もその定理と証明の準備の 2 補題に
@@ -145,7 +145,7 @@ theorem epsilon_real_permutes_entries_by_spin_flip (n : ℕ) (u : Conf (n + 1) �
       _ = 0 * ((u (configBasisIso (n + 1) t) : ℝ) : ℂ) := by
           rw [epsilon_entries_in_row_configuration_numbering (Nat.le_add_left 1 n), if_neg ht]
                                                                     -- `epsilon_entries_in_row_configuration_numbering`（`s' → t`）
-      _ = 0 := zero_mul _                                           -- `complex_zero_times_is_zero`
+      _ = 0 := complex_zero_times_is_zero _                         -- `complex_zero_times_is_zero`
   have hon : ((r (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ)
       = ((u (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ) :=
     calc ((r (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ)
