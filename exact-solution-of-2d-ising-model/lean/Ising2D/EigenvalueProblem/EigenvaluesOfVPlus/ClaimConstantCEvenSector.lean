@@ -52,6 +52,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.De
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceSimilarityInvariant
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsCyclic
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTensorPowInvertibleElementsProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
@@ -235,7 +236,8 @@ theorem W_mul_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
 
 /-- 人手 Step 3 の「`def_invertible_elements_of_R` の逆元の一意性より `(V^{(+)})^{-1} = W`」。
 `V_plus_is_invertible` の単元 `u`（`↑u = V^{(+)}`、`↑u⁻¹ = R^{(+)}`）と、上の 2 本の鎖で作る単元（`↑· = V^{(+)}`、`↑·⁻¹ = W`）は
-値が同じなので一致し（単元は値で決まる。Lean の具体版は無く、mathlib の `Units.ext`）、逆元も一致する。 -/
+値が同じなので一致し（単元は値で決まる。本文の逆元の一意性の鎖を持つ一致の補題
+`tensorPow_units_correspond_to_invertible_elements` の (3)）、逆元も一致する。 -/
 theorem VPlusInv_eq_W (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ} (hs2 : 0 < s2) (hcne : c ≠ 0)
     (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) :
@@ -243,7 +245,7 @@ theorem VPlusInv_eq_W (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
   obtain ⟨u, hu, huinv⟩ := VPlus_isUnit_and_inv_eq (M := M) (K1 := K1) (K2star := K2star) hs2
   let w : (TensorPow M)ˣ :=
     ⟨VPlus M s2 K1 K2star, constantCW F g c, VPlus_mul_W F g hcne hVeq, W_mul_VPlus F g hcne hVeq⟩
-  have huw : u = w := Units.ext hu
+  have huw : u = w := tensorPow_units_correspond_to_invertible_elements.2.2 u w hu
   calc VPlusInv M K1 s2 K2star
       = ((u⁻¹ : (TensorPow M)ˣ) : TensorPow M) := huinv.symm          -- `V_plus_is_invertible` の `(V^{(+)})^{-1} = R^{(+)}`
     _ = ((w⁻¹ : (TensorPow M)ˣ) : TensorPow M) := by rw [huw]          -- 逆元の一意性（`u = w`）

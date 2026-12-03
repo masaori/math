@@ -44,7 +44,7 @@ export default defineBlocks([
     },
     title: { tex: String.raw`\mathrm{Mat}(2^M,\mathbb{C}) \text{ の可逆元}` },
     labels: ["def_invertible_elements_of_R"],
-    lean: ["Ising2D.invertible_product_isUnit", "Ising2D.invertible_product_right_inverse", "Ising2D.invertible_product_left_inverse", "Ising2D.invertible_product_right_inverse_tensorPow", "Ising2D.invertible_product_left_inverse_tensorPow"],
+    lean: ["Ising2D.invertible_product_isUnit", "Ising2D.invertible_product_right_inverse", "Ising2D.invertible_product_left_inverse", "Ising2D.invertible_product_right_inverse_tensorPow", "Ising2D.invertible_product_left_inverse_tensorPow", "Ising2D.tensorPow_units_correspond_to_invertible_elements"],
     statement: [
       paragraph([
         math(String.raw`M \in \mathbb{Z}_{\geq 1}`),

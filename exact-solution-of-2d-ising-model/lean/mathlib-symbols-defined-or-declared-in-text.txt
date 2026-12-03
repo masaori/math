@@ -448,3 +448,14 @@ OfNat.ofNat@→[Ising2D.Conf,Complex],0@Zero.toOfNat0	def_zero_matrix
 # Fin n → ℂ と定義域が任意の型の数ベクトルのスカラー倍・差はまだ載せない。
 HSMul.hSMul@Complex,→[Ising2D.Conf,Complex],→[Ising2D.Conf,Complex]@Function.hasSMul	def_matrix_scalar_multiple
 HSub.hSub@→[Ising2D.Conf,Complex],→[Ising2D.Conf,Complex],→[Ising2D.Conf,Complex]@Pi.instSub	def_matrix_difference
+# 可逆な行列の全体 R^×（R = Mat(2^M, ℂ)、Lean の TensorPow M）: def_invertible_elements_of_R が「g ∈ R が可逆」を「gh = I かつ hg = I となる h ∈ R がある」と定め、
+# R^× をその g の全体、g^{-1} をその h（ただ 1 つに定まる）とする。Lean の単元 (TensorPow M)ˣ の元は値 g・逆元 h・二つの等式の組 ⟨g, h, gh = I, hg = I⟩（Units.mk）で、
+# 値 ↑u（Units.val）で R^× へ移す。この写像が R^× の上への全単射であること（単元の値は可逆・可逆な g と h の組の値は g・値の等しい単元は等しい）を
+# 補題一本 tensorPow_units_correspond_to_invertible_elements で示した（DefinitionTensorPowInvertibleElementsProduct.lean。単射の段は本文の逆元の一意性の鎖の 5 行と 1 対 1）。
+# 通しの定理に繋がる VPlusInv_eq_W（ClaimConstantCEvenSector.lean）の「逆元の一意性」の段が (3) を使う。
+# 鍵は M を区別しないので M = 0（TensorPow 0 は 1 行 1 列の行列）の単元も通る。本文は M ∈ ℤ_{≥1} だけを扱うが、R^× の定義と一致の補題は M = 0 でもそのまま成り立つ。
+# 単元の逆元 Inv.inv@Units@Units.instInv は鍵が単元の土台の型を区別しない（一般の環の単元の使用も同じ鍵になる）ので、まだ載せない。
+# Fin n の添字の行列の単元（Units@Matrix[Fin,Fin,Complex]）と、可逆であること IsUnit もまだ載せない。
+Units@Ising2D.TensorPow@Matrix.semiring	def_invertible_elements_of_R
+Units.val@Ising2D.TensorPow@Matrix.semiring	def_invertible_elements_of_R
+Units.mk@Ising2D.TensorPow@Matrix.semiring	def_invertible_elements_of_R
