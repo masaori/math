@@ -2549,7 +2549,7 @@ X - (-Y)
     kind: "definition",
     title: { text: "行列の反交換子" },
     labels: ["def_matrix_anticommutator"],
-    lean: ["Ising2D.matAnticomm"],
+    lean: ["Ising2D.matAcomm", "Ising2D.matAnticomm"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
@@ -2572,6 +2572,7 @@ X - (-Y)
       status: "added",
       notes: [
         "2026-11-02: 原文（Typst）に対応ブロックは無い。check_number_operator_idempotent の (1)(2) が「反交換子の定義」を定義のブロックを置かずに根拠にしていたので足した。Lean は Ising2D.matAnticomm（DefinitionMatrixAnticommutator.lean）。",
+        "2026-12-03（Lean の点検の直し、状態台帳の行「行列とその演算」の四単位目）: 具体版 Ising2D.matAnticomm の添字を任意の有限型から、それを使う所の場合 n → 2^M（Lean の TensorPow M）に絞った。欄 lean の先頭に、本文どおりの Mat(n,ℂ)（添字 Fin n）の版 Ising2D.matAcomm（ClaimCommutatorViaAnticommutators.lean）を足した。",
       ],
     },
   },

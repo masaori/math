@@ -3111,14 +3111,6 @@ Ising2D.map_ofRealHom_eq_map_coe	Matrix.map
 Ising2D.map_ofRealHom_eq_map_coe	Matrix@?,?,Complex
 Ising2D.map_ofRealHom_eq_map_coe	Matrix@?,?,Real
 Ising2D.map_ofRealHom_eq_map_coe	RingHom@Real,Complex@Semiring.toNonAssocSemiring,Semiring.toNonAssocSemiring
-Ising2D.matAnticomm	Fintype
-Ising2D.matAnticomm	HAdd.hAdd@Matrix[?,?,Complex],Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.add
-Ising2D.matAnticomm	HMul.hMul@Matrix[?,?,Complex],Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
-Ising2D.matAnticomm	Matrix@?,?,Complex
-Ising2D.matAnticomm_def	Fintype
-Ising2D.matAnticomm_def	HAdd.hAdd@Matrix[?,?,Complex],Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.add
-Ising2D.matAnticomm_def	HMul.hMul@Matrix[?,?,Complex],Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
-Ising2D.matAnticomm_def	Matrix@?,?,Complex
 Ising2D.matBilin	Fintype
 Ising2D.matBilin	LinearMap.mk₂@Real@Real.instCommSemiring,Pi.addCommMonoid,Pi.addCommMonoid,Real.instAddCommMonoid,Pi.Function.module,Pi.Function.module,Semiring.toModule
 Ising2D.matBilin	LinearMap@Real,Real@Real.semiring,Real.semiring,Pi.addCommMonoid,LinearMap.addCommMonoid,Pi.Function.module,LinearMap.module

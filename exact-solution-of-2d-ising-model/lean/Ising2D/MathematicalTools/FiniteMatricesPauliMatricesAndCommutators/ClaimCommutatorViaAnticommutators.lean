@@ -46,7 +46,7 @@ end Ring
 /-! ## 反交換子の双線型性（線型結合の展開）
 
 `acomm_sum_smul` は、本文の `anticommutator_of_finite_sums_of_scalar_multiples`（`Mat(n, ℂ)` の反交換子
-`[X, W]_+` についての主張）を任意の環 `R` へ一般化した形である。本文どおりの `Mat(n, ℂ)` と `matAnticomm` についての
+`[X, W]_+` についての主張）を任意の環 `R` へ一般化した形である。本文どおりの `Mat(n, ℂ)` と `matAcomm`（下の節）についての
 具体版は無く、証明も本文の成分ごとの計算ではなく `Finset.sum_mul_sum` による。 -/
 
 section Bilinear
