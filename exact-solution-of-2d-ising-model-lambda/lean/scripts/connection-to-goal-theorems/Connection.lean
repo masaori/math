@@ -1,11 +1,15 @@
 /-
-具体版の宣言が、通しの定理の依存に入っているかの検査が読む、依存の書き出し。
+具体版の宣言が、起点の定理の依存に入っているかの検査が読む、依存の書き出し。
 `check.sh` が `lake env lean` で実行する。ライブラリの一部ではない。
 
-通しの定理は `Ising2DLambda.RealEscape.goalTheorems`（到達点の四つを仮定の無い一つの主張として述べる定理。
-`scripts/check-no-sorry.sh` が登録する）である。その主張と証明から、Ising2DLambda の定数の主張・本体・帰納型の構成子を
-推移的にたどり、届いた定数を集める。mathlib の定数は Ising2DLambda の定数を使わないので、たどるのは Ising2DLambda の
-モジュールの定数だけでよい。
+起点は二種類ある。通しの定理 `Ising2DLambda.RealEscape.goalTheorems`（到達点の四つを仮定の無い一つの主張として述べる定理。
+`scripts/check-no-sorry.sh` が登録する）と、本文で主定理（`standing: "mainTheorem"`）を宣言した全てのブロックの具体版である。
+主定理の具体版は、`check.sh` が本文から書き出した `.lake/connection-to-goal-theorems/main-theorems.tsv`
+（一行に「ブロックの id<TAB>欄 `lean:` の名前」）のうち、下の分類で具体版に数える名前である。名前をここに手で並べない
+（主定理の印を足し引きすれば起点も変わる）。README の章立ては到達点の四つが引かない章も論文の一部とし、主定理だけを
+順に読めば論文全体の主張が追えるように選んでいるので、それらの章の Lean も主定理から届くかで見る。
+起点の主張と証明から、Ising2DLambda の定数の主張・本体・帰納型の構成子を推移的にたどり、届いた定数を集める。
+mathlib の定数は Ising2DLambda の定数を使わないので、たどるのは Ising2DLambda のモジュールの定数だけでよい。
 
 数える宣言は具体版のものだけである。分類は分離の検査
 （リポジトリ直下 `scripts/lean-concrete-necsuf-separation/Separation.lean.in`）と同じで、必要十分版
@@ -18,10 +22,10 @@
 
 たどる道は、数えないモジュール（必要十分版・導出）の定数も通る。導出を経てしか使われない具体版も
 届いたと数えるが、分離の検査の台帳が空なら具体版から導出・必要十分版への依存は無いので、
-「具体版の宣言が全て、具体版だけを通って通しの定理に届く」は、この検査の台帳と分離の台帳がともに空のとき成り立つ。
+「具体版の宣言が全て、具体版だけを通って起点に届く」は、この検査の台帳と分離の台帳がともに空のとき成り立つ。
 
 書き出すもの（タブ区切り、一行に一件）: `UNCONNECTED  <宣言>  <モジュール>`、
-数えた宣言のどれも届かないモジュールの `MODULE_WITHOUT_CONNECTED  <モジュール>`、最後に `TOTAL  <数えた具体版の宣言の数>`。
+数えた宣言のどれも届かないモジュールの `MODULE_WITHOUT_CONNECTED  <モジュール>`、起点の数の `ROOTS  <起点の定数の数>`、最後に `TOTAL  <数えた具体版の宣言の数>`。
 -/
 import Ising2DLambda
 open Lean
@@ -120,9 +124,31 @@ def usedConstants (ci : ConstantInfo) : Array Name :=
     match env.getModuleIdxFor? n with
     | some idx => isingModules[idx.toNat]!
     | none => false
-  -- 通しの定理から Ising2DLambda の定数を推移的にたどる。
+  -- 本文の主定理の欄 `lean:` から、具体版に数える名前を起点に足す。
+  let rows ← IO.FS.lines (System.FilePath.mk ".lake/connection-to-goal-theorems/main-theorems.tsv")
+  let mut roots : Array Name := #[finalTheorem]
+  let mut blocksWithRoot : Std.HashSet String := {}
+  let mut blocks : Std.HashSet String := {}
+  for row in rows do
+    if row.isEmpty then continue
+    let some (block, nameText) := (match row.splitOn "\t" with
+      | [b, t] => some (b, t)
+      | _ => none) | throwError "main-theorems.tsv の行の形が違う: {row}"
+    blocks := blocks.insert block
+    let n := nameText.toName
+    unless (env.find? n).isSome do
+      throwError "主定理 {block} の欄 lean の {n} が Lean の環境に無い"
+    let some idx := env.getModuleIdxFor? n | continue
+    unless countedModules[idx.toNat]! do continue
+    if necSufOrDerivationName n then continue
+    roots := roots.push n
+    blocksWithRoot := blocksWithRoot.insert block
+  for b in blocks.toList do
+    unless blocksWithRoot.contains b do
+      throwError "主定理 {b} の欄 lean に具体版の名前が無い"
+  -- 起点から Ising2DLambda の定数を推移的にたどる。
   let mut reached : Std.HashSet Name := {}
-  let mut stack : Array Name := #[finalTheorem]
+  let mut stack : Array Name := roots
   while h : stack.size > 0 do
     let n := stack[stack.size - 1]
     stack := stack.pop
@@ -157,4 +183,5 @@ def usedConstants (ci : ConstantInfo) : Array Name :=
   for m in modules.toList do
     unless modulesWithReached.contains m do
       out.putStrLn s!"MODULE_WITHOUT_CONNECTED\t{m}"
+  out.putStrLn s!"ROOTS\t{roots.size}"
   out.putStrLn s!"TOTAL\t{counted.size}"

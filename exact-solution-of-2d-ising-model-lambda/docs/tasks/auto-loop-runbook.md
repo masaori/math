@@ -81,8 +81,8 @@
   一回ごとにかかり、直す行の数ではほとんど変わらない。一回に一ブロックでは、台帳の 752 行（引用元のブロック 346 個）が一日約十行しか減らなかった。
   同じ Lean のファイル、または同じ章のディレクトリを引用元に持つ行をまとめ、台帳の十行を目安に一回で直す。打ち切られたら、まとめる行を減らす。
   差分の正本 `lean/one-to-one-dependency-ledger.tsv` は `PAPER_ONLY`（論文の証明だけが引用）と `LEAN_ONLY`（具体版の証明だけが依存）の各行を、引用元と引用先の主ラベルで持つ。`lean/scripts/check-proof-correspondence.sh` は証明中の引用と、登録されていない補助定理を越えた Lean の依存を取り直し、台帳との完全一致を要求する。ずれを直したら該当行を消し、新しいずれは追加せずに原因を直す。
-- **繋がり**: 具体版の宣言（必要十分版・導出を除く）は全て、通しの定理 `Ising2DLambda.RealEscape.goalTheorems` の主張・本体・構成子を推移的にたどった依存に入る。正本は `lean/scripts/connection-to-goal-theorems/check.sh` で、ビルド後の Lean の環境を見る（決まりは姉妹プロジェクトの `connection-to-final-theorem/` と同じ）。既に在る届かない宣言は `lean/unconnected-concrete-declarations-ledger.txt` に一行ずつ載せ、**行は減らすだけにする**（台帳に無い届かない宣言も、届くようになったのに残した行も落ちる）。`write-ledger.sh` で台帳を書き直してよいのは、初めて置くときと数える宣言の分類を変えたときだけである。
-  **起点は、通しの定理と、本文で主定理（`standing: "mainTheorem"`）を宣言した全てのブロックの具体版である**（2026-12-04 の研究管理の決定）。README の章立ては到達点の四つが引かない章（転送行列・固有値の代数性・Fisher 零点・臨界指数）も論文の一部とし、主定理だけを順に読めば論文全体の主張が追えるように選んでいるので、それらの章の Lean を検査から外したり退避したりしない。起点の具体版は本文の欄 `lean:` から機械的に取る（検査を直すまでは `goalTheorems` だけが起点で、台帳の並列の表の行が直す）。どの主定理の閉包にも入らない本文のブロックは、参照用ノートへ移して Lean を退避する。
+- **繋がり**: 具体版の宣言（必要十分版・導出を除く）は全て、起点（下）の主張・本体・構成子を推移的にたどった依存に入る。正本は `lean/scripts/connection-to-goal-theorems/check.sh` で、ビルド後の Lean の環境を見る（決まりは姉妹プロジェクトの `connection-to-final-theorem/` と同じ）。既に在る届かない宣言は `lean/unconnected-concrete-declarations-ledger.txt` に一行ずつ載せ、**行は減らすだけにする**（台帳に無い届かない宣言も、届くようになったのに残した行も落ちる）。`write-ledger.sh` で台帳を書き直してよいのは、初めて置くときと数える宣言の分類を変えたときだけである。
+  **起点は、通しの定理と、本文で主定理（`standing: "mainTheorem"`）を宣言した全てのブロックの具体版である**（2026-12-04 の研究管理の決定）。README の章立ては到達点の四つが引かない章（転送行列・固有値の代数性・Fisher 零点・臨界指数）も論文の一部とし、主定理だけを順に読めば論文全体の主張が追えるように選んでいるので、それらの章の Lean を検査から外したり退避したりしない。起点の具体版は本文の欄 `lean:` から機械的に取る（`structured-latex/tools/list-main-theorem-lean.ts` が書き出し、検査が具体版に数える名前だけを起点にする）。どの主定理の閉包にも入らない本文のブロックは、参照用ノートへ移して Lean を退避する。
   直し方: 届かない宣言が本文のブロックの具体版なら、そのブロックを引く側の具体版の証明を本文の経路どおりにそれへ依存させる（本文が引いていないなら、本文の側の引用漏れか、ブロックが到達点に要らないかを先に決める）。到達点に要らない宣言は、本文の採用しなかった経路と同じく `lean/archive/` へ退避するか消す（消すときは本文の欄 `lean:` と `check-no-sorry.sh` の一覧も直す）。
 
 ## 実閉部分体の存在の経路（2026-11-17 の研究管理の決定）
@@ -365,7 +365,7 @@ node sagemath/tools/verify-check-linkage.ts     # 検証 ↔ 証明 の対応
 (cd lean && bash scripts/use-shared-dependencies.sh && bash scripts/seed-build-from-other-worktrees.sh && lake build && bash scripts/check-no-sorry.sh)   # lean/ に中身がある場合
 (cd lean && bash scripts/check-concrete-necsuf-separation.sh)   # lake build の後。具体版と必要十分版の分離（下の「Lean の点検で見つかった直し」）
 bash lean/scripts/check-proof-correspondence.sh      # lake build の後。本文の主張引用と Lean 具体版の依存を差分台帳へ照合
-(cd lean && bash scripts/connection-to-goal-theorems/check.sh)   # lake build の後。具体版の宣言が通しの定理 goalTheorems の依存に入ること（下の「Lean の点検で見つかった直し」）
+(cd lean && bash scripts/connection-to-goal-theorems/check.sh)   # lake build の後。具体版の宣言が通しの定理 goalTheorems か本文の主定理の具体版の依存に入ること（下の「Lean の点検で見つかった直し」）
 ```
 
 Lean の依存（mathlib を含む `lean/.lake/packages`）は `scripts/use-shared-dependencies.sh` だけで用意する。
