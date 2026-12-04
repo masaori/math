@@ -78,9 +78,4 @@ theorem logRat_rationalOfLog (eta : LogOrderGroup) : logRat (rationalOfLog eta) 
       · subst h; simp [generator]
       · simp [generator, h]
 
-/-- 正の有理数の対数写像は全射である。 -/
-theorem logRat_surjective : Function.Surjective (fun q : {q : ℚ // 0 < q} => logRat q.1) := by
-  intro eta
-  exact ⟨⟨rationalOfLog eta, rationalOfLog_pos eta⟩, logRat_rationalOfLog eta⟩
-
 end Ising2DLambda.FreeEntropy

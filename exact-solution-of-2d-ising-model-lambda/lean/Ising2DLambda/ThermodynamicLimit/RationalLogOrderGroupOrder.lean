@@ -56,8 +56,4 @@ theorem rationalLogOrderLE_iff_canonical (l m : RationalLogOrderGroup) :
   · intro h
     exact ⟨_, _, _, hpos, hl, hm, h⟩
 
-/-- 判定は `Λ` の順序の判定（二つの有理数の比較）一度に帰着するので決定可能。 -/
-noncomputable instance : DecidableRel rationalLogOrderLE := fun l m =>
-  decidable_of_iff _ (rationalLogOrderLE_iff_canonical l m).symm
-
 end Ising2DLambda.ThermodynamicLimit

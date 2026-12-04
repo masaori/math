@@ -4,7 +4,7 @@
 
 λ ≤_Λ μ :⟺ rat_Λ(λ) ≤ rat_Λ(μ)（ℚ の順序）と定め、反射律・推移律・全順序性は ℚ の同名の性質へ
 落とす。反対称律だけは ℚ の等号から λ = log(rat_Λ λ) = log(rat_Λ μ) = μ で Λ の等号へ戻す
-（`logRat_rationalOfLog` を二度）。判定は有理数の比較なので決定可能である。
+（`logRat_rationalOfLog` を二度）。
 
 住処: ℕ・ℤ・ℚ・Λ のみ。ℝ / ℂ は現れない。
 -/
@@ -15,10 +15,6 @@ namespace Ising2DLambda.FreeEntropy
 
 /-- `def_log_order_group_order`。正の有理数の比較を `rat_Λ` で引き戻した関係。 -/
 def logOrderLE (l m : LogOrderGroup) : Prop := rationalOfLog l ≤ rationalOfLog m
-
-/-- 判定は二つの有理数の比較で決まる。 -/
-noncomputable instance : DecidableRel logOrderLE := fun l m =>
-  inferInstanceAs (Decidable (rationalOfLog l ≤ rationalOfLog m))
 
 /-- 反射律（ℚ の順序の反射律）。 -/
 theorem logOrderLE_refl (l : LogOrderGroup) : logOrderLE l l := le_refl _
