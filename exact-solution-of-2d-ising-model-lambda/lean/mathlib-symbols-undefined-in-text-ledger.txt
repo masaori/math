@@ -30124,25 +30124,12 @@ Ising2DLambda.Tools.FiniteSimpleGraphEdgeData	Sym2.mk
 Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.edgeFinset_toSimpleGraph	Finset
 Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.edgeFinset_toSimpleGraph	SimpleGraph.edgeFinset@Fin,Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.toSimpleGraph@SimpleGraph.fintypeEdgeSet
 Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.edgeFinset_toSimpleGraph	Sym2
-<<<<<<< HEAD
-Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ext	Finset
-Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ext	Sym2
-Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ext_iff	Finset
-Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ext_iff	Iff
-Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ext_iff	Sym2
-=======
->>>>>>> 2f3f98836 (可算二次元イジング（並列）: 【繋がり】道具の章で通しの定理に届かない具体版の宣言 18 件を直した。本文の「連結な有限グラフは全域木を持つ」の具体版 finiteGraphConnected_has_spanningTree_edges と「連結な有限グラフの偶辺部分集合の個数」の具体版 finiteConnectedGraph_evenEdgeSet_count_edges を、本文の定義どおり連結性を頂点列の路（FiniteGraphConnectedEdgeData）で受け、全域木を辺データ版（FiniteSpanningTreeEdgeData）で返す形にし、セル集合の Euler 数の側の具体版 cellVertexGraph_evenEdgeSubset_count・cellEulerNumber_eq_one_of_actual_even_edge_counts がそれを引く形にした。これで本文の路・閉路・連結・木・全域木の定義の辺データ版と一致の補題が届く。本文が引かない補助（辺データの外延性 FiniteSimpleGraphEdgeData.ext、ofSimpleGraph_toSimpleGraph、同値 finiteSimpleGraphEdgeEquiv、頂点列から歩道を作る vertexSimplePathSequence_exists_walk）を消し、本文のどのブロックも引かない「連結グラフの切断を横切る辺」の具体版・必要十分版・導出を lean/archive/tools-unused-claims/ へ退避した。繋がりの台帳 951→933 行、未定義の記号の台帳は使用でなくなった 37 行を除いた。残る道具の 3 行（誘導部分グラフ）は台帳の備考に書いた。lake build・check-no-sorry・分離・一般論・繋がり・一対一・未定義の記号・npm run check・verify-check-linkage 通過 [skip actions])
 Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.instDecidableRelToSimpleGraph	DecidableRel
 Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.instDecidableRelToSimpleGraph	SimpleGraph.Adj
 Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ofSimpleGraph	DecidableRel
 Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ofSimpleGraph	SimpleGraph
 Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ofSimpleGraph	SimpleGraph.Adj
 Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ofSimpleGraph	SimpleGraph.edgeFinset@Fin,?@SimpleGraph.fintypeEdgeSet
-<<<<<<< HEAD
-Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ofSimpleGraph_toSimpleGraph	DecidableRel
-Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ofSimpleGraph_toSimpleGraph	SimpleGraph.Adj
-=======
->>>>>>> 2f3f98836 (可算二次元イジング（並列）: 【繋がり】道具の章で通しの定理に届かない具体版の宣言 18 件を直した。本文の「連結な有限グラフは全域木を持つ」の具体版 finiteGraphConnected_has_spanningTree_edges と「連結な有限グラフの偶辺部分集合の個数」の具体版 finiteConnectedGraph_evenEdgeSet_count_edges を、本文の定義どおり連結性を頂点列の路（FiniteGraphConnectedEdgeData）で受け、全域木を辺データ版（FiniteSpanningTreeEdgeData）で返す形にし、セル集合の Euler 数の側の具体版 cellVertexGraph_evenEdgeSubset_count・cellEulerNumber_eq_one_of_actual_even_edge_counts がそれを引く形にした。これで本文の路・閉路・連結・木・全域木の定義の辺データ版と一致の補題が届く。本文が引かない補助（辺データの外延性 FiniteSimpleGraphEdgeData.ext、ofSimpleGraph_toSimpleGraph、同値 finiteSimpleGraphEdgeEquiv、頂点列から歩道を作る vertexSimplePathSequence_exists_walk）を消し、本文のどのブロックも引かない「連結グラフの切断を横切る辺」の具体版・必要十分版・導出を lean/archive/tools-unused-claims/ へ退避した。繋がりの台帳 951→933 行、未定義の記号の台帳は使用でなくなった 37 行を除いた。残る道具の 3 行（誘導部分グラフ）は台帳の備考に書いた。lake build・check-no-sorry・分離・一般論・繋がり・一対一・未定義の記号・npm run check・verify-check-linkage 通過 [skip actions])
 Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.toSimpleGraph	Finset
 Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.toSimpleGraph	Membership.mem@Sym2,Finset@SetLike.instMembership
 Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.toSimpleGraph	SimpleGraph
@@ -30672,16 +30659,6 @@ Ising2DLambda.Tools.vertexSimpleCycleSequence_iff_isCycle	SimpleGraph.Walk
 Ising2DLambda.Tools.vertexSimpleCycleSequence_iff_isCycle	SimpleGraph.Walk.IsCycle
 Ising2DLambda.Tools.vertexSimpleCycleSequence_iff_isCycle	SimpleGraph.Walk.length
 Ising2DLambda.Tools.vertexSimpleCycleSequence_iff_isCycle	SimpleGraph.Walk.support
-<<<<<<< HEAD
-Ising2DLambda.Tools.vertexSimplePathSequence_exists_walk	And
-Ising2DLambda.Tools.vertexSimplePathSequence_exists_walk	Exists
-Ising2DLambda.Tools.vertexSimplePathSequence_exists_walk	List
-Ising2DLambda.Tools.vertexSimplePathSequence_exists_walk	SimpleGraph.Walk
-Ising2DLambda.Tools.vertexSimplePathSequence_exists_walk	SimpleGraph.Walk.IsPath
-Ising2DLambda.Tools.vertexSimplePathSequence_exists_walk	SimpleGraph.Walk.length
-Ising2DLambda.Tools.vertexSimplePathSequence_exists_walk	SimpleGraph.Walk.support
-=======
->>>>>>> 2f3f98836 (可算二次元イジング（並列）: 【繋がり】道具の章で通しの定理に届かない具体版の宣言 18 件を直した。本文の「連結な有限グラフは全域木を持つ」の具体版 finiteGraphConnected_has_spanningTree_edges と「連結な有限グラフの偶辺部分集合の個数」の具体版 finiteConnectedGraph_evenEdgeSet_count_edges を、本文の定義どおり連結性を頂点列の路（FiniteGraphConnectedEdgeData）で受け、全域木を辺データ版（FiniteSpanningTreeEdgeData）で返す形にし、セル集合の Euler 数の側の具体版 cellVertexGraph_evenEdgeSubset_count・cellEulerNumber_eq_one_of_actual_even_edge_counts がそれを引く形にした。これで本文の路・閉路・連結・木・全域木の定義の辺データ版と一致の補題が届く。本文が引かない補助（辺データの外延性 FiniteSimpleGraphEdgeData.ext、ofSimpleGraph_toSimpleGraph、同値 finiteSimpleGraphEdgeEquiv、頂点列から歩道を作る vertexSimplePathSequence_exists_walk）を消し、本文のどのブロックも引かない「連結グラフの切断を横切る辺」の具体版・必要十分版・導出を lean/archive/tools-unused-claims/ へ退避した。繋がりの台帳 951→933 行、未定義の記号の台帳は使用でなくなった 37 行を除いた。残る道具の 3 行（誘導部分グラフ）は台帳の備考に書いた。lake build・check-no-sorry・分離・一般論・繋がり・一対一・未定義の記号・npm run check・verify-check-linkage 通過 [skip actions])
 Ising2DLambda.Tools.vertexSimplePathSequence_iff_isPath	Iff
 Ising2DLambda.Tools.vertexSimplePathSequence_iff_isPath	SimpleGraph.Walk
 Ising2DLambda.Tools.vertexSimplePathSequence_iff_isPath	SimpleGraph.Walk.IsPath
