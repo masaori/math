@@ -72,6 +72,7 @@
 人手証明と同じく `γ_2 = 0` の場合分けは無い。`gamma_2_theta_tilde_nonzero`
 （`Ising2D.gamma2_thetaTilde_ne_zero`）が無条件だからである。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealTwo
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRelationGamma2Tilde
@@ -138,35 +139,35 @@ theorem factor_identity_thetaTilde (x y lam : ℂ) :
       = (lam + -(x + y)) * (lam + -(x - y)) := by
           rw [sub_eq_add_neg lam (x + y), sub_eq_add_neg lam (x - y)]
                           -- 1 行目: `def_complex_difference`（`z → λ, w → x+y` と `z → λ, w → x-y` の 2 か所へ）
-    _ = lam * (lam + -(x - y)) + (-(x + y)) * (lam + -(x - y)) := add_mul _ _ _
+    _ = lam * (lam + -(x - y)) + (-(x + y)) * (lam + -(x - y)) := complex_numbers_form_a_field_add_mul _ _ _
                           -- 2 行目: `complex_numbers_form_a_field` の右からの分配律
     _ = (lam * lam + lam * -(x - y)) + ((-(x + y)) * lam + (-(x + y)) * -(x - y)) := by
-          rw [mul_add lam lam (-(x - y)), mul_add (-(x + y)) lam (-(x - y))]
-                          -- 3 行目: 左からの分配律を 2 か所へ
+          rw [complex_numbers_form_a_field_mul_add lam lam (-(x - y)), complex_numbers_form_a_field_mul_add (-(x + y)) lam (-(x - y))]
+                          -- 3 行目: `complex_numbers_form_a_field` の左からの分配律を 2 か所へ
     _ = ((lam * lam + lam * -(x - y)) + (-(x + y)) * lam) + (-(x + y)) * -(x - y) :=
-          (add_assoc _ _ _).symm
-                          -- 4 行目: 加法の結合律を右辺から左辺へ
+          (complex_numbers_form_a_field_add_assoc _ _ _).symm
+                          -- 4 行目: `complex_numbers_form_a_field` の加法の結合律を右辺から左辺へ
     _ = (lam * lam + (lam * -(x - y) + (-(x + y)) * lam)) + (-(x + y)) * -(x - y) := by
-          rw [add_assoc (lam * lam) (lam * -(x - y)) ((-(x + y)) * lam)]
-                          -- 5 行目: 加法の結合律
+          rw [complex_numbers_form_a_field_add_assoc (lam * lam) (lam * -(x - y)) ((-(x + y)) * lam)]
+                          -- 5 行目: `complex_numbers_form_a_field` の加法の結合律
     _ = (lam * lam + ((-(x - y)) * lam + (-(x + y)) * lam)) + (-(x + y)) * -(x - y) := by
-          rw [mul_comm lam (-(x - y))]
-                          -- 6 行目: 積の可換律
+          rw [complex_numbers_form_a_field_mul_comm lam (-(x - y))]
+                          -- 6 行目: `complex_numbers_form_a_field` の積の可換律
     _ = (lam * lam + ((-(x - y)) + (-(x + y))) * lam) + (-(x + y)) * -(x - y) := by
-          rw [← add_mul (-(x - y)) (-(x + y)) lam]
-                          -- 7 行目: 右からの分配律を右辺から左辺へ
+          rw [← complex_numbers_form_a_field_add_mul (-(x - y)) (-(x + y)) lam]
+                          -- 7 行目: `complex_numbers_form_a_field` の右からの分配律を右辺から左辺へ
     _ = (lam * lam + ((-1) * (x - y) + (-1) * (x + y)) * lam) + (-(x + y)) * -(x - y) := by
           rw [neg_one_mul (x - y), neg_one_mul (x + y)]
                           -- 8 行目: `multiply_by_minus_one`（`z → x-y` と `z → x+y` の 2 か所へ）
     _ = (lam * lam + ((-1) * ((x - y) + (x + y))) * lam) + (-(x + y)) * -(x - y) := by
-          rw [← mul_add (-1 : ℂ) (x - y) (x + y)]
-                          -- 9 行目: 左からの分配律を右辺から左辺へ
+          rw [← complex_numbers_form_a_field_mul_add (-1 : ℂ) (x - y) (x + y)]
+                          -- 9 行目: `complex_numbers_form_a_field` の左からの分配律を右辺から左辺へ
     _ = (lam * lam + (-((x - y) + (x + y))) * lam) + (-(x + y)) * -(x - y) := by
           rw [neg_one_mul ((x - y) + (x + y))]
                           -- 10 行目: `multiply_by_minus_one`（`z → (x-y)+(x+y)`）を右辺から左辺へ
     _ = (lam * lam + (-((x + y) + (x - y))) * lam) + (-(x + y)) * -(x - y) := by
-          rw [add_comm (x - y) (x + y)]
-                          -- 11 行目: 加法の可換律
+          rw [complex_numbers_form_a_field_add_comm (x - y) (x + y)]
+                          -- 11 行目: `complex_numbers_form_a_field` の加法の可換律
     _ = (lam * lam + (-(2 * x)) * lam) + (-(x + y)) * -(x - y) := by
           rw [complex_sum_add_difference x y]
                           -- 12 行目: `sum_plus_difference_is_twice_first_in_cc`（`a → x, b → y`）
@@ -189,21 +190,21 @@ theorem factor_identity_thetaTilde (x y lam : ℂ) :
           rw [complex_double_negation ((x + y) * (x - y))]
                           -- 18 行目: `double_negation_in_cc`（`z → (x+y)(x-y)`）
     _ = (lam ^ 2 - (2 * x) * lam) + (x * (x - y) + y * (x - y)) := by
-          rw [add_mul x y (x - y)]
-                          -- 19 行目: 右からの分配律
+          rw [complex_numbers_form_a_field_add_mul x y (x - y)]
+                          -- 19 行目: `complex_numbers_form_a_field` の右からの分配律
     _ = (lam ^ 2 - (2 * x) * lam) + (x * (x + -y) + y * (x + -y)) := by
           rw [sub_eq_add_neg x y]
                           -- 20 行目: `def_complex_difference`（`z → x, w → y`）を 2 か所へ
     _ = (lam ^ 2 - (2 * x) * lam) + ((x * x + x * -y) + (y * x + y * -y)) := by
-          rw [mul_add x x (-y), mul_add y x (-y)]
-                          -- 21 行目: 左からの分配律を 2 か所へ
+          rw [complex_numbers_form_a_field_mul_add x x (-y), complex_numbers_form_a_field_mul_add y x (-y)]
+                          -- 21 行目: `complex_numbers_form_a_field` の左からの分配律を 2 か所へ
     _ = (lam ^ 2 - (2 * x) * lam) + ((x * x + -(x * y)) + (y * x + -(y * y))) := by
           rw [mul_neg_eq_neg_mul_complex x y, mul_neg_eq_neg_mul_complex y y]
                           -- 22 行目: `complex_times_negation_is_negation_of_product_in_cc`
                           --          （`z → x, w → y` と `z → y, w → y` の 2 か所へ）
     _ = (lam ^ 2 - (2 * x) * lam) + (((x * x + -(x * y)) + y * x) + -(y * y)) := by
-          rw [← add_assoc (x * x + -(x * y)) (y * x) (-(y * y))]
-                          -- 23 行目: 加法の結合律を右辺から左辺へ
+          rw [← complex_numbers_form_a_field_add_assoc (x * x + -(x * y)) (y * x) (-(y * y))]
+                          -- 23 行目: `complex_numbers_form_a_field` の加法の結合律を右辺から左辺へ
     _ = (lam ^ 2 - (2 * x) * lam) + (((x * x - x * y) + y * x) - y * y) := by
           rw [← sub_eq_add_neg (x * x) (x * y), ← sub_eq_add_neg ((x * x - x * y) + y * x) (y * y)]
                           -- 24 行目: `def_complex_difference`（`z → xx, w → xy` と
@@ -211,17 +212,17 @@ theorem factor_identity_thetaTilde (x y lam : ℂ) :
     _ = (lam ^ 2 - (2 * x) * lam) + (((x ^ 2 - x * y) + y * x) - y ^ 2) := by
           rw [← square_of_complex_number_is_product x, ← square_of_complex_number_is_product y]
                           -- 25 行目: `square_of_complex_number_is_product`（`z → x` と `z → y` の 2 か所へ）を右辺から左辺へ
-    _ = (lam ^ 2 - (2 * x) * lam) + (((x ^ 2 - x * y) + x * y) - y ^ 2) := by rw [mul_comm y x]
+    _ = (lam ^ 2 - (2 * x) * lam) + (((x ^ 2 - x * y) + x * y) - y ^ 2) := by rw [complex_numbers_form_a_field_mul_comm y x]
                           -- 26 行目: `complex_numbers_form_a_field` の積の可換律
     _ = (lam ^ 2 - (2 * x) * lam) + (((x ^ 2 + (-(x * y))) + x * y) - y ^ 2) := by
           rw [sub_eq_add_neg (x ^ 2) (x * y)]
                           -- 27 行目: `def_complex_difference`（`z → x^2`、`w → xy`）
     _ = (lam ^ 2 - (2 * x) * lam) + ((x ^ 2 + ((-(x * y)) + x * y)) - y ^ 2) := by
-          rw [add_assoc (x ^ 2) (-(x * y)) (x * y)]
+          rw [complex_numbers_form_a_field_add_assoc (x ^ 2) (-(x * y)) (x * y)]
                           -- 28 行目: `complex_numbers_form_a_field` の和の結合律
     _ = (lam ^ 2 - (2 * x) * lam) + ((x ^ 2 + 0) - y ^ 2) := by rw [neg_add_self_complex (x * y)]
                           -- 29 行目: `negation_plus_self_is_zero_in_cc`（`x → xy`）
-    _ = lam ^ 2 - 2 * x * lam + (x ^ 2 - y ^ 2) := by rw [add_zero]
+    _ = lam ^ 2 - 2 * x * lam + (x ^ 2 - y ^ 2) := by rw [complex_numbers_form_a_field_add_zero]
                           -- 30 行目: `complex_numbers_form_a_field` の加法の単位元
 
 /-- **人手証明 Step 1**: `det(A(θ) - λI) = (λ - λ_{+,μ})(λ - λ_{-,μ})`。 -/
@@ -259,7 +260,7 @@ theorem charPoly_factor_thetaTilde (lam : ℂ) :
         rw [h00, h11, h01, h10]                                           -- `def_kronecker_delta`
     _ = (!![AMat K θ 0 0 - lam, AMat K θ 0 1 - lam * 0;
             AMat K θ 1 0 - lam * 0, AMat K θ 1 1 - lam] : Matrix (Fin 2) (Fin 2) ℂ).det := by
-        simp only [mul_one]                     -- `complex_numbers_form_a_field` の積の単位元（`λ·1_ℂ = λ` を 2 成分へ）
+        simp only [complex_numbers_form_a_field_mul_one]                     -- `complex_numbers_form_a_field` の積の単位元（`λ·1_ℂ = λ` を 2 成分へ）
     _ = (!![AMat K θ 0 0 - lam, AMat K θ 0 1 - 0;
             AMat K θ 1 0 - 0, AMat K θ 1 1 - lam] : Matrix (Fin 2) (Fin 2) ℂ).det := by
         rw [complex_times_zero_is_zero lam]     -- `complex_times_zero_is_zero`（`z → λ` を 2 成分へ）
@@ -276,7 +277,7 @@ theorem charPoly_factor_thetaTilde (lam : ℂ) :
         rw [complex_times_zero_is_zero (-1 : ℂ)]  -- `complex_times_zero_is_zero`（`z → -1_ℂ` を 2 成分へ）
     _ = (!![AMat K θ 0 0 - lam, AMat K θ 0 1; AMat K θ 1 0, AMat K θ 1 1 - lam] :
             Matrix (Fin 2) (Fin 2) ℂ).det := by
-        rw [add_zero (AMat K θ 0 1), add_zero (AMat K θ 1 0)]
+        rw [complex_numbers_form_a_field_add_zero (AMat K θ 0 1), complex_numbers_form_a_field_add_zero (AMat K θ 1 0)]
                                 -- `complex_numbers_form_a_field` の加法の単位元（`z + 0_ℂ = z` を 2 成分へ）
     _ = (!![g₁ - lam, a; -b, g₁ - lam] : Matrix (Fin 2) (Fin 2) ℂ).det := by
         rw [AMat_eq]; rfl                                                 -- `def_gamma1_gamma2_of_theta`
@@ -289,10 +290,10 @@ theorem charPoly_factor_thetaTilde (lam : ℂ) :
                           -- `double_negation_in_cc`（`z → ab`）
     _ = (g₁ + -lam) * (g₁ + -lam) + a * b := by rw [sub_eq_add_neg g₁ lam]
                           -- `def_complex_difference`（`z → g_1, w → λ`）を 2 か所へ
-    _ = (g₁ * (g₁ + -lam) + (-lam) * (g₁ + -lam)) + a * b := by rw [add_mul g₁ (-lam) (g₁ + -lam)]
+    _ = (g₁ * (g₁ + -lam) + (-lam) * (g₁ + -lam)) + a * b := by rw [complex_numbers_form_a_field_add_mul g₁ (-lam) (g₁ + -lam)]
                           -- `complex_numbers_form_a_field` の右からの分配律
-    _ = ((g₁ * g₁ + g₁ * -lam) + ((-lam) * g₁ + (-lam) * -lam)) + a * b := by rw [mul_add g₁ g₁ (-lam), mul_add (-lam) g₁ (-lam)]
-                          -- 左からの分配律を 2 か所へ
+    _ = ((g₁ * g₁ + g₁ * -lam) + ((-lam) * g₁ + (-lam) * -lam)) + a * b := by rw [complex_numbers_form_a_field_mul_add g₁ g₁ (-lam), complex_numbers_form_a_field_mul_add (-lam) g₁ (-lam)]
+                          -- `complex_numbers_form_a_field` の左からの分配律を 2 か所へ
     _ = ((g₁ * g₁ + -(g₁ * lam)) + ((-lam) * g₁ + (-lam) * -lam)) + a * b := by rw [mul_neg_eq_neg_mul_complex g₁ lam]
                           -- `complex_times_negation_is_negation_of_product_in_cc`（`z → g_1, w → λ`）
     _ = ((g₁ * g₁ + -(g₁ * lam)) + (-(lam * g₁) + -(lam * -lam))) + a * b := by rw [neg_mul_eq_neg_mul_complex lam g₁, neg_mul_eq_neg_mul_complex lam (-lam)]
@@ -301,34 +302,34 @@ theorem charPoly_factor_thetaTilde (lam : ℂ) :
                           -- `complex_times_negation_is_negation_of_product_in_cc`（`z → λ, w → λ`）
     _ = ((g₁ * g₁ + -(g₁ * lam)) + (-(lam * g₁) + lam * lam)) + a * b := by rw [complex_double_negation (lam * lam)]
                           -- `double_negation_in_cc`（`z → λλ`）
-    _ = ((g₁ * g₁ + -(g₁ * lam)) + (-(g₁ * lam) + lam * lam)) + a * b := by rw [mul_comm lam g₁]
-                          -- 積の可換律
-    _ = (((g₁ * g₁ + -(g₁ * lam)) + -(g₁ * lam)) + lam * lam) + a * b := by rw [← add_assoc (g₁ * g₁ + -(g₁ * lam)) (-(g₁ * lam)) (lam * lam)]
-                          -- 加法の結合律を右辺から左辺へ
-    _ = ((g₁ * g₁ + (-(g₁ * lam) + -(g₁ * lam))) + lam * lam) + a * b := by rw [add_assoc (g₁ * g₁) (-(g₁ * lam)) (-(g₁ * lam))]
-                          -- 加法の結合律
+    _ = ((g₁ * g₁ + -(g₁ * lam)) + (-(g₁ * lam) + lam * lam)) + a * b := by rw [complex_numbers_form_a_field_mul_comm lam g₁]
+                          -- `complex_numbers_form_a_field` の積の可換律
+    _ = (((g₁ * g₁ + -(g₁ * lam)) + -(g₁ * lam)) + lam * lam) + a * b := by rw [← complex_numbers_form_a_field_add_assoc (g₁ * g₁ + -(g₁ * lam)) (-(g₁ * lam)) (lam * lam)]
+                          -- `complex_numbers_form_a_field` の加法の結合律を右辺から左辺へ
+    _ = ((g₁ * g₁ + (-(g₁ * lam) + -(g₁ * lam))) + lam * lam) + a * b := by rw [complex_numbers_form_a_field_add_assoc (g₁ * g₁) (-(g₁ * lam)) (-(g₁ * lam))]
+                          -- `complex_numbers_form_a_field` の加法の結合律
     _ = ((g₁ * g₁ + ((-1) * (g₁ * lam) + (-1) * (g₁ * lam))) + lam * lam) + a * b := by rw [neg_eq_neg_one_mul (g₁ * lam)]
                           -- `multiply_by_minus_one`（`z → g_1λ`）を 2 か所へ
-    _ = ((g₁ * g₁ + (-1) * (g₁ * lam + g₁ * lam)) + lam * lam) + a * b := by rw [← mul_add (-1) (g₁ * lam) (g₁ * lam)]
-                          -- 左からの分配律を右辺から左辺へ
-    _ = ((g₁ * g₁ + (-1) * (1 * (g₁ * lam) + 1 * (g₁ * lam))) + lam * lam) + a * b := by rw [one_mul (g₁ * lam)]
-                          -- 積の単位元を 2 か所へ右辺から左辺へ
-    _ = ((g₁ * g₁ + (-1) * ((1 + 1) * (g₁ * lam))) + lam * lam) + a * b := by rw [← add_mul 1 1 (g₁ * lam)]
-                          -- 右からの分配律を右辺から左辺へ
+    _ = ((g₁ * g₁ + (-1) * (g₁ * lam + g₁ * lam)) + lam * lam) + a * b := by rw [← complex_numbers_form_a_field_mul_add (-1) (g₁ * lam) (g₁ * lam)]
+                          -- `complex_numbers_form_a_field` の左からの分配律を右辺から左辺へ
+    _ = ((g₁ * g₁ + (-1) * (1 * (g₁ * lam) + 1 * (g₁ * lam))) + lam * lam) + a * b := by rw [complex_numbers_form_a_field_one_mul (g₁ * lam)]
+                          -- `complex_numbers_form_a_field` の積の単位元を 2 か所へ右辺から左辺へ
+    _ = ((g₁ * g₁ + (-1) * ((1 + 1) * (g₁ * lam))) + lam * lam) + a * b := by rw [← complex_numbers_form_a_field_add_mul 1 1 (g₁ * lam)]
+                          -- `complex_numbers_form_a_field` の右からの分配律を右辺から左辺へ
     _ = ((g₁ * g₁ + (-1) * (2 * (g₁ * lam))) + lam * lam) + a * b := by rw [complex_one_add_one]
                           -- `one_plus_one_is_two_in_cc`
-    _ = ((g₁ * g₁ + (-1) * ((2 * g₁) * lam)) + lam * lam) + a * b := by rw [← mul_assoc 2 g₁ lam]
-                          -- 積の結合律を右辺から左辺へ
+    _ = ((g₁ * g₁ + (-1) * ((2 * g₁) * lam)) + lam * lam) + a * b := by rw [← complex_numbers_form_a_field_mul_assoc 2 g₁ lam]
+                          -- `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
     _ = ((g₁ * g₁ + -((2 * g₁) * lam)) + lam * lam) + a * b := by rw [neg_one_mul ((2 * g₁) * lam)]
                           -- `multiply_by_minus_one`（`z → (2_ℂg_1)λ`）を右辺から左辺へ
-    _ = (lam * lam + (g₁ * g₁ + -((2 * g₁) * lam))) + a * b := by rw [add_comm (g₁ * g₁ + -((2 * g₁) * lam)) (lam * lam)]
-                          -- 加法の可換律
-    _ = (lam * lam + (-((2 * g₁) * lam) + g₁ * g₁)) + a * b := by rw [add_comm (g₁ * g₁) (-((2 * g₁) * lam))]
-                          -- 加法の可換律
-    _ = ((lam * lam + -((2 * g₁) * lam)) + g₁ * g₁) + a * b := by rw [← add_assoc (lam * lam) (-((2 * g₁) * lam)) (g₁ * g₁)]
-                          -- 加法の結合律を右辺から左辺へ
-    _ = (lam * lam + -((2 * g₁) * lam)) + (g₁ * g₁ + a * b) := add_assoc _ _ _
-                          -- 加法の結合律
+    _ = (lam * lam + (g₁ * g₁ + -((2 * g₁) * lam))) + a * b := by rw [complex_numbers_form_a_field_add_comm (g₁ * g₁ + -((2 * g₁) * lam)) (lam * lam)]
+                          -- `complex_numbers_form_a_field` の加法の可換律
+    _ = (lam * lam + (-((2 * g₁) * lam) + g₁ * g₁)) + a * b := by rw [complex_numbers_form_a_field_add_comm (g₁ * g₁) (-((2 * g₁) * lam))]
+                          -- `complex_numbers_form_a_field` の加法の可換律
+    _ = ((lam * lam + -((2 * g₁) * lam)) + g₁ * g₁) + a * b := by rw [← complex_numbers_form_a_field_add_assoc (lam * lam) (-((2 * g₁) * lam)) (g₁ * g₁)]
+                          -- `complex_numbers_form_a_field` の加法の結合律を右辺から左辺へ
+    _ = (lam * lam + -((2 * g₁) * lam)) + (g₁ * g₁ + a * b) := complex_numbers_form_a_field_add_assoc _ _ _
+                          -- `complex_numbers_form_a_field` の加法の結合律
     _ = (lam * lam - (2 * g₁) * lam) + (g₁ * g₁ + a * b) := by rw [← sub_eq_add_neg (lam * lam) ((2 * g₁) * lam)]
                           -- `def_complex_difference`（`z → λλ, w → (2_ℂg_1)λ`）を右辺から左辺へ
     _ = lam ^ 2 - 2 * g₁ * lam + (g₁ ^ 2 + a * b) := by rw [← square_of_complex_number_is_product lam, ← square_of_complex_number_is_product g₁]
@@ -548,9 +549,9 @@ theorem checkC_mul (K : IsingConst) (M : ℕ) (μ : ℤ) (x : ℂ)
     _ = (1 * d⁻¹) * x := by
         rw [complex_div_eq_mul_inv 1 d hdne]               -- 2 行目: `def_complex_quotient`（`z → 1_ℂ`, `w → d`）
     _ = d⁻¹ * x := by
-        rw [one_mul]                        -- 3 行目: `complex_numbers_form_a_field` の積の単位元
+        rw [complex_numbers_form_a_field_one_mul]                        -- 3 行目: `complex_numbers_form_a_field` の積の単位元
     _ = x * d⁻¹ := by
-        rw [mul_comm]                       -- 4 行目: `complex_numbers_form_a_field` の積の可換律
+        rw [complex_numbers_form_a_field_mul_comm]                       -- 4 行目: `complex_numbers_form_a_field` の積の可換律
     _ = x / d := by
         rw [← complex_div_eq_mul_inv x d hdne]             -- 5 行目: `def_complex_quotient`（`z → x`, `w → d`）を右辺から左辺へ
 
@@ -567,24 +568,24 @@ theorem checkC_mul_b (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     _ = (1 * d⁻¹) * b := by
         rw [complex_div_eq_mul_inv 1 d hd0]               -- 2 行目: `def_complex_quotient`（`z → 1_ℂ`, `w → d`）
     _ = d⁻¹ * b := by
-        rw [one_mul]                        -- 3 行目: `complex_numbers_form_a_field` の積の単位元
+        rw [complex_numbers_form_a_field_one_mul]                        -- 3 行目: `complex_numbers_form_a_field` の積の単位元
     _ = 1 * (d⁻¹ * b) := by
-        rw [one_mul]                        -- 4 行目: `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
+        rw [complex_numbers_form_a_field_one_mul]                        -- 4 行目: `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
     _ = (u⁻¹ * u) * (d⁻¹ * b) := by
         rw [complex_inv_mul_cancel u hu0]          -- 5 行目: `multiplicative_group_of_cc` の逆元（`u ∈ ℂ^×`）を右辺から左辺へ
     _ = u⁻¹ * (u * (d⁻¹ * b)) := by
-        rw [mul_assoc u⁻¹ u]                -- 6 行目: `complex_numbers_form_a_field` の積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc u⁻¹ u]                -- 6 行目: `complex_numbers_form_a_field` の積の結合律
     _ = u⁻¹ * ((u * d⁻¹) * b) := by
-        rw [← mul_assoc u d⁻¹ b]            -- 7 行目: `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
+        rw [← complex_numbers_form_a_field_mul_assoc u d⁻¹ b]            -- 7 行目: `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
     _ = u⁻¹ * ((d⁻¹ * u) * b) := by
-        rw [mul_comm u d⁻¹]                 -- 8 行目: `complex_numbers_form_a_field` の積の可換律
+        rw [complex_numbers_form_a_field_mul_comm u d⁻¹]                 -- 8 行目: `complex_numbers_form_a_field` の積の可換律
     _ = u⁻¹ * (d⁻¹ * (u * b)) := by
-        rw [mul_assoc d⁻¹ u b]              -- 9 行目: `complex_numbers_form_a_field` の積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc d⁻¹ u b]              -- 9 行目: `complex_numbers_form_a_field` の積の結合律
     _ = u⁻¹ * (d⁻¹ * d) := rfl              -- 10 行目: `d` の定義を右辺から左辺へ
     _ = u⁻¹ * 1 := by
         rw [complex_inv_mul_cancel d hd0]          -- 11 行目: `multiplicative_group_of_cc` の逆元（`d ∈ ℂ^×`）
     _ = 1 * u⁻¹ := by
-        rw [mul_comm]                       -- 12 行目: `complex_numbers_form_a_field` の積の可換律
+        rw [complex_numbers_form_a_field_mul_comm]                       -- 12 行目: `complex_numbers_form_a_field` の積の可換律
     _ = 1 / u := by
         rw [← complex_div_eq_mul_inv 1 u hu0]             -- 13 行目: `def_complex_quotient`（`z → 1_ℂ`, `w → u`）を右辺から左辺へ
 
@@ -726,22 +727,22 @@ theorem checkD_mul_checkU (K : IsingConst) (M : ℕ) (μ : ℤ) :
   set q : ℂ := 2 * (M : ℂ) * b with hq
   calc d * u
       = (u * b) * u := by rw [hd]               -- 1 行目: `d` の定義
-    _ = u * (b * u) := mul_assoc _ _ _          -- 2 行目: 積の結合律
-    _ = u * (u * b) := by rw [mul_comm b u]     -- 3 行目: 積の可換律
-    _ = (u * u) * b := (mul_assoc _ _ _).symm   -- 4 行目: 積の結合律を右辺から左辺へ
+    _ = u * (b * u) := complex_numbers_form_a_field_mul_assoc _ _ _          -- 2 行目: 積の結合律
+    _ = u * (u * b) := by rw [complex_numbers_form_a_field_mul_comm b u]     -- 3 行目: 積の可換律
+    _ = (u * u) * b := (complex_numbers_form_a_field_mul_assoc _ _ _).symm   -- 4 行目: 積の結合律を右辺から左辺へ
     _ = ((2 * s) * (2 * s)) * b := by rw [hu]   -- 5 行目: `u` の定義を 2 か所へ
-    _ = (2 * (s * (2 * s))) * b := by rw [mul_assoc (2 : ℂ) s (2 * s)]
-                                                -- 6 行目: 積の結合律
-    _ = (2 * ((s * 2) * s)) * b := by rw [← mul_assoc s (2 : ℂ) s]
-                                                -- 7 行目: 積の結合律を右辺から左辺へ
-    _ = (2 * ((2 * s) * s)) * b := by rw [mul_comm s (2 : ℂ)]
-                                                -- 8 行目: 積の可換律
-    _ = (2 * (2 * (s * s))) * b := by rw [mul_assoc (2 : ℂ) s s]
-                                                -- 9 行目: 積の結合律
+    _ = (2 * (s * (2 * s))) * b := by rw [complex_numbers_form_a_field_mul_assoc (2 : ℂ) s (2 * s)]
+                                                -- 6 行目: `complex_numbers_form_a_field` の積の結合律
+    _ = (2 * ((s * 2) * s)) * b := by rw [← complex_numbers_form_a_field_mul_assoc s (2 : ℂ) s]
+                                                -- 7 行目: `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
+    _ = (2 * ((2 * s) * s)) * b := by rw [complex_numbers_form_a_field_mul_comm s (2 : ℂ)]
+                                                -- 8 行目: `complex_numbers_form_a_field` の積の可換律
+    _ = (2 * (2 * (s * s))) * b := by rw [complex_numbers_form_a_field_mul_assoc (2 : ℂ) s s]
+                                                -- 9 行目: `complex_numbers_form_a_field` の積の結合律
     _ = (2 * (2 * (M : ℂ))) * b := by rw [hs, sqrtM_mul_sqrtM M]
                                                 -- 10 行目: 前置き (a)
-    _ = 2 * ((2 * (M : ℂ)) * b) := mul_assoc _ _ _
-                                                -- 11 行目: 積の結合律
+    _ = 2 * ((2 * (M : ℂ)) * b) := complex_numbers_form_a_field_mul_assoc _ _ _
+                                                -- 11 行目: `complex_numbers_form_a_field` の積の結合律
     _ = 2 * q := by rw [hq]                     -- 12 行目: `q` の定義を右辺から左辺へ
 
 /-- **人手証明 Step 1**: `c = 1_ℂ/d = 1_ℂ d^{-1} = d^{-1}`（3 行）。仮定 `hdne` は同じ Step 1 の `d ∈ ℂ^×`（`checkD_ne_zero`）である。 -/
@@ -752,7 +753,7 @@ theorem checkC_eq_inv (K : IsingConst) (M : ℕ) (μ : ℤ)
   calc checkC K M μ
       = 1 / d := rfl                    -- 1 行目: `c` の定義
     _ = 1 * d⁻¹ := complex_div_eq_mul_inv 1 d hdne -- 2 行目: `def_complex_quotient`（`z → 1_ℂ`, `w → d`）
-    _ = d⁻¹ := one_mul _                -- 3 行目: `complex_numbers_form_a_field` の積の単位元
+    _ = d⁻¹ := complex_numbers_form_a_field_one_mul _                -- 3 行目: `complex_numbers_form_a_field` の積の単位元
 
 /-- **人手証明 Step 1**: `c ∈ ℂ^×`（`c = d^{-1}` は `multiplicative_group_of_cc` の逆元）。 -/
 theorem checkC_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
@@ -782,58 +783,58 @@ theorem det_checkPmat_eq_mul_inv (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ :
         rw [complex_div_eq_mul_inv (-ρ) d hd0, complex_div_eq_mul_inv ρ d hd0,
           complex_div_eq_mul_inv 1 u hu0] -- 2 行目: `def_complex_quotient` を 4 か所へ
     _ = ((-ρ) * d⁻¹) * u⁻¹ - (ρ * d⁻¹) * u⁻¹ := by
-        simp only [one_mul]             -- 3 行目: 積の単位元を 2 か所へ
+        simp only [complex_numbers_form_a_field_one_mul]             -- 3 行目: 積の単位元を 2 か所へ
     _ = (-ρ) * (d⁻¹ * u⁻¹) - ρ * (d⁻¹ * u⁻¹) := by
-        rw [mul_assoc (-ρ), mul_assoc ρ]
-                                        -- 4 行目: 積の結合律を 2 か所へ
+        rw [complex_numbers_form_a_field_mul_assoc (-ρ), complex_numbers_form_a_field_mul_assoc ρ]
+                                        -- 4 行目: `complex_numbers_form_a_field` の積の結合律を 2 か所へ
     _ = (-ρ) * (d⁻¹ * u⁻¹) + -(ρ * (d⁻¹ * u⁻¹)) := sub_eq_add_neg _ _
                                         -- 5 行目: `def_complex_difference`
     _ = (-ρ) * (d⁻¹ * u⁻¹) + (-1) * (ρ * (d⁻¹ * u⁻¹)) := by
         rw [neg_one_mul]                -- 6 行目: `multiply_by_minus_one`
     _ = (-ρ) * (d⁻¹ * u⁻¹) + ((-1) * ρ) * (d⁻¹ * u⁻¹) := by
-        rw [mul_assoc (-1 : ℂ) ρ]       -- 7 行目: 積の結合律を右辺から左辺へ
+        rw [complex_numbers_form_a_field_mul_assoc (-1 : ℂ) ρ]       -- 7 行目: 積の結合律を右辺から左辺へ
     _ = (-ρ) * (d⁻¹ * u⁻¹) + (-ρ) * (d⁻¹ * u⁻¹) := by
         rw [neg_one_mul]                -- 8 行目: `multiply_by_minus_one` を右辺から左辺へ
     _ = 1 * ((-ρ) * (d⁻¹ * u⁻¹)) + 1 * ((-ρ) * (d⁻¹ * u⁻¹)) := by
-        rw [one_mul]                    -- 9 行目: 積の単位元を右辺から左辺へ 2 か所へ
-    _ = (1 + 1) * ((-ρ) * (d⁻¹ * u⁻¹)) := (add_mul _ _ _).symm
-                                        -- 10 行目: 右からの分配律を右辺から左辺へ
+        rw [complex_numbers_form_a_field_one_mul]                    -- 9 行目: 積の単位元を右辺から左辺へ 2 か所へ
+    _ = (1 + 1) * ((-ρ) * (d⁻¹ * u⁻¹)) := (complex_numbers_form_a_field_add_mul _ _ _).symm
+                                        -- 10 行目: `complex_numbers_form_a_field` の右からの分配律を右辺から左辺へ
     _ = 2 * ((-ρ) * (d⁻¹ * u⁻¹)) := by
         rw [one_add_one_eq_two_complex] -- 11 行目: 前置き (c)
-    _ = (2 * (-ρ)) * (d⁻¹ * u⁻¹) := (mul_assoc _ _ _).symm
-                                        -- 12 行目: 積の結合律を右辺から左辺へ
+    _ = (2 * (-ρ)) * (d⁻¹ * u⁻¹) := (complex_numbers_form_a_field_mul_assoc _ _ _).symm
+                                        -- 12 行目: `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
     _ = ((-ρ) * 2) * (d⁻¹ * u⁻¹) := by
-        rw [mul_comm (2 : ℂ) (-ρ)]      -- 13 行目: 積の可換律
-    _ = (-ρ) * (2 * (d⁻¹ * u⁻¹)) := mul_assoc _ _ _
-                                        -- 14 行目: 積の結合律
+        rw [complex_numbers_form_a_field_mul_comm (2 : ℂ) (-ρ)]      -- 13 行目: 積の可換律
+    _ = (-ρ) * (2 * (d⁻¹ * u⁻¹)) := complex_numbers_form_a_field_mul_assoc _ _ _
+                                        -- 14 行目: `complex_numbers_form_a_field` の積の結合律
     _ = (-ρ) * (1 * (2 * (d⁻¹ * u⁻¹))) := by
-        rw [one_mul]                    -- 15 行目: 積の単位元を右辺から左辺へ
+        rw [complex_numbers_form_a_field_one_mul]                    -- 15 行目: 積の単位元を右辺から左辺へ
     _ = (-ρ) * ((q⁻¹ * q) * (2 * (d⁻¹ * u⁻¹))) := by
         rw [complex_inv_mul_cancel q hq0]        -- 16 行目: `multiplicative_group_of_cc` の逆元（`q ∈ ℂ^×`）を右辺から左辺へ
     _ = (-ρ) * (q⁻¹ * (q * (2 * (d⁻¹ * u⁻¹)))) := by
-        rw [mul_assoc q⁻¹ q]            -- 17 行目: 積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc q⁻¹ q]            -- 17 行目: 積の結合律
     _ = (-ρ) * (q⁻¹ * ((q * 2) * (d⁻¹ * u⁻¹))) := by
-        rw [mul_assoc q (2 : ℂ)]        -- 18 行目: 積の結合律を右辺から左辺へ
+        rw [complex_numbers_form_a_field_mul_assoc q (2 : ℂ)]        -- 18 行目: 積の結合律を右辺から左辺へ
     _ = (-ρ) * (q⁻¹ * ((2 * q) * (d⁻¹ * u⁻¹))) := by
-        rw [mul_comm q (2 : ℂ)]         -- 19 行目: 積の可換律
+        rw [complex_numbers_form_a_field_mul_comm q (2 : ℂ)]         -- 19 行目: 積の可換律
     _ = (-ρ) * (q⁻¹ * ((d * u) * (d⁻¹ * u⁻¹))) := by
         rw [hdu]                        -- 20 行目: 前置き (d) を右辺から左辺へ
     _ = (-ρ) * (q⁻¹ * (d * (u * (d⁻¹ * u⁻¹)))) := by
-        rw [mul_assoc d u]              -- 21 行目: 積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc d u]              -- 21 行目: 積の結合律
     _ = (-ρ) * (q⁻¹ * (d * ((u * d⁻¹) * u⁻¹))) := by
-        rw [mul_assoc u d⁻¹]            -- 22 行目: 積の結合律を右辺から左辺へ
+        rw [complex_numbers_form_a_field_mul_assoc u d⁻¹]            -- 22 行目: 積の結合律を右辺から左辺へ
     _ = (-ρ) * (q⁻¹ * (d * ((d⁻¹ * u) * u⁻¹))) := by
-        rw [mul_comm u d⁻¹]             -- 23 行目: 積の可換律
+        rw [complex_numbers_form_a_field_mul_comm u d⁻¹]             -- 23 行目: 積の可換律
     _ = (-ρ) * (q⁻¹ * (d * (d⁻¹ * (u * u⁻¹)))) := by
-        rw [mul_assoc d⁻¹ u]            -- 24 行目: 積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc d⁻¹ u]            -- 24 行目: 積の結合律
     _ = (-ρ) * (q⁻¹ * (d * (d⁻¹ * 1))) := by
         rw [complex_mul_inv_cancel u hu0]        -- 25 行目: `multiplicative_group_of_cc` の逆元（`u ∈ ℂ^×`）
     _ = (-ρ) * (q⁻¹ * (d * d⁻¹)) := by
-        rw [mul_one]                    -- 26 行目: 積の単位元
+        rw [complex_numbers_form_a_field_mul_one]                    -- 26 行目: 積の単位元
     _ = (-ρ) * (q⁻¹ * 1) := by
         rw [complex_mul_inv_cancel d hd0]        -- 27 行目: `multiplicative_group_of_cc` の逆元（`d ∈ ℂ^×`）
     _ = (-ρ) * q⁻¹ := by
-        rw [mul_one]                    -- 28 行目: 積の単位元
+        rw [complex_numbers_form_a_field_mul_one]                    -- 28 行目: 積の単位元
 
 /-- **人手証明 Step 3**: `det P̌_μ = (-ρ)/q = -|γ_2(θ~_μ)|/(2M γ_2(-θ~_μ))`（29 行。28 行目までは `det_checkPmat_eq_mul_inv`）。 -/
 theorem det_checkPmat (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :

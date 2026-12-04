@@ -42,6 +42,7 @@
   本章に固有なのは `g^2` の鎖（`γ_1^2 = 1 + |γ_2|^2 > 1`、`gamma_2_theta_tilde_nonzero` による）と、
   背理の鎖（`0 < g ∧ g ≤ 1 ⟹ g^2 ≤ 1`）と結論の段（`g^2 > 1` と背理の鎖から `g > 1`）である。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealTwo
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenATildeDiag
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfComplexNumberIsProduct
@@ -137,12 +138,12 @@ theorem det_AMat_eq_gamma1_sq_add (K : IsingConst) (θ : ℝ) :
         rw [complex_neg_eq_ofReal_neg_one_mul, complex_neg_eq_ofReal_neg_one_mul]
                           -- 5 行目: `multiply_by_minus_one` を 2 箇所へ
     _ = gamma1 K θ * gamma1 K θ + (((-1 : ℝ) : ℂ) * ((-1 : ℝ) : ℂ)) * (gamma2 K θ * gamma2 K (-θ)) := by
-        rw [mul_left_comm (gamma2 K θ) ((-1 : ℝ) : ℂ), ← mul_assoc]
+        rw [← complex_numbers_form_a_field_mul_assoc (gamma2 K θ) ((-1 : ℝ) : ℂ), complex_numbers_form_a_field_mul_comm (gamma2 K θ) ((-1 : ℝ) : ℂ), complex_numbers_form_a_field_mul_assoc ((-1 : ℝ) : ℂ) (gamma2 K θ), ← complex_numbers_form_a_field_mul_assoc]
                           -- 6 行目: `complex_numbers_form_a_field` の積の結合律・可換律
     _ = gamma1 K θ * gamma1 K θ + 1 * (gamma2 K θ * gamma2 K (-θ)) := by
         rw [complex_minus_one_mul_minus_one]
                           -- 7 行目: `minus_one_times_minus_one_is_one_in_cc`
-    _ = gamma1 K θ * gamma1 K θ + gamma2 K θ * gamma2 K (-θ) := by rw [one_mul]
+    _ = gamma1 K θ * gamma1 K θ + gamma2 K θ * gamma2 K (-θ) := by rw [complex_numbers_form_a_field_one_mul]
                           -- 8 行目: `complex_numbers_form_a_field` の積の単位元
     _ = gamma1 K θ ^ 2 + gamma2 K θ * gamma2 K (-θ) := by rw [square_of_complex_number_is_product]
                           -- 9 行目: `square_of_complex_number_is_product` の `z^2 = zz` を右辺から左辺へ
@@ -158,7 +159,7 @@ theorem exp_I_mul_exp_neg_I_mul (θ : ℝ) :
                           -- 1 行目: `e_±` の定義
     _ = Complex.exp (Complex.I * (θ : ℂ) + -(Complex.I * (θ : ℂ))) := (Complex.exp_add _ _).symm
                           -- 2 行目: `scalar_exp_product` を `K = ℂ` で
-    _ = Complex.exp 0 := by rw [add_neg_cancel]
+    _ = Complex.exp 0 := by rw [complex_numbers_form_a_field_add_neg]
                           -- 3 行目: `complex_numbers_form_a_field` の加法の逆元
     _ = 1 := Complex.exp_zero
                           -- 4 行目: `scalar_exp_zero` を `K = ℂ` で
@@ -169,7 +170,7 @@ theorem complex_neg_neg_chain (z : ℂ) : -(-z) = z :=
       = (-1 : ℂ) * ((-1 : ℂ) * z) := by
         rw [neg_one_mul z, neg_one_mul (-z)]
                           -- 1 行目: `multiply_by_minus_one` を 2 箇所へ（mathlib の `neg_one_mul` を右辺から左辺へ当てる）
-    _ = ((-1 : ℂ) * (-1 : ℂ)) * z := (mul_assoc _ _ _).symm
+    _ = ((-1 : ℂ) * (-1 : ℂ)) * z := (complex_numbers_form_a_field_mul_assoc _ _ _).symm
                           -- 2 行目: `complex_numbers_form_a_field` の積の結合律
     _ = (((-1) * (-1) : ℝ) : ℂ) * z := by
         rw [← real_inclusion_mul, Complex.ofReal_neg, Complex.ofReal_one]
@@ -177,7 +178,7 @@ theorem complex_neg_neg_chain (z : ℂ) : -(-z) = z :=
     _ = 1 * z := by
         rw [show ((-1) * (-1) : ℝ) = 1 by norm_num, Complex.ofReal_one]
                           -- 4 行目: ℝ の四則 `(-1)(-1) = 1`（`1_ℂ` は略記 `1_ℂ = (1)_ℂ`）
-    _ = z := one_mul z
+    _ = z := complex_numbers_form_a_field_one_mul z
                           -- 5 行目: `complex_numbers_form_a_field` の積の単位元
 
 /-- **人手証明 `det_A_theta_tilde` の第一の準備の `ii = -1_ℂ`**（人手の 4 行）。 -/
@@ -201,35 +202,35 @@ theorem complex_sub_I_mul_mul_add_I_mul (x y : ℂ) :
     _ = (x + (-1) * (Complex.I * y)) * (x + Complex.I * y) := by rw [neg_one_mul]
                           -- 2 行目: `multiply_by_minus_one`
     _ = x * (x + Complex.I * y) + ((-1) * (Complex.I * y)) * (x + Complex.I * y) := by
-        rw [add_mul]
+        rw [complex_numbers_form_a_field_add_mul]
                           -- 3 行目: `complex_numbers_form_a_field` の分配律（外側の積へ）
     _ = (x * x + x * (Complex.I * y)) + (((-1) * (Complex.I * y)) * x
           + ((-1) * (Complex.I * y)) * (Complex.I * y)) := by
-        rw [mul_add, mul_add]
+        rw [complex_numbers_form_a_field_mul_add, complex_numbers_form_a_field_mul_add]
                           -- 4 行目: `complex_numbers_form_a_field` の分配律を 2 箇所へ（内側の積へ）
     _ = x * x + x * (Complex.I * y) + ((-1) * (Complex.I * y)) * x
           + ((-1) * (Complex.I * y)) * (Complex.I * y) := by
-        rw [← add_assoc]
+        rw [← complex_numbers_form_a_field_add_assoc]
                           -- 5 行目: `complex_numbers_form_a_field` の和の結合律を右辺から左辺へ
     _ = x * x + (Complex.I * y) * x + (-1) * ((Complex.I * y) * x)
           + (-1) * ((Complex.I * y) * (Complex.I * y)) := by
-        rw [mul_comm x (Complex.I * y), mul_assoc (-1) (Complex.I * y) x,
-          mul_assoc (-1) (Complex.I * y) (Complex.I * y)]
+        rw [complex_numbers_form_a_field_mul_comm x (Complex.I * y), complex_numbers_form_a_field_mul_assoc (-1) (Complex.I * y) x,
+          complex_numbers_form_a_field_mul_assoc (-1) (Complex.I * y) (Complex.I * y)]
                           -- 6 行目: `complex_numbers_form_a_field` の積の結合律・可換律
     _ = x * x + ((Complex.I * y) * x + (-1) * ((Complex.I * y) * x))
           + (-1) * ((Complex.I * y) * (Complex.I * y)) := by
-        rw [add_assoc (x * x) ((Complex.I * y) * x)]
+        rw [complex_numbers_form_a_field_add_assoc (x * x) ((Complex.I * y) * x)]
                           -- 7 行目: `complex_numbers_form_a_field` の和の結合律
     _ = x * x + ((Complex.I * y) * x + (-((Complex.I * y) * x)))
           + (-1) * ((Complex.I * y) * (Complex.I * y)) := by
         rw [neg_one_mul ((Complex.I * y) * x)]
                           -- 8 行目: `multiply_by_minus_one` を右辺から左辺へ
-    _ = x * x + 0 + (-1) * ((Complex.I * y) * (Complex.I * y)) := by rw [add_neg_cancel]
+    _ = x * x + 0 + (-1) * ((Complex.I * y) * (Complex.I * y)) := by rw [complex_numbers_form_a_field_add_neg]
                           -- 9 行目: `complex_numbers_form_a_field` の加法の逆元
-    _ = x * x + (-1) * ((Complex.I * y) * (Complex.I * y)) := by rw [add_zero]
+    _ = x * x + (-1) * ((Complex.I * y) * (Complex.I * y)) := by rw [complex_numbers_form_a_field_add_zero]
                           -- 10 行目: `complex_numbers_form_a_field` の零元
     _ = x * x + (-1) * ((Complex.I * Complex.I) * (y * y)) := by
-        rw [mul_mul_mul_comm Complex.I y Complex.I y]
+        rw [complex_numbers_form_a_field_mul_assoc Complex.I y (Complex.I * y), ← complex_numbers_form_a_field_mul_assoc y Complex.I y, complex_numbers_form_a_field_mul_comm y Complex.I, complex_numbers_form_a_field_mul_assoc Complex.I y y, ← complex_numbers_form_a_field_mul_assoc Complex.I Complex.I (y * y)]
                           -- 11 行目: `complex_numbers_form_a_field` の積の結合律・可換律
     _ = x * x + (-1) * ((-1) * (y * y)) := by rw [complex_I_mul_I_chain]
                           -- 12 行目: 上の `ii = -1_ℂ`（`complex_I_mul_I_chain`）
@@ -251,22 +252,23 @@ theorem complex_sub_sq_chain (x y : ℂ) :
     _ = (x + (-1) * y) * (x + (-1) * y) := by rw [neg_one_mul]
                           -- 3 行目: `multiply_by_minus_one` を 2 箇所へ
     _ = x * (x + (-1) * y) + ((-1) * y) * (x + (-1) * y) := by
-        rw [add_mul]
+        rw [complex_numbers_form_a_field_add_mul]
                           -- 4 行目: `complex_numbers_form_a_field` の分配律（外側の積へ）
     _ = (x * x + x * ((-1) * y)) + (((-1) * y) * x + ((-1) * y) * ((-1) * y)) := by
-        rw [mul_add, mul_add]
+        rw [complex_numbers_form_a_field_mul_add, complex_numbers_form_a_field_mul_add]
                           -- 5 行目: `complex_numbers_form_a_field` の分配律を 2 箇所へ（内側の積へ）
     _ = x * x + x * ((-1) * y) + ((-1) * y) * x + ((-1) * y) * ((-1) * y) := by
-        rw [← add_assoc]
+        rw [← complex_numbers_form_a_field_add_assoc]
                           -- 6 行目: `complex_numbers_form_a_field` の和の結合律を右辺から左辺へ
     _ = x * x + (-1) * (x * y) + (-1) * (x * y) + ((-1) * (-1)) * (y * y) := by
-        rw [mul_comm ((-1) * y) x, mul_left_comm x (-1) y, mul_mul_mul_comm (-1) y (-1) y]
+        rw [complex_numbers_form_a_field_mul_comm ((-1) * y) x, ← complex_numbers_form_a_field_mul_assoc x (-1) y, complex_numbers_form_a_field_mul_comm x (-1), complex_numbers_form_a_field_mul_assoc (-1) x y,
+          complex_numbers_form_a_field_mul_assoc (-1) y ((-1) * y), ← complex_numbers_form_a_field_mul_assoc y (-1) y, complex_numbers_form_a_field_mul_comm y (-1), complex_numbers_form_a_field_mul_assoc (-1) y y, ← complex_numbers_form_a_field_mul_assoc (-1) (-1) (y * y)]
                           -- 7 行目: `complex_numbers_form_a_field` の積の結合律・可換律
     _ = x * x + ((-1) * (x * y) + (-1) * (x * y)) + ((-1) * (-1)) * (y * y) := by
-        rw [add_assoc (x * x) ((-1) * (x * y))]
+        rw [complex_numbers_form_a_field_add_assoc (x * x) ((-1) * (x * y))]
                           -- 8 行目: `complex_numbers_form_a_field` の和の結合律
     _ = x * x + ((-1) + (-1)) * (x * y) + ((-1) * (-1)) * (y * y) := by
-        rw [← add_mul (-1 : ℂ) (-1) (x * y)]
+        rw [← complex_numbers_form_a_field_add_mul (-1 : ℂ) (-1) (x * y)]
                           -- 9 行目: `complex_numbers_form_a_field` の分配律を右辺から左辺へ
     _ = x * x + (((-1) + (-1) : ℝ) : ℂ) * (x * y) + ((-1) * (-1)) * (y * y) := by
         rw [← real_inclusion_add, Complex.ofReal_neg, Complex.ofReal_one]
@@ -281,9 +283,9 @@ theorem complex_sub_sq_chain (x y : ℂ) :
     _ = x * x + ((-1) * 2) * (x * y) + 1 * (y * y) := by
         rw [← real_inclusion_mul (-1) 2, Complex.ofReal_neg, Complex.ofReal_one, ← complex_two_eq_ofReal_two]
                           -- 13 行目: `real_inclusion_preserves_product` を右辺から左辺へ（`2_ℂ` は略記 `(2)_ℂ`）
-    _ = x * x + (-1) * (2 * (x * y)) + 1 * (y * y) := by rw [mul_assoc (-1 : ℂ) 2 (x * y)]
+    _ = x * x + (-1) * (2 * (x * y)) + 1 * (y * y) := by rw [complex_numbers_form_a_field_mul_assoc (-1 : ℂ) 2 (x * y)]
                           -- 14 行目: `complex_numbers_form_a_field` の積の結合律
-    _ = x * x + (-1) * (2 * (x * y)) + y * y := by rw [one_mul (y * y)]
+    _ = x * x + (-1) * (2 * (x * y)) + y * y := by rw [complex_numbers_form_a_field_one_mul (y * y)]
                           -- 15 行目: `complex_numbers_form_a_field` の積の単位元
     _ = x * x + (-(2 * (x * y))) + y * y := by rw [neg_one_mul (2 * (x * y))]
                           -- 16 行目: `multiply_by_minus_one` を右辺から左辺へ
@@ -320,32 +322,32 @@ theorem complex_cos_add_I_mul_sin_chain (θ : ℝ) :
         rw [complex_div_eq_mul_inv _ _ h2, complex_div_eq_mul_inv _ _ det_prep_two_mul_I_ne_zero]
                           -- 2 行目: `def_complex_quotient`（`z/w := zw^{-1}`）を 2 箇所へ（具体版 `complex_div_eq_mul_inv`。前置きの `2_ℂ ≠ 0_ℂ`・`2_ℂ i ≠ 0_ℂ` を渡す）
     _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * (Complex.I * (2 * Complex.I)⁻¹) := by
-        rw [mul_left_comm Complex.I (ep - em)]
+        rw [← complex_numbers_form_a_field_mul_assoc Complex.I (ep - em), complex_numbers_form_a_field_mul_comm Complex.I (ep - em), complex_numbers_form_a_field_mul_assoc (ep - em) Complex.I]
                           -- 3 行目: `complex_numbers_form_a_field` の積の結合律・可換律
     _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * (Complex.I * ((2 : ℂ)⁻¹ * Complex.I⁻¹)) := by
         rw [mul_inv (2 : ℂ) Complex.I]
                           -- 4 行目: `complex_numbers_form_a_field` の乗法の逆元の一意性より `(2i)^{-1} = 2^{-1}i^{-1}`
     _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * ((2 : ℂ)⁻¹ * (Complex.I * Complex.I⁻¹)) := by
-        rw [mul_left_comm Complex.I (2 : ℂ)⁻¹]
+        rw [← complex_numbers_form_a_field_mul_assoc Complex.I (2 : ℂ)⁻¹, complex_numbers_form_a_field_mul_comm Complex.I (2 : ℂ)⁻¹, complex_numbers_form_a_field_mul_assoc (2 : ℂ)⁻¹ Complex.I]
                           -- 5 行目: `complex_numbers_form_a_field` の積の結合律・可換律
     _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * ((2 : ℂ)⁻¹ * 1) := by
         rw [mul_inv_cancel₀ Complex.I_ne_zero]
                           -- 6 行目: `complex_numbers_form_a_field` の逆元の存在
-    _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * (2 : ℂ)⁻¹ := by rw [mul_one]
+    _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * (2 : ℂ)⁻¹ := by rw [complex_numbers_form_a_field_mul_one]
                           -- 7 行目: `complex_numbers_form_a_field` の積の単位元
-    _ = ((ep + em) + (ep - em)) * (2 : ℂ)⁻¹ := (add_mul _ _ _).symm
+    _ = ((ep + em) + (ep - em)) * (2 : ℂ)⁻¹ := (complex_numbers_form_a_field_add_mul _ _ _).symm
                           -- 8 行目: `complex_numbers_form_a_field` の分配律を右辺から左辺へ
     _ = ((ep + em) + (ep + (-em))) * (2 : ℂ)⁻¹ := by rw [sub_eq_add_neg ep em]
                           -- 9 行目: `def_complex_difference`
-    _ = (ep + ep + (em + (-em))) * (2 : ℂ)⁻¹ := by rw [add_add_add_comm ep em ep (-em)]
+    _ = (ep + ep + (em + (-em))) * (2 : ℂ)⁻¹ := by rw [complex_numbers_form_a_field_add_assoc ep em (ep + (-em)), ← complex_numbers_form_a_field_add_assoc em ep (-em), complex_numbers_form_a_field_add_comm em ep, complex_numbers_form_a_field_add_assoc ep em (-em), ← complex_numbers_form_a_field_add_assoc ep ep (em + (-em))]
                           -- 10 行目: `complex_numbers_form_a_field` の和の結合律・可換律
-    _ = (ep + ep + 0) * (2 : ℂ)⁻¹ := by rw [add_neg_cancel em]
+    _ = (ep + ep + 0) * (2 : ℂ)⁻¹ := by rw [complex_numbers_form_a_field_add_neg em]
                           -- 11 行目: `complex_numbers_form_a_field` の加法の逆元
-    _ = (ep + ep) * (2 : ℂ)⁻¹ := by rw [add_zero]
+    _ = (ep + ep) * (2 : ℂ)⁻¹ := by rw [complex_numbers_form_a_field_add_zero]
                           -- 12 行目: `complex_numbers_form_a_field` の零元
-    _ = (1 * ep + 1 * ep) * (2 : ℂ)⁻¹ := by rw [one_mul ep]
+    _ = (1 * ep + 1 * ep) * (2 : ℂ)⁻¹ := by rw [complex_numbers_form_a_field_one_mul ep]
                           -- 13 行目: `complex_numbers_form_a_field` の積の単位元（右辺から左辺へ）
-    _ = ((1 + 1) * ep) * (2 : ℂ)⁻¹ := by rw [← add_mul (1 : ℂ) 1 ep]
+    _ = ((1 + 1) * ep) * (2 : ℂ)⁻¹ := by rw [← complex_numbers_form_a_field_add_mul (1 : ℂ) 1 ep]
                           -- 14 行目: `complex_numbers_form_a_field` の分配律を右辺から左辺へ
     _ = ((((1 + 1 : ℝ)) : ℂ) * ep) * (2 : ℂ)⁻¹ := by
         rw [← real_inclusion_add, Complex.ofReal_one]
@@ -353,11 +355,11 @@ theorem complex_cos_add_I_mul_sin_chain (θ : ℝ) :
     _ = ((2 : ℂ) * ep) * (2 : ℂ)⁻¹ := by
         rw [← real_two_eq_one_add_one, ← complex_two_eq_ofReal_two]
                           -- 16 行目: `def_real_two` を右辺から左辺へ（`2_ℂ` は略記 `(2)_ℂ`）
-    _ = ep * ((2 : ℂ) * (2 : ℂ)⁻¹) := by rw [mul_comm (2 : ℂ) ep, mul_assoc]
+    _ = ep * ((2 : ℂ) * (2 : ℂ)⁻¹) := by rw [complex_numbers_form_a_field_mul_comm (2 : ℂ) ep, complex_numbers_form_a_field_mul_assoc]
                           -- 17 行目: `complex_numbers_form_a_field` の積の結合律・可換律
     _ = ep * 1 := by rw [mul_inv_cancel₀ h2]
                           -- 18 行目: `complex_numbers_form_a_field` の逆元の存在
-    _ = ep := mul_one ep
+    _ = ep := complex_numbers_form_a_field_mul_one ep
                           -- 19 行目: `complex_numbers_form_a_field` の積の単位元
 
 /-- **人手証明 `det_A_theta_tilde` の第一の準備の `u^2 + v^2 = 1_ℂ`**（人手の 5 行）。 -/
@@ -374,7 +376,7 @@ theorem cos_sq_add_sin_sq_complex_chain (θ : ℝ) :
     _ = Complex.exp (-(Complex.I * (θ : ℂ))) * Complex.exp (Complex.I * (θ : ℂ)) := by
         rw [complex_cos_add_I_mul_sin_chain θ]
                           -- 3 行目: 上の `u + iv = e_+`（`complex_cos_add_I_mul_sin_chain`）
-    _ = Complex.exp (Complex.I * (θ : ℂ)) * Complex.exp (-(Complex.I * (θ : ℂ))) := mul_comm _ _
+    _ = Complex.exp (Complex.I * (θ : ℂ)) * Complex.exp (-(Complex.I * (θ : ℂ))) := complex_numbers_form_a_field_mul_comm _ _
                           -- 4 行目: `complex_numbers_form_a_field` の積の可換律
     _ = 1 := exp_I_mul_exp_neg_I_mul θ
                           -- 5 行目: 上の `e_+e_- = 1_ℂ`（`exp_I_mul_exp_neg_I_mul`）
@@ -458,9 +460,9 @@ theorem gamma2_mul_gamma2_neg_sin_form (K : IsingConst) (θ : ℝ) (a₀ : ℂ)
         rw [gamma2_neg_a0_form K θ a₀ ha]
                           -- 2 行目: 上の `γ_2(-θ)` の表示（`gamma2_neg_a0_form`）
     _ = (Complex.I * Complex.I) * (ep * em) * (s * s) * ((a₀ - Complex.I * v) * (a₀ + Complex.I * v)) := by
-        rw [mul_mul_mul_comm (Complex.I * ep * s) (a₀ - Complex.I * v) (Complex.I * em * s),
-          mul_mul_mul_comm (Complex.I * ep) s (Complex.I * em) s,
-          mul_mul_mul_comm Complex.I ep Complex.I em]
+        rw [complex_numbers_form_a_field_mul_assoc (Complex.I * ep * s) (a₀ - Complex.I * v) ((Complex.I * em * s) * (a₀ + Complex.I * v)), ← complex_numbers_form_a_field_mul_assoc (a₀ - Complex.I * v) (Complex.I * em * s) (a₀ + Complex.I * v), complex_numbers_form_a_field_mul_comm (a₀ - Complex.I * v) (Complex.I * em * s), complex_numbers_form_a_field_mul_assoc (Complex.I * em * s) (a₀ - Complex.I * v) (a₀ + Complex.I * v), ← complex_numbers_form_a_field_mul_assoc (Complex.I * ep * s) (Complex.I * em * s) ((a₀ - Complex.I * v) * (a₀ + Complex.I * v)),
+          complex_numbers_form_a_field_mul_assoc (Complex.I * ep) s ((Complex.I * em) * s), ← complex_numbers_form_a_field_mul_assoc s (Complex.I * em) s, complex_numbers_form_a_field_mul_comm s (Complex.I * em), complex_numbers_form_a_field_mul_assoc (Complex.I * em) s s, ← complex_numbers_form_a_field_mul_assoc (Complex.I * ep) (Complex.I * em) (s * s),
+          complex_numbers_form_a_field_mul_assoc Complex.I ep (Complex.I * em), ← complex_numbers_form_a_field_mul_assoc ep Complex.I em, complex_numbers_form_a_field_mul_comm ep Complex.I, complex_numbers_form_a_field_mul_assoc Complex.I ep em, ← complex_numbers_form_a_field_mul_assoc Complex.I Complex.I (ep * em)]
                           -- 3 行目: `complex_numbers_form_a_field` の積の結合律・可換律
     _ = (-1) * (ep * em) * (s * s) * ((a₀ - Complex.I * v) * (a₀ + Complex.I * v)) := by
         rw [complex_I_mul_I_chain]
@@ -468,11 +470,11 @@ theorem gamma2_mul_gamma2_neg_sin_form (K : IsingConst) (θ : ℝ) (a₀ : ℂ)
     _ = (-1) * 1 * (s * s) * ((a₀ - Complex.I * v) * (a₀ + Complex.I * v)) := by
         rw [hep, hem, exp_I_mul_exp_neg_I_mul]
                           -- 5 行目: 上の `e_+e_- = 1_ℂ`（`exp_I_mul_exp_neg_I_mul`）
-    _ = (-1) * (s * s) * ((a₀ - Complex.I * v) * (a₀ + Complex.I * v)) := by rw [mul_one (-1 : ℂ)]
+    _ = (-1) * (s * s) * ((a₀ - Complex.I * v) * (a₀ + Complex.I * v)) := by rw [complex_numbers_form_a_field_mul_one (-1 : ℂ)]
                           -- 6 行目: `complex_numbers_form_a_field` の積の単位元
     _ = (-1) * (s * s) * (a₀ ^ 2 + v ^ 2) := by rw [complex_sub_I_mul_mul_add_I_mul]
                           -- 7 行目: 上の `(x - iy)(x + iy) = x^2 + y^2` を `x = a_0, y = v` で
-    _ = (-1) * ((s * s) * (a₀ ^ 2 + v ^ 2)) := mul_assoc _ _ _
+    _ = (-1) * ((s * s) * (a₀ ^ 2 + v ^ 2)) := complex_numbers_form_a_field_mul_assoc _ _ _
                           -- 8 行目: `complex_numbers_form_a_field` の積の結合律
     _ = (-1) * (s ^ 2 * (a₀ ^ 2 + v ^ 2)) := by rw [← square_of_complex_number_is_product s]
                           -- 9 行目: `square_of_complex_number_is_product` の `z^2 = zz` を右辺から左辺へ
@@ -522,7 +524,7 @@ theorem gamma1_sq_add_gamma2_mul_chain_first_half (K : IsingConst) (θ : ℝ)
         rw [sub_eq_add_neg (1 : ℂ) (u ^ 2)]
                           -- 5 行目: `def_complex_difference`
     _ = (c₁ * c₂' - s₁ * s₂' * u) ^ 2 - s₂' ^ 2 * (a₀ ^ 2 + 1 + -u ^ 2) := by
-        rw [← add_assoc (a₀ ^ 2) 1 (-u ^ 2)]
+        rw [← complex_numbers_form_a_field_add_assoc (a₀ ^ 2) 1 (-u ^ 2)]
                           -- 6 行目: `complex_numbers_form_a_field` の和の結合律
     _ = (c₁ * c₂' - s₁ * s₂' * u) ^ 2 - s₂' ^ 2 * (a₀ ^ 2 + 1 - u ^ 2) := by
         rw [← sub_eq_add_neg (a₀ ^ 2 + 1) (u ^ 2)]
@@ -566,13 +568,13 @@ theorem gamma1_sq_add_gamma2_mul_chain_first_half (K : IsingConst) (θ : ℝ)
           + ((-1) * (s₂' ^ 2 * (c₁ ^ 2 * u ^ 2)) + (-1) * (s₂' ^ 2 * ((-1) * (2 * c₁ * s₁ * c₂ * u)))
               + (-1) * (s₂' ^ 2 * (s₁ ^ 2 * c₂ ^ 2)) + (-1) * (s₂' ^ 2 * 1)
               + (-1) * (s₂' ^ 2 * ((-1) * u ^ 2))) := by
-        simp only [mul_add]
+        simp only [complex_numbers_form_a_field_mul_add]
                           -- 16 行目: `complex_numbers_form_a_field` の分配律
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           + (-1) * (s₂' ^ 2 * (c₁ ^ 2 * u ^ 2)) + (-1) * (s₂' ^ 2 * ((-1) * (2 * c₁ * s₁ * c₂ * u)))
           + (-1) * (s₂' ^ 2 * (s₁ ^ 2 * c₂ ^ 2)) + (-1) * (s₂' ^ 2 * 1)
           + (-1) * (s₂' ^ 2 * ((-1) * u ^ 2)) := by
-        simp only [← add_assoc]
+        simp only [← complex_numbers_form_a_field_add_assoc]
                           -- 17 行目: `complex_numbers_form_a_field` の和の結合律
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + ((-1) * (-1)) * (2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u)
@@ -584,7 +586,7 @@ theorem gamma1_sq_add_gamma2_mul_chain_first_half (K : IsingConst) (θ : ℝ)
           + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + ((-1) * (-1)) * (2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u)
           + (-1) * (s₁ ^ 2 * c₂ ^ 2 * s₂' ^ 2) + (-1) * s₂' ^ 2
           + ((-1) * (-1)) * (s₂' ^ 2 * u ^ 2) := by
-        rw [mul_one (s₂' ^ 2)]
+        rw [complex_numbers_form_a_field_mul_one (s₂' ^ 2)]
                           -- 19 行目: `complex_numbers_form_a_field` の積の単位元
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + (((-1) * (-1) : ℝ) : ℂ) * (2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u)
@@ -602,7 +604,7 @@ theorem gamma1_sq_add_gamma2_mul_chain_first_half (K : IsingConst) (θ : ℝ)
           + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + 2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u
           + (-1) * (s₁ ^ 2 * c₂ ^ 2 * s₂' ^ 2) + (-1) * s₂' ^ 2
           + s₂' ^ 2 * u ^ 2 := by
-        rw [one_mul (2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u), one_mul (s₂' ^ 2 * u ^ 2)]
+        rw [complex_numbers_form_a_field_one_mul (2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u), complex_numbers_form_a_field_one_mul (s₂' ^ 2 * u ^ 2)]
                           -- 22 行目: `complex_numbers_form_a_field` の積の単位元を 2 箇所へ
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           + -(c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + 2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u
@@ -637,7 +639,8 @@ theorem gamma1_sq_add_gamma2_mul_chain_first_half (K : IsingConst) (θ : ℝ)
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           - c₁ ^ 2 * s₂' ^ 2 * u ^ 2 + 2 * c₁ * c₂' * s₁ * s₂' * u
           - s₁ ^ 2 * c₂' ^ 2 - s₂' ^ 2 + s₂' ^ 2 * u ^ 2 := by
-        rw [mul_right_comm (2 * c₁) s₁ c₂']
+        rw [complex_numbers_form_a_field_mul_assoc (2 * c₁) s₁ c₂', complex_numbers_form_a_field_mul_comm s₁ c₂',
+          ← complex_numbers_form_a_field_mul_assoc (2 * c₁) c₂' s₁]
                           -- 29 行目: `complex_numbers_form_a_field` の積の結合律・可換律
 
 /-- **人手証明 `det_A_theta_tilde` の第 2 の等式の鎖の後半**（人手の 30〜57 行。行の数え方は前半と同じ）:
@@ -676,7 +679,7 @@ theorem gamma1_sq_add_gamma2_mul_chain_second_half (c₁ s₁ c₂' s₂' u : �
                           -- 34 行目: `negation_plus_self_is_zero_in_cc`（`x → 2_ℂ c₁c₂^*s₁s₂^*u`）
     _ = c₁ ^ 2 * c₂' ^ 2 + s₁ ^ 2 * s₂' ^ 2 * u ^ 2 + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2)
           + (-1) * (s₁ ^ 2 * c₂' ^ 2) + (-1) * s₂' ^ 2 + s₂' ^ 2 * u ^ 2 := by
-        rw [add_zero (c₁ ^ 2 * c₂' ^ 2)]
+        rw [complex_numbers_form_a_field_add_zero (c₁ ^ 2 * c₂' ^ 2)]
                           -- 35 行目: `complex_numbers_form_a_field` の零元
     _ = c₁ ^ 2 * c₂' ^ 2 + (-1) * (s₁ ^ 2 * c₂' ^ 2) + (-1) * s₂' ^ 2
           + s₁ ^ 2 * s₂' ^ 2 * u ^ 2 + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + s₂' ^ 2 * u ^ 2 := by
@@ -684,27 +687,27 @@ theorem gamma1_sq_add_gamma2_mul_chain_second_half (c₁ s₁ c₂' s₂' u : �
                           -- 36 行目: `complex_numbers_form_a_field` の和の結合律・可換律
     _ = c₁ ^ 2 * c₂' ^ 2 + (-1) * (s₁ ^ 2 * c₂' ^ 2) + (-1) * s₂' ^ 2
           + s₁ ^ 2 * s₂' ^ 2 * u ^ 2 + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + 1 * (s₂' ^ 2 * u ^ 2) := by
-        rw [one_mul (s₂' ^ 2 * u ^ 2)]
+        rw [complex_numbers_form_a_field_one_mul (s₂' ^ 2 * u ^ 2)]
                           -- 37 行目: `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
     _ = c₁ ^ 2 * c₂' ^ 2 + ((-1) * s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + s₁ ^ 2 * (s₂' ^ 2 * u ^ 2) + ((-1) * c₁ ^ 2) * (s₂' ^ 2 * u ^ 2) + 1 * (s₂' ^ 2 * u ^ 2) := by
-        simp only [mul_assoc]
+        simp only [complex_numbers_form_a_field_mul_assoc]
                           -- 38 行目: `complex_numbers_form_a_field` の積の結合律を 3 箇所へ（`c_1^2(s_2^*)^2u^2` の項には 2 回）
     _ = c₁ ^ 2 * c₂' ^ 2 + ((-1) * s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + (s₁ ^ 2 * (s₂' ^ 2 * u ^ 2) + ((-1) * c₁ ^ 2) * (s₂' ^ 2 * u ^ 2) + 1 * (s₂' ^ 2 * u ^ 2)) := by
-        simp only [add_assoc]
+        simp only [complex_numbers_form_a_field_add_assoc]
                           -- 39 行目: `complex_numbers_form_a_field` の和の結合律
     _ = (c₁ ^ 2 + (-1) * s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + (s₁ ^ 2 + (-1) * c₁ ^ 2 + 1) * (s₂' ^ 2 * u ^ 2) := by
-        simp only [add_mul]
+        simp only [complex_numbers_form_a_field_add_mul]
                           -- 40 行目: `complex_numbers_form_a_field` の分配律を右辺から左辺へ（`(c_2^*)^2` の 2 項に 1 回、`(s_2^*)^2u^2` の 3 項に 2 回）
     _ = (c₁ ^ 2 + (-1) * s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + ((-1) * c₁ ^ 2 + s₁ ^ 2 + 1) * (s₂' ^ 2 * u ^ 2) := by
-        rw [add_comm (s₁ ^ 2) ((-1) * c₁ ^ 2)]
+        rw [complex_numbers_form_a_field_add_comm (s₁ ^ 2) ((-1) * c₁ ^ 2)]
                           -- 41 行目: `complex_numbers_form_a_field` の和の可換律
     _ = (c₁ ^ 2 + (-1) * s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + ((-1) * c₁ ^ 2 + 1 * s₁ ^ 2 + 1) * (s₂' ^ 2 * u ^ 2) := by
-        rw [one_mul (s₁ ^ 2)]
+        rw [complex_numbers_form_a_field_one_mul (s₁ ^ 2)]
                           -- 42 行目: `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
     _ = (c₁ ^ 2 + (-1) * s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + ((-1) * c₁ ^ 2 + (((-1) * (-1) : ℝ) : ℂ) * s₁ ^ 2 + 1) * (s₂' ^ 2 * u ^ 2) := by
@@ -716,11 +719,11 @@ theorem gamma1_sq_add_gamma2_mul_chain_second_half (c₁ s₁ c₂' s₂' u : �
                           -- 44 行目: `real_inclusion_preserves_product` を右辺から左辺へ（`-1_ℂ` は略記 `(-1)_ℂ`）
     _ = (c₁ ^ 2 + (-1) * s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + ((-1) * c₁ ^ 2 + (-1) * ((-1) * s₁ ^ 2) + 1) * (s₂' ^ 2 * u ^ 2) := by
-        rw [mul_assoc (-1 : ℂ) (-1) (s₁ ^ 2)]
+        rw [complex_numbers_form_a_field_mul_assoc (-1 : ℂ) (-1) (s₁ ^ 2)]
                           -- 45 行目: `complex_numbers_form_a_field` の積の結合律
     _ = (c₁ ^ 2 + (-1) * s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + ((-1) * (c₁ ^ 2 + (-1) * s₁ ^ 2) + 1) * (s₂' ^ 2 * u ^ 2) := by
-        rw [mul_add (-1 : ℂ) (c₁ ^ 2) ((-1) * s₁ ^ 2)]
+        rw [complex_numbers_form_a_field_mul_add (-1 : ℂ) (c₁ ^ 2) ((-1) * s₁ ^ 2)]
                           -- 46 行目: `complex_numbers_form_a_field` の分配律を右辺から左辺へ
     _ = (c₁ ^ 2 + -s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + ((-1) * (c₁ ^ 2 + -s₁ ^ 2) + 1) * (s₂' ^ 2 * u ^ 2) := by
@@ -734,7 +737,7 @@ theorem gamma1_sq_add_gamma2_mul_chain_second_half (c₁ s₁ c₂' s₂' u : �
         rw [H1]
                           -- 49 行目: 上の `c_1^2 - s_1^2 = 1` を 2 箇所へ（`IsingParam.c1_sq_sub_s1_sq_inclusion`）
     _ = c₂' ^ 2 + (-1) * s₂' ^ 2 + ((-1) + 1) * (s₂' ^ 2 * u ^ 2) := by
-        rw [one_mul (c₂' ^ 2), mul_one (-1 : ℂ)]
+        rw [complex_numbers_form_a_field_one_mul (c₂' ^ 2), complex_numbers_form_a_field_mul_one (-1 : ℂ)]
                           -- 50 行目: `complex_numbers_form_a_field` の積の単位元を 2 箇所へ
     _ = c₂' ^ 2 + (-1) * s₂' ^ 2 + (((-1) + 1 : ℝ) : ℂ) * (s₂' ^ 2 * u ^ 2) := by
         rw [← real_inclusion_add (-1) 1, Complex.ofReal_neg, Complex.ofReal_one]
@@ -746,7 +749,7 @@ theorem gamma1_sq_add_gamma2_mul_chain_second_half (c₁ s₁ c₂' s₂' u : �
         rw [Complex.ofReal_zero, complex_zero_times_is_zero (s₂' ^ 2 * u ^ 2)]
                           -- 53 行目: `complex_zero_times_is_zero`（`0_ℂ` は略記 `(0)_ℂ`）
     _ = c₂' ^ 2 + (-1) * s₂' ^ 2 := by
-        rw [add_zero]
+        rw [complex_numbers_form_a_field_add_zero]
                           -- 54 行目: `complex_numbers_form_a_field` の零元
     _ = c₂' ^ 2 + -s₂' ^ 2 := by
         rw [neg_one_mul (s₂' ^ 2)]
@@ -814,30 +817,31 @@ theorem lambda_mul_lambda_thetaTilde (hdual : P.const.c2 * P.const.s2star = P.co
       _ = (g + (A : ℂ)) * (g + (-(A : ℂ))) := by rw [sub_eq_add_neg]
                           -- 6 行目: `def_complex_difference`
       _ = (g + (A : ℂ)) * g + (g + (A : ℂ)) * (-(A : ℂ)) := by
-          rw [mul_add]
+          rw [complex_numbers_form_a_field_mul_add]
                           -- 7 行目: `complex_numbers_form_a_field` の分配律（外側の積へ）
       _ = (g * g + (A : ℂ) * g) + (g * (-(A : ℂ)) + (A : ℂ) * (-(A : ℂ))) := by
-          rw [add_mul, add_mul]
+          rw [complex_numbers_form_a_field_add_mul, complex_numbers_form_a_field_add_mul]
                           -- 8 行目: `complex_numbers_form_a_field` の分配律を 2 箇所へ（内側の積へ）
-      _ = g * g + ((A : ℂ) * g + (g * (-(A : ℂ)) + (A : ℂ) * (-(A : ℂ)))) := add_assoc _ _ _
+      _ = g * g + ((A : ℂ) * g + (g * (-(A : ℂ)) + (A : ℂ) * (-(A : ℂ)))) := complex_numbers_form_a_field_add_assoc _ _ _
                           -- 9 行目: `complex_numbers_form_a_field` の和の結合律
       _ = g * g + (((A : ℂ) * g + g * (-(A : ℂ))) + (A : ℂ) * (-(A : ℂ))) := by
-          rw [← add_assoc ((A : ℂ) * g)]
+          rw [← complex_numbers_form_a_field_add_assoc ((A : ℂ) * g)]
                           -- 10 行目: `complex_numbers_form_a_field` の和の結合律を右辺から左辺へ
       _ = g * g + (((A : ℂ) * g + g * ((-1) * (A : ℂ))) + (A : ℂ) * ((-1) * (A : ℂ))) := by
           rw [neg_one_mul]
                           -- 11 行目: `multiply_by_minus_one` を 2 箇所へ
       _ = g * g + (((A : ℂ) * g + (-1) * ((A : ℂ) * g)) + (-1) * ((A : ℂ) * (A : ℂ))) := by
-          rw [mul_left_comm g (-1 : ℂ) (A : ℂ), mul_comm g (A : ℂ), mul_left_comm (A : ℂ) (-1 : ℂ) (A : ℂ)]
+          rw [← complex_numbers_form_a_field_mul_assoc g (-1 : ℂ) (A : ℂ), complex_numbers_form_a_field_mul_comm g (-1 : ℂ), complex_numbers_form_a_field_mul_assoc (-1 : ℂ) g (A : ℂ), complex_numbers_form_a_field_mul_comm g (A : ℂ),
+            ← complex_numbers_form_a_field_mul_assoc (A : ℂ) (-1 : ℂ) (A : ℂ), complex_numbers_form_a_field_mul_comm (A : ℂ) (-1 : ℂ), complex_numbers_form_a_field_mul_assoc (-1 : ℂ) (A : ℂ) (A : ℂ)]
                           -- 12 行目: `complex_numbers_form_a_field` の積の結合律・可換律
       _ = g * g + (((A : ℂ) * g + (-((A : ℂ) * g))) + (-((A : ℂ) * (A : ℂ)))) := by
           rw [neg_one_mul, neg_one_mul]
                           -- 13 行目: `multiply_by_minus_one` を 2 箇所へ右辺から左辺へ
-      _ = g * g + (0 + (-((A : ℂ) * (A : ℂ)))) := by rw [add_neg_cancel]
+      _ = g * g + (0 + (-((A : ℂ) * (A : ℂ)))) := by rw [complex_numbers_form_a_field_add_neg]
                           -- 14 行目: `complex_numbers_form_a_field` の加法の逆元
-      _ = (g * g + 0) + (-((A : ℂ) * (A : ℂ))) := (add_assoc _ _ _).symm
+      _ = (g * g + 0) + (-((A : ℂ) * (A : ℂ))) := (complex_numbers_form_a_field_add_assoc _ _ _).symm
                           -- 15 行目: `complex_numbers_form_a_field` の和の結合律を右辺から左辺へ
-      _ = g * g + (-((A : ℂ) * (A : ℂ))) := by rw [add_zero]
+      _ = g * g + (-((A : ℂ) * (A : ℂ))) := by rw [complex_numbers_form_a_field_add_zero]
                           -- 16 行目: `complex_numbers_form_a_field` の零元
       _ = g * g + (-((A * A : ℝ) : ℂ)) := by rw [real_inclusion_mul]
                           -- 17 行目: `real_inclusion_preserves_product`
@@ -886,7 +890,7 @@ theorem gamma1R_sq_thetaTilde (hdual : P.const.c2 * P.const.s2star = P.const.c2s
                           -- 第 3 行: `real_inclusion_preserves_product` を右辺から左辺へ
       _ = (g : ℂ) ^ 2 := (square_of_complex_number_is_product (g : ℂ)).symm
                           -- 第 4 行: `square_of_complex_number_is_product` の `z^2 = zz` を右辺から左辺へ
-      _ = (g : ℂ) ^ 2 + 0 := (add_zero _).symm
+      _ = (g : ℂ) ^ 2 + 0 := (complex_numbers_form_a_field_add_zero _).symm
                           -- 第 5 行: `complex_numbers_form_a_field` の零元を右辺から左辺へ
       _ = (g : ℂ) ^ 2 + ((0 : ℝ) : ℂ) := by rw [Complex.ofReal_zero]
                           -- 第 6 行: `inclusion_rr_to_cc` の略記 `0_ℂ = (0)_ℂ`
@@ -899,7 +903,7 @@ theorem gamma1R_sq_thetaTilde (hdual : P.const.c2 * P.const.s2star = P.const.c2s
           rw [gamma2_mul_gamma2_neg_eq_neg_absSq]
                           -- 第 9 行: `relation_of_gamma_2_theta_tilde` (2) を右辺から左辺へ
       _ = ((g : ℂ) ^ 2 + gamma2 P.const θ * gamma2 P.const (-θ)) + ((r ^ 2 : ℝ) : ℂ) :=
-          (add_assoc _ _ _).symm
+          (complex_numbers_form_a_field_add_assoc _ _ _).symm
                           -- 第 10 行: `complex_numbers_form_a_field` の和の結合律を右辺から左辺へ
       _ = 1 + ((r ^ 2 : ℝ) : ℂ) := by rw [hsecond]
                           -- 第 11 行: 上の第 2 の等式の鎖（`gamma1_sq_add_gamma2_mul_thetaTilde`）

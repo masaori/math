@@ -33,6 +33,7 @@
   必要十分版は `NecSuf.sq_pos_of_pos_chain`・`NecSuf.neg_neg_of_pos_chain`（`NecSuf/NegConjPair.lean`）、
   具体版をその系として導くのは `ClaimRelationGamma2TildeFromNecSuf.lean`。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGamma2TildeNonzero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
@@ -60,8 +61,9 @@ theorem gamma2_neg_thetaTilde_eq (M : ℕ) (μ : ℤ) :
   gamma2_neg_eq_neg_conj K (thetaTilde M μ)
 
 /-- **人手証明 (2) の等式**: `γ_2(θ)γ_2(-θ) = (-|γ_2(θ)|^2)_ℂ`（右辺は実数 `-|γ_2(θ)|^2` の像。人手の (2) と同じ形）。
-人手の (2) の 9 行の鎖に 1 段ずつ対応する。`complex_numbers_form_a_field`（積の結合律・可換律）と
-`complex_conjugate_times_self` は本文に具体版の宣言が無く、mathlib の `mul_assoc`・`mul_comm` と
+人手の (2) の 9 行の鎖に 1 段ずつ対応する。`complex_numbers_form_a_field`（積の結合律・可換律）は、主張から取り出した
+`complex_numbers_form_a_field_mul_assoc`・`complex_numbers_form_a_field_mul_comm` を当てる。
+`complex_conjugate_times_self` は本文に具体版の宣言が無く、
 `Complex.normSq_eq_conj_mul_self`（`absGamma2_sq` で `normSq` を `|γ_2(θ)|^2` に戻す）で受け取る。
 必要十分版 `NecSuf.mul_of_eq_neg_conj` の特殊化としての導出は `ClaimRelationGamma2TildeFromNecSuf.lean` に置く。 -/
 theorem gamma2_mul_gamma2_neg_eq_neg_absSq :
@@ -72,13 +74,13 @@ theorem gamma2_mul_gamma2_neg_eq_neg_absSq :
     _ = gamma2 K θ * (((-1 : ℝ) : ℂ) * star (gamma2 K θ)) := by
         rw [complex_neg_eq_ofReal_neg_one_mul (star (gamma2 K θ))]           -- `multiply_by_minus_one`
     _ = (gamma2 K θ * ((-1 : ℝ) : ℂ)) * star (gamma2 K θ) :=
-        (mul_assoc _ _ _).symm                                               -- `complex_numbers_form_a_field` の積の結合律
+        (complex_numbers_form_a_field_mul_assoc _ _ _).symm                                               -- `complex_numbers_form_a_field` の積の結合律
     _ = (((-1 : ℝ) : ℂ) * gamma2 K θ) * star (gamma2 K θ) := by
-        rw [mul_comm (gamma2 K θ) ((-1 : ℝ) : ℂ)]                            -- `complex_numbers_form_a_field` の積の可換律
+        rw [complex_numbers_form_a_field_mul_comm (gamma2 K θ) ((-1 : ℝ) : ℂ)]                            -- `complex_numbers_form_a_field` の積の可換律
     _ = ((-1 : ℝ) : ℂ) * (gamma2 K θ * star (gamma2 K θ)) :=
-        mul_assoc _ _ _                                                      -- `complex_numbers_form_a_field` の積の結合律
+        complex_numbers_form_a_field_mul_assoc _ _ _                                                      -- `complex_numbers_form_a_field` の積の結合律
     _ = ((-1 : ℝ) : ℂ) * (star (gamma2 K θ) * gamma2 K θ) := by
-        rw [mul_comm (gamma2 K θ) (star (gamma2 K θ))]                       -- `complex_numbers_form_a_field` の積の可換律
+        rw [complex_numbers_form_a_field_mul_comm (gamma2 K θ) (star (gamma2 K θ))]                       -- `complex_numbers_form_a_field` の積の可換律
     _ = ((-1 : ℝ) : ℂ) * ((absGamma2 K θ ^ 2 : ℝ) : ℂ) := by
         rw [absGamma2_sq K θ, Complex.normSq_eq_conj_mul_self]; rfl
           -- `complex_conjugate_times_self`。具体版の宣言が無いので、`absGamma2` の置き方から来る `absGamma2_sq`

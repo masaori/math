@@ -1,3 +1,5 @@
+2026-12-04: 複素行列版イジングの Lean の一対一の行「ℂ が体をなすこと」の七単位目。本文「対角化と指数関数の形」の章の 4 ブロック（`det_A_theta_tilde`・`relation_of_gamma_2_theta_tilde`・`eigenvector_of_A_theta_tilde`・`diagonalization_check_P_D`）の具体版で、本文が ℂ の体の性質を引く段を取り出し補題に替えた。`det_checkPmat_ne_zero` を `diagonalization_check_P_D` の欄 lean に足した。一対一の台帳 1,294→1,236。同じ章の残り 5 ブロックは別経路か分離の行で直す。行「指数関数」の (1) は極限・階乗・和の範囲の記号の許可が先に要る。
+
 2026-12-03: 複素行列版イジングの Lean の一対一の行「ℂ が体をなすこと」の六単位目。本文「対角化と指数関数の形」の章の 5 ブロック（`Z_Y_generate_algebra`・`conjugate_index_of_check_Z_Y`・`recover_Z_Y_from_check_Z_Y`・`commutation_V_plus_check_psi`・`T_V_plus_eq_T_check_Vprime_on_check_Z_Y`）の具体版で、本文が ℂ の体の性質を引く段を取り出し補題に替えた。一対一の台帳 1,299→1,294。同じ章の残り 9 ブロックは次の単位。
 
 2026-12-03: 複素行列版イジングの Lean の一対一の行「ℂ が体をなすこと」の五単位目。本文「V^{(+)} の固有値」の章の 7 ブロックの具体版で、本文が ℂ の体の性質を引く段を取り出し補題に替え、`d ≠ 0` の段を和の鎖に書き直した。一対一の台帳 1,309→1,302。逆元の段は mathlib のまま。
