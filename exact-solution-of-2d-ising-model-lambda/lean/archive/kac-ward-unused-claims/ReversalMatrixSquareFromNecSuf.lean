@@ -1,4 +1,6 @@
-/- 対合の行列に関する必要十分版を、向き付き辺の反転と整数成分へ特殊化する。 -/
+/- 退避: 対合の行列に関する必要十分版を、向き付き辺の反転と整数成分へ特殊化する導出
+（元は Ising2DLambda/KacWard/ReversalMatrixFromNecSuf.lean）。同じ退避先の ReversalMatrixSquare.lean と
+ReversalMatrixSquareNecSuf.lean の宣言を使う。ビルドの対象ではない。 -/
 import Ising2DLambda.KacWard.ReversalMatrix
 import Ising2DLambda.NecSuf.KacWard.ReversalMatrix
 

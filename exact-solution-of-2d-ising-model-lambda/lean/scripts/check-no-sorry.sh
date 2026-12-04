@@ -628,9 +628,6 @@ targets=(
   Ising2DLambda.FisherZero.brokenEdge_pow_sign
   Ising2DLambda.FisherZero.dualBrokenEdgeSet_incidence_pow
   Ising2DLambda.NecSuf.FisherZero.involution_pow_eq_one_iff_even
-  Ising2DLambda.KacWard.reversalMatrix_mul_self
-  Ising2DLambda.NecSuf.KacWard.involutionMatrix_mul_self_necSuf
-  Ising2DLambda.KacWard.reversalMatrix_mul_self_from_necSuf
   Ising2DLambda.KacWard.nonbacktrackingSuccessors
   Ising2DLambda.KacWard.horizontalSeamParity
   Ising2DLambda.KacWard.verticalSeamParity

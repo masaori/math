@@ -90,18 +90,4 @@ theorem determinant_eq_independentSignedPermutationSum {ι : Type*} [Fintype ι]
     determinant A = ∑ σ : Equiv.Perm ι,
       finiteOrderedSign σ * ∏ i, A i (σ i) := rfl
 
-/-- mathlib の列指定展開を転置で行指定へ直し、転倒数の符号へ結ぶ。 -/
-theorem determinant_eq_mathlib {ι : Type*} [Fintype ι] [LinearOrder ι]
-    (A : Square ι) : determinant A = Matrix.det A := by
-  classical
-  calc
-    determinant A = ∑ σ : Equiv.Perm ι,
-        finiteOrderedSign σ * ∏ i, A i (σ i) := rfl
-    _ = ∑ σ : Equiv.Perm ι, (Equiv.Perm.sign σ : ℤ) * ∏ i, A i (σ i) := by
-      simp only [inversionSignIndependent_eq_mathlibSign]
-    _ = ∑ σ : Equiv.Perm ι, (Equiv.Perm.sign σ : ℤ) * ∏ i, A.transpose (σ i) i := by
-      simp only [Matrix.transpose_apply]
-    _ = Matrix.det A.transpose := (Matrix.det_apply' _).symm
-    _ = Matrix.det A := Matrix.det_transpose A
-
 end Ising2DLambda.IntegerMatrix

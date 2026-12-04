@@ -487,9 +487,6 @@ Ising2DLambda.FisherZero.subfieldPolynomialValuesSubfield_coe
 Ising2DLambda.FisherZero.zeroPinchingPredicate
 Ising2DLambda.FreeEntropy.freeEntropy_at_one
 Ising2DLambda.FreeEntropy.partitionPolynomial_eval_one
-Ising2DLambda.IntegerMatrix.determinant_eq_mathlib
-Ising2DLambda.IntegerMatrix.identity
-Ising2DLambda.IntegerMatrix.product
 Ising2DLambda.KacWard.Turn.left.elim
 Ising2DLambda.KacWard.Turn.right.elim
 Ising2DLambda.KacWard.Turn.straight.elim
@@ -661,7 +658,6 @@ Ising2DLambda.KacWard.referenceLong_longContribution
 Ising2DLambda.KacWard.referenceMatching_constantTerm
 Ising2DLambda.KacWard.repeatDirectionSequence_last
 Ising2DLambda.KacWard.repeatDirectionSequence_period
-Ising2DLambda.KacWard.reversalMatrix_mul_self
 Ising2DLambda.KacWard.reversal_rotation_phase_product
 Ising2DLambda.KacWard.reverseTurn
 Ising2DLambda.KacWard.reversedParallelStaircaseStep

@@ -95,10 +95,11 @@ export default defineNotes([
     targets: ["def_reversal_matrix"],
     title: { text: "参照用: 反転置換行列の二乗" },
     body: [
-      paragraph(["旧主張。向き付き辺の反転置換行列（", ref("def_reversal_matrix"), "）は整数行列として二乗すると単位行列になる。"]),
+      paragraph(["旧主張。向き付き辺の反転置換行列（", ref("def_reversal_matrix"), "）は整数行列として二乗すると単位行列になる。積と単位行列は、整数行列（", ref("def_integer_matrix"), "）について次で定めていた。"]),
+      displayMath(String.raw`(AB)_{u,v}:=\sum_{w\in\mathcal A}A_{u,w}B_{w,v},\qquad (I^{\mathbb Z}_{\mathcal A})_{u,v}:=\begin{cases}1&u=v,\\0&u\ne v\end{cases}\qquad(u,v\in\mathcal A).`),
       displayMath(String.raw`J_L^2=I^{\mathbb Z}_{\vec E_L}.`),
       paragraph(["旧証明では積の各成分を有限和に展開し、反転辺以外の添字の項が零になることを使う。残る一項は反転写像の対合性（", ref("claim_reversal_is_involution"), "）から単位行列の対応する成分に等しい。"]),
-      paragraph(["後続の本文はこの等式を引用せず、反転行列の行列式と反対称化もこの等式を使わない。有限検算と Lean 二版は保管し、定義は後続が使うため本文に残した。"]),
+      paragraph(["後続の本文はこの等式を引用せず、反転行列の行列式と反対称化もこの等式を使わない。有限検算と Lean 二版は保管し、反転置換行列の定義は後続が使うため本文に残した。積と単位行列の定義は本文のほかのどのブロックも引かないので、この主張と一緒に退避した。"]),
     ],
   },
   {

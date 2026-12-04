@@ -11010,12 +11010,6 @@ Ising2DLambda.IntegerMatrix.determinant_eq_independentSignedPermutationSum	Finse
 Ising2DLambda.IntegerMatrix.determinant_eq_independentSignedPermutationSum	Fintype
 Ising2DLambda.IntegerMatrix.determinant_eq_independentSignedPermutationSum	HMul.hMul@Int,Int,Int@Int.instMul
 Ising2DLambda.IntegerMatrix.determinant_eq_independentSignedPermutationSum	LinearOrder
-Ising2DLambda.IntegerMatrix.determinant_eq_mathlib	Eq
-Ising2DLambda.IntegerMatrix.determinant_eq_mathlib	Fintype
-Ising2DLambda.IntegerMatrix.determinant_eq_mathlib	LinearOrder
-Ising2DLambda.IntegerMatrix.determinant_eq_mathlib	Matrix.det@?@?,?,Int.instCommRing
-Ising2DLambda.IntegerMatrix.identity	DecidableEq
-Ising2DLambda.IntegerMatrix.identity	OfNat.ofNat@Ising2DLambda.IntegerMatrix.Square,1@One.toOfNat1
 Ising2DLambda.IntegerMatrix.inversionSignIndependent_eq_mathlibSign	DFunLike.coe@MonoidHom,Equiv.Perm,fun@MonoidHom.instFunLike
 Ising2DLambda.IntegerMatrix.inversionSignIndependent_eq_mathlibSign	Eq
 Ising2DLambda.IntegerMatrix.inversionSignIndependent_eq_mathlibSign	Equiv.Perm
@@ -11025,9 +11019,6 @@ Ising2DLambda.IntegerMatrix.inversionSignIndependent_eq_mathlibSign	LinearOrder
 Ising2DLambda.IntegerMatrix.inversionSignIndependent_eq_mathlibSign	MonoidHom@Equiv.Perm,Units@Monoid.toMulOneClass,Units.instMulOneClass
 Ising2DLambda.IntegerMatrix.inversionSignIndependent_eq_mathlibSign	Units.val@Int@Int.instMonoid
 Ising2DLambda.IntegerMatrix.inversionSignIndependent_eq_mathlibSign	Units@Int@Int.instMonoid
-Ising2DLambda.IntegerMatrix.product	Fintype
-Ising2DLambda.IntegerMatrix.product	HMul.hMul@Ising2DLambda.IntegerMatrix.Square,Ising2DLambda.IntegerMatrix.Square,Matrix[?,?,Int]@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
-Ising2DLambda.IntegerMatrix.product	Matrix@?,?,Int
 Ising2DLambda.IntegerMatrix.signAux_eq_sign	DFunLike.coe@MonoidHom,Equiv.Perm,fun@MonoidHom.instFunLike
 Ising2DLambda.IntegerMatrix.signAux_eq_sign	Eq
 Ising2DLambda.IntegerMatrix.signAux_eq_sign	Equiv.Perm
@@ -22351,7 +22342,6 @@ Ising2DLambda.KacWard.reversalMatrix	OfNat.ofNat@Int,1@instOfNat
 Ising2DLambda.KacWard.reversalMatrix	ite@Int,Eq@Ising2DLambda.KacWard.instDecidableEqOrientedEdge
 Ising2DLambda.KacWard.reversalMatrix_determinant	Eq
 Ising2DLambda.KacWard.reversalMatrix_determinant	OfNat.ofNat@Int,1@instOfNat
-Ising2DLambda.KacWard.reversalMatrix_mul_self	Eq
 Ising2DLambda.KacWard.reversalPerm	Equiv.Perm
 Ising2DLambda.KacWard.reversalPerm	Equiv.mk
 Ising2DLambda.KacWard.reversalPerm_eq_transpositionProduct	Eq
