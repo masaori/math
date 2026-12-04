@@ -32,3 +32,8 @@ OfNat.ofNat@Nat,4@instOfNatNat	def_natural_numbers_notation
 OfNat.ofNat@Nat,5@instOfNatNat	def_natural_numbers_notation
 OfNat.ofNat@Nat,6@instOfNatNat	def_natural_numbers_notation
 OfNat.ofNat@Nat,8@instOfNatNat	def_natural_numbers_notation
+# 順序対と直積の構成・射影は本文の直積の記法に対応する。
+Prod	def_cartesian_product_notation
+Prod.fst	def_cartesian_product_notation
+Prod.mk	def_cartesian_product_notation
+Prod.snd	def_cartesian_product_notation

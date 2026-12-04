@@ -317,6 +317,30 @@ const chapter_tools = defineSection({
                       {
                         role: "prerequisiteDefinition",
                         element: {
+                          id: "tools_definition_cartesian_product_notation",
+                          kind: "definition",
+                          title: { text: "順序対と直積の記法" },
+                          labels: ["def_cartesian_product_notation"],
+                          habitat: "none",
+                          statement: [
+                            paragraph([
+                              "集合 ", math(String.raw`X,Y`), " に対し、",
+                              math(String.raw`X\times Y:=\{(x,y)\mid x\in X,\ y\in Y\}`),
+                              " と書く。順序対 ", math(String.raw`(x,y)`),
+                              " の第一成分は ", math(String.raw`x\in X`),
+                              "、第二成分は ", math(String.raw`y\in Y`),
+                              " である。Lean の ", math(String.raw`\texttt{Prod}`),
+                              " はこの直積、", math(String.raw`\texttt{Prod.mk}`),
+                              " は順序対の構成、", math(String.raw`\texttt{Prod.fst}`),
+                              " と ", math(String.raw`\texttt{Prod.snd}`),
+                              " はそれぞれ第一・第二成分を取る操作に対応する。",
+                            ]),
+                          ],
+                        },
+                      },
+                      {
+                        role: "prerequisiteDefinition",
+                        element: {
                           id: "tools_definition_equality_notation",
                           kind: "definition",
                           title: { text: "等号の記法" },
