@@ -33,8 +33,8 @@
 
 有限標本検査は、どの列についても「すべての $L,M$」の主張の証明ではない（列 $\frac1L\cdot\iota(\ell_2)$ が
 Cauchy 列であることも、ここでは $N+40$ までの窓で見ただけである）。定義の Lean 版は
-`IsCauchyRationalLogOrder`（`ThermodynamicLimit/RationalLogOrderGroupCauchySequence.lean`）で、
-定数列が Cauchy 列であること（`isCauchyRationalLogOrder_const`）だけを一般に示してある（2026-08-16）。
+`IsCauchyRationalLogOrder`（`ThermodynamicLimit/RationalLogOrderGroupCauchySequence.lean`）である
+（本文が述べない定数列の補題は、通しの定理に届かないので 2026-12-04 に消した）。
 
 ## 実行方法
 

@@ -10,7 +10,6 @@
   逆写像 (p,q) ↦ (π(p), π(q))                  openVertexToPeriodic
   s(π(p)) = p（除法の原理の一意性）            periodicVertexToOpen_openVertexToPeriodic
   π(s(y)) = y                                  openVertexToPeriodic_periodicVertexToOpen
-  v_L は全単射                                 periodicOpenVertexEquiv
   配位の読み替え r_L(τ) := τ ∘ v_L             openConfigToPeriodic
   逆写像 σ ↦ σ ∘ (v_L の逆写像)                periodicConfigToOpen
   往復して戻ること（τ 側）                     periodicConfigToOpen_openConfigToPeriodic
@@ -59,13 +58,6 @@ lemma periodicVertexToOpen_openVertexToPeriodic (v : OpenVertex L L) :
 lemma openVertexToPeriodic_periodicVertexToOpen (u : Vertex L) :
     openVertexToPeriodic L (periodicVertexToOpen L u) = u :=
   Prod.ext (ZMod.natCast_rightInverse u.1) (ZMod.natCast_rightInverse u.2)
-
-/-- 人手証明の「ゆえに `v_L` は全単射である」。 -/
-def periodicOpenVertexEquiv : Vertex L ≃ OpenVertex L L where
-  toFun := periodicVertexToOpen L
-  invFun := openVertexToPeriodic L
-  left_inv := openVertexToPeriodic_periodicVertexToOpen L
-  right_inv := periodicVertexToOpen_openVertexToPeriodic L
 
 /-- 人手証明の配位を読み替える写像 `r_L(τ) := τ ∘ v_L`。 -/
 def openConfigToPeriodic (τ : OpenConfig L L) : Config L :=

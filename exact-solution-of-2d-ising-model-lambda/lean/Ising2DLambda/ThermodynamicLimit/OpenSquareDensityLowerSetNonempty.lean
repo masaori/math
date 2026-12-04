@@ -6,7 +6,6 @@
   人手証明                                                       このファイル
   A^op(q) := A((Ψ^op_L(q))_{L≥1})                                 `openSquareDensityLowerSet`
     （列は `openSquareDensitySequence q`。L = 0 の値 0 は N ≥ 1 なので参照されない）
-  所属の言い換え                                                  `mem_openSquareDensityLowerSet_iff`
   準備の第一: 0 ≤_{Λ_ℚ} ι(ℓ_2)                                    `rationalLogOrderLE_zero_toRational_generator_two`（既出）
   準備の第二: ℓ_2(2) = 1 ≠ 0、単射性から ι(ℓ_2) ≠ 0               `toRational_generator_two_ne_zero`
   証人 ε := ι(ℓ_2)、N := 1。L ≥ 1 で
@@ -28,13 +27,6 @@ open FreeEntropy
 /-- `def_open_square_density_lower_set`。開境界正方形の密度の列が定める下組 `A^op(q)`。 -/
 noncomputable def openSquareDensityLowerSet (q : ℚ) : Set RationalLogOrderGroup :=
   rationalLogOrderSequenceLowerSet (openSquareDensitySequence q)
-
-/-- 所属の言い換え（定義の展開）。 -/
-theorem mem_openSquareDensityLowerSet_iff (q : ℚ) (μ : RationalLogOrderGroup) :
-    μ ∈ openSquareDensityLowerSet q ↔
-      ∃ ε : RationalLogOrderGroup, rationalLogOrderLE 0 ε ∧ ε ≠ 0 ∧
-        ∃ N : ℕ, 1 ≤ N ∧ ∀ L : ℕ, N ≤ L → rationalLogOrderLE (μ + ε) (openSquareDensitySequence q L) :=
-  Iff.rfl
 
 /-- 準備の第二: `ι(ℓ_2) ≠ 0`。`ℓ_2(2) = 1 ≠ 0` なので `ℓ_2 ≠ 0`、`ι(0) = 0` と単射性
 （`claim_rational_log_order_group_embedding`）から。 -/

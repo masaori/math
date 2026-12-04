@@ -8,7 +8,6 @@
     （L = 0 の値 0 は N ≥ 1 なので参照されない。開境界正方形の `openSquareDensitySequence` と同じ約束）
   L ≠ 0 では列の値は Ψ_L(q)                                        `periodicDensitySequence_of_ne_zero`
   A^per(q) := A((Ψ_L(q))_{L≥1})                                  `periodicDensityLowerSet`
-  所属の言い換え                                                  `mem_periodicDensityLowerSet_iff`
   A^per(q) ⊂ A^op(q)（0 < q ≤ 1）:
     μ の証人 ε, N をそのまま使い、N ≤ L で
     μ + ε ≤ Ψ_L(q)（証人の性質）
@@ -40,13 +39,6 @@ theorem periodicDensitySequence_of_ne_zero (q : ℚ) (L : ℕ) [hL : NeZero L] :
 /-- `def_periodic_density_lower_set`。周期境界の密度の列が定める下組 `A^per(q)`。 -/
 noncomputable def periodicDensityLowerSet (q : ℚ) : Set RationalLogOrderGroup :=
   rationalLogOrderSequenceLowerSet (periodicDensitySequence q)
-
-/-- 所属の言い換え（定義の展開）。 -/
-theorem mem_periodicDensityLowerSet_iff (q : ℚ) (μ : RationalLogOrderGroup) :
-    μ ∈ periodicDensityLowerSet q ↔
-      ∃ ε : RationalLogOrderGroup, rationalLogOrderLE 0 ε ∧ ε ≠ 0 ∧
-        ∃ N : ℕ, 1 ≤ N ∧ ∀ L : ℕ, N ≤ L → rationalLogOrderLE (μ + ε) (periodicDensitySequence q L) :=
-  Iff.rfl
 
 /-- `claim_periodic_density_lower_set_subset_open_square_le_one`。
 `0 < q ≤ 1` のとき `A^per(q) ⊆ A^op(q)`。 -/

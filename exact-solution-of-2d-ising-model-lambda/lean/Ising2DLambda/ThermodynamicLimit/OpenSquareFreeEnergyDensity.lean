@@ -6,7 +6,7 @@
 
   人手証明（定義の well-defined 性）                                     このファイル
   ρ_ℝ(A^op(q)) := { ρ_ℝ(μ) | μ ∈ A^op(q) } ⊂ ℝ                              `openSquareRealizedLowerSet`
-  空でない: −ι(ℓ_2) ∈ A^op(q)（claim_open_square_density_lower_set_nonempty）  `openSquareRealizedLowerSet_nonempty`
+  空でない: A^op(q) ≠ ∅（claim_open_square_density_lower_set_nonempty）          `openSquareRealizedLowerSet_nonempty`
   上に有界の含意の鎖:
     μ ∈ A^op(q) ⟹ μ ≤_{Λ_ℚ} ι(ℓ_2)+2·ι(log(1+q))（…_le_upper_bound）
                 ⟹ ρ_ℝ(μ) ≤ ρ_ℝ(ι(ℓ_2)+2·ι(log(1+q))) = b(q)（順序保存）     `realizeRational_le_realizeRational_upperBound_of_mem_openSquareDensityLowerSet`
@@ -28,11 +28,10 @@ open FreeEntropy
 noncomputable def openSquareRealizedLowerSet (q : ℚ) : Set ℝ :=
   realizeRational '' openSquareDensityLowerSet q
 
-/-- 空でない: `ρ_ℝ(−ι(ℓ_2))` が属する（`claim_open_square_density_lower_set_nonempty`）。 -/
+/-- 空でない: `A^op(q)` が空でない（`claim_open_square_density_lower_set_nonempty`）ので、その像も空でない。 -/
 theorem openSquareRealizedLowerSet_nonempty {q : ℚ} (hq : 0 < q) :
     (openSquareRealizedLowerSet q).Nonempty :=
-  ⟨realizeRational (-(toRational (generator ⟨2, Nat.prime_two⟩))),
-    ⟨_, neg_toRational_generator_two_mem_openSquareDensityLowerSet hq, rfl⟩⟩
+  (openSquareDensityLowerSet_nonempty hq).image realizeRational
 
 /-- 含意の鎖: `μ ∈ A^op(q)` ⟹ `μ ≤_{Λ_ℚ} ι(ℓ_2)+2·ι(log(1+q))` ⟹ `ρ_ℝ(μ) ≤ b(q)`。 -/
 theorem realizeRational_le_realizeRational_upperBound_of_mem_openSquareDensityLowerSet {q : ℚ}

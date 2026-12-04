@@ -284,22 +284,6 @@ def openEdgeJoinEquivFirst (ha : 0 < a) (hc : 0 < c) :
             omega
           · rfl
 
-/-- 破れボンド集合を向きの印 `Sum.inl` / `Sum.inr` で分けると、
-破れボンド数は横向きと縦向きの破れ辺数の和になる。 -/
-lemma openBrokenBondCount_eq_oriented (σ : OpenConfig a b) :
-    openBrokenBondCount a b σ =
-      openHorizontalBrokenCount a b σ + openVerticalBrokenCount a b σ := by
-  let pH : OpenEdgeH a b → Prop := fun e =>
-    σ e.val ≠ σ (e.val.1, ⟨e.val.2.val + 1, e.property⟩)
-  let pV : OpenEdgeV a b → Prop := fun e =>
-    σ e.val ≠ σ (⟨e.val.1.val + 1, e.property⟩, e.val.2)
-  change (Finset.univ.filter fun e : OpenEdgeH a b ⊕ OpenEdgeV a b =>
-      σ (openBoundary0 a b e) ≠ σ (openBoundary1 a b e)).card =
-    (Finset.univ.filter pH).card + (Finset.univ.filter pV).card
-  rw [card_filter_univ_eq_sum_indicator, card_filter_univ_eq_sum_indicator,
-    card_filter_univ_eq_sum_indicator, Fintype.sum_sum_type]
-  rfl
-
 private lemma openEdgeJoinFirst_broken_left (ha : 0 < a) (hc : 0 < c)
     (σ : OpenConfig a b) (τ : OpenConfig c b) (e : OpenEdge a b) :
     (openConfigGlueFirst a b c σ τ

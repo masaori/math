@@ -2,6 +2,7 @@
 「列が定める下組は下に閉じている」の具体版を、必要十分版 `mem_lowerSetOfSequence_of_le_necSuf` の
 特殊化として導く。渡すのは推移律 `rationalLogOrderLE_trans` と加法単調性 `rationalLogOrderLE_add_right`
 だけである。具体版の下組は必要十分版の下組と定義どおり一致する（`rfl`）。
+（退避: 本文から参照用ノートへ移した主張の導出。ビルドの対象ではない。）
 -/
 import Ising2DLambda.ThermodynamicLimit.RationalLogOrderGroupSequenceLowerSet
 import Ising2DLambda.NecSuf.ThermodynamicLimit.RationalLogOrderGroupSequenceLowerSet

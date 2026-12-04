@@ -76802,8 +76802,6 @@ k^2\,\log Z^{\mathrm{op}}_{a,a}(q)
                   verification: ["sagemath/check/rational-log-order-group-cauchy-sequence"],
                   lean: [
                     "Ising2DLambda.ThermodynamicLimit.IsCauchyRationalLogOrder",
-                    "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_neg_of_nonneg",
-                    "Ising2DLambda.ThermodynamicLimit.isCauchyRationalLogOrder_const",
                   ],
                   statement: [
                     paragraph([
@@ -106542,7 +106540,6 @@ const chapter_real_escape = defineSection({
                   verification: ["sagemath/check/rational-log-order-group-sequence-lower-set"],
                   lean: [
                     "Ising2DLambda.ThermodynamicLimit.rationalLogOrderSequenceLowerSet",
-                    "Ising2DLambda.ThermodynamicLimit.mem_rationalLogOrderSequenceLowerSet_iff",
                   ],
                   statement: [
                     paragraph([
@@ -106631,7 +106628,6 @@ const chapter_real_escape = defineSection({
                   verification: ["sagemath/check/open-square-density-lower-set-nonempty"],
                   lean: [
                     "Ising2DLambda.ThermodynamicLimit.openSquareDensityLowerSet",
-                    "Ising2DLambda.ThermodynamicLimit.mem_openSquareDensityLowerSet_iff",
                   ],
                   statement: [
                     paragraph([
@@ -110623,7 +110619,6 @@ b
                         "Ising2DLambda.ThermodynamicLimit.periodicDensitySequence",
                         "Ising2DLambda.ThermodynamicLimit.periodicDensitySequence_of_ne_zero",
                         "Ising2DLambda.ThermodynamicLimit.periodicDensityLowerSet",
-                        "Ising2DLambda.ThermodynamicLimit.mem_periodicDensityLowerSet_iff",
                       ],
                       statement: [
                         paragraph([
