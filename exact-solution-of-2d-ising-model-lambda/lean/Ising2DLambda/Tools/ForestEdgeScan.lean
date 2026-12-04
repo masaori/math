@@ -1,4 +1,5 @@
 import Ising2DLambda.Tools.ForestAddDisconnectedEdge
+import Ising2DLambda.Tools.FiniteSpanningTreeEdgeData
 
 namespace Ising2DLambda.Tools
 
@@ -167,20 +168,19 @@ theorem finiteGraphConnected_has_spanningTree {n : ℕ} (G : FiniteSimpleGraph n
   intro u ⟨p⟩
   exact hinvariant.2 p.1 p.2
 
-/-- The spanning tree has the paper's vertex set and an actual subset of its edge set. -/
+/-- The paper's statement: a connected finite simple graph, given by its edge set, has a spanning tree. -/
 theorem finiteGraphConnected_has_spanningTree_edges {n : ℕ}
     (G : FiniteSimpleGraphEdgeData n)
-    (hG : FiniteGraphConnected G.toSimpleGraph) :
-    ∃ T : FiniteSimpleGraphEdgeData n,
-      FiniteTree T.toSimpleGraph ∧ T.edges ⊆ G.edges := by
+    (hG : FiniteGraphConnectedEdgeData G) :
+    ∃ T : FiniteSimpleGraphEdgeData n, FiniteSpanningTreeEdgeData G T := by
   classical
-  obtain ⟨T, hT⟩ := finiteGraphConnected_has_spanningTree G.toSimpleGraph hG
+  obtain ⟨T, hT⟩ := finiteGraphConnected_has_spanningTree G.toSimpleGraph
+    ((finiteGraphConnectedEdgeData_iff G).mp hG)
   let Td := FiniteSimpleGraphEdgeData.ofSimpleGraph T
   have hTd : Td.toSimpleGraph = T :=
     FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph T
-  refine ⟨Td, ?_, ?_⟩
-  · simpa only [hTd] using hT.1
-  · exact (FiniteSimpleGraphEdgeData.toSimpleGraph_le_iff Td G).mp
-      (hTd ▸ hT.2)
+  refine ⟨Td, (finiteSpanningTreeEdgeData_iff G Td).mpr ?_⟩
+  rw [hTd]
+  exact hT
 
 end Ising2DLambda.Tools

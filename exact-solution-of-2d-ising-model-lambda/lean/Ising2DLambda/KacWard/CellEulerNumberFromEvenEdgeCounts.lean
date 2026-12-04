@@ -81,7 +81,19 @@ theorem cellEulerNumber_eq_one_of_actual_even_edge_counts
         have h := w.map iso.toHom
         simpa [iso, H] using h.reachable
       exact ⟨hwH.some.toPath, hwH.some.toPath.isPath⟩
-  obtain ⟨T, hT⟩ := Ising2DLambda.Tools.finiteGraphConnected_has_spanningTree H hH
+  -- The paper's spanning-tree claim is stated for the edge set of the enumerated graph.
+  let Hd := Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ofSimpleGraph H
+  have hHd : Hd.toSimpleGraph = H :=
+    Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph H
+  have hHdConnected : Ising2DLambda.Tools.FiniteGraphConnectedEdgeData Hd :=
+    (Ising2DLambda.Tools.finiteGraphConnectedEdgeData_iff Hd).mpr (hHd ▸ hH)
+  obtain ⟨Td, hTd⟩ :=
+    Ising2DLambda.Tools.finiteGraphConnected_has_spanningTree_edges Hd hHdConnected
+  let T := Td.toSimpleGraph
+  have hT : Ising2DLambda.Tools.FiniteSpanningTree H T := by
+    have h := (Ising2DLambda.Tools.finiteSpanningTreeEdgeData_iff Hd Td).mp hTd
+    rw [hHd] at h
+    exact h
   have hTree : T.IsTree := by
     refine { connected := ?_, isAcyclic := ?_ }
     · refine { preconnected := ?_, nonempty := hH.1 }

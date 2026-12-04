@@ -120,7 +120,15 @@ theorem cellVertexGraph_evenEdgeSubset_count
         rw [hIncCard]
         exact (even_incidence_iff_parity n (subsetEquiv A) (e v)).mpr (h.2 (e v))
   have hcard := Nat.card_congr (Equiv.subtypeEquiv subsetEquiv hPredicate)
-  have hcount := Ising2DLambda.Tools.finiteConnectedGraph_evenEdgeSet_count H hH
+  -- The paper's count takes the graph as its edge set and connectedness by vertex lists.
+  let Hd := Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ofSimpleGraph H
+  have hHd : Hd.toSimpleGraph = H :=
+    Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph H
+  have hHdConnected : Ising2DLambda.Tools.FiniteGraphConnectedEdgeData Hd :=
+    (Ising2DLambda.Tools.finiteGraphConnectedEdgeData_iff Hd).mpr (hHd ▸ hH)
+  have hcount : Nat.card {A : Finset (Sym2 (Fin n)) //
+      Ising2DLambda.Tools.IsEvenEdgeSubsetOf n H A} = 2 ^ (H.edgeFinset.card + 1 - n) :=
+    Ising2DLambda.Tools.finiteConnectedGraph_evenEdgeSet_count_edges Hd hHdConnected
   calc
     Nat.card {B : Finset (cellVertexGraph cells).edgeFinset //
         IsEvenCellGraphEdgeSet cells B} =

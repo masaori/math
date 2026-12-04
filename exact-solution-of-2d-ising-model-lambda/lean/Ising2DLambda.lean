@@ -10,9 +10,6 @@ import Ising2DLambda.Tools.ForestAddDisconnectedEdge
 import Ising2DLambda.NecSuf.Tools.ForestAddDisconnectedEdge
 import Ising2DLambda.Tools.ForestEdgeScan
 import Ising2DLambda.NecSuf.Tools.ForestEdgeScan
-import Ising2DLambda.Tools.ConnectedGraphCrossingEdge
-import Ising2DLambda.NecSuf.Tools.ConnectedGraphCrossingEdge
-import Ising2DLambda.Tools.ConnectedGraphCrossingEdgeFromNecSuf
 import Ising2DLambda.Tools.FiniteTreeEdgeCount
 import Ising2DLambda.NecSuf.Tools.FiniteTreeEdgeCount
 import Ising2DLambda.Tools.NonemptyTreeEdgeSubsetLeaf

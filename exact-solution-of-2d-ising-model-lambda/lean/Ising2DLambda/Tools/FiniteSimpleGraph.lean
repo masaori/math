@@ -8,15 +8,6 @@ structure FiniteSimpleGraphEdgeData (n : ℕ) where
   edges : Finset (Sym2 (Fin n))
   noLoops : ∀ v : Fin n, s(v, v) ∉ edges
 
-@[ext] theorem FiniteSimpleGraphEdgeData.ext {n : ℕ}
-    {G H : FiniteSimpleGraphEdgeData n} (h : G.edges = H.edges) : G = H := by
-  cases G with
-  | mk eG _ =>
-    cases H with
-    | mk eH _ =>
-      cases h
-      rfl
-
 def FiniteSimpleGraphEdgeData.toSimpleGraph {n : ℕ}
     (G : FiniteSimpleGraphEdgeData n) : SimpleGraph (Fin n) where
   Adj u v := s(u, v) ∈ G.edges
@@ -44,35 +35,8 @@ theorem FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph {n : ℕ}
   ext u v
   exact SimpleGraph.mem_edgeFinset
 
-theorem FiniteSimpleGraphEdgeData.ofSimpleGraph_toSimpleGraph {n : ℕ}
-    (G : FiniteSimpleGraphEdgeData n) [DecidableRel G.toSimpleGraph.Adj] :
-    FiniteSimpleGraphEdgeData.ofSimpleGraph G.toSimpleGraph = G := by
-  apply FiniteSimpleGraphEdgeData.ext
-  ext e
-  induction e using Sym2.inductionOn with
-  | _ u v =>
-    simp only [FiniteSimpleGraphEdgeData.ofSimpleGraph, SimpleGraph.mem_edgeFinset,
-      SimpleGraph.mem_edgeSet]
-    rfl
-
 /-- A finite simple graph with numbered vertices; any finite vertex set can be enumerated. -/
 abbrev FiniteSimpleGraph (n : ℕ) := SimpleGraph (Fin n)
-
-noncomputable def finiteSimpleGraphEdgeEquiv (n : ℕ) :
-    FiniteSimpleGraphEdgeData n ≃ FiniteSimpleGraph n where
-  toFun := FiniteSimpleGraphEdgeData.toSimpleGraph
-  invFun := by
-    intro G
-    classical
-    exact FiniteSimpleGraphEdgeData.ofSimpleGraph G
-  left_inv := by
-    intro G
-    classical
-    exact FiniteSimpleGraphEdgeData.ofSimpleGraph_toSimpleGraph G
-  right_inv := by
-    intro G
-    classical
-    exact FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph G
 
 instance FiniteSimpleGraphEdgeData.instDecidableRelToSimpleGraph {n : ℕ}
     (G : FiniteSimpleGraphEdgeData n) : DecidableRel G.toSimpleGraph.Adj :=
@@ -109,21 +73,6 @@ theorem vertexSimplePathSequence_iff_isPath {n : ℕ} (G : FiniteSimpleGraph n)
     VertexSimplePathSequence G p.length p.support ↔ p.IsPath := by
   simp only [VertexSimplePathSequence, p.length_support, p.isChain_adj_support,
     true_and, p.isPath_def]
-
-/-- Every vertex list satisfying the paper's condition gives a simple walk. -/
-theorem vertexSimplePathSequence_exists_walk {n m : ℕ} (G : FiniteSimpleGraph n)
-    (vertices : List (Fin n)) (h : VertexSimplePathSequence G m vertices) :
-    ∃ (u v : Fin n) (p : G.Walk u v),
-      p.length = m ∧ p.support = vertices ∧ p.IsPath := by
-  have hne : vertices ≠ [] := by
-    intro he
-    simp [VertexSimplePathSequence, he] at h
-  let p := SimpleGraph.Walk.ofSupport vertices hne h.2.1
-  refine ⟨vertices.head hne, vertices.getLast hne, p, ?_, ?_, ?_⟩
-  · simp [p, SimpleGraph.Walk.length_ofSupport, h.1]
-  · exact SimpleGraph.Walk.support_ofSupport hne h.2.1
-  · apply p.isPath_def.mpr
-    simpa [p] using h.2.2
 
 /-- A nonempty vertex walk with no repeated vertices; a singleton is allowed. -/
 abbrev FiniteSimplePath {n : ℕ} (G : FiniteSimpleGraph n) (u v : Fin n) :=
