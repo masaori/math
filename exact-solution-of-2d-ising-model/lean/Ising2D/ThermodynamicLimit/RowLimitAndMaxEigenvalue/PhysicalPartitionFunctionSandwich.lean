@@ -697,11 +697,11 @@ theorem trace_of_W_power_via_W_real (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (q : �
   calc (physicalSymTransferC M K1 K2 ^ q).trace
       = ∑ k, (physicalSymTransferC M K1 K2 ^ q) k k := rfl                    -- `def_trace`（`n → d`, `A → W^q`）
     _ = ∑ k, ((realMatrixOfRealEntries (physicalSymTransferC M K1 K2 ^ q)
-          (matrix_pow_hasRealEntries _ hW q) k k : ℝ) : ℂ) :=
+          (matrix_pow_hasRealEntries_tensorPow _ hW q) k k : ℝ) : ℂ) :=
         Finset.sum_congr rfl fun k _ =>
           (ofReal_realMatrixOfRealEntries_apply _ _ k k).symm                 -- `def_real_matrix_of_real_entry_matrix`（`B → W^q`）を `d` 個の項へ
     _ = ∑ k, (((realMatrixOfRealEntries (physicalSymTransferC M K1 K2) hW) ^ q) k k : ℂ) := by
-        rw [real_matrix_of_real_entry_matrix_preserves_power _ hW q]          -- `real_matrix_of_real_entry_matrix_preserves_power`（`n → d`, `A → W`）
+        rw [real_matrix_of_real_entry_matrix_preserves_power_tensorPow _ hW q]          -- `real_matrix_of_real_entry_matrix_preserves_power`（`n → d`, `A → W`）
     _ = ((∑ k, ((realMatrixOfRealEntries (physicalSymTransferC M K1 K2) hW) ^ q) k k : ℝ) : ℂ) :=
         real_inclusion_of_finite_sum_over_multi_indices _                                -- `real_inclusion_preserves_finite_sum`（`m → d`）
 

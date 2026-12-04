@@ -58,17 +58,17 @@ theorem epsilon_real_square_is_identity (n : ℕ) : epsilonReal n * epsilonReal 
   calc epsilonReal n * epsilonReal n
       = realMatrixOfRealEntries (epsilon (n + 1) * epsilon (n + 1))
           (matrix_mul_hasRealEntries _ _ (epsilon_hasRealEntries n) (epsilon_hasRealEntries n)) :=
-        (real_matrix_of_real_entry_matrix_preserves_product _ _
+        (real_matrix_of_real_entry_matrix_preserves_product_tensorPow _ _
           (epsilon_hasRealEntries n) (epsilon_hasRealEntries n)).symm
                                                                             -- `real_matrix_of_real_entry_matrix_preserves_product`（`A, B → ε`）を右辺から左辺へ
     _ = realMatrixOfRealEntries (1 : Matrix (Conf (n + 1)) (Conf (n + 1)) ℂ)
-          identity_matrix_hasRealEntries :=
-        realMatrixOfRealEntries_congr epsilon_sq _ _                        -- `epsilon_square_and_eigenvalues` の `εε = I_{Mat(d,ℂ)}`
+          identity_matrix_tensorPow_hasRealEntries :=
+        realMatrixOfRealEntries_congr_tensorPow epsilon_sq _ _                        -- `epsilon_square_and_eigenvalues` の `εε = I_{Mat(d,ℂ)}`
     _ = realMatrixOfRealEntries (epsilon (n + 1) ^ 0)
-          (matrix_pow_hasRealEntries _ (epsilon_hasRealEntries n) 0) :=
-        realMatrixOfRealEntries_congr (pow_zero _).symm _ _                 -- `def_matrix_power` の `A^0 := I`（`K = ℂ`, `A → ε`）を右辺から左辺へ
+          (matrix_pow_hasRealEntries_tensorPow _ (epsilon_hasRealEntries n) 0) :=
+        realMatrixOfRealEntries_congr_tensorPow (pow_zero _).symm _ _                 -- `def_matrix_power` の `A^0 := I`（`K = ℂ`, `A → ε`）を右辺から左辺へ
     _ = epsilonReal n ^ 0 :=
-        real_matrix_of_real_entry_matrix_preserves_power _ (epsilon_hasRealEntries n) 0
+        real_matrix_of_real_entry_matrix_preserves_power_tensorPow _ (epsilon_hasRealEntries n) 0
                                                                             -- `real_matrix_of_real_entry_matrix_preserves_power`（`A → ε`, `q → 0`）
     _ = 1 := (realMatrix_conf_pow_zero_and_succ _).1                        -- `def_matrix_power` の `A^0 := I`（`K = ℝ`、`I` は `def_real_identity_matrix`）
 

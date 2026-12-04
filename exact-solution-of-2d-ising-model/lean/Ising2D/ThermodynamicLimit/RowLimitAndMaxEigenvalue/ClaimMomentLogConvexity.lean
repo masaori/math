@@ -144,10 +144,10 @@ theorem real_identity_matrix_eq_real_matrix_of_identity :
   calc (1 : Matrix (Conf M) (Conf M) ℝ)
       = realMatrixOfRealEntries W hW.1 ^ 0 :=
         (realMatrix_conf_pow_zero_and_succ _).1.symm                        -- `def_matrix_power` の `A^0 := I`（`K = ℝ`、`I` は `def_real_identity_matrix`）
-    _ = realMatrixOfRealEntries (W ^ 0) (matrix_pow_hasRealEntries W hW.1 0) :=
-        (real_matrix_of_real_entry_matrix_preserves_power W hW.1 0).symm     -- 【冪の実数の行列】（`p → 0`）
+    _ = realMatrixOfRealEntries (W ^ 0) (matrix_pow_hasRealEntries_tensorPow W hW.1 0) :=
+        (real_matrix_of_real_entry_matrix_preserves_power_tensorPow W hW.1 0).symm     -- 【冪の実数の行列】（`p → 0`）
     _ = realMatrixOfRealEntries (1 : TensorPow M) identity_matrix_hasRealEntries_tensorPow :=
-        realMatrixOfRealEntries_congr (tensorPow_pow_zero_and_succ W).1 _ _  -- `def_matrix_power` の `A^0 := I`（`K = ℂ`）
+        realMatrixOfRealEntries_congr_tensorPow (tensorPow_pow_zero_and_succ W).1 _ _  -- `def_matrix_power` の `A^0 := I`（`K = ℂ`）
 
 /-- 人手【添字の等式】の一つ目の 3 行: `(a + b) + 1 = b + (1 + a)`（人手の `ℤ_{≥0}` の元を Lean の `ℕ` で書く）。 -/
 theorem moment_index_add_add_one_eq (a b : ℕ) : a + b + 1 = b + (1 + a) :=
@@ -199,24 +199,24 @@ theorem power_of_W_real_split (C : TensorPow M) (hC : MatrixHasRealEntries C) (s
     realMatrixOfRealEntries W hW.1 ^ s
       = realMatrixOfRealEntries W hW.1 ^ b
           * (realMatrixOfRealEntries C hC * realMatrixOfRealEntries W hW.1 ^ a) := by
-  have hWa := matrix_pow_hasRealEntries W hW.1 a
-  have hWb := matrix_pow_hasRealEntries W hW.1 b
+  have hWa := matrix_pow_hasRealEntries_tensorPow W hW.1 a
+  have hWb := matrix_pow_hasRealEntries_tensorPow W hW.1 b
   have hCWa := matrix_mul_hasRealEntries C (W ^ a) hC hWa                   -- `CW^a ∈ Mat^re`（`real_matrix_of_real_entry_matrix_preserves_product`）
   calc realMatrixOfRealEntries W hW.1 ^ s
-      = realMatrixOfRealEntries (W ^ s) (matrix_pow_hasRealEntries W hW.1 s) :=
-        (real_matrix_of_real_entry_matrix_preserves_power W hW.1 s).symm     -- 【冪の実数の行列】（`p → s`）
+      = realMatrixOfRealEntries (W ^ s) (matrix_pow_hasRealEntries_tensorPow W hW.1 s) :=
+        (real_matrix_of_real_entry_matrix_preserves_power_tensorPow W hW.1 s).symm     -- 【冪の実数の行列】（`p → s`）
     _ = realMatrixOfRealEntries (W ^ b * (C * W ^ a)) (matrix_mul_hasRealEntries _ _ hWb hCWa) :=
-        realMatrixOfRealEntries_congr hs _ _                                -- 上の二つの鎖
+        realMatrixOfRealEntries_congr_tensorPow hs _ _                                -- 上の二つの鎖
     _ = realMatrixOfRealEntries (W ^ b) hWb * realMatrixOfRealEntries (C * W ^ a) hCWa :=
-        real_matrix_of_real_entry_matrix_preserves_product _ _ _ _          -- `real_matrix_of_real_entry_matrix_preserves_product`（`A → W^b`, `B → CW^a`）
+        real_matrix_of_real_entry_matrix_preserves_product_tensorPow _ _ _ _          -- `real_matrix_of_real_entry_matrix_preserves_product`（`A → W^b`, `B → CW^a`）
     _ = realMatrixOfRealEntries (W ^ b) hWb
           * (realMatrixOfRealEntries C hC * realMatrixOfRealEntries (W ^ a) hWa) := by
-        rw [real_matrix_of_real_entry_matrix_preserves_product C (W ^ a) hC hWa]
+        rw [real_matrix_of_real_entry_matrix_preserves_product_tensorPow C (W ^ a) hC hWa]
                                                                             -- `real_matrix_of_real_entry_matrix_preserves_product`（`A → C`, `B → W^a`）
     _ = realMatrixOfRealEntries W hW.1 ^ b
           * (realMatrixOfRealEntries C hC * realMatrixOfRealEntries W hW.1 ^ a) := by
-        rw [real_matrix_of_real_entry_matrix_preserves_power W hW.1 a,
-          real_matrix_of_real_entry_matrix_preserves_power W hW.1 b]        -- 【冪の実数の行列】（`p → b`, `p → a`）を二か所へ同時に
+        rw [real_matrix_of_real_entry_matrix_preserves_power_tensorPow W hW.1 a,
+          real_matrix_of_real_entry_matrix_preserves_power_tensorPow W hW.1 b]        -- 【冪の実数の行列】（`p → b`, `p → a`）を二か所へ同時に
 
 /-- 人手【冪の分け方】の一つ目: `(W_ℝ)^{a+b} = (W_ℝ)^b(I_ℝ(W_ℝ)^a)`（`C = I`、`C_ℝ = I_ℝ` は【冪の実数の行列】の 3 行）。 -/
 theorem power_of_W_real_split_with_identity (a b : ℕ) :
@@ -313,26 +313,26 @@ theorem power_zero_of_W_real_mulVec_apply (x : Conf M → ℝ) (l : Conf M) :
 theorem power_succ_of_W_real (a : ℕ) :
     realMatrixOfRealEntries W hW.1 ^ (a + 1)
       = realMatrixOfRealEntries W hW.1 * realMatrixOfRealEntries W hW.1 ^ a := by
-  have hWa := matrix_pow_hasRealEntries W hW.1 a
+  have hWa := matrix_pow_hasRealEntries_tensorPow W hW.1 a
   have hWWa := matrix_mul_hasRealEntries W (W ^ a) hW.1 hWa
   calc realMatrixOfRealEntries W hW.1 ^ (a + 1)
-      = realMatrixOfRealEntries (W ^ (a + 1)) (matrix_pow_hasRealEntries W hW.1 (a + 1)) :=
-        (real_matrix_of_real_entry_matrix_preserves_power W hW.1 (a + 1)).symm  -- 【冪の実数の行列】（`p → a + 1`）
-    _ = realMatrixOfRealEntries (W ^ (a + 0 + 1)) (matrix_pow_hasRealEntries W hW.1 (a + 0 + 1)) :=
-        realMatrixOfRealEntries_congr (by rw [← moment_index_add_one_eq_add_zero_add_one a]) _ _
+      = realMatrixOfRealEntries (W ^ (a + 1)) (matrix_pow_hasRealEntries_tensorPow W hW.1 (a + 1)) :=
+        (real_matrix_of_real_entry_matrix_preserves_power_tensorPow W hW.1 (a + 1)).symm  -- 【冪の実数の行列】（`p → a + 1`）
+    _ = realMatrixOfRealEntries (W ^ (a + 0 + 1)) (matrix_pow_hasRealEntries_tensorPow W hW.1 (a + 0 + 1)) :=
+        realMatrixOfRealEntries_congr_tensorPow (by rw [← moment_index_add_one_eq_add_zero_add_one a]) _ _
                                                                             -- 【添字の等式】の `a + 1 = (a + 0) + 1`
     _ = realMatrixOfRealEntries (W ^ 0 * (W * W ^ a))
-          (matrix_mul_hasRealEntries _ _ (matrix_pow_hasRealEntries W hW.1 0) hWWa) :=
-        realMatrixOfRealEntries_congr (power_of_W_split_with_W W a 0) _ _   -- 【冪の分け方】の `Mat(d,ℂ)` の二つ目の鎖（`b → 0`）
+          (matrix_mul_hasRealEntries _ _ (matrix_pow_hasRealEntries_tensorPow W hW.1 0) hWWa) :=
+        realMatrixOfRealEntries_congr_tensorPow (power_of_W_split_with_W W a 0) _ _   -- 【冪の分け方】の `Mat(d,ℂ)` の二つ目の鎖（`b → 0`）
     _ = realMatrixOfRealEntries (1 * (W * W ^ a))
           (matrix_mul_hasRealEntries _ _ identity_matrix_hasRealEntries_tensorPow hWWa) :=
-        realMatrixOfRealEntries_congr (by rw [(tensorPow_pow_zero_and_succ W).1]) _ _ -- `def_matrix_power` の `A^0 := I`（`K = ℂ`）
+        realMatrixOfRealEntries_congr_tensorPow (by rw [(tensorPow_pow_zero_and_succ W).1]) _ _ -- `def_matrix_power` の `A^0 := I`（`K = ℂ`）
     _ = realMatrixOfRealEntries (W * W ^ a) hWWa :=
-        realMatrixOfRealEntries_congr (identity_matrix_mul_tensorPow _) _ _  -- `identity_matrix_is_left_unit_of_mat_mult`
+        realMatrixOfRealEntries_congr_tensorPow (identity_matrix_mul_tensorPow _) _ _  -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = realMatrixOfRealEntries W hW.1 * realMatrixOfRealEntries (W ^ a) hWa :=
-        real_matrix_of_real_entry_matrix_preserves_product _ _ _ _          -- `real_matrix_of_real_entry_matrix_preserves_product`（`A → W`, `B → W^a`）
+        real_matrix_of_real_entry_matrix_preserves_product_tensorPow _ _ _ _          -- `real_matrix_of_real_entry_matrix_preserves_product`（`A → W`, `B → W^a`）
     _ = realMatrixOfRealEntries W hW.1 * realMatrixOfRealEntries W hW.1 ^ a := by
-        rw [real_matrix_of_real_entry_matrix_preserves_power W hW.1 a]      -- 【冪の実数の行列】（`p → a`）
+        rw [real_matrix_of_real_entry_matrix_preserves_power_tensorPow W hW.1 a]      -- 【冪の実数の行列】（`p → a`）
 
 /-- 人手【`(W_ℝ)^ax` は零でない】の 8 行: `u^{(a+1)}_l = (W_ℝu^{(a)})_l`。 -/
 theorem power_succ_of_W_real_mulVec_apply (a : ℕ) (x : Conf M → ℝ) (l : Conf M) :

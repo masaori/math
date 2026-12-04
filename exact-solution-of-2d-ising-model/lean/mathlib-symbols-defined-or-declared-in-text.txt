@@ -402,6 +402,18 @@ Matrix.mulVec@Ising2D.Conf,Ising2D.Conf,Real@NonUnitalNonAssocRing.toNonUnitalNo
 # real_identity_matrix_eq_real_matrix_of_identity・power_zero_of_W_real_mulVec_apply・moment_zero_eq_one・epsilon_real_square_is_identity が使う）。
 # 添字が任意の型の ℝ の行列の冪（Matrix[?,?,Real]）はまだ載せない。
 HPow.hPow@Matrix[Ising2D.Conf,Ising2D.Conf,Real],Nat,Matrix[Ising2D.Conf,Ising2D.Conf,Real]@NPow.toPow	def_matrix_power
+# ℝ の行列（添字が Fin m・Fin n、本文の Mat(m,n,ℝ)）とその積・単位行列・冪と、Fin n の添字の ℂ の行列の冪: 本文の定義は上の行と同じ。
+# Lean の Matrix (Fin m) (Fin n) ℝ は、行列の等号が成分ごとの等号でどの割り当ても行列になること（realMatrix_fin_entries_determine_and_realize）、
+# 積・単位行列・冪の成分と二つの式が本文の定義の右辺に等しいこと（realMatrix_fin_mul_apply・realMatrix_fin_one_apply・realMatrix_fin_pow_zero_and_succ・
+# matrix_fin_pow_zero_and_succ。どれも mathlib の定義を開くだけ）を補題一本ずつで示した（DefinitionRealMatrixOperationsOverMultiIndices.lean・
+# DefinitionMatrixOperationsOverMultiIndices.lean。各定義のブロックの欄 lean に在る）。通しの定理に繋がる
+# real_matrix_of_real_entry_matrix_preserves_product・real_matrix_of_real_entry_matrix_preserves_power（本文と同じ一般の大きさの版。
+# Mat(2^M, ℂ) の版はそこから ν^{-1} で導く）が使う。Fin 0 の行列もこの鍵に入る（def_complex_matrices の行と同じ扱い）。
+Matrix@Fin,Fin,Real	def_real_matrices
+HMul.hMul@Matrix[Fin,Fin,Real],Matrix[Fin,Fin,Real],Matrix[Fin,Fin,Real]@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid	def_real_matrix_product
+OfNat.ofNat@Matrix[Fin,Fin,Real],1@One.toOfNat1	def_real_identity_matrix
+HPow.hPow@Matrix[Fin,Fin,Real],Nat,Matrix[Fin,Fin,Real]@NPow.toPow	def_matrix_power
+HPow.hPow@Matrix[Fin,Fin,Complex],Nat,Matrix[Fin,Fin,Complex]@NPow.toPow	def_matrix_power
 # 複素行列の冪（TensorPow M、本文の Mat(2^M, ℂ)）: def_matrix_power が K = ℂ について A^0 := I、A^{m+1} := A^mA（積は mat_mult、I は def_identity_matrix）と定める。
 # mathlib の冪も同じ帰納法 npowRec で定義されており、二つの式が定義を開くだけで成り立つことを補題一本 tensorPow_pow_zero_and_succ で示した
 # （DefinitionMatrixOperationsOverMultiIndices.lean。def_matrix_power の欄 lean に在る。通しの定理に繋がる matrix_power_exponent_law・

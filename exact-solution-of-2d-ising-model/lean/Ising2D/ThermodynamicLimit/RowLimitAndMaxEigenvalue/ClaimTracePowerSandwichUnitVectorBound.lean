@@ -207,18 +207,18 @@ variable (W : TensorPow M) (hW : MatrixIsRealSymmetric W)
 /-- 人手【冪の実数の行列】の `(W_ℝ)^1 = W_ℝ`（6 行）。 -/
 theorem power_one_of_W_real : realMatrixOfRealEntries W hW.1 ^ 1 = realMatrixOfRealEntries W hW.1 :=
   calc realMatrixOfRealEntries W hW.1 ^ 1
-      = realMatrixOfRealEntries (W ^ 1) (matrix_pow_hasRealEntries W hW.1 1) :=
-        (real_matrix_of_real_entry_matrix_preserves_power W hW.1 1).symm    -- 【冪の実数の行列】（`p → 1`）
-    _ = realMatrixOfRealEntries (W ^ (0 + 1)) (matrix_pow_hasRealEntries W hW.1 (0 + 1)) :=
-        realMatrixOfRealEntries_congr (by rw [Nat.zero_add 1]) _ _          -- `ℤ` の和の単位元 `0 + x = x`（`x → 1`、`set_and_algebra_notation`）を右辺から左辺へ
+      = realMatrixOfRealEntries (W ^ 1) (matrix_pow_hasRealEntries_tensorPow W hW.1 1) :=
+        (real_matrix_of_real_entry_matrix_preserves_power_tensorPow W hW.1 1).symm    -- 【冪の実数の行列】（`p → 1`）
+    _ = realMatrixOfRealEntries (W ^ (0 + 1)) (matrix_pow_hasRealEntries_tensorPow W hW.1 (0 + 1)) :=
+        realMatrixOfRealEntries_congr_tensorPow (by rw [Nat.zero_add 1]) _ _          -- `ℤ` の和の単位元 `0 + x = x`（`x → 1`、`set_and_algebra_notation`）を右辺から左辺へ
     _ = realMatrixOfRealEntries (W ^ 0 * W)
-          (matrix_mul_hasRealEntries _ _ (matrix_pow_hasRealEntries W hW.1 0) hW.1) :=
-        realMatrixOfRealEntries_congr ((tensorPow_pow_zero_and_succ W).2 0) _ _ -- `def_matrix_power` の `A^{m+1} := A^mA`（`K = ℂ`, `m = 0`）
+          (matrix_mul_hasRealEntries _ _ (matrix_pow_hasRealEntries_tensorPow W hW.1 0) hW.1) :=
+        realMatrixOfRealEntries_congr_tensorPow ((tensorPow_pow_zero_and_succ W).2 0) _ _ -- `def_matrix_power` の `A^{m+1} := A^mA`（`K = ℂ`, `m = 0`）
     _ = realMatrixOfRealEntries (1 * W)
           (matrix_mul_hasRealEntries _ _ identity_matrix_hasRealEntries_tensorPow hW.1) :=
-        realMatrixOfRealEntries_congr (by rw [(tensorPow_pow_zero_and_succ W).1]) _ _ -- `def_matrix_power` の `A^0 := I`（`K = ℂ`）
+        realMatrixOfRealEntries_congr_tensorPow (by rw [(tensorPow_pow_zero_and_succ W).1]) _ _ -- `def_matrix_power` の `A^0 := I`（`K = ℂ`）
     _ = realMatrixOfRealEntries W hW.1 :=
-        realMatrixOfRealEntries_congr (identity_matrix_mul_tensorPow W) _ _ -- `identity_matrix_is_left_unit_of_mat_mult` の `IW = W`
+        realMatrixOfRealEntries_congr_tensorPow (identity_matrix_mul_tensorPow W) _ _ -- `identity_matrix_is_left_unit_of_mat_mult` の `IW = W`
     _ = realMatrixOfRealEntries W hW.1 := rfl                               -- `def_W_real`（`W_ℝ := ϱ(W)`）
 
 variable (hWRsymm : (realMatrixOfRealEntries W hW.1).IsSymm)

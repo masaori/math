@@ -8840,7 +8840,7 @@ u
     kind: "definition",
     title: { text: "実数を成分とする行列の全体" },
     labels: ["def_real_matrices"],
-    lean: ["Ising2D.realMatrix_conf_entries_by_kronecker_numbering"],
+    lean: ["Ising2D.realMatrix_fin_entries_determine_and_realize", "Ising2D.realMatrix_conf_entries_by_kronecker_numbering"],
     statement: [
       paragraph([
         math(String.raw`m,n \in \mathbb{Z}_{\geq 1}`),
@@ -9386,7 +9386,7 @@ A - B
     kind: "definition",
     title: { text: "実数の行列の積" },
     labels: ["def_real_matrix_product"],
-    lean: ["Ising2D.realMatrix_conf_mul_apply_eq_def_real_matrix_product", "Ising2D.realMatrix_conf_mul_apply"],
+    lean: ["Ising2D.realMatrix_fin_mul_apply", "Ising2D.realMatrix_conf_mul_apply_eq_def_real_matrix_product", "Ising2D.realMatrix_conf_mul_apply"],
     statement: [
       paragraph([
         math(String.raw`m,n,p \in \mathbb{Z}_{\geq 1}`),
@@ -9637,7 +9637,7 @@ A - B
     kind: "definition",
     title: { text: "実数の単位行列" },
     labels: ["def_real_identity_matrix"],
-    lean: ["Ising2D.realMatrix_conf_one_apply_eq_def_real_identity_matrix", "Ising2D.realMatrix_conf_one_apply"],
+    lean: ["Ising2D.realMatrix_fin_one_apply", "Ising2D.realMatrix_conf_one_apply_eq_def_real_identity_matrix", "Ising2D.realMatrix_conf_one_apply"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
@@ -9937,7 +9937,7 @@ r_i
     kind: "claim",
     title: { tex: String.raw`\varrho_{\mathbb{C}\to\mathbb{R}} \text{ は積を保つ}` },
     labels: ["real_matrix_of_real_entry_matrix_preserves_product"],
-    lean: ["Ising2D.real_matrix_of_real_entry_matrix_preserves_product"],
+    lean: ["Ising2D.real_matrix_of_real_entry_matrix_preserves_product", "Ising2D.real_matrix_of_real_entry_matrix_preserves_product_tensorPow", "Ising2D.realMatrixOfRealEntries_tensorPow_apply_eq_fin"],
     statement: [
       paragraph([
         math(String.raw`m,n,p \in \mathbb{Z}_{\geq 1}`),
@@ -10007,6 +10007,8 @@ r_i
         " は任意なので、",
         math(String.raw`\mathrm{Mat}(m,p,\mathbb{R})`),
         " の二つの元の成分がすべて等しく、",
+        ref("def_real_matrices"),
+        " の行列の等号より ",
         math(String.raw`(AB)_{\mathbb{R}} = A_{\mathbb{R}}B_{\mathbb{R}}`),
         " である。",
       ]),
@@ -10023,7 +10025,7 @@ r_i
     kind: "claim",
     title: { tex: String.raw`\varrho_{\mathbb{C}\to\mathbb{R}} \text{ は冪を保つ}` },
     labels: ["real_matrix_of_real_entry_matrix_preserves_power"],
-    lean: ["Ising2D.real_matrix_of_real_entry_matrix_preserves_power", "Ising2D.matrix_pow_hasRealEntries", "Ising2D.identity_matrix_hasRealEntries", "Ising2D.identity_matrix_entry_eq_real_identity_entry"],
+    lean: ["Ising2D.real_matrix_of_real_entry_matrix_preserves_power", "Ising2D.matrix_pow_hasRealEntries", "Ising2D.identity_matrix_hasRealEntries", "Ising2D.identity_matrix_entry_eq_real_identity_entry", "Ising2D.real_matrix_of_real_entry_matrix_preserves_power_tensorPow", "Ising2D.matrix_pow_hasRealEntries_tensorPow", "Ising2D.identity_matrix_tensorPow_hasRealEntries"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
@@ -10096,7 +10098,7 @@ I_{st}
 &= \begin{cases} 1_{\mathbb{C}} & (s = t) \\ 0_{\mathbb{C}} & (s \neq t) \end{cases}
 &&(\because \blkref{def_kronecker_delta}) \\
 &= \begin{cases} (1)_{\mathbb{C}} & (s = t) \\ (0)_{\mathbb{C}} & (s \neq t) \end{cases}
-&&(\because \blkref{def_kronecker_delta}\ \text{の略記}\ 1_{\mathbb{C}} = (1)_{\mathbb{C}},\ 0_{\mathbb{C}} = (0)_{\mathbb{C}}) \\
+&&(\because \blkref{inclusion_rr_to_cc}\ \text{の略記}\ 1_{\mathbb{C}} = (1)_{\mathbb{C}},\ 0_{\mathbb{C}} = (0)_{\mathbb{C}}) \\
 &= \bigl((I_{\mathrm{Mat}(n,\mathbb{R})})_{st}\bigr)_{\mathbb{C}}
 &&(\because \blkref{def_real_identity_matrix})
 \end{aligned}`),
@@ -10131,7 +10133,11 @@ I_{st}
         math(String.raw`((A^0)_{\mathbb{R}})_{st} = ((A_{\mathbb{R}})^0)_{st}`),
         " である。",
         math(String.raw`s, t`),
-        " は任意なので ",
+        " は任意なので、",
+        math(String.raw`\mathrm{Mat}(n,\mathbb{R})`),
+        " の二つの元の成分がすべて等しく、",
+        ref("def_real_matrices"),
+        " の行列の等号より ",
         math(String.raw`(A^0)_{\mathbb{R}} = (A_{\mathbb{R}})^0`),
         " である。",
       ]),

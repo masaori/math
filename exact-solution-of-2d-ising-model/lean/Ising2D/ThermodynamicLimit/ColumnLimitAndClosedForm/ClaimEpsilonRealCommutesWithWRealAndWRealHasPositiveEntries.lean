@@ -85,17 +85,17 @@ theorem epsilon_real_commutes_with_W_real (n : ℕ) {K1 K2 : ℝ} (_hK1 : 0 < K1
       = realMatrixOfRealEntries (epsilon (n + 1) * physicalSymTransferC (n + 1) K1 K2)
           (matrix_mul_hasRealEntries _ _ (epsilon_hasRealEntries n)
             (physicalSymTransferC_hasRealEntries K1 hK2)) :=
-        (real_matrix_of_real_entry_matrix_preserves_product _ _
+        (real_matrix_of_real_entry_matrix_preserves_product_tensorPow _ _
           (epsilon_hasRealEntries n) (physicalSymTransferC_hasRealEntries K1 hK2)).symm
                                                                             -- `real_matrix_of_real_entry_matrix_preserves_product`（`A → ε`, `B → W`）を右辺から左辺へ
     _ = realMatrixOfRealEntries (physicalSymTransferC (n + 1) K1 K2 * epsilon (n + 1))
           (matrix_mul_hasRealEntries _ _ (physicalSymTransferC_hasRealEntries K1 hK2)
             (epsilon_hasRealEntries n)) :=
-        realMatrixOfRealEntries_congr (epsilon_commute_physicalSymTransferC K1 hK2).eq _ _
+        realMatrixOfRealEntries_congr_tensorPow (epsilon_commute_physicalSymTransferC K1 hK2).eq _ _
                                                                             -- `epsilon_commutes_with_W` の `εW = Wε`
     _ = realMatrixOfRealEntries (physicalSymTransferC (n + 1) K1 K2)
           (physicalSymTransferC_hasRealEntries K1 hK2) * epsilonReal n :=
-        real_matrix_of_real_entry_matrix_preserves_product _ _
+        real_matrix_of_real_entry_matrix_preserves_product_tensorPow _ _
           (physicalSymTransferC_hasRealEntries K1 hK2) (epsilon_hasRealEntries n)
                                                                             -- `real_matrix_of_real_entry_matrix_preserves_product`（`A → W`, `B → ε`）
 

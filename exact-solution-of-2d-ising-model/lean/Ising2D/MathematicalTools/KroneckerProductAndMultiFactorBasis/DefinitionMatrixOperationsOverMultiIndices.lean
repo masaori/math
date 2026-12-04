@@ -397,7 +397,12 @@ theorem tensorPow_pow_zero_and_succ {M : ℕ} (A : TensorPow M) :
     A ^ 0 = (1 : TensorPow M) ∧ ∀ m : ℕ, A ^ (m + 1) = A ^ m * A :=
   ⟨rfl, fun _ => rfl⟩                                       -- mathlib の冪 `npowRec` の定義を開く
 
-/-- **`def_matrix_power`**（`K = ℂ`、`Mat(2^M, ℂ)` を `Matrix (Conf M) (Conf M) ℂ` と書いた形）: 上の補題と同じく、mathlib の冪は本文の
+/-- **`def_matrix_power`**（`K = ℂ`、添字が `Fin` の場合）: `A^0 = I`、`A^{m+1} = A^m A`（mathlib の冪 `npowRec` の定義を開く）。 -/
+theorem matrix_fin_pow_zero_and_succ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) :
+    A ^ 0 = (1 : Matrix (Fin n) (Fin n) ℂ) ∧ ∀ m : ℕ, A ^ (m + 1) = A ^ m * A :=
+  ⟨rfl, fun _ => rfl⟩
+
+/-- **`def_matrix_power`**（`K = ℂ`、`Mat(2^M, ℂ)` を `Matrix (Conf M) (Conf M) ℂ` と書いた形）: `tensorPow_pow_zero_and_succ` と同じく、mathlib の冪は本文の
 `A^0 := I`、`A^{m+1} := A^m A` の二つの式を満たす。積と単位行列は `Matrix (Conf M) (Conf M) ℂ` の上のもので、本文との一致は
 `matrix_conf_mul_apply_eq_mat_mult`・`matrix_conf_one_apply_eq_identity_matrix` である。行列の積の値の型は mathlib では
 `Matrix (Conf M) (Conf M) ℂ` と書かれるので、積の冪（例: `(UAU^{-1})^k`）はこの形になる。 -/

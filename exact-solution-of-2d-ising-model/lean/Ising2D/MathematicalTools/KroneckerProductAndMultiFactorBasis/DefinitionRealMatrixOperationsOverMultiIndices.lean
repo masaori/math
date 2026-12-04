@@ -30,6 +30,10 @@ Lean の `Matrix (Conf M) (Conf M) ℝ` は添字型が `𝓘_M`（Lean の `Con
 - 単位行列は成分の式が番号の等号で場合を分けるので、`ν^{-1}` で番号へ移した成分が本文の二つの場合の値に等しいことを `ν^{-1}` の単射で示す
   （`realMatrix_conf_one_apply_eq_def_real_identity_matrix`）。`𝓘_M` の添字の形 `realMatrix_conf_one_apply` もそこから導く。
 
+- 添字が `Fin m`・`Fin n` の `Matrix (Fin m) (Fin n) ℝ`（本文の `Mat(m, n, ℝ)` そのもの）は、行列の等号と成分の割り当て
+  （`realMatrix_fin_entries_determine_and_realize`）、積（`realMatrix_fin_mul_apply`）、単位行列（`realMatrix_fin_one_apply`）、
+  冪（`realMatrix_fin_pow_zero_and_succ`）を、mathlib の定義を開くだけの補題で本文の定義と結ぶ。
+
 人手の本文は演算を定めるだけで、Lean の演算との一致の主張を持たない。補題は Lean だけの段であり、
 定義の一致を述べる補題なので、必要十分版は置かない。人手の `M ∈ ℤ_{≥1}` に対し、Lean は `M = 0` も許す。
 -/
@@ -40,6 +44,35 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 namespace Ising2D
 
 open Matrix
+
+/-- **`def_real_matrices`**（添字が `Fin m`・`Fin n` の場合）: Lean の `Matrix (Fin m) (Fin n) ℝ` は本文の `Mat(m, n, ℝ)` と対応する
+（Lean だけの段の補題）。一つ目は、二つの行列が等しいことと全ての成分が等しいことが同じであること（行列の等号は成分ごとの等号）、
+二つ目は、番号 `finIndexToZZ` で読んだ成分の割り当て `c` がどれも行列の成分になることである。人手の番号 `p ∈ {1,…,m}` は Lean の
+`i : Fin m` の `finIndexToZZ m i` である（係数が ℂ の場合の `matrix_fin_complex_entries_determine_and_realize` と同じ）。 -/
+theorem realMatrix_fin_entries_determine_and_realize (m n : ℕ) :
+    (∀ P Q : Matrix (Fin m) (Fin n) ℝ, P = Q ↔ ∀ (i : Fin m) (k : Fin n), P i k = Q i k) ∧
+      ∀ c : ℤ → ℤ → ℝ, ∃ P : Matrix (Fin m) (Fin n) ℝ,
+        ∀ (i : Fin m) (k : Fin n), P i k = c (finIndexToZZ m i) (finIndexToZZ n k) := by
+  refine ⟨fun P Q => ⟨fun h i k => by rw [h], fun h => ?_⟩, fun c => ?_⟩
+  · funext i k                                              -- 写像の等号は点ごと（`set_and_algebra_notation`）
+    exact h i k
+  · exact ⟨fun i k => c (finIndexToZZ m i) (finIndexToZZ n k), fun _ _ => rfl⟩
+
+/-- **`def_real_matrix_product`**（添字が `Fin` の場合）: `(PQ)_{ik} = Σ_{j=1}^{n} P_{ij} Q_{jk}`（Lean だけの段の補題。mathlib の積の定義を開く）。 -/
+theorem realMatrix_fin_mul_apply {m n p : ℕ} (P : Matrix (Fin m) (Fin n) ℝ) (Q : Matrix (Fin n) (Fin p) ℝ)
+    (i : Fin m) (k : Fin p) : (P * Q) i k = ∑ j, P i j * Q j k :=
+  rfl
+
+/-- **`def_real_identity_matrix`**（添字が `Fin` の場合）: `(I_{Mat(n,ℝ)})_{st}` は `s = t` なら `1`、`s ≠ t` なら `0`（Lean だけの段の補題）。 -/
+theorem realMatrix_fin_one_apply {n : ℕ} :
+    (∀ s : Fin n, (1 : Matrix (Fin n) (Fin n) ℝ) s s = 1) ∧
+      ∀ s t : Fin n, s ≠ t → (1 : Matrix (Fin n) (Fin n) ℝ) s t = 0 :=
+  ⟨fun _ => Matrix.one_apply_eq _, fun _ _ h => Matrix.one_apply_ne h⟩  -- mathlib の単位行列の成分
+
+/-- **`def_matrix_power`**（`K = ℝ`、添字が `Fin` の場合）: `P^0 = I`、`P^{m+1} = P^m P`（mathlib の冪 `npowRec` の定義を開く）。 -/
+theorem realMatrix_fin_pow_zero_and_succ {n : ℕ} (P : Matrix (Fin n) (Fin n) ℝ) :
+    P ^ 0 = (1 : Matrix (Fin n) (Fin n) ℝ) ∧ ∀ m : ℕ, P ^ (m + 1) = P ^ m * P :=
+  ⟨rfl, fun _ => rfl⟩
 
 /-- **`def_real_matrices`**（`Mat(2^M, ℝ)`）: Lean の `Matrix (Conf M) (Conf M) ℝ`（添字が多重添字の集合 `𝓘_M`）は、成分を `ν^{-1}` で
 番号へ移すと本文の `Mat(n, ℝ)`（`n = 2^M`）と対応する（Lean だけの段の補題。冒頭の説明を見よ）。一つ目は、二つの行列が等しいことと
