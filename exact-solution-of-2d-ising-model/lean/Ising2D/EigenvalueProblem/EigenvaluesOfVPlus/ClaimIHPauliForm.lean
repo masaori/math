@@ -819,14 +819,14 @@ theorem S1plus_hasRealEntries (K1 : ℝ) (r : ℕ) :
 （`def_real_symmetric_complex_matrix`）とし、`real_symmetric_matrix_is_hermitian`（`n → 2^{M_col}`, `A → S_2`）でエルミートとする。 -/
 theorem S2_isHermitian_of_real_symmetric (K2star : ℝ) (r : ℕ) :
     ((Complex.I * (K2star : ℂ)) • H2 (r + 1)).IsHermitian :=
-  real_symmetric_isHermitian _
+  real_symmetric_isHermitian_tensorPow _
     ⟨S2_hasRealEntries K2star r, S2_transpose_by_pauli_form (K2star : ℂ) r⟩
 
 /-- **人手 `iH_is_real_symmetric` Step 3 の最後の文（`S_1^{(+)}`）**: `S_1^{(+)}` の成分の実性と `(S_1^{(+)})^⊤ = S_1^{(+)}` を合わせて
 実対称（`def_real_symmetric_complex_matrix`）とし、`real_symmetric_matrix_is_hermitian`（`n → 2^{M_col}`, `A → S_1^{(+)}`）でエルミートとする。 -/
 theorem S1plus_isHermitian_of_real_symmetric (K1 : ℝ) (r : ℕ) :
     ((Complex.I * (K1 : ℂ)) • H1plus (r + 2)).IsHermitian :=
-  real_symmetric_isHermitian _
+  real_symmetric_isHermitian_tensorPow _
     ⟨S1plus_hasRealEntries K1 r, S1plus_transpose_by_pauli_form (K1 : ℂ) r⟩
 
 /-! ## 主張: `S_1^{(+)}`・`S_2` はエルミートで転置で不変、実対称（使う側が引く形）

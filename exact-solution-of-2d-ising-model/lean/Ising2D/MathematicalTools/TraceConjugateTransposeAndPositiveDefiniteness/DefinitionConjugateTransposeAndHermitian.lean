@@ -14,7 +14,8 @@ Lean の `Aᴴ`（mathlib の `Matrix.conjTranspose`）は `Aᴴ k l = star (A l
 - 添字が `Conf M` の行列（本文の `Mat(2^M, ℂ)`）は、成分の式が各成分だけで閉じるので、`DefinitionMatrixOperationsOverMultiIndices.lean` の
   符号反転・差と同じく番号 `k = ν(K)`・`l = ν(L)` で読んだものを `Conf M` の添字のまま書く（`matrix_conf_conjTranspose_apply`）。
   `def_kronecker` の「`I` を番号 `ν(I)` と同一視する」に頼ることも同じである。
-- エルミート（`A^* = A`）は mathlib の `A.IsHermitian` の定義 `Aᴴ = A` そのものである（`matrix_conf_isHermitian_iff`。`Iff.rfl`）。
+- エルミート（`A^* = A`）は mathlib の `A.IsHermitian` の定義 `Aᴴ = A` そのものである（`Fin n` の添字は `matrix_fin_isHermitian_iff`、
+  `Conf M` の添字は `matrix_conf_isHermitian_iff`。どちらも `Iff.rfl`）。
 
 人手の本文は演算と性質の名前を定めるだけで、Lean の定義との一致の主張を持たない。補題は Lean だけの段であり、
 定義の一致を述べる補題なので、必要十分版は置かない。
@@ -38,6 +39,12 @@ theorem matrix_fin_conjTranspose_apply {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ
 theorem matrix_conf_conjTranspose_apply {M : ℕ} (A : Matrix (Conf M) (Conf M) ℂ) (K L : Conf M) :
     Aᴴ K L = star (A L K) :=
   rfl                                                     -- mathlib の共役転置は成分の共役を転置の位置に置く
+
+/-- **`def_hermitian_positive_definite`**（エルミート、`Mat(n, ℂ)`）: Lean の `A.IsHermitian` は、本文の「`A^* = A` を満たすとき
+エルミートという」である（Lean だけの段の補題）。 -/
+theorem matrix_fin_isHermitian_iff {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) :
+    A.IsHermitian ↔ Aᴴ = A :=
+  Iff.rfl                                                 -- mathlib の `IsHermitian` は `Aᴴ = A` と定義されている
 
 /-- **`def_hermitian_positive_definite`**（エルミート、`Mat(2^M, ℂ)`）: Lean の `A.IsHermitian` は、本文の「`A^* = A` を満たすとき
 `A` はエルミートであるという」の `A^* = A` である（Lean だけの段の補題。冒頭の説明を見よ）。 -/

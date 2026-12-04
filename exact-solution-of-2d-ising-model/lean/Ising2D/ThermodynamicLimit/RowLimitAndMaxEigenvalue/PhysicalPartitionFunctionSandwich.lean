@@ -44,7 +44,7 @@
 | Step 2: `real_symmetric_matrix_is_hermitian`（`n → d`, `A → K_1D`）で `K_1D` はエルミート | `K1D_isHermitian` |
 | Step 2: `real_multiple_of_hermitian_is_hermitian`（`n → d`, `α → ½`, `A → K_1D`）で `½K_1D` はエルミート | `halfK1D_isHermitian`（`physicalV1halfC` の指数 `(K_1/2)_ℂD` を `½(K_1D)` へ書き直すのは `halfK1D_eq_half_smul_K1D`・`physicalV1halfC_eq_matExp_half`） |
 | Step 1: `S_2` は実対称（`iH_is_real_symmetric` の結論。実対称性を示すのはその Step 3） | `S2C_isRealSymmetric`（`iH_is_real_symmetric` の結論の Lean `S2_isRealSymmetric`。`M ≥ 1` は `S2_hasRealEntries`・`S2_transpose_by_pauli_form`、`M = 0` は人手の範囲外の補助） |
-| Step 2: `real_symmetric_matrix_is_hermitian`（`n → d`, `A → S_2`）で `S_2` はエルミート | `expS2C_posDef` の中の `real_symmetric_isHermitian _ (S2C_isRealSymmetric K2)` |
+| Step 2: `real_symmetric_matrix_is_hermitian`（`n → d`, `A → S_2`）で `S_2` はエルミート | `expS2C_posDef` の中の `real_symmetric_isHermitian_tensorPow _ (S2C_isRealSymmetric K2)` |
 | Step 2: `exp_hermitian_is_positive_definite`（`n → d`, `S → ½K_1D` と `n → d`, `S → S_2`）で `B := exp(½K_1D)` と `A := exp(S_2)` は正定値 | `physicalV1halfC_posDef`、`expS2C_posDef` |
 | Step 2: `exp_of_negative_is_left_inverse`（`n → d`, `A → ½K_1D`）で `B' := exp(-½K_1D)` は `B'B = I` | `physicalV1halfInvC`、`physicalV1halfInvC_mul_physicalV1halfC` |
 | Step 3: `B` がエルミートなので `B^* = B` | `physicalV1halfC_conjTranspose` |
@@ -314,12 +314,12 @@ theorem K1D_isRealSymmetric (K1 : ℝ) :
 /-- 人手 Step 2: `K_1D` はエルミート（`real_symmetric_matrix_is_hermitian`、`n → d`, `A → K_1D`）。 -/
 theorem K1D_isHermitian (K1 : ℝ) :
     ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)).IsHermitian :=
-  real_symmetric_isHermitian _ (K1D_isRealSymmetric K1)
+  real_symmetric_isHermitian_tensorPow _ (K1D_isRealSymmetric K1)
 
 /-- 人手 Step 2: `½K_1D` はエルミート（`real_multiple_of_hermitian_is_hermitian`、`n → d`, `α → ½`, `A → K_1D`）。 -/
 theorem halfK1D_isHermitian (K1 : ℝ) :
     (((1 / 2 : ℝ) : ℂ) • ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m))).IsHermitian :=
-  real_multiple_isHermitian (1 / 2) (K1D_isHermitian K1)
+  real_multiple_isHermitian_tensorPow (1 / 2) (K1D_isHermitian K1)
 
 /-- `physicalV1halfC` の指数 `(K_1/2)_ℂ D` は人手の `½K_1D`（`½` 倍した `K_1D`）である（スカラー倍の結合）。 -/
 theorem halfK1D_eq_half_smul_K1D (K1 : ℝ) :
@@ -402,7 +402,7 @@ noncomputable def expS2C (M : ℕ) (K2 : ℝ) : TensorPow M :=
 /-- 人手 Step 2: `A = exp(S_2)` は正定値（Step 1 の `S_2` の実対称性と `real_symmetric_matrix_is_hermitian`（`n → d`, `A → S_2`）で
 `S_2` はエルミート、`exp_hermitian_is_positive_definite`（`n → d`, `S → S_2`））。 -/
 theorem expS2C_posDef (K2 : ℝ) : IsPositiveDefiniteTensorPow (expS2C M K2) :=
-  posDef_exp_of_isHermitian (real_symmetric_isHermitian _ (S2C_isRealSymmetric K2))
+  posDef_exp_of_isHermitian (real_symmetric_isHermitian_tensorPow _ (S2C_isRealSymmetric K2))
 
 /-- 人手 Step 3 の係数 `(2s_2)^{M_col/2}`（`s_2 = sinh 2K_2`）。 -/
 noncomputable def twoS2Pow (M : ℕ) (K2 : ℝ) : ℝ := (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2)

@@ -3681,16 +3681,11 @@ Ising2D.real_matrix_vector_product_is_associative	Fintype
 Ising2D.real_matrix_vector_product_is_associative	HMul.hMul@Matrix[?,?,Real],Matrix[?,?,Real],Matrix[?,?,Real]@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
 Ising2D.real_matrix_vector_product_is_associative	Matrix.mulVec@?,?,Real@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring,?
 Ising2D.real_matrix_vector_product_is_associative	Matrix@?,?,Real
-Ising2D.real_multiple_isHermitian	HSMul.hSMul@Complex,Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.smul
-Ising2D.real_multiple_isHermitian	Matrix.IsHermitian@Complex,?@StarRing.toStarAddMonoid
-Ising2D.real_multiple_isHermitian	Matrix@?,?,Complex
 Ising2D.real_one_lt_exp	Real.exp
 Ising2D.real_rpow_two_s2_ne_zero	HPow.hPow@Real,Real,Real@Real.instPow
 Ising2D.real_sin_add_two_pi_mul_int	Real.pi
 Ising2D.real_sin_add_two_pi_mul_int	Real.sin
 Ising2D.real_sinh_pos_of_pos	Real.sinh
-Ising2D.real_symmetric_isHermitian	Matrix.IsHermitian@Complex,?@StarRing.toStarAddMonoid
-Ising2D.real_symmetric_isHermitian	Matrix@?,?,Complex
 Ising2D.real_symmetric_matrix_moves_between_factors_of_sum_of_products	Finset.sum@?,Real@Real.instAddCommMonoid
 Ising2D.real_symmetric_matrix_moves_between_factors_of_sum_of_products	Finset.univ@?@?
 Ising2D.real_symmetric_matrix_moves_between_factors_of_sum_of_products	Fintype

@@ -8,7 +8,7 @@
 
 | 人手 | Lean |
 | --- | --- |
-| 1 行目 `A^* = A`（`real_symmetric_matrix_is_hermitian`（`n → n`, `A → A`）） | `hH`（`real_symmetric_isHermitian`） |
+| 1 行目 `A^* = A`（`real_symmetric_matrix_is_hermitian`（`n → n`, `A → A`）） | `hH`（`real_symmetric_isHermitian_tensorPow`。`Mat(2^M, ℂ)` の版） |
 | 2 行目 `A^⊤ = A`（`def_real_symmetric_complex_matrix`） | `hT`（`MatrixIsRealSymmetric` の第 2 成分） |
 | 3 行目 `exp(A)^* = exp(A)`（`A^* = A`、`exp_of_hermitian_is_hermitian`（`n → n`, `S → A`）） | `hEH`（`matExp_conjTranspose_of_conjTranspose_eq`） |
 | 4 行目 `exp(A)^⊤ = exp(A)`（`A^⊤ = A`、`exp_of_symmetric_is_symmetric`（`n → n`, `S → A`）） | `hET`（`matExp_transpose_of_transpose_eq`） |
@@ -17,7 +17,7 @@
 - 行列は `TensorPow M`（添字 `Conf M`）で述べ、人手の `n` は `2^M` に限る。引く `exp_of_hermitian_is_hermitian`・
   `exp_of_symmetric_is_symmetric` の具体版が、`matExp` が `TensorPow M` にしか無いために `TensorPow M` で述べてあるからである。
   使う側（`W_is_real_symmetric_positive_definite` の Step 2 の `A → ½K_1D`・`A → S_2`）も `TensorPow M` である。
-- 人手のエルミート（`A^* = A`）は mathlib の `Matrix.IsHermitian`（定義が `Aᴴ = A`）で、`real_symmetric_isHermitian` の値をそのまま
+- 人手のエルミート（`A^* = A`）は mathlib の `Matrix.IsHermitian`（定義が `Aᴴ = A`）で、`real_symmetric_isHermitian_tensorPow` の値をそのまま
   `Aᴴ = A` として渡す。
 - 極限の段（`ℝ` への脱出）は、引く 2 つの具体版の中にある。このファイルの段は脱出を含まない。
 
@@ -39,7 +39,7 @@ variable {M : ℕ}
 /-- **人手 `exp_of_real_symmetric_is_real_symmetric`**: 実対称な `A` について `exp(A)` も実対称。 -/
 theorem exp_of_real_symmetric_is_real_symmetric (A : TensorPow M) (hA : MatrixIsRealSymmetric A) :
     MatrixIsRealSymmetric (matExp A) := by
-  have hH : Aᴴ = A := real_symmetric_isHermitian A hA                       -- 1 行目 `real_symmetric_matrix_is_hermitian`（`n → n`, `A → A`）
+  have hH : Aᴴ = A := real_symmetric_isHermitian_tensorPow A hA            -- 1 行目 `real_symmetric_matrix_is_hermitian`（`n → 2^M`, `A → A`）
   have hT : Aᵀ = A := hA.2                                                  -- 2 行目 `def_real_symmetric_complex_matrix`
   have hEH : (matExp A)ᴴ = matExp A :=
     matExp_conjTranspose_of_conjTranspose_eq A hH                           -- 3 行目 `A^* = A`、`exp_of_hermitian_is_hermitian`（`S → A`）

@@ -677,7 +677,7 @@ Qv_j
     origin: { path: SRC, ordinal: 13 },
     title: { text: "共役転置・エルミート行列・正定値行列" },
     labels: ["def_hermitian_positive_definite"],
-    lean: ["Ising2D.matrix_fin_conjTranspose_apply", "Ising2D.matrix_conf_conjTranspose_apply", "Ising2D.matrix_conf_isHermitian_iff", "Ising2D.IsPositiveDefiniteTensorPow", "Ising2D.isPositiveDefiniteTensorPow_iff_by_kronecker_numbering"],
+    lean: ["Ising2D.matrix_fin_conjTranspose_apply", "Ising2D.matrix_conf_conjTranspose_apply", "Ising2D.matrix_fin_isHermitian_iff", "Ising2D.matrix_conf_isHermitian_iff", "Ising2D.IsPositiveDefiniteTensorPow", "Ising2D.isPositiveDefiniteTensorPow_iff_by_kronecker_numbering"],
     statement: [
       paragraph(["行列の積は ", ref("mat_mult"), "、実数の複素数への包含は ", ref("inclusion_rr_to_cc"), " を用いる。"]),
       paragraph([
@@ -1044,7 +1044,7 @@ I^*
     kind: "claim",
     title: { text: "実対称な複素行列はエルミート" },
     labels: ["real_symmetric_matrix_is_hermitian"],
-    lean: ["Ising2D.real_symmetric_isHermitian"],
+    lean: ["Ising2D.real_symmetric_isHermitian", "Ising2D.real_symmetric_isHermitian_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
@@ -1750,7 +1750,7 @@ A^1
     kind: "claim",
     title: { text: "エルミート行列の実数倍はエルミート" },
     labels: ["real_multiple_of_hermitian_is_hermitian"],
-    lean: ["Ising2D.real_multiple_isHermitian"],
+    lean: ["Ising2D.real_multiple_isHermitian", "Ising2D.real_multiple_isHermitian_tensorPow"],
     statement: [
       paragraph(["共役転置とエルミート性は ", ref("def_hermitian_positive_definite"), "、スカラー倍は ", ref("def_matrix_scalar_multiple"), "、", math(String.raw`\alpha_{\mathbb{C}}`), " は ", ref("inclusion_rr_to_cc"), " の略記による。"]),
       paragraph([

@@ -12,7 +12,7 @@ import Ising2D.NecSuf.StarFixedScalarMultipleOfHermitian
 namespace Ising2D
 
 /-- `real_multiple_isHermitian` を `NecSuf.star_fixed_smul_isHermitian` の特殊化として得る。 -/
-theorem real_multiple_isHermitian_of_necSuf {n : Type*} (α : ℝ) {A : Matrix n n ℂ} (hA : A.IsHermitian) :
+theorem real_multiple_isHermitian_of_necSuf {n : ℕ} (α : ℝ) {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermitian) :
     ((α : ℂ) • A).IsHermitian :=
   NecSuf.star_fixed_smul_isHermitian (complex_conjugate_of_product_eq _) (complex_conjugate_of_real_inclusion α) hA.eq
 
