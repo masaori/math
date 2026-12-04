@@ -11784,7 +11784,7 @@ W
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 3 },
     title: { text: "数ベクトル・行列のノルムと収束" },
     labels: ["def_matrix_norm"],
-    lean: ["Ising2D.matrix_frobenius_norm_eq_sqrt_sum_sq", "Ising2D.real_sequence_tendsto_iff"],
+    lean: ["Ising2D.matrix_frobenius_norm_eq_sqrt_sum_sq", "Ising2D.real_sequence_tendsto_iff", "Ising2D.complex_sequence_tendsto_iff", "Ising2D.matrix_sequence_tendsto_iff", "Ising2D.tensorPow_sequence_tendsto_iff", "Ising2D.limUnder_matrix_eq_of_tendsto"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),

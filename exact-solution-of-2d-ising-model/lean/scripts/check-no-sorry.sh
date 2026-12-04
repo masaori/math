@@ -970,6 +970,10 @@ targets=(
   Ising2D.complex_norm_mk_eq_first_component_of_phi_polar
   Ising2D.matrix_frobenius_norm_eq_sqrt_sum_sq
   Ising2D.matrix_frobenius_norm_nonneg
+  Ising2D.complex_sequence_tendsto_iff
+  Ising2D.matrix_sequence_tendsto_iff
+  Ising2D.tensorPow_sequence_tendsto_iff
+  Ising2D.limUnder_matrix_eq_of_tendsto
   Ising2D.limit_of_log_Z_in_N_row
   Ising2D.abs_log_Z_sub_log_c_le_of_necSuf
   Ising2D.limit_of_log_Z_in_N_row_of_necSuf

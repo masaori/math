@@ -38,6 +38,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimContinuityOfProductsAndScalarMultiplesFromNecSuf
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixAndComplexSequenceConvergence
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealOneMinusHalfIsHalf
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
@@ -570,8 +571,11 @@ set_option backward.isDefEq.respectTransparency false in
 /-- **原文 `eigenvalues_of_check_Vprime` Step 3**: `V̌' Q̌_ε = e^{ǧ(ε)} Q̌_ε`。人手の極限の鎖（7 行）と 1 対 1 の calc。
 
 人手の `lim_{K→∞}` は mathlib の `limUnder atTop` で書く。人手の各行の極限は `def_matrix_norm` の意味で、
-その収束は `‖A_K − A‖ → 0` である。Lean の行列の列の収束 `Tendsto … (𝓝 A)` とは、Frobenius ノルム（`def_matrix_norm` の
-行列ノルムと値が一致する）を入れて `tendsto_iff_norm_sub_tendsto_zero` で行き来する（人手の行ではない。収束の定義の読み替え）。
+その収束は `‖A_K − A‖ → 0` である。Lean の列の収束 `Tendsto … (𝓝 A)` を連続性の系の仮定（ノルムの形）へ移す向きは、
+`def_matrix_norm` の収束の定義との一致の補題 `tensorPow_sequence_tendsto_iff`（行列。ノルムの式 `√(Σ_I Σ_J |a_{IJ}|²)` を
+系が使う Frobenius ノルムへ `Matrix.frobenius_norm_def` で読み替える）・`complex_sequence_tendsto_iff`（ℂ）を通す。
+系の結論（Frobenius ノルムの形）を `Tendsto … (𝓝 A)` へ戻す向きは、mathlib の `tendsto_iff_norm_sub_tendsto_zero` を
+Frobenius ノルムのまま使う（どちらも人手の行ではない。収束の定義の読み替え）。
 `limUnder` の値を極限の値に置き換える段（`Filter.Tendsto.limUnder_eq`）は、人手の `matrix_norm_triangle_inequality` (4)
 （極限の一意性。`lim` が一意に定まる極限を表すこと）に当たる。(4) の Lean の具体版は無く、mathlib の `Filter.Tendsto.limUnder_eq` で閉じる。
 - 1 行目: `partialExpSum_tendsto`（`def_exp` と `matrix_exp_series_converges` (1)）。
@@ -588,15 +592,21 @@ theorem Vprime_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
   set Q := F.Qproj T
   set G : ℂ := ((F.gval g T : ℝ) : ℂ)
   have hE := F.partialExpSum_tendsto g
+  -- `E_K → V̌'` を `def_matrix_norm` の `‖E_K − V̌'‖ → 0` で読み、ノルムの式を Frobenius ノルムへ読み替える（人手の行ではない）
+  have hE0 : Tendsto (fun K => ‖F.partialExpSum g K - F.Vprime g‖) atTop (𝓝 0) :=
+    ((tensorPow_sequence_tendsto_iff _ _).1 hE).congr fun K => by
+      rw [Matrix.frobenius_norm_def, Real.sqrt_eq_rpow]
+      congr 1
+      exact Finset.sum_congr rfl fun I _ => Finset.sum_congr rfl fun J _ => (Real.rpow_two _).symm
   -- `E_K Q̌_ε → V̌' Q̌_ε`（`matrix_multiplication_continuity`）
   have hEQ : Tendsto (fun K => F.partialExpSum g K * Q) atTop (𝓝 (F.Vprime g * Q)) :=
     tendsto_iff_norm_sub_tendsto_zero.2
-      (mul_right_tendsto_tensorPow Q _ _ (tendsto_iff_norm_sub_tendsto_zero.1 hE))
+      (mul_right_tendsto_tensorPow Q _ _ hE0)
   -- `(Σ_{k=0}^{K} G^k/k!) Q̌_ε → exp(G) Q̌_ε`（`scalar_exp_is_limit_of_partial_sums` と `scalar_sequence_times_matrix_converges`）
   have hcQ : Tendsto (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) atTop
       (𝓝 (Complex.exp G • Q)) :=
     tendsto_iff_norm_sub_tendsto_zero.2
-      (smul_tendsto_tensorPow _ _ Q (tendsto_iff_norm_sub_tendsto_zero.1 (complex_exp_partial_sum_tendsto G)))
+      (smul_tendsto_tensorPow _ _ Q ((complex_sequence_tendsto_iff _ _).1 (complex_exp_partial_sum_tendsto G)))
   calc F.Vprime g * Q
       = (limUnder atTop (fun K => F.partialExpSum g K)) * Q := by rw [hE.limUnder_eq]
                                                         -- `V̌' = exp(X̌)` は部分和 `E_K` の極限（`def_exp`、`matrix_exp_series_converges` (1)）
@@ -630,14 +640,20 @@ theorem Qproj_mul_Vprime (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
   set Q := F.Qproj T
   set G : ℂ := ((F.gval g T : ℝ) : ℂ)
   have hE := F.partialExpSum_tendsto g
+  -- `E_K → V̌'` を `def_matrix_norm` の `‖E_K − V̌'‖ → 0` で読み、ノルムの式を Frobenius ノルムへ読み替える（人手の行ではない）
+  have hE0 : Tendsto (fun K => ‖F.partialExpSum g K - F.Vprime g‖) atTop (𝓝 0) :=
+    ((tensorPow_sequence_tendsto_iff _ _).1 hE).congr fun K => by
+      rw [Matrix.frobenius_norm_def, Real.sqrt_eq_rpow]
+      congr 1
+      exact Finset.sum_congr rfl fun I _ => Finset.sum_congr rfl fun J _ => (Real.rpow_two _).symm
   -- `Q̌_ε E_K → Q̌_ε V̌'`（`matrix_multiplication_continuity_in_right_factor`）
   have hQE : Tendsto (fun K => Q * F.partialExpSum g K) atTop (𝓝 (Q * F.Vprime g)) :=
     tendsto_iff_norm_sub_tendsto_zero.2
-      (mul_left_tendsto_tensorPow Q _ _ (tendsto_iff_norm_sub_tendsto_zero.1 hE))
+      (mul_left_tendsto_tensorPow Q _ _ hE0)
   have hcQ : Tendsto (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) atTop
       (𝓝 (Complex.exp G • Q)) :=
     tendsto_iff_norm_sub_tendsto_zero.2
-      (smul_tendsto_tensorPow _ _ Q (tendsto_iff_norm_sub_tendsto_zero.1 (complex_exp_partial_sum_tendsto G)))
+      (smul_tendsto_tensorPow _ _ Q ((complex_sequence_tendsto_iff _ _).1 (complex_exp_partial_sum_tendsto G)))
   calc Q * F.Vprime g
       = Q * (limUnder atTop (fun K => F.partialExpSum g K)) := by rw [hE.limUnder_eq]
                                                         -- `V̌' = exp(X̌)` は部分和 `E_K` の極限（Step 3 の級数表示）

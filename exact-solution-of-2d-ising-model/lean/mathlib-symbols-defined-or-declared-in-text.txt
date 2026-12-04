@@ -280,6 +280,25 @@ Matrix.frobeniusNormedAddCommGroup@Fin,Fin,Complex@Fin.fintype,Fin.fintype,Compl
 Filter.Tendsto	def_nonnegative_real_sequence_converges_to_zero
 Filter.atTop@Nat@Nat.instPreorder	def_nonnegative_real_sequence_converges_to_zero
 nhds@Real@Real.pseudoMetricSpace	def_nonnegative_real_sequence_converges_to_zero
+# ℂ の列と複素行列の列の収束、行列の列の極限: def_matrix_norm が ℂ の列 a_N → z を |a_N − z| → 0、Mat(n, ℂ) の列 A_N → A を ‖A_N − A‖ → 0
+# （どちらも def_nonnegative_real_sequence_converges_to_zero の意味）と定め、そのときの A を lim_{N→∞} A_N と書く。mathlib の 𝓝 z（ℂ の距離の位相）・
+# 𝓝 A（成分ごとの位相 instTopologicalSpaceMatrix）による Filter.Tendsto はこれと定義として等しくないが、一致を補題一本ずつ complex_sequence_tendsto_iff・
+# matrix_sequence_tendsto_iff（添字 Fin n）・tensorPow_sequence_tendsto_iff（TensorPow M。本文の Mat(2^M, ℂ) で、添字は多重添字の集合 𝓘_M、
+# ノルムの式の和は def_finite_sum_of_real_numbers_over_multi_indices）で示した（DefinitionMatrixAndComplexSequenceConvergence.lean。def_matrix_norm の欄 lean に在る）。
+# 人手の lim は収束する列にだけ定めるもので、Lean は mathlib の limUnder atTop（収束しない列にも選択で値を与える）で書く。収束する列での値が
+# 人手の lim に一致することを補題一本 limUnder_matrix_eq_of_tendsto で示した（definition_of_sqrt_r_positive の Real.sqrt と同じく、本文の定義域の外の値は
+# 人手の lim に対応しない）。limUnder の鍵は Nonempty の証明の頭を含み、定義の本体では補助の定数（evenOddSeriesSum._proof_1）、主張では
+# instNonemptyOfInhabited になるので、二つを載せる（ほかの定義の本体が limUnder を使えば、別の補助の定数の鍵になって落ちる）。
+# **検査の穴**: 三つの nhds の鍵は Filter.Tendsto と組んだ使い方を区別しないので、本文が定めていない使い方（行列や ℂ の関数の点での極限、
+# 点の近傍として ∀ᶠ x in 𝓝 A と書くこと）も通す。nhds@Matrix[Fin,Fin,Complex] と limUnder の二つの鍵は行列の大きさを区別しないので、本文が定めていない
+# 非正方の Matrix (Fin m) (Fin n) ℂ の収束と極限も通す。主張の limUnder の鍵は宣言を区別しないので、ほかの主張が収束しない列の limUnder の値を
+# 述べることも通す（本文の lim は収束する列にだけ定める）。また検査は証明を見ないので、証明の中の limUnder（Vprime_mul_Qproj・Qproj_mul_Vprime の
+# TensorPow M の limUnder など）は鍵に関わらず通る。具体版の定義と主張でこれらの使い方を新しくしない。
+nhds@Complex@NormedCommRing.toSeminormedCommRing	def_matrix_norm
+nhds@Matrix[Fin,Fin,Complex]@instTopologicalSpaceMatrix	def_matrix_norm
+nhds@Ising2D.TensorPow@instTopologicalSpaceMatrix	def_matrix_norm
+Filter.limUnder@Matrix[Fin,Fin,Complex]@instTopologicalSpaceMatrix,Ising2D.evenOddSeriesSum._proof_1	def_matrix_norm
+Filter.limUnder@Matrix[Fin,Fin,Complex]@instTopologicalSpaceMatrix,instNonemptyOfInhabited	def_matrix_norm
 # 実数の関数の微分係数: def_derivative_of_real_function が命題「f は x で微分可能で微分係数は c」を実数解析の定義として外から持ち込み、使う性質
 # （微分係数の一意性と、remark_real_analysis_facts_R3_R4・remark_real_analysis_escape_chapter_E に挙げた微分の公式・(R4)・(R5)・(R6)）を列挙し、f'(x) をその c と定める
 # （f''(x) := (f')'(x) は def_second_derivative_of_real_function。具体版は deriv (deriv f) x で、補題 real_second_deriv_eq_of_hasDerivAt）。

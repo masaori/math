@@ -10,7 +10,7 @@
 （`Representation.lean`）に名前を付け、`HasSum` の和 `S` について `Φ(S)` が `Φ` で移した列の `evenOddSeriesSum` に
 等しいことを述べる。使うのは、`Φ` が連続であること（`Continuous.matrix_reindex`）、和とスカラー倍を保つこと
 （`map_sum`・`map_smul`）、部分和の添字 `Finset.range (N + 1)` と `Fin (N + 1)` の読み替え、係数 `(n! : ℂ)⁻¹` と
-`(1/n!)_ℂ` の読み替え、極限の一意性（`Filter.Tendsto.limUnder_eq`）だけである。いずれも人手の行ではない。
+`(1/n!)_ℂ` の読み替え、`def_matrix_norm` の極限の値（`limUnder_matrix_eq_of_tendsto`）だけである。いずれも人手の行ではない。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExponentialSeriesOfEvenOddPowerTerms
 import Ising2D.Representation
@@ -37,6 +37,6 @@ theorem toFinPow_eq_evenOddSeriesSum_of_hasSum {T : ℕ → TensorPow M} {S : Te
       ← Fin.sum_univ_eq_sum_range (fun n => toFinPowAlgEquiv M (((n.factorial : ℂ))⁻¹ • T n))]
     refine Finset.sum_congr rfl fun n _ => ?_
     rw [map_smul, one_div, Complex.ofReal_inv, Complex.ofReal_natCast]
-  exact h'.limUnder_eq.symm
+  exact (limUnder_matrix_eq_of_tendsto _ _ h').symm
 
 end Ising2D

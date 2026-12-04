@@ -27,7 +27,7 @@
 | 中間目標「ノルムの評価」の `κ` と 8 行 | `evenOddKappa` と `evenOddPartialSum_sub_limit_norm_le` の calc の 8 段 |
 | `scalar_exp_is_limit_of_partial_sums` を `K = ℝ` で `x`・`−x` へ当てて `N_1, N_2` を取る段 | `expPartialSumReal_tendsto`・`evenOddErr_eventually_lt` |
 | `N ≥ max(N_1, N_2)` での `‖S_N − L‖ < ε` の 3 行と「よって `‖S_N − L‖ → 0`」 | `evenOddPartialSum_sub_limit_norm_tendsto` の calc の 3 段 |
-| 級数の和 `Σ_{n=0}^{∞}(1/n!)_ℂ T_n`（部分和の極限） | `evenOddSeriesSum`（`limUnder atTop`） |
+| 級数の和 `Σ_{n=0}^{∞}(1/n!)_ℂ T_n`（部分和の極限） | `evenOddSeriesSum`（`limUnder atTop`。`def_matrix_norm` の `lim` との一致は `limUnder_matrix_eq_of_tendsto`） |
 | 最後の鎖の 3 行と主張 | `exponential_series_of_even_odd_power_terms` の calc の 3 段 |
 
 根拠の当て方:
@@ -71,6 +71,7 @@
 どちらにも必要十分版は置かない。
 -/
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixNorm
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixAndComplexSequenceConvergence
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionComplexAbsoluteValue
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
@@ -512,7 +513,8 @@ theorem evenOddPartialSum_sub_limit_norm_tendsto (A B : Matrix (Fin d) (Fin d) �
         nlinarith                                             -- 人手 3: `κ < κ + 1` と `ε > 0`
 
 /-- 人手の級数の和 `Σ_{n=0}^{∞} (1/n!)_ℂ T_n`（`def_matrix_norm` の「部分和 `S_N` の極限」）。Lean は部分和
-`evenOddPartialSum T N` の `limUnder atTop` で書く（`ClaimEigenvaluesCheckVprime.lean` の `Vprime_mul_Qproj` と同じ書き方）。 -/
+`evenOddPartialSum T N` の `limUnder atTop`（`def_matrix_norm` の `lim`。一致の補題は `DefinitionMatrixAndComplexSequenceConvergence.lean` の
+`limUnder_matrix_eq_of_tendsto`）で書く。 -/
 noncomputable def evenOddSeriesSum (T : ℕ → Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=
   limUnder atTop (fun N => evenOddPartialSum T N)
 
@@ -520,21 +522,22 @@ noncomputable def evenOddSeriesSum (T : ℕ → Matrix (Fin d) (Fin d) ℂ) : Ma
 級数の和は `(cosh x)_ℂ A + (c(sinh x)_ℂ)B` である。
 
 人手の収束 `‖S_N − L‖ → 0`（`evenOddPartialSum_sub_limit_norm_tendsto`）と Lean の `Tendsto … (𝓝 L)` は
-`tendsto_iff_norm_sub_tendsto_zero` で行き来する（人手の行ではない。収束の定義の読み替え）。
-最後の鎖の 3 行と calc の 3 段が 1 対 1 である。2 段目の `Filter.Tendsto.limUnder_eq` は、人手が 1 行目の根拠に添えた
-`matrix_norm_triangle_inequality` (4)（極限の一意性。Lean の具体版は無い）に当たる。 -/
+`def_matrix_norm` の収束の定義との一致の補題 `matrix_sequence_tendsto_iff` で行き来する（人手の行ではない。収束の定義の読み替え）。
+最後の鎖の 3 行と calc の 3 段が 1 対 1 である。2 段目の `limUnder_matrix_eq_of_tendsto`（`def_matrix_norm` の `lim` の値）の証明の中で、
+人手が 1 行目の根拠に添えた `matrix_norm_triangle_inequality` (4)（極限の一意性。Lean の具体版は無い）が効く。 -/
 theorem exponential_series_of_even_odd_power_terms (A B : Matrix (Fin d) (Fin d) ℂ) (x : ℝ) (c : ℂ)
     (T : ℕ → Matrix (Fin d) (Fin d) ℂ)
     (hTe : ∀ n, Even n → T n = (x : ℂ) ^ n • A) (hTo : ∀ n, Odd n → T n = (c * (x : ℂ) ^ n) • B) :
     Tendsto (fun N => evenOddPartialSum T N) atTop (𝓝 (evenOddLimit A B x c))
       ∧ evenOddSeriesSum T = ((Real.cosh x : ℝ) : ℂ) • A + (c * ((Real.sinh x : ℝ) : ℂ)) • B := by
   have hS : Tendsto (fun N => evenOddPartialSum T N) atTop (𝓝 (evenOddLimit A B x c)) :=
-    tendsto_iff_norm_sub_tendsto_zero.2 (evenOddPartialSum_sub_limit_norm_tendsto A B x c T hTe hTo)
+    (matrix_sequence_tendsto_iff _ _).2 (evenOddPartialSum_sub_limit_norm_tendsto A B x c T hTe hTo)
   refine ⟨hS, ?_⟩
   calc evenOddSeriesSum T
       = limUnder atTop (fun N => evenOddPartialSum T N) := rfl
                                                               -- 人手 1: `def_matrix_norm` の級数の和（極限は (4) により一意）
-    _ = evenOddLimit A B x c := hS.limUnder_eq                -- 人手 2: `S_N → L`（`matrix_norm_triangle_inequality` (4) は Lean ではここで効く）
+    _ = evenOddLimit A B x c := limUnder_matrix_eq_of_tendsto _ _ hS
+                                                              -- 人手 2: `S_N → L`（`matrix_norm_triangle_inequality` (4) は Lean ではこの補題の中で効く）
     _ = ((Real.cosh x : ℝ) : ℂ) • A + (c * ((Real.sinh x : ℝ) : ℂ)) • B := rfl
                                                               -- 人手 3: `L` の定義
 

@@ -340,7 +340,6 @@ Ising2D.CheckFermiSetup.commute_nOp_Qproj	Commute@Ising2D.TensorPow@Matrix.instM
 Ising2D.CheckFermiSetup.commute_nOp_Qproj	Finset
 Ising2D.CheckFermiSetup.commute_nOp_nOp	Commute@Ising2D.TensorPow@Matrix.instMulOfFintypeOfAddCommMonoid
 Ising2D.CheckFermiSetup.complex_exp_partial_sum_tendsto	Complex.exp
-Ising2D.CheckFermiSetup.complex_exp_partial_sum_tendsto	nhds@Complex@NormedCommRing.toSeminormedCommRing
 Ising2D.CheckFermiSetup.cre	Finset
 Ising2D.CheckFermiSetup.cre	Membership.mem@Int,Finset@SetLike.instMembership
 Ising2D.CheckFermiSetup.cre	Subtype.val
@@ -486,7 +485,6 @@ Ising2D.CheckFermiSetup.nonzero_elements_of_images_of_check_Q_form_basis	OfNat.o
 Ising2D.CheckFermiSetup.nonzero_elements_of_images_of_check_Q_form_basis	Set.univ
 Ising2D.CheckFermiSetup.partialExpSum	Finset.sum@Nat,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.CheckFermiSetup.partialExpSum_mul_Qproj	Finset
-Ising2D.CheckFermiSetup.partialExpSum_tendsto	nhds@Ising2D.TensorPow@instTopologicalSpaceMatrix
 Ising2D.CheckFermiSetup.prod_step2_cosh	Finset.prod@Fin,Real@Real.instCommMonoid
 Ising2D.CheckFermiSetup.prod_step2_cosh	Real.cosh
 Ising2D.CheckFermiSetup.prod_step2_cosh	Real.exp
@@ -1976,7 +1974,6 @@ Ising2D.evenOddPartialSum_sub_limit_norm_le	Even@Nat@instAddNat
 Ising2D.evenOddPartialSum_sub_limit_norm_le	Odd@Nat@Nat.instSemiring
 Ising2D.evenOddPartialSum_sub_limit_norm_tendsto	Even@Nat@instAddNat
 Ising2D.evenOddPartialSum_sub_limit_norm_tendsto	Odd@Nat@Nat.instSemiring
-Ising2D.evenOddSeriesSum	Filter.limUnder@Matrix[Fin,Fin,Complex]@instTopologicalSpaceMatrix,Ising2D.evenOddSeriesSum._proof_1
 Ising2D.evenOddTerm	Even@Nat@instAddNat
 Ising2D.evenOddTerm	Odd@Nat@Nat.instSemiring
 Ising2D.evenOddTerm_of_even	Even@Nat@instAddNat
@@ -2111,7 +2108,6 @@ Ising2D.exponential_series_of_even_odd_power_terms	Even@Nat@instAddNat
 Ising2D.exponential_series_of_even_odd_power_terms	Odd@Nat@Nat.instSemiring
 Ising2D.exponential_series_of_even_odd_power_terms	Real.cosh
 Ising2D.exponential_series_of_even_odd_power_terms	Real.sinh
-Ising2D.exponential_series_of_even_odd_power_terms	nhds@Matrix[Fin,Fin,Complex]@instTopologicalSpaceMatrix
 Ising2D.extending_independent_family_by_element_outside_span	Fin.snoc
 Ising2D.extending_independent_family_by_element_outside_span	Fintype
 Ising2D.extending_independent_family_by_element_outside_span	Matrix@?,?,Complex
@@ -2121,7 +2117,6 @@ Ising2D.extract_taylor_H1Plus_checkY	HPow.hPow@Nat,Nat,Nat@NPow.toPow
 Ising2D.extract_taylor_H1Plus_checkY	Real.cosh
 Ising2D.extract_taylor_H1Plus_checkY	Real.sinh
 Ising2D.extract_taylor_H1Plus_checkY	SummationFilter.unconditional
-Ising2D.extract_taylor_H1Plus_checkY	nhds@Matrix[Fin,Fin,Complex]@instTopologicalSpaceMatrix
 Ising2D.extract_taylor_H1Plus_checkY	tsum@Ising2D.TensorPow,Nat@Matrix.addCommMonoid,instTopologicalSpaceMatrix
 Ising2D.extract_taylor_H1Plus_checkZ	AlgEquiv@Complex,Ising2D.TensorPow,Matrix[Fin,Fin,Complex]@Complex.instCommSemiring,Matrix.semiring,Matrix.semiring,Matrix.instAlgebra,Matrix.instAlgebra
 Ising2D.extract_taylor_H1Plus_checkZ	DFunLike.coe@AlgEquiv,Ising2D.TensorPow,fun@AlgEquiv.instFunLike
@@ -2129,7 +2124,6 @@ Ising2D.extract_taylor_H1Plus_checkZ	HPow.hPow@Nat,Nat,Nat@NPow.toPow
 Ising2D.extract_taylor_H1Plus_checkZ	Real.cosh
 Ising2D.extract_taylor_H1Plus_checkZ	Real.sinh
 Ising2D.extract_taylor_H1Plus_checkZ	SummationFilter.unconditional
-Ising2D.extract_taylor_H1Plus_checkZ	nhds@Matrix[Fin,Fin,Complex]@instTopologicalSpaceMatrix
 Ising2D.extract_taylor_H1Plus_checkZ	tsum@Ising2D.TensorPow,Nat@Matrix.addCommMonoid,instTopologicalSpaceMatrix
 Ising2D.extract_taylor_H2_checkY	AlgEquiv@Complex,Ising2D.TensorPow,Matrix[Fin,Fin,Complex]@Complex.instCommSemiring,Matrix.semiring,Matrix.semiring,Matrix.instAlgebra,Matrix.instAlgebra
 Ising2D.extract_taylor_H2_checkY	DFunLike.coe@AlgEquiv,Ising2D.TensorPow,fun@AlgEquiv.instFunLike
@@ -2137,7 +2131,6 @@ Ising2D.extract_taylor_H2_checkY	HPow.hPow@Nat,Nat,Nat@NPow.toPow
 Ising2D.extract_taylor_H2_checkY	Real.cosh
 Ising2D.extract_taylor_H2_checkY	Real.sinh
 Ising2D.extract_taylor_H2_checkY	SummationFilter.unconditional
-Ising2D.extract_taylor_H2_checkY	nhds@Matrix[Fin,Fin,Complex]@instTopologicalSpaceMatrix
 Ising2D.extract_taylor_H2_checkY	tsum@Ising2D.TensorPow,Nat@Matrix.addCommMonoid,instTopologicalSpaceMatrix
 Ising2D.extract_taylor_H2_checkZ	AlgEquiv@Complex,Ising2D.TensorPow,Matrix[Fin,Fin,Complex]@Complex.instCommSemiring,Matrix.semiring,Matrix.semiring,Matrix.instAlgebra,Matrix.instAlgebra
 Ising2D.extract_taylor_H2_checkZ	DFunLike.coe@AlgEquiv,Ising2D.TensorPow,fun@AlgEquiv.instFunLike
@@ -2145,7 +2138,6 @@ Ising2D.extract_taylor_H2_checkZ	HPow.hPow@Nat,Nat,Nat@NPow.toPow
 Ising2D.extract_taylor_H2_checkZ	Real.cosh
 Ising2D.extract_taylor_H2_checkZ	Real.sinh
 Ising2D.extract_taylor_H2_checkZ	SummationFilter.unconditional
-Ising2D.extract_taylor_H2_checkZ	nhds@Matrix[Fin,Fin,Complex]@instTopologicalSpaceMatrix
 Ising2D.extract_taylor_H2_checkZ	tsum@Ising2D.TensorPow,Nat@Matrix.addCommMonoid,instTopologicalSpaceMatrix
 Ising2D.fFirst	Real.cosh
 Ising2D.fFirst	Real.sinh
