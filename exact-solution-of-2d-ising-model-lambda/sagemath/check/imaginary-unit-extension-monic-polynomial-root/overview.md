@@ -4,8 +4,8 @@
 
 **対象ラベル**: `claim_imaginary_unit_extension_monic_polynomial_root`
 
-- 実行日: 2026-11-21
-- 結果: 全検査通過（PASS 131）
+- 実行日: 2026-12-04
+- 結果: 全検査通過（PASS 146）
 - 帰属: 標本は `QQbar` の厳密な元と `QQbar[t]` の多項式。浮動小数点は使わない。
 - 標本: $F=$ 実代数的数の全体（`AA`。正の元は平方で、奇数次の多項式は根を持つので主張の仮定を満たす）、$\omega=i$、$\mathrm{Lin}_F(\omega)=\overline{\mathbb{Q}}$、$\mathrm{cj}_\omega(a+bi)=a-bi$。番号 $d$ の係数が 1 の多項式五つ（次数 1〜4、係数に虚部を持つものと持たないもの）。
 

@@ -14,6 +14,10 @@ Equiv.Perm	def_row_permutation
 Fin	def_qbar_multivariate_polynomial_ring
 # 等号は本文で同じ集合の元として宣言し、Lean の Eq に対応する。
 Eq	def_equality_notation
+# 論理積・論理和・存在量化は本文の各記法に対応する。
+And	def_conjunction_notation
+Or	def_disjunction_notation
+Exists	def_existential_notation
 # 自然数の数詞は本文で零からの自然数として宣言した数に対応する。
 OfNat.ofNat@Nat,0@instOfNatNat	def_natural_numbers_notation
 OfNat.ofNat@Nat,15@instOfNatNat	def_natural_numbers_notation

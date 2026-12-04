@@ -341,6 +341,66 @@ const chapter_tools = defineSection({
                       },
                       {
                         role: "prerequisiteDefinition",
+                        element: {
+                          id: "tools_definition_conjunction_notation",
+                          kind: "definition",
+                          title: { text: "論理積の記法" },
+                          labels: ["def_conjunction_notation"],
+                          habitat: "none",
+                          statement: [
+                            paragraph([
+                              "命題 ", math(String.raw`P,Q`), " に対し、",
+                              math(String.raw`P\land Q`),
+                              " は両方が成り立つことを表す。Lean の ",
+                              math(String.raw`\texttt{And}`),
+                              " はこの論理積に対応する。",
+                            ]),
+                          ],
+                        },
+                      },
+                      {
+                        role: "prerequisiteDefinition",
+                        element: {
+                          id: "tools_definition_disjunction_notation",
+                          kind: "definition",
+                          title: { text: "論理和の記法" },
+                          labels: ["def_disjunction_notation"],
+                          habitat: "none",
+                          statement: [
+                            paragraph([
+                              "命題 ", math(String.raw`P,Q`), " に対し、",
+                              math(String.raw`P\lor Q`),
+                              " は少なくとも一方が成り立つことを表す。Lean の ",
+                              math(String.raw`\texttt{Or}`),
+                              " はこの論理和に対応する。",
+                            ]),
+                          ],
+                        },
+                      },
+                      {
+                        role: "prerequisiteDefinition",
+                        element: {
+                          id: "tools_definition_existential_notation",
+                          kind: "definition",
+                          title: { text: "存在量化の記法" },
+                          labels: ["def_existential_notation"],
+                          habitat: "none",
+                          statement: [
+                            paragraph([
+                              "集合 ", math(String.raw`X`), " とその元についての条件 ",
+                              math(String.raw`P(x)`), " に対し、",
+                              math(String.raw`\exists x\in X,\ P(x)`),
+                              " は ", math(String.raw`P(x)`),
+                              " を満たす ", math(String.raw`x\in X`),
+                              " があることを表す。Lean の ",
+                              math(String.raw`\texttt{Exists}`),
+                              " はこの存在量化に対応する。",
+                            ]),
+                          ],
+                        },
+                      },
+                      {
+                        role: "prerequisiteDefinition",
                         element:
                           {
                             id: "free_entropy_definition_prime_exponent",
@@ -46816,8 +46876,10 @@ d
 &&\bigl(\because\ h\text{ の置き方}\bigr)\\
 &=\mathrm{ac}_d(g)\cdot\mathrm{ac}_d\bigl(\mathrm{cjp}_{\omega}(g)\bigr)
 &&\bigl(\because\ \blkref{claim_qbar_poly_product_top_coefficient}\text{ を }a:=d,\ b:=d\text{ へ当てる、仮定は }g\text{ の仮定と (二)}\bigr)\\
+&=1\cdot\mathrm{ac}_d\bigl(\mathrm{cjp}_{\omega}(g)\bigr)
+&&\bigl(\because\ g\text{ の仮定}\bigr)\\
 &=1\cdot1
-&&\bigl(\because\ g\text{ の仮定と (二)}\bigr)\\
+&&\bigl(\because\ \mathrm{ac}_d\bigl(\mathrm{cjp}_{\omega}(g)\bigr)=1\text{（(二)）}\bigr)\\
 &=1
 &&\bigl(\because\ \overline{\mathbb{Q}}\text{ の積の単位元}\bigr)
 \end{aligned}`),

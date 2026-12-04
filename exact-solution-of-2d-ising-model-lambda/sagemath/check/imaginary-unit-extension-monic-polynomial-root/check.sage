@@ -52,7 +52,10 @@ for g in samples:
     # (四)
     for k in range(2 * d + 1, 2 * d + 4):
         check(h[k] == 0, "(四) k > d + d での係数")
-    check(h[2 * d] == g[d] * gc[d] == 1 * 1 == 1, "(四) 番号 d + d の係数の式鎖")
+    check(h[2 * d] == g[d] * gc[d], "(四) 最高次の係数の積")
+    check(g[d] * gc[d] == 1 * gc[d], "(四) g の最高次係数")
+    check(1 * gc[d] == 1 * 1, "(四) 共役多項式の最高次係数")
+    check(1 * 1 == 1, "(四) 積の単位元")
     # 主張: h の全ての根 z について、場合分けの二通りを確かめる
     for (z, _) in h.roots(QQbar):
         check(h(z) == 0, "z は h の根")
