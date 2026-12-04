@@ -2,6 +2,8 @@
 
 2026-12-04（並列）: 複素行列版イジングの Lean の点検の直し。行「行列とその演算」（未定義の記号（並列））の四単位目のうち、ϱ（成分が実数の複素行列から実数の行列への写像）が積と冪を保つ主張の具体版を、添字が任意の型から本文と同じ一般の大きさの `Fin` の行列の版にし、本文が引く `Mat(2^M, ℂ)` の版 `*_tensorPow` を ν^{-1} で導いた。`Fin` の添字の実数の行列の型・積・単位行列・冪と ℂ の冪を、一致の補題を本文の欄 `lean` に足して許可の一覧に載せた。未定義の記号の台帳 4,594→4,564。注意: 未定義の記号の検査（UndefinedSymbols.lean）は書き出しのファイル `.lake/mathlib-symbols-undefined-in-text/symbols.tsv` を消してから書くので、同じ作業ツリーで二つ同時に走らせると片方が空の書き出しを読み、台帳の全行が「使用でなくなった」と出る。レビューのサブエージェントには検査を走らせないよう指示する。次: 四単位目の残り（添字が任意の型の ℂ・ℝ の行列とその演算、交換子、`TConj`・`TV` を `TensorPow M` へ絞ること）。
 
+2026-12-04: 複素行列版イジングの Lean の一対一の行「ℂ が体をなすこと」の九単位目。本文「計算公式」の 6 ブロック（`real_inclusion_of_one_half_is_inverse_of_two`・`real_inclusion_preserves_inverse`・`square_of_complex_number_is_product`・`finite_sum_with_single_nonzero_term`・`matrix_times_adjugate_two_by_two`・`adjugate_times_matrix_two_by_two`）の具体版で、本文が ℂ の体の性質を引く段を取り出し補題に替えた。一対一の台帳 1,231→1,225。逆元の段は mathlib のまま、`nonzero_kernel_iff_det_zero_two_by_two` は `ring` の段を開く単位として残した。
+
 2026-12-04: 複素行列版イジングの Lean の一対一の行「ℂ が体をなすこと」の八単位目。本文「A_θ への帰着」の章の 5 ブロック（`pair_of_matrices_times_matrix_times_column_associative`・`exponential_series_of_even_odd_power_terms`・`extract_taylor_coefficient_of_check_Z_Y`・`nesting_of_commutator_of_H_and_check_Z`・`antiperiodic_exp_sum`）の具体版で、本文が ℂ の体の性質を引く段を取り出し補題に替えた。一対一の台帳 1,236→1,231。同じ章の残り（係数変換の `ring` の段・半整数位相の別経路・差の分配 1 段）は行「本文の引用と具体版の依存のずれ」で直す。
 
 2026-12-04: 複素行列版イジングの Lean の一対一の行「ℂ が体をなすこと」の七単位目。本文「対角化と指数関数の形」の章の 4 ブロック（`det_A_theta_tilde`・`relation_of_gamma_2_theta_tilde`・`eigenvector_of_A_theta_tilde`・`diagonalization_check_P_D`）の具体版で、本文が ℂ の体の性質を引く段を取り出し補題に替えた。`det_checkPmat_ne_zero` を `diagonalization_check_P_D` の欄 lean に足した。一対一の台帳 1,294→1,236。同じ章の残り 5 ブロックは別経路か分離の行で直す。行「指数関数」の (1) は極限・階乗・和の範囲の記号の許可が先に要る。

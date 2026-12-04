@@ -34,6 +34,7 @@
   「逆元の一意性」でそれが `h` に等しいことは `inv_eq_detInv_smul_adjTwo`（一意性の 5 行の鎖を `h_1 → B⁻¹` で書いたもの。
   mathlib との接点は `B⁻¹` が左逆元であること `Matrix.nonsing_inv_mul` の 1 段だけ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNonzeroKernelIffDetZeroTwoByTwo
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOne
@@ -66,7 +67,7 @@ theorem mul_adjTwo_apply_00 (B : Matrix (Fin 2) (Fin 2) ℂ) :
     _ = B 0 0 * B 1 1 + (-(B 0 1 * B 1 0)) := by rw [mul_neg_eq_neg_mul_complex] -- `complex_times_negation_is_negation_of_product_in_cc`
     _ = B 0 0 * B 1 1 - B 0 1 * B 1 0 := (sub_eq_add_neg _ _).symm             -- `def_complex_difference` を右辺から左辺へ
     _ = B.det := (det_two_by_two_def B).symm                                   -- `def_det_two_by_two` を右辺から左辺へ
-    _ = B.det * 1 := (mul_one _).symm                                          -- 積の単位元を右辺から左辺へ
+    _ = B.det * 1 := (complex_numbers_form_a_field_mul_one _).symm                                          -- 積の単位元を右辺から左辺へ
     _ = B.det * kroneckerDelta (0 : Fin 2) 0 := by rw [kroneckerDelta_self]              -- `def_kronecker_delta` を右辺から左辺へ
     _ = B.det * (1 : Matrix (Fin 2) (Fin 2) ℂ) 0 0 := by rw [identity_matrix_apply] -- `def_identity_matrix` を右辺から左辺へ
     _ = (B.det • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 0 0 := (matrix_smul_apply _ _ _ _).symm
@@ -78,7 +79,7 @@ theorem mul_adjTwo_apply_01 (B : Matrix (Fin 2) (Fin 2) ℂ) :
       = B 0 0 * adjTwo B 0 1 + B 0 1 * adjTwo B 1 1 := mul_two_apply _ _ _ _   -- `mat_mult`
     _ = B 0 0 * (-B 0 1) + B 0 1 * B 0 0 := rfl                                -- `def_adjugate_two_by_two`
     _ = (-(B 0 0 * B 0 1)) + B 0 1 * B 0 0 := by rw [mul_neg_eq_neg_mul_complex] -- `complex_times_negation_is_negation_of_product_in_cc`
-    _ = (-(B 0 0 * B 0 1)) + B 0 0 * B 0 1 := by rw [mul_comm (B 0 1) (B 0 0)] -- 積の可換律
+    _ = (-(B 0 0 * B 0 1)) + B 0 0 * B 0 1 := by rw [complex_numbers_form_a_field_mul_comm (B 0 1) (B 0 0)] -- 積の可換律
     _ = 0 := neg_add_self_complex _                                            -- `negation_plus_self_is_zero_in_cc`
     _ = B.det * 0 := (complex_times_zero_is_zero _).symm  -- `complex_times_zero_is_zero` を右辺から左辺へ
     _ = B.det * kroneckerDelta (0 : Fin 2) 1 := by rw [kroneckerDelta_of_ne (by decide)] -- `def_kronecker_delta` を右辺から左辺へ
@@ -92,8 +93,8 @@ theorem mul_adjTwo_apply_10 (B : Matrix (Fin 2) (Fin 2) ℂ) :
       = B 1 0 * adjTwo B 0 0 + B 1 1 * adjTwo B 1 0 := mul_two_apply _ _ _ _   -- `mat_mult`
     _ = B 1 0 * B 1 1 + B 1 1 * (-B 1 0) := rfl                                -- `def_adjugate_two_by_two`
     _ = B 1 0 * B 1 1 + (-(B 1 1 * B 1 0)) := by rw [mul_neg_eq_neg_mul_complex] -- `complex_times_negation_is_negation_of_product_in_cc`
-    _ = B 1 0 * B 1 1 + (-(B 1 0 * B 1 1)) := by rw [mul_comm (B 1 1) (B 1 0)] -- 積の可換律
-    _ = (-(B 1 0 * B 1 1)) + B 1 0 * B 1 1 := add_comm _ _                     -- 加法の可換律
+    _ = B 1 0 * B 1 1 + (-(B 1 0 * B 1 1)) := by rw [complex_numbers_form_a_field_mul_comm (B 1 1) (B 1 0)] -- 積の可換律
+    _ = (-(B 1 0 * B 1 1)) + B 1 0 * B 1 1 := complex_numbers_form_a_field_add_comm _ _                     -- 加法の可換律
     _ = 0 := neg_add_self_complex _                                            -- `negation_plus_self_is_zero_in_cc`
     _ = B.det * 0 := (complex_times_zero_is_zero _).symm  -- `complex_times_zero_is_zero` を右辺から左辺へ
     _ = B.det * kroneckerDelta (1 : Fin 2) 0 := by rw [kroneckerDelta_of_ne (by decide)] -- `def_kronecker_delta` を右辺から左辺へ
@@ -107,12 +108,12 @@ theorem mul_adjTwo_apply_11 (B : Matrix (Fin 2) (Fin 2) ℂ) :
       = B 1 0 * adjTwo B 0 1 + B 1 1 * adjTwo B 1 1 := mul_two_apply _ _ _ _   -- `mat_mult`
     _ = B 1 0 * (-B 0 1) + B 1 1 * B 0 0 := rfl                                -- `def_adjugate_two_by_two`
     _ = (-(B 1 0 * B 0 1)) + B 1 1 * B 0 0 := by rw [mul_neg_eq_neg_mul_complex] -- `complex_times_negation_is_negation_of_product_in_cc`
-    _ = B 1 1 * B 0 0 + (-(B 1 0 * B 0 1)) := add_comm _ _                     -- 加法の可換律
+    _ = B 1 1 * B 0 0 + (-(B 1 0 * B 0 1)) := complex_numbers_form_a_field_add_comm _ _                     -- 加法の可換律
     _ = B 0 0 * B 1 1 + (-(B 0 1 * B 1 0)) := by
-        rw [mul_comm (B 1 1) (B 0 0), mul_comm (B 1 0) (B 0 1)]               -- 積の可換律を 2 か所へ
+        rw [complex_numbers_form_a_field_mul_comm (B 1 1) (B 0 0), complex_numbers_form_a_field_mul_comm (B 1 0) (B 0 1)]               -- 積の可換律を 2 か所へ
     _ = B 0 0 * B 1 1 - B 0 1 * B 1 0 := (sub_eq_add_neg _ _).symm             -- `def_complex_difference` を右辺から左辺へ
     _ = B.det := (det_two_by_two_def B).symm                                   -- `def_det_two_by_two` を右辺から左辺へ
-    _ = B.det * 1 := (mul_one _).symm                                          -- 積の単位元を右辺から左辺へ
+    _ = B.det * 1 := (complex_numbers_form_a_field_mul_one _).symm                                          -- 積の単位元を右辺から左辺へ
     _ = B.det * kroneckerDelta (1 : Fin 2) 1 := by rw [kroneckerDelta_self]              -- `def_kronecker_delta` を右辺から左辺へ
     _ = B.det * (1 : Matrix (Fin 2) (Fin 2) ℂ) 1 1 := by rw [identity_matrix_apply] -- `def_identity_matrix` を右辺から左辺へ
     _ = (B.det • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 1 1 := (matrix_smul_apply _ _ _ _).symm
@@ -136,10 +137,10 @@ theorem adjTwo_mul_apply_00 (B : Matrix (Fin 2) (Fin 2) ℂ) :
       = adjTwo B 0 0 * B 0 0 + adjTwo B 0 1 * B 1 0 := mul_two_apply _ _ _ _   -- `mat_mult`
     _ = B 1 1 * B 0 0 + (-B 0 1) * B 1 0 := rfl                                -- `def_adjugate_two_by_two`
     _ = B 1 1 * B 0 0 + (-(B 0 1 * B 1 0)) := by rw [neg_mul_eq_neg_mul_complex] -- `negation_times_complex_is_negation_of_product_in_cc`
-    _ = B 0 0 * B 1 1 + (-(B 0 1 * B 1 0)) := by rw [mul_comm (B 1 1) (B 0 0)] -- 積の可換律
+    _ = B 0 0 * B 1 1 + (-(B 0 1 * B 1 0)) := by rw [complex_numbers_form_a_field_mul_comm (B 1 1) (B 0 0)] -- 積の可換律
     _ = B 0 0 * B 1 1 - B 0 1 * B 1 0 := (sub_eq_add_neg _ _).symm             -- `def_complex_difference` を右辺から左辺へ
     _ = B.det := (det_two_by_two_def B).symm                                   -- `def_det_two_by_two` を右辺から左辺へ
-    _ = B.det * 1 := (mul_one _).symm                                          -- 積の単位元を右辺から左辺へ
+    _ = B.det * 1 := (complex_numbers_form_a_field_mul_one _).symm                                          -- 積の単位元を右辺から左辺へ
     _ = B.det * kroneckerDelta (0 : Fin 2) 0 := by rw [kroneckerDelta_self]              -- `def_kronecker_delta` を右辺から左辺へ
     _ = B.det * (1 : Matrix (Fin 2) (Fin 2) ℂ) 0 0 := by rw [identity_matrix_apply] -- `def_identity_matrix` を右辺から左辺へ
     _ = (B.det • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 0 0 := (matrix_smul_apply _ _ _ _).symm
@@ -151,8 +152,8 @@ theorem adjTwo_mul_apply_01 (B : Matrix (Fin 2) (Fin 2) ℂ) :
       = adjTwo B 0 0 * B 0 1 + adjTwo B 0 1 * B 1 1 := mul_two_apply _ _ _ _   -- `mat_mult`
     _ = B 1 1 * B 0 1 + (-B 0 1) * B 1 1 := rfl                                -- `def_adjugate_two_by_two`
     _ = B 1 1 * B 0 1 + (-(B 0 1 * B 1 1)) := by rw [neg_mul_eq_neg_mul_complex] -- `negation_times_complex_is_negation_of_product_in_cc`
-    _ = B 1 1 * B 0 1 + (-(B 1 1 * B 0 1)) := by rw [mul_comm (B 0 1) (B 1 1)] -- 積の可換律
-    _ = (-(B 1 1 * B 0 1)) + B 1 1 * B 0 1 := add_comm _ _                     -- 加法の可換律
+    _ = B 1 1 * B 0 1 + (-(B 1 1 * B 0 1)) := by rw [complex_numbers_form_a_field_mul_comm (B 0 1) (B 1 1)] -- 積の可換律
+    _ = (-(B 1 1 * B 0 1)) + B 1 1 * B 0 1 := complex_numbers_form_a_field_add_comm _ _                     -- 加法の可換律
     _ = 0 := neg_add_self_complex _                                            -- `negation_plus_self_is_zero_in_cc`
     _ = B.det * 0 := (complex_times_zero_is_zero _).symm  -- `complex_times_zero_is_zero` を右辺から左辺へ
     _ = B.det * kroneckerDelta (0 : Fin 2) 1 := by rw [kroneckerDelta_of_ne (by decide)] -- `def_kronecker_delta` を右辺から左辺へ
@@ -166,7 +167,7 @@ theorem adjTwo_mul_apply_10 (B : Matrix (Fin 2) (Fin 2) ℂ) :
       = adjTwo B 1 0 * B 0 0 + adjTwo B 1 1 * B 1 0 := mul_two_apply _ _ _ _   -- `mat_mult`
     _ = (-B 1 0) * B 0 0 + B 0 0 * B 1 0 := rfl                                -- `def_adjugate_two_by_two`
     _ = (-(B 1 0 * B 0 0)) + B 0 0 * B 1 0 := by rw [neg_mul_eq_neg_mul_complex] -- `negation_times_complex_is_negation_of_product_in_cc`
-    _ = (-(B 1 0 * B 0 0)) + B 1 0 * B 0 0 := by rw [mul_comm (B 0 0) (B 1 0)] -- 積の可換律
+    _ = (-(B 1 0 * B 0 0)) + B 1 0 * B 0 0 := by rw [complex_numbers_form_a_field_mul_comm (B 0 0) (B 1 0)] -- 積の可換律
     _ = 0 := neg_add_self_complex _                                            -- `negation_plus_self_is_zero_in_cc`
     _ = B.det * 0 := (complex_times_zero_is_zero _).symm  -- `complex_times_zero_is_zero` を右辺から左辺へ
     _ = B.det * kroneckerDelta (1 : Fin 2) 0 := by rw [kroneckerDelta_of_ne (by decide)] -- `def_kronecker_delta` を右辺から左辺へ
@@ -180,11 +181,11 @@ theorem adjTwo_mul_apply_11 (B : Matrix (Fin 2) (Fin 2) ℂ) :
       = adjTwo B 1 0 * B 0 1 + adjTwo B 1 1 * B 1 1 := mul_two_apply _ _ _ _   -- `mat_mult`
     _ = (-B 1 0) * B 0 1 + B 0 0 * B 1 1 := rfl                                -- `def_adjugate_two_by_two`
     _ = (-(B 1 0 * B 0 1)) + B 0 0 * B 1 1 := by rw [neg_mul_eq_neg_mul_complex] -- `negation_times_complex_is_negation_of_product_in_cc`
-    _ = B 0 0 * B 1 1 + (-(B 1 0 * B 0 1)) := add_comm _ _                     -- 加法の可換律
-    _ = B 0 0 * B 1 1 + (-(B 0 1 * B 1 0)) := by rw [mul_comm (B 1 0) (B 0 1)] -- 積の可換律
+    _ = B 0 0 * B 1 1 + (-(B 1 0 * B 0 1)) := complex_numbers_form_a_field_add_comm _ _                     -- 加法の可換律
+    _ = B 0 0 * B 1 1 + (-(B 0 1 * B 1 0)) := by rw [complex_numbers_form_a_field_mul_comm (B 1 0) (B 0 1)] -- 積の可換律
     _ = B 0 0 * B 1 1 - B 0 1 * B 1 0 := (sub_eq_add_neg _ _).symm             -- `def_complex_difference` を右辺から左辺へ
     _ = B.det := (det_two_by_two_def B).symm                                   -- `def_det_two_by_two` を右辺から左辺へ
-    _ = B.det * 1 := (mul_one _).symm                                          -- 積の単位元を右辺から左辺へ
+    _ = B.det * 1 := (complex_numbers_form_a_field_mul_one _).symm                                          -- 積の単位元を右辺から左辺へ
     _ = B.det * kroneckerDelta (1 : Fin 2) 1 := by rw [kroneckerDelta_self]              -- `def_kronecker_delta` を右辺から左辺へ
     _ = B.det * (1 : Matrix (Fin 2) (Fin 2) ℂ) 1 1 := by rw [identity_matrix_apply] -- `def_identity_matrix` を右辺から左辺へ
     _ = (B.det • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 1 1 := (matrix_smul_apply _ _ _ _).symm

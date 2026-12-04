@@ -22,7 +22,7 @@
   （`ClaimRealInclusionPreservesFiniteSum.lean` と同じ読み替え）。
 - `finite_sum_of_complex_zeros` は具体版が無く `Finset.sum_const_zero`（`ClaimSigmaZDiagonalAction.lean` と同じ扱い）。
   `0_ℂ + z = z`（`complex_zero_plus_is_original`）は具体版 `complex_zero_plus_is_original`、
-  `complex_numbers_form_a_field` の加法の単位元（`z + 0_ℂ = z`）は `add_zero`。
+  `complex_numbers_form_a_field` の加法の単位元（`z + 0_ℂ = z`）は取り出し補題 `complex_numbers_form_a_field_add_zero`。
 - 人手の場合分け「`n = m+1` のとき」「`n ∈ {1, …, m}` のとき」は、Lean では `n = Fin.last (m + 1)` か、
   ある `n' : Fin (m + 1)` で `n = Fin.castSucc n'` か、の場合分けである（`Fin.eq_castSucc_or_eq_last`）。
   後者では人手の `n ∈ {1, …, m}` を `Fin (m + 1)` の元として読んだものが `n'` で、帰納法の仮定を `n'` へ当てる。
@@ -32,6 +32,7 @@
   `real_inclusion_of_finite_sum_fintype` と同じ扱い）。人手の主張を引く側で、添字が `{1, …, m}` を並べ替えた集合
   （例えば Step 6 の多重添字 `Fin M → Fin 4`）のときに使う。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Complex.Basic
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
@@ -66,7 +67,7 @@ theorem finite_sum_with_single_nonzero_term_succ :
             rw [finite_sum_with_single_nonzero_term_succ m (fun j => z (Fin.castSucc j)) n'
               (fun j hj => hz _ (fun h => hj (Fin.castSucc_injective _ h)))]      -- 帰納法の仮定を `z_1, …, z_m` と `n` へ
         _ = z (Fin.castSucc n') + 0 := by rw [hlast]                               -- `z_{m+1} = 0_ℂ`
-        _ = z (Fin.castSucc n') := add_zero _                                      -- `complex_numbers_form_a_field` の加法の単位元
+        _ = z (Fin.castSucc n') := complex_numbers_form_a_field_add_zero _                                      -- `complex_numbers_form_a_field` の加法の単位元
 
 /-- **人手 `finite_sum_with_single_nonzero_term`**（添字が有限型 `κ` の和）。
 `κ` に固定した番号を付けて `Fin (m + 1)` の上の和へ移し、`finite_sum_with_single_nonzero_term_succ` を当てて番号を外す。 -/

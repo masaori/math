@@ -16,6 +16,7 @@
 必要十分版は `Ising2D/NecSuf/SquareIsProduct.lean`、具体版をその系として導くのは
 `ClaimSquareOfComplexNumberIsProductFromNecSuf.lean`。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Data.Complex.Basic
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
@@ -28,6 +29,6 @@ theorem square_of_complex_number_is_product (z : ℂ) : z ^ 2 = z * z :=
       = z ^ 1 * z := (complex_pow_zero_and_succ z).2 1                                             -- `z^{m+1} := z^m z`（`m → 1`）
     _ = (z ^ 0 * z) * z := by rw [(complex_pow_zero_and_succ z).2 0]                               -- `z^{m+1} := z^m z`（`m → 0`）
     _ = (1 * z) * z := by rw [(complex_pow_zero_and_succ z).1]                                     -- `z^0 := 1_ℂ`
-    _ = z * z := by rw [one_mul z]                                            -- `complex_numbers_form_a_field` の積の単位元
+    _ = z * z := by rw [complex_numbers_form_a_field_one_mul z]                                            -- `complex_numbers_form_a_field` の積の単位元
 
 end Ising2D
