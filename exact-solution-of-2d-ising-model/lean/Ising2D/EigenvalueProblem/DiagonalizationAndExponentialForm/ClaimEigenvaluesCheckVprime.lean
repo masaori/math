@@ -30,6 +30,7 @@ Step 3・Step 3' の具体版 `Vprime_mul_Qproj`・`Qproj_mul_Vprime` は人手�
 （`TheoremMaxEigenvalueSimple.lean` で `gammaFn` との同定と狭義正値性を証明する）。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumFromIndexZero
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimCheckJointEigenspace
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesDistributesInLeftFactorFromNecSuf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesDistributesInRightFactorFromNecSuf
@@ -457,7 +458,8 @@ noncomputable def partialExpSum (g : CheckIdx M → ℝ) (K : ℕ) : TensorPow M
 /-- **原文 `eigenvalues_of_check_Vprime` Step 3 の部分和の鎖**: `E_K Q̌_ε = (Σ_{k=0}^{K} (1/k!) ǧ(ε)^k) Q̌_ε`。人手の 8 行と 1 対 1 の calc。
 人手の `Σ_{j=1}^{K+1}` は `Fin (K + 1)` の上の和で、人手の `j − 1` が Lean の `(j : ℕ)` に当たる。
 `def_finite_sum_of_matrices_from_index_zero`・`def_finite_sum_of_complex_numbers_from_index_zero` の式（添字 `0` からの和を添字 `1` からの和へずらす）は
-mathlib の `Finset.sum_range`（`Σ_{i ∈ range n} f i = Σ_{i : Fin n} f i`）で出す。
+行列の和は mathlib の `Finset.sum_range`（`Σ_{i ∈ range n} f i = Σ_{i : Fin n} f i`）で、複素数の和は
+`def_finite_sum_of_complex_numbers_from_index_zero` の具体版 `finset_sum_range_complex_eq_finite_sum_of_complex_numbers_from_index_zero` で出す。
 和の各項へ同じ主張を同時に適用する行（人手の「各項へ」）は `Finset.sum_congr` で書く。 -/
 theorem partialExpSum_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) (K : ℕ) :
     F.partialExpSum g K * F.Qproj T
@@ -485,7 +487,8 @@ theorem partialExpSum_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M
     _ = (∑ j : Fin (K + 1), (1 / ((j : ℕ).factorial : ℂ)) * G ^ (j : ℕ)) • Q := finite_sum_smul_one_tensorPow K _ Q
                                                         -- `finite_sum_of_scalar_multiples_of_one_matrix`（`r → K + 1`）
     _ = (∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) * G ^ k) • Q := by
-          rw [Finset.sum_range (fun k => (1 / (k.factorial : ℂ)) * G ^ k)]
+          rw [(finset_sum_range_complex_eq_finite_sum_of_complex_numbers_from_index_zero (K + 1)
+            (fun k => (1 / (k.factorial : ℂ)) * G ^ k))]
                                                         -- `def_finite_sum_of_complex_numbers_from_index_zero`（項 `(1/k!)ǧ(ε)^k`）を右辺から左辺へ
 
 /-- **原文 `eigenvalues_of_check_Vprime` Step 3' の部分和の鎖**: `Q̌_ε E_K = (Σ_{k=0}^{K} (1/k!) ǧ(ε)^k) Q̌_ε`。人手の 8 行と 1 対 1 の calc
@@ -516,7 +519,8 @@ theorem Qproj_mul_partialExpSum (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M
     _ = (∑ j : Fin (K + 1), (1 / ((j : ℕ).factorial : ℂ)) * G ^ (j : ℕ)) • Q := finite_sum_smul_one_tensorPow K _ Q
                                                         -- `finite_sum_of_scalar_multiples_of_one_matrix`（`r → K + 1`）
     _ = (∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) * G ^ k) • Q := by
-          rw [Finset.sum_range (fun k => (1 / (k.factorial : ℂ)) * G ^ k)]
+          rw [(finset_sum_range_complex_eq_finite_sum_of_complex_numbers_from_index_zero (K + 1)
+            (fun k => (1 / (k.factorial : ℂ)) * G ^ k))]
                                                         -- `def_finite_sum_of_complex_numbers_from_index_zero`（項 `(1/k!)ǧ(ε)^k`）を右辺から左辺へ
 
 /-- **原文 `eigenvalues_of_check_Vprime` Step 4 の最初の鎖**: `y = Q̌_ε x` なら `Q̌_ε y = y`。

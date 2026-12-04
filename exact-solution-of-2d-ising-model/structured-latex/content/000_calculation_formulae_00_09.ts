@@ -4437,12 +4437,21 @@ T_B(X - W)
     kind: "definition",
     title: { text: "添字が 0 から始まる複素数の有限和" },
     labels: ["def_finite_sum_of_complex_numbers_from_index_zero"],
+    lean: ["Ising2D.finset_sum_range_complex_eq_finite_sum_of_complex_numbers_from_index_zero"],
     statement: [
       paragraph([
-        math(String.raw`K \in \mathbb{Z}_{\geq 0}`),
-        "、",
+        math(String.raw`K \in \mathbb{Z}`),
+        "（",
+        math(String.raw`K \geq -1`),
+        "）、",
         math(String.raw`z_0,\dots,z_K \in \mathbb{C}`),
-        " について、有限和 ",
+        "（添字の集合 ",
+        math(String.raw`\{k \in \mathbb{Z} \mid 0 \leq k \leq K\}`),
+        " から ",
+        math(String.raw`\mathbb{C}`),
+        " への写像。",
+        math(String.raw`K = -1`),
+        " のときは添字の集合が空で、項を一つも持たない）について、有限和 ",
         math(String.raw`\sum_{k=0}^{K} z_k \in \mathbb{C}`),
         " を",
       ]),
@@ -4456,7 +4465,13 @@ T_B(X - W)
         math(String.raw`j`),
         " 番目の項を ",
         math(String.raw`z_{j-1}`),
-        " とする）である。",
+        " とする。",
+        math(String.raw`K + 1 \in \mathbb{Z}_{\geq 0}`),
+        " である）である。",
+        math(String.raw`K = -1`),
+        " のとき右辺は項の無い和 ",
+        math(String.raw`\sum_{j=1}^{0} z_{j-1} = 0_{\mathbb{C}}`),
+        " である。",
       ]),
     ],
     conversion: {
@@ -4464,6 +4479,9 @@ T_B(X - W)
       notes: [
         "2026-11-03（Lean の通しの証明のゴールラインの確認）: 原文（Typst）に対応ブロックは無い。eigenvalues_of_check_Vprime の Step 3・Step 3' の部分和 Σ_{k=0}^{K} は添字が 0 から始まり、" +
           "def_finite_sum_of_complex_numbers（添字 1..m）が覆わなかったので、その和へ添字をずらして定めた。",
+        "2026-12-04（Lean の点検の直し、未定義の記号の行「指数関数の行が待つ、極限・階乗・和の範囲・行列のノルムの記号」の和の範囲の単位）: 添字の集合 {0,…,K} を書き、K の範囲を K ≥ −1 に広げた（K = −1 は項の無い和）。" +
+          "Lean の具体版は添字 0 からの和を Finset.range n（n ∈ ℕ。人手の K = n − 1）の上の和で書き、n = 0 の空の和も使うが、本文の定義は K ≥ 0 しか定めていなかった。" +
+          "K ≥ 0 の式は変えていないので、既存の証明の引用はそのままである。",
       ],
     },
   },

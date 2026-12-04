@@ -1,3 +1,5 @@
+2026-12-04: 複素行列版イジングの Lean の未定義の記号の行「指数関数の行が待つ、極限・階乗・和の範囲・行列のノルムの記号」の和の範囲の単位。本文の `def_finite_sum_of_complex_numbers_from_index_zero` を K ≥ −1（空の和）へ広げて欄 `lean` に一致の補題 `finset_sum_range_complex_eq_finite_sum_of_complex_numbers_from_index_zero`（`DefinitionFiniteSumFromIndexZero.lean`）を置き、`partialExpSum_mul_Qproj` などが使う形にした。許可の一覧に `Finset.range` と ℕ の上の ℂ の和を載せた。未定義の記号の台帳 4,398→4,378、一対一 1,219→1,218。次はノルムの記号。
+
 2026-12-04: 複素行列版イジングの Lean の未定義の記号の行「指数関数の行が待つ、極限・階乗・和の範囲・行列のノルムの記号」の階乗の単位。本文に定義のブロック `def_factorial`（ℕ の再帰による定義）を足し、名前なしの「0! = 1」「(m+1)! = (m+1)·m!」の根拠をそれの参照に替えた。具体版は mathlib の `Nat.factorial` と一致の補題 `nat_factorial_zero_and_succ`（`DefinitionFactorial.lean`）。未定義の記号の台帳 4,427→4,398。繋ぐための Lean だけの段 `nat_factorial_ne_zero` は、本文に「m! ≠ 0」の主張が無いことを状態台帳に残りとして書いた。次は同じ行の和の範囲かノルムの単位。
 2026-12-04（並列）: 複素行列版イジングの Lean の点検の直し。分離の行「退避した経路のファイル…」の一単位目として、退避した `Z_Y_linearly_independent` の Step 6 の 2 補題が使っていた導出の `TensorPow` の系 4 つを、証明の中で番号で読んだ成分の行列へ本文の 4 主張の `Fin n` の具体版の成分の鎖を当てる形に替え、導出の import 3 組を外した。分離の台帳 220→215 行。次: 同じ行の整数運動量の 4 ファイル（`ClaimJointEigenspaceDecomposition.lean` ほか）。
 

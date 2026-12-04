@@ -966,6 +966,7 @@ targets=(
   Ising2D.real_sequence_tendsto_iff
   Ising2D.nat_factorial_zero_and_succ
   Ising2D.nat_factorial_ne_zero
+  Ising2D.finset_sum_range_complex_eq_finite_sum_of_complex_numbers_from_index_zero
   Ising2D.limit_of_log_Z_in_N_row
   Ising2D.abs_log_Z_sub_log_c_le_of_necSuf
   Ising2D.limit_of_log_Z_in_N_row_of_necSuf

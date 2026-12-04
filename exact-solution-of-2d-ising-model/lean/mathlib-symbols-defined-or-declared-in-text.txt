@@ -176,6 +176,20 @@ Finset.univ@Fin@Fin.fintype	def_index_set_from_one_to_n
 Finset.sum@Fin,Complex@Complex.instAddCommMonoid	def_finite_sum_of_complex_numbers
 Finset.sum@Fin,Real@Real.instAddCommMonoid	def_finite_sum_of_real_numbers
 #
+# 添字が 0 から始まる複素数の有限和: def_finite_sum_of_complex_numbers_from_index_zero が、K ∈ ℤ（K ≥ −1）と添字の集合 {k ∈ ℤ | 0 ≤ k ≤ K}（K = −1 では空）の上の族について
+# Σ_{k=0}^{K} z_k := Σ_{j=1}^{K+1} z_{j−1}（右辺は上の Fin n の上の和）と定める。Lean の具体版は添字 0 からの和を Finset.range n（ℕ の有限集合 {0,…,n − 1}。人手の K = n − 1）の上の
+# Finset.sum で書く。その上の複素数の和が Fin n の上の和 Σ_{j : Fin n} z_{(j : ℕ)}
+# （人手の右辺。j の像 finIndexToZZ n j = ι_{ℕ→ℤ}(j) + 1 の項 z_{j−1} が z_{(j : ℕ)}）に等しいことを補題一本で示した
+# （DefinitionFiniteSumFromIndexZero.lean の finset_sum_range_complex_eq_finite_sum_of_complex_numbers_from_index_zero。def_finite_sum_of_complex_numbers_from_index_zero の欄 lean に在る）。
+# 記号の鍵 Finset.range は足す集合を区別しないので、この許可は ℝ・ℤ・行列の値の和と、和でない使い方（checkIdxFinset の像の添字の集合 {0,…,M − 1}）の Finset.range も台帳から消した。
+# **検査の穴**: 和でない使い方 checkIdxFinset（DefinitionCheckNumberOperator.lean。{0,…,M − 1} の像として {1,…,M} を作る）の Finset.range は、補題が和の一致だけを述べるので
+# 本文の定義との対応の根拠が無いまま消えた（所属を補題に書くと Finset と ∈ が許可の一覧に無い記号として増える）。状態台帳の行「有限和と有限集合の記号」の残りに書いた。
+# 同じく鍵 Finset.sum@Nat,Complex は足す ℕ の有限集合を区別しないので、Finset.range でない ℕ の有限集合（Finset.Icc など）の上の ℂ の和も通す。
+# それらの和そのものは、足す集合ごとの鍵（Finset.sum@Nat,Real・Finset.sum@Nat,Int・Finset.sum@Nat,Ising2D.TensorPow ほか）として台帳に残り、状態台帳の行「有限和と有限集合の記号」と
+# 「行列とその演算」が扱う。消した行は、載せる前の main の先端 a1ae11aa3 の台帳から引ける。
+Finset.range	def_finite_sum_of_complex_numbers_from_index_zero
+Finset.sum@Nat,Complex@Complex.instAddCommMonoid	def_finite_sum_of_complex_numbers_from_index_zero
+#
 # 1 行ぶんのスピン配置の全体 𝔐（Lean の SpinConf M）の上の有限和: def_finite_sum_of_complex_numbers_over_row_configurations・
 # def_finite_sum_of_real_numbers_over_row_configurations が、全単射 ord : 𝔐 → {1,…,2^{M_col}}（row_configuration_numbering_bijective）の逆写像 ord^{-1} を通して
 # Σ_{s∈𝔐} a(s) := Σ_{k=1}^{2^{M_col}} a(ord^{-1}(k)) と定める（右辺は上の Fin n の上の和）。Lean の SpinConf M の上の Finset.sum がこの右辺に等しいことを、

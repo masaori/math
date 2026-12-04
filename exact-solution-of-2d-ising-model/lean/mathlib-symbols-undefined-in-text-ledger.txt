@@ -297,8 +297,6 @@ Ising2D.CheckFermiSetup.Qproj_mul_nOp_sub_half_of_mem	Membership.mem@Ising2D.Che
 Ising2D.CheckFermiSetup.Qproj_mul_nOp_sub_half_of_not_mem	Finset
 Ising2D.CheckFermiSetup.Qproj_mul_nOp_sub_half_of_not_mem	Membership.mem@Ising2D.CheckIdx,Finset@SetLike.instMembership
 Ising2D.CheckFermiSetup.Qproj_mul_partialExpSum	Finset
-Ising2D.CheckFermiSetup.Qproj_mul_partialExpSum	Finset.range
-Ising2D.CheckFermiSetup.Qproj_mul_partialExpSum	Finset.sum@Nat,Complex@Complex.instAddCommMonoid
 Ising2D.CheckFermiSetup.Qproj_mul_self	Finset
 Ising2D.CheckFermiSetup.Qproj_mul_self_step1	Finset
 Ising2D.CheckFermiSetup.Qproj_sq_eq_mul_self_step1	Finset
@@ -342,8 +340,6 @@ Ising2D.CheckFermiSetup.commute_nOp_Qproj	Commute@Ising2D.TensorPow@Matrix.instM
 Ising2D.CheckFermiSetup.commute_nOp_Qproj	Finset
 Ising2D.CheckFermiSetup.commute_nOp_nOp	Commute@Ising2D.TensorPow@Matrix.instMulOfFintypeOfAddCommMonoid
 Ising2D.CheckFermiSetup.complex_exp_partial_sum_tendsto	Complex.exp
-Ising2D.CheckFermiSetup.complex_exp_partial_sum_tendsto	Finset.range
-Ising2D.CheckFermiSetup.complex_exp_partial_sum_tendsto	Finset.sum@Nat,Complex@Complex.instAddCommMonoid
 Ising2D.CheckFermiSetup.complex_exp_partial_sum_tendsto	nhds@Complex@NormedCommRing.toSeminormedCommRing
 Ising2D.CheckFermiSetup.cre	Finset
 Ising2D.CheckFermiSetup.cre	Membership.mem@Int,Finset@SetLike.instMembership
@@ -488,11 +484,8 @@ Ising2D.CheckFermiSetup.nonzero_elements_of_images_of_check_Q_form_basis	HMul.hM
 Ising2D.CheckFermiSetup.nonzero_elements_of_images_of_check_Q_form_basis	Matrix@Ising2D.Conf,Fin,Complex
 Ising2D.CheckFermiSetup.nonzero_elements_of_images_of_check_Q_form_basis	OfNat.ofNat@Matrix[Ising2D.Conf,Fin,Complex],0@Zero.toOfNat0
 Ising2D.CheckFermiSetup.nonzero_elements_of_images_of_check_Q_form_basis	Set.univ
-Ising2D.CheckFermiSetup.partialExpSum	Finset.range
 Ising2D.CheckFermiSetup.partialExpSum	Finset.sum@Nat,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.CheckFermiSetup.partialExpSum_mul_Qproj	Finset
-Ising2D.CheckFermiSetup.partialExpSum_mul_Qproj	Finset.range
-Ising2D.CheckFermiSetup.partialExpSum_mul_Qproj	Finset.sum@Nat,Complex@Complex.instAddCommMonoid
 Ising2D.CheckFermiSetup.partialExpSum_tendsto	nhds@Ising2D.TensorPow@instTopologicalSpaceMatrix
 Ising2D.CheckFermiSetup.prod_step2_cosh	Finset.prod@Fin,Real@Real.instCommMonoid
 Ising2D.CheckFermiSetup.prod_step2_cosh	Real.cosh
@@ -946,7 +939,6 @@ Ising2D.Tint	Real.pi
 Ising2D.Tint	Real.sinh
 Ising2D.Tint	intervalIntegral@Real@Real.normedAddCommGroup,RCLike.toInnerProductSpaceReal
 Ising2D.Tint_le	Real.cosh
-Ising2D.Uflip_conj_expPartialSum	Finset.range
 Ising2D.Uflip_conj_expPartialSum	Finset.sum@Nat,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.Uflip_conj_expPartialSum	Finset.sum@Nat,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
 Ising2D.Uflip_conj_sigmaY_of_even	Even@Nat@instAddNat
@@ -983,7 +975,6 @@ Ising2D.V1_apply_configBasisIso	Subtype.val
 Ising2D.V1_apply_configBasisIso	ite@Real,Eq@Fintype.decidablePiFintype
 Ising2D.V1_eq_diagonal	Matrix.diagonal@Ising2D.Conf,Complex@?,Complex.instZero
 Ising2D.V1_eq_diagonal	Real.exp
-Ising2D.V1_generator_partialSums_mulVec_eq	Finset.range
 Ising2D.V1_generator_partialSums_mulVec_eq	Finset.sum@Nat,→[Ising2D.Conf,Complex]@Pi.addCommMonoid
 Ising2D.V1_mul_V2_apply	Real.exp
 Ising2D.V1plus	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
@@ -1472,7 +1463,6 @@ Ising2D.checkFermiSetupOf_Xop	Membership.mem@Int,Finset@SetLike.instMembership
 Ising2D.checkFermiSetupOf_Xop	Subtype.val
 Ising2D.checkIdxFinset	Finset
 Ising2D.checkIdxFinset	Finset.image@Nat,Int@Int.instDecidableEq
-Ising2D.checkIdxFinset	Finset.range
 Ising2D.checkIdxFinset_card	Finset.card
 Ising2D.checkIdxFinset_injOn	Function.Injective
 Ising2D.checkIdx_eq_rev_iff	Fin.rev
@@ -1600,8 +1590,6 @@ Ising2D.commute_smul_sigmaX	Commute@Ising2D.TensorPow@Matrix.instMulOfFintypeOfA
 Ising2D.commute_xString_of_commute_sigmaX	Fin.mk
 Ising2D.commute_xString_of_commute_sigmaX	HMul.hMul@Ising2D.TensorPow,Ising2D.TensorPow,Ising2D.TensorPow@Matrix.instMulOfFintypeOfAddCommMonoid
 Ising2D.complex_conjugate_star_finite_prod	Finset.prod@Fin,Complex@CommRing.toCommMonoid
-Ising2D.complex_conjugate_star_sum_range	Finset.range
-Ising2D.complex_conjugate_star_sum_range	Finset.sum@Nat,Complex@Complex.instAddCommMonoid
 Ising2D.complex_cos_add_I_mul_sin_chain	Complex.exp
 Ising2D.complex_cos_add_I_mul_sin_chain	Real.cos
 Ising2D.complex_cos_add_I_mul_sin_chain	Real.sin
@@ -2059,11 +2047,8 @@ Ising2D.exists_inverse_of_basis_columns	OfNat.ofNat@Matrix[?,?,Complex],1@One.to
 Ising2D.exists_ne_zero_mulVec_eq_zero_iff_det_fin_two	Matrix.det@Fin@instDecidableEqFin,Fin.fintype,Complex.commRing
 Ising2D.exists_smul_of_TConj_eq	AlgEquiv@Complex,Ising2D.TensorPow,Ising2D.TensorPow@Complex.instCommSemiring,Matrix.instRing,Matrix.instRing,Matrix.instAlgebra,Matrix.instAlgebra
 Ising2D.exists_smul_of_TConj_eq	DFunLike.coe@AlgEquiv,Ising2D.TensorPow,fun@AlgEquiv.instFunLike
-Ising2D.expPartialSum	Finset.range
 Ising2D.expPartialSum	Finset.sum@Nat,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.expPartialSumReal_tendsto	Real.exp
-Ising2D.expPartialSum_apply	Finset.range
-Ising2D.expPartialSum_apply	Finset.sum@Nat,Complex@Complex.instAddCommMonoid
 Ising2D.expPhase	Complex.exp
 Ising2D.expPhase	Int.cast@Complex@Complex.instIntCast
 Ising2D.expPhase	Real.pi
@@ -2393,7 +2378,6 @@ Ising2D.gammaFn_isoParam	Real.sinh
 Ising2D.gammaFn_periodic	Real.pi
 Ising2D.gammaK	Real.arsinh
 Ising2D.gamma_is_continuous	Continuous@Real,Real@Real.pseudoMetricSpace,Real.pseudoMetricSpace
-Ising2D.geom_sum_two	Finset.range
 Ising2D.geom_sum_two	Finset.sum@Nat,Int@Int.instAddCommMonoid
 Ising2D.geom_sum_two	HPow.hPow@Int,Nat,Int@NPow.toPow
 Ising2D.geom_sum_two	OfNat.ofNat@Int,2@instOfNat
@@ -4071,11 +4055,9 @@ Ising2D.suffixLetterIndicator_of_lt	Fin.mk
 Ising2D.suffixLetterIndicator_of_lt	ite@Complex,Eq@instDecidableEqFin
 Ising2D.suffixLetterIndicator_update_of_lt	Function.update@Fin,fun@instDecidableEqFin
 Ising2D.sum_Icc_eq_sum_range_tag	Finset.Icc@Nat@Nat.instPreorder,Nat.instLocallyFiniteOrder
-Ising2D.sum_Icc_eq_sum_range_tag	Finset.range
 Ising2D.sum_Icc_eq_sum_range_tag	Finset.sum@Nat,Real@Real.instAddCommMonoid
 Ising2D.sum_Icc_eq_sum_range_tag	Real.pi
 Ising2D.sum_Icc_one_eq_sum_range	Finset.Icc@Nat@Nat.instPreorder,Nat.instLocallyFiniteOrder
-Ising2D.sum_Icc_one_eq_sum_range	Finset.range
 Ising2D.sum_Icc_one_eq_sum_range	Finset.sum@Nat,Real@Real.instAddCommMonoid
 Ising2D.sum_Icc_one_gammaFn_tagPoint_eq_sum_fin	Finset.Icc@Nat@Nat.instPreorder,Nat.instLocallyFiniteOrder
 Ising2D.sum_Icc_one_gammaFn_tagPoint_eq_sum_fin	Finset.sum@Nat,Real@Real.instAddCommMonoid
@@ -4094,7 +4076,6 @@ Ising2D.sum_negSpin_mul_self	Subtype.val
 Ising2D.sum_of_nonnegative_vector_and_its_epsilon_real_image_is_nonzero	OfNat.ofNat@→[Ising2D.Conf,Real],0@Zero.toOfNat0
 Ising2D.sum_over_multi_index_of_product_eq_product_of_sums	Finset.prod@Fin,Complex@CommRing.toCommMonoid
 Ising2D.sum_range_even_odd	AddCommMonoid
-Ising2D.sum_range_even_odd	Finset.range
 Ising2D.sum_range_even_odd	Finset.sum@Nat,?@?
 Ising2D.sum_range_even_odd	HAdd.hAdd@?,?,?@AddCommSemigroup.toAddCommMagma
 Ising2D.sum_sigmaZ_sigmaZ_apply_configBasisIso_self	DFunLike.coe@Equiv,Ising2D.SpinConf,fun@EquivLike.toFunLike
@@ -4118,7 +4099,6 @@ Ising2D.sum_spinVal	Subtype.mk
 Ising2D.sum_spinVal	rfl
 Ising2D.sum_spin_mul_self	Subtype.val
 Ising2D.sum_sum_smul_two_deltaM_smul_one	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
-Ising2D.sum_two_pow_rev	Finset.range
 Ising2D.sum_two_pow_rev	Finset.sum@Fin,Int@Int.instAddCommMonoid
 Ising2D.sum_two_pow_rev	Finset.sum@Nat,Int@Int.instAddCommMonoid
 Ising2D.sum_two_pow_rev	HPow.hPow@Int,Nat,Int@NPow.toPow
