@@ -888,7 +888,7 @@ theorem S1plus_transpose {M : ℕ} {K1 : ℂ} :
 theorem S2_isRealSymmetric {M : ℕ} (K2star : ℝ) :
     MatrixIsRealSymmetric ((Complex.I * (K2star : ℂ)) • H2 M) := by
   rcases M with _ | r
-  · exact hermitian_and_transpose_invariant_matrix_is_real_symmetric _
+  · exact hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow _
       (S2_isHermitian_by_anticommutation (Complex.conj_ofReal _)) S2_transpose   -- 人手の主張の範囲外（`M_col = 0`）
   · exact ⟨S2_hasRealEntries K2star r, S2_transpose_by_pauli_form _ r⟩         -- Step 3（`def_real_symmetric_complex_matrix`）
 
@@ -897,9 +897,9 @@ theorem S2_isRealSymmetric {M : ℕ} (K2star : ℝ) :
 theorem S1plus_isRealSymmetric {M : ℕ} (K1 : ℝ) :
     MatrixIsRealSymmetric ((Complex.I * (K1 : ℂ)) • H1plus M) := by
   rcases M with _ | _ | r
-  · exact hermitian_and_transpose_invariant_matrix_is_real_symmetric _
+  · exact hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow _
       (S1plus_isHermitian (Complex.conj_ofReal _)) S1plus_transpose              -- 人手の主張の範囲外（`M_col = 0`）
-  · exact hermitian_and_transpose_invariant_matrix_is_real_symmetric _
+  · exact hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow _
       (S1plus_isHermitian (Complex.conj_ofReal _)) S1plus_transpose              -- 人手の主張の範囲外（`M_col = 1`）
   · exact ⟨S1plus_hasRealEntries K1 r, S1plus_transpose_by_pauli_form _ r⟩      -- Step 3（`def_real_symmetric_complex_matrix`）
 

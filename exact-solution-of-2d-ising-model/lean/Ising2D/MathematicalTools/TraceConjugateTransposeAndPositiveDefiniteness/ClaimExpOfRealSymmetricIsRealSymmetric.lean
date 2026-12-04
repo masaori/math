@@ -12,7 +12,7 @@
 | 2 行目 `A^⊤ = A`（`def_real_symmetric_complex_matrix`） | `hT`（`MatrixIsRealSymmetric` の第 2 成分） |
 | 3 行目 `exp(A)^* = exp(A)`（`A^* = A`、`exp_of_hermitian_is_hermitian`（`n → n`, `S → A`）） | `hEH`（`matExp_conjTranspose_of_conjTranspose_eq`） |
 | 4 行目 `exp(A)^⊤ = exp(A)`（`A^⊤ = A`、`exp_of_symmetric_is_symmetric`（`n → n`, `S → A`）） | `hET`（`matExp_transpose_of_transpose_eq`） |
-| 結論: 後の二つの等式から `hermitian_and_transpose_invariant_matrix_is_real_symmetric`（`n → n`, `A → exp(A)`） | `hermitian_and_transpose_invariant_matrix_is_real_symmetric (matExp A) hEH hET` |
+| 結論: 後の二つの等式から `hermitian_and_transpose_invariant_matrix_is_real_symmetric`（`n → n`, `A → exp(A)`） | `hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow (matExp A) hEH hET`（`Mat(2^M, ℂ)` の版） |
 
 - 行列は `TensorPow M`（添字 `Conf M`）で述べ、人手の `n` は `2^M` に限る。引く `exp_of_hermitian_is_hermitian`・
   `exp_of_symmetric_is_symmetric` の具体版が、`matExp` が `TensorPow M` にしか無いために `TensorPow M` で述べてあるからである。
@@ -45,7 +45,7 @@ theorem exp_of_real_symmetric_is_real_symmetric (A : TensorPow M) (hA : MatrixIs
     matExp_conjTranspose_of_conjTranspose_eq A hH                           -- 3 行目 `A^* = A`、`exp_of_hermitian_is_hermitian`（`S → A`）
   have hET : (matExp A)ᵀ = matExp A :=
     matExp_transpose_of_transpose_eq A hT                                   -- 4 行目 `A^⊤ = A`、`exp_of_symmetric_is_symmetric`（`S → A`）
-  exact hermitian_and_transpose_invariant_matrix_is_real_symmetric
+  exact hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow
     (matExp A) hEH hET                                                      -- 結論 `hermitian_and_transpose_invariant_matrix_is_real_symmetric`（`A → exp(A)`）
 
 end Ising2D

@@ -1,9 +1,10 @@
 /-
-# 複素行列の全体 `Mat(m, n, ℂ)` と、行列 `Mat(2^M, ℂ)` の単位行列・スカラー倍・和・零行列・符号反転・差・積・数ベクトルとの積・トレース・冪と、Lean の `TensorPow M` の演算（具体版）
+# 複素行列の全体 `Mat(m, n, ℂ)` と、行列 `Mat(2^M, ℂ)` の単位行列・スカラー倍・和・零行列・符号反転・差・転置・積・数ベクトルとの積・トレース・冪と、Lean の `TensorPow M` の演算（具体版）
 
 正本: `structured-latex/content/000_calculation_formulae_00_09.ts`（`calc_formulae_definition_complex_matrices`、ラベル **`def_complex_matrices`**・
 `calc_formulae_003_matrix_decomposition`、ラベル **`mat_mult`**）、
 `structured-latex/content/002_linear_space_general.ts`（`linear_space_general_definition_identity_matrix`、ラベル **`def_identity_matrix`**・
+`linear_space_general_definition_matrix_transpose`、ラベル **`def_matrix_transpose`**・
 `linear_space_general_definition_matrix_scalar_multiple`、ラベル **`def_matrix_scalar_multiple`**・
 `linear_space_general_definition_matrix_sum`、ラベル **`def_matrix_sum`**）、
 `structured-latex/content/000_calculation_formulae_45_46.ts`（`finite_matrix_definition_zero_matrix`、ラベル **`def_zero_matrix`**・
@@ -51,6 +52,7 @@ Lean の `A *ᵥ f`（`f : Conf M → ℂ` は `ℂ^{2^M}` の数ベクトルを
 本体から両方を `TensorPow M` と書いた形へ至る間に、その書き方の補題を一本ずつ置いて順に導く
 （証明の段が積との和・差の成分を読む箇所は無いので、補題を最終定理の依存に入れるためにこの順に並べた。順に数学的な意味は無い）
 （和は `tensorPow_add_matrix_conf_apply`、差は `matrix_conf_sub_tensorPow_apply`・`matrix_conf_sub_tensorPow_apply_as_tensorPow`・`tensorPow_sub_matrix_conf_apply`）。
+転置（`def_matrix_transpose`、`(B^⊤)_{pq} := B_{qp}`）も成分の式が各成分だけで閉じるので、`Conf M` の添字で書く（`matrix_conf_transpose_apply`）。
 冪（`def_matrix_power` の `K = ℂ`）は `A^0 := I`、`A^{m+1} := A^m A` の帰納法で定まる。mathlib の行列の冪も同じ帰納法 `npowRec` で
 定義されているので、二つの式を定義を開くだけで示す（`tensorPow_pow_zero_and_succ`）。
 
@@ -198,6 +200,12 @@ theorem matrix_conf_neg_apply {M : ℕ} (A : Matrix (Conf M) (Conf M) ℂ) (I K 
 theorem tensorPow_neg_apply {M : ℕ} (A : TensorPow M) (I K : Conf M) :
     (-A) I K = -A I K :=
   matrix_conf_neg_apply A I K
+
+/-- **`def_matrix_transpose`**: Lean の `Matrix (Conf M) (Conf M) ℂ`（本文の `Mat(2^M, ℂ)`）の転置の成分は、本文の `(B^⊤)_{pq} := B_{qp}` を
+番号 `p = ν(K)`・`q = ν(L)` で読んだもの `(A^⊤)_{KL} = A_{LK}` である（Lean だけの段の補題。冒頭の説明を見よ）。 -/
+theorem matrix_conf_transpose_apply {M : ℕ} (A : Matrix (Conf M) (Conf M) ℂ) (K L : Conf M) :
+    Aᵀ K L = A L K :=
+  rfl                                                     -- mathlib の行列の転置は成分の位置を入れ替える
 
 /-- **`def_matrix_difference`**: Lean の `Matrix (Conf M) (Conf M) ℂ`（本文の `Mat(2^M, ℂ)`）の差の成分は、本文の `(A - B)_{ik} := A_{ik} - B_{ik}` を
 番号 `i = ν(I)`・`k = ν(K)` で読んだもの `(A - B)_{IK} = A_{IK} - B_{IK}` である（Lean だけの段の補題。冒頭の説明を見よ）。 -/

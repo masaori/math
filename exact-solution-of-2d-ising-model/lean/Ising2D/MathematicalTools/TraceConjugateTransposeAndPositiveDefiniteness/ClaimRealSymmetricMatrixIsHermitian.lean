@@ -77,7 +77,7 @@ theorem real_symmetric_isHermitian_tensorPow {M : ℕ} (A : TensorPow M) (hA : M
       _ = Aᵀ (σ i) (σ k) := rfl                                             -- `def_matrix_transpose`（`Conf M` の添字）
       _ = A (σ i) (σ k) := by rw [hA.2]                                     -- `A^⊤ = A`
   have hH' := (matrix_fin_isHermitian_iff A').1 (real_symmetric_isHermitian A' hA')
-                                                                            -- 上の版（`n → 2^M`, `A → A'`）
+                                                                            -- 上の版（`n → n`（`ν` の番号の個数）, `A → A'`）
   apply (matrix_conf_isHermitian_iff A).2                                   -- エルミートの条件 `A^* = A`
   ext I K
   obtain ⟨s, hs⟩ := hord I

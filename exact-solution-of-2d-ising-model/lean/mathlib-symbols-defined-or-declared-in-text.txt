@@ -388,13 +388,19 @@ Matrix.trace@Fin,Complex@Fin.fintype,Complex.instAddCommMonoid	def_trace
 # （DefinitionConjugateTransposeAndHermitian.lean。三つとも欄 lean に在り、通しの定理に繋がる siteProd_conjTranspose_apply・expPartialSum_conjTranspose_apply・
 # Pauli 行列の共役転置・identity_conjTranspose_tensorPow・S1_isHermitian・S2_isHermitian_by_anticommutation・posDef_exp_of_isHermitian・VPlus_posDef が使う）。Fin n の添字のエルミート（Matrix.IsHermitian@Complex,Fin）は
 # matrix_fin_isHermitian_iff（Iff.rfl。欄 lean に在り、通しの定理に繋がる real_symmetric_isHermitian・real_multiple_isHermitian が使う）で示した。
-# 添字が任意の型のものは載せない（Matrix.IsHermitian@Complex,? の使用は無い。Matrix.conjTranspose@?,?,Complex は hermitian_and_transpose_invariant_matrix_is_real_symmetric に残り、状態台帳の行「行列とその演算」で扱う）。
+# 添字が任意の型のもの（Matrix.IsHermitian@Complex,?・Matrix.conjTranspose@?,?,Complex）は載せない（どちらも使用は無い）。
 # 正定値は mathlib の Matrix.PosDef（ℂ の順序 Complex.partialOrder で 0 < x^*Ax と述べる）を使わず、本文の定義どおりの述語
 # IsPositiveDefiniteTensorPow（Conf M の添字。Fin n の添字は使う主張の中に同じ条件を書き下す）で述べる（ClaimTraceOfPositiveDefiniteIsPositive.lean）。
 Matrix.conjTranspose@Fin,Fin,Complex@StarRing.toStarAddMonoid	def_hermitian_positive_definite
 Matrix.conjTranspose@Ising2D.Conf,Ising2D.Conf,Complex@StarRing.toStarAddMonoid	def_hermitian_positive_definite
 Matrix.IsHermitian@Complex,Ising2D.Conf@StarRing.toStarAddMonoid	def_hermitian_positive_definite
 Matrix.IsHermitian@Complex,Fin@StarRing.toStarAddMonoid	def_hermitian_positive_definite
+# 転置: def_matrix_transpose が B ∈ Mat(m,n,ℂ) の転置を (B^⊤)_{pq} := B_{qp} と定める。Lean の Matrix.transpose は成分の位置を入れ替える定義で、
+# Fin の添字は matrix_transpose_apply、Conf M の添字は番号 ν(K)・ν(L) で読んだ形 matrix_conf_transpose_apply（どちらも rfl。根拠が def_kronecker の
+# 同一視に頼ることは共役転置の行と同じ）で示した（二つとも欄 lean に在り、通しの定理に繋がる hermitian_and_transpose_invariant_matrix_is_real_symmetric と
+# その Mat(2^M, ℂ) の版が使う）。添字が任意の型のもの（Matrix.transpose@?,?,Complex）と ℝ の行列の転置は載せない（状態台帳の行「行列とその演算」）。
+Matrix.transpose@Fin,Fin,Complex	def_matrix_transpose
+Matrix.transpose@Ising2D.Conf,Ising2D.Conf,Complex	def_matrix_transpose
 # ℝ の行列（添字が Conf M、本文の Mat(2^M, ℝ)）とその積・単位行列・実数のベクトルとの積: def_real_matrices が Mat(m,n,ℝ) を {1,…,m}×{1,…,n} から ℝ への写像の全体と定め、
 # def_real_matrix_product が (PQ)_{ik} := Σ_{j=1}^{n} P_{ij} Q_{jk}、def_real_identity_matrix が (I_{Mat(n,ℝ)})_{st} := 1 (s = t)・0 (s ≠ t)、
 # def_real_matrix_vector_product が (Px)_i := Σ_{j=1}^{n} P_{ij} x_j と定める。Lean の Matrix (Conf M) (Conf M) ℝ について、ν^{-1} で番号へ移した成分が

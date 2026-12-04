@@ -1120,7 +1120,7 @@ I^*
     kind: "claim",
     title: { text: "エルミートかつ転置で不変な複素行列は実対称" },
     labels: ["hermitian_and_transpose_invariant_matrix_is_real_symmetric"],
-    lean: ["Ising2D.hermitian_and_transpose_invariant_matrix_is_real_symmetric", "Ising2D.exists_real_of_star_eq"],
+    lean: ["Ising2D.hermitian_and_transpose_invariant_matrix_is_real_symmetric", "Ising2D.exists_real_of_star_eq", "Ising2D.hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),

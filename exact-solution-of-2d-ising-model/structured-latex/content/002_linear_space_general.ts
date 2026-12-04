@@ -8403,7 +8403,7 @@ u
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 1 },
     title: { text: "行列の転置" },
     labels: ["def_matrix_transpose"],
-    lean: ["Ising2D.matrix_transpose_apply"],
+    lean: ["Ising2D.matrix_transpose_apply", "Ising2D.matrix_conf_transpose_apply"],
     statement: [
       paragraph([
         math(String.raw`m,n \in \mathbb{Z}_{\geq 1}`),

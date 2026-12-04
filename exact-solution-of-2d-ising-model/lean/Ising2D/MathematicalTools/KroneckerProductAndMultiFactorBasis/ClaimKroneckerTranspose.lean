@@ -13,15 +13,15 @@
 
 - 人手のクロネッカー積 `A_1⊠⋯⊠A_M` は Lean の `siteProd M x` である。Lean の添字は `Conf M = Fin M → Fin 2` で、
   人手の `I = (i_1, …, i_M) ∈ 𝓘_M` をそのまま添字にするので、番号付け `ν` は Lean には現れない。
-- 1 段目（`2^M` 次の行列の転置）は、添字が `Conf M` なので `Fin m` の添字で述べた `matrix_transpose_apply`
-  （`def_matrix_transpose`）ではなく、mathlib の転置の定義そのもの `Matrix.transpose_apply` で閉じる。3 段目（2 次の行列の転置）は
-  `matrix_transpose_apply` を各 `k` に引く。
+- 1 段目（`2^M` 次の行列の転置）は、添字が `Conf M` なので、`def_matrix_transpose` を番号 `ν(I)`・`ν(J)` で読んだ一致の補題
+  `matrix_conf_transpose_apply` を引く。3 段目（2 次の行列の転置）は `Fin 2` の添字で述べた `matrix_transpose_apply` を各 `k` に引く。
 
 必要十分版は `Ising2D/NecSuf/KroneckerTranspose.lean`、具体版をその特殊化として得るのは
 `ClaimKroneckerTransposeFromNecSuf.lean` である。
 -/
 import Ising2D.Representation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 
 namespace Ising2D
 
@@ -33,7 +33,7 @@ variable {M : ℕ}
 theorem siteProd_transpose_apply (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) (s t : Conf M) :
     (siteProd M x)ᵀ s t = siteProd M (fun k => (x k)ᵀ) s t :=
   calc (siteProd M x)ᵀ s t
-      = siteProd M x t s := Matrix.transpose_apply _ _ _                    -- `def_matrix_transpose`（`m = n = 2^M`）
+      = siteProd M x t s := matrix_conf_transpose_apply _ _ _              -- `def_matrix_transpose`（`m = n = 2^M`）
     _ = ∏ k : Fin M, x k (t k) (s k) := siteProd_apply M x t s              -- `def_kronecker` を `A_1, …, A_M` に適用
     _ = ∏ k : Fin M, (x k)ᵀ (s k) (t k) :=
         Finset.prod_congr rfl fun k _ => (matrix_transpose_apply (x k) (s k) (t k)).symm

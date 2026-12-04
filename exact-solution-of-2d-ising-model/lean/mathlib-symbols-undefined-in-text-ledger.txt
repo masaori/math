@@ -702,7 +702,6 @@ Ising2D.Gsecond	intervalIntegral@Real@Real.normedAddCommGroup,RCLike.toInnerProd
 Ising2D.H1	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.H1JordanWigner	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.H1JordanWigner	ite@Ising2D.TensorPow,Eq@instDecidableEqNat
-Ising2D.H1_transpose	Matrix.transpose
 Ising2D.H1plus	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.H1plus_eq_bulk_sub_boundary	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
 Ising2D.H1plus_eq_sub	Fin.castSucc
@@ -712,7 +711,6 @@ Ising2D.H1plus_eq_sub	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@M
 Ising2D.H1plus_eq_sub	HMul.hMul@Ising2D.TensorPow,Ising2D.TensorPow,Ising2D.TensorPow@Matrix.instMulOfFintypeOfAddCommMonoid
 Ising2D.H2	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.H2_eq_neg_I_smul_sum_sigmaX	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
-Ising2D.H2_transpose	Matrix.transpose
 Ising2D.I_smul_H2_eq_sum_sigmaX	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
 Ising2D.Iint	MeasureTheory.MeasureSpace.volume@Real@Real.measureSpace
 Ising2D.Iint	Real.pi
@@ -757,9 +755,7 @@ Ising2D.K1D_hasRealEntries_succ	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,
 Ising2D.K1D_isHermitian	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
 Ising2D.K1D_isRealSymmetric	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
 Ising2D.K1D_transpose	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
-Ising2D.K1D_transpose	Matrix.transpose
 Ising2D.K1D_transpose_succ	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
-Ising2D.K1D_transpose_succ	Matrix.transpose
 Ising2D.K1SmulD_apply_configBasisIso_self	DFunLike.coe@Equiv,Ising2D.SpinConf,fun@EquivLike.toFunLike
 Ising2D.K1SmulD_apply_configBasisIso_self	Equiv
 Ising2D.K1SmulD_apply_configBasisIso_self	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
@@ -792,23 +788,18 @@ Ising2D.MatSpans	Matrix@?,?,Complex
 Ising2D.MatSpans	Membership.mem@Matrix[?,?,Complex],Set@Set.instMembership
 Ising2D.MatSpans	Set
 Ising2D.MatrixHasRealEntries	Matrix@?,?,Complex
-Ising2D.MatrixIsRealSymmetric	Matrix.transpose
+Ising2D.MatrixIsRealSymmetric	Matrix.transpose@?,?,Complex
 Ising2D.MatrixIsRealSymmetric	Matrix@?,?,Complex
 Ising2D.Qproj_mulVec_eq_zero_of_eigen	Finset
 Ising2D.Qproj_mulVec_eq_zero_of_eigen	Finset.univ@Ising2D.CheckIdx@Ising2D.CheckIdx.instFintype
 Ising2D.Qproj_mulVec_eq_zero_of_ne_eigenvalue	Finset
 Ising2D.Qproj_mul_VPlus	Finset
-Ising2D.S1_transpose	Matrix.transpose
 Ising2D.S1plus_eq_K1_smul_sub	DFunLike.coe@MultilinearMap,→[Fin,Matrix[Fin,Fin,Complex]],fun@MultilinearMap.instFunLikeForall
 Ising2D.S1plus_eq_K1_smul_sub	Fin.castSucc
 Ising2D.S1plus_eq_K1_smul_sub	Fin.succ
 Ising2D.S1plus_eq_K1_smul_sub	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
 Ising2D.S1plus_eq_K1_smul_sub	MultilinearMap@Complex,Fin,fun,Ising2D.TensorPow@Complex.instSemiring,?,Matrix.addCommMonoid,?,Matrix.module
-Ising2D.S1plus_transpose	Matrix.transpose
-Ising2D.S1plus_transpose_by_pauli_form	Matrix.transpose
 Ising2D.S2_eq_K2star_smul_sum_sigmaX	Finset.sum@Fin,Ising2D.TensorPow@Matrix.addCommMonoid
-Ising2D.S2_transpose	Matrix.transpose
-Ising2D.S2_transpose_by_pauli_form	Matrix.transpose
 Ising2D.Sfun	Real.sin
 Ising2D.Sfun	Real.sinh
 Ising2D.Sfun_le_cosh_sq	Real.cosh
@@ -1050,7 +1041,6 @@ Ising2D.V2_mul_V2Inv	HPow.hPow@Real,Real,Real@Real.instPow
 Ising2D.V2_mul_V2Inv	Real.sinh
 Ising2D.V2_prefactor_pos	HPow.hPow@Real,Real,Real@Real.instPow
 Ising2D.V2_prefactor_pos	Real.sinh
-Ising2D.V2_transpose	Matrix.transpose
 Ising2D.VPlusData	Finset
 Ising2D.VPlusData.checkLambda_finsetOfWord	Real.exp
 Ising2D.VPlusData.checkLambda_le_lamMax	Finset
@@ -1125,7 +1115,6 @@ Ising2D.Y_mem_adjoin	Membership.mem@Ising2D.TensorPow,Subalgebra@SetLike.instMem
 Ising2D.Y_mem_adjoin	Subalgebra@Complex,Ising2D.TensorPow@Complex.instCommSemiring,Matrix.semiring,Matrix.instAlgebra
 Ising2D.Y_prefix_kronecker_form	DFunLike.coe@MultilinearMap,→[Fin,Matrix[Fin,Fin,Complex]],fun@MultilinearMap.instFunLikeForall
 Ising2D.Y_prefix_kronecker_form	MultilinearMap@Complex,Fin,fun,Ising2D.TensorPow@Complex.instSemiring,?,Matrix.addCommMonoid,?,Matrix.module
-Ising2D.Y_transpose	Matrix.transpose
 Ising2D.Y_zero	Fin.mk
 Ising2D.Yflat	Fin.mk
 Ising2D.Yflat	dite@Ising2D.TensorPow,And@instDecidableAnd
@@ -1150,7 +1139,6 @@ Ising2D.Z_nextSite_kronecker_form	DFunLike.coe@MultilinearMap,→[Fin,Matrix[Fin
 Ising2D.Z_nextSite_kronecker_form	MultilinearMap@Complex,Fin,fun,Ising2D.TensorPow@Complex.instSemiring,?,Matrix.addCommMonoid,?,Matrix.module
 Ising2D.Z_prefix_kronecker_form	DFunLike.coe@MultilinearMap,→[Fin,Matrix[Fin,Fin,Complex]],fun@MultilinearMap.instFunLikeForall
 Ising2D.Z_prefix_kronecker_form	MultilinearMap@Complex,Fin,fun,Ising2D.TensorPow@Complex.instSemiring,?,Matrix.addCommMonoid,?,Matrix.module
-Ising2D.Z_transpose	Matrix.transpose
 Ising2D.Z_zero	Fin.mk
 Ising2D.Zflat	Fin.mk
 Ising2D.Zflat	dite@Ising2D.TensorPow,And@instDecidableAnd
@@ -1394,7 +1382,6 @@ Ising2D.boundaryYXY_eq_neg_one_smul_real	ite@Matrix[Fin,Fin,Complex],Eq@instDeci
 Ising2D.boundaryYXY_hasRealEntries	DFunLike.coe@MultilinearMap,→[Fin,Matrix[Fin,Fin,Complex]],fun@MultilinearMap.instFunLikeForall
 Ising2D.boundaryYXY_hasRealEntries	MultilinearMap@Complex,Fin,fun,Ising2D.TensorPow@Complex.instSemiring,?,Matrix.addCommMonoid,?,Matrix.module
 Ising2D.boundaryYXY_transpose	DFunLike.coe@MultilinearMap,→[Fin,Matrix[Fin,Fin,Complex]],fun@MultilinearMap.instFunLikeForall
-Ising2D.boundaryYXY_transpose	Matrix.transpose
 Ising2D.boundaryYXY_transpose	MultilinearMap@Complex,Fin,fun,Ising2D.TensorPow@Complex.instSemiring,?,Matrix.addCommMonoid,?,Matrix.module
 Ising2D.c0	Real.pi
 Ising2D.c0_bounds	Bool.true
@@ -1941,7 +1928,6 @@ Ising2D.epsilon_eq_siteProd_for_jordanWigner	DFunLike.coe@MultilinearMap,→[Fin
 Ising2D.epsilon_eq_siteProd_for_jordanWigner	MultilinearMap@Complex,Fin,fun,Ising2D.TensorPow@Complex.instSemiring,?,Matrix.addCommMonoid,?,Matrix.module
 Ising2D.epsilon_eq_siteProd_pauliX_by_induction	DFunLike.coe@MultilinearMap,→[Fin,Matrix[Fin,Fin,Complex]],fun@MultilinearMap.instFunLikeForall
 Ising2D.epsilon_eq_siteProd_pauliX_by_induction	MultilinearMap@Complex,Fin,fun,Ising2D.TensorPow@Complex.instSemiring,?,Matrix.addCommMonoid,?,Matrix.module
-Ising2D.epsilon_is_real_symmetric	Matrix.transpose
 Ising2D.epsilon_kronecker_form	DFunLike.coe@MultilinearMap,→[Fin,Matrix[Fin,Fin,Complex]],fun@MultilinearMap.instFunLikeForall
 Ising2D.epsilon_kronecker_form	MultilinearMap@Complex,Fin,fun,Ising2D.TensorPow@Complex.instSemiring,?,Matrix.addCommMonoid,?,Matrix.module
 Ising2D.epsilon_mulVec_basisVec_configBasisIso	DFunLike.coe@Equiv,Ising2D.SpinConf,fun@EquivLike.toFunLike
@@ -1956,7 +1942,6 @@ Ising2D.epsilon_real_fixed_vector_iff_inclusion_in_even_eigenvectors	Set
 Ising2D.epsilon_real_is_symmetric	Matrix.IsSymm
 Ising2D.epsilon_real_permutes_entries_by_spin_flip	DFunLike.coe@Equiv,Ising2D.SpinConf,fun@EquivLike.toFunLike
 Ising2D.epsilon_real_permutes_entries_by_spin_flip	Equiv
-Ising2D.epsilon_transpose	Matrix.transpose
 Ising2D.eq_Qproj_univ_mulVec_of_eigen	Finset.univ@Ising2D.CheckIdx@Ising2D.CheckIdx.instFintype
 Ising2D.eq_diagonal_of_apply_configBasisIso	DFunLike.coe@Equiv,Ising2D.Conf,fun@EquivLike.toFunLike
 Ising2D.eq_diagonal_of_apply_configBasisIso	DFunLike.coe@Equiv,Ising2D.SpinConf,fun@EquivLike.toFunLike
@@ -2096,8 +2081,6 @@ Ising2D.expPartialSumReal_tendsto	Real.exp
 Ising2D.expPartialSum_apply	Finset.range
 Ising2D.expPartialSum_apply	Finset.sum@Nat,Complex@Complex.instAddCommMonoid
 Ising2D.expPartialSum_apply	Nat.factorial
-Ising2D.expPartialSum_transpose	Matrix.transpose
-Ising2D.expPartialSum_transpose_apply	Matrix.transpose
 Ising2D.expPhase	Complex.exp
 Ising2D.expPhase	Int.cast@Complex@Complex.instIntCast
 Ising2D.expPhase	Real.pi
@@ -2363,7 +2346,6 @@ Ising2D.finite_sum_smul_of_matrices	Finset.sum@Fin,Matrix[Fin,Fin,Complex]@Matri
 Ising2D.finite_sum_smul_one_matrix	Finset.sum@Fin,Matrix[Fin,Fin,Complex]@Matrix.addCommMonoid
 Ising2D.finite_sum_smul_one_matrix_apply	Finset.sum@Fin,Matrix[Fin,Fin,Complex]@Matrix.addCommMonoid
 Ising2D.finite_sum_transpose_of_matrices	Finset.sum@Fin,Matrix[Fin,Fin,Complex]@Matrix.addCommMonoid
-Ising2D.finite_sum_transpose_of_matrices	Matrix.transpose
 Ising2D.finite_sum_with_single_nonzero_term_fintype	Finset.sum@?,Complex@Complex.instAddCommMonoid
 Ising2D.finite_sum_with_single_nonzero_term_fintype	Finset.univ@?@?
 Ising2D.finite_sum_with_single_nonzero_term_fintype	Fintype
@@ -2458,7 +2440,6 @@ Ising2D.halfK1D_hasRealEntries	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,C
 Ising2D.halfK1D_isHermitian	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
 Ising2D.halfK1D_isRealSymmetric	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
 Ising2D.halfK1D_transpose	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
-Ising2D.halfK1D_transpose	Matrix.transpose
 Ising2D.halfK1SmulD	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
 Ising2D.halfK1SmulD_eq_diagonal	Matrix.diagonal@Ising2D.Conf,Complex@?,Complex.instZero
 Ising2D.halfSign	ite@Real,Eq@instDecidableEqFin
@@ -2481,9 +2462,6 @@ Ising2D.hasSum_matExp_conj_aux	HasSum@Ising2D.TensorPow,Nat@Matrix.addCommMonoid
 Ising2D.hasSum_matExp_conj_aux	Nat.factorial
 Ising2D.hasSum_matExp_conj_aux	NormedSpace.exp@Ising2D.TensorPow@Matrix.instRing,instTopologicalSpaceMatrix,Matrix.topologicalRing
 Ising2D.hasSum_matExp_conj_aux	SummationFilter.unconditional
-Ising2D.hermitian_and_transpose_invariant_matrix_is_real_symmetric	Matrix.conjTranspose@?,?,Complex@StarRing.toStarAddMonoid
-Ising2D.hermitian_and_transpose_invariant_matrix_is_real_symmetric	Matrix.transpose
-Ising2D.hermitian_and_transpose_invariant_matrix_is_real_symmetric	Matrix@?,?,Complex
 Ising2D.idempotentAdaptedBasis	DFunLike.coe@LinearEquiv,Matrix[?,?,Complex],fun@EquivLike.toFunLike
 Ising2D.idempotentAdaptedBasis	DecidableEq
 Ising2D.idempotentAdaptedBasis	Fintype
@@ -2615,8 +2593,6 @@ Ising2D.identity_matrix_two_eq_ofReal	Equiv
 Ising2D.identity_matrix_two_eq_ofReal	Matrix.of
 Ising2D.identity_matrix_two_eq_ofReal	Matrix.vecCons
 Ising2D.identity_matrix_two_eq_ofReal	Matrix.vecEmpty
-Ising2D.identity_matrix_two_transpose	Matrix.transpose
-Ising2D.identity_transpose_tensorPow	Matrix.transpose
 Ising2D.idxOfSpin	Subtype.val
 Ising2D.idxOfSpin	ite@Fin,Eq@Real.decidableEq
 Ising2D.image_of_matrix_is_subspace	Fintype
@@ -2972,7 +2948,6 @@ Ising2D.matExp_smul_openChainD0_apply	Equiv
 Ising2D.matExp_smul_openChainD0_apply	Real.exp
 Ising2D.matExp_smul_openChainD0_apply_of_ne	DFunLike.coe@Equiv,Ising2D.SpinConf,fun@EquivLike.toFunLike
 Ising2D.matExp_smul_openChainD0_apply_of_ne	Equiv
-Ising2D.matExp_transpose_of_transpose_eq	Matrix.transpose
 Ising2D.matLinComb	Finset.sum@Fin,Matrix[?,?,Complex]@Matrix.addCommMonoid
 Ising2D.matLinComb	HSMul.hSMul@Complex,Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.smul
 Ising2D.matLinComb	Matrix@?,?,Complex
@@ -3059,24 +3034,12 @@ Ising2D.matrix_of_basis_columns_has_inverse	Equiv
 Ising2D.matrix_of_basis_columns_has_inverse	Matrix.of
 Ising2D.matrix_of_basis_columns_has_inverse	Set.univ
 Ising2D.matrix_pow_hasRealEntries	Nonempty
-Ising2D.matrix_pow_succ_transpose_apply_tensorPow	Matrix.transpose
 Ising2D.matrix_sum_is_associative	Fintype
 Ising2D.matrix_sum_is_associative	HAdd.hAdd@Matrix[?,?,Complex],Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.add
 Ising2D.matrix_sum_is_associative	Matrix@?,?,Complex
-Ising2D.matrix_transpose_add	Matrix.transpose
-Ising2D.matrix_transpose_add_apply	Matrix.transpose
-Ising2D.matrix_transpose_apply	Matrix.transpose
-Ising2D.matrix_transpose_mul	Matrix.transpose
-Ising2D.matrix_transpose_mul_apply	Matrix.transpose
 Ising2D.matrix_transpose_norm	Matrix.frobeniusNormedAddCommGroup@Fin,Fin,Complex@Fin.fintype,Fin.fintype,Complex.instNormedAddCommGroup
-Ising2D.matrix_transpose_norm	Matrix.transpose
 Ising2D.matrix_transpose_norm	Norm.norm@Matrix[Fin,Fin,Complex]@Matrix.frobeniusNormedAddCommGroup
-Ising2D.matrix_transpose_smul	Matrix.transpose
-Ising2D.matrix_transpose_smul_apply	Matrix.transpose
-Ising2D.matrix_transpose_sub	Matrix.transpose
-Ising2D.matrix_transpose_sub_apply	Matrix.transpose
 Ising2D.matrix_transpose_tendsto	Matrix.frobeniusNormedAddCommGroup@Fin,Fin,Complex@Fin.fintype,Fin.fintype,Complex.instNormedAddCommGroup
-Ising2D.matrix_transpose_tendsto	Matrix.transpose
 Ising2D.matrix_transpose_tendsto	Norm.norm@Matrix[Fin,Fin,Complex]@Matrix.frobeniusNormedAddCommGroup
 Ising2D.matrix_units_form_basis	DFunLike.coe@Equiv,Fin,fun@EquivLike.toFunLike
 Ising2D.matrix_units_form_basis	DecidableEq
@@ -3323,7 +3286,6 @@ Ising2D.pauliX_mul_pauliZ_entries	Equiv
 Ising2D.pauliX_mul_pauliZ_entries	Matrix.of
 Ising2D.pauliX_mul_pauliZ_entries	Matrix.vecCons
 Ising2D.pauliX_mul_pauliZ_entries	Matrix.vecEmpty
-Ising2D.pauliX_transpose	Matrix.transpose
 Ising2D.pauliY	DFunLike.coe@Equiv,→[Fin,→[Fin,Complex]],fun@EquivLike.toFunLike
 Ising2D.pauliY	Equiv
 Ising2D.pauliY	Matrix.of
@@ -3339,7 +3301,6 @@ Ising2D.pauliYReal_eq_ofReal	Equiv
 Ising2D.pauliYReal_eq_ofReal	Matrix.of
 Ising2D.pauliYReal_eq_ofReal	Matrix.vecCons
 Ising2D.pauliYReal_eq_ofReal	Matrix.vecEmpty
-Ising2D.pauliY_transpose	Matrix.transpose
 Ising2D.pauliZ	DFunLike.coe@Equiv,→[Fin,→[Fin,Complex]],fun@EquivLike.toFunLike
 Ising2D.pauliZ	Equiv
 Ising2D.pauliZ	Matrix.of
@@ -3356,7 +3317,6 @@ Ising2D.pauliZ_mul_pauliY_entries	Equiv
 Ising2D.pauliZ_mul_pauliY_entries	Matrix.of
 Ising2D.pauliZ_mul_pauliY_entries	Matrix.vecCons
 Ising2D.pauliZ_mul_pauliY_entries	Matrix.vecEmpty
-Ising2D.pauliZ_transpose	Matrix.transpose
 Ising2D.periodicity_prep_cos_neg	Real.cos
 Ising2D.physicalSymTransferC_apply_configBasisIso	DFunLike.coe@Equiv,Ising2D.SpinConf,fun@EquivLike.toFunLike
 Ising2D.physicalSymTransferC_apply_configBasisIso	Equiv
@@ -3364,7 +3324,6 @@ Ising2D.physicalSymTransferC_eq_map	Complex.ofRealHom
 Ising2D.physicalSymTransferC_eq_map	DFunLike.coe@RingHom,Real,fun@RingHom.instFunLike
 Ising2D.physicalSymTransferC_eq_map	Matrix.map
 Ising2D.physicalSymTransferC_eq_map	RingHom@Real,Complex@Semiring.toNonAssocSemiring,Semiring.toNonAssocSemiring
-Ising2D.physicalSymTransferC_transpose	Matrix.transpose
 Ising2D.physicalSymTransferR_isSymm	Matrix.IsSymm
 Ising2D.physicalSymTransferR_posDef	OfNat.ofNat@→[Ising2D.Conf,Real],0@Zero.toOfNat0
 Ising2D.physicalV1halfC_apply_configBasisIso_self	DFunLike.coe@Equiv,Ising2D.SpinConf,fun@EquivLike.toFunLike
@@ -3378,7 +3337,6 @@ Ising2D.physicalV1halfC_eq_map	RingHom@Real,Complex@Semiring.toNonAssocSemiring,
 Ising2D.physicalV1halfC_eq_matExp_half	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
 Ising2D.physicalV1halfC_mul_V2_apply_mul_apply_of_ne	DFunLike.coe@Equiv,Ising2D.SpinConf,fun@EquivLike.toFunLike
 Ising2D.physicalV1halfC_mul_V2_apply_mul_apply_of_ne	Equiv
-Ising2D.physicalV1halfC_transpose	Matrix.transpose
 Ising2D.physicalV1halfInvC	Finset.sum@Fin,Matrix[Ising2D.Conf,Ising2D.Conf,Complex]@Matrix.addCommMonoid
 Ising2D.physicalV1halfR_mul_self_map	Complex.ofRealHom
 Ising2D.physicalV1halfR_mul_self_map	DFunLike.coe@RingHom,Real,fun@RingHom.instFunLike
@@ -3760,7 +3718,6 @@ Ising2D.sigmaXPrefixProduct_succ_of_lt	Fin.mk
 Ising2D.sigmaX_mem_adjoin	Algebra.adjoin@Complex,Ising2D.TensorPow@Complex.instCommSemiring,Matrix.semiring,Matrix.instAlgebra
 Ising2D.sigmaX_mem_adjoin	Membership.mem@Ising2D.TensorPow,Subalgebra@SetLike.instMembership
 Ising2D.sigmaX_mem_adjoin	Subalgebra@Complex,Ising2D.TensorPow@Complex.instCommSemiring,Matrix.semiring,Matrix.instAlgebra
-Ising2D.sigmaX_transpose	Matrix.transpose
 Ising2D.sigmaY	DFunLike.coe@LinearMap,Matrix[Fin,Fin,Complex],fun@LinearMap.instFunLike
 Ising2D.sigmaY	LinearMap@Complex,Complex@Complex.instSemiring,Complex.instSemiring,Matrix.addCommMonoid,Matrix.addCommMonoid,Matrix.module,Matrix.module
 Ising2D.sigmaY	RingHom.id@Complex@Semiring.toNonAssocSemiring
@@ -3782,7 +3739,6 @@ Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_kronecker	MultilinearMap@Complex,Fin,fun
 Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_kronecker	OfNat.ofNat@→[Fin,Matrix[Fin,Fin,Complex]],1@One.toOfNat1
 Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_transpose	Fin.castSucc
 Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_transpose	Fin.succ
-Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_transpose	Matrix.transpose
 Ising2D.sigmaZ_eq_diagonal	Matrix.diagonal@Ising2D.Conf,Complex@?,Complex.instZero
 Ising2D.sigmaZ_eq_sigmaXPrefixProduct_mul	Fin.mk
 Ising2D.sigmaZ_lastSite_mul_sigmaZ_firstSite_kronecker	DFunLike.coe@MultilinearMap,→[Fin,Matrix[Fin,Fin,Complex]],fun@MultilinearMap.instFunLikeForall
@@ -3804,10 +3760,8 @@ Ising2D.sigmaZ_mul_sigmaZ_mulVec_basisVec_spin	Subtype.val
 Ising2D.sigmaZ_mul_sigmaZ_nextSite_kronecker	DFunLike.coe@MultilinearMap,→[Fin,Matrix[Fin,Fin,Complex]],fun@MultilinearMap.instFunLikeForall
 Ising2D.sigmaZ_mul_sigmaZ_nextSite_kronecker	MultilinearMap@Complex,Fin,fun,Ising2D.TensorPow@Complex.instSemiring,?,Matrix.addCommMonoid,?,Matrix.module
 Ising2D.sigmaZ_mul_sigmaZ_nextSite_kronecker	ite@Matrix[Fin,Fin,Complex],Eq@instDecidableEqFin
-Ising2D.sigmaZ_mul_sigmaZ_nextSite_transpose	Matrix.transpose
 Ising2D.sigmaZ_mul_sigmaZ_next_eq_jordanWignerBond	ite@Matrix[Ising2D.Conf,Ising2D.Conf,Complex],Eq@instDecidableEqNat
 Ising2D.sigmaZ_nextSite_of_last	Fin.mk
-Ising2D.sigmaZ_transpose	Matrix.transpose
 Ising2D.sigmaZ_zero_eq_Z	Fin.mk
 Ising2D.sigma_mem_adjoin_all	Algebra.adjoin@Complex,Ising2D.TensorPow@Complex.instCommSemiring,Matrix.semiring,Matrix.instAlgebra
 Ising2D.sigma_mem_adjoin_all	Fin.mk
@@ -4004,10 +3958,8 @@ Ising2D.siteProd_smul_family_for_jordanWigner	DFunLike.coe@MultilinearMap,→[Fi
 Ising2D.siteProd_smul_family_for_jordanWigner	Finset.prod@Fin,Complex@CommRing.toCommMonoid
 Ising2D.siteProd_smul_family_for_jordanWigner	MultilinearMap@Complex,Fin,fun,Ising2D.TensorPow@Complex.instSemiring,?,Matrix.addCommMonoid,?,Matrix.module
 Ising2D.siteProd_transpose	DFunLike.coe@MultilinearMap,→[Fin,Matrix[Fin,Fin,Complex]],fun@MultilinearMap.instFunLikeForall
-Ising2D.siteProd_transpose	Matrix.transpose
 Ising2D.siteProd_transpose	MultilinearMap@Complex,Fin,fun,Ising2D.TensorPow@Complex.instSemiring,?,Matrix.addCommMonoid,?,Matrix.module
 Ising2D.siteProd_transpose_apply	DFunLike.coe@MultilinearMap,→[Fin,Matrix[Fin,Fin,Complex]],fun@MultilinearMap.instFunLikeForall
-Ising2D.siteProd_transpose_apply	Matrix.transpose
 Ising2D.siteProd_transpose_apply	MultilinearMap@Complex,Fin,fun,Ising2D.TensorPow@Complex.instSemiring,?,Matrix.addCommMonoid,?,Matrix.module
 Ising2D.siteProd_update_apply	DFunLike.coe@MultilinearMap,→[Fin,Matrix[Fin,Fin,Complex]],fun@MultilinearMap.instFunLikeForall
 Ising2D.siteProd_update_apply	Finset.erase@Fin@instDecidableEqFin
@@ -4260,7 +4212,6 @@ Ising2D.tensorPowBasis_repr_tprod_apply	MultilinearMap@?,Fin,fun,PiTensorProduct
 Ising2D.tensorPowBasis_repr_tprod_apply	PiTensorProduct.tprod@Fin,?@?,?,?
 Ising2D.tensorPowBasis_repr_tprod_apply	PiTensorProduct@Fin,?@?,?,?
 Ising2D.tensorPowBasis_repr_tprod_apply	RingHom.id@?@Semiring.toNonAssocSemiring
-Ising2D.tensorPow_pow_transpose_of_transpose_eq	Matrix.transpose
 Ising2D.thetaMu	Real.pi
 Ising2D.thetaMu_add_int_mul	Real.pi
 Ising2D.thetaTilde	Real.pi
@@ -4349,8 +4300,6 @@ Ising2D.trace_similarity_invariant_of_columns	HMul.hMul@Matrix[?,?,Complex],Matr
 Ising2D.trace_similarity_invariant_of_columns	Matrix.trace@?,Complex@?,Complex.instAddCommMonoid
 Ising2D.trace_similarity_invariant_of_columns	Matrix@?,?,Complex
 Ising2D.trace_similarity_invariant_of_columns	OfNat.ofNat@Matrix[?,?,Complex],1@One.toOfNat1
-Ising2D.transpose_Y_mul_Z	Matrix.transpose
-Ising2D.transpose_Z_mul_Y	Matrix.transpose
 Ising2D.twoByTwo	Complex.exp
 Ising2D.twoByTwo	DFunLike.coe@Equiv,→[Fin,→[Fin,Complex]],fun@EquivLike.toFunLike
 Ising2D.twoByTwo	Equiv

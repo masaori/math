@@ -32,6 +32,8 @@
 `dotProduct` のうち二つ目のベクトルが `Matrix.mulVec` の項であるもの（`x ⬝ᵥ P *ᵥ y`。本文の双線型値 `x^⊤Py`）は、
 二つのベクトルの `dotProduct` と分けて `dotProduct[Matrix.mulVec]@…` と書き出す。
 行列の型そのもの（`Matrix m n α`）は、同じ理由で、行と列の添字の型と成分の型の頭を添えて `Matrix@Fin,Fin,Complex` と書き出す。
+行列の転置（`Matrix.transpose`。インスタンス引数をとらない）も、同じ理由で、もとの行列の行と列の添字の型と成分の型の頭を添えて
+`Matrix.transpose@Fin,Fin,Complex` と書き出す。
 インスタンス引数をとる型クラスの演算でない関数（`Finset.sum`・`Matrix.trace`・`nhds` など）も、最初のインスタンス引数より前の
 引数の頭と各インスタンス引数の頭を添えて `Finset.sum@Complex,Fin@Complex.instAddCommMonoid` のように書き出す。型が変数なら `?`、関数の型なら `→[<定義域>,<値域>]`、λ なら `fun` を添える。
 
@@ -214,6 +216,10 @@ partial def recordHead (c : Name) (args : Array Expr) : WalkM Unit := do
   -- `{1,…,m} × {1,…,n}` の複素行列であり、添字を任意の型に取る行列や ℝ の行列とは別の定義である。
   else if c == ``Matrix && args.size == 3 then
     record s!"Matrix@{carrierHead args[0]!},{carrierHead args[1]!},{carrierHead args[2]!}"
+  -- 行列の転置も、もとの行列の行と列の添字の型と成分の型の頭を添える（`Matrix.transpose@Fin,Fin,Complex`）。本文の転置
+  -- （`def_matrix_transpose`）は `Mat(m,n,ℂ)` の上で定まり、添字を任意の型に取る行列や ℝ の行列の転置とは別の定義である。
+  else if c == ``Matrix.transpose && args.size ≥ 3 then
+    record s!"Matrix.transpose@{carrierHead args[0]!},{carrierHead args[1]!},{carrierHead args[2]!}"
   else
     -- インスタンス引数をとる関数（`Finset.sum`・`Matrix.trace`・`nhds` など）は、どの和・どの位相かを
     -- インスタンスが決めるので、最初のインスタンス引数より前の引数の頭と、各インスタンス引数の頭を添える。
