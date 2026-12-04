@@ -18,6 +18,10 @@ Eq	def_equality_notation
 And	def_conjunction_notation
 Or	def_disjunction_notation
 Exists	def_existential_notation
+# 否定・相異なる元・同値は本文の各記法に対応する。
+Not	def_negation_notation
+Ne	def_inequality_notation
+Iff	def_equivalence_notation
 # 自然数の数詞は本文で零からの自然数として宣言した数に対応する。
 OfNat.ofNat@Nat,0@instOfNatNat	def_natural_numbers_notation
 OfNat.ofNat@Nat,15@instOfNatNat	def_natural_numbers_notation

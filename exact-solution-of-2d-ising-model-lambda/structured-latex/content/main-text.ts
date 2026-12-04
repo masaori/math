@@ -401,6 +401,70 @@ const chapter_tools = defineSection({
                       },
                       {
                         role: "prerequisiteDefinition",
+                        element: {
+                          id: "tools_definition_negation_notation",
+                          kind: "definition",
+                          title: { text: "否定の記法" },
+                          labels: ["def_negation_notation"],
+                          habitat: "none",
+                          statement: [
+                            paragraph([
+                              "命題 ", math(String.raw`P`), " に対し、",
+                              math(String.raw`\neg P`),
+                              " は ", math(String.raw`P`),
+                              " が成り立たないことを表す。Lean の ",
+                              math(String.raw`\texttt{Not}`),
+                              " はこの否定に対応する。",
+                            ]),
+                          ],
+                        },
+                      },
+                      {
+                        role: "prerequisiteDefinition",
+                        element: {
+                          id: "tools_definition_inequality_notation",
+                          kind: "definition",
+                          title: { text: "相異なる元の記法" },
+                          labels: ["def_inequality_notation"],
+                          habitat: "none",
+                          statement: [
+                            paragraph([
+                              "集合 ", math(String.raw`X`), " の元 ",
+                              math(String.raw`a,b\in X`), " に対し、",
+                              math(String.raw`a\ne b`),
+                              " は等号 ", ref("def_equality_notation"),
+                              " の否定 ", math(String.raw`\neg(a=b)`),
+                              " を表す。Lean の ",
+                              math(String.raw`\texttt{Ne}`),
+                              " はこの相異なる元の命題に対応する。",
+                            ]),
+                          ],
+                        },
+                      },
+                      {
+                        role: "prerequisiteDefinition",
+                        element: {
+                          id: "tools_definition_equivalence_notation",
+                          kind: "definition",
+                          title: { text: "同値の記法" },
+                          labels: ["def_equivalence_notation"],
+                          habitat: "none",
+                          statement: [
+                            paragraph([
+                              "命題 ", math(String.raw`P,Q`), " に対し、",
+                              math(String.raw`P\Longleftrightarrow Q`),
+                              " は ", math(String.raw`P`), " から ",
+                              math(String.raw`Q`), " と、", math(String.raw`Q`),
+                              " から ", math(String.raw`P`),
+                              " がそれぞれ従うことを表す。Lean の ",
+                              math(String.raw`\texttt{Iff}`),
+                              " はこの同値に対応する。",
+                            ]),
+                          ],
+                        },
+                      },
+                      {
+                        role: "prerequisiteDefinition",
                         element:
                           {
                             id: "free_entropy_definition_prime_exponent",
@@ -1008,7 +1072,7 @@ v_p(a)-v_p(b)
 &=w_p(1)
 &&\bigl(\because\ \blkref{def_rational_log}\bigr)\\
 &=v_p(1)-v_p(1)
-&&\bigl(\because\ 1=1/1\bigr)\\
+&&\bigl(\because\ 1=1/1\text{ と }\blkref{def_rational_log}\text{ の指数の定義}\bigr)\\
 &=0
 &&\bigl(\because\ \mathbb{Z}\text{ の減法}\bigr)\\
 &=\bigl(0\cdot\log q\bigr)(p)
