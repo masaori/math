@@ -150,11 +150,11 @@
 | `bigLambda_pos` | `Λ_ε > 0` | 同 (2) |
 | `bigLambda_le_max` / `bigLambda_min_le` | `Λ_max` は全 `ε_μ=1`、`Λ_min` は全 `ε_μ=0` | 同 (2) |
 | `bigLambda_max_mul_min` | `Λ_max Λ_min = (2 sinh 2K_2)^M` | 同 |
-| `FermiSetup.isInternal_range_Qproj` | **`ℂ^{2^M} = ⊕_ε im Q_ε`（内部直和）** | `joint_eigenspace_decomposition` (5) |
-| `FermiSetup.iSup_range_Qproj_eq_top` / `iSupIndep_range_Qproj` | 同 (5) を `Submodule` の言葉で分けて述べた版 | 同 (5) |
-| `FermiSetup.exists_eigenBasis_Vprime` | **`V'` の固有ベクトルからなる基底が取れ、表現行列は対角行列** | `eigenvalues_of_Vprime`（対角化可能） |
-| `FermiSetup.exists_conj_diagonal_Vprime` | **`P' V' P = diagonal Λ`（`P` は可逆）** | 同 |
-| `FermiSetup.exists_conj_diagonal_Vmat` | **`V = cV'` を仮定した `V` の対角化** | `eigenvalues_of_V`（対角化可能） |
+| `FermiSetup.isInternal_range_Qproj_of_necSuf`（導出） | **`ℂ^{2^M} = ⊕_ε im Q_ε`（内部直和）** | `joint_eigenspace_decomposition` (5) |
+| `FermiSetup.iSup_range_Qproj_eq_top_of_necSuf` / `iSupIndep_range_Qproj_of_necSuf`（導出） | 同 (5) を `Submodule` の言葉で分けて述べた版 | 同 (5) |
+| `FermiSetup.exists_eigenBasis_Vprime_of_necSuf`（導出） | **`V'` の固有ベクトルからなる基底が取れ、表現行列は対角行列** | `eigenvalues_of_Vprime`（対角化可能） |
+| `FermiSetup.exists_conj_diagonal_Vprime_of_necSuf`（導出） | **`P' V' P = diagonal Λ`（`P` は可逆）** | 同 |
+| `FermiSetup.exists_conj_diagonal_Vmat_of_necSuf`（導出） | **`V = cV'` を仮定した `V` の対角化** | `eigenvalues_of_V`（対角化可能） |
 
 ---
 
@@ -170,8 +170,8 @@
 | `trace_of_number_operator_product` | `FermiSetup.trace_QprojOn`（`Matrix.trace`。帰納段階の特殊化は導出の `two_mul_trace_nOp_mul_QprojOn_of_necSuf`） | `NecSuf.tau_num_mul_add_self` / `two_pow_smul_tau_projOn`（加法的かつ巡回的な汎関数） |
 | `joint_eigenspace_decomposition` (1)(2)(3)(4) | `FermiSetup.Qproj_*` / `sum_Qproj` / `nOp_mul_Qproj` / `trace_Qproj` | `NecSuf.projOn_*` / `sum_projOn` / `num_mul_projOn` / `two_pow_smul_tau_projOn`（特殊化は導出 `ClaimJointEigenspaceDecompositionFromNecSuf.lean` の `*_of_necSuf`） |
 | `eigenvalues_of_Vprime` Step 2/3 | `FermiSetup.Vprime_mul_Qproj` | `NecSuf.pow_mul_eq_of_mul_eq_smul` / `exp_mul_eq_of_mul_eq_smul` |
-| `joint_eigenspace_decomposition` (5) | `FermiSetup.isInternal_range_Qproj` / `iSup_range_Qproj_eq_top` / `iSupIndep_range_Qproj`（既存の `sum_Qproj_mulVec` / `eq_zero_of_sum_eq_zero` が人手証明の書き方に 1 対 1 で対応する版） | `NecSuf.isInternal_range_proj` / `isInternal_range_matrix_proj`（任意の環上の加群、有限個の直交射影だけ） |
-| `eigenvalues_of_Vprime` / `eigenvalues_of_V`（対角化可能） | `FermiSetup.exists_eigenBasis_Vprime` / `exists_conj_diagonal_Vprime` / `exists_conj_diagonal_Vmat` | `NecSuf.exists_eigenBasis_of_matrix_proj` / `exists_conj_diagonal_of_matrix_proj`（任意の体上の有限次元、固有関係 `f Q_ε = c_ε Q_ε` だけ） |
+| `joint_eigenspace_decomposition` (5) | `FermiSetup.sum_Qproj_mulVec` / `eq_zero_of_sum_eq_zero`（人手証明 Step 5 の 2 つの事実。`Submodule` の言葉で述べた特殊化は導出 `ClaimDirectSumAndDiagonalizationOfVFromNecSuf.lean` の `isInternal_range_Qproj_of_necSuf` / `iSup_range_Qproj_eq_top_of_necSuf` / `iSupIndep_range_Qproj_of_necSuf`） | `NecSuf.isInternal_range_proj` / `isInternal_range_matrix_proj`（任意の環上の加群、有限個の直交射影だけ） |
+| `eigenvalues_of_Vprime` / `eigenvalues_of_V`（対角化可能） | 具体版なし（固有関係の具体版は `FermiSetup.Vprime_mul_Qproj`。特殊化は導出 `ClaimDirectSumAndDiagonalizationOfVFromNecSuf.lean` の `exists_eigenBasis_Vprime_of_necSuf` / `exists_conj_diagonal_Vprime_of_necSuf` / `exists_conj_diagonal_Vmat_of_necSuf`） | `NecSuf.exists_eigenBasis_of_matrix_proj` / `exists_conj_diagonal_of_matrix_proj`（任意の体上の有限次元、固有関係 `f Q_ε = c_ε Q_ε` だけ） |
 
 `DefinitionNumberOperator.lean` の具体版（`def_number_operator`・`number_operator_idempotent`・`number_operators_commute`）は
 ノートの人手の鎖を `TensorPow M` の具体版の法則でたどり、必要十分版の特殊化であることは導出
@@ -240,8 +240,8 @@
 
 | 原文の主張 | 状況 | 理由 |
 | --- | --- | --- |
-| `joint_eigenspace_decomposition` (5) の `DirectSum.IsInternal` 形 | **形式化した（2026-07-30）** | `Ising2D.FermiSetup.isInternal_range_Qproj`（`RoutesNotAdopted/IntegerMomentum/ClaimDirectSumAndDiagonalizationOfV.lean`）。必要十分版 `Ising2D.NecSuf.isInternal_range_matrix_proj`（`NecSuf/JointEigenspaceDecomposition.lean`）の特殊化。人手証明 Step 5 の 2 つの事実（`x = ∑_ε Q_ε x` / 直和性）は従来どおり `sum_Qproj_mulVec` / `eq_zero_of_sum_eq_zero` にあり、`Submodule` の言葉での対応物が `iSup_range_Qproj_eq_top` / `iSupIndep_range_Qproj` である |
-| `eigenvalues_of_Vprime` / `eigenvalues_of_V` の「`V'`（`V`）は対角化可能」 | **形式化した（2026-07-30）** | `Ising2D.FermiSetup.exists_eigenBasis_Vprime`（固有ベクトルからなる基底 `b` と `LinearMap.toMatrix b b V' = diagonal Λ`）、`exists_conj_diagonal_Vprime`（`P' V' P = diagonal Λ`, `P P' = P' P = 1`）、`exists_conj_diagonal_Vmat`（`V = cV'` を仮定した `V` 版）。いずれも必要十分版 `Ising2D.NecSuf.exists_eigenBasis_of_matrix_proj` / `exists_conj_diagonal_of_matrix_proj` の特殊化 |
+| `joint_eigenspace_decomposition` (5) の `DirectSum.IsInternal` 形 | **導出として形式化した** | 導出 `Ising2D.FermiSetup.isInternal_range_Qproj_of_necSuf`（`RoutesNotAdopted/IntegerMomentum/ClaimDirectSumAndDiagonalizationOfVFromNecSuf.lean`）。必要十分版 `Ising2D.NecSuf.isInternal_range_matrix_proj`（`NecSuf/JointEigenspaceDecomposition.lean`）の特殊化。人手証明 Step 5 の 2 つの事実（`x = ∑_ε Q_ε x` / 直和性）の具体版は `sum_Qproj_mulVec` / `eq_zero_of_sum_eq_zero` にあり、`Submodule` の言葉で述べた特殊化が導出の `iSup_range_Qproj_eq_top_of_necSuf` / `iSupIndep_range_Qproj_of_necSuf` である |
+| `eigenvalues_of_Vprime` / `eigenvalues_of_V` の「`V'`（`V`）は対角化可能」 | **導出として形式化した。具体版は置いていない** | 導出 `Ising2D.FermiSetup.exists_eigenBasis_Vprime_of_necSuf`（固有ベクトルからなる基底 `b` と `LinearMap.toMatrix b b V' = diagonal Λ`）、`exists_conj_diagonal_Vprime_of_necSuf`（`P' V' P = diagonal Λ`, `P P' = P' P = 1`）、`exists_conj_diagonal_Vmat_of_necSuf`（`V = cV'` を仮定した `V` 版）。ノートの Step 4（各 `im Q_ε` の基底を合わせる段）の具体版は無い。いずれも必要十分版 `Ising2D.NecSuf.exists_eigenBasis_of_matrix_proj` / `exists_conj_diagonal_of_matrix_proj` の特殊化 |
 | `γ(θ_μ) = arccosh(γ_1(θ_μ))` であること | **仮定として受け取った** | mathlib に `Real.arccosh` が無い（`lean/README.md`「mathlib に無いことが分かっているもの」に既出）。本章が `γ` について使うのは `γ(θ_μ) ≥ 0` だけなので、非負実数の族 `g : 𝓘 → ℝ` として受け取っている |
 | `V_eq_Vprime`（008 章、「ある `c ∈ ℂ^×` が存在して `V = cV'`」） | **仮定として受け取った** | 008 章の内容で本リポジトリでは未形式化。`constant_c_value` の仮定 `hVeq : Vmat = c • Vprime` として明示 |
 | `gamma_2_theta_is_0` による `𝓘` の同定（`𝓘 = {1,…,M}` または `{1,…,M-1}`） | **仮定として受け取った** | 008 章の内容（`Ising2D.gamma2_eq_zero_iff` として形式化済み）。009 章では「`{1,…,M}` に含まれ、そこで `γ_2(θ_μ) ≠ 0` となる有限集合 `I`」として `FermiSetup` の仮定に置いた |

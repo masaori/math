@@ -3710,12 +3710,12 @@ targets=(
   Ising2D.lie_H2_hatZPlus_eq
   Ising2D.lie_H2_hatZPlus_ne_lie_H2_hatZMinus
   Ising2D.lie_H2_hatZPlus_ne_hatZMinus
-  Ising2D.FermiSetup.isInternal_range_Qproj
-  Ising2D.FermiSetup.iSup_range_Qproj_eq_top
-  Ising2D.FermiSetup.iSupIndep_range_Qproj
-  Ising2D.FermiSetup.exists_eigenBasis_Vprime
-  Ising2D.FermiSetup.exists_conj_diagonal_Vprime
-  Ising2D.FermiSetup.exists_conj_diagonal_Vmat
+  Ising2D.FermiSetup.isInternal_range_Qproj_of_necSuf
+  Ising2D.FermiSetup.iSup_range_Qproj_eq_top_of_necSuf
+  Ising2D.FermiSetup.iSupIndep_range_Qproj_of_necSuf
+  Ising2D.FermiSetup.exists_eigenBasis_Vprime_of_necSuf
+  Ising2D.FermiSetup.exists_conj_diagonal_Vprime_of_necSuf
+  Ising2D.FermiSetup.exists_conj_diagonal_Vmat_of_necSuf
   # --- 本文から参照用ノートへ退避した (−) セクター（全スピン反転 ε の固有値 −1 の側）の形式化の記録（RoutesNotAdopted/MinusSector/。必要十分版は NecSuf/NegatedVectorsSubmodule.lean・NecSuf/Projector.lean・NecSuf/PermSector.lean。oddEigenspace_eq_negatedSubmodule は導出 DefinitionOddEigenvectorsFromNecSuf.lean）---
   Ising2D.sector_replacement_pow
   Ising2D.partition_function_sector_decomposition

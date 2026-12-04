@@ -932,5 +932,5 @@ import Ising2D.NecSuf.InvPosOfOrderedAxioms
 import Ising2D.NecSuf.NegLtZeroOfZeroLt
 import Ising2D.NecSuf.AddLtAddRightOfLeCompat
 import Ising2D.NecSuf.NotLtOfLtOfAntisymm
-import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimDirectSumAndDiagonalizationOfV
+import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimDirectSumAndDiagonalizationOfVFromNecSuf
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimDirectSumAndDiagonalization
