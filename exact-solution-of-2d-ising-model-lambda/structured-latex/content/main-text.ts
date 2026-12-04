@@ -13433,9 +13433,11 @@ w^{\,1}
                                 "これで帰納法が閉じ、任意の ", math(String.raw`j\in\mathbb{N}`),
                                 " について ", math(String.raw`P(j)`), " が成り立つ。特に ",
                                 math(String.raw`P(n+1)`), " を取ると、任意の ",
-                                math(String.raw`k\in\mathbb{N}`), " が ",
-                                math(String.raw`k+(n+1)\ge n+1`), " を満たすので、すべての ",
-                                math(String.raw`k\in\mathbb{N}`), " で ",
+                                math(String.raw`k\in\mathbb{N}`), " について、",
+                              ]),
+                              displayMath(String.raw`k+(n+1)\ge n+1\quad(\because\ k\in\mathbb{N}\text{ と自然数の加法の順序保存})`),
+                              paragraph([
+                                "したがってすべての ", math(String.raw`k\in\mathbb{N}`), " で ",
                                 math(String.raw`\mathrm{ac}_k(A)=\mathrm{ac}_k(B)`), " である。",
                               ]),
                               displayMath(String.raw`A=B
