@@ -2,7 +2,7 @@
 「多項式の有限和の積の添字写像展開」の具体版。値は Polynomial Qbar。選択集合は添字 k ごとの有限型 P k。
 本文の 𝔉(S)、W_S、ins、spl、spl∘ins と ins∘spl の往復、重みの分離、部分集合の帰納法、全体集合への代入を
 このファイルの中で定義し、本文と同じ順に示す。選択集合が全ての添字で同じ有限型 B の版は、本文の最後の三等号のとおり
-P := fun _ => B と置いた特殊化として示す。
+全体集合への代入に P := fun _ => B と置いた特殊化として示す。
 必要十分版の定義・定理と、積和展開の既製定理は使わない。
 住処は Qbar。実数・複素数を経由しない。
 -/
@@ -217,21 +217,6 @@ end FiberChoices
 section UniformChoices
 
 variable {A B : Type*} [DecidableEq A]
-
-/-- 選択集合が全ての添字で B のときの 𝔉(S)。 -/
-abbrev QbarFiniteMapsOn (B : Type*) (S : Finset A) : Type _ := FiberChoicesOn (fun _ : A => B) S
-
-/-- 選択集合が全ての添字で B のときの W_S。 -/
-noncomputable abbrev qbarProductSumWeight (g : A → B → Polynomial Qbar) (S : Finset A)
-    (f : QbarFiniteMapsOn B S) : Polynomial Qbar :=
-  fiberChoiceWeight (P := fun _ : A => B) g S f
-
-/-- 部分集合上の主張の、選択集合が全ての添字で B の場合。 -/
-theorem qbarPolynomial_prod_sum_eq_sum_prod_family [Fintype B]
-    (g : A → B → Polynomial Qbar) (S : Finset A) :
-    (∏ i ∈ S, ∑ b : B, g i b) =
-      ∑ f : QbarFiniteMapsOn B S, qbarProductSumWeight g S f :=
-  fiberPolynomial_prod_sum_eq_sum_prod_family (P := fun _ : A => B) g S
 
 /-- 本文の最後の三等号。𝓑_i = 𝓑 の版へ一般の等式を当て、𝔉(𝓐) を写像 𝓐 → 𝓑 の全体とする
 （`∀ i, (fun _ => B) i` は `A → B` そのものである）。A、B の空集合を除かない。 -/

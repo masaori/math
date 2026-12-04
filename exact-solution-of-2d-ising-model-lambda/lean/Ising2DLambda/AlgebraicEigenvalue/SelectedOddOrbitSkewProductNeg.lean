@@ -119,12 +119,7 @@ theorem selectedOddOrbit_skew_signed_term_neg
   let τ := selectedOddOrbitReversal σ hσ.2
   let c : Equiv.Perm J → Polynomial Qbar := fun π =>
     Polynomial.C ((finiteOrderedSign π : ℤ) : Qbar)
-  have hsign : finiteOrderedSign τ = finiteOrderedSign σ := by
-    change finiteOrderedSign
-      (invariantSubsetReversal (selectedOddOrbitFinset σ hσ.2) σ
-        (selectedOddOrbitFinset_invariant σ hσ.2)) = finiteOrderedSign σ
-    exact invariantSubsetReversal_finiteOrderedSign
-      (selectedOddOrbitFinset σ hσ.2) σ (selectedOddOrbitFinset_invariant σ hσ.2)
+  have hsign : finiteOrderedSign τ = finiteOrderedSign σ := selectedOddOrbitReversal_sign σ hσ
   have hc : c τ = c σ := by
     calc
       c τ = Polynomial.C ((finiteOrderedSign τ : ℤ) : Qbar) := rfl

@@ -447,7 +447,6 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.matchingWordSign_swap_pairs
   Ising2DLambda.AlgebraicEigenvalue.matchingWordSign_pair_perm
   Ising2DLambda.AlgebraicEigenvalue.matchingCanonicalEnumeration_spec
-  Ising2DLambda.AlgebraicEigenvalue.matchingEnumeration_exists
   Ising2DLambda.AlgebraicEigenvalue.matchingOrientedPairs_disjoint
   Ising2DLambda.AlgebraicEigenvalue.matchingEnumeration_complete
   Ising2DLambda.AlgebraicEigenvalue.matchingEnumerations_perm
@@ -1097,9 +1096,7 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.prod_sum_eq_sum_prod_orbitFamilyAll
   Ising2DLambda.AlgebraicEigenvalue.charPoly_shiftMatrix_eq_prod_orbit_sum
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.prod_sum_eq_sum_prod_pi
-  Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_prod_sum_eq_sum_prod_family
   Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_prod_sum_eq_sum_prod_pi
-  Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_prod_sum_eq_sum_prod_family_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_prod_sum_eq_sum_prod_pi_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_det_row_expansion
   Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_det_mul_function_expansion

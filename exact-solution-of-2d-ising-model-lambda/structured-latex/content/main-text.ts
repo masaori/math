@@ -16449,13 +16449,11 @@ N_{k,l}
                     lean: [
                       "Ising2DLambda.AlgebraicEigenvalue.fiberPolynomial_prod_sum_eq_sum_prod_family",
                       "Ising2DLambda.AlgebraicEigenvalue.polynomial_prod_sum_fibers",
-                      "Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_prod_sum_eq_sum_prod_family",
                       "Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_prod_sum_eq_sum_prod_pi",
                       "Ising2DLambda.NecSuf.AlgebraicEigenvalue.prod_sum_eq_sum_prod_family",
                       "Ising2DLambda.NecSuf.AlgebraicEigenvalue.prod_sum_eq_sum_prod_pi",
                       "Ising2DLambda.AlgebraicEigenvalue.fiberPolynomial_prod_sum_eq_sum_prod_family_from_necSuf",
                       "Ising2DLambda.AlgebraicEigenvalue.polynomial_prod_sum_fibers_from_necSuf",
-                      "Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_prod_sum_eq_sum_prod_family_from_necSuf",
                       "Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_prod_sum_eq_sum_prod_pi_from_necSuf",
                     ],
                     statement: [
@@ -17375,7 +17373,8 @@ p&\in\mathcal D_{m_{\mathcal D}}&&\bigl(\because\ \blkref{def_fixed_point_free_i
                         labels: ["claim_perfect_matching_enumeration_complete"],
                         habitat: "N",
                         lean: [
-                          "Ising2DLambda.AlgebraicEigenvalue.matchingEnumeration_exists",
+                          "Ising2DLambda.AlgebraicEigenvalue.matchingCanonicalEnumeration",
+                          "Ising2DLambda.AlgebraicEigenvalue.matchingCanonicalEnumeration_spec",
                           "Ising2DLambda.AlgebraicEigenvalue.matchingOrientedPairs_disjoint",
                           "Ising2DLambda.AlgebraicEigenvalue.matchingEnumeration_complete",
                           "Ising2DLambda.AlgebraicEigenvalue.matchingEnumerations_perm",
@@ -21266,7 +21265,6 @@ W_{\upsilon}(w)&:=[\tau(c_1),\upsilon(\tau(c_1)),\ldots,\tau(c_m),\upsilon(\tau(
                     habitat: "Z",
                     verification: ["sagemath/check/matching-pair-word-orientation-sign"],
                     lean: [
-                      "Ising2DLambda.AlgebraicEigenvalue.matchingPairWordOrientationSign",
                       "Ising2DLambda.AlgebraicEigenvalue.matchingPairWordOrientationSign_forEnumeration",
                       "Ising2DLambda.NecSuf.AlgebraicEigenvalue.matchingPairWordOrientationSign",
                       "Ising2DLambda.AlgebraicEigenvalue.matchingPairWordOrientationSign_from_necSuf",

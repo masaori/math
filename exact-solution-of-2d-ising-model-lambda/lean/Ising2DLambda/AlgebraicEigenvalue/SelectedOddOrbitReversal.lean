@@ -64,9 +64,7 @@ theorem selectedOddOrbitReversal_mem (σ : Equiv.Perm J)
       _ ↔ (∀ i, σ i ≠ i) :=
         forall_congr' (fun i => not_congr (invariantSubsetReversal_fixed_iff C σ hC i))
       _ ↔ σ ∈ D := Iff.rfl
-  have hOdd : oddOrbitPoints (invariantSubsetReversal C σ hC) = oddOrbitPoints σ :=
-    invariantSubsetReversal_oddOrbitPoints C σ hC
-  exact ⟨hDer.mpr hσ.1, hOdd.symm ▸ hσ.2⟩
+  exact ⟨hDer.mpr hσ.1, invariantSubsetReversal_oddOrbitPoints_nonempty C σ hC hσ.2⟩
 
 /-- 対象集合が空でも、入力以外から置換や最小元を選ばない。 -/
 noncomputable def selectedOddOrbitInvolution :

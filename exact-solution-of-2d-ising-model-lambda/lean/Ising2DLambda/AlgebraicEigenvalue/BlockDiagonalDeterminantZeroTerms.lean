@@ -48,7 +48,8 @@ theorem blockDiagonal_det_eq_sum_preserving
     intro σ _ hσ
     obtain ⟨j, hj⟩ := not_forall.mp hσ
     dsimp [term]
-    rw [blockDiagonal_permutationProduct_eq_zero block B hoff σ j hj, mul_zero]
+    rw [← qbarPermutationSign_eq_mathlibSign σ]
+    exact blockDiagonal_signedPermutationTerm_eq_zero block B hoff σ j hj
   calc
     Matrix.det B = ∑ σ : Equiv.Perm J, term σ := by
       calc

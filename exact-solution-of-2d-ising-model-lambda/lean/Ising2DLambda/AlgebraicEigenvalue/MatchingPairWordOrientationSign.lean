@@ -33,14 +33,4 @@ theorem matchingOrientationSignAux (S : Set J) (l : List (J × J)) :
         rw [hstep, hswap]
         ring
 
-/-- 実際の昇順マッチングの符号へ、選んだ側から書いた端点列の符号を直す。 -/
-theorem matchingPairWordOrientationSign (D : PerfectMatching J) (S : Set J) :
-    matchingWordSign ((matchingCanonicalEnumeration D).flatMap (fun p =>
-      if p.1 ∈ S then [p.1, p.2] else [p.2, p.1])) =
-      ((matchingCanonicalEnumeration D).map (fun p =>
-        if p.1 ∈ S then (1 : ℤ) else -1)).prod * perfectMatchingSign D := by
-  have h := matchingOrientationSignAux S (matchingCanonicalEnumeration D) []
-    (by simpa using matchingEnumeration_complete D _ (matchingCanonicalEnumeration_spec D))
-  simpa [perfectMatchingSign] using h
-
 end Ising2DLambda.AlgebraicEigenvalue

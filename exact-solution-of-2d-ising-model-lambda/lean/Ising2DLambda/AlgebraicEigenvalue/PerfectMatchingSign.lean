@@ -285,11 +285,6 @@ private theorem matching_oriented_pair_eq {p q : J × J}
   · have : p.2 < p.1 := by simpa [h.1, h.2] using hq
     exact (hp.asymm this).elim
 
-/-- 対の列挙は条件付きの仮定でなく、すべてのマッチングについて存在する。 -/
-theorem matchingEnumeration_exists (D : PerfectMatching J) :
-    ∃ l : List (J × J), IsMatchingEnumeration D l :=
-  ⟨matchingCanonicalEnumeration D, matchingCanonicalEnumeration_spec D⟩
-
 /-- 一つの点を共有する二つの昇順対は等しい。 -/
 theorem matchingOrientedPairs_disjoint (D : PerfectMatching J) {p q : J × J}
     (hp : p ∈ matchingOrientedPairs D) (hq : q ∈ matchingOrientedPairs D)

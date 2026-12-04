@@ -14,8 +14,10 @@ theorem matchingPairComponent_basepoint (τ υ : FixedPointFreeInvolution J) (i 
     matchingPairComponent τ υ j = matchingPairComponent τ υ i := by
   let p := matchingPairStep τ υ
   rcases h with h | h
-  · have hmate : τ.val j ∈ finitePermutationOrbit p (τ.val i) :=
-      matchingPairStep_mate_mem τ υ i j h
+  · have hmate : τ.val j ∈ finitePermutationOrbit p (τ.val i) := by
+      show τ.val j ∈ finitePermutationOrbit (matchingPairStep τ υ) (τ.val i)
+      rw [← matchingPairStep_mate_image τ υ i]
+      exact ⟨j, h, rfl⟩
     have hleft := finitePermutationOrbit_basepoint p i j h
     have hright := finitePermutationOrbit_basepoint p (τ.val i) (τ.val j) hmate
     calc
@@ -26,8 +28,10 @@ theorem matchingPairComponent_basepoint (τ υ : FixedPointFreeInvolution J) (i 
       _ = finitePermutationOrbit p i ∪ finitePermutationOrbit p (τ.val i) :=
         congrArg (fun S => finitePermutationOrbit p i ∪ S) hright
       _ = matchingPairComponent τ υ i := rfl
-  · have hmate : τ.val j ∈ finitePermutationOrbit p (τ.val (τ.val i)) :=
-      matchingPairStep_mate_mem τ υ (τ.val i) j h
+  · have hmate : τ.val j ∈ finitePermutationOrbit p (τ.val (τ.val i)) := by
+      show τ.val j ∈ finitePermutationOrbit (matchingPairStep τ υ) (τ.val (τ.val i))
+      rw [← matchingPairStep_mate_image τ υ (τ.val i)]
+      exact ⟨j, h, rfl⟩
     have hreturn : τ.val j ∈ finitePermutationOrbit p i := by
       rw [τ.property.2 i] at hmate
       exact hmate
