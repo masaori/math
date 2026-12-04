@@ -42,11 +42,6 @@ def RowConfig : Type := ZMod L → SpinValue
 instance [NeZero L] : Fintype (RowConfig L) := by unfold RowConfig; infer_instance
 instance [NeZero L] : DecidableEq (RowConfig L) := by unfold RowConfig; infer_instance
 
-/-- 人手証明の `|R_L| = 2^L`（`ℤ/Lℤ` の各元に独立に 2 通り）。 -/
-lemma card_rowConfig [NeZero L] : Fintype.card (RowConfig L) = 2 ^ L := by
-  show Fintype.card (ZMod L → SpinValue) = 2 ^ L
-  rw [Fintype.card_fun, card_spinValue, ZMod.card]
-
 /-- 配位の第 `i` 行への制限 `ρ_i(σ)`。人手証明と同じく `σ_i` とは書かない。 -/
 def rowRestriction (σ : Config L) (i : ZMod L) : RowConfig L := fun j => σ (i, j)
 
@@ -57,15 +52,6 @@ def intraRowBrokenCount [NeZero L] (τ : RowConfig L) : ℕ :=
 /-- 行間破れ数 `b_v(τ, τ') = |{ j | τ(j) ≠ τ'(j) }|`。 -/
 def interRowBrokenCount [NeZero L] (τ τ' : RowConfig L) : ℕ :=
   (univ.filter fun j : ZMod L => τ j ≠ τ' j).card
-
-lemma intraRowBrokenCount_le [NeZero L] (τ : RowConfig L) : intraRowBrokenCount L τ ≤ L := by
-  refine le_trans (card_filter_le _ _) ?_
-  rw [card_univ, ZMod.card]
-
-lemma interRowBrokenCount_le [NeZero L] (τ τ' : RowConfig L) :
-    interRowBrokenCount L τ τ' ≤ L := by
-  refine le_trans (card_filter_le _ _) ?_
-  rw [card_univ, ZMod.card]
 
 section EdgeRowPartition
 

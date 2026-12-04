@@ -30,6 +30,7 @@ import notes_partition_polynomial from './notes/partition-polynomial.ts'
 import notes_qbar_action_iteration from './notes/qbar-action-iteration.ts'
 import notes_qbar_tool_claim_uses from './notes/qbar-tool-claim-uses.ts'
 import notes_thermodynamic_limit from './notes/thermodynamic-limit.ts'
+import notes_transfer_matrix_counts from './notes/transfer-matrix-counts.ts'
 
 
 /** 文書順（キー昇順 × 配列順）に連結した全ブロック。 */
@@ -49,6 +50,7 @@ export type AllNotes = [
   ...typeof notes_qbar_action_iteration,
   ...typeof notes_qbar_tool_claim_uses,
   ...typeof notes_thermodynamic_limit,
+  ...typeof notes_transfer_matrix_counts,
 ]
 
 type AllBlockIds = BlockIdsOf<AllBlocks>

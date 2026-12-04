@@ -50235,7 +50235,6 @@ const chapter_transfer_matrix = defineSection({
                   habitat: "N",
                   lean: [
                     "Ising2DLambda.TransferMatrix.RowConfig",
-                    "Ising2DLambda.TransferMatrix.card_rowConfig",
                     "Ising2DLambda.TransferMatrix.rowRestriction",
                   ],
                   statement: [
@@ -50253,13 +50252,11 @@ const chapter_transfer_matrix = defineSection({
                       ref("def_configuration"),
                       " と同じく、写像全体の集合を冪の記法では書かない）。",
                       math(String.raw`R_L`),
-                      " は有限集合で ",
-                      math(String.raw`|R_L|=2^{L}`),
-                      " である（",
+                      " は有限集合である（",
                       math(String.raw`\mathbb{Z}/L\mathbb{Z}`),
-                      " の元の個数が ",
-                      math(String.raw`L`),
-                      " で、その各元に独立に 2 通りの値を割り当てるため）。",
+                      " と ",
+                      math(String.raw`\{+1,-1\}`),
+                      " がどちらも有限集合なので、その間の写像は有限個である）。",
                     ]),
                     paragraph([
                       "次に、行番号 ",
@@ -50323,8 +50320,6 @@ const chapter_transfer_matrix = defineSection({
                   lean: [
                     "Ising2DLambda.TransferMatrix.intraRowBrokenCount",
                     "Ising2DLambda.TransferMatrix.interRowBrokenCount",
-                    "Ising2DLambda.TransferMatrix.intraRowBrokenCount_le",
-                    "Ising2DLambda.TransferMatrix.interRowBrokenCount_le",
                   ],
                   statement: [
                     paragraph([
@@ -50363,11 +50358,7 @@ const chapter_transfer_matrix = defineSection({
                       math(String.raw`\mathbb{Z}/L\mathbb{Z}`),
                       " の部分集合の元の個数なので ",
                       math(String.raw`\mathbb{N}`),
-                      " の元であり、",
-                      math(String.raw`0\le b_{\mathrm{h}}(\tau)\le L`),
-                      "、",
-                      math(String.raw`0\le b_{\mathrm{v}}(\tau,\tau')\le L`),
-                      " が成り立つ。",
+                      " の元である。",
                     ]),
                     paragraph([
                       "添字の ",
@@ -50832,17 +50823,11 @@ b(\sigma)
                     ]),
                     paragraph([
                       math(String.raw`C_L`),
-                      " は有限集合で ",
-                      math(String.raw`|C_L|=\bigl(2^{L}\bigr)^{L}=2^{L^2}`),
-                      " である（",
+                      " は有限集合である（",
                       math(String.raw`\mathbb{Z}/L\mathbb{Z}`),
-                      " の ",
-                      math(String.raw`L`),
-                      " 個の元それぞれに ",
+                      " と ",
                       math(String.raw`R_L`),
-                      " の ",
-                      math(String.raw`2^{L}`),
-                      " 通りを独立に割り当てるため）。ここに現れる対象はすべて有限集合とその上の写像である。",
+                      " がどちらも有限集合なので、その間の写像は有限個である）。ここに現れる対象はすべて有限集合とその上の写像である。",
                     ]),
                   ],
                 },

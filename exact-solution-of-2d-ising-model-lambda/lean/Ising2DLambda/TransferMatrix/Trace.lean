@@ -25,7 +25,7 @@
   分配多項式の定義の等号                    partitionPolynomial の定義
   準備（族から作った閉じた道の重み）の等号  walkWeight_walkOfFamily_rowsOf
   rows が全単射である等号                   Equiv.sum_comp rowsEquiv
-  Θ が全単射である等号                      Finset.sum_nbij'（closedWalkEquiv と同じ 2 つの写像）
+  Θ が全単射である等号                      Equiv.sum_comp closedWalkEquiv
   準備（閉じた道の類別）の等号              sum_closedRowWalks_eq_sum_between
   冪の成分表示の等号                        rowMatrixPow_apply
   トレースの定義の等号                      rowMatrixTrace の定義（`rfl`）
@@ -166,18 +166,9 @@ theorem partitionPolynomial_eq_trace :
       -- Θ が全単射である等号。
     _ = ∑ c : RowFamily (n + 1),
           walkWeight (n + 1) (transferMatrix (n + 1)) (walkOfFamily (n + 1) c) := by
-        refine (sum_nbij' (i := fun c => walkOfFamily (n + 1) c)
-          (j := fun p => familyOfWalk (n + 1) p) ?_ ?_ ?_ ?_ ?_).symm
-        · intro c _
-          exact walkOfFamily_mem_closedRowWalks (n + 1) c
-        · intro p _
-          exact mem_univ _
-        · intro c _
-          exact familyOfWalk_walkOfFamily (n + 1) c
-        · intro p hp
-          exact walkOfFamily_familyOfWalk (n + 1) p hp
-        · intro c _
-          rfl
+        rw [← sum_coe_sort (closedRowWalks (n + 1))]
+        exact (Equiv.sum_comp (closedWalkEquiv (n + 1))
+          (fun p => walkWeight (n + 1) (transferMatrix (n + 1)) p.1)).symm
       -- rows が全単射である等号。
     _ = ∑ σ : Config (n + 1), walkWeight (n + 1) (transferMatrix (n + 1))
           (walkOfFamily (n + 1) (rowsOf (n + 1) σ)) :=

@@ -819,7 +819,6 @@ targets=(
   Ising2DLambda.NecSuf.FreeEntropy.map_pow_eq_nsmul
   Ising2DLambda.FreeEntropy.partitionPolynomial_eval_one
   Ising2DLambda.FreeEntropy.freeEntropy_at_one
-  Ising2DLambda.TransferMatrix.card_rowConfig
   Ising2DLambda.TransferMatrix.edgeOfSum_injective
   Ising2DLambda.TransferMatrix.edgeOfRow_boundary0
   Ising2DLambda.TransferMatrix.edgeOfRow_boundary1_horizontal
@@ -827,7 +826,6 @@ targets=(
   Ising2DLambda.TransferMatrix.brokenBondCount_eq_row_decomposition
   Ising2DLambda.TransferMatrix.brokenBondCount_eq_row_decomposition_from_necSuf
   Ising2DLambda.NecSuf.TransferMatrix.card_filter_eq_sum_add_sum
-  Ising2DLambda.TransferMatrix.card_rowFamily
   Ising2DLambda.TransferMatrix.configOfRows_rowsOf
   Ising2DLambda.TransferMatrix.rowsOf_configOfRows
   Ising2DLambda.TransferMatrix.transfer_weight_product

@@ -30,12 +30,6 @@ variable (L : ℕ) [NeZero L]
 def RowFamily : Type := ZMod L → RowConfig L
 
 instance : Fintype (RowFamily L) := by unfold RowFamily RowConfig; infer_instance
-instance : DecidableEq (RowFamily L) := by unfold RowFamily RowConfig; infer_instance
-
-/-- 人手証明の `|C_L| = (2^L)^L = 2^{L²}`。 -/
-lemma card_rowFamily : Fintype.card (RowFamily L) = 2 ^ L ^ 2 := by
-  show Fintype.card (ZMod L → RowConfig L) = 2 ^ L ^ 2
-  rw [Fintype.card_fun, card_rowConfig, ZMod.card, ← pow_mul, sq]
 
 /-- 配位を行の並びとして読む写像 `rows(σ)(i) = ρ_i(σ)`（`def_rows_map`）。 -/
 def rowsOf (σ : Config L) : RowFamily L := fun i => rowRestriction L σ i
