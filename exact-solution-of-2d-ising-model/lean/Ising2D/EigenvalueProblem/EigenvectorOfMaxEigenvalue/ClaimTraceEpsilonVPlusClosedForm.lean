@@ -42,6 +42,7 @@
 順序体での正の数の積と和の正値性だけで、必要十分版にしても何が本質的かについて情報を与えない
 （`ClaimTraceEpsilonVPlusMatrixEntries.lean` と同じ扱い。二つのスピン和の一般形は `NecSuf/OpenChainSpinSum.lean` が既に持つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimTraceEpsilonVPlusMatrixEntries
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
@@ -123,7 +124,7 @@ theorem matExp_openChainD0_mul_epsilon_mul_V2_apply_self (hM : 2 ≤ M) (K1 K2 :
         rw [epsilon_apply_configBasisIso_neg_self]                 -- 人手 3: (b) の `δ_{-(-s)=s} = 1_ℂ`
     _ = matExp ((K1 : ℂ) • openChainD0 M) (configBasisIso M s) (configBasisIso M s)
           * V2 M K2 (configBasisIso M (negSpinConf s)) (configBasisIso M s) := by
-        rw [one_mul]                                               -- 人手 4: `complex_numbers_form_a_field` の積の単位元
+        rw [complex_numbers_form_a_field_one_mul]                                               -- 人手 4: `complex_numbers_form_a_field` の積の単位元
     _ = ((Real.exp (K1 * openChainEnergy s) : ℝ) : ℂ)
           * V2 M K2 (configBasisIso M (negSpinConf s)) (configBasisIso M s) := by
         rw [matExp_smul_openChainD0_apply hM]                      -- 人手 5: (a)

@@ -40,7 +40,7 @@
   `finset_sum_fin_complex_eq_finite_sum_of_complex_numbers` で出す（人手の添字 `1, 2` は Lean の `0, 1`）。
   `def_finite_sum_of_matrices` の `r = 1` と `r + 1 = 2` の段は `Fin.sum_univ_castSucc`・`Fin.sum_univ_one` で出す。`finite_sum_of_scalar_multiples_of_one_matrix`（`r → 2`）は
   `TensorPow M` の系 `finite_sum_smul_one_tensorPow`（人手の `r` は Lean の `r + 1`）。
-- `ℂ` の体の公理（`complex_numbers_form_a_field`）は mathlib の `mul_add`・`mul_one`・`mul_comm`・`mul_assoc`・`one_mul`。
+- `ℂ` の体の公理（`complex_numbers_form_a_field`）は取り出し補題 `complex_numbers_form_a_field_mul_add`・`_mul_one`・`_mul_comm`・`_mul_assoc`・`_one_mul`。
   `2_ℂ ∈ ℂ^×` の逆元の性質 `2_ℂ^{-1}2_ℂ = 1_ℂ`（`multiplicative_group_of_cc`）は `def_complex_inverse` の具体版 `complex_inv_mul_cancel`、`2_ℂ ≠ 0_ℂ` は `real_inclusion_two_ne_zero`。
 - 人手の主張の前置き `M_col ≥ 2` は証明で使わないので、Lean の主張は `M` に条件を付けない。
 
@@ -49,6 +49,7 @@
 -/
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionTransferMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimOnePlusOneIsTwoInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionOfOneHalfIsInverseOfTwo
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrixFromNecSuf
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
@@ -74,24 +75,24 @@ theorem c_add_c_eq_I_mul (κ c : ℂ) (hc : c = (Complex.I * ((2 : ℝ) : ℂ)�
   calc c + c
       = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * κ + (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * κ := by
         rw [hc]                                         -- `c` の定義を 2 箇所へ
-    _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (κ + κ) := (mul_add _ _ _).symm
+    _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (κ + κ) := (complex_numbers_form_a_field_mul_add _ _ _).symm
                                                         -- 分配律
     _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (κ * 1 + κ * 1) := by
-        rw [mul_one]                                    -- `1_ℂ` は積の単位元。2 箇所へ
+        rw [complex_numbers_form_a_field_mul_one]       -- `1_ℂ` は積の単位元。2 箇所へ
     _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (κ * (1 + 1)) := by
-        rw [mul_add κ]                                  -- 分配律
+        rw [complex_numbers_form_a_field_mul_add κ]     -- 分配律
     _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (κ * ((2 : ℝ) : ℂ)) := by
         rw [complex_one_add_one_eq_ofReal_two]          -- `one_plus_one_is_two_in_cc`（`2_ℂ` は `def_V1_plus_square_root` の `(2_ℝ)_ℂ`）
     _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (((2 : ℝ) : ℂ) * κ) := by
-        rw [mul_comm κ]                                 -- 積の可換律
-    _ = Complex.I * (((2 : ℝ) : ℂ)⁻¹ * (((2 : ℝ) : ℂ) * κ)) := mul_assoc _ _ _
+        rw [complex_numbers_form_a_field_mul_comm κ]    -- 積の可換律
+    _ = Complex.I * (((2 : ℝ) : ℂ)⁻¹ * (((2 : ℝ) : ℂ) * κ)) := complex_numbers_form_a_field_mul_assoc _ _ _
                                                         -- 積の結合律
     _ = Complex.I * ((((2 : ℝ) : ℂ)⁻¹ * ((2 : ℝ) : ℂ)) * κ) := by
-        rw [mul_assoc]                                  -- 積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc]     -- 積の結合律
     _ = Complex.I * (1 * κ) := by
         rw [complex_inv_mul_cancel _ real_inclusion_two_ne_zero] -- `2_ℂ^{-1}` は `2_ℂ ∈ ℂ^×` の逆元（`multiplicative_group_of_cc`）
     _ = Complex.I * κ := by
-        rw [one_mul]                                    -- `1_ℂ` は積の単位元
+        rw [complex_numbers_form_a_field_one_mul]       -- `1_ℂ` は積の単位元
 
 /-- `def_V1_plus_square_root` の `i/2` の読み `i·2_ℂ^{-1}`: Lean の定義の係数 `(1/2 : ℂ) * √-1` を人手の `i·2_ℂ^{-1}` へ直す。
 Lean の `(1 / 2 : ℂ)` を `((1/2 : ℝ) : ℂ)` と読み（包含が商・`1`・`2` を保つ mathlib の `Complex.ofReal_div`・`Complex.ofReal_one` と、`2_ℂ := (2_ℝ)_ℂ` の `complex_two_eq_ofReal_two`）、

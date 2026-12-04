@@ -40,6 +40,7 @@ Lean の具体版が無く、mathlib の `Complex.ofReal_exp` を引く。
 一般化できるのは、行列の列の読み取りと「行の成分が 1 つを除いて `0` なら積の成分は 1 項になる」（どちらも任意の半環・任意の有限添字の行列で成り立つ自明な事実）と、
 `{±1}` の符号反転の組合せだけである。必要十分版にしても何が本質的かについて情報を与えないので、置かない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
@@ -148,7 +149,7 @@ theorem mulVec_basisVec_configBasisIso_apply (X : TensorPow M) (s s' : SpinConf 
         rw [basisVec_configBasisIso_apply, if_neg hst, complex_times_zero_is_zero]  -- (P5)・`complex_times_zero_is_zero`
     _ = X (configBasisIso M s') (configBasisIso M s) * 1 := by
         rw [basisVec_configBasisIso_apply, if_pos rfl]  -- (P5) の `s' = s`
-    _ = X (configBasisIso M s') (configBasisIso M s) := mul_one _  -- `complex_numbers_form_a_field` の積の単位元
+    _ = X (configBasisIso M s') (configBasisIso M s) := complex_numbers_form_a_field_mul_one _  -- `complex_numbers_form_a_field` の積の単位元
 
 /-- 人手 Step 4 の二つの鎖の 1・2 行目の根拠「`mat_mult` の和 `∑_{k=1}^{2^{M_col}}` で、`k ≠ ord(u)` の成分 `0_ℂ` を
 掛けた項は `complex_zero_times_is_zero` で `0_ℂ` になり、`finite_sum_with_single_nonzero_term` により一つの項だけが残る」:

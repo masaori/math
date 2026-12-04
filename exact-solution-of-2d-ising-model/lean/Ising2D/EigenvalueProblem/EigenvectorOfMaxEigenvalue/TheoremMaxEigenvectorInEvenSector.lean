@@ -36,9 +36,9 @@
 （`TheoremCPlusEqualsLambda.lean`）のための形で、`heta` を (1) の最後の行
 （`trace_of_epsilon_V_plus_via_check_eigenvalues` (3) の `⟸`、`VPlusData.eta_univ_eq_one_of_trace_pos`）で埋める。
 
-人手の「ℂ の積の結合律・単位元」（`complex_numbers_form_a_field`）と「可換な二数の冪の積」「非負の指数の指数法則」
-（`def_power_of_complex_number` からの帰納法）には Lean の具体版が無いので、既存の慣行どおり mathlib の
-`mul_assoc`・`one_mul`・`mul_one`・`mul_pow`・`pow_add`・`one_pow` を引き、(2) の 7 行目の指数
+人手の「ℂ の積の結合律・単位元」（`complex_numbers_form_a_field`）は具体版の取り出し補題（`complex_numbers_form_a_field_mul_assoc` など）で当てる。
+「可換な二数の冪の積」「`1_ℂ^k = 1_ℂ`」「非負の指数の指数法則」（`def_power_of_complex_number` からの帰納法）は mathlib の
+`mul_pow`・`one_pow`・`pow_add` を引き、(2) の 7 行目の指数
 `(M_col − |ε|) + |ε| = M_col` は (P2) と `Nat.sub_add_cancel` で閉じる。(4) の 2 つ目と 3 つ目の鎖の `mat_mult_associative` は、mathlib の `Matrix.mulVec_mulVec` を引く
 （この 2 つの補題は `TheoremCPlusEqualsLambda.lean` の `EvenSectorBridge` からも使われ、その本文 `c_between_Lambda_half_and_twice_Lambda_half` が
 `mat_mult_associative` を引かないので、数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow` を当てると本文と食い違う）。
@@ -55,6 +55,8 @@ import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimVPlusDataFromEigenvalue
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOneFromNecSuf
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonIsRealSymmetric
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
 
 namespace Ising2D
 
@@ -97,18 +99,18 @@ theorem eta_eq_neg_one_pow_sub_card (heta : F.eta Finset.univ = 1) (T : Finset (
   calc F.eta T
       = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card) := F.eta_eq_eta_univ_mul T  -- 人手 1: `epsilon_eigenvalue_on_check_Q` (3)
     _ = 1 * (-1 : ℂ) ^ (M - T.card) := by rw [heta]                            -- 人手 2: (1)
-    _ = (-1 : ℂ) ^ (M - T.card) := one_mul _                                   -- 人手 3: `1_ℂ` は乗法の単位元
+    _ = (-1 : ℂ) ^ (M - T.card) := complex_numbers_form_a_field_one_mul _      -- 人手 3: `1_ℂ` は乗法の単位元
 
 /-- **人手 (2) の鎖の 3〜8 行**: `η_ε = (-1)^{M_col + |ε|}`。 -/
 theorem eta_eq_neg_one_pow_add_card (heta : F.eta Finset.univ = 1) (T : Finset (Fin M)) :
     F.eta T = (-1 : ℂ) ^ (M + T.card) :=
   calc F.eta T
       = (-1 : ℂ) ^ (M - T.card) := F.eta_eq_neg_one_pow_sub_card heta T         -- 人手 1〜3
-    _ = (-1 : ℂ) ^ (M - T.card) * 1 := (mul_one _).symm                        -- 人手 4: `1_ℂ` は乗法の単位元
+    _ = (-1 : ℂ) ^ (M - T.card) * 1 := (complex_numbers_form_a_field_mul_one _).symm -- 人手 4: `1_ℂ` は乗法の単位元
     _ = (-1 : ℂ) ^ (M - T.card) * ((-1 : ℂ) ^ T.card * (-1 : ℂ) ^ T.card) := by
           rw [neg_one_pow_mul_neg_one_pow]                                     -- 人手 5: (P1)（`k → |ε|`）を右辺から左辺へ
     _ = ((-1 : ℂ) ^ (M - T.card) * (-1 : ℂ) ^ T.card) * (-1 : ℂ) ^ T.card :=
-          (mul_assoc _ _ _).symm                                               -- 人手 6: 乗法の結合律
+          (complex_numbers_form_a_field_mul_assoc _ _ _).symm                  -- 人手 6: 乗法の結合律
     _ = (-1 : ℂ) ^ M * (-1 : ℂ) ^ T.card := by
           rw [← pow_add, Nat.sub_add_cancel (card_le_of_finset T)]             -- 人手 7: 指数法則（`a → M_col − |ε|`、(P2)）
     _ = (-1 : ℂ) ^ (M + T.card) := (pow_add _ _ _).symm                        -- 人手 8: 指数法則（`a → M_col`）
@@ -127,7 +129,7 @@ theorem epsilon_eq_neg_one_pow_smul_parityProd (heta : F.eta Finset.univ = 1) :
   calc epsilon M
       = (F.eta Finset.univ * (-1 : ℂ) ^ M) • F.parityProd := F.epsilon_eq_parityProd  -- 人手 1: `epsilon_eigenvalue_on_check_Q` (4)
     _ = (1 * (-1 : ℂ) ^ M) • F.parityProd := by rw [heta]                             -- 人手 2: (1)
-    _ = (-1 : ℂ) ^ M • F.parityProd := by rw [one_mul]                                -- 人手 3: `1_ℂ` は乗法の単位元
+    _ = (-1 : ℂ) ^ M • F.parityProd := by rw [complex_numbers_form_a_field_one_mul]   -- 人手 3: `1_ℂ` は乗法の単位元
 
 /-- **人手 (4) の 1 つ目の鎖**: `εQ̌_{(1,…,1)} = Q̌_{(1,…,1)}`。
 3 行目は `scalar_multiple_by_one` の `TensorPow M` の具体版 `one_smul_tensorPow` ではなく、導出 `one_smul_tensorPow_of_necSuf` で受ける。

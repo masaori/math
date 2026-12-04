@@ -1,3 +1,5 @@
+2026-12-04: 複素行列版イジングの Lean の一対一の行「ℂ が体をなすこと」の十単位目。本文「最大固有値の固有ベクトル」の章の 5 ブロック（`V1_plus_square_root_property`・`epsilon_eigenvalue_on_check_Q`・`max_eigenvector_in_even_sector`・`trace_of_epsilon_V_plus`・`trace_of_epsilon_V_plus_via_check_eigenvalues`）の具体版で、本文が ℂ の体の性質を引く段を取り出し補題に替えた。一対一の台帳 1,225→1,220。準備 (P1) の冪の段は繋がりの台帳を増やさないよう mathlib のまま。
+
 2026-12-04（研究管理）: Lean の点検の直しの研究管理。残りは分離 217・繋がり 617・未定義の記号 4,559・一対一 1,219、全体の見込みは 2027/7/9（分離が決める。一日 −1。前回の 2027/1/2 から 188 日遅れた）。並列の先頭に分離の行（退避した経路の 5 ファイル、同時固有空間の章が待つ 1 列の行列と行列の有限和の記号、同時固有空間の三ファイル）を置き、行「行列とその演算」の残りを主経路へ戻した。主経路の先頭に、指数関数の行が待つ極限・階乗・和の範囲・ノルムの記号の行を切り出して置いた。記録は docs/tasks/lean-audit-research-management-log.md。
 2026-12-04（並列）: 複素行列版イジングの Lean の点検の直し。行「行列とその演算」（未定義の記号（並列））の四単位目のうち、実対称な複素行列・エルミート行列の実数倍がエルミートである主張の具体版 `real_symmetric_isHermitian`・`real_multiple_isHermitian` を添字が任意の型から本文と同じ `Fin` の版にし、`Mat(2^M, ℂ)` の版 `*_tensorPow` を ν^{-1} で導いて使う側を替えた。`Fin` の添字のエルミートを許可の一覧に載せた。未定義の記号の台帳 4,559→4,554。次: 四単位目の残り（和と有限和は `Finset.sum@Fin,Ising2D.TensorPow` の許可と一緒に、添字が任意の型のほかの行列（`quad_smul`・`matrix_sum_is_associative` など）、交換子、`TConj`・`TV` を `TensorPow M` へ絞ること）。
 

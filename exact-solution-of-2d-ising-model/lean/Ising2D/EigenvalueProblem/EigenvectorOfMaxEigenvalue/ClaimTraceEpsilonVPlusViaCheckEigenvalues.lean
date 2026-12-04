@@ -23,9 +23,9 @@
 
 ## 人手の ℂ の公理と略記の読み方
 
-人手の `complex_numbers_form_a_field` の積の単位元（`complex_one_is_multiplicative_identity` が `1_ℂ·z = z`・`z·1_ℂ = z` の
-両方を示す）は `one_mul`・`mul_one`、`inclusion_rr_to_cc` の略記 `1_ℂ = ι_{ℝ→ℂ}(1)` は `Complex.ofReal_one` で読む
-（`ClaimEpsilonRealPermutesEntriesBySpinFlip.lean` などと同じ既存の慣行。人手の ℂ の体の公理には Lean の具体版を置いていない）。
+人手の `complex_numbers_form_a_field` の積の単位元・可換律は、その具体版の取り出し補題 `complex_numbers_form_a_field_one_mul`・
+`complex_numbers_form_a_field_mul_one`・`complex_numbers_form_a_field_mul_comm`（`ClaimComplexNumbersFormAField.lean`）で当て、
+`inclusion_rr_to_cc` の略記 `1_ℂ = ι_{ℝ→ℂ}(1)` は `Complex.ofReal_one` で読む。
 Step 7 の `⟹` の 2 行目と `η_{(1,…,1)} = ȟ_ℂ = 1_ℂ` の 2 行目はこの読み方で人手の行と 1 対 1 である。
 
 ## 原文の鎖との対応
@@ -41,6 +41,7 @@ Step 7 の `⟹` の 2 行目と `η_{(1,…,1)} = ȟ_ℂ = 1_ℂ` の 2 行目�
 | Step 6 の 5 本の鎖（(2) の不等号）`γ(θ̃_μ)/2 > 0`、`sinh(γ(θ̃_μ)/2) > 0`、`2sinh(γ(θ̃_μ)/2) > 0`、`Π_μ2sinh(γ(θ̃_μ)/2) > 0`、`ϰ > 0` | `VPlusData.gam_half_pos`・`VPlusData.sinh_gam_half_pos`・`VPlusData.two_sinh_gam_half_pos`・`VPlusData.prod_two_sinh_gam_half_pos`・`VPlusData.traceFactor_pos_step6`（1・3・5 本目は同じ行の calc（3 本目は 1 段）、2 本目は `cosh_sinh_basic_properties` (3) の適用 1 つ、4 本目は `finite_product_of_positive_reals_is_positive` の適用 1 つ（どちらも人手で 1 行）。人手の `M_col` が `r + 1`。必要十分版は置かない）。`M` を一般に取る形が `VPlusData.traceFactor_pos`（人手の範囲外の `M = 0` は mathlib の `simp`） |
 | Step 7 の同値（(3)）: `⟹` の 2 行の鎖 `tr(εV^{(+)}) = 1_ℂϰ_ℂ = ϰ_ℂ`、`⟸` の 2 行の鎖 `r_ℂ = tr(εV^{(+)}) = (ȟϰ)_ℂ`、`ȟ = −1` の背理の 4 行（1 行目は `inclusion_rr_to_cc_is_injective`）と `real_less_than_is_asymmetric` による矛盾、`η_{(1,…,1)} = ȟ_ℂ = 1_ℂ` の 2 行 | `VPlusData.trace_pos_of_eta_univ_eq_one_step7`・`VPlusData.eta_univ_eq_one_of_trace_pos_step7`・`VPlusData.eta_univ_eq_one_iff_trace_pos_step7`（各鎖は同じ行の calc。人手の `M_col` が `r + 1`、人手の `r` が `s`。`⟸` の 2 行目が引く Step 5 の鎖の 1〜6 行目は `VPlusData.trace_epsilon_mul_V_step5_rows_one_to_six`。必要十分版は置かない）。`M` を一般に取る形が `VPlusData.eta_univ_eq_one_iff_trace_pos`（人手の範囲外の `M = 0` は `Complex.ofReal_injective` と `linarith`）。下流が渡す `0 < Re tr(εV^{(+)})` の形で読む運ぶ段が `VPlusData.eta_univ_eq_one_of_trace_pos`（`VPlusData.trace_epsilon_mul_V_eq_ofReal` を通す） |
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonEigenvalueOnCheckQ
@@ -195,10 +196,10 @@ theorem trace_epsilon_mul_V_step1 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusD
         congr 1; funext ε; rw [F.trace_Qproj]           -- `check_joint_eigenspace_decomposition` (4) の `tr(Q̌_ε) = 1` を各項へ同時に
     _ = binaryWordComplexSum r (fun ε =>
           ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) * F.eta (CheckFermi.finsetOfWord ε)) := by
-        congr 1; funext ε; exact mul_one _              -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）を各項へ同時に
+        congr 1; funext ε; exact complex_numbers_form_a_field_mul_one _              -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）を各項へ同時に
     _ = binaryWordComplexSum r (fun ε =>
           F.eta (CheckFermi.finsetOfWord ε) * ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)) := by
-        congr 1; funext ε; exact mul_comm _ _           -- `complex_numbers_form_a_field` の積の可換律を各項へ同時に
+        congr 1; funext ε; exact complex_numbers_form_a_field_mul_comm _ _           -- `complex_numbers_form_a_field` の積の可換律を各項へ同時に
 
 end VPlusData
 
@@ -245,7 +246,7 @@ theorem checkU_prod_eq_neg_one_pow :
         _ = ((checkU 0 : ℝ) : ℂ) := by rw [he]          -- `ε(1) = 0`
         _ = -1 := by rw [checkU_zero, Complex.ofReal_neg, Complex.ofReal_one]
                                                         -- `ǔ^{(0)} := −1` と `inclusion_rr_to_cc` の略記
-        _ = 1 * (-1 : ℂ) := (one_mul _).symm            -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
+        _ = 1 * (-1 : ℂ) := (complex_numbers_form_a_field_one_mul _).symm            -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
         _ = (-1 : ℂ) ^ 0 * (-1 : ℂ) := by rw [(complex_pow_zero_and_succ _).1] -- `def_power_of_complex_number` の `z^0 := 1_ℂ` を右辺から左辺へ
         _ = (-1 : ℂ) ^ 1 := ((complex_pow_zero_and_succ _).2 0).symm         -- `def_power_of_complex_number` の `z^{m+1} := z^m z`（`m → 0`）を右辺から左辺へ
         _ = (-1 : ℂ) ^ ((0 + 1) - (CheckFermi.finsetOfWord ε).card) := by rw [hc]
@@ -273,7 +274,7 @@ theorem checkU_prod_eq_neg_one_pow :
               * 1 := by rw [he, checkU_one, Complex.ofReal_one]
                                                         -- `ε(k+1) = 1`、`ǔ^{(1)} := 1` と `inclusion_rr_to_cc` の略記
         _ = (-1 : ℂ) ^ ((n + 1) - (CheckFermi.finsetOfWord (fun μ : Fin (n + 1) => ε (Fin.castSucc μ))).card) :=
-            mul_one _                                   -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
+            complex_numbers_form_a_field_mul_one _                                   -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
         _ = (-1 : ℂ) ^ ((n + 1 + 1) - (CheckFermi.finsetOfWord ε).card) := by rw [hk]
                                                         -- `(k+1) − |ε|_{k+1} = k − |ε|_k`
     · -- `ε(k+1) = 0` なら `(k+1) − |ε|_{k+1} = (k − |ε|_k) + 1`
@@ -679,7 +680,7 @@ theorem trace_pos_of_eta_univ_eq_one_step7 {r : ℕ} {F : CheckFermi (r + 1)} (D
     calc (epsilon (r + 1) * D.V).trace
         = 1 * ((D.traceFactor : ℝ) : ℂ) := by
           rw [D.trace_epsilon_mul_V_step5, hη]          -- (1) と `η_{(1,…,1)} = 1_ℂ`
-      _ = ((D.traceFactor : ℝ) : ℂ) := one_mul _⟩      -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
+      _ = ((D.traceFactor : ℝ) : ℂ) := complex_numbers_form_a_field_one_mul _⟩      -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
 
 /-- **原文 Step 7** の `⟸`: `tr(εV^{(+)}) = r_ℂ`（`r ∈ ℝ_{>0}`）なら
 `r_ℂ = tr(εV^{(+)}) = (ȟϰ)_ℂ`、

@@ -34,6 +34,7 @@
 (1)（`η_ε` の存在）だけ**である。(2) の Step 1・Step 2 は必要十分版
 （環の計算だけ）で閉じており、1 次元性を使わない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.CheckFermiInput
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatColumnwise
@@ -165,19 +166,19 @@ theorem eta_mul_eta_sub_one_smul_generator {q : Conf M → ℂ} {η : ℂ} (hq2 
 theorem eta_mem_of_mul_self_sub_one {η : ℂ} (hηη : η * η - 1 = 0) : η = 1 ∨ η = -1 := by
   have hfac : (η - 1) * (η + 1) = 0 :=
     calc (η - 1) * (η + 1)
-        = (η - 1) * η + (η - 1) * 1 := mul_add _ _ _    -- `complex_numbers_form_a_field` の左からの分配律
-      _ = (η - 1) * η + (η - 1) := by rw [mul_one]      -- `complex_numbers_form_a_field` の積の単位元（`z · 1 = z`、`z → η − 1`）
+        = (η - 1) * η + (η - 1) * 1 := complex_numbers_form_a_field_mul_add _ _ _    -- `complex_numbers_form_a_field` の左からの分配律
+      _ = (η - 1) * η + (η - 1) := by rw [complex_numbers_form_a_field_mul_one]      -- `complex_numbers_form_a_field` の積の単位元（`z · 1 = z`、`z → η − 1`）
       _ = (η + (-1)) * η + (η + (-1)) := by rw [sub_eq_add_neg]
                                                         -- `def_complex_difference`（`z → η`、`w → 1`）を 2 か所へ同時適用
-      _ = (η * η + (-1) * η) + (η + (-1)) := by rw [add_mul]
+      _ = (η * η + (-1) * η) + (η + (-1)) := by rw [complex_numbers_form_a_field_add_mul]
                                                         -- `complex_numbers_form_a_field` の右からの分配律（`(b + c)a = ba + ca`、`a → η`、`b → η`、`c → −1`）
       _ = (η * η + (-(1 * η))) + (η + (-1)) := by rw [neg_mul_eq_neg_mul_complex 1 η]
                                                         -- `negation_times_complex_is_negation_of_product_in_cc`（`z → 1`、`w → η`）
-      _ = (η * η + (-η)) + (η + (-1)) := by rw [one_mul]
+      _ = (η * η + (-η)) + (η + (-1)) := by rw [complex_numbers_form_a_field_one_mul]
                                                         -- `complex_numbers_form_a_field` の積の単位元（`1 · z = z`、`z → η`）
-      _ = η * η + ((-η) + (η + (-1))) := add_assoc _ _ _
+      _ = η * η + ((-η) + (η + (-1))) := complex_numbers_form_a_field_add_assoc _ _ _
                                                         -- `complex_numbers_form_a_field` の和の結合律
-      _ = η * η + (((-η) + η) + (-1)) := by rw [← add_assoc (-η) η (-1)]
+      _ = η * η + (((-η) + η) + (-1)) := by rw [← complex_numbers_form_a_field_add_assoc (-η) η (-1)]
                                                         -- `complex_numbers_form_a_field` の和の結合律を右辺から左辺へ
       _ = η * η + (0 + (-1)) := by rw [neg_add_self_complex η]
                                                         -- `negation_plus_self_is_zero_in_cc`（`x → η`）
@@ -215,7 +216,7 @@ theorem epsilon_mul_Qproj_mulVec {T : Finset (Fin M)} {q : Conf M → ℂ} {η :
     _ = c • (η • q) := by rw [hεq]                      -- `εq = ηq` の置き方
     _ = (c * η) • q := scalar_multiple_is_associative_confVec _ _ _
                                                         -- `scalar_multiple_is_associative`
-    _ = (η * c) • q := by rw [mul_comm c η]             -- `complex_numbers_form_a_field` の積の可換律
+    _ = (η * c) • q := by rw [complex_numbers_form_a_field_mul_comm c η]             -- `complex_numbers_form_a_field` の積の可換律
     _ = η • (c • q) := (scalar_multiple_is_associative_confVec _ _ _).symm
                                                         -- `scalar_multiple_is_associative`
     _ = η • (F.Qproj T *ᵥ x) := by rw [hc]              -- `Q̌_ε x = cq` の置き方
@@ -697,7 +698,7 @@ theorem eta_eq_eta_univ_mul_of_sub_card (k : ℕ) :
         rw [Fintype.card_fin]
         omega
       calc F.eta T = F.eta Finset.univ := by rw [hT]     -- `ε = (1,…,1)`
-        _ = F.eta Finset.univ * 1 := (mul_one _).symm    -- `complex_numbers_form_a_field` の積の単位元
+        _ = F.eta Finset.univ * 1 := (complex_numbers_form_a_field_mul_one _).symm    -- `complex_numbers_form_a_field` の積の単位元
         _ = F.eta Finset.univ * (-1 : ℂ) ^ 0 := by rw [(complex_pow_zero_and_succ _).1]
                                                           -- `def_power_of_complex_number` の `z^0 := 1_ℂ`
         _ = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card) := by rw [hk]
@@ -723,9 +724,9 @@ theorem eta_eq_eta_univ_mul_of_sub_card (k : ℕ) :
                                                           -- `|ε'| = |ε| + 1`
         _ = (-1) * (F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card - 1)) := (neg_one_mul _).symm
                                                           -- `multiply_by_minus_one`
-        _ = (F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card - 1)) * (-1) := mul_comm _ _
+        _ = (F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card - 1)) * (-1) := complex_numbers_form_a_field_mul_comm _ _
                                                           -- `complex_numbers_form_a_field` の積の可換律
-        _ = F.eta Finset.univ * ((-1 : ℂ) ^ (M - T.card - 1) * (-1)) := mul_assoc _ _ _
+        _ = F.eta Finset.univ * ((-1 : ℂ) ^ (M - T.card - 1) * (-1)) := complex_numbers_form_a_field_mul_assoc _ _ _
                                                           -- `complex_numbers_form_a_field` の積の結合律
         _ = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card) := by rw [← (complex_pow_zero_and_succ _).2, Nat.sub_add_cancel hpos]
                                                           -- `def_power_of_complex_number` の `z^{m+1} = z^m z`
@@ -855,7 +856,7 @@ theorem finProdLeft_mul_Qproj (T : Finset (Fin M)) :
       calc NecSuf.finProdLeft 0 A * F.Qproj T
           = A 0 * F.Qproj T := rfl                      -- `def_finite_product_of_matrices`
         _ = (-1 : ℂ) • F.Qproj T := h1 0 he             -- 上の `ε(μ) = 1` の場合の鎖（`μ → 1`）
-        _ = ((1 : ℂ) * (-1)) • F.Qproj T := by rw [one_mul]
+        _ = ((1 : ℂ) * (-1)) • F.Qproj T := by rw [complex_numbers_form_a_field_one_mul]
                                                         -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
         _ = ((-1 : ℂ) ^ 0 * (-1)) • F.Qproj T := by rw [(complex_pow_zero_and_succ _).1]
                                                         -- `def_power_of_complex_number` の `z^0 := 1_ℂ` を右辺から左辺へ
@@ -899,7 +900,7 @@ theorem finProdLeft_mul_Qproj (T : Finset (Fin M)) :
               • F.Qproj T := scalar_multiple_is_associative_tensorPow _ _ _
                                                         -- `scalar_multiple_is_associative`
         _ = ((-1 : ℂ) ^ (finsetOfWord (fun j : Fin (r + 1) => e (Fin.castSucc j))).card * (-1 : ℂ))
-              • F.Qproj T := by rw [mul_comm (-1 : ℂ)]  -- `complex_numbers_form_a_field` の積の可換律
+              • F.Qproj T := by rw [complex_numbers_form_a_field_mul_comm (-1 : ℂ)]  -- `complex_numbers_form_a_field` の積の可換律
         _ = (-1 : ℂ) ^ ((finsetOfWord (fun j : Fin (r + 1) => e (Fin.castSucc j))).card + 1)
               • F.Qproj T := by rw [← (complex_pow_zero_and_succ _).2]         -- `def_power_of_complex_number` の `z^{m+1} := z^m z`
                                                         -- （`m → |ε|_k`）を右辺から左辺へ
@@ -980,7 +981,8 @@ theorem epsilon_mul_Qproj_eq_smul_parityProd_mul (T : Finset (Fin M)) :
     _ = (F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card) * ((-1 : ℂ) ^ T.card * (-1 : ℂ) ^ T.card)) • F.Qproj T := by
         rw [neg_one_pow_mul_self, mul_one]              -- `(−1)^{|ε|}(−1)^{|ε|} = ((−1)(−1))^{|ε|} = 1^{|ε|} = 1`
     _ = (F.eta Finset.univ * ((-1 : ℂ) ^ (M - T.card) * (-1 : ℂ) ^ T.card) * (-1 : ℂ) ^ T.card) • F.Qproj T := by
-        rw [← mul_assoc (F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card)), mul_assoc (F.eta Finset.univ)]
+        rw [← complex_numbers_form_a_field_mul_assoc (F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card)),
+          complex_numbers_form_a_field_mul_assoc (F.eta Finset.univ)]
                                                         -- `complex_numbers_form_a_field` の積の結合律
     _ = (F.eta Finset.univ * (-1 : ℂ) ^ M * (-1 : ℂ) ^ T.card) • F.Qproj T := by
         rw [← pow_add, Nat.sub_add_cancel hle]          -- 非負の指数の指数法則 `z^a z^b = z^{a+b}`

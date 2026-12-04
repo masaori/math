@@ -24,7 +24,7 @@
 準備 (P1)・(P2) の根拠は、`scalar_multiple_distributes_over_matrix_sum` が `smul_add_tensorPow`（`TensorPow M` での具体版）、
 `commuting_with_scalar_multiple` が `mul_smul_comm_of_commute_tensorPow`（`TensorPow M` での具体版）、
 `scalar_multiple_is_associative` が `scalar_multiple_is_associative_tensorPow`（`TensorPow M` での具体版）、
-`mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow`、ℂ の積の可換律（`complex_numbers_form_a_field`）は `mul_comm` である。
+`mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow`、ℂ の積の可換律（`complex_numbers_form_a_field`）はその取り出し補題 `complex_numbers_form_a_field_mul_comm` である。
 準備 (P3)・(P4) の根拠は、冪の定義 `A^0 := I`・`A^{n+1} := A^nA`（`def_matrix_power`）が `TensorPow M` での一致の補題
 `tensorPow_pow_zero_and_succ`（`DefinitionMatrixOperationsOverMultiIndices.lean`）、`def_power_of_complex_number` がその具体版 `complex_pow_zero_and_succ`（`DefinitionPowerOfComplexNumber.lean`）、`epsilon_G_is_involution` の `X^2 := XX` が `pow_two`、`identity_matrix_is_left_unit_of_mat_mult` が
 `identity_matrix_mul_tensorPow`、`scalar_multiple_by_one` が `one_smul_tensorPow`、`scalar_multiple_factors_out_of_left_factor`・
@@ -47,6 +47,7 @@ Step 2 の真ん中の鎖は、人手どおり `exponential_series_of_even_odd_p
 必要十分版の要件 1 に反する。`ClaimExponentialSeriesOfEvenOddPowerTerms.lean` の冒頭と同じ理由。そのノルムの評価の
 必要十分版は `NecSuf/EvenOddSeriesNormEstimate.lean` にある）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimH1PlusInSigmaZForm
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonD0GCommuteAndDiagonalAction
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionV1PlusSquareRoot
@@ -117,7 +118,7 @@ theorem I_mul_smul_H1plus (hM : 2 ≤ M) (κ : ℂ) :
       = κ • openChainD0 M + κ • (epsilon M * boundaryG M (by omega)) :=
   calc (Complex.I * κ) • H1plus M
       = (κ * Complex.I) • H1plus M := by
-        rw [mul_comm Complex.I κ]                         -- `complex_numbers_form_a_field` の積の可換律
+        rw [complex_numbers_form_a_field_mul_comm Complex.I κ]                         -- `complex_numbers_form_a_field` の積の可換律
     _ = κ • (Complex.I • H1plus M) := by
         rw [scalar_multiple_is_associative_tensorPow]     -- `scalar_multiple_is_associative`
     _ = κ • (openChainD0 M + epsilon M * boundaryG M (by omega)) := by
@@ -278,7 +279,7 @@ theorem smul_epsilon_mul_boundaryG_pow_of_odd (hM : 2 ≤ M) (κ : ℂ) {n : ℕ
         obtain ⟨j, rfl⟩ := hn
         rw [pow_two_mul_add_one_of_sq_eq_one (epsilon_mul_boundaryG_sq hM) j]
     _ = (1 * κ ^ n) • (epsilon M * boundaryG M (by omega)) := by
-        rw [one_mul]                                          -- `complex_numbers_form_a_field` の積の単位元
+        rw [complex_numbers_form_a_field_one_mul]                                          -- `complex_numbers_form_a_field` の積の単位元
 
 /-- **人手 `trace_of_epsilon_V_plus` Step 2 の真ん中の鎖**: `exp(κ(εG)) = (cosh K_1)_ℂI + (sinh K_1)_ℂ(εG)`。
 
@@ -309,7 +310,7 @@ theorem exp_epsilon_mul_boundaryG (hM : 2 ≤ M) (K1 : ℝ) :
                                                               -- 人手 2: `exponential_series_of_even_odd_power_terms`
     _ = (toFinPowAlgEquiv M).symm (((Real.cosh K1 : ℝ) : ℂ) • toFinPowAlgEquiv M (1 : TensorPow M)
           + ((Real.sinh K1 : ℝ) : ℂ) • toFinPowAlgEquiv M (epsilon M * boundaryG M (by omega))) := by
-        rw [one_mul]                                          -- 人手 3: `complex_numbers_form_a_field` の積の単位元
+        rw [complex_numbers_form_a_field_one_mul]                                          -- 人手 3: `complex_numbers_form_a_field` の積の単位元
     _ = ((Real.cosh K1 : ℝ) : ℂ) • (1 : TensorPow M)
           + ((Real.sinh K1 : ℝ) : ℂ) • (epsilon M * boundaryG M (by omega)) := by
         rw [map_add, map_smul, map_smul, AlgEquiv.symm_apply_apply, AlgEquiv.symm_apply_apply]
