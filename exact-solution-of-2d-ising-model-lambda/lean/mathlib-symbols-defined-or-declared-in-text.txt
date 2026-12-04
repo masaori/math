@@ -10,3 +10,5 @@ Fintype.card	def_cardinality_notation
 ZMod	def_residue_maps
 # 有限集合上の置換は全単射として定義し、Lean の Equiv.Perm はその型に対応する。
 Equiv.Perm	def_row_permutation
+# n 未満の自然数の集合は def_qbar_multivariate_polynomial_ring で定義し、Lean の Fin n に対応する。
+Fin	def_qbar_multivariate_polynomial_ring

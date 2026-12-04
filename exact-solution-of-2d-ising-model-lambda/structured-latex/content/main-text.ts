@@ -2951,13 +2951,24 @@ N_{\mu}\lambda_{N_{\lambda}}\le_{\Lambda}N_{\lambda}\mu_{N_{\mu}}`),
                                 math(String.raw`\mu`),
                                 "、",
                                 math(String.raw`\nu`),
-                                " の共通分母である。よって ",
-                                math(String.raw`N:=N_{\lambda}N_{\mu}N_{\nu}\ge1`),
-                                " である。",
-                                math(String.raw`N=(N_{\mu}N_{\nu})N_{\lambda}=(N_{\lambda}N_{\nu})N_{\mu}=(N_{\lambda}N_{\mu})N_{\nu}`),
-                                "（",
-                                math(String.raw`\mathbb{N}`),
-                                " の積の可換性と結合則）であるから、",
+                                " の共通分母である。",
+                                math(String.raw`N:=N_{\lambda}N_{\mu}N_{\nu}\in\mathbb{N}`),
+                                " と置く。",
+                              ]),
+                              displayMath(String.raw`N\ge1\qquad(\because\ N_{\lambda},N_{\mu},N_{\nu}\ge1)`),
+                              displayMath(String.raw`\begin{aligned}
+N&=N_{\lambda}(N_{\mu}N_{\nu})&&\bigl(\because\ \mathbb{N}\text{ の積の結合則}\bigr)\\
+&=(N_{\mu}N_{\nu})N_{\lambda}&&\bigl(\because\ \mathbb{N}\text{ の積の可換則}\bigr)
+\end{aligned}`),
+                              displayMath(String.raw`\begin{aligned}
+N&=N_{\lambda}(N_{\mu}N_{\nu})&&\bigl(\because\ \mathbb{N}\text{ の積の結合則}\bigr)\\
+&=N_{\lambda}(N_{\nu}N_{\mu})&&\bigl(\because\ \mathbb{N}\text{ の積の可換則}\bigr)\\
+&=(N_{\lambda}N_{\nu})N_{\mu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合則}\bigr)
+\end{aligned}`),
+                              displayMath(String.raw`\begin{aligned}
+N&=(N_{\lambda}N_{\mu})N_{\nu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合則}\bigr)
+\end{aligned}`),
+                              paragraph([
                                 ref("claim_common_denominator_multiple"),
                                 " を ",
                                 math(String.raw`\lambda,\mu,\nu`),
@@ -37366,14 +37377,18 @@ E&=R&&(\because\ (R,C_R)\text{ の極大性の仮定})\\
                         title: { text: "代数的数を係数とする有限個の変数の多項式" },
                         labels: ["def_qbar_multivariate_polynomial_ring"],
                         habitat: "Qbar",
-                        lean: ["Ising2DLambda.FisherZero.QbarMvPoly"],
+                        lean: ["Fin", "Ising2DLambda.FisherZero.QbarMvPoly"],
                         verification: ["sagemath/check/elementary-symmetric-last-variable-zero"],
                         statement: [
                           paragraph([
                             math(String.raw`n\in\mathbb{N}`),
                             " に対して、変数の添字の集合を ",
                             math(String.raw`\mathbb{N}_{<n}:=\{\,k\in\mathbb{N}\mid k<n\,\}`),
-                            " と置き、写像 ",
+                            " と置く。Lean の ",
+                            math(String.raw`\texttt{Fin n}`),
+                            " はこの集合の元を、自然数と ",
+                            math(String.raw`k<n`),
+                            " の証明の組で表す型である。写像 ",
                             math(String.raw`a:\mathbb{N}_{<n}\to\mathbb{N}`),
                             " の全体を ",
                             math(String.raw`\mathrm{Ex}_n`),
