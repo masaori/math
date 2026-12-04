@@ -2845,13 +2845,33 @@ N_{\mu}N_{\lambda}
 &=\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(N\lambda_{N'})
 &&\bigl(\because\ \blkref{claim_rational_embedding_commutes_with_integer_multiple}\bigr)
 \end{aligned}`),
+                              displayMath(String.raw`N'\lambda_N=N\lambda_{N'}
+\qquad\bigl(\because\ \blkref{claim_rational_log_order_group_embedding}\text{ の単射性}\bigr)`),
                               paragraph([
-                                "同じ計算を ",
+                                "次に ",
                                 math(String.raw`\mu`),
-                                " に施して ",
-                                math(String.raw`N'\mu_N=N\mu_{N'}`),
-                                " を得る。主張は同値の鎖で示す。",
+                                " についても、両辺を同じ写像で送った先を計算する。",
                               ]),
+                              displayMath(String.raw`\begin{aligned}
+\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(N'\mu_N)
+&=N'\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\mu_N)
+&&\bigl(\because\ \blkref{claim_rational_embedding_commutes_with_integer_multiple}\bigr)\\
+&=N'\cdot(N\cdot\mu)
+&&\bigl(\because\ N\text{ は }\mu\text{ の共通分母、}\blkref{def_common_denominator}\bigr)\\
+&=(N'N)\cdot\mu
+&&\bigl(\because\ \blkref{def_rational_log_order_group}\text{ の有理数倍の結合則}\bigr)\\
+&=(NN')\cdot\mu
+&&\bigl(\because\ \mathbb{Q}\text{ の積の可換性}\bigr)\\
+&=N\cdot(N'\cdot\mu)
+&&\bigl(\because\ \blkref{def_rational_log_order_group}\text{ の有理数倍の結合則}\bigr)\\
+&=N\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\mu_{N'})
+&&\bigl(\because\ N'\text{ は }\mu\text{ の共通分母、}\blkref{def_common_denominator}\bigr)\\
+&=\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(N\mu_{N'})
+&&\bigl(\because\ \blkref{claim_rational_embedding_commutes_with_integer_multiple}\bigr)
+\end{aligned}`),
+                              displayMath(String.raw`N'\mu_N=N\mu_{N'}
+\qquad\bigl(\because\ \blkref{claim_rational_log_order_group_embedding}\text{ の単射性}\bigr)`),
+                              paragraph(["主張は同値の鎖で示す。"]),
                               displayMath(String.raw`\begin{aligned}
 \lambda_N\le_{\Lambda}\mu_N
 &\iff N'\lambda_N\le_{\Lambda}N'\mu_N
