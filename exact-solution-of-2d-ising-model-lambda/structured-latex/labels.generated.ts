@@ -951,6 +951,7 @@ export const ALL_LABELS = [
   "def_elementary_symmetric_substitution",
   "def_encoded_cell_edge_set",
   "def_endpoint_mode_vector",
+  "def_equality_notation",
   "def_even_edge_chain_intersection",
   "def_even_edge_subset",
   "def_even_orbit_coloring",

@@ -316,6 +316,31 @@ const chapter_tools = defineSection({
                       },
                       {
                         role: "prerequisiteDefinition",
+                        element: {
+                          id: "tools_definition_equality_notation",
+                          kind: "definition",
+                          title: { text: "等号の記法" },
+                          labels: ["def_equality_notation"],
+                          habitat: "none",
+                          statement: [
+                            paragraph([
+                              "集合 ",
+                              math(String.raw`X`),
+                              " の元 ",
+                              math(String.raw`a,b\in X`),
+                              " に対し、",
+                              math(String.raw`a=b`),
+                              " は両者が ",
+                              math(String.raw`X`),
+                              " の同じ元であることを表す。等号には反射律・対称律・推移律と、等しい元への置換を用いる。Lean の ",
+                              math(String.raw`\texttt{Eq}`),
+                              " は同じ型の二つの元についてのこの等号に対応する。",
+                            ]),
+                          ],
+                        },
+                      },
+                      {
+                        role: "prerequisiteDefinition",
                         element:
                           {
                             id: "free_entropy_definition_prime_exponent",
@@ -2465,13 +2490,8 @@ N\lambda\le_{\Lambda}N\mu
                               ]),
                             ],
                             proof: [
+                              displayMath(String.raw`kN\ge1\qquad(\because\ k\ge1,\ N\ge1\text{ と自然数の積の順序保存})`),
                               paragraph([
-                                math(String.raw`k\ge1`),
-                                "、",
-                                math(String.raw`N\ge1`),
-                                " なので ",
-                                math(String.raw`kN\ge1`),
-                                " である。",
                                 ref("def_common_denominator"),
                                 " により、示すべきことは ",
                                 math(String.raw`(kN)\cdot\lambda=\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(k\lambda_N)`),

@@ -12,3 +12,5 @@ ZMod	def_residue_maps
 Equiv.Perm	def_row_permutation
 # n 未満の自然数の集合は def_qbar_multivariate_polynomial_ring で定義し、Lean の Fin n に対応する。
 Fin	def_qbar_multivariate_polynomial_ring
+# 等号は本文で同じ集合の元として宣言し、Lean の Eq に対応する。
+Eq	def_equality_notation
