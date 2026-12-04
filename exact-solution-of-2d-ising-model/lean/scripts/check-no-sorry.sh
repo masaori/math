@@ -3680,7 +3680,7 @@ targets=(
   Ising2D.FermiSetup.Qproj_mul_Qproj_of_ne
   Ising2D.FermiSetup.sum_Qproj
   Ising2D.FermiSetup.nOp_mul_Qproj
-  Ising2D.FermiSetup.two_pow_mul_trace_Qproj
+  Ising2D.FermiSetup.two_pow_mul_trace_Qproj_of_necSuf
   Ising2D.FermiSetup.card_I_le
   Ising2D.FermiSetup.trace_Qproj
   Ising2D.FermiSetup.finrank_range_Qproj
