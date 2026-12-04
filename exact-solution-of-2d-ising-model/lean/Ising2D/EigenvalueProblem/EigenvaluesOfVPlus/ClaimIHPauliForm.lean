@@ -727,7 +727,7 @@ theorem boundaryYXY_eq_neg_one_smul_real (r : ℕ) :
 theorem boundaryYXY_hasRealEntries (r : ℕ) :
     MatrixHasRealEntries (siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega))) := by
   rw [boundaryYXY_eq_neg_one_smul_real]                 -- 上の鎖
-  refine real_smul_hasRealEntries (-1) _ ?_             -- `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`m, n → 2^{M_col}`, `c → -1`）
+  refine real_smul_hasRealEntries_tensorPow (-1) _ ?_   -- `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`m, n → 2^{M_col}`, `c → -1`）
   refine siteProd_hasRealEntries _ fun k => ?_          -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_1, A_{M_col} → R^y`, `A_k → σ^x`（`2 ≤ k ≤ M_col-1`））
   by_cases h0 : k = 0
   · rw [if_pos h0]
@@ -799,7 +799,7 @@ theorem S2_hasRealEntries (K2star : ℝ) (r : ℕ) :
   have hsum := finite_sum_hasRealEntries r (fun m : Fin (r + 1) => sigmaX m)
     fun m => sigmaX_hasRealEntries m                     -- `finite_sum_of_real_entry_matrices_has_real_entries`（`m, n → 2^{M_col}`, `r → M_col`, `(X_1, …, X_r) → (σ^x_1, …, σ^x_{M_col})`）
   rw [S2_eq_K2star_smul_sum_sigmaX]                      -- Step 1 の `S_2` の表示
-  exact real_smul_hasRealEntries K2star _ hsum           -- `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → K_2^*`, `B → Σσ^x_ℓ`）
+  exact real_smul_hasRealEntries_tensorPow K2star _ hsum -- `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → K_2^*`, `B → Σσ^x_ℓ`）
 
 /-- **人手 `iH_is_real_symmetric` Step 3 の `S_1^{(+)}` の成分の実性**（`M = r + 2`、`K_1 ∈ ℝ`）:
 `σ^z_mσ^z_{m+1}` の成分はすべて実数なので `finite_sum_of_real_entry_matrices_has_real_entries` より `Σσ^z_mσ^z_{m+1}` の成分はすべて実数、
@@ -810,8 +810,8 @@ theorem S1plus_hasRealEntries (K1 : ℝ) (r : ℕ) :
   have hsum := finite_sum_hasRealEntries r
     (fun m : Fin (r + 1) => sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m))
     fun m => sigmaZ_castSucc_mul_sigmaZ_succ_hasRealEntries m  -- `finite_sum_of_real_entry_matrices_has_real_entries`（`r → M_col-1 ≥ 1`, `(X_1, …, X_r) → (σ^z_1σ^z_2, …, σ^z_{M_col-1}σ^z_{M_col})`）
-  have hK1sum := real_smul_hasRealEntries K1 _ hsum      -- `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → K_1`, `B → Σσ^z_ℓσ^z_{ℓ+1}`）
-  have hK1G := real_smul_hasRealEntries K1 _ (boundaryYXY_hasRealEntries r)  -- `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → K_1`, `B → G`）
+  have hK1sum := real_smul_hasRealEntries_tensorPow K1 _ hsum -- `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → K_1`, `B → Σσ^z_ℓσ^z_{ℓ+1}`）
+  have hK1G := real_smul_hasRealEntries_tensorPow K1 _ (boundaryYXY_hasRealEntries r) -- `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → K_1`, `B → G`）
   rw [S1plus_eq_K1_smul_sub]                             -- Step 2 の `S_1^{(+)}` の表示
   exact sub_hasRealEntries_tensorPow _ _ hK1sum hK1G     -- `difference_of_real_entry_matrices_has_real_entries`（`A → (K_1)_ℂΣσ^zσ^z`, `B → (K_1)_ℂG`）
 

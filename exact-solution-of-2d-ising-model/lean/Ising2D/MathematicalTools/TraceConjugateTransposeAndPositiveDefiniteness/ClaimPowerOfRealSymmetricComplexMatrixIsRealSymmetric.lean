@@ -16,7 +16,7 @@
 | `p = 0`: `(I)_{kl} = δ_{kl} = {1_ℂ, 0_ℂ} = {ι(1), ι(0)}` の 3 行 | `identity_matrix_entry_cases_tensorPow` の `calc` の 2 段（1・2 行目が 1 段目にまとまる） |
 | `p = 0`: 「成分はすべて実数」（`def_matrix_with_real_entries` の `r` は `k = l` なら `1`、`k ≠ l` なら `0`） | `identity_matrix_hasRealEntries_tensorPow` の場合分け |
 | `p = 0`: `(I^⊤)_{kl} = I_{lk} = δ_{lk} = δ_{kl} = I_{kl}` の 4 行 | `identity_transpose_tensorPow` の `calc` の 4 段 |
-| `p + 1`: 成分はすべて実数（`product_of_real_entry_matrices_has_real_entries`、`A → A^p`, `B → A`） | `power_of_real_symmetric_complex_matrix_is_real_symmetric` の `succ` の `matrix_mul_hasRealEntries` |
+| `p + 1`: 成分はすべて実数（`product_of_real_entry_matrices_has_real_entries`、`A → A^p`, `B → A`） | `power_of_real_symmetric_complex_matrix_is_real_symmetric` の `succ` の `matrix_mul_hasRealEntries_tensorPow` |
 | `p + 1`: `((A^{p+1})^⊤)_{kl}` の 11 行 | `matrix_pow_succ_transpose_apply_tensorPow` の `calc` の 11 段 |
 | `p + 1`: `k, l` は任意なので `(A^{p+1})^⊤ = A^{p+1}` | `Matrix.ext` |
 
@@ -98,7 +98,7 @@ theorem power_of_real_symmetric_complex_matrix_is_real_symmetric (A : TensorPow 
       have ih := power_of_real_symmetric_complex_matrix_is_real_symmetric A hA p  -- 帰納法の仮定（`A^p` は実対称）
       refine ⟨?_, ?_⟩
       · rw [(tensorPow_pow_zero_and_succ A).2 p]                            -- `def_matrix_power` の `A^{p+1} := A^pA`
-        exact matrix_mul_hasRealEntries _ _ ih.1 hA.1                       -- `product_of_real_entry_matrices_has_real_entries`（`A → A^p`, `B → A`）
+        exact matrix_mul_hasRealEntries_tensorPow _ _ ih.1 hA.1             -- `product_of_real_entry_matrices_has_real_entries`（`A → A^p`, `B → A`）
       · exact Matrix.ext (matrix_pow_succ_transpose_apply_tensorPow A hA.2 p ih.2)
                                                                             -- 転置は 11 行の鎖、`k, l` は任意
 

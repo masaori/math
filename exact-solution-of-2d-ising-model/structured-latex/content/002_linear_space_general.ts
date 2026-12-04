@@ -9049,7 +9049,7 @@ u
     kind: "claim",
     title: { text: "成分がすべて実数の行列の実数倍は成分がすべて実数" },
     labels: ["real_scalar_multiple_of_real_entry_matrix_has_real_entries"],
-    lean: ["Ising2D.real_smul_hasRealEntries"],
+    lean: ["Ising2D.real_smul_hasRealEntries", "Ising2D.real_smul_hasRealEntries_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m,n \in \mathbb{Z}_{\geq 1}`),
@@ -9315,7 +9315,7 @@ A - B
     kind: "claim",
     title: { text: "成分がすべて実数の行列の積は成分がすべて実数" },
     labels: ["product_of_real_entry_matrices_has_real_entries"],
-    lean: ["Ising2D.matrix_mul_hasRealEntries"],
+    lean: ["Ising2D.matrix_mul_hasRealEntries", "Ising2D.matrix_mul_hasRealEntries_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m,n,p \in \mathbb{Z}_{\geq 1}`),

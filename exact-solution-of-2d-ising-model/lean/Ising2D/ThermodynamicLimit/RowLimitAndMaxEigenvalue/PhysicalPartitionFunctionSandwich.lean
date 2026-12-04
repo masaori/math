@@ -39,7 +39,7 @@
 | Step 1: `(σ^z_mσ^z_{m+1})^⊤ = σ^z_mσ^z_{m+1}` の 5 行（`transpose_of_matrix_product`） | `sigmaZ_mul_sigmaZ_nextSite_transpose` の `calc` の 5 段（`transpose_mul_tensorPow`） |
 | Step 1: `(K_1D)^⊤ = K_1D` の 5 行（`transpose_of_matrix_scalar_multiple`・`transpose_of_finite_sum_of_matrices`） | `K1D_transpose_succ` の `calc` の 5 段（`transpose_smul_tensorPow`・`finite_sum_transpose_tensorPow`）、一般の `M` の `K1D_transpose` |
 | Step 1: `σ^z_k` の成分は実（`kronecker_of_real_entry_matrices_has_real_entries`） | `sigmaZ_hasRealEntries` |
-| Step 1: `σ^z_mσ^z_{m+1}`・`D`・`K_1D` の成分は実（`product_of_real_entry_matrices_has_real_entries`・`finite_sum_of_real_entry_matrices_has_real_entries`・`real_scalar_multiple_of_real_entry_matrix_has_real_entries`） | `K1D_hasRealEntries_succ`（`matrix_mul_hasRealEntries`・`finite_sum_hasRealEntries`・`real_smul_hasRealEntries`）、一般の `M` の `K1D_hasRealEntries` |
+| Step 1: `σ^z_mσ^z_{m+1}`・`D`・`K_1D` の成分は実（`product_of_real_entry_matrices_has_real_entries`・`finite_sum_of_real_entry_matrices_has_real_entries`・`real_scalar_multiple_of_real_entry_matrix_has_real_entries`） | `K1D_hasRealEntries_succ`（`matrix_mul_hasRealEntries_tensorPow`・`finite_sum_hasRealEntries`・`real_smul_hasRealEntries_tensorPow`）、一般の `M` の `K1D_hasRealEntries` |
 | Step 1 の結論「`K_1D` は実対称」 | `K1D_isRealSymmetric` |
 | Step 2: `real_symmetric_matrix_is_hermitian`（`n → d`, `A → K_1D`）で `K_1D` はエルミート | `K1D_isHermitian` |
 | Step 2: `real_multiple_of_hermitian_is_hermitian`（`n → d`, `α → ½`, `A → K_1D`）で `½K_1D` はエルミート | `halfK1D_isHermitian`（`physicalV1halfC` の指数 `(K_1/2)_ℂD` を `½(K_1D)` へ書き直すのは `halfK1D_eq_half_smul_K1D`・`physicalV1halfC_eq_matExp_half`） |
@@ -289,11 +289,11 @@ theorem sigmaZ_hasRealEntries {n : ℕ} (k : Fin (n + 1)) : MatrixHasRealEntries
 theorem K1D_hasRealEntries_succ (K1 : ℝ) (n : ℕ) :
     MatrixHasRealEntries ((K1 : ℂ) • ∑ m : Fin (n + 1), sigmaZ m * sigmaZ (nextSite m)) := by
   have hterm : ∀ m : Fin (n + 1), MatrixHasRealEntries (sigmaZ m * sigmaZ (nextSite m)) := fun m =>
-    matrix_mul_hasRealEntries _ _ (sigmaZ_hasRealEntries m) (sigmaZ_hasRealEntries (nextSite m))
+    matrix_mul_hasRealEntries_tensorPow _ _ (sigmaZ_hasRealEntries m) (sigmaZ_hasRealEntries (nextSite m))
                                                         -- `product_of_real_entry_matrices_has_real_entries`（`m, n, p → d`, `A → σ^z_m`, `B → σ^z_{m^+}`）。準備の `σ^z_{m+1} = σ^z_{m^+}` は定義どおり
   have hD := finite_sum_hasRealEntries n (fun m : Fin (n + 1) => sigmaZ m * sigmaZ (nextSite m)) hterm
                                                         -- `finite_sum_of_real_entry_matrices_has_real_entries`（`m, n → d`, `r → M_col`, `X_ℓ → σ^z_ℓσ^z_{ℓ+1}`）
-  exact real_smul_hasRealEntries K1 _ hD                -- `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（主張の行数・列数 `m, n → d`, `c → K_1`, `B → D`）
+  exact real_smul_hasRealEntries_tensorPow K1 _ hD      -- `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（主張の行数・列数 `m, n → d`, `c → K_1`, `B → D`）
 
 /-- `K_1D` の成分は実（使う側が引く、一般の `M` の形）。`M = n + 1` は人手の 2 段落 `K1D_hasRealEntries_succ`、
 `M = 0`（人手の範囲外）は `D` が零行列なので成分は `0 = (0)_ℂ`（補助）。 -/
@@ -340,7 +340,7 @@ theorem physicalV1halfC_eq_matExp_half (K1 : ℝ) :
 `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（主張の行数・列数 `m, n → d`, `c → ½`, `B → K_1D`））。 -/
 theorem halfK1D_hasRealEntries (K1 : ℝ) :
     MatrixHasRealEntries (((1 / 2 : ℝ) : ℂ) • ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m))) :=
-  real_smul_hasRealEntries (1 / 2) _ (K1D_hasRealEntries K1)
+  real_smul_hasRealEntries_tensorPow (1 / 2) _ (K1D_hasRealEntries K1)
 
 /-- **人手 Step 2 の `(½K_1D)^⊤ = ½K_1D` の 3 行の鎖**。 -/
 theorem halfK1D_transpose (K1 : ℝ) :
@@ -458,14 +458,14 @@ theorem physicalSymTransferC_transpose (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
 `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（主張の行数・列数 `m, n → d`, `c → (2s_2)^{M_col/2}`, `B → A`））。 -/
 theorem V2_hasRealEntries {K2 : ℝ} (hK2 : 0 < K2) : MatrixHasRealEntries (V2 M K2) := by
   rw [V2_eq_twoS2Pow_smul_expS2C hK2]
-  exact real_smul_hasRealEntries _ _ (expS2C_isRealSymmetric K2).1
+  exact real_smul_hasRealEntries_tensorPow _ _ (expS2C_isRealSymmetric K2).1
 
 /-- 人手 Step 3: `W = (BV_2)B` の成分は実（`product_of_real_entry_matrices_has_real_entries` を `m, n, p → d, A → B, B → V_2` と
 `m, n, p → d, A → BV_2, B → B` で 2 回）。 -/
 theorem physicalSymTransferC_hasRealEntries (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
     MatrixHasRealEntries (physicalSymTransferC M K1 K2) :=
-  matrix_mul_hasRealEntries _ _
-    (matrix_mul_hasRealEntries _ _ (physicalV1halfC_isRealSymmetric K1).1 (V2_hasRealEntries hK2))
+  matrix_mul_hasRealEntries_tensorPow _ _
+    (matrix_mul_hasRealEntries_tensorPow _ _ (physicalV1halfC_isRealSymmetric K1).1 (V2_hasRealEntries hK2))
     (physicalV1halfC_isRealSymmetric K1).1
 
 /-- **人手 `W_is_real_symmetric_positive_definite` Step 3 の結論「`W` は実対称」**（`def_real_symmetric_complex_matrix`）。 -/

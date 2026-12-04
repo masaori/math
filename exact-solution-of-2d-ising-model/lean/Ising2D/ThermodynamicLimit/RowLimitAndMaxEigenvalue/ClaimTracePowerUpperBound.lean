@@ -39,8 +39,8 @@
   `hWRsymm`・`hpd` は `rayleigh_bounds_operator_norm` が要る `W_real_is_symmetric`・`W_real_is_positive_definite`
   （`hpd` は `c ∈ ℝ_{>0}`（`def_rayleigh_sup`、Lean の `rayleighSup_pos`）にも使う）。具体的な `W` への当てはめは
   `PhysicalPartitionFunctionSandwich.lean` の `trace_power_upper_bound_physical`。
-- 人手の `W_ℝ = ϱ(W)` は `realMatrixOfRealEntries W hW.1`、`(W^p)_ℝ` に渡す証明は `matrix_pow_hasRealEntries`、
-  `(AB)_ℝ` に渡す証明は `matrix_mul_hasRealEntries` である（`ClaimRealMatrixOfRealEntryMatrixPreservesProductAndPower.lean`）。
+- 人手の `W_ℝ = ϱ(W)` は `realMatrixOfRealEntries W hW.1`、`(W^p)_ℝ` に渡す証明は `matrix_pow_hasRealEntries_tensorPow`、
+  `(AB)_ℝ` に渡す証明は `matrix_mul_hasRealEntries_tensorPow` である（`ClaimRealMatrixOfRealEntryMatrixPreservesProductAndPower.lean`）。
   `A = B` から `A_ℝ = B_ℝ` を出す行は `realMatrixOfRealEntries_congr` で書く。
 - 人手の `def_real_matrix_product`・`def_real_matrix_vector_product` は Lean の `Matrix _ _ ℝ` の `*`・`*ᵥ`（成分は和で `rfl`）、
   `def_real_bilinear_value` は `dotProduct_mulVec_eq_real_bilinear_value`、`‖·‖` は `vecNorm`（`def_matrix_norm` の `K = ℝ`）である。
@@ -213,7 +213,7 @@ theorem power_of_W_real_even_split (a : ℕ) :
         realMatrixOfRealEntries_congr_tensorPow (by rw [trace_power_index_two_mul_eq_add a]) _ _
                                                                             -- 【添字の等式】の `2a = a + a`
     _ = realMatrixOfRealEntries (W ^ a * W ^ a)
-          (matrix_mul_hasRealEntries _ _ (matrix_pow_hasRealEntries_tensorPow W hW.1 a)
+          (matrix_mul_hasRealEntries_tensorPow _ _ (matrix_pow_hasRealEntries_tensorPow W hW.1 a)
             (matrix_pow_hasRealEntries_tensorPow W hW.1 a)) :=
         realMatrixOfRealEntries_congr_tensorPow (matrix_power_exponent_law W a a) _ _ -- `matrix_power_exponent_law`（`A → W`, `p, q → a`）
     _ = realMatrixOfRealEntries (W ^ a) (matrix_pow_hasRealEntries_tensorPow W hW.1 a)
@@ -240,11 +240,11 @@ theorem power_of_W_real_odd_split (a : ℕ) :
       = realMatrixOfRealEntries W hW.1 ^ a
           * (realMatrixOfRealEntries W hW.1 * realMatrixOfRealEntries W hW.1 ^ a) := by
   have hWa := matrix_pow_hasRealEntries_tensorPow W hW.1 a
-  have hWWa := matrix_mul_hasRealEntries W (W ^ a) hW.1 hWa
+  have hWWa := matrix_mul_hasRealEntries_tensorPow W (W ^ a) hW.1 hWa
   calc realMatrixOfRealEntries W hW.1 ^ (2 * a + 1)
       = realMatrixOfRealEntries (W ^ (2 * a + 1)) (matrix_pow_hasRealEntries_tensorPow W hW.1 (2 * a + 1)) :=
         (real_matrix_of_real_entry_matrix_preserves_power_tensorPow W hW.1 (2 * a + 1)).symm  -- 【冪の実数の行列】（`p → 2a + 1`）
-    _ = realMatrixOfRealEntries (W ^ a * (W * W ^ a)) (matrix_mul_hasRealEntries _ _ hWa hWWa) :=
+    _ = realMatrixOfRealEntries (W ^ a * (W * W ^ a)) (matrix_mul_hasRealEntries_tensorPow _ _ hWa hWWa) :=
         realMatrixOfRealEntries_congr_tensorPow (power_of_W_odd_split W a) _ _        -- 上の式変形
     _ = realMatrixOfRealEntries (W ^ a) hWa * realMatrixOfRealEntries (W * W ^ a) hWWa :=
         real_matrix_of_real_entry_matrix_preserves_product_tensorPow _ _ _ _          -- `real_matrix_of_real_entry_matrix_preserves_product`（`A → W^a`, `B → WW^a`）

@@ -33,7 +33,7 @@
   `realMatrixOfRealEntries_tensorPow_apply_eq_fin`、行列の等号は `realMatrix_conf_entries_by_kronecker_numbering`）。
   `Mat(2^M, ℂ)` の `A^0 = I` の成分が実数であることは `identity_matrix_tensorPow_hasRealEntries` である。
 - 人手の `Mat^re(m,n,ℂ)` の元 `A` は、Lean では行列 `A` と `MatrixHasRealEntries A` の証明 `hA` の組である
-  （`DefinitionRealMatrixOfRealEntryMatrix.lean`）。`(AB)_ℝ` に渡す証明は `matrix_mul_hasRealEntries`、`(A^q)_ℝ` に渡す証明は
+  （`DefinitionRealMatrixOfRealEntryMatrix.lean`）。`(AB)_ℝ` に渡す証明は `matrix_mul_hasRealEntries`（`Mat(2^M, ℂ)` の版は `matrix_mul_hasRealEntries_tensorPow`）、`(A^q)_ℝ` に渡す証明は
   `matrix_pow_hasRealEntries` である。`MatrixHasRealEntries` は命題なので、どの証明を渡しても `realMatrixOfRealEntries` の値は同じである。
   `A^{q+1}` と `A^qA` は行列として等しいが証明の型が違うので、その行は `realMatrixOfRealEntries_congr`（等しい行列の `ϱ` は等しい）で書く。
 - 積の鎖の 5 行目の `real_inclusion_preserves_finite_sum` は具体版 `real_inclusion_of_finite_sum`（`Fin n` の上の和）を引く。
@@ -169,7 +169,7 @@ theorem realMatrixOfRealEntries_tensorPow_apply_eq_fin {n : ℕ} (σ : Fin n →
 /-- **`real_matrix_of_real_entry_matrix_preserves_product` の `Mat(2^M, ℂ)` の版**: `(AB)_ℝ = A_ℝB_ℝ`。 -/
 theorem real_matrix_of_real_entry_matrix_preserves_product_tensorPow
     (A B : TensorPow M) (hA : MatrixHasRealEntries A) (hB : MatrixHasRealEntries B) :
-    realMatrixOfRealEntries (A * B) (matrix_mul_hasRealEntries A B hA hB)
+    realMatrixOfRealEntries (A * B) (matrix_mul_hasRealEntries_tensorPow A B hA hB)
       = realMatrixOfRealEntries A hA * realMatrixOfRealEntries B hB := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
   haveI : Nonempty (Fin n) := ⟨(hord (Classical.arbitrary (Conf M))).choose⟩
@@ -181,7 +181,7 @@ theorem real_matrix_of_real_entry_matrix_preserves_product_tensorPow
     rw [tensorPow_mul_apply_eq_mat_mult M n hord σ hσ A B i k, matrix_mul_apply_sum]  -- `mat_mult` の二つの書き方
   apply ((realMatrix_conf_entries_by_kronecker_numbering M n hord σ hσ).1 _ _).mpr  -- `def_real_matrices`
   intro i k
-  calc realMatrixOfRealEntries (A * B) (matrix_mul_hasRealEntries A B hA hB) (σ i) (σ k)
+  calc realMatrixOfRealEntries (A * B) (matrix_mul_hasRealEntries_tensorPow A B hA hB) (σ i) (σ k)
       = realMatrixOfRealEntries (A' * B') (matrix_mul_hasRealEntries A' B' hA' hB') i k :=
         realMatrixOfRealEntries_tensorPow_apply_eq_fin σ _ _ _ _ hAB i k     -- `ν^{-1}` で番号へ移す（Lean だけの段）
     _ = (realMatrixOfRealEntries A' hA' * realMatrixOfRealEntries B' hB') i k := by
@@ -220,7 +220,7 @@ theorem matrix_pow_hasRealEntries_tensorPow (A : TensorPow M) (hA : MatrixHasRea
       exact identity_matrix_tensorPow_hasRealEntries
   | q + 1 => by
       rw [(tensorPow_pow_zero_and_succ A).2 q]                                -- `def_matrix_power` の `A^{q+1} := A^qA`
-      exact matrix_mul_hasRealEntries _ _ (matrix_pow_hasRealEntries_tensorPow A hA q) hA
+      exact matrix_mul_hasRealEntries_tensorPow _ _ (matrix_pow_hasRealEntries_tensorPow A hA q) hA
 
 /-- **`real_matrix_of_real_entry_matrix_preserves_power` の `Mat(2^M, ℂ)` の版**: `(A^q)_ℝ = (A_ℝ)^q`。 -/
 theorem real_matrix_of_real_entry_matrix_preserves_power_tensorPow (A : TensorPow M)

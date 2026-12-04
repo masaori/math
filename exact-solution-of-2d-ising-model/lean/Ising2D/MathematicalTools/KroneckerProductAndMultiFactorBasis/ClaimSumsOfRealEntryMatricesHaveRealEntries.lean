@@ -18,7 +18,7 @@
 | `finite_sum_of_real_entry_matrices_has_real_entries` の `r = 1`（`def_finite_sum_of_matrices` と仮定）と、帰納法の段（`def_finite_sum_of_matrices` → 帰納法の仮定と仮定 → `sum_of_real_entry_matrices_has_real_entries`） | `finite_sum_hasRealEntries` の `0` の場合と `r + 1` の場合 |
 
 - 人手の `m, n ∈ ℤ_{≥1}` と成分の番号は、和と有限和では Lean の行と列の添字の型 `α`・`β` の元である
-  （`MatrixHasRealEntries`・`real_smul_hasRealEntries` と同じ。`TensorPow M` の行列にもそのまま使う）。
+  （`MatrixHasRealEntries` と同じ。`TensorPow M` の行列にもそのまま使う）。
   `def_matrix_sum` の段 `(A + B) p q = A p q + B p q` は mathlib の行列の和の定義で `rfl` である。
 - 差の鎖が引く `matrix_difference_is_sum_with_negation`・`negation_is_scalar_multiple_by_minus_one` の Lean の具体版は、添字 `Fin m` の行列の
   `matrix_sub_eq_add_neg`・`neg_eq_neg_one_smul_matrix` と、`TensorPow M` の行列の `sub_eq_add_neg_tensorPow`・`neg_eq_neg_one_smul_tensorPow` に
@@ -83,7 +83,7 @@ theorem sub_eq_add_real_neg_one_smul_tensorPow {M : ℕ} (A B : TensorPow M) :
 /-- **人手 `difference_of_real_entry_matrices_has_real_entries`**（`TensorPow M`）: `A`・`B` の成分がすべて実数なら、`A - B` の成分もすべて実数。 -/
 theorem sub_hasRealEntries_tensorPow {M : ℕ} (A B : TensorPow M)
     (hA : MatrixHasRealEntries A) (hB : MatrixHasRealEntries B) : MatrixHasRealEntries (A - B) := by
-  have hnB := real_smul_hasRealEntries (-1) B hB          -- `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → -1`）
+  have hnB := real_smul_hasRealEntries_tensorPow (-1) B hB -- `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → -1`）
   have hsum := matrix_add_hasRealEntries A _ hA hnB       -- `sum_of_real_entry_matrices_has_real_entries`（`B → (-1)_ℂB`）
   rw [sub_eq_add_real_neg_one_smul_tensorPow A B]         -- 上の鎖
   exact hsum

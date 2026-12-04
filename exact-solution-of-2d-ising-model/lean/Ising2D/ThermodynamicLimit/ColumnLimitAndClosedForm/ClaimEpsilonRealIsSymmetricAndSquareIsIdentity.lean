@@ -57,7 +57,7 @@ theorem epsilon_real_is_symmetric (n : ℕ) : (epsilonReal n).IsSymm :=
 theorem epsilon_real_square_is_identity (n : ℕ) : epsilonReal n * epsilonReal n = 1 :=
   calc epsilonReal n * epsilonReal n
       = realMatrixOfRealEntries (epsilon (n + 1) * epsilon (n + 1))
-          (matrix_mul_hasRealEntries _ _ (epsilon_hasRealEntries n) (epsilon_hasRealEntries n)) :=
+          (matrix_mul_hasRealEntries_tensorPow _ _ (epsilon_hasRealEntries n) (epsilon_hasRealEntries n)) :=
         (real_matrix_of_real_entry_matrix_preserves_product_tensorPow _ _
           (epsilon_hasRealEntries n) (epsilon_hasRealEntries n)).symm
                                                                             -- `real_matrix_of_real_entry_matrix_preserves_product`（`A, B → ε`）を右辺から左辺へ

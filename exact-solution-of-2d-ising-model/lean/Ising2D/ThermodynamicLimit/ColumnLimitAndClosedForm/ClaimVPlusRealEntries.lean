@@ -18,8 +18,8 @@
 | `½S_1^{(+)} = i(K_1/2)_ℂH_1^{(+)}` は実対称（`iH_is_real_symmetric`、`K_1 → K_1/2`） | `halfS1plus_isRealSymmetric`（`S1plus_isRealSymmetric`） |
 | `S_2 = i(K_2^*)_ℂH_2` は実対称（`iH_is_real_symmetric`） | `S2_isRealSymmetric` |
 | `exp(½S_1^{(+)}) = (V_1^{(+)})^{1/2}`・`exp(S_2)` は実対称（`exp_of_real_symmetric_is_real_symmetric`、`A → ½S_1^{(+)}`・`A → S_2`） | `V1plusHalf_isRealSymmetric`、`V2H2Form_hasRealEntries` の中 |
-| `(2s_2)^{M_col/2}exp(S_2)` の成分は実（`real_scalar_multiple_of_real_entry_matrix_has_real_entries`、`c → (2s_2)^{M_col/2}`） | `V2H2Form_hasRealEntries`（`real_smul_hasRealEntries`） |
-| 積の成分は実（`product_of_real_entry_matrices_has_real_entries` を 2 回） | `VPlus_hasRealEntries`（`matrix_mul_hasRealEntries`） |
+| `(2s_2)^{M_col/2}exp(S_2)` の成分は実（`real_scalar_multiple_of_real_entry_matrix_has_real_entries`、`c → (2s_2)^{M_col/2}`） | `V2H2Form_hasRealEntries`（`real_smul_hasRealEntries_tensorPow`） |
+| 積の成分は実（`product_of_real_entry_matrices_has_real_entries` を 2 回） | `VPlus_hasRealEntries`（`matrix_mul_hasRealEntries_tensorPow`） |
 | 実行列としての表示 | `reMat`、`eq_map_reMat`、`VPlusR`、`vPlusDataOf_V_eq_map` |
 
 Lean の `VPlus` は `(V_1^{(+)})^{1/2} · (2s_2)^{M_col/2}exp(S_2) · (V_1^{(+)})^{1/2}` の積の形
@@ -61,15 +61,15 @@ theorem V1plusHalf_isRealSymmetric (K1 : ℝ) : MatrixIsRealSymmetric (V1plusHal
 `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → (2s_2)^{M_col/2}`）。 -/
 theorem V2H2Form_hasRealEntries (s2 K2star : ℝ) :
     MatrixHasRealEntries (V2H2Form M s2 (K2star : ℂ)) :=
-  real_smul_hasRealEntries _ _
+  real_smul_hasRealEntries_tensorPow _ _
     (exp_of_real_symmetric_is_real_symmetric _ (S2_isRealSymmetric K2star)).1
 
 /-- **`V^{(+)}` の成分は実である**（`K_1, K_2^*` 実）: 3 つの因子の成分が実なので、
 `product_of_real_entry_matrices_has_real_entries` を 2 回。 -/
 theorem VPlus_hasRealEntries (s2 K1 K2star : ℝ) :
     MatrixHasRealEntries (VPlus M s2 (K1 : ℂ) (K2star : ℂ)) :=
-  matrix_mul_hasRealEntries _ _
-    (matrix_mul_hasRealEntries _ _ (V1plusHalf_isRealSymmetric K1).1 (V2H2Form_hasRealEntries s2 K2star))
+  matrix_mul_hasRealEntries_tensorPow _ _
+    (matrix_mul_hasRealEntries_tensorPow _ _ (V1plusHalf_isRealSymmetric K1).1 (V2H2Form_hasRealEntries s2 K2star))
     (V1plusHalf_isRealSymmetric K1).1
 
 /-! ## 実行列としての表示 -/

@@ -14,7 +14,7 @@ import Ising2D.NecSuf.ScalarMultipleOfClosedEntries
 namespace Ising2D
 
 /-- `real_smul_hasRealEntries` を `NecSuf.smul_entries_mem` の特殊化として得る。 -/
-theorem real_smul_hasRealEntries_of_necSuf {α β : Type*} (c : ℝ) (B : Matrix α β ℂ)
+theorem real_smul_hasRealEntries_of_necSuf {m n : ℕ} (c : ℝ) (B : Matrix (Fin m) (Fin n) ℂ)
     (hB : MatrixHasRealEntries B) : MatrixHasRealEntries ((c : ℂ) • B) :=
   NecSuf.smul_entries_mem (fun w : ℂ => ∃ r : ℝ, w = (r : ℂ)) real_image_mul_closed (c : ℂ) ⟨c, rfl⟩ B hB
 

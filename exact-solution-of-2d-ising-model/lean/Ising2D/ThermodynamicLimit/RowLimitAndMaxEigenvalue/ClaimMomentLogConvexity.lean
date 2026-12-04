@@ -49,7 +49,7 @@
   各補題は使う仮定だけを取る（`hpd` は【`(W_ℝ)^ax` は零でない】と【正値性】と【`P = W_ℝ` の不等式】、`hWRsymm` は【`P = W_ℝ` の不等式】だけ）。
   本文の `W` への当てはめは `PhysicalPartitionFunctionSandwich.lean` の `moment_log_convexity_physical`。
 - 人手の `W_ℝ = ϱ(W)` は `realMatrixOfRealEntries W hW.1`、`I_ℝ` は `(1 : Matrix (Conf M) (Conf M) ℝ)`（`def_real_identity_matrix`）、
-  `(W^p)_ℝ` に渡す証明は `matrix_pow_hasRealEntries`、`(AB)_ℝ` に渡す証明は `matrix_mul_hasRealEntries` である。
+  `(W^p)_ℝ` に渡す証明は `matrix_pow_hasRealEntries_tensorPow`、`(AB)_ℝ` に渡す証明は `matrix_mul_hasRealEntries_tensorPow` である。
   `A = B` から `A_ℝ = B_ℝ` を出す行は `realMatrixOfRealEntries_congr` で書く。
 - 人手の `def_real_matrix_product`・`def_real_matrix_vector_product` は Lean の `Matrix _ _ ℝ` の `*`・`*ᵥ`（成分は和で `rfl`）、
   `def_real_bilinear_value` は `realMatrix_conf_bilinear_value_apply`（`x ⬝ᵥ P *ᵥ y` を `𝓘_M` の上の二重の和へ開く）、`‖·‖` は `vecNorm` である。
@@ -201,11 +201,11 @@ theorem power_of_W_real_split (C : TensorPow M) (hC : MatrixHasRealEntries C) (s
           * (realMatrixOfRealEntries C hC * realMatrixOfRealEntries W hW.1 ^ a) := by
   have hWa := matrix_pow_hasRealEntries_tensorPow W hW.1 a
   have hWb := matrix_pow_hasRealEntries_tensorPow W hW.1 b
-  have hCWa := matrix_mul_hasRealEntries C (W ^ a) hC hWa                   -- `CW^a ∈ Mat^re`（`real_matrix_of_real_entry_matrix_preserves_product`）
+  have hCWa := matrix_mul_hasRealEntries_tensorPow C (W ^ a) hC hWa         -- `CW^a ∈ Mat^re`（`real_matrix_of_real_entry_matrix_preserves_product`）
   calc realMatrixOfRealEntries W hW.1 ^ s
       = realMatrixOfRealEntries (W ^ s) (matrix_pow_hasRealEntries_tensorPow W hW.1 s) :=
         (real_matrix_of_real_entry_matrix_preserves_power_tensorPow W hW.1 s).symm     -- 【冪の実数の行列】（`p → s`）
-    _ = realMatrixOfRealEntries (W ^ b * (C * W ^ a)) (matrix_mul_hasRealEntries _ _ hWb hCWa) :=
+    _ = realMatrixOfRealEntries (W ^ b * (C * W ^ a)) (matrix_mul_hasRealEntries_tensorPow _ _ hWb hCWa) :=
         realMatrixOfRealEntries_congr_tensorPow hs _ _                                -- 上の二つの鎖
     _ = realMatrixOfRealEntries (W ^ b) hWb * realMatrixOfRealEntries (C * W ^ a) hCWa :=
         real_matrix_of_real_entry_matrix_preserves_product_tensorPow _ _ _ _          -- `real_matrix_of_real_entry_matrix_preserves_product`（`A → W^b`, `B → CW^a`）
@@ -314,7 +314,7 @@ theorem power_succ_of_W_real (a : ℕ) :
     realMatrixOfRealEntries W hW.1 ^ (a + 1)
       = realMatrixOfRealEntries W hW.1 * realMatrixOfRealEntries W hW.1 ^ a := by
   have hWa := matrix_pow_hasRealEntries_tensorPow W hW.1 a
-  have hWWa := matrix_mul_hasRealEntries W (W ^ a) hW.1 hWa
+  have hWWa := matrix_mul_hasRealEntries_tensorPow W (W ^ a) hW.1 hWa
   calc realMatrixOfRealEntries W hW.1 ^ (a + 1)
       = realMatrixOfRealEntries (W ^ (a + 1)) (matrix_pow_hasRealEntries_tensorPow W hW.1 (a + 1)) :=
         (real_matrix_of_real_entry_matrix_preserves_power_tensorPow W hW.1 (a + 1)).symm  -- 【冪の実数の行列】（`p → a + 1`）
@@ -322,10 +322,10 @@ theorem power_succ_of_W_real (a : ℕ) :
         realMatrixOfRealEntries_congr_tensorPow (by rw [← moment_index_add_one_eq_add_zero_add_one a]) _ _
                                                                             -- 【添字の等式】の `a + 1 = (a + 0) + 1`
     _ = realMatrixOfRealEntries (W ^ 0 * (W * W ^ a))
-          (matrix_mul_hasRealEntries _ _ (matrix_pow_hasRealEntries_tensorPow W hW.1 0) hWWa) :=
+          (matrix_mul_hasRealEntries_tensorPow _ _ (matrix_pow_hasRealEntries_tensorPow W hW.1 0) hWWa) :=
         realMatrixOfRealEntries_congr_tensorPow (power_of_W_split_with_W W a 0) _ _   -- 【冪の分け方】の `Mat(d,ℂ)` の二つ目の鎖（`b → 0`）
     _ = realMatrixOfRealEntries (1 * (W * W ^ a))
-          (matrix_mul_hasRealEntries _ _ identity_matrix_hasRealEntries_tensorPow hWWa) :=
+          (matrix_mul_hasRealEntries_tensorPow _ _ identity_matrix_hasRealEntries_tensorPow hWWa) :=
         realMatrixOfRealEntries_congr_tensorPow (by rw [(tensorPow_pow_zero_and_succ W).1]) _ _ -- `def_matrix_power` の `A^0 := I`（`K = ℂ`）
     _ = realMatrixOfRealEntries (W * W ^ a) hWWa :=
         realMatrixOfRealEntries_congr_tensorPow (identity_matrix_mul_tensorPow _) _ _  -- `identity_matrix_is_left_unit_of_mat_mult`

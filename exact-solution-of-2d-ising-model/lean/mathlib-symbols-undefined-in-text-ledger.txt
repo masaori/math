@@ -3080,9 +3080,6 @@ Ising2D.matrix_eq_sum_delta_smul	ite@Complex,Eq@instDecidableEqFin
 Ising2D.matrix_mul_columns	DFunLike.coe@Equiv,→[Fin,→[Fin,Complex]],fun@EquivLike.toFunLike
 Ising2D.matrix_mul_columns	Equiv
 Ising2D.matrix_mul_columns	Matrix.of
-Ising2D.matrix_mul_hasRealEntries	Fintype
-Ising2D.matrix_mul_hasRealEntries	HMul.hMul@Matrix[?,?,Complex],Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
-Ising2D.matrix_mul_hasRealEntries	Matrix@?,?,Complex
 Ising2D.matrix_mul_hasRealEntries	Nonempty
 Ising2D.matrix_mul_left_tendsto	Filter.Tendsto
 Ising2D.matrix_mul_left_tendsto	Filter.atTop@Nat@Nat.instPreorder
@@ -3692,8 +3689,6 @@ Ising2D.real_rpow_two_s2_ne_zero	HPow.hPow@Real,Real,Real@Real.instPow
 Ising2D.real_sin_add_two_pi_mul_int	Real.pi
 Ising2D.real_sin_add_two_pi_mul_int	Real.sin
 Ising2D.real_sinh_pos_of_pos	Real.sinh
-Ising2D.real_smul_hasRealEntries	HSMul.hSMul@Complex,Matrix[?,?,Complex],Matrix[?,?,Complex]@Matrix.smul
-Ising2D.real_smul_hasRealEntries	Matrix@?,?,Complex
 Ising2D.real_symmetric_isHermitian	Matrix.IsHermitian@Complex,?@StarRing.toStarAddMonoid
 Ising2D.real_symmetric_isHermitian	Matrix@?,?,Complex
 Ising2D.real_symmetric_matrix_moves_between_factors_of_sum_of_products	Finset.sum@?,Real@Real.instAddCommMonoid
