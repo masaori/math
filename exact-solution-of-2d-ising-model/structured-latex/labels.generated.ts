@@ -217,6 +217,7 @@ export const ALL_LABELS = [
   "def_epsilon_real",
   "def_even_eigenvectors_of_epsilon",
   "def_exp",
+  "def_factorial",
   "def_finite_product_of_complex_numbers",
   "def_finite_product_of_matrices",
   "def_finite_product_of_matrices_omitting_one_index",

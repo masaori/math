@@ -1386,13 +1386,13 @@ u+\overline{u}
 &= \frac{m!}{(k-1)!\,(m-k+1)!}+\frac{m!}{k!\,(m-k)!}
    \quad (\because \text{二項係数の定義}) \\
 &= \frac{m!\cdot k}{k!\,(m+1-k)!}+\frac{m!\cdot (m+1-k)}{k!\,(m+1-k)!}
-   \quad \left(\because k!=k\cdot(k-1)!,\ (m+1-k)!=(m+1-k)\cdot(m-k)!\right) \\
+   \quad \left(\because \blkref{def_factorial}\ \text{の}\ (j+1)! := (j+1)\cdot j!\ (j \to k-1,\ j \to m-k)\right) \\
 &= \frac{m!\left(k+(m+1-k)\right)}{k!\,(m+1-k)!}
    \quad (\because \text{分配律}) \\
 &= \frac{m!\,(m+1)}{k!\,(m+1-k)!}
    \quad (\because k+(m+1-k)=m+1) \\
 &= \frac{(m+1)!}{k!\,(m+1-k)!}
-   \quad (\because (m+1)!=(m+1)\cdot m!) \\
+   \quad (\because \blkref{def_factorial}\ \text{の}\ (m+1)! := (m+1)\cdot m!) \\
 &= \binom{m+1}{k}
    \quad (\because \text{二項係数の定義})
 \end{aligned}`,
@@ -1409,9 +1409,9 @@ u+\overline{u}
 &= \binom{m}{0}
    \quad (\because \text{零元との和}) \\
 &= 1
-   \quad (\because \text{二項係数の定義と } 0!=1) \\
+   \quad (\because \text{二項係数の定義と }\blkref{def_factorial}\text{ の } 0! := 1) \\
 &= \binom{m+1}{0}
-   \quad (\because \text{二項係数の定義と } 0!=1)
+   \quad (\because \text{二項係数の定義と }\blkref{def_factorial}\text{ の } 0! := 1)
 \end{aligned}`,
       ),
       paragraph([
@@ -1426,9 +1426,9 @@ u+\overline{u}
 &= \binom{m}{m}
    \quad (\because \text{零元との和}) \\
 &= 1
-   \quad (\because \text{二項係数の定義と } 0!=1) \\
+   \quad (\because \text{二項係数の定義と }\blkref{def_factorial}\text{ の } 0! := 1) \\
 &= \binom{m+1}{m+1}
-   \quad (\because \text{二項係数の定義と } 0!=1)
+   \quad (\because \text{二項係数の定義と }\blkref{def_factorial}\text{ の } 0! := 1)
 \end{aligned}`,
       ),
       paragraph([

@@ -82,6 +82,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.DefinitionFactorial
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Algebra.Ring.Parity
@@ -114,7 +115,7 @@ theorem evenOddCoeffA_of_even (x : ℝ) {n : ℕ} (hn : Even n) :
     _ = (x ^ n + x ^ n) / (2 * (n ! : ℝ)) := by
         rw [hn.neg_one_pow, one_mul]                          -- `n` 偶数より `(-1)^n = 1`
     _ = x ^ n / (n ! : ℝ) := by
-        have h : (n ! : ℝ) ≠ 0 := by exact_mod_cast n.factorial_ne_zero
+        have h : (n ! : ℝ) ≠ 0 := by exact_mod_cast nat_factorial_ne_zero n  -- `n! ≠ 0`（`def_factorial` から。Lean だけの段）
         field_simp; ring                                      -- 実数の四則
 
 /-- 人手の準備: `n` 偶数のとき `b_n = 0`。 -/
@@ -144,7 +145,7 @@ theorem evenOddCoeffB_of_odd (x : ℝ) {n : ℕ} (hn : Odd n) :
     _ = (x ^ n - (-1) * x ^ n) / (2 * (n ! : ℝ)) := by
         rw [hn.neg_one_pow]                                   -- `n` 奇数より `(-1)^n = -1`
     _ = x ^ n / (n ! : ℝ) := by
-        have h : (n ! : ℝ) ≠ 0 := by exact_mod_cast n.factorial_ne_zero
+        have h : (n ! : ℝ) ≠ 0 := by exact_mod_cast nat_factorial_ne_zero n  -- `n! ≠ 0`（`def_factorial` から。Lean だけの段）
         field_simp; ring                                      -- 実数の四則
 
 /-! ## 中間目標「各項」 -/

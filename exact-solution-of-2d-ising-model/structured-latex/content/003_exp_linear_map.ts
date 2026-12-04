@@ -10,6 +10,57 @@ export default defineBlocks([
     labels: [],
   },
   {
+    id: "exp_linear_map_definition_factorial",
+    kind: "definition",
+    title: { text: "階乗" },
+    labels: ["def_factorial"],
+    lean: ["Ising2D.nat_factorial_zero_and_succ"],
+    statement: [
+      paragraph([
+        math(String.raw`m \in \mathbf{N}`),
+        " について、階乗 ",
+        math(String.raw`m! \in \mathbf{N}`),
+        " を、",
+        math(String.raw`m`),
+        " についての帰納法（",
+        ref("set_and_algebra_notation"),
+        " の ",
+        math(String.raw`\mathbb{N}`),
+        " の再帰による定義。",
+        math(String.raw`X \to \mathbf{N}`),
+        "、",
+        math(String.raw`a \to 1_{\mathbb{N}}`),
+        "、",
+        math(String.raw`f(m, y) \to (m +_{\mathbb{N}} 1_{\mathbb{N}}) \cdot_{\mathbb{N}} y`),
+        "）で",
+      ]),
+      displayMath(String.raw`0_{\mathbb{N}}! := 1_{\mathbb{N}},
+\qquad
+(m +_{\mathbb{N}} 1_{\mathbb{N}})! := (m +_{\mathbb{N}} 1_{\mathbb{N}}) \cdot_{\mathbb{N}} m!`),
+      paragraph([
+        "と定める（再帰による定義により、この二つの式を満たす写像はただ一つである）。和 ",
+        math(String.raw`+_{\mathbb{N}}`),
+        "・積 ",
+        math(String.raw`\cdot_{\mathbb{N}}`),
+        "・",
+        math(String.raw`0_{\mathbb{N}}`),
+        "・",
+        math(String.raw`1_{\mathbb{N}}`),
+        " は ",
+        ref("set_and_algebra_notation"),
+        " の ",
+        math(String.raw`\mathbb{N}`),
+        " のものである。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-04（Lean の点検の直し、行「指数関数の行が待つ、極限・階乗・和の範囲・行列のノルムの記号」の階乗の単位）: 原文（Typst）に対応ブロックは無い。本文は指数級数の係数 1/m! を多くのブロックで使いながら、m! を定めるブロックを持たず、real_exp_series_converges・scalar_exp_is_limit_of_partial_sums の主張の中で「0! := 1」とだけ置き、証明の根拠に「(m+1)! = (m+1)·m!」「0! = 1」と名前なしで書いていた（real_exp_series_converges・matrix_exp_series_converges・theorem_exp_zero・scalar_exp_zero・real_exp_strictly_increasing の証明と、005 の ad_binomial の Pascal の法則の行）。それらの行はこのブロックを引く形に替えた。inclusion_nn_to_zz と同じ形（ℕ の再帰による定義）で定め、最初に使う real_exp_series_converges の前に置いた。Lean の具体版は mathlib の Nat.factorial で、Nat.factorial は同じ二つの式で定義されているので、一致は定義を開くだけの補題一本 Ising2D.nat_factorial_zero_and_succ（MathematicalTools/MatrixExponentialAndCommutators/DefinitionFactorial.lean）である。",
+      ],
+    },
+  },
+  {
     id: "exp_linear_map_000a_claim_real_exp_series_converges",
     kind: "claim",
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 1 },
@@ -24,9 +75,9 @@ export default defineBlocks([
       ]),
       displayMath(
         String.raw`E_N(a) := \sum_{m=0}^{N}\frac{a^m}{m!}
-\qquad (a^0 := 1,\ 0! := 1)`,
+\qquad (a^0 := 1)`,
       ),
-      paragraph(["とおく。このとき次が成り立つ。"]),
+      paragraph(["とおく（階乗 ", math(String.raw`m!`), " は ", ref("def_factorial"), " のもの）。このとき次が成り立つ。"]),
       list([
         [
           "(1) ",
@@ -83,7 +134,7 @@ export default defineBlocks([
         String.raw`\begin{aligned}
 \frac{a^{m+1}}{(m+1)!}
 &= \frac{a}{m+1}\cdot\frac{a^m}{m!}
-&&\bigl(\because\ (m+1)! = (m+1)\cdot m!\bigr)\\
+&&\bigl(\because\ \blkref{def_factorial}\ \text{の}\ (m+1)! := (m+1)\cdot m!\bigr)\\
 &\le \frac{1}{2}\cdot\frac{a^m}{m!}
 &&\bigl(\because\ a/(m+1)\le 1/2 \text{ と } a^m/m!\ge 0\bigr)
 \end{aligned}`,
@@ -284,7 +335,7 @@ export default defineBlocks([
 &\le \|I\| + \sum_{m=1}^{N}\frac{\|A\|^m}{m!}
 &&\bigl(\because\ \text{Step 1}\bigr) \\
 &= \|I\| + \bigl(E_N(\|A\|) - 1\bigr)
-&&\bigl(\because\ \blkref{real_exp_series_converges}\ \text{の}\ E_N(a)\ \text{の定義}\ (a \to \|A\| \in \mathbb{R}_{\ge 0},\ \blkref{def_matrix_norm})\ \text{で}\ m=0\ \text{の項は}\ \|A\|^0/0! = 1\text{。}N=0\ \text{では左の和は空の和}\ 0\ \text{で}\ E_0(\|A\|)-1=0\bigr) \\
+&&\bigl(\because\ \blkref{real_exp_series_converges}\ \text{の}\ E_N(a)\ \text{の定義}\ (a \to \|A\| \in \mathbb{R}_{\ge 0},\ \blkref{def_matrix_norm})\ \text{で}\ m=0\ \text{の項は}\ \|A\|^0/0! = 1\ (\blkref{def_factorial}\ \text{の}\ 0! := 1)\text{。}N=0\ \text{では左の和は空の和}\ 0\ \text{で}\ E_0(\|A\|)-1=0\bigr) \\
 &\le \|I\| + E_N(\|A\|)
 &&\bigl(\because\ 1 \ge 0\ \text{より}\ E_N(\|A\|) - 1 \le E_N(\|A\|)\bigr) \\
 &\le \|I\| + E(\|A\|)
@@ -1192,7 +1243,11 @@ A^{m+1} := A^m A`),
         ref("def_real_identity_matrix"),
         " のものとする。実数係数の複素数への包含は ",
         ref("inclusion_rr_to_cc"),
-        " を用いる。",
+        " を用いる。階乗 ",
+        math(String.raw`m!`),
+        " は ",
+        ref("def_factorial"),
+        " のものとする。",
       ]),
       paragraph([
         math(String.raw`K := \mathbb{R}`),
@@ -2094,7 +2149,7 @@ O^k
 &= \frac{I}{0!} + \sum_{n=1}^{\infty} \frac{O}{n!}
 &&(\because\ \text{準備の}\ O^k = O\ (k \to n)\ \text{を}\ n \geq 1\ \text{の各項へ})\\
 &= I + \sum_{n=1}^{\infty} \frac{O}{n!}
-&&(\because\ 0! = 1)\\
+&&(\because\ \blkref{def_factorial}\ \text{の}\ 0! := 1)\\
 &= I + \Bigl(\sum_{n=1}^{\infty} \frac{1}{n!}\Bigr)_{\mathbb{C}} O
 &&(\because\ \text{収束級数のスカラー倍は各項のスカラー倍の和である。実数の係数は}\ \blkref{inclusion_rr_to_cc}\ \text{の記法}\ r_{\mathbb{C}}\ \text{で}\ \mathbb{C}\ \text{へ移す})\\
 &= I + O
@@ -2359,8 +2414,11 @@ a
         "（",
         math(String.raw`m \in \mathbb{Z}_{\ge 0}`),
         "）、",
-        math(String.raw`0! := 1`),
-        " とする。",
+        "階乗 ",
+        math(String.raw`m!`),
+        " は ",
+        ref("def_factorial"),
+        " のものとする。",
       ]),
     ],
     proof: [
@@ -2628,7 +2686,7 @@ S_0([0]_K)
 &= \frac{1}{0!}I
    \quad (\because \text{行列の冪の定義 } A^0 := I\text{。}\blkref{def_matrix_power}) \\
 &= I
-   \quad (\because 0! = 1) \\
+   \quad (\because \blkref{def_factorial}\ \text{の}\ 0! := 1) \\
 &= \left[I_{11}\right]_K
    \quad (\because \text{1 行 1 列の行列は成分だけで決まる。}\blkref{def_one_by_one_matrix}) \\
 &= [1]_K
@@ -2650,7 +2708,7 @@ S_N([0]_K)
 &= \frac{1}{0!}I + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
    \quad (\because \text{行列の冪の定義 } A^0 := I\text{。}\blkref{def_matrix_power}) \\
 &= I + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
-   \quad (\because 0! = 1) \\
+   \quad (\because \blkref{def_factorial}\ \text{の}\ 0! := 1) \\
 &= I + \sum_{m=1}^{N}\frac{1}{m!}O
    \quad (\because \text{上の } [0]_K^{\,m} = O\ (m \ge 1)) \\
 &= I + \sum_{m=1}^{N}O
@@ -3013,7 +3071,7 @@ E(a)
 &\ge E_1(a)
    \quad (\because \blkref{real_exp_series_converges}\text{ (2)}) \\
 &= 1 + a
-   \quad (\because E_1(a) = \tfrac{a^0}{0!} + \tfrac{a^1}{1!}) \\
+   \quad (\because E_1(a) = \tfrac{a^0}{0!} + \tfrac{a^1}{1!}\text{。}\blkref{def_factorial}\ \text{の}\ 0! := 1\ \text{と}\ 1! = (0+1)\cdot 0! = 1) \\
 &> 1
    \quad (\because a > 0)
 \end{aligned}`,
