@@ -8,3 +8,5 @@ Finset.card	def_cardinality_notation
 Fintype.card	def_cardinality_notation
 # 整数の剰余類 Z/LZ は def_residue_maps の定義域・値域であり、Lean の ZMod L に対応する。
 ZMod	def_residue_maps
+# 有限集合上の置換は全単射として定義し、Lean の Equiv.Perm はその型に対応する。
+Equiv.Perm	def_row_permutation

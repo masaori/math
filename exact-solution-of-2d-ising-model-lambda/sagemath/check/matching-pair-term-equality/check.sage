@@ -43,6 +43,8 @@ for tau, upsilon, p, q in CASES:
         assert prod(entry(i, sigma[i]) for i in range(len(tau))) == split
         assert split == P(alpha_tau * alpha_upsilon) * b_tau * b_upsilon
         assert sign(sigma) == alpha_tau * alpha_upsilon * c_tau * c_upsilon
+        assert P(alpha_tau * alpha_upsilon * c_tau * c_upsilon) * P(alpha_tau * alpha_upsilon) == P(alpha_tau**2 * alpha_upsilon**2 * c_tau * c_upsilon)
+        assert P(alpha_tau**2 * alpha_upsilon**2 * c_tau * c_upsilon) == P(c_tau * c_upsilon)
         assert P(sign(sigma)) * prod(entry(i, sigma[i]) for i in range(len(tau))) == P(c_tau * c_upsilon) * b_tau * b_upsilon
         checked += 1
 

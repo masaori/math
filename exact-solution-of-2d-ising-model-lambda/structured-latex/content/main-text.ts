@@ -4807,6 +4807,7 @@ h_N\cdot h_N
                         labels: ["def_row_permutation", "def_inversion_count", "def_permutation_sign"],
                         habitat: "Z",
                         lean: [
+                          "Equiv.Perm",
                           "Ising2DLambda.AlgebraicEigenvalue.orderedPairs",
                           "Ising2DLambda.AlgebraicEigenvalue.inversionCount",
                           "Ising2DLambda.AlgebraicEigenvalue.permSign",
@@ -4854,7 +4855,9 @@ h_N\cdot h_N
                             math(String.raw`\varphi`),
                             " には逆写像 ",
                             math(String.raw`\varphi^{-1}\in\mathfrak{S}_L`),
-                            " がある。",
+                            " がある。Lean の ",
+                            math(String.raw`\texttt{Equiv.Perm}`),
+                            " はこの全単射を表す型である。",
                           ]),
                           paragraph([
                             "第二に、",
@@ -21729,6 +21732,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
 \widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\sigma))}\prod_{i\in\mathcal J}A_{i,\sigma(i)}
 &=\widehat{\iota_{\mathbb Z}(\alpha_\tau\alpha_\upsilon\operatorname{sgn}(D)\operatorname{sgn}(E))}\prod_{i\in\mathcal J}A_{i,\sigma(i)}&&\bigl(\because\ \blkref{claim_matching_pair_actual_sign_composition}\bigr)\\
 &=\widehat{\iota_{\mathbb Z}(\alpha_\tau\alpha_\upsilon\operatorname{sgn}(D)\operatorname{sgn}(E))}\widehat{\iota_{\mathbb Z}(\alpha_\tau\alpha_\upsilon)}b_Db_E&&\bigl(\because\ \text{直前の成分積の等式}\bigr)\\
+&=\widehat{\iota_{\mathbb Z}(\alpha_\tau^2\alpha_\upsilon^2\operatorname{sgn}(D)\operatorname{sgn}(E))}b_Db_E&&\bigl(\because\ \iota_{\mathbb Z}\text{ と定数多項式写像の乗法性}\bigr)\\
 &=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(D)\operatorname{sgn}(E))}b_Db_E&&\bigl(\because\ \alpha_\tau^2=\alpha_\upsilon^2=1\bigr)\\
 &=(c_Dc_E)(b_Db_E)&&\bigl(\because\ \blkref{def_qbar_polynomial_pfaffian}\bigr)
 \end{aligned}`),
