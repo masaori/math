@@ -88,9 +88,11 @@ Step 3〜5 と合わせて主張を導く段は Step 3〜5 と一緒に置く。
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimZYGenerateAlgebra
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAnticommutatorZY
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerFamilyOfIndependentFamilyIsIndependent
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarSumAndFiniteSumOfMatrixSumsFromNecSuf
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrixFromNecSuf
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrixFromNecSuf
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarSumAndFiniteSumOfMatrixSums
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesWithSingleNonzeroTerm
@@ -507,7 +509,21 @@ theorem zy_step6_prep_t (c : ℂ) {q q' : Fin M → Fin 4} (h : q ≠ q') :
   calc c • (multiIndexDelta q q' • pauliKroneckerFamily q)
       = c • ((0 : ℂ) • pauliKroneckerFamily q) := by rw [multiIndexDelta_of_ne h]       -- `def_kronecker_delta`（`q ≠ q'`）
     _ = c • (0 : TensorPow M) := by rw [zero_smul_tensorPow]                           -- `zero_scalar_multiple_is_zero_matrix`（`A → F_q`）
-    _ = 0 := smul_zero_matrix_tensorPow c                                               -- `scalar_multiple_of_zero_matrix`（`a → c`）
+    _ = 0 := by
+        -- `scalar_multiple_of_zero_matrix`（`a → c`）の `Mat(2^M, ℂ)` の場合。番号 `ν^{-1}`（Lean の `σ`）で成分を読み、
+        -- 番号で読んだ成分の行列（`Fin n` の添字の行列）について人手の主張の成分の鎖 `matrix_smul_zero_matrix_apply` を引く。
+        obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+        refine ((tensorPow_entries_by_kronecker_numbering M n hord σ hσ).1 _ _).2 fun i k => ?_
+        calc (c • (0 : TensorPow M)) (σ i) (σ k)
+            = c * (0 : TensorPow M) (σ i) (σ k) := tensorPow_smul_apply _ _ _ _       -- `def_matrix_scalar_multiple`
+          _ = c * (0 : Matrix (Fin n) (Fin n) ℂ) i k := by
+              rw [tensorPow_zero_apply, matrix_zero_apply]                             -- `def_zero_matrix` を 2 箇所
+          _ = (c • (0 : Matrix (Fin n) (Fin n) ℂ)) i k := (matrix_smul_apply _ _ _ _).symm
+                                                                                        -- `def_matrix_scalar_multiple`
+          _ = (0 : Matrix (Fin n) (Fin n) ℂ) i k := matrix_smul_zero_matrix_apply c i k
+                                                                                        -- `scalar_multiple_of_zero_matrix`（`a → c`）
+          _ = (0 : TensorPow M) (σ i) (σ k) := by
+              rw [matrix_zero_apply, tensorPow_zero_apply]                             -- `def_zero_matrix` を 2 箇所
 
 /-- 人手 Step 6 の準備 (u)・(v): `q ≠ q'` ならば `cδ_{qq'} = 0_ℂ`。人手の 4 本の鎖（(u) の `c → α_m, q → q_Z(m_0), q' → q_Z(m)` と
 `c → β_m, q → q_Y(m_0), q' → q_Y(m)`、(v) の `c → β_m, q → q_Z(m_0), q' → q_Y(m)` と `c → α_m, q → q_Y(m_0), q' → q_Z(m)`）は
@@ -520,25 +536,97 @@ theorem zy_step6_prep_uv (c : ℂ) {q q' : Fin M → Fin 4} (h : q ≠ q') :
 
 /-- 人手 Step 6 の `Σ_q d_qF_q` の鎖のうち、最後の行（仮定）を除く 10 行:
 `Σ_q d_qF_q = Σ_m α_mZ_m + Σ_m β_mY_m`。
-3 段目の `finite_sum_smul_one_tensorPow_fin` は項の個数 `M` を問わないので、この補題は `M = 0` でも成り立つ。
-`M = 0` は人手の範囲の外である（人手は `M_col ≥ 1`）。 -/
+鎖が引く行列の 3 主張 `scalar_sum_distributes_over_matrix`・`finite_sum_of_scalar_multiples_of_one_matrix`・`finite_sum_of_matrix_sums` は、
+`Mat(2^M, ℂ)` の場合の具体版の宣言が無いので、証明の中の `have` で、番号 `ν^{-1}`（Lean の `σ`）で読んだ成分の行列（`Fin n` の添字の行列）へ
+人手の主張の成分の鎖（`matrix_add_smul_apply`・`finite_sum_smul_one_matrix_apply`・`finite_sum_of_matrix_sums_apply`）を当てる
+（行列の等号は番号で読んだ全ての成分の等号。`def_complex_matrices`）。
+`M = 0` は人手の範囲の外（人手は `M_col ≥ 1`）だが、`Σ_m` の段は左辺が空の和で `O`、右辺が `0_ℂ` 倍で `O` になるので、この補題は `M = 0` でも成り立つ。 -/
 theorem sum_zyStep6Coeff_smul_pauliKroneckerFamily (qZ qY : Fin M → (Fin M → Fin 4))
     (hFZ : ∀ m, pauliKroneckerFamily (qZ m) = Z m) (hFY : ∀ m, pauliKroneckerFamily (qY m) = Y m)
     (α β : Fin M → ℂ) :
     ∑ q, zyStep6Coeff qZ qY α β q • pauliKroneckerFamily q = ∑ m, α m • Z m + ∑ m, β m • Y m := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  have hext := (tensorPow_entries_by_kronecker_numbering M n hord σ hσ).1
+  -- 番号 `ν^{-1}`（Lean の `σ`）で読んだ成分の行列（`Fin n` の添字の行列。人手の `A_{jl}`）
+  let readByNumber : TensorPow M → Matrix (Fin n) (Fin n) ℂ := fun A => Matrix.of fun j l => A (σ j) (σ l)
+  have hReadByNumber : ∀ (A : TensorPow M) (i k : Fin n), readByNumber A i k = A (σ i) (σ k) := fun _ _ _ => rfl
+  -- `scalar_sum_distributes_over_matrix`（`Mat(2^M, ℂ)`）: `(a + b)A = aA + bA`。人手の主張の成分の鎖 `matrix_add_smul_apply` を引く。
+  have hAddSmul : ∀ (a b : ℂ) (A : TensorPow M), (a + b) • A = a • A + b • A := fun a b A =>
+    (hext _ _).2 fun i k =>
+      calc ((a + b) • A) (σ i) (σ k)
+          = (a + b) * readByNumber A i k := by simp only [tensorPow_smul_apply, hReadByNumber]
+                                    -- `def_matrix_scalar_multiple`、番号で読んだ成分の行列 `readByNumber A` の定義
+        _ = ((a + b) • readByNumber A) i k := (matrix_smul_apply _ _ _ _).symm                    -- `def_matrix_scalar_multiple`
+        _ = (a • readByNumber A + b • readByNumber A) i k := matrix_add_smul_apply a b (readByNumber A) i k             -- `scalar_sum_distributes_over_matrix`
+        _ = a * readByNumber A i k + b * readByNumber A i k := by
+            rw [matrix_sum_apply, matrix_smul_apply, matrix_smul_apply]                -- `def_matrix_sum`、`def_matrix_scalar_multiple` を 2 箇所
+        _ = (a • A + b • A) (σ i) (σ k) := by
+            simp only [tensorPow_add_apply, tensorPow_smul_apply, hReadByNumber]
+                                    -- `def_matrix_sum`、`def_matrix_scalar_multiple` を 2 箇所、番号で読んだ成分の行列の定義
+  -- `finite_sum_of_scalar_multiples_of_one_matrix`（`Mat(2^M, ℂ)`、項の個数 `r + 1`）: `Σ_j c_jA = (Σ_j c_j)A`。
+  -- 人手の主張の成分の鎖 `finite_sum_smul_one_matrix_apply` を引く。
+  have hSumSmulOneSucc : ∀ (r : ℕ) (c : Fin (r + 1) → ℂ) (A : TensorPow M), ∑ j, c j • A = (∑ j, c j) • A :=
+    fun r c A => (hext _ _).2 fun i k =>
+      calc (∑ j, c j • A) (σ i) (σ k)
+          = ∑ j, (c j • A) (σ i) (σ k) := Matrix.sum_apply _ _ _ _
+                                    -- `finite_sum_of_matrices_entrywise`（mathlib の `Matrix.sum_apply`）
+        _ = ∑ j, (c j • readByNumber A) i k := by simp only [tensorPow_smul_apply, matrix_smul_apply, hReadByNumber]
+                                    -- `def_matrix_scalar_multiple` と番号で読んだ成分の行列の定義を各項の両辺へ
+        _ = (∑ j, c j • readByNumber A) i k := (Matrix.sum_apply _ _ _ _).symm
+                                    -- `finite_sum_of_matrices_entrywise` を右辺から左辺へ
+        _ = ((∑ j, c j) • readByNumber A) i k := finite_sum_smul_one_matrix_apply r c (readByNumber A) i k
+                                    -- `finite_sum_of_scalar_multiples_of_one_matrix`
+        _ = ((∑ j, c j) • A) (σ i) (σ k) := by simp only [matrix_smul_apply, tensorPow_smul_apply, hReadByNumber]
+                                    -- `def_matrix_scalar_multiple` を 2 箇所、番号で読んだ成分の行列の定義
+  -- 人手の `Σ_{m=1}^{M_col}`（`M_col ≥ 1`）は `M = r + 1` の場合で、上の鎖（項の個数 `r + 1`）である。
+  -- `M = 0` は人手の範囲の外で、左辺は空の和で `O`、右辺は係数が空の和の `0_ℂ` なので `zero_scalar_multiple_is_zero_matrix` で `O` になる。
+  have hSumSmulOne : ∀ (c : Fin M → ℂ) (A : TensorPow M), ∑ m, c m • A = (∑ m, c m) • A := by
+    intro c A
+    cases M with
+    | zero => rw [Fin.sum_univ_zero, Fin.sum_univ_zero, zero_smul_tensorPow]
+    | succ r => exact hSumSmulOneSucc r c A
+  -- `finite_sum_of_matrix_sums`（`Mat(2^M, ℂ)`、項の個数 `r + 1`）: `Σ_j (X_j + Y_j) = Σ_j X_j + Σ_j Y_j`。
+  -- 人手の主張の成分の鎖 `finite_sum_of_matrix_sums_apply` を引く。
+  have hSumOfSumsSucc : ∀ (r : ℕ) (X Y : Fin (r + 1) → TensorPow M),
+      ∑ j, (X j + Y j) = (∑ j, X j) + ∑ j, Y j := fun r X Y =>
+    (hext _ _).2 fun i k =>
+      calc (∑ j, (X j + Y j)) (σ i) (σ k)
+          = ∑ j, (X j + Y j) (σ i) (σ k) := Matrix.sum_apply _ _ _ _
+                                    -- `finite_sum_of_matrices_entrywise`（mathlib の `Matrix.sum_apply`）
+        _ = ∑ j, (readByNumber (X j) + readByNumber (Y j)) i k := by simp only [tensorPow_add_apply, matrix_sum_apply, hReadByNumber]
+                                    -- `def_matrix_sum` と番号で読んだ成分の行列の定義を各項の両辺へ
+        _ = (∑ j, (readByNumber (X j) + readByNumber (Y j))) i k := (Matrix.sum_apply _ _ _ _).symm
+                                    -- `finite_sum_of_matrices_entrywise` を右辺から左辺へ
+        _ = ((∑ j, readByNumber (X j)) + ∑ j, readByNumber (Y j)) i k :=
+            finite_sum_of_matrix_sums_apply r (fun j => readByNumber (X j)) (fun j => readByNumber (Y j)) i k
+                                    -- `finite_sum_of_matrix_sums`
+        _ = ((∑ j, X j) + ∑ j, Y j) (σ i) (σ k) := by
+            simp only [matrix_sum_apply, tensorPow_add_apply, Matrix.sum_apply, hReadByNumber]
+                                    -- `def_matrix_sum`・`finite_sum_of_matrices_entrywise`・番号で読んだ成分の行列の定義を両辺へ
+  -- 人手の `Σ_{q=1}^{N}` は全単射 `π` で並べた添字 `q` の上の和で、Lean は多重添字 `Fin M → Fin 4` の上の和で書く。
+  -- 多重添字に番号 `e` を付けて `Fin N` の上の和へ移し、上の鎖（`N = r + 1`。多重添字の集合は空でない）を当てて番号を外す。
+  -- `e` は人手の `π` とは別に選んだ番号の付け方で、結論はその選び方に依らない。
+  have hSumOfSums : ∀ (X Y : (Fin M → Fin 4) → TensorPow M),
+      ∑ q, (X q + Y q) = (∑ q, X q) + ∑ q, Y q := fun X Y => by
+    obtain ⟨r, hr⟩ := Nat.exists_eq_succ_of_ne_zero (Fintype.card_ne_zero (α := Fin M → Fin 4))
+    let e : (Fin M → Fin 4) ≃ Fin (r + 1) := (Fintype.equivFin _).trans (finCongr hr)
+    calc ∑ q, (X q + Y q)
+        = ∑ j, (X (e.symm j) + Y (e.symm j)) := (e.symm.sum_comp _).symm             -- 多重添字に番号を付ける
+      _ = (∑ j, X (e.symm j)) + ∑ j, Y (e.symm j) := hSumOfSumsSucc _ _ _             -- 上の鎖（`N = r + 1`）
+      _ = (∑ q, X q) + ∑ q, Y q := by rw [e.symm.sum_comp, e.symm.sum_comp]           -- 番号を外す
   calc ∑ q, zyStep6Coeff qZ qY α β q • pauliKroneckerFamily q
       = ∑ q, ((∑ m, α m * multiIndexDelta q (qZ m)) + (∑ m, β m * multiIndexDelta q (qY m)))
           • pauliKroneckerFamily q := rfl
                                     -- `d_q` の定義を `N` か所へ
     _ = ∑ q, ((∑ m, α m * multiIndexDelta q (qZ m)) • pauliKroneckerFamily q
           + (∑ m, β m * multiIndexDelta q (qY m)) • pauliKroneckerFamily q) :=
-        Finset.sum_congr rfl fun q _ => add_smul_tensorPow _ _ _
+        Finset.sum_congr rfl fun q _ => hAddSmul _ _ _
                                     -- `scalar_sum_distributes_over_matrix` を `N` か所へ
     _ = ∑ q, (∑ m, (α m * multiIndexDelta q (qZ m)) • pauliKroneckerFamily q
           + ∑ m, (β m * multiIndexDelta q (qY m)) • pauliKroneckerFamily q) :=
         Finset.sum_congr rfl fun q _ => by
-          rw [finite_sum_smul_one_tensorPow_fin M (fun m => α m * multiIndexDelta q (qZ m)),
-            finite_sum_smul_one_tensorPow_fin M (fun m => β m * multiIndexDelta q (qY m))]
+          rw [hSumSmulOne (fun m => α m * multiIndexDelta q (qZ m)),
+            hSumSmulOne (fun m => β m * multiIndexDelta q (qY m))]
                                     -- `finite_sum_of_scalar_multiples_of_one_matrix` を右辺から左辺へ `2N` か所へ
     _ = ∑ q, (∑ m, α m • (multiIndexDelta q (qZ m) • pauliKroneckerFamily q)
           + ∑ m, β m • (multiIndexDelta q (qY m) • pauliKroneckerFamily q)) := by
@@ -546,7 +634,7 @@ theorem sum_zyStep6Coeff_smul_pauliKroneckerFamily (qZ qY : Fin M → (Fin M →
                                     -- `scalar_multiple_is_associative` を右辺から左辺へ `2NM` か所へ
     _ = ∑ q, ∑ m, α m • (multiIndexDelta q (qZ m) • pauliKroneckerFamily q)
           + ∑ q, ∑ m, β m • (multiIndexDelta q (qY m) • pauliKroneckerFamily q) :=
-        finite_sum_of_matrix_sums_tensorPow_fintype _ _
+        hSumOfSums _ _
                                     -- `finite_sum_of_matrix_sums`（`r → N`）
     _ = ∑ m, ∑ q, α m • (multiIndexDelta q (qZ m) • pauliKroneckerFamily q)
           + ∑ m, ∑ q, β m • (multiIndexDelta q (qY m) • pauliKroneckerFamily q) := by
