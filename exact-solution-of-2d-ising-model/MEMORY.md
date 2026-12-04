@@ -1,3 +1,5 @@
+2026-12-04: 複素行列版イジングの Lean の未定義の記号の行「指数関数の行が待つ、極限・階乗・和の範囲・行列のノルムの記号」の一単位目（極限）のうち、実数列の収束の 3 記号（`Filter.Tendsto`・`Filter.atTop@Nat`・`nhds@Real`）を、本文に足した定義のブロック `def_nonnegative_real_sequence_converges_to_zero` と一致の補題 `nonnegative_real_sequence_tendsto_zero_iff`・`real_sequence_tendsto_iff` で許可の一覧に載せた。未定義の記号の台帳 4,557→4,478、一対一の台帳 1,220→1,219。次は同じ行のノルム、続けて行列・ℂ の `nhds` と `limUnder`、階乗、和の範囲（状態台帳の表の行の備考）。
+
 2026-12-04: 複素行列版イジングの Lean の一対一の行「ℂ が体をなすこと」の十単位目。本文「最大固有値の固有ベクトル」の章の 5 ブロック（`V1_plus_square_root_property`・`epsilon_eigenvalue_on_check_Q`・`max_eigenvector_in_even_sector`・`trace_of_epsilon_V_plus`・`trace_of_epsilon_V_plus_via_check_eigenvalues`）の具体版で、本文が ℂ の体の性質を引く段を取り出し補題に替えた。一対一の台帳 1,225→1,220。準備 (P1) の冪の段は繋がりの台帳を増やさないよう mathlib のまま。
 
 2026-12-04（研究管理）: Lean の点検の直しの研究管理。残りは分離 217・繋がり 617・未定義の記号 4,559・一対一 1,219、全体の見込みは 2027/7/9（分離が決める。一日 −1。前回の 2027/1/2 から 188 日遅れた）。並列の先頭に分離の行（退避した経路の 5 ファイル、同時固有空間の章が待つ 1 列の行列と行列の有限和の記号、同時固有空間の三ファイル）を置き、行「行列とその演算」の残りを主経路へ戻した。主経路の先頭に、指数関数の行が待つ極限・階乗・和の範囲・ノルムの記号の行を切り出して置いた。記録は docs/tasks/lean-audit-research-management-log.md。

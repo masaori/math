@@ -11745,11 +11745,46 @@ W
     },
   },
   {
+    id: "linear_space_general_definition_nonnegative_real_sequence_converges_to_zero",
+    kind: "definition",
+    origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 3 },
+    title: { text: "非負の実数列の 0 への収束" },
+    labels: ["def_nonnegative_real_sequence_converges_to_zero"],
+    lean: ["Ising2D.nonnegative_real_sequence_tendsto_zero_iff"],
+    statement: [
+      paragraph([
+        "非負の実数の列 ",
+        math(String.raw`(r_N)_{N \in \mathbb{Z}_{\ge 0}}`),
+        "（",
+        math(String.raw`r_N \in \mathbb{R}_{\ge 0}`),
+        "）について、",
+      ]),
+      displayMath(
+        String.raw`r_N \to 0 \ (N\to\infty) \overset{\mathrm{def}}{\Longleftrightarrow}
+\forall \varepsilon \in \mathbb{R}_{>0},\ \exists N_0 \in \mathbb{Z}_{\ge 0},\ \forall N \in \mathbb{Z}_{\ge N_0},\ r_N < \varepsilon`,
+      ),
+      paragraph([
+        "と定める。",
+        math(String.raw`\mathbb{R}_{>0}`),
+        " の全ての元を量化するので、ここで非負実数の列の極限として ",
+        math(String.raw`\mathbb{R}`),
+        " へ脱出している（理由: 極限）。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-04（Lean の点検の直し、行「指数関数の行が待つ、極限・階乗・和の範囲・行列のノルムの記号」）: def_matrix_norm が行列の列と K の列の収束を「‖A_N − A‖ → 0」「|a_N − a| → 0」と書きながら「→ 0」を定めていなかったので、その意味を定めるブロックとして直前に足した。",
+      ],
+    },
+  },
+  {
     id: "linear_space_general_002b_definition_matrix_norm",
     kind: "definition",
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 3 },
     title: { text: "数ベクトル・行列のノルムと収束" },
     labels: ["def_matrix_norm"],
+    lean: ["Ising2D.real_sequence_tendsto_iff"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),
@@ -11810,7 +11845,9 @@ W
 \|A_N - A\| \to 0 \ (N\to\infty)`,
       ),
       paragraph([
-        "と定める（右辺は実数列 ",
+        "と定める（右辺は ",
+        ref("def_nonnegative_real_sequence_converges_to_zero"),
+        " の意味での非負の実数列 ",
         math(String.raw`(\|A_N-A\|)_N`),
         " の ",
         math(String.raw`0`),
@@ -11842,9 +11879,13 @@ W
         math(String.raw`a \in K`),
         " についても、",
         math(String.raw`a_N \to a`),
-        " を実数列の収束 ",
+        " を ",
+        ref("def_nonnegative_real_sequence_converges_to_zero"),
+        " の意味での非負の実数列の収束 ",
         math(String.raw`|a_N - a| \to 0`),
-        " で定める。",
+        " で定める。すなわち ",
+        math(String.raw`a_N \to a \iff \forall \varepsilon \in \mathbb{R}_{>0},\ \exists N_0 \in \mathbb{Z}_{\ge 0},\ \forall N \in \mathbb{Z}_{\ge N_0},\ |a_N - a| < \varepsilon`),
+        " である。",
       ]),
     ],
     conversion: {
@@ -11857,6 +11898,7 @@ W
           "これは 005 章の M(n;C) の内積・ノルムの定義（原文では TODO）が意図する" +
           "Hilbert--Schmidt 内積 ⟨A,B⟩ = tr(A^* B) から定まるノルムと同一である。",
           "K の列の収束 a_N → a :⇔ |a_N − a| → 0 は、数の exp が指数級数の部分和の極限であること（labels: scalar_exp_is_limit_of_partial_sums）の主張の収束の意味を定めるために、K^d の列の収束と並べて足した。",
+        "2026-12-04（Lean の点検の直し、行「指数関数の行が待つ、極限・階乗・和の範囲・行列のノルムの記号」）: 「→ 0」が何を意味するかを定めずに使っていたので、非負の実数列の 0 への収束を直前の定義のブロック def_nonnegative_real_sequence_converges_to_zero として置き、行列の列の収束と K の列の収束をそれで読むと書いた。K の列の収束はそれを開いた形 ∀ε ∃N_0 ∀N ≥ N_0, |a_N − a| < ε も書いた（limit_of_log_Z_in_N_row の証明が示す形と同じ）。収束の意味は変えていない。",
       ],
     },
   },

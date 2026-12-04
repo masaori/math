@@ -36,13 +36,13 @@
 | `log 2 = (log 2/ε)ε < ι(N_0)ε`（`ε ≠ 0` を約す、両辺に `ε > 0` を掛ける） | `hN0eps` の 2 段の `calc` |
 | `N_row ∈ ℤ_{≥N_0}` について | `N_0 ∈ ℤ_{≥1}` を `ℕ` の `k` で書き直し、`refine ⟨k, …⟩`。Lean の列は `ℕ` で添字づけるための段で、人手には無い |
 | `|a_N − a| ≤ log 2/ι(N) ≤ log 2/ι(N_0) < ε`（`ι(N_0) ≤ ι(N_row)` は `inclusion_zz_to_rr_is_monotone_on_nonnegatives` を `1 ≤ N_0 ≤ N_row` に。Lean は `ℕ` の `k ≤ N` を `Int.ofNat_le` で `ℤ` へ移し、`ι(N_row)` を `inclusion_zz_to_rr_of_natCast` で `Nat.cast` の形へ戻す） | `hNR` と 3 段の `calc` |
-| `def_matrix_norm` の `K = ℝ` の列の収束の意味で `a_N → a`。極限は `scalar_limit_is_unique` で一つに定まる | `Metric.tendsto_atTop` と `Real.dist_eq`。結論の `Tendsto … (𝓝 a)` が値 `a` を名指すので、一意性の段は Lean では要らない |
+| `def_matrix_norm` の `K = ℝ` の列の収束の意味で `a_N → a`。極限は `scalar_limit_is_unique` で一つに定まる | `real_sequence_tendsto_iff`（`def_matrix_norm` の具体版）。結論の `Tendsto … (𝓝 a)` が値 `a` を名指すので、一意性の段は Lean では要らない |
 
 人手の `log` は `def_real_logarithm_positive` で、Lean は mathlib の `Real.log` で表す（具体版は無い）。
 準備の `scalar_exp_zero`・`def_real_logarithm_positive` の `log(exp x) = x` は mathlib の `Real.exp_zero`・`Real.log_exp`、
 人手の `def_real_absolute_value` は mathlib の `|·|` で表し、`q ≥ 0` の場合をその具体版 `real_abs_of_nonneg_and_of_neg` の一つ目の成分で引く。ℝ のアルキメデス性（`t < ι(m)` となる `m ∈ ℤ`）は mathlib の `exists_int_gt` で表す。人手の `ι_{ℤ→ℝ}` は `inclusion_zz_to_rr` で、
-`ℤ_{≥1}` の `M_col`・`N_row` は Lean の `ℕ` の埋め込み `(M : ℝ)`・`(N : ℝ)`、`N_0 ∈ ℤ` は `Int.cast` で書く（`ClaimInclusionOfIntegersIntoRealNumbers.lean`）。実数列の収束（`def_matrix_norm` の 1 行 1 列の行列のノルムは絶対値）は
-mathlib の距離 `dist x y = |x − y|` による `Metric.tendsto_atTop` で表す。
+`ℤ_{≥1}` の `M_col`・`N_row` は Lean の `ℕ` の埋め込み `(M : ℝ)`・`(N : ℝ)`、`N_0 ∈ ℤ` は `Int.cast` で書く（`ClaimInclusionOfIntegersIntoRealNumbers.lean`）。実数列の収束（`def_matrix_norm` の `K = ℝ` の列の収束）は、
+mathlib の `Tendsto … atTop (𝓝 a)` と人手の `∀ ε ∃ N_0 ∀ N ≥ N_0, |a_N − a| < ε` の一致の補題 `real_sequence_tendsto_iff` で開く。
 人手の主張のとおり、ここで実対数と極限による ℝ 脱出をする。
 
 ## 他章への依存（仮定として受け取っている部分）
@@ -61,7 +61,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.De
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRealLogStrictlyIncreasing
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimRealLogOfPower
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionRealSequenceConvergence
 import Mathlib.Topology.Instances.Real.Lemmas
 
 namespace Ising2D
@@ -151,7 +151,7 @@ theorem limit_of_log_Z_in_N_row
     (h1 : ∀ N, 1 ≤ N → c ^ N ≤ Z N) (h2 : ∀ N, 1 ≤ N → Z N ≤ 2 ^ M * c ^ N) :
     Tendsto (fun N : ℕ => 1 / ((M : ℝ) * N) * Real.log (Z N)) atTop
       (𝓝 (1 / (M : ℝ) * Real.log c)) := by
-  rw [Metric.tendsto_atTop]                                       -- `def_matrix_norm` の `K = ℝ` の列の収束
+  rw [real_sequence_tendsto_iff]                                  -- `def_matrix_norm` の `K = ℝ` の列の収束
   intro ε hε                                                      -- `ε ∈ ℝ_{>0}` を取る
   have ht : 0 < Real.log 2 / ε := div_pos log_two_pos hε         -- `log 2/ε > 0`（準備の `log 2 > 0` と `ε > 0`。正の数を正の数で割る）
   obtain ⟨n, hn⟩ := exists_int_gt (Real.log 2 / ε)                -- ℝ のアルキメデス性を `t = log 2/ε` に: `log 2/ε < ι(N_0)`（`N_0 ∈ ℤ`）
@@ -185,7 +185,6 @@ theorem limit_of_log_Z_in_N_row
             (Int.ofNat_le.mpr hN)                                 -- `inclusion_zz_to_rr_is_monotone_on_nonnegatives` を `1 ≤ N_0 ≤ N_row` に
                                                                   --   （列の添字の `ℕ` の `k ≤ N` を `ℤ` へ移す段は、人手に無い Lean だけの段）
       _ = (N : ℝ) := inclusion_zz_to_rr_of_natCast N              -- `ℤ_{≥0}` の上で `Int.cast` と `Nat.cast` は一致する（Lean だけの段）
-  rw [Real.dist_eq]
   calc |1 / ((M : ℝ) * N) * Real.log (Z N) - 1 / (M : ℝ) * Real.log c|
       ≤ Real.log 2 / N := abs_log_Z_sub_log_c_le hM hc h1 h2 (le_trans hk1 hN)
                                                                   -- 上の含意の鎖の最後の行

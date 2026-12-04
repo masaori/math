@@ -962,6 +962,8 @@ targets=(
   Ising2D.gammaFn_periodic
   Ising2D.abs_log_Z_sub_log_c_le
   Ising2D.log_two_pos
+  Ising2D.nonnegative_real_sequence_tendsto_zero_iff
+  Ising2D.real_sequence_tendsto_iff
   Ising2D.limit_of_log_Z_in_N_row
   Ising2D.abs_log_Z_sub_log_c_le_of_necSuf
   Ising2D.limit_of_log_Z_in_N_row_of_necSuf

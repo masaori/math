@@ -274,6 +274,7 @@ export const ALL_LABELS = [
   "def_max_of_real_family",
   "def_maximum_value_of_real_family",
   "def_negated_row_configuration",
+  "def_nonnegative_real_sequence_converges_to_zero",
   "def_number_of_ones_of_binary_assignment",
   "def_number_of_ones_of_binary_assignment_among_first_indices",
   "def_one_by_one_matrix",
