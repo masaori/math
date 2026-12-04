@@ -7,6 +7,7 @@ export default defineBlocks([
     origin: { path: "_old/typst/parts/000_計算公式/030_definition_絶対値と偏角_abs_arg.typ", ordinal: 31 },
     title: { text: "絶対値, 偏角" },
     labels: ["def_abs_arg"],
+    lean: ["Ising2D.complex_norm_mk_eq_first_component_of_phi_polar"],
     statement: [
       paragraph([ref("def_phi_polar"), "、", ref("first_and_second_projections"), "、", ref("section_of_angle_representation"), " を用いる。"]),
       paragraph([math(String.raw`z \in \mathbb{C}`), " について、"]),

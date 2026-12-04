@@ -253,6 +253,22 @@ abs@Real@Real.lattice,Real.instAddGroup	def_real_absolute_value
 # mathlib の Real.sqrt x は NNReal.sqrt (Real.toNNReal x)（Real.toNNReal x の値は max x 0）として定められており条件から定めたものではないが、x ≥ 0 の Real.sqrt x が条件 y ≥ 0 ∧ y^2 = x を満たすことを
 # 補題一本 real_sqrt_nonneg_and_sq（DefinitionSqrtOfNonnegativeReal.lean）で示した。人手の √ の定義域は ℝ_{≥0} で、Real.sqrt の負の数での値（0）は人手の √ に対応しない。
 Real.sqrt	definition_of_sqrt_r_positive
+# ℂ の絶対値: def_abs_arg が |z| := pr_1(φ_polar(z)) と定める（φ_polar は def_phi_polar の六つの場合、pr_1 は first_and_second_projections の [(r, θ)]_∼ ↦ r）。
+# mathlib の ‖z‖（Complex.instNorm）は √(normSq z) として定められており極座標表現の同値類を経ないが、φ_polar の六つの場合のそれぞれで
+# ‖(x, y)‖ がその場合の代表の第 1 成分（√(x² + y²)・y・−y・0）に等しいことを補題一本 complex_norm_mk_eq_first_component_of_phi_polar
+# （DefinitionComplexAbsoluteValue.lean。def_abs_arg の欄 lean に在る）で示した。
+Norm.norm@Complex@Complex.instNorm	def_abs_arg
+# 行列のノルム: def_matrix_norm が A ∈ Mat(n, K) の ‖A‖ := √(Σ_i Σ_j |a_{ij}|²) と定める。mathlib の Matrix.frobeniusNormedAddCommGroup の ‖A‖ は
+# (Σ_i Σ_j ‖a_{ij}‖^(2:ℝ))^(1/2:ℝ)（実数の冪）として定められており人手の式と定義として等しくないが、Mat(n, ℂ)（添字 Fin n）の場合の一致を補題一本
+# matrix_frobenius_norm_eq_sqrt_sum_sq（DefinitionMatrixNorm.lean。def_matrix_norm の欄 lean に在る）で示した。本文の K = ℝ の行列と数ベクトルの場合は、
+# 具体版の定義と主張に出ないので載せていない。ノルムを与えるインスタンス Matrix.frobeniusNormedAddCommGroup（mathlib では局所的に入れる定義で、
+# 検査はインスタンスとして読み飛ばさず記号に数える）も、このノルムを与えるものとして同じ定義のブロックと組にして載せる。
+# **検査の穴**: 二つの鍵は行列の大きさを区別しないので、本文が定めていない非正方の Matrix (Fin m) (Fin n) ℂ の Frobenius ノルムも通す。
+# また Matrix.frobeniusNormedAddCommGroup はノルムから距離・位相も与えるので、その距離（dist）や、それで定めた位相の上の収束も鍵としては通す
+# （本文は行列の距離を定めず、収束を ‖A_N − A‖ → 0 で定める）。載せた時点で台帳から消えた行は、どれも正方の Mat(n, ℂ) のノルム ‖·‖ だけを使っていた。
+# 具体版でこの二つの使い方を新しくしない。
+Norm.norm@Matrix[Fin,Fin,Complex]@Matrix.frobeniusNormedAddCommGroup	def_matrix_norm
+Matrix.frobeniusNormedAddCommGroup@Fin,Fin,Complex@Fin.fintype,Fin.fintype,Complex.instNormedAddCommGroup	def_matrix_norm
 # 実数列の収束: def_nonnegative_real_sequence_converges_to_zero が非負の実数列の 0 への収束 r_N → 0 を ∀ε ∈ ℝ_{>0}, ∃N_0, ∀N ≥ N_0, r_N < ε と定め、
 # def_matrix_norm が K = ℝ の列 a_N → a を |a_N − a| → 0 と定める。mathlib の Filter.Tendsto a atTop (nhds r) はフィルターで定めたもので
 # ε と N_0 の式と定義として等しくないが、一致を補題一本ずつ nonnegative_real_sequence_tendsto_zero_iff・real_sequence_tendsto_iff

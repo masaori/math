@@ -70,6 +70,8 @@
 中間目標「実数の評価」は ℝ の絶対値と四則だけで取り払える構造が無く、最後の級数の和の鎖は定義の展開と極限の一意性だけなので、
 どちらにも必要十分版は置かない。
 -/
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixNorm
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionComplexAbsoluteValue
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesPower
@@ -401,7 +403,8 @@ theorem evenOddBeta_sub_sinh_abs_le (x : ℝ) (N : ℕ) :
 /-! ## 中間目標「ノルムの評価」以降
 
 ノルムは `def_matrix_norm` の行列ノルム（成分の絶対値の二乗和の平方根）と値が一致する mathlib の Frobenius ノルムである
-（`ClaimScalarSequenceTimesMatrixConverges.lean` と同じ入れ方）。人手 `matrix_norm_triangle_inequality` (2)・(3) は
+（一致は `matrix_frobenius_norm_eq_sqrt_sum_sq`。`ClaimScalarSequenceTimesMatrixConverges.lean` と同じ入れ方）。
+`‖A‖ ≥ 0`・`|c| ≥ 0` は `matrix_frobenius_norm_nonneg`・`complex_norm_mk_eq_first_component_of_phi_polar` の最後の成分で引く。人手 `matrix_norm_triangle_inequality` (2)・(3) は
 このノルムでの `norm_smul`・`norm_add_le`、`abs_basic_properties` (4)・(6) は `norm_mul`・`Complex.norm_real` と
 `Real.norm_eq_abs`（Lean の具体版は無い）。 -/
 
@@ -439,9 +442,15 @@ theorem evenOddPartialSum_sub_limit_norm_le (A B : Matrix (Fin d) (Fin d) ℂ) (
                                                               -- 人手 5: `abs_basic_properties` (6) を 2 箇所へ同時適用
     _ ≤ (evenOddErrPlus x N + evenOddErrMinus x N) / 2 * ‖A‖
           + (‖c‖ * ((evenOddErrPlus x N + evenOddErrMinus x N) / 2)) * ‖B‖ := by
-        gcongr
-        · exact evenOddAlpha_sub_cosh_abs_le x N
-        · exact evenOddBeta_sub_sinh_abs_le x N               -- 人手 6: 実数の評価の中間目標と `‖A‖ ≥ 0`・`|c| ≥ 0`・`‖B‖ ≥ 0`
+        have hA : ‖A‖ ≥ 0 := matrix_frobenius_norm_nonneg A    -- `def_matrix_norm` の `‖A‖ ∈ ℝ_{≥0}`
+        have hB : ‖B‖ ≥ 0 := matrix_frobenius_norm_nonneg B    -- `def_matrix_norm` の `‖B‖ ∈ ℝ_{≥0}`
+        have hc : ‖c‖ ≥ 0 :=                                  -- `def_abs_arg` の `|c| ∈ ℝ_{≥0}`（`c = (Re c, Im c)`）
+          (complex_norm_mk_eq_first_component_of_phi_polar c.re c.im).2.2.2.2.2.2
+        exact add_le_add
+          (mul_le_mul_of_nonneg_right (evenOddAlpha_sub_cosh_abs_le x N) hA)
+          (mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_left (evenOddBeta_sub_sinh_abs_le x N) hc) hB)
+                                                              -- 人手 6: 実数の評価の中間目標と `‖A‖ ≥ 0`・`|c| ≥ 0`・`‖B‖ ≥ 0`
     _ = (evenOddErrPlus x N + evenOddErrMinus x N) / 2 * (‖A‖ + ‖c‖ * ‖B‖) := by
         ring                                                  -- 人手 7: 実数の四則
     _ = (evenOddErrPlus x N + evenOddErrMinus x N) / 2 * evenOddKappa A B c := by
@@ -480,7 +489,12 @@ theorem evenOddPartialSum_sub_limit_norm_tendsto (A B : Matrix (Fin d) (Fin d) �
     (hTe : ∀ n, Even n → T n = (x : ℂ) ^ n • A) (hTo : ∀ n, Odd n → T n = (c * (x : ℂ) ^ n) • B) :
     Tendsto (fun N => ‖evenOddPartialSum T N - evenOddLimit A B x c‖) atTop (𝓝 0) := by
   have hκ : 0 ≤ evenOddKappa A B c := by
-    rw [evenOddKappa]; positivity                             -- `κ ≥ 0`（`‖A‖ ≥ 0`・`|c| ≥ 0`・`‖B‖ ≥ 0`）
+    have hA : ‖A‖ ≥ 0 := matrix_frobenius_norm_nonneg A        -- `def_matrix_norm` の `‖A‖ ∈ ℝ_{≥0}`
+    have hB : ‖B‖ ≥ 0 := matrix_frobenius_norm_nonneg B        -- `def_matrix_norm` の `‖B‖ ∈ ℝ_{≥0}`
+    have hc : ‖c‖ ≥ 0 :=
+      (complex_norm_mk_eq_first_component_of_phi_polar c.re c.im).2.2.2.2.2.2  -- `def_abs_arg` の `|c| ∈ ℝ_{≥0}`（`c = (Re c, Im c)`）
+    rw [evenOddKappa]
+    exact add_nonneg hA (mul_nonneg hc hB)                    -- `κ := ‖A‖ + |c|‖B‖ ∈ ℝ_{≥0}`
   refine Metric.tendsto_atTop.2 fun ε hε => ?_
   have hδ : 0 < ε / (evenOddKappa A B c + 1) := by positivity
   obtain ⟨N0, hN0⟩ := evenOddErr_eventually_lt x hδ
