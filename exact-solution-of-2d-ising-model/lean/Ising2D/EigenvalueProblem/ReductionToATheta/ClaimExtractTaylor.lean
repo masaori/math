@@ -29,7 +29,8 @@
 - `cosh_sinh_coefficient_conversion_for_check` の 8 つの場合は `ClaimCoefficientConversion.lean` の `conversion_*_even`・`conversion_*_odd`
   （`n = 2k`・`2k + 1` の形）を `(K1 : ℂ)`・`(K2star : ℂ)` で引く。人手の「`n` が偶数」「奇数」から `n = 2k`・`2k + 1` を取り出す段は
   同じ行の中で行う。
-- `complex_numbers_form_a_field` の積の結合律・可換律は Lean の具体版が無いので、既存の慣行どおり mathlib の `mul_assoc`・`mul_comm`。
+- `complex_numbers_form_a_field` の積の結合律・可換律は、その具体版から取り出した `complex_numbers_form_a_field_mul_assoc`・
+  `complex_numbers_form_a_field_mul_comm`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexNumbersFormAField.lean`）。
 - 準備の 1 行目の約束 `2 = 2_ℂ = (2_ℝ)_ℂ` は `complex_two_eq_ofReal_two`（`inclusion_rr_to_cc` の略記）、2 行目の `real_inclusion_preserves_product` は `real_inclusion_mul`。
 - `matrix_sum_is_commutative` は `matrix_add_comm`（添字が `Fin (2^M)` の行列で当てる）。
 
@@ -50,6 +51,7 @@
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimCoefficientConversion
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpConjugation
 import Ising2D.EigenvalueProblem.ReductionToATheta.SeriesSumUnderReindexToFin
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -88,11 +90,11 @@ theorem adPow_G1_checkZ_of_odd (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) {n : ℕ} (h
         obtain ⟨k, rfl⟩ := hn
         exact conversion_H1Plus_checkZ_odd hM (K1 : ℂ) μ k   -- 人手 1: (h1.z) の奇数の場合
     _ = (Complex.I * ((K1 : ℂ) ^ n * checkPhase M 1 μ)) • checkY M μ := by
-        rw [mul_assoc]                                        -- 人手 2: 積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc]           -- 人手 2: 積の結合律
     _ = (Complex.I * (checkPhase M 1 μ * (K1 : ℂ) ^ n)) • checkY M μ := by
-        rw [mul_comm ((K1 : ℂ) ^ n)]                          -- 人手 3: 積の可換律
+        rw [complex_numbers_form_a_field_mul_comm ((K1 : ℂ) ^ n)] -- 人手 3: 積の可換律
     _ = ((Complex.I * checkPhase M 1 μ) * (K1 : ℂ) ^ n) • checkY M μ := by
-        rw [← mul_assoc]                                      -- 人手 4: 積の結合律
+        rw [← complex_numbers_form_a_field_mul_assoc]         -- 人手 4: 積の結合律
 
 /-- **人手 (h1.y) の `n` 偶数の場合**: `ad^n_{G_1}(check(Y)_μ) = (K_1)_ℂ^n check(Y)_μ`。 -/
 theorem adPow_G1_checkY_of_even (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) {n : ℕ} (hn : Even n) :
@@ -112,11 +114,11 @@ theorem adPow_G1_checkY_of_odd (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) {n : ℕ} (h
         obtain ⟨k, rfl⟩ := hn
         exact conversion_H1Plus_checkY_odd hM (K1 : ℂ) μ k   -- 人手 1: (h1.y) の奇数の場合
     _ = (-Complex.I * ((K1 : ℂ) ^ n * checkPhase M (-1) μ)) • checkZ M μ := by
-        rw [mul_assoc]                                        -- 人手 2: 積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc]           -- 人手 2: 積の結合律
     _ = (-Complex.I * (checkPhase M (-1) μ * (K1 : ℂ) ^ n)) • checkZ M μ := by
-        rw [mul_comm ((K1 : ℂ) ^ n)]                          -- 人手 3: 積の可換律
+        rw [complex_numbers_form_a_field_mul_comm ((K1 : ℂ) ^ n)] -- 人手 3: 積の可換律
     _ = ((-Complex.I * checkPhase M (-1) μ) * (K1 : ℂ) ^ n) • checkZ M μ := by
-        rw [← mul_assoc]                                      -- 人手 4: 積の結合律
+        rw [← complex_numbers_form_a_field_mul_assoc]         -- 人手 4: 積の結合律
 
 /-- **人手 (h2.z) の `n` 偶数の場合**: `ad^n_{G_2}(check(Z)_μ) = ((2K_2^*)_ℂ)^n check(Z)_μ`。
 人手の 2 行と calc の 2 段が 1 対 1 である。 -/

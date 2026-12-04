@@ -40,6 +40,11 @@
   8 行目の `2_ℂ - 1_ℂ = 1_ℂ` は `two_real_inclusion_sub_one` である。人手の `n_ℂ := (n_ℝ)_ℂ` は、Lean では
   `(n : ℂ)`（`Nat.cast`）と `((n : ℝ) : ℂ)` が別の項なので、4 行目・5 行目で `Complex.ofReal_natCast` により読み替える。
   人手のこのブロックで実数の包含の性質の主張（`real_inclusion_preserves_*`）を引くのはこの 5 行目だけである。
+  人手が `complex_numbers_form_a_field` の積の単位元・交換律を引く段（偶数の 2・3・6・9 行目、奇数の 3・7 行目、「とくに」の零の場合の最後の段）は、
+  その具体版から取り出した `complex_numbers_form_a_field_mul_one`・`_one_mul`・`_mul_comm`
+  （`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexNumbersFormAField.lean`）である。
+  偶数の 7 行目（人手「分配律」で `2_ℂ(M)_ℂ − 1_ℂ(M)_ℂ = (2_ℂ − 1_ℂ)(M)_ℂ`）は差についての分配で、体の公理の分配律（和）を
+  一点で当てる形になっていないので mathlib の `sub_mul` のままである。
 * 人手の準備の鎖（`(2n)_ℤ = 2_ℤ·n_ℤ`、`(2_ℤ·a)_ℝ = 2_ℝ·a_ℝ`、`(2(M_col)_ℕ)_ℝ = 2_ℝ(M_col)_ℝ`、`(2μ − 1)_ℤ = 2_ℤμ_ℤ − 1_ℤ`、
   `((2μ − 1)_ℤ)_ℝ = 2_ℝ(μ_ℤ)_ℝ − 1_ℝ`）は、使う証明の中の `have`（`htwoZ`・`htwoR`・`h2MR`・`hoddZ`・`hoddR`）として
   `ι_{ℕ→ℤ}`・`ι_{ℤ→ℝ}` の主張を引いて示す（主張の形の定理にすると、その型の ℕ・ℤ の数字と `Int.cast` が未定義の記号の台帳に行を足すため）。
@@ -71,6 +76,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimI
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -553,18 +559,18 @@ theorem antiperiodic_exp_sum_dvd (hM : M ≠ 0) (l : ℤ) :
           ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) (l * (M : ℤ)) 0 -
             (M : ℂ) * deltaMod M (l * (M : ℤ)) 0 := hsum              -- 人手の直前の鎖「`S = T_{2M} - T_M`」の結果
       _ = ((2 * M : ℕ) : ℂ) * 1 - (M : ℂ) * 1 := by rw [hdelta2, hdelta]       -- 1 行目
-      _ = ((2 * M : ℕ) : ℂ) - (M : ℂ) * 1 := by rw [mul_one]                    -- 2 行目
-      _ = ((2 * M : ℕ) : ℂ) - (M : ℂ) := by rw [mul_one]                        -- 3 行目
+      _ = ((2 * M : ℕ) : ℂ) - (M : ℂ) * 1 := by rw [complex_numbers_form_a_field_mul_one] -- 2 行目
+      _ = ((2 * M : ℕ) : ℂ) - (M : ℂ) := by rw [complex_numbers_form_a_field_mul_one] -- 3 行目
       _ = (((2 : ℝ) * (M : ℝ) : ℝ) : ℂ) - (M : ℂ) := by                         -- 4 行目
             -- `n_ℂ := (n_ℝ)_ℂ` の読み（`Complex.ofReal_natCast`）と準備の鎖 `(2(M_col)_ℕ)_ℝ = 2_ℝ(M_col)_ℝ`
             rw [← Complex.ofReal_natCast (2 * M), h2MR]
       _ = ((2 : ℝ) : ℂ) * (M : ℂ) - (M : ℂ) := by                               -- 5 行目
             -- `real_inclusion_preserves_product`。`((M)_ℝ)_ℂ` を `(M)_ℂ` と読む
             rw [← real_inclusion_mul, Complex.ofReal_natCast]
-      _ = ((2 : ℝ) : ℂ) * (M : ℂ) - 1 * (M : ℂ) := by rw [one_mul]              -- 6 行目
+      _ = ((2 : ℝ) : ℂ) * (M : ℂ) - 1 * (M : ℂ) := by rw [complex_numbers_form_a_field_one_mul] -- 6 行目
       _ = (((2 : ℝ) : ℂ) - 1) * (M : ℂ) := by rw [sub_mul]                      -- 7 行目
       _ = 1 * (M : ℂ) := by rw [two_real_inclusion_sub_one]                     -- 8 行目
-      _ = (M : ℂ) * 1 := by rw [mul_comm]                                       -- 9 行目
+      _ = (M : ℂ) * 1 := by rw [complex_numbers_form_a_field_mul_comm] -- 9 行目
       _ = (M : ℂ) * (-1 : ℂ) ^ l := by rw [hpow]                                -- 10 行目
   · have hodd : Odd l := Int.not_even_iff_odd.mp hl
     have hdelta2 : deltaMod (2 * M) (l * (M : ℤ)) 0 = 0 := by
@@ -585,11 +591,11 @@ theorem antiperiodic_exp_sum_dvd (hM : M ≠ 0) (l : ℤ) :
             (M : ℂ) * deltaMod M (l * (M : ℤ)) 0 := hsum              -- 人手の直前の鎖「`S = T_{2M} - T_M`」の結果
       _ = ((2 * M : ℕ) : ℂ) * 0 - (M : ℂ) * 1 := by rw [hdelta2, hdelta]       -- 1 行目
       _ = 0 - (M : ℂ) * 1 := by rw [complex_times_zero_is_zero]                 -- 2 行目 `complex_times_zero_is_zero`（`z → (2M_col)_ℂ`）
-      _ = 0 - (M : ℂ) := by rw [mul_one]                                        -- 3 行目
+      _ = 0 - (M : ℂ) := by rw [complex_numbers_form_a_field_mul_one] -- 3 行目
       _ = 0 + (-(M : ℂ)) := by rw [sub_eq_add_neg]                              -- 4 行目 `def_complex_difference`
       _ = -(M : ℂ) := by rw [complex_zero_plus_is_original]                     -- 5 行目 `complex_zero_plus_is_original`（`z → -(M_col)_ℂ`）
       _ = (-1) * (M : ℂ) := by rw [neg_one_mul]                                 -- 6 行目 `multiply_by_minus_one`
-      _ = (M : ℂ) * (-1) := by rw [mul_comm]                                    -- 7 行目
+      _ = (M : ℂ) * (-1) := by rw [complex_numbers_form_a_field_mul_comm] -- 7 行目
       _ = (M : ℂ) * (-1 : ℂ) ^ l := by rw [hpow]                                -- 8 行目
 
 /-- **原文と同じ `Complex.exp` で書いた `k = lM` の場合**。 -/
@@ -709,7 +715,7 @@ theorem antiperiodic_exp_sum_zero (_hM : M ≠ 0) :
         = (M : ℂ) * (-1 : ℂ) ^ (0 : ℤ) := by
             simpa using antiperiodic_exp_sum_dvd _hM 0
     _ = (M : ℂ) * 1 := by rw [zpow_zero]
-    _ = (M : ℂ) := by rw [mul_one]
+    _ = (M : ℂ) := by rw [complex_numbers_form_a_field_mul_one]
 
 /-- **原文と同じ `Complex.exp` で書いた「とくに」の零の場合**。 -/
 theorem antiperiodic_complex_exp_sum_zero (hM : M ≠ 0) :

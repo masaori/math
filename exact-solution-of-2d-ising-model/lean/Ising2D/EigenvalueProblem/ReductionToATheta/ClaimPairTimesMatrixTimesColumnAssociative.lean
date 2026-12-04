@@ -24,11 +24,14 @@
 * 人手の行列の組 `(A, B)` は `(A, B) : Matrix ι ι ℂ × Matrix ι ι ℂ` である。
 * 人手の「各成分が一致することを示せばよい」は `ext k l`、成分の鎖の 18 行のうち 13 行目を除く 17 行は `rowMulCol_rowMul_assoc` の
   `calc` の 17 段と 1 対 1 である。定義の展開（1〜7・15〜18 行目）は `rfl`、
-  `complex_numbers_form_a_field` の分配律・積の結合律・加法の結合律と交換律・積の交換律（8〜12 行目）は
-  `mul_add`・`mul_assoc`・`add_add_add_comm`・`add_mul`・`mul_comm`、
+  `complex_numbers_form_a_field` の分配律・積の結合律・加法の結合律と交換律・分配律・積の交換律（8〜12 行目）は
+  その具体版から取り出した `complex_numbers_form_a_field_mul_add`・`_mul_assoc`・`_add_assoc` と `_add_comm`・`_add_mul`・`_mul_comm`
+  （`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexNumbersFormAField.lean`。10 行目の
+  「加法の結合律・交換律」は、結合律 2 回・交換律・結合律 2 回の書き換えを 1 段に並べる）、
   `def_finite_sum_of_complex_numbers`（14 行目）は `Fin.sum_univ_two` である。
 -/
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTgAndTV
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Algebra.BigOperators.Fin
 
 namespace Ising2D
@@ -67,21 +70,29 @@ theorem rowMulCol_rowMul_assoc {ι : Type*} (A B : Matrix ι ι ℂ)
     _ = v 0 * (P 0 0 * A k l + P 1 0 * B k l) + v 1 * (P 0 1 * A k l + P 1 1 * B k l) := rfl
                     -- 7 行目: `def_matrix_scalar_multiple` を 4 箇所
     _ = (v 0 * (P 0 0 * A k l) + v 0 * (P 1 0 * B k l))
-          + (v 1 * (P 0 1 * A k l) + v 1 * (P 1 1 * B k l)) := by rw [mul_add, mul_add]
+          + (v 1 * (P 0 1 * A k l) + v 1 * (P 1 1 * B k l)) := by rw [complex_numbers_form_a_field_mul_add, complex_numbers_form_a_field_mul_add]
                     -- 8 行目: `complex_numbers_form_a_field` の分配律を 2 箇所
     _ = ((v 0 * P 0 0) * A k l + (v 0 * P 1 0) * B k l)
           + ((v 1 * P 0 1) * A k l + (v 1 * P 1 1) * B k l) := by
-        rw [← mul_assoc (v 0), ← mul_assoc (v 0), ← mul_assoc (v 1), ← mul_assoc (v 1)]
+        rw [← complex_numbers_form_a_field_mul_assoc (v 0), ← complex_numbers_form_a_field_mul_assoc (v 0),
+          ← complex_numbers_form_a_field_mul_assoc (v 1), ← complex_numbers_form_a_field_mul_assoc (v 1)]
                     -- 9 行目: `complex_numbers_form_a_field` の積の結合律を 4 箇所
     _ = ((v 0 * P 0 0) * A k l + (v 1 * P 0 1) * A k l)
-          + ((v 0 * P 1 0) * B k l + (v 1 * P 1 1) * B k l) := add_add_add_comm _ _ _ _
+          + ((v 0 * P 1 0) * B k l + (v 1 * P 1 1) * B k l) := by
+        rw [complex_numbers_form_a_field_add_assoc ((v 0 * P 0 0) * A k l) ((v 0 * P 1 0) * B k l),
+          ← complex_numbers_form_a_field_add_assoc ((v 0 * P 1 0) * B k l) ((v 1 * P 0 1) * A k l),
+          complex_numbers_form_a_field_add_comm ((v 0 * P 1 0) * B k l) ((v 1 * P 0 1) * A k l),
+          complex_numbers_form_a_field_add_assoc ((v 1 * P 0 1) * A k l) ((v 0 * P 1 0) * B k l),
+          ← complex_numbers_form_a_field_add_assoc ((v 0 * P 0 0) * A k l) ((v 1 * P 0 1) * A k l)]
                     -- 10 行目: `complex_numbers_form_a_field` の加法の結合律・交換律
     _ = (v 0 * P 0 0 + v 1 * P 0 1) * A k l + (v 0 * P 1 0 + v 1 * P 1 1) * B k l := by
-        rw [← add_mul, ← add_mul]
+        rw [← complex_numbers_form_a_field_add_mul, ← complex_numbers_form_a_field_add_mul]
                     -- 11 行目: `complex_numbers_form_a_field` の分配律を 2 箇所
     _ = (P 0 0 * v 0 + P 0 1 * v 1) * A k l + (P 1 0 * v 0 + P 1 1 * v 1) * B k l := by
-        rw [mul_comm (v 0) (P 0 0), mul_comm (v 1) (P 0 1), mul_comm (v 0) (P 1 0),
-          mul_comm (v 1) (P 1 1)]
+        rw [complex_numbers_form_a_field_mul_comm (v 0) (P 0 0),
+          complex_numbers_form_a_field_mul_comm (v 1) (P 0 1),
+          complex_numbers_form_a_field_mul_comm (v 0) (P 1 0),
+          complex_numbers_form_a_field_mul_comm (v 1) (P 1 1)]
                     -- 12 行目: `complex_numbers_form_a_field` の積の交換律を 4 箇所
                     -- 13 行目（`p, q, r, s, a, b` の置き方）は Lean では同じ式
     _ = (∑ j, P 0 j * v j) * A k l + (∑ j, P 1 j * v j) * B k l := by

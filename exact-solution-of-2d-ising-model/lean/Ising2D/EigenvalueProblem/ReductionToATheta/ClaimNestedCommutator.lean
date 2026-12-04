@@ -16,6 +16,9 @@
 `commutator_of_H_and_check_Z_Y` の (A)〜(D)（`lie_H1Plus_checkZ`・`lie_H1Plus_checkY`・`lie_H2_checkZ`・`lie_H2_checkY`）、
 交換子の双線型性 `[αX, βW] = αβ[X, W]`（`comm_smul_smul`。人手の 4 行の鎖どおりで、スカラー倍が積と可換な行は `scalar_identity_commutes`）、
 `e^{-iθ~}e^{iθ~} = 1`（人手の準備（位相の積）の 4 行と 1 対 1 の `checkPhase_mul_neg_chain`）だけである。
+帰納段階の係数の並べ替えで人手が引く `complex_numbers_form_a_field` の積の結合律・可換律は、その具体版から取り出した
+`complex_numbers_form_a_field_mul_assoc`・`complex_numbers_form_a_field_mul_comm`
+（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexNumbersFormAField.lean`）を 1 段に 1 つずつ当てる。
 
 右辺は `n` の偶奇で場合分けされているので、Lean では `n = 2k` と `n = 2k+1` を別の定理にし、
 人手の符号の指数を `k` で書く（`(-1)^{n/2} = (-1)^k`、`(-1)^{(n-1)/2} = (-1)^k`、`(-1)^{(n+1)/2} = (-1)^{k+1}`）。
@@ -41,6 +44,7 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionHalfIntegerModes
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -118,19 +122,19 @@ theorem nesting_H1Plus_checkZ_step_even_to_odd (hM : M ≠ 0) (K1 : ℂ) (μ : �
     -- 以下 5 段: `complex_numbers_form_a_field` の積の結合律・可換律を 1 段に 1 つずつ（人手の 5 行）
     -- 積の結合律を右辺から左辺へ
     _ = (((K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))) * 2) * checkPhase M 1 μ) • checkY M μ := by
-        rw [← mul_assoc (K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))) 2 (checkPhase M 1 μ)]
+        rw [← complex_numbers_form_a_field_mul_assoc (K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))) 2 (checkPhase M 1 μ)]
     -- 積の可換律
     _ = ((2 * (K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k)))) * checkPhase M 1 μ) • checkY M μ := by
-        rw [mul_comm (K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))) 2]
+        rw [complex_numbers_form_a_field_mul_comm (K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))) 2]
     -- 積の結合律を右辺から左辺へ
     _ = (((2 * K1) * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))) * checkPhase M 1 μ) • checkY M μ := by
-        rw [← mul_assoc 2 K1 ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))]
+        rw [← complex_numbers_form_a_field_mul_assoc 2 K1 ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))]
     -- 積の可換律
     _ = ((((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k)) * (2 * K1)) * checkPhase M 1 μ) • checkY M μ := by
-        rw [mul_comm (2 * K1) ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))]
+        rw [complex_numbers_form_a_field_mul_comm (2 * K1) ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))]
     -- 積の結合律
     _ = (((-1 : ℂ) ^ k * ((2 * K1) ^ (2 * k) * (2 * K1))) * checkPhase M 1 μ) • checkY M μ := by
-        rw [mul_assoc ((-1 : ℂ) ^ k) ((2 * K1) ^ (2 * k)) (2 * K1)]
+        rw [complex_numbers_form_a_field_mul_assoc ((-1 : ℂ) ^ k) ((2 * K1) ^ (2 * k)) (2 * K1)]
     -- 冪の約束 `x^{m+1} := x^m x`（`scalar_exp_is_limit_of_partial_sums`）。
     -- 続く人手の行 `n/2 = ((n+1)-1)/2` は、`n = 2k` と書くと両辺とも `k` なので Lean に段は無い
     _ = ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1) * checkPhase M 1 μ) • checkY M μ := by
@@ -164,37 +168,37 @@ theorem nesting_H1Plus_checkZ_step_odd_to_even (hM : M ≠ 0) (K1 : ℂ) (μ : �
         rw [neg_one_mul (2 : ℂ)]
     -- 積の結合律を右辺から左辺へ
     _ = (((K1 * (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) * checkPhase M 1 μ)) * ((-1 : ℂ) * 2)) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [← mul_assoc (K1 * (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) * checkPhase M 1 μ)) ((-1 : ℂ) * 2) (checkPhase M (-1) μ)]
+        rw [← complex_numbers_form_a_field_mul_assoc (K1 * (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) * checkPhase M 1 μ)) ((-1 : ℂ) * 2) (checkPhase M (-1) μ)]
     -- 積の可換律
     _ = ((((-1 : ℂ) * 2) * (K1 * (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) * checkPhase M 1 μ))) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [mul_comm (K1 * (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) * checkPhase M 1 μ)) ((-1 : ℂ) * 2)]
+        rw [complex_numbers_form_a_field_mul_comm (K1 * (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) * checkPhase M 1 μ)) ((-1 : ℂ) * 2)]
     -- 積の結合律
     _ = (((-1 : ℂ) * (2 * (K1 * (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) * checkPhase M 1 μ)))) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [mul_assoc (-1 : ℂ) 2 (K1 * (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) * checkPhase M 1 μ))]
+        rw [complex_numbers_form_a_field_mul_assoc (-1 : ℂ) 2 (K1 * (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) * checkPhase M 1 μ))]
     -- 積の結合律を右辺から左辺へ
     _ = (((-1 : ℂ) * ((2 * K1) * (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) * checkPhase M 1 μ))) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [← mul_assoc 2 K1 (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) * checkPhase M 1 μ)]
+        rw [← complex_numbers_form_a_field_mul_assoc 2 K1 (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) * checkPhase M 1 μ)]
     -- 積の結合律を右辺から左辺へ
     _ = (((-1 : ℂ) * (((2 * K1) * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1))) * checkPhase M 1 μ)) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [← mul_assoc (2 * K1) ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) (checkPhase M 1 μ)]
+        rw [← complex_numbers_form_a_field_mul_assoc (2 * K1) ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) (checkPhase M 1 μ)]
     -- 積の結合律を右辺から左辺へ
     _ = ((((-1 : ℂ) * ((2 * K1) * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)))) * checkPhase M 1 μ) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [← mul_assoc (-1 : ℂ) ((2 * K1) * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1))) (checkPhase M 1 μ)]
+        rw [← complex_numbers_form_a_field_mul_assoc (-1 : ℂ) ((2 * K1) * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1))) (checkPhase M 1 μ)]
     -- 積の結合律
     _ = (((-1 : ℂ) * ((2 * K1) * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)))) * (checkPhase M 1 μ * checkPhase M (-1) μ)) • checkZ M μ := by
-        rw [mul_assoc ((-1 : ℂ) * ((2 * K1) * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)))) (checkPhase M 1 μ) (checkPhase M (-1) μ)]
+        rw [complex_numbers_form_a_field_mul_assoc ((-1 : ℂ) * ((2 * K1) * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)))) (checkPhase M 1 μ) (checkPhase M (-1) μ)]
     -- 積の可換律
     _ = (((-1 : ℂ) * (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1)) * (2 * K1))) * (checkPhase M 1 μ * checkPhase M (-1) μ)) • checkZ M μ := by
-        rw [mul_comm (2 * K1) ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1))]
+        rw [complex_numbers_form_a_field_mul_comm (2 * K1) ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1))]
     -- 積の結合律
     _ = (((-1 : ℂ) * ((-1 : ℂ) ^ k * ((2 * K1) ^ (2 * k + 1) * (2 * K1)))) * (checkPhase M 1 μ * checkPhase M (-1) μ)) • checkZ M μ := by
-        rw [mul_assoc ((-1 : ℂ) ^ k) ((2 * K1) ^ (2 * k + 1)) (2 * K1)]
+        rw [complex_numbers_form_a_field_mul_assoc ((-1 : ℂ) ^ k) ((2 * K1) ^ (2 * k + 1)) (2 * K1)]
     -- 積の結合律を右辺から左辺へ
     _ = ((((-1 : ℂ) * (-1 : ℂ) ^ k) * ((2 * K1) ^ (2 * k + 1) * (2 * K1))) * (checkPhase M 1 μ * checkPhase M (-1) μ)) • checkZ M μ := by
-        rw [← mul_assoc (-1 : ℂ) ((-1 : ℂ) ^ k) ((2 * K1) ^ (2 * k + 1) * (2 * K1))]
+        rw [← complex_numbers_form_a_field_mul_assoc (-1 : ℂ) ((-1 : ℂ) ^ k) ((2 * K1) ^ (2 * k + 1) * (2 * K1))]
     -- 積の可換律
     _ = ((((-1 : ℂ) ^ k * (-1 : ℂ)) * ((2 * K1) ^ (2 * k + 1) * (2 * K1))) * (checkPhase M 1 μ * checkPhase M (-1) μ)) • checkZ M μ := by
-        rw [mul_comm (-1 : ℂ) ((-1 : ℂ) ^ k)]
+        rw [complex_numbers_form_a_field_mul_comm (-1 : ℂ) ((-1 : ℂ) ^ k)]
     -- 冪の約束 `x^{m+1} := x^m x` を `-1` と `2(K_1)_ℂ` の二か所へ（`scalar_exp_is_limit_of_partial_sums`）。`(2K_1)^{n+1}` の指数 `n+1` は `n = 2k+1` で `2(k+1)`
     _ = (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * (k + 1))) * (checkPhase M 1 μ * checkPhase M (-1) μ)) • checkZ M μ := by
         rw [← pow_succ, ← pow_succ, show 2 * k + 1 + 1 = 2 * (k + 1) by ring]
@@ -257,28 +261,28 @@ theorem nesting_H1Plus_checkY_step_even_to_odd (hM : M ≠ 0) (K1 : ℂ) (μ : �
         rw [neg_one_mul (2 : ℂ)]
     -- 積の結合律を右辺から左辺へ
     _ = (((K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))) * ((-1 : ℂ) * 2)) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [← mul_assoc (K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))) ((-1 : ℂ) * 2) (checkPhase M (-1) μ)]
+        rw [← complex_numbers_form_a_field_mul_assoc (K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))) ((-1 : ℂ) * 2) (checkPhase M (-1) μ)]
     -- 積の可換律
     _ = ((((-1 : ℂ) * 2) * (K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k)))) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [mul_comm (K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))) ((-1 : ℂ) * 2)]
+        rw [complex_numbers_form_a_field_mul_comm (K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))) ((-1 : ℂ) * 2)]
     -- 積の結合律
     _ = (((-1 : ℂ) * (2 * (K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))))) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [mul_assoc (-1 : ℂ) 2 (K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k)))]
+        rw [complex_numbers_form_a_field_mul_assoc (-1 : ℂ) 2 (K1 * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k)))]
     -- 積の結合律を右辺から左辺へ
     _ = (((-1 : ℂ) * ((2 * K1) * ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k)))) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [← mul_assoc 2 K1 ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))]
+        rw [← complex_numbers_form_a_field_mul_assoc 2 K1 ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))]
     -- 積の可換律
     _ = (((-1 : ℂ) * (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k)) * (2 * K1))) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [mul_comm (2 * K1) ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))]
+        rw [complex_numbers_form_a_field_mul_comm (2 * K1) ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k))]
     -- 積の結合律
     _ = (((-1 : ℂ) * ((-1 : ℂ) ^ k * ((2 * K1) ^ (2 * k) * (2 * K1)))) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [mul_assoc ((-1 : ℂ) ^ k) ((2 * K1) ^ (2 * k)) (2 * K1)]
+        rw [complex_numbers_form_a_field_mul_assoc ((-1 : ℂ) ^ k) ((2 * K1) ^ (2 * k)) (2 * K1)]
     -- 積の結合律を右辺から左辺へ
     _ = ((((-1 : ℂ) * (-1 : ℂ) ^ k) * ((2 * K1) ^ (2 * k) * (2 * K1))) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [← mul_assoc (-1 : ℂ) ((-1 : ℂ) ^ k) ((2 * K1) ^ (2 * k) * (2 * K1))]
+        rw [← complex_numbers_form_a_field_mul_assoc (-1 : ℂ) ((-1 : ℂ) ^ k) ((2 * K1) ^ (2 * k) * (2 * K1))]
     -- 積の可換律
     _ = ((((-1 : ℂ) ^ k * (-1 : ℂ)) * ((2 * K1) ^ (2 * k) * (2 * K1))) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [mul_comm (-1 : ℂ) ((-1 : ℂ) ^ k)]
+        rw [complex_numbers_form_a_field_mul_comm (-1 : ℂ) ((-1 : ℂ) ^ k)]
     -- 冪の約束 `x^{m+1} := x^m x` を `-1` と `2(K_1)_ℂ` の二か所へ（`scalar_exp_is_limit_of_partial_sums`）。
     -- 続く人手の行 `n/2+1 = ((n+1)+1)/2` は、`n = 2k` と書くと両辺とも `k+1` なので Lean に段は無い
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1) * checkPhase M (-1) μ) • checkZ M μ := by
@@ -309,28 +313,28 @@ theorem nesting_H1Plus_checkY_step_odd_to_even (hM : M ≠ 0) (K1 : ℂ) (μ : �
     -- 以下 8 段は人手の 8 行と 1 段ずつ対応する（積の結合律・可換律は `complex_numbers_form_a_field`）
     -- 積の結合律を右辺から左辺へ
     _ = (((K1 * (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1)) * checkPhase M (-1) μ)) * 2) * checkPhase M 1 μ) • checkY M μ := by
-        rw [← mul_assoc (K1 * (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1)) * checkPhase M (-1) μ)) 2 (checkPhase M 1 μ)]
+        rw [← complex_numbers_form_a_field_mul_assoc (K1 * (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1)) * checkPhase M (-1) μ)) 2 (checkPhase M 1 μ)]
     -- 積の可換律
     _ = ((2 * (K1 * (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1)) * checkPhase M (-1) μ))) * checkPhase M 1 μ) • checkY M μ := by
-        rw [mul_comm (K1 * (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1)) * checkPhase M (-1) μ)) 2]
+        rw [complex_numbers_form_a_field_mul_comm (K1 * (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1)) * checkPhase M (-1) μ)) 2]
     -- 積の結合律を右辺から左辺へ
     _ = (((2 * K1) * (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1)) * checkPhase M (-1) μ)) * checkPhase M 1 μ) • checkY M μ := by
-        rw [← mul_assoc 2 K1 (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1)) * checkPhase M (-1) μ)]
+        rw [← complex_numbers_form_a_field_mul_assoc 2 K1 (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1)) * checkPhase M (-1) μ)]
     -- 積の結合律を右辺から左辺へ
     _ = ((((2 * K1) * ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1))) * checkPhase M (-1) μ) * checkPhase M 1 μ) • checkY M μ := by
-        rw [← mul_assoc (2 * K1) ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1)) (checkPhase M (-1) μ)]
+        rw [← complex_numbers_form_a_field_mul_assoc (2 * K1) ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1)) (checkPhase M (-1) μ)]
     -- 積の結合律
     _ = (((2 * K1) * ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1))) * (checkPhase M (-1) μ * checkPhase M 1 μ)) • checkY M μ := by
-        rw [mul_assoc ((2 * K1) * ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1))) (checkPhase M (-1) μ) (checkPhase M 1 μ)]
+        rw [complex_numbers_form_a_field_mul_assoc ((2 * K1) * ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1))) (checkPhase M (-1) μ) (checkPhase M 1 μ)]
     -- 積の可換律
     _ = ((((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1)) * (2 * K1)) * (checkPhase M (-1) μ * checkPhase M 1 μ)) • checkY M μ := by
-        rw [mul_comm (2 * K1) ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1))]
+        rw [complex_numbers_form_a_field_mul_comm (2 * K1) ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1))]
     -- 積の結合律
     _ = (((-1 : ℂ) ^ (k + 1) * ((2 * K1) ^ (2 * k + 1) * (2 * K1))) * (checkPhase M (-1) μ * checkPhase M 1 μ)) • checkY M μ := by
-        rw [mul_assoc ((-1 : ℂ) ^ (k + 1)) ((2 * K1) ^ (2 * k + 1)) (2 * K1)]
+        rw [complex_numbers_form_a_field_mul_assoc ((-1 : ℂ) ^ (k + 1)) ((2 * K1) ^ (2 * k + 1)) (2 * K1)]
     -- 積の可換律
     _ = (((-1 : ℂ) ^ (k + 1) * ((2 * K1) ^ (2 * k + 1) * (2 * K1))) * (checkPhase M 1 μ * checkPhase M (-1) μ)) • checkY M μ := by
-        rw [mul_comm (checkPhase M (-1) μ) (checkPhase M 1 μ)]
+        rw [complex_numbers_form_a_field_mul_comm (checkPhase M (-1) μ) (checkPhase M 1 μ)]
     -- 冪の約束 `x^{m+1} := x^m x`（`scalar_exp_is_limit_of_partial_sums`）。`(2K_1)^{n+1}` の指数 `n+1` は `n = 2k+1` で `2(k+1)`
     _ = (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * (k + 1))) * (checkPhase M 1 μ * checkPhase M (-1) μ)) • checkY M μ := by
         rw [← pow_succ, show 2 * k + 1 + 1 = 2 * (k + 1) by ring]
@@ -392,25 +396,25 @@ theorem nesting_H2_checkZ_step_even_to_odd (K2star : ℂ) (μ : ℤ) (k : ℕ)
         rw [neg_one_mul (2 : ℂ)]
     -- 積の可換律
     _ = (((-1 : ℂ) * 2) * (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k)))) • checkY M μ := by
-        rw [mul_comm (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))) ((-1 : ℂ) * 2)]
+        rw [complex_numbers_form_a_field_mul_comm (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))) ((-1 : ℂ) * 2)]
     -- 積の結合律
     _ = ((-1 : ℂ) * (2 * (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))))) • checkY M μ := by
-        rw [mul_assoc (-1 : ℂ) 2 (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k)))]
+        rw [complex_numbers_form_a_field_mul_assoc (-1 : ℂ) 2 (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k)))]
     -- 積の結合律を右辺から左辺へ
     _ = ((-1 : ℂ) * ((2 * K2star) * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k)))) • checkY M μ := by
-        rw [← mul_assoc 2 K2star ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))]
+        rw [← complex_numbers_form_a_field_mul_assoc 2 K2star ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))]
     -- 積の可換律
     _ = ((-1 : ℂ) * (((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k)) * (2 * K2star))) • checkY M μ := by
-        rw [mul_comm (2 * K2star) ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))]
+        rw [complex_numbers_form_a_field_mul_comm (2 * K2star) ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))]
     -- 積の結合律
     _ = ((-1 : ℂ) * ((-1 : ℂ) ^ k * ((2 * K2star) ^ (2 * k) * (2 * K2star)))) • checkY M μ := by
-        rw [mul_assoc ((-1 : ℂ) ^ k) ((2 * K2star) ^ (2 * k)) (2 * K2star)]
+        rw [complex_numbers_form_a_field_mul_assoc ((-1 : ℂ) ^ k) ((2 * K2star) ^ (2 * k)) (2 * K2star)]
     -- 積の結合律を右辺から左辺へ
     _ = (((-1 : ℂ) * (-1 : ℂ) ^ k) * ((2 * K2star) ^ (2 * k) * (2 * K2star))) • checkY M μ := by
-        rw [← mul_assoc (-1 : ℂ) ((-1 : ℂ) ^ k) ((2 * K2star) ^ (2 * k) * (2 * K2star))]
+        rw [← complex_numbers_form_a_field_mul_assoc (-1 : ℂ) ((-1 : ℂ) ^ k) ((2 * K2star) ^ (2 * k) * (2 * K2star))]
     -- 積の可換律
     _ = (((-1 : ℂ) ^ k * (-1 : ℂ)) * ((2 * K2star) ^ (2 * k) * (2 * K2star))) • checkY M μ := by
-        rw [mul_comm (-1 : ℂ) ((-1 : ℂ) ^ k)]
+        rw [complex_numbers_form_a_field_mul_comm (-1 : ℂ) ((-1 : ℂ) ^ k)]
     -- 冪の約束 `x^{m+1} := x^m x` を `-1` と `2(K_2^*)_ℂ` の二か所へ（`scalar_exp_is_limit_of_partial_sums`）。
     -- 続く人手の行 `n/2+1 = ((n+1)+1)/2` は、`n = 2k` と書くと両辺とも `k+1` なので Lean に段は無い
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1)) • checkY M μ := by
@@ -439,16 +443,16 @@ theorem nesting_H2_checkZ_step_odd_to_even (K2star : ℂ) (μ : ℤ) (k : ℕ)
     -- 以下 4 段は人手の 4 行と 1 段ずつ対応する（積の結合律・可換律は `complex_numbers_form_a_field`）
     -- 積の可換律
     _ = (2 * (K2star * ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1)))) • checkZ M μ := by
-        rw [mul_comm (K2star * ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1))) 2]
+        rw [complex_numbers_form_a_field_mul_comm (K2star * ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1))) 2]
     -- 積の結合律を右辺から左辺へ
     _ = ((2 * K2star) * ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1))) • checkZ M μ := by
-        rw [← mul_assoc 2 K2star ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1))]
+        rw [← complex_numbers_form_a_field_mul_assoc 2 K2star ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1))]
     -- 積の可換律
     _ = (((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1)) * (2 * K2star)) • checkZ M μ := by
-        rw [mul_comm (2 * K2star) ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1))]
+        rw [complex_numbers_form_a_field_mul_comm (2 * K2star) ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1))]
     -- 積の結合律
     _ = ((-1 : ℂ) ^ (k + 1) * ((2 * K2star) ^ (2 * k + 1) * (2 * K2star))) • checkZ M μ := by
-        rw [mul_assoc ((-1 : ℂ) ^ (k + 1)) ((2 * K2star) ^ (2 * k + 1)) (2 * K2star)]
+        rw [complex_numbers_form_a_field_mul_assoc ((-1 : ℂ) ^ (k + 1)) ((2 * K2star) ^ (2 * k + 1)) (2 * K2star)]
     -- 冪の約束 `x^{m+1} := x^m x`（`scalar_exp_is_limit_of_partial_sums`）。`(2K_2^*)^{n+1}` の指数 `n+1` は `n = 2k+1` で `2(k+1)`
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * (k + 1))) • checkZ M μ := by
         rw [← pow_succ, show 2 * k + 1 + 1 = 2 * (k + 1) by ring]
@@ -501,16 +505,16 @@ theorem nesting_H2_checkY_step_even_to_odd (K2star : ℂ) (μ : ℤ) (k : ℕ)
     -- 以下 4 段は人手の 4 行と 1 段ずつ対応する（積の結合律・可換律は `complex_numbers_form_a_field`）
     -- 積の可換律
     _ = (2 * (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k)))) • checkZ M μ := by
-        rw [mul_comm (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))) 2]
+        rw [complex_numbers_form_a_field_mul_comm (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))) 2]
     -- 積の結合律を右辺から左辺へ
     _ = ((2 * K2star) * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))) • checkZ M μ := by
-        rw [← mul_assoc 2 K2star ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))]
+        rw [← complex_numbers_form_a_field_mul_assoc 2 K2star ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))]
     -- 積の可換律
     _ = (((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k)) * (2 * K2star)) • checkZ M μ := by
-        rw [mul_comm (2 * K2star) ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))]
+        rw [complex_numbers_form_a_field_mul_comm (2 * K2star) ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))]
     -- 積の結合律
     _ = ((-1 : ℂ) ^ k * ((2 * K2star) ^ (2 * k) * (2 * K2star))) • checkZ M μ := by
-        rw [mul_assoc ((-1 : ℂ) ^ k) ((2 * K2star) ^ (2 * k)) (2 * K2star)]
+        rw [complex_numbers_form_a_field_mul_assoc ((-1 : ℂ) ^ k) ((2 * K2star) ^ (2 * k)) (2 * K2star)]
     -- 冪の約束 `x^{m+1} := x^m x`（`scalar_exp_is_limit_of_partial_sums`）。
     -- 続く人手の行 `n/2 = ((n+1)-1)/2` は、`n = 2k` と書くと両辺とも `k` なので Lean に段は無い
     _ = ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1)) • checkZ M μ := by
@@ -542,25 +546,25 @@ theorem nesting_H2_checkY_step_odd_to_even (K2star : ℂ) (μ : ℤ) (k : ℕ)
         rw [neg_one_mul (2 : ℂ)]
     -- 積の可換律
     _ = (((-1 : ℂ) * 2) * (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1)))) • checkY M μ := by
-        rw [mul_comm (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1))) ((-1 : ℂ) * 2)]
+        rw [complex_numbers_form_a_field_mul_comm (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1))) ((-1 : ℂ) * 2)]
     -- 積の結合律
     _ = ((-1 : ℂ) * (2 * (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1))))) • checkY M μ := by
-        rw [mul_assoc (-1 : ℂ) 2 (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1)))]
+        rw [complex_numbers_form_a_field_mul_assoc (-1 : ℂ) 2 (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1)))]
     -- 積の結合律を右辺から左辺へ
     _ = ((-1 : ℂ) * ((2 * K2star) * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1)))) • checkY M μ := by
-        rw [← mul_assoc 2 K2star ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1))]
+        rw [← complex_numbers_form_a_field_mul_assoc 2 K2star ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1))]
     -- 積の可換律
     _ = ((-1 : ℂ) * (((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1)) * (2 * K2star))) • checkY M μ := by
-        rw [mul_comm (2 * K2star) ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1))]
+        rw [complex_numbers_form_a_field_mul_comm (2 * K2star) ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1))]
     -- 積の結合律
     _ = ((-1 : ℂ) * ((-1 : ℂ) ^ k * ((2 * K2star) ^ (2 * k + 1) * (2 * K2star)))) • checkY M μ := by
-        rw [mul_assoc ((-1 : ℂ) ^ k) ((2 * K2star) ^ (2 * k + 1)) (2 * K2star)]
+        rw [complex_numbers_form_a_field_mul_assoc ((-1 : ℂ) ^ k) ((2 * K2star) ^ (2 * k + 1)) (2 * K2star)]
     -- 積の結合律を右辺から左辺へ
     _ = (((-1 : ℂ) * (-1 : ℂ) ^ k) * ((2 * K2star) ^ (2 * k + 1) * (2 * K2star))) • checkY M μ := by
-        rw [← mul_assoc (-1 : ℂ) ((-1 : ℂ) ^ k) ((2 * K2star) ^ (2 * k + 1) * (2 * K2star))]
+        rw [← complex_numbers_form_a_field_mul_assoc (-1 : ℂ) ((-1 : ℂ) ^ k) ((2 * K2star) ^ (2 * k + 1) * (2 * K2star))]
     -- 積の可換律
     _ = (((-1 : ℂ) ^ k * (-1 : ℂ)) * ((2 * K2star) ^ (2 * k + 1) * (2 * K2star))) • checkY M μ := by
-        rw [mul_comm (-1 : ℂ) ((-1 : ℂ) ^ k)]
+        rw [complex_numbers_form_a_field_mul_comm (-1 : ℂ) ((-1 : ℂ) ^ k)]
     -- 冪の約束 `x^{m+1} := x^m x` を `-1` と `2(K_2^*)_ℂ` の二か所へ（`scalar_exp_is_limit_of_partial_sums`）。
     -- 続く人手の行 `(n-1)/2+1 = (n+1)/2` は、`n = 2k+1` と書くと両辺とも `k+1` なので Lean に段は無い。`(2K_2^*)^{n+1}` の指数 `n+1` は `2(k+1)`
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * (k + 1))) • checkY M μ := by

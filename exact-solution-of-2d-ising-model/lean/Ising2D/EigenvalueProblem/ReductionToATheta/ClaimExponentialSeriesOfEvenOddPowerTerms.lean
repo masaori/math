@@ -39,9 +39,11 @@
   （`MathematicalTools/KroneckerProductAndMultiFactorBasis/ClaimRealInclusionPreservesDifference.lean`）。
 - `complex_times_zero_is_zero` は具体版 `complex_times_zero_is_zero`
   （`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexTimesZeroIsZero.lean`）。
-- `def_complex_difference`・`multiply_by_minus_one` と `complex_numbers_form_a_field` の
-  積の結合律・可換律は Lean の具体版が無いので、既存の慣行どおり mathlib の `sub_eq_add_neg`・`neg_one_mul`・
-  `mul_assoc`・`mul_comm` である。
+- `def_complex_difference`・`multiply_by_minus_one` は Lean の具体版が無いので、既存の慣行どおり mathlib の
+  `sub_eq_add_neg`・`neg_one_mul` である。
+- `complex_numbers_form_a_field` の積の結合律・可換律は、その具体版から取り出した
+  `complex_numbers_form_a_field_mul_assoc`・`complex_numbers_form_a_field_mul_comm`
+  （`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexNumbersFormAField.lean`）。
 - `scalar_multiple_is_associative` は具体版 `scalar_multiple_is_associative`
   （`MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimScalarMultipleIsAssociative.lean`）。
 - `matrix_plus_zero_matrix`・`zero_matrix_plus_matrix` は `matrix_add_zero_matrix`・`zero_matrix_add_matrix`、
@@ -78,6 +80,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Data.Matrix.Basic
@@ -188,11 +191,11 @@ theorem evenOddTerm_of_odd (A B : Matrix (Fin d) (Fin d) ℂ) (x : ℝ) (c : ℂ
     _ = (((1 / (n ! : ℝ) : ℝ) : ℂ) * (c * (x : ℂ) ^ n)) • B :=
         scalar_multiple_is_associative _ _ _                  -- 人手 2: `scalar_multiple_is_associative`
     _ = ((((1 / (n ! : ℝ) : ℝ) : ℂ) * c) * (x : ℂ) ^ n) • B := by
-        rw [mul_assoc]                                        -- 人手 3: `complex_numbers_form_a_field` の積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc]           -- 人手 3: `complex_numbers_form_a_field` の積の結合律
     _ = ((c * ((1 / (n ! : ℝ) : ℝ) : ℂ)) * (x : ℂ) ^ n) • B := by
-        rw [mul_comm c]                                       -- 人手 4: `complex_numbers_form_a_field` の積の可換律
+        rw [complex_numbers_form_a_field_mul_comm c]          -- 人手 4: `complex_numbers_form_a_field` の積の可換律
     _ = (c * (((1 / (n ! : ℝ) : ℝ) : ℂ) * (x : ℂ) ^ n)) • B := by
-        rw [mul_assoc]                                        -- 人手 5: `complex_numbers_form_a_field` の積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc]           -- 人手 5: `complex_numbers_form_a_field` の積の結合律
     _ = (c * (((1 / (n ! : ℝ) : ℝ) : ℂ) * ((x ^ n : ℝ) : ℂ))) • B := by
         rw [← real_inclusion_of_power]                        -- 人手 6: `real_inclusion_preserves_power`（`r → x`、`m → n`）を右辺から左辺へ
     _ = (c * ((1 / (n ! : ℝ) * x ^ n : ℝ) : ℂ)) • B := by
