@@ -30,7 +30,10 @@ description: タスクファイルの共通フォーマット・ディレクト�
 （一覧と構成は [CLAUDE.md](../../../CLAUDE.md)）。タスクを書くときの前提は次のとおり。
 
 - **証明の正本形式は構造化テキスト（`<project>/structured-latex/`）**。
-  入力言語の定義はリポジトリ直下の `structured-latex/`（システム）が持つ。
+  入力言語の定義はリポジトリ直下の `structured-latex/`（システム）が持つ。システムは `masaori/structured-latex` の
+  submodule で、全ての研究が同じ固定したコミットを読む。取り出し方と、システムを変えるときの手順は
+  [CLAUDE.md](../../../CLAUDE.md) の「システムは submodule で、コミットを固定して読む」「システムを変えるとき」。
+  **タスクの成果物として `structured-latex/` の中を直さない**（submodule の中の変更はこのリポジトリのコミットに入らない）。
 - **Typst による記述は廃止された。** 新規に Typst で書かない。移行済みの原本は
   `<project>/_old/typst/` の温存アーカイブであり、タスクの成果物の置き場所ではない。
 - **相互参照・数値検証・Lean との対応はすべて `labels`（安定識別子）で行う。**

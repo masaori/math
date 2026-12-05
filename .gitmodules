@@ -1,3 +1,6 @@
 [submodule "exact-solution-of-2d-ising-model"]
 	path = exact-solution-of-2d-ising-model
 	url = ../exact-solution-of-2d-ising-model-lean.git
+[submodule "structured-latex"]
+	path = structured-latex
+	url = ../structured-latex.git

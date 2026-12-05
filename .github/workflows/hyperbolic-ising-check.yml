@@ -4,12 +4,17 @@ on:
   push:
     paths:
       - 'countable-ising-on-hyperbolic-surfaces/**'
-      - 'structured-latex/**'
+      # structured-latex は submodule なので、固定先を進めた変更はこのパス（gitlink）の変更として現れる。
+      - 'structured-latex'
+      - '.gitmodules'
+      - '.github/actions/structured-latex-system/**'
       - '.github/workflows/hyperbolic-ising-check.yml'
   pull_request:
     paths:
       - 'countable-ising-on-hyperbolic-surfaces/**'
-      - 'structured-latex/**'
+      - 'structured-latex'
+      - '.gitmodules'
+      - '.github/actions/structured-latex-system/**'
       - '.github/workflows/hyperbolic-ising-check.yml'
 
 jobs:
@@ -17,6 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # 入力言語の正本（structured-latex/ システム）は masaori/structured-latex の submodule で、固定したコミットを読む。
+      - uses: ./.github/actions/structured-latex-system
+        with:
+          ssh-key: ${{ secrets.STRUCTURED_LATEX_DEPLOY_KEY }}
       - uses: pnpm/action-setup@v4
         with:
           version: 10

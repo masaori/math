@@ -118,6 +118,43 @@
 > 紛らわしいので注意: リポジトリ直下の `structured-latex/` は**システム**、
 > 各プロジェクト配下の `<project>/structured-latex/` は**その論文の中身**（`content/` 等）である。
 
+#### システムは submodule で、コミットを固定して読む
+
+- **リポジトリ直下の `structured-latex/` は `masaori/structured-latex` の submodule である。**
+  全ての研究は、submodule が固定した 1 つのコミットを `../../structured-latex`（論文の `tsconfig.json` の継承、
+  `npm run gen` の生成器、`schema.ts`・`tools/` の import）で読み、同じ版を共有する。
+- **作業ツリー（worktree を含む）を作ったら、研究の検査の前に取り出す。** 取り出さないと `structured-latex/` は空で、
+  研究の `npm run gen`・`npm run check` が落ちる。
+  ```sh
+  git submodule update --init structured-latex
+  (cd structured-latex && pnpm install --frozen-lockfile)
+  ```
+  submodule にする前の版の `structured-latex/node_modules/` が残っていて取り出せないときは、
+  `structured-latex/` を消してから打ち直す（残っているのは `pnpm install` で作り直せるものだけである）。
+- **npm の git 依存にはしない。** システムは `.ts` を Node の型の除去で直に実行しており、
+  Node は `node_modules` の下の `.ts` を実行しない（`ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`）。
+- **Actions は、固定したコミットを読むだけの deploy key で取り出す**
+  （`.github/actions/structured-latex-system/`。秘密鍵は secret `STRUCTURED_LATEX_DEPLOY_KEY`）。
+
+#### システムを変えるとき
+
+**このリポジトリの `structured-latex/` の中を直して commit しない。** submodule の中の変更は、このリポジトリの
+コミットに入らない。研究の作業の途中でシステムの不足が分かったときも、次の順で行う。
+
+1. `masaori/structured-latex` で変更を作り、そこで `npm run check` を通して、そのリポジトリの main へ入れる
+   （そのリポジトリの Actions が同じ検査を回す。決まりはそのリポジトリの CLAUDE.md）。
+2. このリポジトリで固定先を進める。
+   ```sh
+   git -C structured-latex fetch origin
+   git -C structured-latex checkout <main へ入れたコミット>
+   git add structured-latex
+   ```
+3. 全ての研究の `npm run check` を通す（submodule の `exact-solution-of-2d-ising-model/` も取り出して回す）。
+   コミットメッセージに、前と後の固定先のコミットと、システムで何が変わったかを書いて main へ入れ、
+   Actions の 3 つ（`build-pdf.yml`・`hyperbolic-ising-check.yml`・`structured-latex-check.yml`）が通ることを確かめる。
+
+システムの新しい機能を使う研究の変更は、固定先を進めたコミットと同じか、その後のコミットに入れる。
+
 ## 全体構成
 
 ```
@@ -163,7 +200,8 @@
 閲覧用HTMLは、そのプロジェクトの `structured-latex/content/` から直接生成する。
 
 ```sh
-(cd structured-latex && pnpm install)                       # 入力言語の正本（初回のみ）
+git submodule update --init structured-latex                # 入力言語の正本（submodule。初回のみ）
+(cd structured-latex && pnpm install)                       # 入力言語の正本の依存（初回のみ）
 (cd <project-name>/structured-latex && pnpm install)         # 論文側（初回のみ）
 (cd <project-name>/structured-latex && npm run build:html)   # build/document.html
 ```
@@ -195,7 +233,7 @@
     **id・ラベル・ノート id の重複（ファイル跨ぎも）**、見出しへの本文混入、本文ブロックの `notes`、
     見出し `level` の範囲、タイトルの空、`conversion.status` の綴り、フィールド名の打ち間違い
   - 何が型で落ち、何が型では無理か（根拠つき）は
-    [structured-latex/docs/type-coverage.md](structured-latex/docs/type-coverage.md)（システム側が正本）
+    [structured-latex/docs/type-coverage.md](structured-latex/docs/type-coverage.md)（システム側が正本。submodule の中にある）
   - ラベル・ブロックを増減したら `npm run gen`（実体はリポジトリ直下のシステムの生成器
     `node ../../structured-latex/codegen/structured-text-index/cli.ts --project .`）で
     生成物を作り直す（忘れると型検査が落ちる）

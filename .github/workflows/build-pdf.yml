@@ -25,6 +25,12 @@ jobs:
         with:
           submodules: false
 
+      # 入力言語の正本（structured-latex/ システム）は masaori/structured-latex の submodule で、固定したコミットを読む。
+      - uses: ./.github/actions/structured-latex-system
+        if: hashFiles('exact-solution-of-2d-ising-model/structured-latex/package.json') != ''
+        with:
+          ssh-key: ${{ secrets.STRUCTURED_LATEX_DEPLOY_KEY }}
+
       - name: Install Japanese fonts
         if: hashFiles('exact-solution-of-2d-ising-model/structured-latex/package.json') != ''
         run: |
