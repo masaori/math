@@ -20,6 +20,7 @@
 
 | 章 | セクション | 状態 | 備考 |
 |---|---|---|---|
+| 道具（Lean の検査） | 【一般論】広げた接頭辞で検査を初めて打ち、台帳を置き、検証コマンドへ加える | 未着手 | 2026-12-05 の人の指示（runbook「Lean の点検で見つかった直し」の「一般論」）。`lean/general-theory-extra-prefixes.txt` を作り、`AlgEquiv`・`AlgHom`・`Algebra.adjoin`・`Subalgebra`・`LinearEquiv`・`LinearMap`・`MultilinearMap`・`PiTensorProduct` を一行ずつ書く（検査の道具はこの一覧を共通の一覧に足して読む）。`lake build` の後に `bash ../scripts/lean-concrete-general-theory/check.sh lean` を打ち、使用があれば `bash ../scripts/lean-concrete-general-theory/write-ledger.sh lean` で `lean/concrete-general-theory-ledger.txt` を置く（初めて置くときだけ使ってよい）。runbook の検証コマンドの繋がりの行の次に `bash ../scripts/lean-concrete-general-theory/check.sh lean` を足す。台帳の行を章で割り、各章を受け持つ表の、その章の【繋がり】の行の後へ【一般論】の行を足す。Lean は変えないので、この回は一対一・分離・繋がりの台帳を変えない。 |
 | 固有値の代数性（Lean の検査） | 【繋がり】マッチングを対の族で述べる 4 行を繋ぐ | 未着手 | 対の族 `alternatingNeighborPairs`、その完全マッチング性 `alternatingNeighbor_matchings`、第一・第二の対の族の復元 `matchingPair_first_pairs_recovered`・`matchingPair_second_pairs_recovered`。本文はマッチングを対の族として述べ、下流の具体版はマッチングを不動点の無い対合で持つ。下流の具体版を本文どおり対の族の形に直して届かせる（2026-12-04 の研究管理が上の行から割った）。 |
 | 固有値の代数性・Fisher 零点（Lean の検査） | 【繋がり】代数的固有値と Fisher 零点の章の、起点に届かない宣言を直す | 未着手 | 2026-12-05 に並列の表から移した。残りは 108 行（代数的固有値 58、Fisher 零点 50。上の行の 4 行を含む）。宣言の一部だけが届くモジュールと、一つも届かないモジュールの両方を扱う。直し方は runbook「Lean の点検で見つかった直し」の「繋がり」。どの主定理の閉包にも入らない本文のブロックの具体版なら、ブロックを参照用ノートへ移して採らなかった理由を書き、Lean を `lean/archive/` へ退避する。一回に一つの章のディレクトリをまとめて直す。 |
 | 臨界指数を零点列で書く | 先頭距離の列の可算な命題 | 保留 | $L=2,\dots,8$ の七点では定義多項式の次数も実対数へ脱出した読みも一般則・収束先を一意に定めない。命題候補が立つまで本文へ項目を追加しない。 |
