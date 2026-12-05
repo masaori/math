@@ -87,6 +87,9 @@
 | `FermiSetup.sum_Qproj_mulVec` / `eq_zero_of_sum_eq_zero` | 直和分解（張ること・直和性） | 同 (5) Step 5 |
 | `FermiSetup.Xop` / `Vprime` / `gval`（`ClaimEigenvaluesAndTraceOfVprime.lean`） | `X`, `V' = exp(X)`, `g(ε)` | `def_number_operator`, `def_Vprime` |
 | `FermiSetup.Xop_mul_Qproj` | `X Q_ε = g(ε) Q_ε` | `eigenvalues_of_Vprime` Step 1 |
+| `FermiSetup.Xop_pow_mul_Qproj` | `X^k Q_ε = g(ε)^k Q_ε` | 同 Step 2 |
+| `FermiSetup.partialExpSum` / `partialExpSum_mul_Qproj` | `E_K := Σ_{k=0}^{K} X^k/k!`、`E_K Q_ε = (Σ_{k=0}^{K} g(ε)^k/k!) Q_ε` | 同 Step 3 前半 |
+| `FermiSetup.matrix_mul_right_tendsto_of_tensorPow` / `smul_matrix_tendsto_of_tensorPow` | `matrix_multiplication_continuity`・`scalar_sequence_times_matrix_converges` の `Mat(2^M, ℂ)` の場合 | 同 Step 3 後半が引く |
 | `FermiSetup.Vprime_mul_Qproj` | `V' Q_ε = e^{g(ε)} Q_ε` | 同 Step 3 |
 | `FermiSetup.Vprime_mulVec_of_mem_range` | `im Q_ε` の元は固有ベクトル | 同 Step 4 |
 | `FermiSetup.Vprime_mul_Vprime_neg` / `Vprime_neg_mul_Vprime` | `V'^{-1} = exp(-X)` | `trace_of_Vprime` Step 1 |
@@ -169,7 +172,7 @@
 | `number_operators_commute` | `FermiSetup.commute_cre_nOp` / `commute_ann_nOp` / `nOp_mul_nOp_of_ne`（`commute_nOp_nOp` は `μ = ν` を足した `Commute` の形） | `NecSuf.commute_cre_num` / `commute_ann_num` / `commute_num_num` |
 | `trace_of_number_operator_product` | `FermiSetup.trace_QprojOn`（`Matrix.trace`。帰納段階の特殊化は導出の `two_mul_trace_nOp_mul_QprojOn_of_necSuf`） | `NecSuf.tau_num_mul_add_self` / `two_pow_smul_tau_projOn`（加法的かつ巡回的な汎関数） |
 | `joint_eigenspace_decomposition` (1)(2)(3)(4) | `FermiSetup.Qproj_*` / `sum_Qproj` / `nOp_mul_Qproj` / `trace_Qproj` | `NecSuf.projOn_*` / `sum_projOn` / `num_mul_projOn` / `two_pow_smul_tau_projOn`（特殊化は導出 `ClaimJointEigenspaceDecompositionFromNecSuf.lean` の `*_of_necSuf`） |
-| `eigenvalues_of_Vprime` Step 2/3 | `FermiSetup.Vprime_mul_Qproj` | `NecSuf.pow_mul_eq_of_mul_eq_smul` / `exp_mul_eq_of_mul_eq_smul` |
+| `eigenvalues_of_Vprime` Step 2/3 | `FermiSetup.Xop_pow_mul_Qproj` / `partialExpSum_mul_Qproj` / `Vprime_mul_Qproj` | `NecSuf.pow_mul_eq_of_mul_eq_smul` / `exp_mul_eq_of_mul_eq_smul` |
 | `joint_eigenspace_decomposition` (5) | `FermiSetup.sum_Qproj_mulVec` / `eq_zero_of_sum_eq_zero`（人手証明 Step 5 の 2 つの事実。`Submodule` の言葉で述べた特殊化は導出 `ClaimDirectSumAndDiagonalizationOfVFromNecSuf.lean` の `isInternal_range_Qproj_of_necSuf` / `iSup_range_Qproj_eq_top_of_necSuf` / `iSupIndep_range_Qproj_of_necSuf`） | `NecSuf.isInternal_range_proj` / `isInternal_range_matrix_proj`（任意の環上の加群、有限個の直交射影だけ） |
 | `eigenvalues_of_Vprime` / `eigenvalues_of_V`（対角化可能） | 具体版なし（固有関係の具体版は `FermiSetup.Vprime_mul_Qproj`。特殊化は導出 `ClaimDirectSumAndDiagonalizationOfVFromNecSuf.lean` の `exists_eigenBasis_Vprime_of_necSuf` / `exists_conj_diagonal_Vprime_of_necSuf` / `exists_conj_diagonal_Vmat_of_necSuf`） | `NecSuf.exists_eigenBasis_of_matrix_proj` / `exists_conj_diagonal_of_matrix_proj`（任意の体上の有限次元、固有関係 `f Q_ε = c_ε Q_ε` だけ） |
 
@@ -179,8 +182,9 @@
 `ClaimJointEigenspaceDecomposition.lean` の具体版（`trace_of_number_operator_product`・`joint_eigenspace_decomposition` (1)〜(4)）も
 ノートの人手の鎖を `TensorPow M` の具体版の法則でたどり、必要十分版の特殊化であることは導出
 `ClaimJointEigenspaceDecompositionFromNecSuf.lean`（`*_of_necSuf`）だけが述べる。
-`ClaimEigenvaluesAndTraceOfVprime.lean` の具体版は、まだ**必要十分版を特殊化して導出している**。
-そのうえで、人手証明と 1 対 1 に対応する形の主張を具体版として別に立ててある。
+`ClaimEigenvaluesAndTraceOfVprime.lean` は、`eigenvalues_of_Vprime` の Step 2 の帰納法と Step 3 の部分和の極限の鎖
+（`Xop_pow_mul_Qproj`・`partialExpSum_mul_Qproj`・`Vprime_mul_Qproj`）をノートどおり `TensorPow M` の具体版の法則でたどり、
+必要十分版も導出も直接は import しない。Step 1・Step 4 と `trace_of_Vprime` は、ノートの行と 1 対 1 の鎖にはしていない。
 
 ### 必要十分版で判明した本質
 

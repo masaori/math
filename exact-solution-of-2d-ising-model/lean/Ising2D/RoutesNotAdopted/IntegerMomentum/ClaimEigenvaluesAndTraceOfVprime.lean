@@ -9,7 +9,8 @@
 
 必要十分版は `Ising2D/NecSuf/JointEigenspace.lean` の
 `NecSuf.pow_mul_eq_of_mul_eq_smul`（原文 Step 2）と
-`NecSuf.exp_mul_eq_of_mul_eq_smul`（原文 Step 3）。
+`NecSuf.exp_mul_eq_of_mul_eq_smul`（原文 Step 3）。本ファイルはそれを直接 import せず、
+Step 2・Step 3 はノートの帰納法と部分和の極限の鎖どおりに具体版で示す。
 
 ## `γ(θ_μ)` の扱い
 
@@ -19,12 +20,16 @@
 008 章の `def_gamma_theta_mu` の内容であり、本章の結論には効かない。
 -/
 import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimJointEigenspaceDecomposition
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenvaluesCheckVprime
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceOfScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixAndComplexSequenceConvergence
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
 namespace Ising2D
 
-open Matrix
+open Matrix Filter Topology
 
 namespace FermiSetup
 
@@ -70,18 +75,168 @@ theorem Xop_mul_Qproj (g : F.Idx → ℝ) (T : Finset F.Idx) :
   push_cast
   rw [Finset.sum_smul]
 
-set_option backward.isDefEq.respectTransparency false in
-/-- **原文 `eigenvalues_of_Vprime` Step 3**: `V' Q_ε = e^{g(ε)} Q_ε`。
+/-- **原文 `eigenvalues_of_Vprime` Step 2**: `X^k Q_ε = g(ε)^k Q_ε`。ノートの帰納法の鎖（`k + 1` の 4 行）と 1 対 1 の calc。
+ノートの「冪の定義 `X^{k+1} = X X^k`」は、本文 `def_matrix_power` の `A^{m+1} := A^m A` と左右が逆なので、
+mathlib の定理 `pow_succ'`（冪の定義そのものではない）で書く。結合律は具体版 `mat_mult_associative_tensorPow`、
+スカラー倍と行列の積の交換は具体版 `mul_smul_matrix_tensorPow`。最後の行の「冪の定義」は、ノートに無いスカラー倍の結合律の段
+（具体版 `scalar_multiple_is_associative_tensorPow`）と数の冪 `pow_succ` の 2 段で書く。`k = 0`（ノートの「自明」）は `A^0 = I`（`tensorPow_pow_zero_and_succ`）、
+`identity_matrix_mul_tensorPow`、`one_smul`、`pow_zero` で書く。 -/
+theorem Xop_pow_mul_Qproj (g : F.Idx → ℝ) (T : Finset F.Idx) (k : ℕ) :
+    F.Xop g ^ k * F.Qproj T = (((F.gval g T : ℝ) : ℂ)) ^ k • F.Qproj T := by
+  set Q := F.Qproj T
+  set X := F.Xop g
+  set G : ℂ := ((F.gval g T : ℝ) : ℂ)
+  induction k with
+  | zero =>
+    calc X ^ 0 * Q
+        = 1 * Q := by rw [(tensorPow_pow_zero_and_succ X).1]
+                                                        -- 冪の定義 `X^0 = I`
+      _ = Q := identity_matrix_mul_tensorPow _
+                                                        -- 単位行列は左からの積の単位元
+      _ = (1 : ℂ) • Q := (one_smul ℂ _).symm
+                                                        -- `1` 倍は自分自身（mathlib の `one_smul`）
+      _ = G ^ 0 • Q := by rw [pow_zero]
+                                                        -- 数の冪 `G^0 = 1`
+  | succ k ih =>
+    calc X ^ (k + 1) * Q
+        = (X * X ^ k) * Q := by rw [pow_succ']
+                                                        -- 冪の定義 `X^{k+1} = X X^k`
+      _ = X * (X ^ k * Q) := mat_mult_associative_tensorPow _ _ _
+                                                        -- 行列の積の結合律
+      _ = X * (G ^ k • Q) := by rw [ih]
+                                                        -- 帰納法の仮定
+      _ = G ^ k • (X * Q) := mul_smul_matrix_tensorPow _ _ _
+                                                        -- スカラー倍と行列の積の交換
+      _ = G ^ k • (G • Q) := by rw [F.Xop_mul_Qproj g T]
+                                                        -- Step 1 の `X Q_ε = g(ε) Q_ε`
+      _ = (G ^ k * G) • Q := scalar_multiple_is_associative_tensorPow _ _ _
+                                                        -- `scalar_multiple_is_associative`（ノートに無い段。数の積にまとめる）
+      _ = G ^ (k + 1) • Q := by rw [pow_succ]
+                                                        -- 冪の定義（数の冪 `G^{k+1} = G^k G`）
 
-`NormedSpace.exp` を扱うために mathlib の `Matrix.exp_*` と同じく
-`Norms.Operator`（行列の作用素ノルム）を局所的に開く。 -/
+/-- **原文の部分和 `E_K`**（`eigenvalues_of_Vprime` Step 3 で定める）: `E_K := Σ_{k=0}^{K} (1/k!) X^k`。
+ノートの添字 `0` から `K` までの和は `Finset.range (K + 1)` の上の和で書く。 -/
+noncomputable def partialExpSum (g : F.Idx → ℝ) (K : ℕ) : TensorPow M :=
+  ∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) • F.Xop g ^ k
+
+/-- **原文 `eigenvalues_of_Vprime` Step 3 の部分和の鎖**: `E_K Q_ε = (Σ_{k=0}^{K} g(ε)^k/k!) Q_ε`。ノートの 3 行と 1 対 1 の calc。
+1 行目の「`E_K` の定義と行列の積の分配律」は、和の分配（mathlib の `Finset.sum_mul`）と各項のスカラー倍のくくり出し
+（具体版 `smul_mul_matrix_tensorPow`）の 2 段で書く。3 行目の「有限和の線型性で `Q_ε` を右へくくり出す」は、
+各項のスカラー倍の結合（具体版 `scalar_multiple_is_associative_tensorPow`）と和のくくり出し（mathlib の `Finset.sum_smul`）と
+係数の書き換え `(1/k!) z = z/k!`（mathlib の `one_div_mul_eq_div`）で書く。 -/
+theorem partialExpSum_mul_Qproj (g : F.Idx → ℝ) (T : Finset F.Idx) (K : ℕ) :
+    F.partialExpSum g K * F.Qproj T
+      = (∑ k ∈ Finset.range (K + 1), (((F.gval g T : ℝ) : ℂ)) ^ k / (k.factorial : ℂ)) • F.Qproj T := by
+  set Q := F.Qproj T
+  set X := F.Xop g
+  set G : ℂ := ((F.gval g T : ℝ) : ℂ)
+  calc F.partialExpSum g K * Q
+      = ∑ k ∈ Finset.range (K + 1), ((1 / (k.factorial : ℂ)) • X ^ k) * Q := Finset.sum_mul _ _ _
+                                                        -- `E_K` の定義と行列の積の分配律（和の分配）
+    _ = ∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) • (X ^ k * Q) :=
+        Finset.sum_congr rfl fun k _ => smul_mul_matrix_tensorPow _ _ _
+                                                        -- 同（`scalar_multiple_factors_out_of_left_factor` を各項へ）
+    _ = ∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) • (G ^ k • Q) :=
+        Finset.sum_congr rfl fun k _ => by rw [F.Xop_pow_mul_Qproj g T k]
+                                                        -- Step 2 を各項へ適用
+    _ = ∑ k ∈ Finset.range (K + 1), ((1 / (k.factorial : ℂ)) * G ^ k) • Q :=
+        Finset.sum_congr rfl fun k _ => scalar_multiple_is_associative_tensorPow _ _ _
+                                                        -- 有限和の線型性（`scalar_multiple_is_associative` を各項へ）
+    _ = (∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) * G ^ k) • Q := Finset.sum_smul.symm
+                                                        -- 有限和の線型性で `Q_ε` を右へくくり出す
+    _ = (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q := by
+          congr 1
+          exact Finset.sum_congr rfl fun k _ => one_div_mul_eq_div _ _
+                                                        -- 係数 `(1/k!) G^k = G^k/k!`
+
+section Frobenius
+
+attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNormSMulClass
+
+/-- **`matrix_multiplication_continuity`** の `Mat(2^M, ℂ)`（Lean の `TensorPow M`）の場合: `‖A_N − A‖ → 0` なら `‖A_NB − AB‖ → 0`。
+本文の具体版 `matrix_mul_right_tendsto`（添字 `Fin n`）と同じ 3 行の鎖 `‖A_NB − AB‖ = ‖(A_N − A)B‖ ≤ ‖A_N − A‖‖B‖ → 0` で示す。
+ノルムは `def_matrix_norm` の行列ノルムと値が一致する Frobenius ノルム（`tensorPow_sequence_tendsto_iff` を見よ）。 -/
+theorem matrix_mul_right_tendsto_of_tensorPow (B : TensorPow M) (A : ℕ → TensorPow M) (Alim : TensorPow M)
+    (h : Tendsto (fun N => ‖A N - Alim‖) atTop (𝓝 0)) :
+    Tendsto (fun N => ‖A N * B - Alim * B‖) atTop (𝓝 0) := by
+  have hle : ∀ N, ‖A N * B - Alim * B‖ ≤ ‖A N - Alim‖ * ‖B‖ := fun N =>
+    calc ‖A N * B - Alim * B‖
+        = ‖(A N - Alim) * B‖ := by rw [Matrix.sub_mul]
+                                                        -- 行列の積の右分配律
+      _ ≤ ‖A N - Alim‖ * ‖B‖ := Matrix.frobenius_norm_mul _ _
+                                                        -- `matrix_norm_submultiplicativity`（`A → A_N − A`）
+  -- `‖A_N − A‖ → 0` と、収束する実数列に定数を掛けた列の極限
+  have h0 : Tendsto (fun N => ‖A N - Alim‖ * ‖B‖) atTop (𝓝 0) := by
+    simpa using h.mul_const ‖B‖
+  exact squeeze_zero (fun _ => norm_nonneg _) hle h0
+
+/-- **`scalar_sequence_times_matrix_converges`** の `Mat(2^M, ℂ)`（Lean の `TensorPow M`）の場合: `|c_N − c| → 0` なら `‖c_NA − cA‖ → 0`。
+本文の具体版 `smul_matrix_tendsto`（添字 `Fin n`）と同じ 3 行の鎖 `‖c_NA − cA‖ = ‖(c_N − c)A‖ = |c_N − c|‖A‖ → 0` で示す。
+1 行目は具体版 `smul_sub_smul_tensorPow`（`difference_of_scalar_multiples_of_one_matrix`）、2 行目は Frobenius ノルムの `norm_smul`
+（`matrix_norm_triangle_inequality` (2)）。 -/
+theorem smul_matrix_tendsto_of_tensorPow (c : ℕ → ℂ) (clim : ℂ) (A : TensorPow M)
+    (h : Tendsto (fun N => ‖c N - clim‖) atTop (𝓝 0)) :
+    Tendsto (fun N => ‖c N • A - clim • A‖) atTop (𝓝 0) := by
+  have heq : ∀ N, ‖c N • A - clim • A‖ = ‖c N - clim‖ * ‖A‖ := fun N =>
+    calc ‖c N • A - clim • A‖
+        = ‖(c N - clim) • A‖ := by rw [smul_sub_smul_tensorPow]
+                                                        -- `difference_of_scalar_multiples_of_one_matrix`（`a → c_N`、`b → c`）
+      _ = ‖c N - clim‖ * ‖A‖ := norm_smul _ _
+                                                        -- `matrix_norm_triangle_inequality` (2)（`c → c_N − c`）
+  -- `|c_N − c| → 0` と、収束する実数列に定数を掛けた列の極限
+  simp_rw [heq]
+  simpa using h.mul_const ‖A‖
+
+end Frobenius
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **原文 `eigenvalues_of_Vprime` Step 3**: `V' Q_ε = e^{g(ε)} Q_ε`。ノートの Step 3 の後半
+（左辺 `E_K Q_ε` と右辺 `(Σ g(ε)^k/k!) Q_ε` の `K → ∞` の極限を比べ、極限の一意性で結ぶ）と 1 対 1 の calc。
+ノートの `lim_{K→∞}` は mathlib の `limUnder atTop` で書く。
+- `E_K → V' = exp(X)`（`def_exp` と `exp_converges`）は、Lean の `def_exp` である `matExp_hasSum`（項 `(k!)^{-1} X^k` の
+  `Finset.range n` の上の和が `n → ∞` で収束する）の添字を `K ↦ K + 1` で送ったもの（`Filter.tendsto_add_atTop_nat`）。
+- 左辺の収束は `matrix_multiplication_continuity`（上の `matrix_mul_right_tendsto_of_tensorPow`）。
+- 右辺の収束は `scalar_exp_is_limit_of_partial_sums`（具体版 `complex_exp_partial_sum_tendsto`、`x → g(ε)`）の極限を仮定に置いた
+  `scalar_sequence_times_matrix_converges`（上の `smul_matrix_tendsto_of_tensorPow`）。
+- Lean の列の収束 `Tendsto … (𝓝 A)` とノルムの形 `‖A_K − A‖ → 0` の行き来は、`def_matrix_norm` の収束の定義との一致の補題
+  `tensorPow_sequence_tendsto_iff`・`complex_sequence_tendsto_iff` と mathlib の `tendsto_iff_norm_sub_tendsto_zero`（ノートの行ではない。収束の定義の読み替え）。
+- 極限の一意性は mathlib の `Filter.Tendsto.limUnder_eq`。
+- 最後の `exp(g(ε))` を ℝ の指数関数の値として読む段は `complex_exp_of_real_argument`（mathlib の `Complex.ofReal_exp`）。 -/
 theorem Vprime_mul_Qproj (g : F.Idx → ℝ) (T : Finset F.Idx) :
     F.Vprime g * F.Qproj T = ((Real.exp (F.gval g T) : ℝ) : ℂ) • F.Qproj T := by
-  have h : NormedSpace.exp (F.Xop g) * F.Qproj T
-      = Complex.exp ((F.gval g T : ℝ) : ℂ) • F.Qproj T :=
-    open scoped Norms.Operator in
-      NecSuf.exp_mul_eq_of_mul_eq_smul (F.Xop_mul_Qproj g T)
-  rw [Vprime, matExp, h, Complex.ofReal_exp]
+  letI : NormedAddCommGroup (TensorPow M) := Matrix.frobeniusNormedAddCommGroup
+  set Q := F.Qproj T
+  set G : ℂ := ((F.gval g T : ℝ) : ℂ)
+  -- `E_K → V' = exp(X)`（`def_exp`、`exp_converges`）
+  have hE : Tendsto (fun K => F.partialExpSum g K) atTop (𝓝 (F.Vprime g)) := by
+    have h := ((matExp_hasSum (F.Xop g)).tendsto_sum_nat).comp (tendsto_add_atTop_nat 1)
+    refine h.congr fun K => ?_
+    simp only [Function.comp_apply, partialExpSum, one_div]
+  -- `E_K → V'` を `def_matrix_norm` の `‖E_K − V'‖ → 0` で読み、ノルムの式を Frobenius ノルムへ読み替える（ノートの行ではない）
+  have hE0 : Tendsto (fun K => ‖F.partialExpSum g K - F.Vprime g‖) atTop (𝓝 0) :=
+    ((tensorPow_sequence_tendsto_iff _ _).1 hE).congr fun K => by
+      rw [Matrix.frobenius_norm_def, Real.sqrt_eq_rpow]
+      congr 1
+      exact Finset.sum_congr rfl fun I _ => Finset.sum_congr rfl fun J _ => (Real.rpow_two _).symm
+  -- 左辺 `E_K Q_ε → V' Q_ε`（`matrix_multiplication_continuity`）
+  have hEQ : Tendsto (fun K => F.partialExpSum g K * Q) atTop (𝓝 (F.Vprime g * Q)) :=
+    tendsto_iff_norm_sub_tendsto_zero.2 (matrix_mul_right_tendsto_of_tensorPow Q _ _ hE0)
+  -- 右辺 `(Σ_{k=0}^{K} g(ε)^k/k!) Q_ε → exp(g(ε)) Q_ε`（`scalar_exp_is_limit_of_partial_sums` と `scalar_sequence_times_matrix_converges`）
+  have hcQ : Tendsto (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) atTop
+      (𝓝 (Complex.exp G • Q)) :=
+    tendsto_iff_norm_sub_tendsto_zero.2
+      (smul_matrix_tendsto_of_tensorPow _ _ Q
+        ((complex_sequence_tendsto_iff _ _).1 (CheckFermiSetup.complex_exp_partial_sum_tendsto G)))
+  calc F.Vprime g * Q
+      = limUnder atTop (fun K => F.partialExpSum g K * Q) := hEQ.limUnder_eq.symm
+                                                        -- 左辺 `E_K Q_ε` は `V' Q_ε` に収束する（極限の一意性）
+    _ = limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) := by
+          congr 1; funext K; exact F.partialExpSum_mul_Qproj g T K
+                                                        -- 上の部分和の鎖を各 `K` へ
+    _ = Complex.exp G • Q := hcQ.limUnder_eq
+                                                        -- 右辺は `exp(g(ε)) Q_ε` に収束する（極限の一意性）
+    _ = ((Real.exp (F.gval g T) : ℝ) : ℂ) • Q := by rw [Complex.ofReal_exp]
+                                                        -- `complex_exp_of_real_argument`（mathlib の `Complex.ofReal_exp`）
 
 /-- **原文 `eigenvalues_of_Vprime` Step 4**: `im Q_ε` の元は固有値 `e^{g(ε)}` の固有ベクトル。 -/
 theorem Vprime_mulVec_of_mem_range (g : F.Idx → ℝ) (T : Finset F.Idx) (x : Conf M → ℂ) :

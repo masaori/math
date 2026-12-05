@@ -3720,6 +3720,10 @@ targets=(
   Ising2D.FermiSetup.sum_Qproj_mulVec
   Ising2D.FermiSetup.eq_zero_of_sum_eq_zero
   Ising2D.FermiSetup.Xop_mul_Qproj
+  Ising2D.FermiSetup.Xop_pow_mul_Qproj
+  Ising2D.FermiSetup.partialExpSum_mul_Qproj
+  Ising2D.FermiSetup.matrix_mul_right_tendsto_of_tensorPow
+  Ising2D.FermiSetup.smul_matrix_tendsto_of_tensorPow
   Ising2D.FermiSetup.Vprime_mul_Qproj
   Ising2D.FermiSetup.Vprime_mulVec_of_mem_range
   Ising2D.FermiSetup.Vprime_mul_Vprime_neg
