@@ -1,6 +1,6 @@
 # 01_harvest
 
-> **注意（救済時の追記）**: 以下が参照する `inputs/queries/seed-queries.md`,
+> **注意**: 以下が参照する `inputs/queries/seed-queries.md`,
 > `inputs/seeds/{operations,axes,canonical-papers}.md` は、コミット `c7fe283`
 > 「cycle 0 成果と文献バイアス seed を全削除(Λ再定義のためクリーンスタート)」で
 > **意図的に削除済み**であり、現在の main には存在しない。実装（下記スクリプト）は

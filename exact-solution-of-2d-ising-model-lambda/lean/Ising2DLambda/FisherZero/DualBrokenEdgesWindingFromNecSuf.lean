@@ -9,6 +9,10 @@ namespace Ising2DLambda.FisherZero
 
 open Finset Ising2DLambda.PartitionPolynomial Ising2DLambda.TransferMatrix
 
+/-- 必要十分版へ渡す仮定: 本文の二値符号化 `c` は単射である。 -/
+lemma spinBinaryCode_injective : Function.Injective spinBinaryCode := by
+  rintro ⟨s, rfl | rfl⟩ ⟨t, rfl | rfl⟩ h <;> simp_all [spinBinaryCode]
+
 /-- 必要十分版から得る、破れた辺の双対像の巻き付き偶奇の消滅。 -/
 theorem dualBrokenEdgeSet_winding_zero_from_necSuf (L : ℕ) [NeZero L]
     (sigma : Config L) :

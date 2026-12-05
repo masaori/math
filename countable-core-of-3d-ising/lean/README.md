@@ -51,6 +51,6 @@ bash ../../scripts/lean-concrete-general-theory/check.sh .   # 具体版が math
 ## 依存（mathlib）
 
 `lean-toolchain` と `lakefile.toml` の版は 2 次元側（`Ising2DLambda`）と同じ `v4.32.1` に揃えてある。
-自動ループの tick は、`lake-manifest.json` が一致していれば 2 次元側の `.lake/packages` を
-clone copy（copy-on-write）で持ち込む。実複製もダウンロードもしないためである。
+`lake-manifest.json` が一致していれば、2 次元側の `.lake/packages` を clone copy（copy-on-write）で
+持ち込めるので、mathlib の実複製もダウンロードも要らない。
 版を上げるときは 2 次元側と同時に上げる（揃えておく理由がこれである）。

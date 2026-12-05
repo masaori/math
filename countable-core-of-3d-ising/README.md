@@ -130,9 +130,7 @@ countable-core-of-3d-ising/
 ├── structured-latex/          # 証明の正本（構造化テキスト）
 ├── sagemath/                  # 厳密計算による裏取り（ZZ/QQ のみ。浮動小数点は使わない）
 ├── lean/                      # 形式検証（具体版 Ising3DCut / 必要十分版 Ising3DCut/NecSuf）
-├── docs/tasks/                # 自動ループの手順書と状態台帳
-├── scripts/                   # 自動ループの起動スクリプト
-└── logs/                      # 実行ログ（git 管理外）
+└── docs/tasks/                # 作業の手順と状態台帳
 ```
 
 ```sh

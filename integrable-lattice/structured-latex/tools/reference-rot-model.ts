@@ -55,9 +55,10 @@ export const systemStructuredLatex = join(repoRoot, "structured-latex");
  *   - `outputs/reports/` … report は**その時点の作業の記録**である。当時実在したファイルを
  *     指す記述が、後で撤去されて実在しなくなるのは腐りではなく履歴として正しい。
  *     ここを対象にすると「過去を書き換えろ」という圧力になるので入れない。
- *   - `MEMORY.md` と `docs/tasks/auto-loop-state.md` … 同じ理由。どちらも**追記専用の履歴**で、
- *     「当時 …、現在は …」という書き方が実際に多数ある（実測 20 件）。
- *     ここを対象にすると、毎サイクル追記されるたびに無関係な赤が出る。
+ *   - `MEMORY.md` と `docs/tasks/auto-loop-state.md` … 走査していない。外した理由は、どちらも
+ *     回ごとの記録を追記する履歴で「当時 …、現在は …」という書き方が多数あった（実測 20 件）ことである。
+ *     いまはどちらも回ごとの記録を持たず、いまの状態だけを置く台帳である（履歴は commit cfb62cfaf 以前の版）。
+ *     走査に入れるかは判定を変えることなので、この範囲は変えていない。
  *   - `_old/` … 温存退避したものなので、外を指す参照が古いのは当然である。
  *   - `sagemath/` / `lean/` … 本 step の担当外であり、腐りの実例も無い。将来広げてよい。
  *
@@ -217,7 +218,7 @@ function trimPunctuation(token: string): string {
 
 // --- 走査 ---------------------------------------------------------------------
 
-/** `docs/` の中にあるが履歴なので外すもの（`SCAN_EXCLUSIONS` に理由がある）。 */
+/** `docs/` の中にあるが走査から外すもの（`SCAN_EXCLUSIONS` に理由がある）。 */
 const EXCLUDED_FILES = new Set([join(projectRoot, "docs", "tasks", "auto-loop-state.md")]);
 
 async function listFilesUnder(absolute: string, out: string[]): Promise<void> {

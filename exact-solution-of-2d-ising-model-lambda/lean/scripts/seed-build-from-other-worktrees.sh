@@ -1,28 +1,39 @@
 #!/usr/bin/env bash
 # 作業ツリーにまだビルド済みの成果物（.lake/build）が無いとき、同じマシンの別の作業ツリーで
-# 最も新しくビルドされた .lake/build を写す。use-shared-dependencies.sh の後、lake build の前に打つ。
+# 最も新しく全体がビルドされた .lake/build を取り込む。use-shared-dependencies.sh の後、lake build の前に打つ。
 #
 # 使い方:
 #   cd exact-solution-of-2d-ising-model-lambda/lean && bash scripts/use-shared-dependencies.sh \
 #     && bash scripts/seed-build-from-other-worktrees.sh && lake build
 #
 # lake は各モジュールの入力のハッシュ（.trace）が一致するときだけ成果物を使い、一致しなければ
-# 作り直す。写した成果物が別のコミットのものでも、変わったモジュールとその下流だけが作り直される。
-# 写し元が写している最中にビルドしていると、.olean が書きかけで、.trace が前のビルドのまま残る
-# ことがある。.trace より新しい成果物を持つモジュールは .trace ごと消し、lake に作り直させる。
+# 作り直す。取り込んだ成果物が別のコミットのものでも、変わったモジュールとその下流だけが作り直される。
 #
-# 写し元は、同じリポジトリの作業ツリー（git worktree list が挙げるもの）の、同じプロジェクトの lean/.lake/build。
-# 依存ディレクトリと違い symlink にしない（片方のビルドがもう片方の成果物を書き換えるため）。
+# 成果物（.olean・.ilean・.c など）は写さずに hard link にする。写し元と同じ実体を指すので、
+# ディスクを使わず、lean が読み込む .olean のページキャッシュも作業ツリーどうしで分け合う。
+# lake はモジュールを作り直すとき、古い成果物を消してから新しいファイルに書く（Lake の
+# Module.buildLean が compileLeanModule の前に clearOutputArtifacts を呼ぶ）ので、どちらの作業ツリーの
+# 作り直しも、もう片方の成果物を書き換えない。
+# .trace・.hash・.setup.json は lake がその場で上書きするので、hard link にせず実体を写す。
+# 依存ディレクトリと違いディレクトリごとの symlink にしないのも、同じ理由である。
 #
-# 終了コード 0 = 写した、または写す必要が無い、または写し元が無い（lake build が一から作る）。
+# 写し元は、同じリポジトリの作業ツリー（git worktree list が挙げるもの）の、同じプロジェクトの lean/.lake/build
+# のうち、ライブラリの根のモジュール（Ising2DLambda.olean）が在るもの、つまり全体を一度作り終えたものである。
+# 根のモジュールは全てのモジュールを import するので、最後に作られる。作りかけの作業ツリーを選ぶと、
+# 足りない分を lake build が一から作ることになる。その中で根の .olean が最も新しいものを選ぶ。
+# 写し元が取り込んでいる最中にビルドしていると、.trace が成果物より古いまま残ることがある。
+# .trace より新しい成果物を持つモジュールは .trace ごと消し、lake に作り直させる。
+#
+# 終了コード 0 = 取り込んだ、または取り込む必要が無い、または写し元が無い（lake build が一から作る）。
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 here="$(pwd -P)"
 built=".lake/build/lib/lean/Ising2DLambda"
+root_olean=".lake/build/lib/lean/Ising2DLambda.olean"
 
 if [ -d "$built" ]; then
-  echo "OK: .lake/build は既に在る（写さない）"
+  echo "OK: .lake/build は既に在る（取り込まない）"
   exit 0
 fi
 
@@ -33,9 +44,9 @@ relative="$(git rev-parse --show-prefix)"
 relative="${relative%/}"
 while IFS= read -r worktree; do
   candidate="$worktree/$relative"
-  [ -d "$candidate/$built" ] || continue
+  [ -f "$candidate/$root_olean" ] || continue
   [ "$(cd "$candidate" && pwd -P)" = "$here" ] && continue
-  t="$(stat -c %Y "$candidate/$built")"
+  t="$(stat -c %Y "$candidate/$root_olean" 2>/dev/null)" || continue
   if [ "$t" -gt "$best_time" ]; then
     best="$candidate"
     best_time="$t"
@@ -47,11 +58,20 @@ if [ -z "$best" ]; then
   exit 0
 fi
 
-tmp=".lake/build.seed.$$"
+tmp="$here/.lake/build.seed.$$"
 rm -rf "$tmp"
-mkdir -p .lake
-# 写し元の作業ツリーが途中で消えても、写せたファイルだけで続ける（足りない分は lake が作る）。
-cp -a "$best/.lake/build" "$tmp" 2>/dev/null || true
+mkdir -p "$tmp"
+# Lake の Module.clearOutputArtifacts が作り直しの前に消す成果物だけを hard link にする。
+artifacts=(-name '*.olean' -o -name '*.olean.server' -o -name '*.olean.private' -o -name '*.ilean'
+  -o -name '*.ir' -o -name '*.c' -o -name '*.bc' -o -name '*.ltar')
+# hard link を張れない（写し元が別のファイルシステムに在る）ものは、実体を写す。
+# 写し元の作業ツリーが途中で消えても、取り込めたファイルだけで続ける（足りない分は lake が作る）。
+(cd "$best/.lake/build" && find . -type f \( "${artifacts[@]}" \) -print0 \
+  | xargs -0 -r cp -l --parents -t "$tmp") 2>/dev/null \
+  || (cd "$best/.lake/build" && find . -type f \( "${artifacts[@]}" \) -print0 \
+    | xargs -0 -r cp -an --parents -t "$tmp") 2>/dev/null || true
+(cd "$best/.lake/build" && find . -type f ! \( "${artifacts[@]}" \) -print0 \
+  | xargs -0 -r cp -a --parents -t "$tmp") 2>/dev/null || true
 rm -rf .lake/build
 mv "$tmp" .lake/build
 
@@ -68,4 +88,4 @@ while IFS= read -r -d '' trace; do
   done
 done < <(find .lake/build -name '*.trace' -print0)
 
-echo "OK: $best から .lake/build を写した（書きかけの恐れで作り直させるモジュール $removed 件）"
+echo "OK: $best の .lake/build を取り込んだ（成果物は hard link。書きかけの恐れで作り直させるモジュール $removed 件）"

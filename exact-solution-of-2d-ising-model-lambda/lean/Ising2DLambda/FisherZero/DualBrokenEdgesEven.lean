@@ -14,22 +14,6 @@ open Finset Ising2DLambda.PartitionPolynomial Ising2DLambda.TransferMatrix
 noncomputable def dualBrokenEdgeSet (L : ℕ) [NeZero L] (σ : Config L) : Finset (Edge L) :=
   (brokenEdgeSet L σ).image (dualEdgeEquiv L)
 
-@[simp] lemma dualEdgeEquiv_horizontal (L : ℕ) [NeZero L] (i j : ZMod L) :
-    dualEdgeEquiv L (edgeOfRow L false i j) = edgeOfRow L true i (j + 1) := by
-  rw [show edgeOfRow L false i j = edgeEquiv L (Sum.inl (i, j)) from rfl]
-  change edgeEquiv L (dualEdgeCoordinatesEquiv L ((edgeEquiv L).symm
-    (edgeEquiv L (Sum.inl (i, j))))) = _
-  rw [(edgeEquiv L).symm_apply_apply]
-  rfl
-
-@[simp] lemma dualEdgeEquiv_vertical (L : ℕ) [NeZero L] (i j : ZMod L) :
-    dualEdgeEquiv L (edgeOfRow L true i j) = edgeOfRow L false (i + 1) j := by
-  rw [show edgeOfRow L true i j = edgeEquiv L (Sum.inr (i, j)) from rfl]
-  change edgeEquiv L (dualEdgeCoordinatesEquiv L ((edgeEquiv L).symm
-    (edgeEquiv L (Sum.inr (i, j))))) = _
-  rw [(edgeEquiv L).symm_apply_apply]
-  rfl
-
 @[simp] lemma dualEdgeEquiv_symm_horizontal (L : ℕ) [NeZero L] (i j : ZMod L) :
     (dualEdgeEquiv L).symm (edgeOfRow L false i j) = edgeOfRow L true (i - 1) j := by
   rw [show edgeOfRow L false i j = edgeEquiv L (Sum.inl (i, j)) from rfl]

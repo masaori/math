@@ -34,7 +34,11 @@
    「裏で走らせたまま tick を終える」は成果が残らない
    （実測: 初回 tick が `lake update` を裏で走らせたまま終了し、取得済みの 305MB が消えた）。
    1 tick で終わらない見込みなら、**終わる大きさに割り直してから**着手する。
-5. **検証**（下の「検証コマンド」）。すべて通るまで直す。落ちたら本文を直す（検証を主張に合わせて緩めない）。
+   **編集の途中の確かめは、変えたモジュールだけを `lake build Ising2DLambda.<モジュールの名前>` で作って行う**（そのモジュールと、それが import するものだけが作られる）。
+   ライブラリ全体の `lake build` と Lean の五つの検査は、手順 5 で一度だけ回す。編集のたびに全体を回すと、ライブラリ全体を読み込む検査の待ちが編集の回数だけ積み重なる
+   （2026-12-05 までの回は、一回の中で全体の検査を 2〜11 回回していた）。
+5. **検証**（下の「検証コマンド」）。**その tick の変更を全て終えてから一度だけ回す。** すべて通るまで直す。落ちたら本文を直す（検証を主張に合わせて緩めない）。
+   直したら、直したものに関わる検証を回し直す（Lean を直したなら `lake build`・`scripts/check-after-build.sh`・`npm run check`、本文だけを直したなら `npm run check` と `build:pdf`）。
 6. **台帳と MEMORY の更新**: 台帳の行の四層の状態と備考、MEMORY の「いまの状態」を書き換える。回ごとの記録は書き足さない（下の「回の記録はリポジトリに置かない」）。
    本文末尾の「この先に書くこと」へ項目を足した場合は、**同じ tick でセクション表にも行を足す**
    （二重管理の食い違いを持ち越さない）。
@@ -386,11 +390,18 @@ Lean だけが未了なら `done` にせず `記述と SageMath まで` と書�
 (cd structured-latex && npm run build:pdf)      # PDF まで組めること（組めない文字・未解決参照を検出）
 sage sagemath/check/<対象名>/check.sage          # その tick で触れた検証
 node sagemath/tools/verify-check-linkage.ts     # 検証 ↔ 証明 の対応
-(cd lean && bash scripts/use-shared-dependencies.sh && bash scripts/seed-build-from-other-worktrees.sh && lake build && bash scripts/check-no-sorry.sh)   # lean/ に中身がある場合
-(cd lean && bash scripts/check-concrete-necsuf-separation.sh)   # lake build の後。具体版と必要十分版の分離（下の「Lean の点検で見つかった直し」）
-bash lean/scripts/check-proof-correspondence.sh      # lake build の後。本文の主張引用と Lean 具体版の依存を差分台帳へ照合
-(cd lean && bash scripts/connection-to-goal-theorems/check.sh)   # lake build の後。具体版の宣言が通しの定理 goalTheorems か本文の主定理の具体版の依存に入ること（下の「Lean の点検で見つかった直し」）
+(cd lean && bash scripts/use-shared-dependencies.sh && bash scripts/seed-build-from-other-worktrees.sh && lake build)   # lean/ に中身がある場合
+(cd lean && bash scripts/check-after-build.sh)   # lake build の後。次の五つを同時に起動し、全ての終わりを待つ
+#   scripts/check-no-sorry.sh                              sorry の不在
+#   scripts/check-concrete-necsuf-separation.sh            具体版と必要十分版の分離（下の「Lean の点検で見つかった直し」）
+#   scripts/check-proof-correspondence.sh                  本文の主張引用と Lean 具体版の依存を差分台帳へ照合（一対一）
+#   scripts/connection-to-goal-theorems/check.sh           具体版の宣言が通しの定理 goalTheorems か本文の主定理の具体版の依存に入ること（繋がり）
+#   ../../scripts/lean-concrete-general-theory/check.sh    具体版が mathlib の一般論を直接使わないこと（一般論）
 ```
+
+五つの検査はどれも `lake build` の成果物を読むだけで、書き出す先（`lean/.lake/` の下の検査ごとのディレクトリと一時ディレクトリ）も別なので、
+同時に走らせても互いの結果を変えない。重いのはどれもライブラリ全体を読み込む `lake env lean` なので、一つずつ回すと検査の数だけ待つ。
+`check-after-build.sh` は、落ちた検査の名前とログ（`lean/.lake/check-after-build/<検査の名前>.log`）を表示する。一つだけ打ち直すときは、そのスクリプトを単独で打つ。
 
 Lean の依存（mathlib を含む `lean/.lake/packages`）は `scripts/use-shared-dependencies.sh` だけで用意する。
 マシンに 1 つだけ置いた書き込み禁止の共有のディレクトリを指すので、`lake update` を打たない（権限で失敗する）。
@@ -401,6 +412,10 @@ Lean の依存（mathlib を含む `lean/.lake/packages`）は `scripts/use-shar
 同じマシンで複数のビルドが走ると一回の検証が一時間を超え、rebase のたびに検証をやり直した回が打ち切られた。
 lake は入力のハッシュが一致する成果物だけを使うので、写した成果物が別のコミットのものでも、変わったモジュールと下流だけが作り直される
 （実測: 写した後の `lake build` は約 60 モジュールだけを作り直した）。
+成果物（`.olean`・`.ilean`・`.c`）は実体を写さずに hard link にする。ディスクを使わず、`lean` が読み込む `.olean` のページキャッシュも
+作業ツリーどうしで分け合う（実体を写していた 2026-12-05 までは、作業ツリーごとに約 7.2GB を写し、同じ内容の `.olean` を作業ツリーの数だけ
+メモリに載せていた）。lake は作り直す前に古い成果物を消してから新しいファイルに書くので、片方の作り直しがもう片方の成果物を書き換えることはない。
+写し元には、全体を一度作り終えた（ライブラリの根の `Ising2DLambda.olean` が在る）作業ツリーのうち、根が最も新しいものを選ぶ。
 
 ## 並列の作業ストリーム: 式変形の書き方の統一（ユーザーの明示指示）
 
@@ -441,9 +456,10 @@ $(\because\ \dots)$」の形へ書き換える。** 対象は 2 つのプロジ�
 
 - **本文を 1 行も変えなかった tick でも作り直す。** 人間は `build/document.pdf` を開いたまま
   進み具合を見るので、ファイルが更新されないと「ループが止まった」ように見える。
-- 検証の一部としても同じコマンドを回すが（組めない文字・未解決参照・版面外へ出た行の検出）、
-  **それとは別に、tick の最後の状態で作り直すこと。** push のあとに台帳を直した場合など、
-  検証時点の PDF が最終状態とずれることがある。
+- 検証の一部としても同じコマンドを回す（組めない文字・未解決参照・版面外へ出た行の検出）。
+  PDF の入力は `content/` だけである（`tools/build-latex.ts`）。**検証で組んだ後に `content/` が変わったら
+  （rebase で取り込んだ他の変更を含む）、tick の最後の状態で組み直す。** 変わっていなければ、検証で組んだ PDF が
+  tick の最後の状態なので、組み直さなくてよい（台帳や MEMORY を直しても PDF は変わらない）。
 - 出力先は `structured-latex/build/document.pdf` で固定する（毎回同じパス。
   開いている PDF ビューアがそのまま更新を拾えるようにするため）。
 - PDF は生成物なので git では追跡しない（正本は `content/`）。**追跡しようとしない。**

@@ -54,6 +54,6 @@ bash ../../scripts/lean-concrete-general-theory/check.sh .   # 具体版が math
 ## 依存（mathlib）
 
 `lean-toolchain` と `lakefile.toml` の版は既存プロジェクト（`Ising2DLambda`・`Ising3DCut`）と
-同じ `v4.32.1` に揃えてある。自動ループの tick は、`lake-manifest.json` が一致していれば
-既存プロジェクトの `.lake/packages` を clone copy（copy-on-write）で持ち込む。
-実複製もダウンロードもしないためである。版を上げるときは全プロジェクト同時に上げる。
+同じ `v4.32.1` に揃えてある。`lake-manifest.json` が一致していれば、既存プロジェクトの
+`.lake/packages` を clone copy（copy-on-write）で持ち込めるので、mathlib の実複製もダウンロードも要らない。
+版を上げるときは全プロジェクト同時に上げる。
