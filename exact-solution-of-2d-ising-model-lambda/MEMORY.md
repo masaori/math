@@ -12,7 +12,7 @@
 
 - **Lean の点検の直し（2026-11-21、人の指示）**: 点検で四つの観点（繋がり・未定義の記号・一対一・分離）がどれも満たされていなかった。直す行を台帳の表に置いた（runbook「Lean の点検で見つかった直し」）。分離は `lean/scripts/check-concrete-necsuf-separation.sh` が Lean の環境の定数の依存で判定し、既に在る違反を台帳 `lean/concrete-necsuf-separation-ledger.txt` に載せた。台帳の行は減らすだけにする。検査の本体は 2026-11-21 にリポジトリ直下の `scripts/lean-concrete-necsuf-separation/` へ移し、全てのプロジェクトが同じ決まりで使う（このとき導出に数える名前を広げ、台帳から二行が外れた）。
 
-- **Kac--Ward の章の幾何の側の次の前進**: 幾何の側の、宣言が一つも届かないモジュール（`SmoothedSplitEdgeSequences`・`DualCellComponent` から）と、一部だけ届くモジュール（`ReversedParallelStaircaseTurning`・`StandardDualHeight` から）。代数の側の 31 モジュールは表「熱力学極限・道具の章と Kac--Ward の章の代数の側の残り」へ移った。
+- **Kac--Ward の章の幾何の側の次の前進**: 幾何の側の、宣言が一つも届かないモジュール（`SmoothedSplitEdgeSequences` から）と、一部だけ届くモジュール（`ReversedParallelStaircaseTurning`・`Turn` から）。代数の側の 31 モジュールは表「熱力学極限・道具の章と Kac--Ward の章の代数の側の残り」へ移った。
 - **Fisher 零点の章の繋がり**: 起点に届かない宣言は 37 行（台帳の表「Kac--Ward の章の幾何の側と Fisher 零点の章の残り」の末尾の行）。臨界点の実閉部分体への所属は臨界点の定義で述べ、先頭距離の詰め寄りの主定理の結論は零点の詰め寄りの言明である。次は定義「臨界点」の文から、正錐への所属と正の根の一意性の主張を外す。
 - **一週間で終える段取り（2026-12-05、人の指示）**: 期限 2026-12-12 に点検の四つの台帳（分離・一対一・繋がり・一般論）を 0 行にする。台帳の残りは、触る Lean の章が重ならない三つの表（代数的固有値・臨界指数の章と一般論の検査、熱力学極限・道具の章と Kac--Ward の章の代数の側、Kac--Ward の章の幾何の側と Fisher 零点の章）に分けて並行して進める（runbook「一週間で終える段取り」「表を分けて並行して進める」）。研究管理は毎回、無駄を少なくとも一つ直す。
 - **代数的固有値の章の次の前進**: 【一般論】広げた接頭辞での検査の初回、【繋がり】マッチングを対の族で述べる 4 行、続けて代数的固有値の章の届かない宣言（58 行。Fisher 零点の章の行は別の表へ移った）。一対一・分離の台帳は 0 行。
@@ -29,6 +29,7 @@
 ## 運用上の決まり（効き続ける制約だけ）
 
 - **Lean の依存は作業ツリーの外で共有する。** `lake build` の前に `lean/scripts/use-shared-dependencies.sh` を打つ。`lake update` を打たない（共有ディレクトリは書き込み禁止）。手順は `lean/README.md` の「セットアップと検証」。
+- **検証は変更を全て終えてから一度だけ回す。** 編集の途中は、変えたモジュールだけを `lake build Ising2DLambda.<モジュールの名前>` で作る。`lake build` の後の Lean の五つの検査は `lean/scripts/check-after-build.sh` で同時に回す。ビルド済みの成果物は `lean/scripts/seed-build-from-other-worktrees.sh` が別の作業ツリーから hard link で取り込む（runbook「1 tick の実行手順」の手順 4・5 と「検証コマンド」）。
 - **PDF は Linux では CJK フォントを指定して組む**: `ISING_LAMBDA_PDF_CJK_MAIN_FONT="Noto Serif CJK JP"` `ISING_LAMBDA_PDF_CJK_SANS_FONT="Noto Sans CJK JP"`。フォントの不在を本文の欠陥と誤診しない（runbook「PDF を毎 tick 更新する」）。 `npm run check` も同じ組版入力を書き出すので、PDF 生成と同時に実行しない。
 - **回の記録はリポジトリに置かない。** 台帳・MEMORY・runbook には、行の状態と研究のいまの状態だけを書き換えて置く（runbook「回の記録はリポジトリに置かない」）。
 - **本文で $u$ は方向単位ベクトルの名前。** Fourier 分解のモード変数には $u,w$ を使わず $\varpi,\varsigma$ を使う（1 記号 1 意味）。

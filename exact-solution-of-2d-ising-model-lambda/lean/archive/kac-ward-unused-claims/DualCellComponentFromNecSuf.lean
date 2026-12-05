@@ -1,3 +1,4 @@
+/- 退避: 本文の主定理の閉包に入らない「双対一歩で到達できるセル集合」の節を参照用ノート「不採用経路: 閉歩道を避ける双対辺の到達セル集合」へ移したため退避した（元は Ising2DLambda/KacWard/DualCellComponentFromNecSuf.lean）。ビルドの対象ではない。 -/
 import Ising2DLambda.KacWard.DualCellComponent
 import Ising2DLambda.NecSuf.KacWard.DualCellComponent
 

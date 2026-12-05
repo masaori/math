@@ -1280,8 +1280,6 @@ import Ising2DLambda.NecSuf.KacWard.ClosedWalkRotationPhase
 import Ising2DLambda.KacWard.ClosedWalkRotationPhase
 import Ising2DLambda.NecSuf.KacWard.CyclicTurningVanishes
 import Ising2DLambda.KacWard.CyclicTurningVanishes
-import Ising2DLambda.NecSuf.KacWard.ClosedWalkRotationNumberSign
-import Ising2DLambda.KacWard.ClosedWalkRotationNumberSign
 import Ising2DLambda.NecSuf.KacWard.ReconnectionTurningDifference
 import Ising2DLambda.KacWard.ReconnectionTurningDifference
 import Ising2DLambda.NecSuf.KacWard.TransverseCrossing
@@ -1353,8 +1351,6 @@ import Ising2DLambda.NecSuf.KacWard.SmoothingSplitMutualCrossing
 import Ising2DLambda.KacWard.SmoothingSplitMutualCrossing
 import Ising2DLambda.NecSuf.KacWard.SmoothingSplitCrossingDescent
 import Ising2DLambda.KacWard.SmoothingSplitCrossingDescent
-import Ising2DLambda.NecSuf.KacWard.CrossingFreeSignCounterexample
-import Ising2DLambda.KacWard.CrossingFreeSignCounterexample
 import Ising2DLambda.NecSuf.KacWard.EdgeSimpleReconnection
 import Ising2DLambda.KacWard.EdgeSimpleReconnection
 import Ising2DLambda.NecSuf.KacWard.ContactSplitConnections
@@ -1701,7 +1697,6 @@ import Ising2DLambda.NecSuf.KacWard.CellBoundaryWinding
 import Ising2DLambda.KacWard.CellBoundaryWinding
 import Ising2DLambda.KacWard.WalkEqualsCellBoundary
 import Ising2DLambda.NecSuf.KacWard.WalkEqualsCellBoundary
-import Ising2DLambda.KacWard.WalkEqualsCellBoundaryFromNecSuf
 import Ising2DLambda.KacWard.CellSetBoundaryCoefficients
 import Ising2DLambda.NecSuf.KacWard.CellSetBoundaryCoefficients
 import Ising2DLambda.KacWard.CellSetBoundaryCoefficientsFromNecSuf
@@ -1709,9 +1704,6 @@ import Ising2DLambda.KacWard.HeightOneBoundarySupport
 import Ising2DLambda.NecSuf.KacWard.HeightOneBoundarySupport
 import Ising2DLambda.KacWard.VertexSimpleIncidentEdges
 import Ising2DLambda.NecSuf.KacWard.VertexSimpleIncidentEdges
-import Ising2DLambda.KacWard.DualCellComponent
-import Ising2DLambda.NecSuf.KacWard.DualCellComponent
-import Ising2DLambda.KacWard.DualCellComponentFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.DirectedWindingParity
 import Ising2DLambda.KacWard.DirectedWindingParity
 import Ising2DLambda.KacWard.RepresentativeIncrement
@@ -2456,7 +2448,6 @@ import Ising2DLambda.KacWard.CellGridIncidentParityFromNecSuf
 import Ising2DLambda.KacWard.CellVertexGraphFromNecSuf
 import Ising2DLambda.KacWard.ClosedWalkIncidenceParityFromNecSuf
 import Ising2DLambda.KacWard.ClosedWalkRotationNumberFromNecSuf
-import Ising2DLambda.KacWard.ClosedWalkRotationNumberSignFromNecSuf
 import Ising2DLambda.KacWard.ClosedWalkRotationPhaseFromNecSuf
 import Ising2DLambda.KacWard.ConnectedCellCornersFromNecSuf
 import Ising2DLambda.KacWard.CellVertexGraphConnectedFromNecSuf
@@ -2477,7 +2468,6 @@ import Ising2DLambda.KacWard.SmoothingCyclicTurningInvarianceWalkFromNecSuf
 import Ising2DLambda.KacWard.SmoothingSplitMutualCrossingFromNecSuf
 import Ising2DLambda.KacWard.ContactSplitPairDescentFromNecSuf
 import Ising2DLambda.KacWard.ContactSplitTurningUpdateFromNecSuf
-import Ising2DLambda.KacWard.CrossingFreeSignCounterexampleFromNecSuf
 import Ising2DLambda.KacWard.CrossingNumberVertexDecompositionFromNecSuf
 import Ising2DLambda.KacWard.CyclicTurningVanishesFromNecSuf
 import Ising2DLambda.KacWard.DeterminantConstantTermFromNecSuf

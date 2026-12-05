@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-check_dir = Path("sagemath/check/walk-equals-cell-boundary-winding-zero").resolve()
+check_dir = Path("sagemath/archive/walk-equals-cell-boundary-winding-zero").resolve()
 load(str(check_dir / "check_horizontal.sage"))
 load(str(check_dir / "check_vertical.sage"))
 load(str(check_dir / "check_two_cell_boundary.sage"))

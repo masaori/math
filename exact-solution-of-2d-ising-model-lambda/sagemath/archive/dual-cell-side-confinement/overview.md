@@ -1,6 +1,6 @@
 # 双対一歩で閉じたセル集合への到達路の閉じ込め
 
-**対象ラベル**: `claim_dual_cell_side_confinement`
+**退避した対象ラベル**: `claim_dual_cell_side_confinement`
 
 **結果**: 2026-11-04、整数による有限グラフの厳密検算 2964 件が通過した。一般の場合は Lean 具体版・必要十分版で証明した。
 

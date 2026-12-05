@@ -1,3 +1,4 @@
+/- 退避: 本文の主定理の閉包に入らない「境界鎖と係数が一致する閉歩道の巻き付きは零である」を参照用ノート「不採用経路: 境界鎖と係数が一致する閉歩道の巻き付き」へ移したため退避した（元は Ising2DLambda/KacWard/WalkEqualsCellBoundaryFromNecSuf.lean）。ビルドの対象ではない。 -/
 import Ising2DLambda.KacWard.WalkEqualsCellBoundary
 import Ising2DLambda.NecSuf.KacWard.WalkEqualsCellBoundary
 
