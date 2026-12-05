@@ -17,6 +17,7 @@
 
 ## 次回やること
 
+- 2026-12-05（研究管理）: リポジトリ直下の structured-latex/ が masaori/structured-latex の submodule になった（固定先 16e9bc283）。作業ツリーでは研究の検査の前に `git submodule update --init structured-latex` と `(cd structured-latex && pnpm install --frozen-lockfile)` を打つ。固定した版で npm run gen（差分なし）・npm run check・build:html・verify-check-linkage・verify-label-correspondence を打ち直して通った。本文・Lean・台帳は 12/3 から変わっておらず、ゴールに着いたまま。積み上げの連続実行は止めたまま。
 - 2026-12-04（研究管理）: 12/3 から本文・Lean・台帳とリポジトリ直下の規約・検査（CLAUDE.md・AGENTS.md・docs/context/・structured-latex/・scripts/）に変更は無く、ゴールに着いたままである。積み上げの連続実行は止めたまま、台帳に行を足さない。
 - 2026-12-03（研究管理）: ゴールに着いた。最後の一行の後に、記述・SageMath の対応・Lean の全検査（lake build・sorry・分離・一般論・繋がり・一対一・未定義の記号・使わない仮定）を打ち直して全て通ったので、証明の積み上げの連続実行を止めた。リポジトリの検証の規約が変わったら、研究管理が検査を打ち直し、要る行を台帳に足して積み上げを再開する。
 - 2026-11-30: 一対一の系「Jordan–Wigner 行列への接続」の行も済み（一対一の台帳 53→0 行）。Lean の点検の四つの観点（分離・繋がり・一対一・未定義の記号）の台帳は全て空になり、状態台帳の「次の一歩」に未着手の行は無い。ラベルの無い定理（e を任意の族にした本体など）を経由すると、検査はその中身までたどり、本文が引かない主張を使ったと数える。本文の定理を引く段は、ラベル付きの定理の宣言を直に引く。
