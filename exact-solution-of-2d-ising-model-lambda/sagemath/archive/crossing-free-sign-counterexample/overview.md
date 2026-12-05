@@ -1,8 +1,8 @@
 # 横断数零だけでは回転位相符号が決まらない反例
 
-**対象ラベル**: `claim_crossing_free_sign_counterexample`
+**退避した対象ラベル**: `claim_crossing_free_sign_counterexample`
 
-- 実行: `sage sagemath/check/crossing-free-sign-counterexample/check.sage`
+- 実行: `sage sagemath/archive/crossing-free-sign-counterexample/check.sage`
 - 状態: PASS（2026-10-31 に再実行）
 - 使用する環: `ZZ` と有限集合だけ。浮動小数点は使わない。
 

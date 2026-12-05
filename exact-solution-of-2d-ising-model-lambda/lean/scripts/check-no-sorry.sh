@@ -2263,9 +2263,6 @@ targets=(
   Ising2DLambda.KacWard.cyclicTotalTurning_residue_eq_zero
   Ising2DLambda.KacWard.four_dvd_cyclicTotalTurning
   Ising2DLambda.KacWard.cyclicTotalTurning_residue_eq_zero_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.zpow_four_mul_eq_neg_one_zpow_necSuf
-  Ising2DLambda.KacWard.closed_walk_rotation_phase_sign
-  Ising2DLambda.KacWard.closed_walk_rotation_phase_sign_from_necSuf
   Ising2DLambda.NecSuf.KacWard.dvd_four_bounded_mem_necSuf
   Ising2DLambda.KacWard.reconnection_turning_difference
   Ising2DLambda.KacWard.reconnection_turning_difference_from_necSuf
@@ -2315,9 +2312,6 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.smoothing_split_crossing_descent_necSuf
   Ising2DLambda.KacWard.smoothing_split_crossing_descent
   Ising2DLambda.KacWard.smoothing_split_crossing_descent_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.crossingFreeSignCounterexample_necSuf
-  Ising2DLambda.KacWard.crossingFreeSignCounterexample
-  Ising2DLambda.KacWard.crossingFreeSignCounterexample_from_necSuf
   Ising2DLambda.NecSuf.KacWard.reversal_avoidance_necSuf
   Ising2DLambda.KacWard.edgeSimpleReconnectionNonbacktracking
   Ising2DLambda.KacWard.edgeSimpleReconnectionNonbacktracking_from_necSuf
