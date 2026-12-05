@@ -1,3 +1,5 @@
+/- 退避: 参照用ノート「不採用経路: 置換符号の動く軌道ごとの分解」の Lean（元は Ising2DLambda/KacWard/PermutationSignOrbitProductFromNecSuf.lean）。
+どの本文ブロックも引かず、起点の主定理の依存に入らないため退避した。ビルドの対象ではない。 -/
 import Ising2DLambda.KacWard.PermutationSignOrbitProduct
 import Ising2DLambda.NecSuf.KacWard.PermutationSignOrbitProduct
 

@@ -1,3 +1,5 @@
+/- 退避: 参照用ノート「不採用経路: 置換の反復と最小回帰時刻／動く辺の軌道列の閉路性」の Lean（元は Ising2DLambda/KacWard/MovedOrbitClosedWalkFromNecSuf.lean）。
+どの本文ブロックも引かず、起点の主定理の依存に入らないため退避した。ビルドの対象ではない。 -/
 /- 具体版が必要十分版の特殊化として得られることの導出。 -/
 import Ising2DLambda.KacWard.MovedOrbitClosedWalk
 import Ising2DLambda.NecSuf.KacWard.MovedOrbitClosedWalk

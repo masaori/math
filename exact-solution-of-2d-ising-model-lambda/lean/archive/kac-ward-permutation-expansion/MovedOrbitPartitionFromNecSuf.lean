@@ -1,3 +1,5 @@
+/- 退避: 参照用ノート「不採用経路: 動く辺の軌道族による分割」の Lean（元は Ising2DLambda/KacWard/MovedOrbitPartitionFromNecSuf.lean）。
+どの本文ブロックも引かず、起点の主定理の依存に入らないため退避した。ビルドの対象ではない。 -/
 import Ising2DLambda.KacWard.MovedOrbitPartition
 import Ising2DLambda.NecSuf.KacWard.MovedOrbitPartition
 

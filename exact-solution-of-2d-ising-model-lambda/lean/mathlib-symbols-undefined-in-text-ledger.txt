@@ -9534,6 +9534,7 @@ Ising2DLambda.KacWard.finiteTorusPolynomial_map_qbar	Polynomial.map@Int,Ising2DL
 Ising2DLambda.KacWard.finiteTorusPolynomial_map_qbar	Polynomial@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
 Ising2DLambda.KacWard.finiteTransposition	LinearOrder
 Ising2DLambda.KacWard.finiteTransposition	ite@?,Eq@?
+<<<<<<< HEAD
 Ising2DLambda.KacWard.finiteTranspositionChain	LinearOrder
 Ising2DLambda.KacWard.finiteTranspositionChain	List
 Ising2DLambda.KacWard.finiteTranspositionChain	List.cons
@@ -9568,6 +9569,8 @@ Ising2DLambda.KacWard.finiteTranspositionChain_apply_of_notMem	Fintype
 Ising2DLambda.KacWard.finiteTranspositionChain_apply_of_notMem	LinearOrder
 Ising2DLambda.KacWard.finiteTranspositionChain_apply_of_notMem	List
 Ising2DLambda.KacWard.finiteTranspositionChain_apply_of_notMem	Membership.mem@?,List@List.instMembership
+=======
+>>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.finiteTranspositionPerm	Equiv.mk
 Ising2DLambda.KacWard.finiteTranspositionPerm	LinearOrder
 Ising2DLambda.KacWard.finiteTranspositionPerm_apply	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
@@ -10527,6 +10530,7 @@ Ising2DLambda.KacWard.iterate_color_parity	Membership.mem@Ising2DLambda.KacWard.
 Ising2DLambda.KacWard.iterate_color_parity	Membership.mem@Subtype,Set@Set.instMembership
 Ising2DLambda.KacWard.iterate_color_parity	Set
 Ising2DLambda.KacWard.iterate_color_parity	Subtype
+<<<<<<< HEAD
 Ising2DLambda.KacWard.iterate_ne_of_lt_orbitPeriod	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
 Ising2DLambda.KacWard.iterate_ne_of_lt_orbitPeriod	Fintype
 Ising2DLambda.KacWard.iterate_ne_of_lt_orbitPeriod	LinearOrder
@@ -10535,6 +10539,8 @@ Ising2DLambda.KacWard.iterate_orbitPeriod	DFunLike.coe@Equiv.Perm,?,fun@EquivLik
 Ising2DLambda.KacWard.iterate_orbitPeriod	Fintype
 Ising2DLambda.KacWard.iterate_orbitPeriod	LinearOrder
 Ising2DLambda.KacWard.iterate_orbitPeriod	Nat.iterate
+=======
+>>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.iterate_succ_val	Classical.propDecidable
 Ising2DLambda.KacWard.iterate_succ_val	DFunLike.coe@Equiv.Perm,Subtype,fun@EquivLike.toFunLike
 Ising2DLambda.KacWard.iterate_succ_val	Finset
@@ -10646,25 +10652,6 @@ Ising2DLambda.KacWard.kacWardDeterminant_squareRoot_eq_signedEvenSubgraphPolynom
 Ising2DLambda.KacWard.kacWardDeterminant_squareRoot_eq_signedEvenSubgraphPolynomial	Neg.neg@Ising2DLambda.AlgebraicEigenvalue.Qbar@SubNegZeroMonoid.toNegZeroClass
 Ising2DLambda.KacWard.kacWardDeterminant_squareRoot_eq_signedEvenSubgraphPolynomial	OfNat.ofNat@Ising2DLambda.AlgebraicEigenvalue.Qbar,1@One.toOfNat1
 Ising2DLambda.KacWard.kacWardDeterminant_squareRoot_eq_signedEvenSubgraphPolynomial	Polynomial.map@Int,Ising2DLambda.AlgebraicEigenvalue.Qbar@Int.instSemiring,Semifield.toDivisionSemiring
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	DFunLike.coe@RingHom,Ising2DLambda.AlgebraicEigenvalue.Qbar,fun@RingHom.instFunLike
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	DecidableEq
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	Finset
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	Finset.filter@?,fun@?
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	Finset.prod@?,Ising2DLambda.AlgebraicEigenvalue.QbarPoly@CommRing.toCommMonoid
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	Finset.prod@?,Polynomial@CommRing.toCommMonoid
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	Finset.prod@Finset,Polynomial@CommRing.toCommMonoid
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	Finset.univ@?@?
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	Fintype
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	HMul.hMul@Ising2DLambda.AlgebraicEigenvalue.QbarPoly,Polynomial,Ising2DLambda.AlgebraicEigenvalue.QbarPoly@Polynomial.instMul
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	HMul.hMul@Polynomial,Polynomial,Polynomial@Polynomial.instMul
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	HPow.hPow@Polynomial,Nat,Polynomial@NPow.toPow
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	Matrix@?,?,Ising2DLambda.AlgebraicEigenvalue.Qbar
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	Neg.neg@Polynomial@Polynomial.instNeg
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	Polynomial.C@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	Polynomial.X@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	Polynomial@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
-Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization	RingHom@Ising2DLambda.AlgebraicEigenvalue.Qbar,Polynomial@Semiring.toNonAssocSemiring,Semiring.toNonAssocSemiring
 Ising2DLambda.KacWard.kacWardPolynomialMatrix	DFunLike.coe@RingHom,Ising2DLambda.AlgebraicEigenvalue.Qbar,fun@RingHom.instFunLike
 Ising2DLambda.KacWard.kacWardPolynomialMatrix	DecidableEq
 Ising2DLambda.KacWard.kacWardPolynomialMatrix	HSMul.hSMul@Polynomial,Matrix[?,?,Polynomial],Matrix[?,?,Polynomial]@Matrix.smul
@@ -10677,49 +10664,6 @@ Ising2DLambda.KacWard.kacWardPolynomialMatrix	Polynomial.C@Ising2DLambda.Algebra
 Ising2DLambda.KacWard.kacWardPolynomialMatrix	Polynomial.X@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
 Ising2DLambda.KacWard.kacWardPolynomialMatrix	Polynomial@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
 Ising2DLambda.KacWard.kacWardPolynomialMatrix	RingHom@Ising2DLambda.AlgebraicEigenvalue.Qbar,Polynomial@Semiring.toNonAssocSemiring,Semiring.toNonAssocSemiring
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	DFunLike.coe@RingHom,Ising2DLambda.AlgebraicEigenvalue.Qbar,fun@RingHom.instFunLike
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	Finset
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	Finset.prod@?,Polynomial@CommRing.toCommMonoid
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	Finset.prod@Finset,Ising2DLambda.AlgebraicEigenvalue.QbarPoly@CommRing.toCommMonoid
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	Finset.sum@Equiv.Perm,Ising2DLambda.AlgebraicEigenvalue.QbarPoly@Polynomial.semiring
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	Finset.univ@Equiv.Perm@Equiv.instFintype
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	Fintype
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	HMul.hMul@Polynomial,Polynomial,Ising2DLambda.AlgebraicEigenvalue.QbarPoly@Polynomial.instMul
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	HPow.hPow@Polynomial,Nat,Polynomial@NPow.toPow
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	LinearOrder
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	Matrix@?,?,Ising2DLambda.AlgebraicEigenvalue.Qbar
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	Neg.neg@Polynomial@Polynomial.instNeg
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	OfNat.ofNat@Ising2DLambda.AlgebraicEigenvalue.Qbar,0@Zero.toOfNat0
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	Polynomial.C@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	Polynomial.X@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	Polynomial@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
-Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product	RingHom@Ising2DLambda.AlgebraicEigenvalue.Qbar,Polynomial@Semiring.toNonAssocSemiring,Semiring.toNonAssocSemiring
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm	DFunLike.coe@RingHom,Ising2DLambda.AlgebraicEigenvalue.Qbar,fun@RingHom.instFunLike
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm	Fintype
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm	HMul.hMul@Polynomial,Ising2DLambda.AlgebraicEigenvalue.QbarPoly,Polynomial@Polynomial.instMul
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm	Int.cast@Ising2DLambda.AlgebraicEigenvalue.Qbar@Ring.toAddGroupWithOne
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm	LinearOrder
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm	Matrix@?,?,Ising2DLambda.AlgebraicEigenvalue.Qbar
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm	Polynomial.C@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm	Polynomial@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm	RingHom@Ising2DLambda.AlgebraicEigenvalue.Qbar,Polynomial@Semiring.toNonAssocSemiring,Semiring.toNonAssocSemiring
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	DFunLike.coe@RingHom,Ising2DLambda.AlgebraicEigenvalue.Qbar,fun@RingHom.instFunLike
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	Finset
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	Finset.prod@?,Polynomial@CommRing.toCommMonoid
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	Finset.prod@Finset,Ising2DLambda.AlgebraicEigenvalue.QbarPoly@CommRing.toCommMonoid
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	Fintype
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	HMul.hMul@Polynomial,Polynomial,Ising2DLambda.AlgebraicEigenvalue.QbarPoly@Polynomial.instMul
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	HPow.hPow@Polynomial,Nat,Polynomial@NPow.toPow
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	LinearOrder
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	Matrix@?,?,Ising2DLambda.AlgebraicEigenvalue.Qbar
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	Neg.neg@Polynomial@Polynomial.instNeg
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	OfNat.ofNat@Ising2DLambda.AlgebraicEigenvalue.Qbar,0@Zero.toOfNat0
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	Polynomial.C@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	Polynomial.X@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	Polynomial@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
-Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product	RingHom@Ising2DLambda.AlgebraicEigenvalue.Qbar,Polynomial@Semiring.toNonAssocSemiring,Semiring.toNonAssocSemiring
 Ising2DLambda.KacWard.kacWardTransitionMatrix	Finset
 Ising2DLambda.KacWard.kacWardTransitionMatrix	HMul.hMul@Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar@instDistribOfSemiring
 Ising2DLambda.KacWard.kacWardTransitionMatrix	Int.cast@Ising2DLambda.AlgebraicEigenvalue.Qbar@Ring.toAddGroupWithOne
@@ -11008,6 +10952,7 @@ Ising2DLambda.KacWard.mem_modeInversionOrbits	Membership.mem@Ising2DLambda.Algeb
 Ising2DLambda.KacWard.mem_modeInversionOrbits	NeZero@Nat@Nat.instMulZeroClass
 Ising2DLambda.KacWard.mem_modeInversionOrbits	Set
 Ising2DLambda.KacWard.mem_modeInversionOrbits	Subtype.val
+<<<<<<< HEAD
 Ising2DLambda.KacWard.mem_movedEdgeOrbitSet	DecidableEq
 Ising2DLambda.KacWard.mem_movedEdgeOrbitSet	Finset
 Ising2DLambda.KacWard.mem_movedEdgeOrbitSet	Fintype
@@ -11037,6 +10982,10 @@ Ising2DLambda.KacWard.mem_orbitTail_iff	LinearOrder
 Ising2DLambda.KacWard.mem_orbitTail_iff	List
 Ising2DLambda.KacWard.mem_orbitTail_iff	Membership.mem@?,List@List.instMembership
 Ising2DLambda.KacWard.mem_orbitTail_iff	Nat.iterate
+=======
+Ising2DLambda.KacWard.mem_nonbacktrackingSuccessors_reversal	Finset
+Ising2DLambda.KacWard.mem_nonbacktrackingSuccessors_reversal	Membership.mem@Ising2DLambda.KacWard.OrientedEdge,Finset@SetLike.instMembership
+>>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.mem_selectedPortNumbers_iff	Bool
 Ising2DLambda.KacWard.mem_selectedPortNumbers_iff	DFunLike.coe@Equiv,Prod,fun@EquivLike.toFunLike
 Ising2DLambda.KacWard.mem_selectedPortNumbers_iff	Equiv
@@ -11057,6 +11006,7 @@ Ising2DLambda.KacWard.mem_transpositionInversionSet	Fintype
 Ising2DLambda.KacWard.mem_transpositionInversionSet	LT.lt@?@Lattice.toSemilatticeInf
 Ising2DLambda.KacWard.mem_transpositionInversionSet	LinearOrder
 Ising2DLambda.KacWard.mem_transpositionInversionSet	Membership.mem@Prod,Finset@SetLike.instMembership
+<<<<<<< HEAD
 Ising2DLambda.KacWard.minimalReturnTime	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
 Ising2DLambda.KacWard.minimalReturnTime	DecidableEq
 Ising2DLambda.KacWard.minimalReturnTime	Fintype
@@ -11072,6 +11022,9 @@ Ising2DLambda.KacWard.minimalReturnTime_return	DFunLike.coe@Equiv.Perm,?,fun@Equ
 Ising2DLambda.KacWard.minimalReturnTime_return	DecidableEq
 Ising2DLambda.KacWard.minimalReturnTime_return	Fintype
 Ising2DLambda.KacWard.minimalReturnTime_return	Nat.iterate
+=======
+Ising2DLambda.KacWard.mod_succ_of_lt_double	HAdd.hAdd@Nat,Nat,Nat@instAddNat
+>>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.mod_succ_of_lt_double	HMod.hMod@Nat,Nat,Nat@Nat.instMod
 Ising2DLambda.KacWard.mod_succ_of_lt_double	ite@Nat,LT.lt@Nat.decLt
 Ising2DLambda.KacWard.modeBlockMatrix	Classical.propDecidable
@@ -11311,31 +11264,6 @@ Ising2DLambda.KacWard.mode_inversion_orbit_cardinality	Membership.mem@Prod,Finse
 Ising2DLambda.KacWard.mode_inversion_orbit_cardinality	Neg.neg@Ising2DLambda.AlgebraicEigenvalue.Qbar@SubNegZeroMonoid.toNegZeroClass
 Ising2DLambda.KacWard.mode_inversion_orbit_cardinality	OfNat.ofNat@Ising2DLambda.AlgebraicEigenvalue.Qbar,1@One.toOfNat1
 Ising2DLambda.KacWard.mode_inversion_orbit_cardinality	Set
-Ising2DLambda.KacWard.movedEdgeOrbitSet	DecidableEq
-Ising2DLambda.KacWard.movedEdgeOrbitSet	Finset
-Ising2DLambda.KacWard.movedEdgeOrbitSet	Finset.image@?,Finset@?
-Ising2DLambda.KacWard.movedEdgeOrbitSet	Fintype
-Ising2DLambda.KacWard.movedEdgeOrbitSet_partition	DecidableEq
-Ising2DLambda.KacWard.movedEdgeOrbitSet_partition	Disjoint@Finset@Finset.instPartialOrder,Finset.instOrderBot
-Ising2DLambda.KacWard.movedEdgeOrbitSet_partition	Finset
-Ising2DLambda.KacWard.movedEdgeOrbitSet_partition	Finset.Nonempty
-Ising2DLambda.KacWard.movedEdgeOrbitSet_partition	Finset.biUnion@Finset,?@?
-Ising2DLambda.KacWard.movedEdgeOrbitSet_partition	Fintype
-Ising2DLambda.KacWard.movedEdgeOrbitSet_partition	Membership.mem@Finset,Finset@SetLike.instMembership
-Ising2DLambda.KacWard.movedEdgeOrbitSet_partition	id
-Ising2DLambda.KacWard.movedEdgeSet	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.movedEdgeSet	DecidableEq
-Ising2DLambda.KacWard.movedEdgeSet	Finset
-Ising2DLambda.KacWard.movedEdgeSet	Finset.filter@?,fun@?
-Ising2DLambda.KacWard.movedEdgeSet	Finset.univ@?@?
-Ising2DLambda.KacWard.movedEdgeSet	Fintype
-Ising2DLambda.KacWard.movedOrbit	Classical.propDecidable
-Ising2DLambda.KacWard.movedOrbit	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.movedOrbit	Finset
-Ising2DLambda.KacWard.movedOrbit	Finset.filter@?,fun@?
-Ising2DLambda.KacWard.movedOrbit	Finset.univ@?@?
-Ising2DLambda.KacWard.movedOrbit	Fintype
-Ising2DLambda.KacWard.movedOrbit	Nat.iterate
 Ising2DLambda.KacWard.movedOrbitWeight_phase_twist	Bool
 Ising2DLambda.KacWard.movedOrbitWeight_phase_twist	Bool.toNat
 Ising2DLambda.KacWard.movedOrbitWeight_phase_twist	HMod.hMod@Nat,Nat,Nat@Nat.instMod
@@ -11353,6 +11281,7 @@ Ising2DLambda.KacWard.movedOrbitWeight_phase_twist	List.sum@Nat@instAddNat,Nat.i
 Ising2DLambda.KacWard.movedOrbitWeight_phase_twist	Membership.mem@Ising2DLambda.KacWard.OrientedEdge,List@List.instMembership
 Ising2DLambda.KacWard.movedOrbitWeight_phase_twist	Neg.neg@Ising2DLambda.AlgebraicEigenvalue.Qbar@SubNegZeroMonoid.toNegZeroClass
 Ising2DLambda.KacWard.movedOrbitWeight_phase_twist	OfNat.ofNat@Ising2DLambda.AlgebraicEigenvalue.Qbar,1@One.toOfNat1
+<<<<<<< HEAD
 Ising2DLambda.KacWard.movedOrbit_closed_nonbacktracking	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
 Ising2DLambda.KacWard.movedOrbit_closed_nonbacktracking	DecidableEq
 Ising2DLambda.KacWard.movedOrbit_closed_nonbacktracking	Fintype
@@ -11376,6 +11305,9 @@ Ising2DLambda.KacWard.movedOrbit_subset_of_mem	Finset
 Ising2DLambda.KacWard.movedOrbit_subset_of_mem	Fintype
 Ising2DLambda.KacWard.movedOrbit_subset_of_mem	LE.le@Finset@Finset.instPartialOrder
 Ising2DLambda.KacWard.movedOrbit_subset_of_mem	Membership.mem@?,Finset@SetLike.instMembership
+=======
+Ising2DLambda.KacWard.natAbs_pos_of_product_pos	HMul.hMul@Nat,Nat,Nat@instMulNat
+>>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.natAbs_pos_of_product_pos	Int.natAbs
 Ising2DLambda.KacWard.natCast_eq_neg_one_iff_of_lt	Nat.cast@ZMod@Ring.toAddGroupWithOne
 Ising2DLambda.KacWard.natCast_eq_neg_one_iff_of_lt	Neg.neg@ZMod@SubNegZeroMonoid.toNegZeroClass
@@ -11445,10 +11377,15 @@ Ising2DLambda.KacWard.negatedParallelStaircase_turnValue_sum_eq	Int.natAbs
 Ising2DLambda.KacWard.negatedParallelStaircase_turning_via_projection	Int.natAbs
 Ising2DLambda.KacWard.negatedParallelStaircase_turning_via_projection	NeZero@Nat@Nat.instMulZeroClass
 Ising2DLambda.KacWard.negatedParallelStaircase_turning_zero	Int.natAbs
+<<<<<<< HEAD
 Ising2DLambda.KacWard.nodup_cons_orbitTail	Fintype
 Ising2DLambda.KacWard.nodup_cons_orbitTail	LinearOrder
 Ising2DLambda.KacWard.nodup_cons_orbitTail	List.Nodup
 Ising2DLambda.KacWard.nodup_cons_orbitTail	List.cons
+=======
+Ising2DLambda.KacWard.negatedParallelStaircase_turning_zero	LT.lt@Nat@instLTNat
+Ising2DLambda.KacWard.negatedParallelStaircase_turning_zero	OfNat.ofNat@Int,0@instOfNat
+>>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.nonbacktrackingEdgeSequence	Fin.castSucc
 Ising2DLambda.KacWard.nonbacktrackingEdgeSequence	Fin.succ
 Ising2DLambda.KacWard.nonbacktrackingEdgeSequence	Finset
@@ -11793,13 +11730,6 @@ Ising2DLambda.KacWard.one_walk_edge_four_incidence	NeZero@Nat@Nat.instMulZeroCla
 Ising2DLambda.KacWard.one_walk_edge_four_incidence	OfNat.ofNat@ZMod,1@One.toOfNat1
 Ising2DLambda.KacWard.one_walk_edge_four_incidence	ite@Nat,Eq@Ising2DLambda.PartitionPolynomial.instDecidableEqEdge
 Ising2DLambda.KacWard.one_walk_edge_four_incidence	ite@Nat,Eq@Ising2DLambda.PartitionPolynomial.instDecidableEqVertex
-Ising2DLambda.KacWard.orbitChainPerm	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.orbitChainPerm	Exists.choose
-Ising2DLambda.KacWard.orbitChainPerm	Finset
-Ising2DLambda.KacWard.orbitChainPerm	Fintype
-Ising2DLambda.KacWard.orbitChainPerm	LinearOrder
-Ising2DLambda.KacWard.orbitChainPerm	OfNat.ofNat@Equiv.Perm,1@One.toOfNat1
-Ising2DLambda.KacWard.orbitChainPerm	dite@Equiv.Perm,Exists@Fintype.decidableExistsFintype
 Ising2DLambda.KacWard.orbitDispersion	Finset
 Ising2DLambda.KacWard.orbitDispersion_eq	Membership.mem@Ising2DLambda.AlgebraicEigenvalue.Qbar,Set@Set.instMembership
 Ising2DLambda.KacWard.orbitDispersion_eq	NeZero@Nat@Nat.instMulZeroClass
@@ -11865,7 +11795,6 @@ Ising2DLambda.KacWard.orbitExplicitProduct_sq	HPow.hPow@Ising2DLambda.AlgebraicE
 Ising2DLambda.KacWard.orbitExplicitProduct_sq	NeZero@Nat@Nat.instMulZeroClass
 Ising2DLambda.KacWard.orbitExplicitProduct_sq	Neg.neg@Ising2DLambda.AlgebraicEigenvalue.Qbar@SubNegZeroMonoid.toNegZeroClass
 Ising2DLambda.KacWard.orbitExplicitProduct_sq	OfNat.ofNat@Ising2DLambda.AlgebraicEigenvalue.Qbar,1@One.toOfNat1
-Ising2DLambda.KacWard.orbitPeriod	Fintype
 Ising2DLambda.KacWard.orbitRepresentative	Exists.choose
 Ising2DLambda.KacWard.orbitRepresentative	Finset
 Ising2DLambda.KacWard.orbitRepresentative	Finset.Nonempty
@@ -11880,6 +11809,7 @@ Ising2DLambda.KacWard.orbitRepresentative_eq_one_one_iff	Singleton.singleton@Pro
 Ising2DLambda.KacWard.orbitRepresentative_mem	Finset
 Ising2DLambda.KacWard.orbitRepresentative_mem	Finset.Nonempty
 Ising2DLambda.KacWard.orbitRepresentative_mem	Membership.mem@Prod,Finset@SetLike.instMembership
+<<<<<<< HEAD
 Ising2DLambda.KacWard.orbitTail	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
 Ising2DLambda.KacWard.orbitTail	Fintype
 Ising2DLambda.KacWard.orbitTail	List
@@ -11896,6 +11826,9 @@ Ising2DLambda.KacWard.orbitTail_getElem	Nat.iterate
 Ising2DLambda.KacWard.orbitTail_length	Fintype
 Ising2DLambda.KacWard.orbitTail_length	LinearOrder
 Ising2DLambda.KacWard.orbitTail_length	List.length
+=======
+Ising2DLambda.KacWard.orderedIndexPair	HAdd.hAdd@Nat,Nat,Nat@instAddNat
+>>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.orderedIndexPair	LT.lt@Fin@instLTFin
 Ising2DLambda.KacWard.orderedIndexPair	ite@Prod,LT.lt@Fin.decLt
 Ising2DLambda.KacWard.orderedTwoPhaseStaircase	Decidable
@@ -12238,11 +12171,14 @@ Ising2DLambda.KacWard.perm_eq_iff_four_values	OfNat.ofNat@ZMod,0@Zero.toOfNat0
 Ising2DLambda.KacWard.perm_eq_iff_four_values	OfNat.ofNat@ZMod,1@One.toOfNat1
 Ising2DLambda.KacWard.perm_eq_iff_four_values	OfNat.ofNat@ZMod,2@instOfNatAtLeastTwo
 Ising2DLambda.KacWard.perm_eq_iff_four_values	OfNat.ofNat@ZMod,3@instOfNatAtLeastTwo
+<<<<<<< HEAD
 Ising2DLambda.KacWard.permutation_moved_iterate	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
 Ising2DLambda.KacWard.permutation_moved_iterate	Nat.iterate
 Ising2DLambda.KacWard.permutation_power_return	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
 Ising2DLambda.KacWard.permutation_power_return	Fintype
 Ising2DLambda.KacWard.permutation_power_return	Nat.iterate
+=======
+>>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.phaseOfTurn	Inv.inv@Ising2DLambda.AlgebraicEigenvalue.Qbar@DivInvOneMonoid.toInvOneClass
 Ising2DLambda.KacWard.phaseOfTurn	OfNat.ofNat@Ising2DLambda.AlgebraicEigenvalue.Qbar,1@One.toOfNat1
 Ising2DLambda.KacWard.phaseOfTurn	Unit
@@ -12986,10 +12922,17 @@ Ising2DLambda.KacWard.selected_cell_has_no_missing_shared_edge	Finset
 Ising2DLambda.KacWard.selected_cell_has_no_missing_shared_edge	Membership.mem@Ising2DLambda.KacWard.GridCell,Finset@SetLike.instMembership
 Ising2DLambda.KacWard.selected_cell_has_no_missing_shared_edge	Membership.mem@Ising2DLambda.KacWard.GridEdge,Finset@SetLike.instMembership
 Ising2DLambda.KacWard.selfDualQuadratic_ne_zero	HPow.hPow@Rat,Nat,Rat@NPow.toPow
+<<<<<<< HEAD
 Ising2DLambda.KacWard.self_mem_movedOrbit	DecidableEq
 Ising2DLambda.KacWard.self_mem_movedOrbit	Finset
 Ising2DLambda.KacWard.self_mem_movedOrbit	Fintype
 Ising2DLambda.KacWard.self_mem_movedOrbit	Membership.mem@?,Finset@SetLike.instMembership
+=======
+Ising2DLambda.KacWard.selfDualQuadratic_ne_zero	HSub.hSub@Rat,Rat,Rat@Rat.instSub
+Ising2DLambda.KacWard.selfDualQuadratic_ne_zero	OfNat.ofNat@Rat,0@Rat.instOfNat
+Ising2DLambda.KacWard.selfDualQuadratic_ne_zero	OfNat.ofNat@Rat,1@Rat.instOfNat
+Ising2DLambda.KacWard.selfDualQuadratic_ne_zero	OfNat.ofNat@Rat,2@Rat.instOfNat
+>>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.shortContribution_nonzero_local	OfNat.ofNat@Polynomial,0@Zero.toOfNat0
 Ising2DLambda.KacWard.shortContribution_nonzero_local	Polynomial@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
 Ising2DLambda.KacWard.shortPairCoefficient_ne_zero	HMul.hMul@Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar@instDistribOfSemiring
@@ -13164,6 +13107,7 @@ Ising2DLambda.KacWard.shortWeight	ite@Ising2DLambda.AlgebraicEigenvalue.Qbar,And
 Ising2DLambda.KacWard.sign_identity_eq_one	Fintype
 Ising2DLambda.KacWard.sign_identity_eq_one	LinearOrder
 Ising2DLambda.KacWard.sign_identity_eq_one	OfNat.ofNat@Equiv.Perm,1@One.toOfNat1
+<<<<<<< HEAD
 Ising2DLambda.KacWard.sign_movedEdgeOrbit_product	Finset
 Ising2DLambda.KacWard.sign_movedEdgeOrbit_product	Finset.prod@Finset,Int@Int.instCommMonoid
 Ising2DLambda.KacWard.sign_movedEdgeOrbit_product	Fintype
@@ -13172,6 +13116,9 @@ Ising2DLambda.KacWard.sign_movedEdgeOrbit_product	LinearOrder
 Ising2DLambda.KacWard.sign_transpositionChain_orbitTail	Fintype
 Ising2DLambda.KacWard.sign_transpositionChain_orbitTail	HPow.hPow@Int,Nat,Int@NPow.toPow
 Ising2DLambda.KacWard.sign_transpositionChain_orbitTail	LinearOrder
+=======
+Ising2DLambda.KacWard.sign_identity_eq_one	OfNat.ofNat@Int,1@instOfNat
+>>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.signedEvenSubgraphAbsMax	Finset.sup'@Rat,Ising2DLambda.KacWard.SpinStructure@Rat.instSemilatticeSup
 Ising2DLambda.KacWard.signedEvenSubgraphAbsMax	Finset.univ@Ising2DLambda.KacWard.SpinStructure@Ising2DLambda.KacWard.instFintypeSpinStructure
 Ising2DLambda.KacWard.signedEvenSubgraphAbsMax	NeZero@Nat@Nat.instMulZeroClass
@@ -14927,16 +14874,6 @@ Ising2DLambda.KacWard.transpositionBetween	Finset.univ@?@?
 Ising2DLambda.KacWard.transpositionBetween	Fintype
 Ising2DLambda.KacWard.transpositionBetween	LT.lt@?@Lattice.toSemilatticeInf
 Ising2DLambda.KacWard.transpositionBetween	LinearOrder
-Ising2DLambda.KacWard.transpositionChain_orbitTail_eq_apply	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.transpositionChain_orbitTail_eq_apply	Finset
-Ising2DLambda.KacWard.transpositionChain_orbitTail_eq_apply	Fintype
-Ising2DLambda.KacWard.transpositionChain_orbitTail_eq_apply	LinearOrder
-Ising2DLambda.KacWard.transpositionChain_orbitTail_eq_apply	Membership.mem@?,Finset@SetLike.instMembership
-Ising2DLambda.KacWard.transpositionChain_orbitTail_fix	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.transpositionChain_orbitTail_fix	Finset
-Ising2DLambda.KacWard.transpositionChain_orbitTail_fix	Fintype
-Ising2DLambda.KacWard.transpositionChain_orbitTail_fix	LinearOrder
-Ising2DLambda.KacWard.transpositionChain_orbitTail_fix	Membership.mem@?,Finset@SetLike.instMembership
 Ising2DLambda.KacWard.transpositionInversionSet	Finset
 Ising2DLambda.KacWard.transpositionInversionSet	Finset.filter@Prod,fun@?
 Ising2DLambda.KacWard.transpositionInversionSet	Fintype
@@ -15157,9 +15094,12 @@ Ising2DLambda.KacWard.twoPhaseStaircase	ite@Prod,LE.le@Nat.decLe
 Ising2DLambda.KacWard.twoPhaseStaircase_difference_concrete	HSub.hSub@Prod,Prod,Prod@Prod.instSub
 Ising2DLambda.KacWard.twoPhase_end	HAdd.hAdd@Prod,Prod,Prod@Prod.instAdd
 Ising2DLambda.KacWard.twoPhase_end	HSMul.hSMul@Nat,Prod,Prod@NSMul.toSMul
+<<<<<<< HEAD
 Ising2DLambda.KacWard.two_le_orbitPeriod	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
 Ising2DLambda.KacWard.two_le_orbitPeriod	Fintype
 Ising2DLambda.KacWard.two_le_orbitPeriod	LinearOrder
+=======
+>>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.two_point_preserved_sum	Finset.sum@Fin,Int@Int.instAddCommMonoid
 Ising2DLambda.KacWard.two_point_preserved_sum	Finset.univ@Fin@Fin.fintype
 Ising2DLambda.KacWard.two_sub_eq_realClosed_square	HAdd.hAdd@Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar@instDistribOfSemiring

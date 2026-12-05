@@ -2335,18 +2335,6 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.determinantEntryProduct_ne_zero_iff
   Ising2DLambda.KacWard.kacWardDeterminantEntryProduct_ne_zero_iff
   Ising2DLambda.KacWard.kacWardDeterminantEntryProduct_ne_zero_from_necSuf
-  Ising2DLambda.KacWard.permutation_power_return
-  Ising2DLambda.NecSuf.KacWard.moved_iterate_ne
-  Ising2DLambda.NecSuf.KacWard.orbit_relation_chain
-  Ising2DLambda.NecSuf.KacWard.orbit_iterates_distinct
-  Ising2DLambda.KacWard.movedOrbit_closed_nonbacktracking
-  Ising2DLambda.KacWard.movedOrbit_closed_nonbacktracking_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.movedOrbitSet_partition
-  Ising2DLambda.KacWard.movedEdgeOrbitSet_partition
-  Ising2DLambda.KacWard.movedEdgeOrbitSet_partition_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.prod_fixed_orbit_factorization
-  Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization
-  Ising2DLambda.KacWard.kacWardEntryProduct_orbit_factorization_from_necSuf
   Ising2DLambda.NecSuf.KacWard.sign_transposition
   Ising2DLambda.NecSuf.KacWard.sign_noncommProd
   Ising2DLambda.NecSuf.KacWard.transpositionChain_apply_of_notMem
@@ -2358,12 +2346,6 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.noncommProd_eq_of_disjoint_supports
   Ising2DLambda.NecSuf.KacWard.sign_eq_prod_of_noncommProd
   Ising2DLambda.NecSuf.KacWard.sign_eq_prod_of_disjoint_supports
-  Ising2DLambda.KacWard.sign_movedEdgeOrbit_product
-  Ising2DLambda.KacWard.sign_movedEdgeOrbit_product_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.signedOrbitWeights_combine
-  Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product
-  Ising2DLambda.KacWard.kacWardSignedPermutationSum_orbit_product
-  Ising2DLambda.KacWard.kacWardSignedPermutationTerm_orbit_product_from_necSuf
   Ising2DLambda.NecSuf.KacWard.weightedSum_eq_sum_label_fibers_necSuf
   Ising2DLambda.KacWard.signedEvenSubgraphPolynomial_eq_sectorSum
   Ising2DLambda.Tools.integerSequence_levelCrossing
