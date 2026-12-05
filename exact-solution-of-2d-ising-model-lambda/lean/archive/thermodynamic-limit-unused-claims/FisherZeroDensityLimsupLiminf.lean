@@ -1,3 +1,5 @@
+/- 退避: 本文から参照用ノート「格子点数あたりの Fisher 零点数とその上極限・下極限」へ移した定義の具体版
+（元は Ising2DLambda/ThermodynamicLimit/FisherZeroDensityLimsupLiminf.lean）。ビルドの対象ではない。 -/
 /-
 章「熱力学極限」の「格子点数あたりの Fisher 零点数の列の上極限と下極限（実数体への脱出: 完備性）」
 （`def_fisher_zero_density_limsup_liminf`）の具体版。定義ブロックなので必要十分版は置かない。
