@@ -3656,6 +3656,35 @@ targets=(
   Ising2D.TV_psi
   Ising2D.TV_psiDag_psi
   Ising2D.TV_hatZ_hatY_via_sandwich
+  Ising2D.TConj_V1pmHalf_hatZMinus
+  Ising2D.TConj_V1pmHalf_hatY
+  Ising2D.TConj_V2H2Form_hatZMinus
+  Ising2D.TConj_V2H2Form_hatY
+  Ising2D.actsBy_TConj_V1pmHalf_fromNecSuf
+  Ising2D.actsBy_TConj_V2H2Form_fromNecSuf
+  Ising2D.actsBy_TConj_V1pmHalf_of_necSuf_real
+  Ising2D.actsBy_TConj_V2H2Form_of_necSuf_real
+  Ising2D.TV_hatZ_hatY_of_necSuf_real
+  Ising2D.conversion_H1_hatZ_even
+  Ising2D.conversion_H1_hatZ_odd
+  Ising2D.conversion_H1_hatY_even
+  Ising2D.conversion_H1_hatY_odd
+  Ising2D.conversion_H2_hatZMinus_even
+  Ising2D.conversion_H2_hatZMinus_odd
+  Ising2D.conversion_H2_hatY_even
+  Ising2D.conversion_H2_hatY_odd
+  Ising2D.adPow_G1_hatZ_of_even
+  Ising2D.adPow_G1_hatZ_of_odd
+  Ising2D.adPow_G1_hatY_of_even
+  Ising2D.adPow_G1_hatY_of_odd
+  Ising2D.adPow_G2_hatZMinus_of_even
+  Ising2D.adPow_G2_hatZMinus_of_odd
+  Ising2D.adPow_G2_hatY_of_even
+  Ising2D.adPow_G2_hatY_of_odd
+  Ising2D.extract_taylor_H1_hatZ
+  Ising2D.extract_taylor_H1_hatY
+  Ising2D.extract_taylor_H2_hatZMinus
+  Ising2D.extract_taylor_H2_hatY
   Ising2D.hatZ_eq_weighted_zetaM
   Ising2D.hatY_eq_weighted_zetaM
   Ising2D.deltaMod_eq_ite_neg
