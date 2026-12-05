@@ -17,17 +17,17 @@
 
 **残っているもの**（連続実行「可算二次元イジング: 証明の積み上げ」＝主経路が、この順に進める。tick は先頭の 1 件だけを実行する。runbook「二本の積み上げ」）。
 
-2026-12-05（研究管理）: 二行目は代数的固有値の章を先に、Fisher 零点の章を後に直す。並列の 12-05 の回（主経路へ移す前に始まった回）が Fisher 零点の `CriticalPointMemRealClosed`・`DistanceSquaredToCriticalPoint` を直しているので、その push を待ってから Fisher 零点の章に入る。
+2026-12-05 21:50（研究管理）: Fisher 零点の章の【繋がり】（50 行）を Kac--Ward の繋がりの表の末尾へ移し、この表には代数的固有値の章（58 行）だけを残した。主経路は受け持ちを得てからまだ一行も減らしておらず（直前の 24 時間は 0 行）、108 行を一本で抱えると尽きる日付を出せない。Kac--Ward の繋がりは一日約 64 行で、幾何の側 159 行に 50 行を足しても 12-09 に尽きる見込み。前の段落の「並列の Fisher 零点の直しの push を待つ」は、その直しが main に入らずに終わったので外した。
 
 | 章 | セクション | 状態 | 備考 |
 |---|---|---|---|
 | 道具（Lean の検査） | 【一般論】広げた接頭辞で検査を初めて打ち、台帳を置き、検証コマンドへ加える | 未着手 | 2026-12-05 の人の指示（runbook「Lean の点検で見つかった直し」の「一般論」）。`lean/general-theory-extra-prefixes.txt` を作り、`AlgEquiv`・`AlgHom`・`Algebra.adjoin`・`Subalgebra`・`LinearEquiv`・`LinearMap`・`MultilinearMap`・`PiTensorProduct` を一行ずつ書く（検査の道具はこの一覧を共通の一覧に足して読む）。`lake build` の後に `bash ../scripts/lean-concrete-general-theory/check.sh lean` を打ち、使用があれば `bash ../scripts/lean-concrete-general-theory/write-ledger.sh lean` で `lean/concrete-general-theory-ledger.txt` を置く（初めて置くときだけ使ってよい）。runbook の検証コマンドの繋がりの行の次に `bash ../scripts/lean-concrete-general-theory/check.sh lean` を足す。台帳の行を章で割り、各章を受け持つ表の、その章の【繋がり】の行の後へ【一般論】の行を足す。Lean は変えないので、この回は一対一・分離・繋がりの台帳を変えない。 |
 | 固有値の代数性（Lean の検査） | 【繋がり】マッチングを対の族で述べる 4 行を繋ぐ | 未着手 | 対の族 `alternatingNeighborPairs`、その完全マッチング性 `alternatingNeighbor_matchings`、第一・第二の対の族の復元 `matchingPair_first_pairs_recovered`・`matchingPair_second_pairs_recovered`。本文はマッチングを対の族として述べ、下流の具体版はマッチングを不動点の無い対合で持つ。下流の具体版を本文どおり対の族の形に直して届かせる（2026-12-04 の研究管理が上の行から割った）。 |
-| 固有値の代数性・Fisher 零点（Lean の検査） | 【繋がり】代数的固有値と Fisher 零点の章の、起点に届かない宣言を直す | 未着手 | 2026-12-05 に並列の表から移した。残りは 108 行（代数的固有値 58、Fisher 零点 50。上の行の 4 行を含む）。宣言の一部だけが届くモジュールと、一つも届かないモジュールの両方を扱う。直し方は runbook「Lean の点検で見つかった直し」の「繋がり」。どの主定理の閉包にも入らない本文のブロックの具体版なら、ブロックを参照用ノートへ移して採らなかった理由を書き、Lean を `lean/archive/` へ退避する。一回に一つの章のディレクトリをまとめて直す。 |
+| 固有値の代数性（Lean の検査） | 【繋がり】代数的固有値の章の、起点に届かない宣言を直す | 未着手 | 残りは 58 行（上の行の 4 行を含む。2026-12-05 21:50 の数え）。Fisher 零点の章の 50 行は 2026-12-05 の研究管理が Kac--Ward の繋がりの表の末尾へ移した。宣言の一部だけが届くモジュールと、一つも届かないモジュールの両方を扱う。直し方は runbook「Lean の点検で見つかった直し」の「繋がり」。どの主定理の閉包にも入らない本文のブロックの具体版なら、ブロックを参照用ノートへ移して採らなかった理由を書き、Lean を `lean/archive/` へ退避する。 |
 | 臨界指数を零点列で書く | 先頭距離の列の可算な命題 | 保留 | $L=2,\dots,8$ の七点では定義多項式の次数も実対数へ脱出した読みも一般則・収束先を一意に定めない。命題候補が立つまで本文へ項目を追加しない。 |
 
 **並列の積み上げが受け持つもの**（連続実行「可算二次元イジング: 証明の積み上げ（並列）」が上から順に進める。runbook「二本の積み上げ」）。
-2026-12-05（研究管理）: 並列の受け持ちは熱力学極限・道具の 70 行で、一日約 40 行の速さでは 12-07 に表が空になる。Kac--Ward の章の 238 行は一日約 44 行では 12-10 までかかるので、Kac--Ward の章のうち代数の側（行列式・Fourier・分散因子・符号付き偶部分グラフ・マッチング項の 31 モジュール、約 58 行）を末尾の行として移した。並列が触ってよい Lean は熱力学極限・臨界指数・道具・脱出の章と、末尾の行が挙げる Kac--Ward の 31 モジュール（同名の必要十分版と導出を含む）である。
+2026-12-05 21:50（研究管理）: 受け持ちは変えない（熱力学極限 67・道具 3・Kac--Ward の代数の側 58、計 128 行）。直前の 24 時間の減りは 33 行で、続けば 12-09 に尽きる見込み。
 
 
 | 章 | セクション | 状態 | 備考 |
@@ -37,12 +37,13 @@
 | トーラス上の Kac--Ward 行列式・有限 Fourier 分解（Lean の検査） | 【繋がり】Kac--Ward の章の代数の側（行列式・Fourier・分散因子・符号付き偶部分グラフ・マッチング項）の、起点に届かない宣言を直す | 未着手 | 2026-12-05 の研究管理が Kac--Ward の繋がりの表から移した。対象はモジュール TaggedMatchingTermDegree・TaggedMatchingEvenComplement・TaggedDifferenceTwoStepOrbit・TaggedDifferenceOrbitSeparation・SignedEvenSubgraphDualityTrivialSign・SignedEvenSubgraphDualityNontrivialSign・SignedEvenSubgraphDualityFixedPointSign・SignedEvenSubgraphRationalSign・FormalSquareRootExistence・FormalSquareRootUniqueness・DispersionCriticalNonzero・DispersionCriticalProductNonzero・DispersionDualityCleared・DispersionAlgebraicOnsagerForm・TwistedModePowerSum・TwistedModeRatioRoot・TwistedFourierLeftInverse・TwistSignNonzero・UntwistedModeZeroCondition・ModeSmallMatrixRemainingTerms・ModeSmallMatrixFourCycles・RootOfUnityInverseRealClosedConjugate・DiagonalGaugeInverse・ArfFourierSignProjection・ReferenceMatchingConstantTerm・DeterminantTermNonzero・DeterminantConstantTerm・TransitionEntries・TorusQuadraticSignPolarization・VertexLocalPairingProduct・MovedOrbitWeightPhaseTwist（`Ising2DLambda/KacWard/` の具体版と、同名の `*FromNecSuf.lean` と `Ising2DLambda/NecSuf/KacWard/` の必要十分版）で、繋がりの台帳の約 58 行（宣言の一部だけが届くものと一つも届かないものの両方）。直し方は runbook「Lean の点検で見つかった直し」の「繋がり」。上の二行の後に進める。一回に同じ主題のモジュール（行列式と遷移行列、Fourier と分散因子、符号付き偶部分グラフの双対、マッチング項）をまとめる。 |
 
 **Kac--Ward の繋がりの積み上げが受け持つもの**（連続実行「可算二次元イジング: Kac--Ward の繋がりの直し」が上から順に進める。runbook「一週間で終える段取り」）。
-2026-12-05（研究管理）: Kac--Ward の章のうち代数の側の 31 モジュール（並列の表の末尾の行が挙げる）を並列へ移した。この表が受け持つのは残りの幾何の側（回転・階段・平面持ち上げ・一側閉包・平滑化・セル・双対高さ）で、触ってよい Lean は `Ising2DLambda/KacWard/` と `Ising2DLambda/NecSuf/KacWard/` のうち、並列へ移した 31 モジュールを除くファイルである。ほかの章のファイルを直さないと繋がらない宣言は、「前進の記録」に理由を一行書いて後に回す。
+2026-12-05 21:50（研究管理）: 主経路から Fisher 零点の章の【繋がり】（50 行）を末尾の行として受けた。触ってよい Lean に `Ising2DLambda/FisherZero/` と `Ising2DLambda/NecSuf/FisherZero/`（同名の導出を含む）を加える。幾何の側の二行（159 行）を先に進め、末尾の行はその後に進める。
 
 | 章 | セクション | 状態 | 備考 |
 |---|---|---|---|
 | トーラス上の Kac--Ward 行列式（Lean の検査） | 【繋がり】宣言の一部だけが起点に届く Kac--Ward のモジュールの、届かない宣言を直す | 未着手 | 2026-12-04 の並列の数えで 125 行。直し方は runbook「Lean の点検で見つかった直し」の「繋がり」。届かない宣言が本文のブロックの具体版なら、そのブロックを引く本文の側の具体版の証明を本文の経路どおりにそれへ依存させる。どの主定理の閉包にも入らないなら、ブロックを参照用ノートへ移して採らなかった理由を書き、Lean を `lean/archive/` へ退避する。届かない宣言の多いファイル（2026-12-05 の検査の書き出しで数え直した。`ReversedParallelStaircaseTurning` 10、`StandardDualHeight` 6、`Turn` 5、`PeriodicPlaneLiftParallelIncrease` 4）から、一回に同じ主題のファイルをまとめて直す。それまでの一覧の `PermutationSignOrbitProduct`・`MovedOrbitPartition`・`SmoothedSplitEdgeSequences`・`DualCellComponent` は、宣言が一つも届かないモジュールで、下の行に属する。62 モジュール・125 行。2026-12-05 に一側閉包の非後退性と射影の 20 行を直した。2026-12-05 の研究管理: 並列の表の末尾の行が挙げる代数の側の 31 モジュールは並列へ移したので、この行では扱わない。 |
 | トーラス上の Kac--Ward 行列式（Lean の検査） | 【繋がり】宣言が一つも起点に届かない Kac--Ward のモジュールを直す | 進行中 | 2026-12-04 の並列の数えで 57 個・156 行。2026-12-05 に置換の軌道と符号の 5 モジュール（43 行）を退避し、同日に三周期の補題 `OneSidedThreePeriodTurningFromWalk`（1 行）を退避して、残り 51 個・112 行（多い順に `SmoothedSplitEdgeSequences` 9、`DualCellComponent` 8、`FirstHitConnectingStaircase`・`TaggedMatchingTermDegree`・`TransverseTranslatedPeriodicPlaneLift` 各 5）。扱いは上の行と同じ。一回に同じ主題のモジュール（平滑化と接触、一側閉包と平面持ち上げ、階段と回転、セルと双対高さ）をまとめる。2026-12-05 の研究管理: 代数の側の 31 モジュール（`TaggedMatchingTermDegree` ほか、並列の表の末尾の行が挙げる）は並列へ移したので、この行では扱わない。 |
+| Fisher 零点と双対性（Lean の検査） | 【繋がり】Fisher 零点の章の、起点に届かない宣言を直す | 未着手 | 2026-12-05 21:50 の研究管理が主経路の表から移した。50 行（`Ising2DLambda.FisherZero.*`）。上の二行の後に進める。直し方は runbook「Lean の点検で見つかった直し」の「繋がり」。どの主定理の閉包にも入らない本文のブロックの具体版なら、ブロックを参照用ノートへ移して採らなかった理由を書き、Lean を `lean/archive/` へ退避する。一回に同じ主題のモジュールをまとめる。 |
 
 **セクションを割り直したら、この表を書き換える。** 番号は振らない（内容の分かる名前で書く）。
 割り直した理由は「前進の記録」へ 1 行で残す。
@@ -55,7 +56,6 @@
 - 2026-12-05（Kac--Ward の繋がり）: 退避する前に、6 つの参照用ノートが不採用の理由と元の主張・証明を保存していること、本文の `ref()`・`\blkref{}`・欄 `lean:` のどれもこれらの宣言を指していないことを確かめた。修正は無かった。
 - 2026-12-05（並列）: 前回の転送行列の章の直しを読み、行配位・行族の定義が有限性だけを述べ、退避した個数と破れ数の上界を本文のどの証明も引かないことを確かめた。修正は無かった。
 - 2026-12-05（主経路）: 前回の自然数の演算と順序の記法を読み、Lean の `HAdd.hAdd`・`HMul.hMul`・`HSub.hSub`・`HPow.hPow`・`LT.lt`・`LE.le` との対応に修正は無かった。
-- 2026-12-05（主経路）: 前回の順序対と直積の定義を読み、Lean の `Prod`・構成・二つの射影との対応に修正は無かった。
 
 ## 式変形の書き方の統一
 - 2026-12-05（主経路）: 「偶数軌道の置換和は順序付きマッチング対の和に等しい」で、項ごとの等式を整列式にし、根拠を行末へ置いた。
@@ -65,9 +65,8 @@
 - 2026-12-04（主経路）: 「対数の冪の法則」の零回の場合に、指数の定義のラベルを式の行末に明記した。
 
 ## 前進の記録
+- 2026-12-05（研究管理）: Fisher 零点の章の【繋がり】を主経路の表から Kac--Ward の繋がりの表の末尾へ移した（主経路は受け持ちを得てから 0 行、Kac--Ward の繋がりは一日約 64 行）。
 - 2026-12-05（Kac--Ward の繋がり）: 【繋がり】一側閉包の非後退性と射影の 21 宣言を直した。周期数差の具体版 `oneSidedClosureFromWalk_periodDifferenceTurning` を本文どおり、基点の条件（一周期の添字の横断座標の最大）を仮定に取り、周期数 c と c+1 の一側閉包の非後退性を結論に含める形にして `oneSidedClosurePointFromWalk_nonbacktracking` へ依存させた（非後退性の補題 11 宣言が届いた）。全ての添字への延長は、周期持ち上げの横断座標の補題を引く新しい補題で非後退性と単射性の中で行う（一対一の突き合わせが、延長を非零巻き付きの側で行うとずれると報告したため）。非零巻き付きの具体版と導出は本文どおり先に一周期の最大で基点を選び、一側閉包の単射性・射影の単純性と巻き付き零・射影の循環総回転数の具体版は基点と条件を引数に取る形にした。基点を存在で返していた `periodicPlaneLift_maximum_cut`・`periodicPlaneLiftFromWalk_maximum_cut`、存在の形の重複する包み `oneSidedClosureProjectionFromWalk_closedNonbacktracking`・`oneSidedClosureProjectionFromWalk_winding_zero`（本文の欄 `lean:` からも外した）、射影の循環総回転数の導出だけが使っていた持ち上げ直しの補題 5 つを消し、導出は具体版と同じ平行移動の補題を使う形に書き直した。どこからも引かれない三周期の補題 `OneSidedThreePeriodTurningFromWalk` の具体版・導出・必要十分版を `lean/archive/kac-ward-unused-claims/` へ退避した。繋がりの台帳 418→397 行（Kac--Ward 238→217）。
 - 2026-12-05（人の指示）: 未定義の記号の検査・台帳・許可の一覧を消し、照合のために本文へ足した記述を戻した。主経路の表へ代数的固有値・Fisher 零点の【繋がり】を移し、研究管理の段落を保管庫へ移した。
 - 2026-12-05（主経路）: 集合・有限集合・有限な添字集合・真偽値を本文の定義と照合し、Lean の `Set`・`Finset`・`Fintype`・`Bool` と真偽の二値を許可の一覧に加えた。Lean のファイルと既存の証明の引用は変えず、未定義の記号の暫定台帳を 19,204→16,632 行に減らした。
 - 2026-12-05（Kac--Ward の繋がり）: 【繋がり】宣言が一つも届かない置換の軌道と符号の 5 モジュール（`MovedOrbitClosedWalk`・`MovedOrbitPartition`・`TermOrbitWeightFactorization`・`SignedOrbitTerm`・`PermutationSignOrbitProduct`）の具体版・導出 9 ファイルと必要十分版 4 ファイルを `lean/archive/kac-ward-permutation-expansion/` へ退避した。どれも本文から参照用ノートの不採用経路（置換の反復と最小回帰時刻・動く辺の軌道列の閉路性・軌道族による分割・置換項の重みの軌道ごとの分解・閉路軌道ごとの置換項・置換符号の動く軌道ごとの分解）へ移した主張の Lean で、本文のどのブロックも欄 `lean:` に挙げていない。必要十分版の `PermutationSignOrbitProduct` はほかの章の必要十分版と導出が使うので残した。繋がりの台帳の Kac--Ward の章は 281→238 行、未定義の記号の台帳は退避した宣言の 427 行を除き（rebase の併合で残った 147 行を追いのコミットで消した）、check-no-sorry の一覧から 18 行を外した。表の先頭行が挙げていた多いファイルのうち 4 つは、検査の書き出しでは一つも届かないモジュールだったので、二行の備考を数え直した。
-- 2026-12-05（並列）: 【繋がり】臨界指数の章と脱出の章の届かない 9 宣言を直した。どの主定理も引かない「実閉部分体の順序を保つ実現」「有限サイズスケーリングの条件付き読み」「先頭距離は正である」を参照用ノート（`notes/critical-exponent.ts`）へ移し、Lean の具体版・必要十分版・導出を `lean/archive/critical-exponent-unused-claims/`、SageMath の検算二つを `sagemath/archive/` へ退避した。下切断による実現写像の主張から実現データの条件の段を外して `cutRealization_realClosedRealization` を消し、本文が使わない先頭距離の一意性 `leadingDistance_unique` を消した（定義の「ただ 1 つの」も外した）。台帳 468→459 行。
-- 2026-12-05（主経路）: 整数と有理数の数詞・加法・減法・乗法・加法逆元・狭義順序・順序を本文の記法と照合した。Lean のファイルと既存の証明の引用は変えず、未定義の記号の暫定台帳は並列の削除を併合して 21,883→19,421 行になった（本照合分は 2,388 行）。
