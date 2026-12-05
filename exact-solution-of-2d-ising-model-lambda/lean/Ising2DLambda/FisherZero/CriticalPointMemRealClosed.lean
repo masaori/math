@@ -8,12 +8,13 @@
   2 ≠ 0 と零因子の非存在から a = 0 または b = 0                      `hab0`
   b = 0 の枝: s = a ∈ R                                              `Or.inr` の枝
   a = 0 の枝: -(1+1) = b·b、b ≠ 0 は `neg_two_not_square_in_realClosed` に反する
-  R は部分体なので x_c = -1 + s ∈ R                                  `criticalPoint_mem_realClosed`
+  R は部分体なので x_c = -1 + s ∈ R（x_c は `def_critical_point`）    `criticalPoint_mem_realClosed`
 
 `2` は `1 + 1` と書く（部分体の数値リテラルの型変換を避けるため。人手証明の `2 := 1+1` と同じ）。
 住処: Qbar。実数体・複素数体は現れない。
 -/
 import Ising2DLambda.FisherZero.RealClosedSumOfTwoSquaresIsSquare
+import Ising2DLambda.FisherZero.SelfDualPositiveRoot
 
 namespace Ising2DLambda.FisherZero
 
@@ -70,11 +71,14 @@ theorem sqrtTwo_mem_realClosed (data : RealClosedSubfieldData) (s : Qbar)
     push_cast
     ring
 
-/-- 臨界点 `x_c = -1 + s` も `R` の元である（部分体の加法で閉じている）。 -/
+/-- 臨界点 `x_c`（`def_critical_point` の `criticalPoint`）も `R` の元である（部分体の加法で閉じている）。 -/
 theorem criticalPoint_mem_realClosed (data : RealClosedSubfieldData) (s : Qbar)
-    (hs : s * s = 2) : ∃ r : data.carrier, (r : Qbar) = -1 + s := by
+    (hs : s * s = 2) : ∃ r : data.carrier, (r : Qbar) = (criticalPoint s : Qbar) := by
   obtain ⟨r, hr⟩ := sqrtTwo_mem_realClosed data s hs
   refine ⟨-1 + r, ?_⟩
+  -- `def_critical_point` により x_c = -1 + s。
+  have hxc : (criticalPoint s : Qbar) = -1 + s := rfl
+  rw [hxc]
   push_cast
   rw [hr]
 

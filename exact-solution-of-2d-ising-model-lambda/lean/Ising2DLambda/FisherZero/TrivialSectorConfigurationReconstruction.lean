@@ -41,16 +41,6 @@ lemma image_reconstructedEdgeSet (L : ℕ) [NeZero L] (A : Finset (Edge L)) :
     rw [mem_reconstructedEdgeSet_iff, (dualEdgeEquiv L).apply_symm_apply]
     exact he
 
-@[simp] lemma mem_image_dualEdgeEquiv_iff (L : ℕ) [NeZero L] (S : Finset (Edge L))
-    (e : Edge L) : e ∈ S.image (dualEdgeEquiv L) ↔ (dualEdgeEquiv L).symm e ∈ S := by
-  classical
-  rw [Finset.mem_image]
-  constructor
-  · rintro ⟨a, ha, rfl⟩
-    simpa using ha
-  · intro he
-    exact ⟨(dualEdgeEquiv L).symm e, he, (dualEdgeEquiv L).apply_symm_apply e⟩
-
 /-- 本文の端点数の最初の二行。各辺の二つの端点を別々に数え、四つの位置へ展開する。
 `L = 1` でも同じ辺の端点を二度数える。 -/
 lemma edgeSubsetIncidenceCount_four_incident_edges (L : ℕ) [NeZero L]
@@ -107,20 +97,6 @@ lemma edgeSubsetIncidenceCount_four_incident_edges (L : ℕ) [NeZero L]
   simp_rw [hand]
   simp [Fintype.sum_prod_type]
   rw [hshift, hshift]
-  omega
-
-/-- 本文の端点数の残り三行。指示関数を双対原像へ移し、逆写像を代入して並べ替える。 -/
-lemma dualImage_incidenceCount (L : ℕ) [NeZero L] (S : Finset (Edge L))
-    (i j : ZMod L) :
-    edgeSubsetIncidenceCount L (S.image (dualEdgeEquiv L)) (i, j) =
-      (if edgeOfRow L true (i - 1) j ∈ S then 1 else 0) +
-      (if edgeOfRow L false i (j - 1) ∈ S then 1 else 0) +
-      (if edgeOfRow L true (i - 1) (j - 1) ∈ S then 1 else 0) +
-      (if edgeOfRow L false (i - 1) (j - 1) ∈ S then 1 else 0) := by
-  classical
-  rw [edgeSubsetIncidenceCount_four_incident_edges]
-  simp only [mem_image_dualEdgeEquiv_iff]
-  simp only [dualEdgeEquiv_symm_horizontal, dualEdgeEquiv_symm_vertical]
   omega
 
 /-- 面の右下の双対頂点の端点数を復元辺集合の四つの自然数値の指示子へ移す。
