@@ -2201,10 +2201,6 @@ targets=(
   Ising2DLambda.FisherZero.fisherZeroSet_nonempty_from_necSuf
   Ising2DLambda.CriticalExponent.leadingDistanceFinset_nonempty
   Ising2DLambda.CriticalExponent.leadingDistance_isMin
-  Ising2DLambda.CriticalExponent.leadingDistance_unique
-  Ising2DLambda.CriticalExponent.leadingDistance_positive
-  Ising2DLambda.NecSuf.CriticalExponent.leadingDistance_positive_necSuf
-  Ising2DLambda.CriticalExponent.leadingDistance_positive_from_necSuf
   Ising2DLambda.CriticalExponent.leadingDistance_lt_iff
   Ising2DLambda.NecSuf.CriticalExponent.min_lt_iff_exists_lt_necSuf
   Ising2DLambda.CriticalExponent.leadingDistance_lt_iff_from_necSuf
@@ -2232,8 +2228,6 @@ targets=(
   Ising2DLambda.CriticalExponent.leadingDistance_pinching_implies_predicate
   Ising2DLambda.NecSuf.CriticalExponent.pinch_bound_necSuf
   Ising2DLambda.CriticalExponent.leadingDistance_pinching_implies_predicate_from_necSuf
-  Ising2DLambda.CriticalExponent.realizedLeadingDistance_pos
-  Ising2DLambda.CriticalExponent.latticeSizeRealLog_pos
   Ising2DLambda.KacWard.kacWardDeterminant_coeff_zero
   Ising2DLambda.NecSuf.KacWard.det_one_sub_X_mul_coeff_zero
   Ising2DLambda.KacWard.kacWardDeterminant_coeff_zero_from_necSuf

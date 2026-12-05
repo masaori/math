@@ -3792,6 +3792,7 @@ Ising2DLambda.AlgebraicEigenvalue.term_eq_prod_orbitFactor	Subtype
 Ising2DLambda.AlgebraicEigenvalue.term_eq_prod_orbitFactor	Subtype.val
 Ising2DLambda.AlgebraicEigenvalue.transferMatrix_rowShift	NeZero@Nat@Nat.instMulZeroClass
 Ising2DLambda.AlgebraicEigenvalue.transferMatrix_rowShift	Polynomial@Int@Int.instSemiring
+<<<<<<< HEAD
 Ising2DLambda.CriticalExponent.FiniteSizeScalingReads	HAdd.hAdd@Real,Real,Real@Real.instAdd
 Ising2DLambda.CriticalExponent.FiniteSizeScalingReads	HDiv.hDiv@Rat,Rat,Rat@Rat.instDiv
 Ising2DLambda.CriticalExponent.FiniteSizeScalingReads	HMul.hMul@Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar@instDistribOfSemiring
@@ -3810,6 +3811,8 @@ Ising2DLambda.CriticalExponent.RealClosedRealization	Real
 Ising2DLambda.CriticalExponent.RealClosedRealization	RingHom@Subtype,Real@Semiring.toNonAssocSemiring,Semiring.toNonAssocSemiring
 Ising2DLambda.CriticalExponent.RealClosedRealization	Subfield@Ising2DLambda.AlgebraicEigenvalue.Qbar@Field.toDivisionRing
 Ising2DLambda.CriticalExponent.RealClosedRealization	Subtype
+=======
+>>>>>>> eb42a9d53 (可算二次元イジング（並列）: 【繋がり】臨界指数の章と脱出の章で起点に届かない具体版の宣言 9 件を直した。どの主定理も引かない「実閉部分体の順序を保つ実現」「有限サイズスケーリングの条件付き読み」「先頭距離は正である」を本文から参照用ノート notes/critical-exponent.ts へ移し（厳密検算の観察ノートの紐づけ先は先頭距離の定義へ移した）、Lean の具体版・必要十分版・導出を lean/archive/critical-exponent-unused-claims/、SageMath の検算二つを sagemath/archive/ へ退避した。「下切断による実現写像は狭義順序を保ち単射である」から実現データの条件を満たす段を外して cutRealization_realClosedRealization を消し、本文が使わない先頭距離の一意性 leadingDistance_unique を消した（定義の「ただ 1 つの」を外した）。「この先に書くこと」は先頭距離の詰め寄りの節の末尾へ移した。check-no-sorry の一覧から六行を外した。繋がりの台帳 468→459 行、未定義の記号の台帳は消した宣言の 81 行を除いた。lake build・check-no-sorry・分離・一般論・繋がり・一対一・npm run check・verify-check-linkage 通過 [skip actions])
 Ising2DLambda.CriticalExponent.criticalPoint_eq_invSquare	HMul.hMul@Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar@instDistribOfSemiring
 Ising2DLambda.CriticalExponent.criticalPoint_eq_invSquare	HMul.hMul@Subtype,Subtype,Subtype@instDistribOfSemiring
 Ising2DLambda.CriticalExponent.criticalPoint_eq_invSquare	Inv.inv@Subtype@Subfield.instInvSubtypeMem
@@ -3843,6 +3846,7 @@ Ising2DLambda.CriticalExponent.criticalPoint_positive	Subfield@Ising2DLambda.Alg
 Ising2DLambda.CriticalExponent.criticalPoint_positive	Subtype
 Ising2DLambda.CriticalExponent.criticalPoint_rationalPartitionInterval	HMul.hMul@Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar@instDistribOfSemiring
 Ising2DLambda.CriticalExponent.criticalPoint_rationalPartitionInterval	OfNat.ofNat@Ising2DLambda.AlgebraicEigenvalue.Qbar,2@instOfNatAtLeastTwo
+<<<<<<< HEAD
 Ising2DLambda.CriticalExponent.latticeSizeCast_pos	LT.lt@Real@Real.instLT
 Ising2DLambda.CriticalExponent.latticeSizeCast_pos	Nat.cast@Real@Real.instNatCast
 Ising2DLambda.CriticalExponent.latticeSizeCast_pos	OfNat.ofNat@Real,0@Zero.toOfNat0
@@ -3852,6 +3856,8 @@ Ising2DLambda.CriticalExponent.latticeSizeRealLog_pos	Nat.cast@Real@Real.instNat
 Ising2DLambda.CriticalExponent.latticeSizeRealLog_pos	OfNat.ofNat@Real,0@Zero.toOfNat0
 Ising2DLambda.CriticalExponent.latticeSizeRealLog_pos	Real
 Ising2DLambda.CriticalExponent.latticeSizeRealLog_pos	Subtype.mk
+=======
+>>>>>>> eb42a9d53 (可算二次元イジング（並列）: 【繋がり】臨界指数の章と脱出の章で起点に届かない具体版の宣言 9 件を直した。どの主定理も引かない「実閉部分体の順序を保つ実現」「有限サイズスケーリングの条件付き読み」「先頭距離は正である」を本文から参照用ノート notes/critical-exponent.ts へ移し（厳密検算の観察ノートの紐づけ先は先頭距離の定義へ移した）、Lean の具体版・必要十分版・導出を lean/archive/critical-exponent-unused-claims/、SageMath の検算二つを sagemath/archive/ へ退避した。「下切断による実現写像は狭義順序を保ち単射である」から実現データの条件を満たす段を外して cutRealization_realClosedRealization を消し、本文が使わない先頭距離の一意性 leadingDistance_unique を消した（定義の「ただ 1 つの」を外した）。「この先に書くこと」は先頭距離の詰め寄りの節の末尾へ移した。check-no-sorry の一覧から六行を外した。繋がりの台帳 468→459 行、未定義の記号の台帳は消した宣言の 81 行を除いた。lake build・check-no-sorry・分離・一般論・繋がり・一対一・npm run check・verify-check-linkage 通過 [skip actions])
 Ising2DLambda.CriticalExponent.leadingDistance	Classical.choose
 Ising2DLambda.CriticalExponent.leadingDistance	HMul.hMul@Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar@instDistribOfSemiring
 Ising2DLambda.CriticalExponent.leadingDistance	Membership.mem@Ising2DLambda.AlgebraicEigenvalue.Qbar,Subfield@SetLike.instMembership
@@ -3895,6 +3901,7 @@ Ising2DLambda.CriticalExponent.leadingDistance_pinching_implies_predicate	OfNat.
 Ising2DLambda.CriticalExponent.leadingDistance_pinching_implies_predicate	Rat.cast@Ising2DLambda.AlgebraicEigenvalue.Qbar@Field.toDivisionRing
 Ising2DLambda.CriticalExponent.leadingDistance_pinching_implies_predicate	Subfield@Ising2DLambda.AlgebraicEigenvalue.Qbar@Field.toDivisionRing
 Ising2DLambda.CriticalExponent.leadingDistance_pinching_implies_predicate	Subtype.mk
+<<<<<<< HEAD
 Ising2DLambda.CriticalExponent.leadingDistance_positive	HMul.hMul@Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar@instDistribOfSemiring
 Ising2DLambda.CriticalExponent.leadingDistance_positive	Membership.mem@Ising2DLambda.AlgebraicEigenvalue.Qbar,Subfield@SetLike.instMembership
 Ising2DLambda.CriticalExponent.leadingDistance_positive	NeZero@Nat@Nat.instMulZeroClass
@@ -3908,6 +3915,8 @@ Ising2DLambda.CriticalExponent.leadingDistance_unique	NeZero@Nat@Nat.instMulZero
 Ising2DLambda.CriticalExponent.leadingDistance_unique	OfNat.ofNat@Ising2DLambda.AlgebraicEigenvalue.Qbar,2@instOfNatAtLeastTwo
 Ising2DLambda.CriticalExponent.leadingDistance_unique	Subfield@Ising2DLambda.AlgebraicEigenvalue.Qbar@Field.toDivisionRing
 Ising2DLambda.CriticalExponent.leadingDistance_unique	Subtype
+=======
+>>>>>>> eb42a9d53 (可算二次元イジング（並列）: 【繋がり】臨界指数の章と脱出の章で起点に届かない具体版の宣言 9 件を直した。どの主定理も引かない「実閉部分体の順序を保つ実現」「有限サイズスケーリングの条件付き読み」「先頭距離は正である」を本文から参照用ノート notes/critical-exponent.ts へ移し（厳密検算の観察ノートの紐づけ先は先頭距離の定義へ移した）、Lean の具体版・必要十分版・導出を lean/archive/critical-exponent-unused-claims/、SageMath の検算二つを sagemath/archive/ へ退避した。「下切断による実現写像は狭義順序を保ち単射である」から実現データの条件を満たす段を外して cutRealization_realClosedRealization を消し、本文が使わない先頭距離の一意性 leadingDistance_unique を消した（定義の「ただ 1 つの」を外した）。「この先に書くこと」は先頭距離の詰め寄りの節の末尾へ移した。check-no-sorry の一覧から六行を外した。繋がりの台帳 468→459 行、未定義の記号の台帳は消した宣言の 81 行を除いた。lake build・check-no-sorry・分離・一般論・繋がり・一対一・npm run check・verify-check-linkage 通過 [skip actions])
 Ising2DLambda.CriticalExponent.mem_leadingDistanceFinset	Finset
 Ising2DLambda.CriticalExponent.mem_leadingDistanceFinset	HMul.hMul@Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar@instDistribOfSemiring
 Ising2DLambda.CriticalExponent.mem_leadingDistanceFinset	Membership.mem@Ising2DLambda.AlgebraicEigenvalue.Qbar,Set@Set.instMembership
@@ -4147,6 +4156,7 @@ Ising2DLambda.CriticalExponent.realClosedRat_eq_cast	Membership.mem@Ising2DLambd
 Ising2DLambda.CriticalExponent.realClosedRat_eq_cast	Rat.cast@Subtype@SubfieldClass.instRatCast
 Ising2DLambda.CriticalExponent.realClosedRat_eq_cast	Subfield@Ising2DLambda.AlgebraicEigenvalue.Qbar@Field.toDivisionRing
 Ising2DLambda.CriticalExponent.realClosedRat_eq_cast	Subtype
+<<<<<<< HEAD
 Ising2DLambda.CriticalExponent.realizedLeadingDistance_pos	DFunLike.coe@RingHom,Subtype,fun@RingHom.instFunLike
 Ising2DLambda.CriticalExponent.realizedLeadingDistance_pos	HMul.hMul@Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar@instDistribOfSemiring
 Ising2DLambda.CriticalExponent.realizedLeadingDistance_pos	LT.lt@Real@Real.instLT
@@ -4158,11 +4168,14 @@ Ising2DLambda.CriticalExponent.realizedLeadingDistance_pos	Real
 Ising2DLambda.CriticalExponent.realizedLeadingDistance_pos	RingHom@Subtype,Real@Semiring.toNonAssocSemiring,Semiring.toNonAssocSemiring
 Ising2DLambda.CriticalExponent.realizedLeadingDistance_pos	Subfield@Ising2DLambda.AlgebraicEigenvalue.Qbar@Field.toDivisionRing
 Ising2DLambda.CriticalExponent.realizedLeadingDistance_pos	Subtype
+=======
+>>>>>>> eb42a9d53 (可算二次元イジング（並列）: 【繋がり】臨界指数の章と脱出の章で起点に届かない具体版の宣言 9 件を直した。どの主定理も引かない「実閉部分体の順序を保つ実現」「有限サイズスケーリングの条件付き読み」「先頭距離は正である」を本文から参照用ノート notes/critical-exponent.ts へ移し（厳密検算の観察ノートの紐づけ先は先頭距離の定義へ移した）、Lean の具体版・必要十分版・導出を lean/archive/critical-exponent-unused-claims/、SageMath の検算二つを sagemath/archive/ へ退避した。「下切断による実現写像は狭義順序を保ち単射である」から実現データの条件を満たす段を外して cutRealization_realClosedRealization を消し、本文が使わない先頭距離の一意性 leadingDistance_unique を消した（定義の「ただ 1 つの」を外した）。「この先に書くこと」は先頭距離の詰め寄りの節の末尾へ移した。check-no-sorry の一覧から六行を外した。繋がりの台帳 468→459 行、未定義の記号の台帳は消した宣言の 81 行を除いた。lake build・check-no-sorry・分離・一般論・繋がり・一対一・npm run check・verify-check-linkage 通過 [skip actions])
 Ising2DLambda.CriticalExponent.rootBoundSum	Finset.range
 Ising2DLambda.CriticalExponent.rootBoundSum	Finset.sum@Nat,Rat@Rat.addCommMonoid
 Ising2DLambda.CriticalExponent.rootBoundSum	abs@Rat@Rat.instLattice,Rat.addGroup
 Ising2DLambda.CriticalExponent.rootBoundSum_nonneg	LE.le@Rat@Rat.instLE
 Ising2DLambda.CriticalExponent.rootBoundSum_nonneg	OfNat.ofNat@Rat,0@Rat.instOfNat
+<<<<<<< HEAD
 Ising2DLambda.CriticalExponent.scalingLogRatio	DFunLike.coe@RingHom,Subtype,fun@RingHom.instFunLike
 Ising2DLambda.CriticalExponent.scalingLogRatio	HDiv.hDiv@Real,Real,Real@Real.instDivInvMonoid
 Ising2DLambda.CriticalExponent.scalingLogRatio	HMul.hMul@Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar,Ising2DLambda.AlgebraicEigenvalue.Qbar@instDistribOfSemiring
@@ -4179,6 +4192,8 @@ Ising2DLambda.CriticalExponent.scalingLogRatio	RingHom@Subtype,Real@Semiring.toN
 Ising2DLambda.CriticalExponent.scalingLogRatio	Subfield@Ising2DLambda.AlgebraicEigenvalue.Qbar@Field.toDivisionRing
 Ising2DLambda.CriticalExponent.scalingLogRatio	Subtype
 Ising2DLambda.CriticalExponent.scalingLogRatio	Subtype.mk
+=======
+>>>>>>> eb42a9d53 (可算二次元イジング（並列）: 【繋がり】臨界指数の章と脱出の章で起点に届かない具体版の宣言 9 件を直した。どの主定理も引かない「実閉部分体の順序を保つ実現」「有限サイズスケーリングの条件付き読み」「先頭距離は正である」を本文から参照用ノート notes/critical-exponent.ts へ移し（厳密検算の観察ノートの紐づけ先は先頭距離の定義へ移した）、Lean の具体版・必要十分版・導出を lean/archive/critical-exponent-unused-claims/、SageMath の検算二つを sagemath/archive/ へ退避した。「下切断による実現写像は狭義順序を保ち単射である」から実現データの条件を満たす段を外して cutRealization_realClosedRealization を消し、本文が使わない先頭距離の一意性 leadingDistance_unique を消した（定義の「ただ 1 つの」を外した）。「この先に書くこと」は先頭距離の詰め寄りの節の末尾へ移した。check-no-sorry の一覧から六行を外した。繋がりの台帳 468→459 行、未定義の記号の台帳は消した宣言の 81 行を除いた。lake build・check-no-sorry・分離・一般論・繋がり・一対一・npm run check・verify-check-linkage 通過 [skip actions])
 Ising2DLambda.CriticalExponent.squareOfSum_le_twiceSumOfSquares	HAdd.hAdd@Subtype,Subtype,Subtype@instDistribOfSemiring
 Ising2DLambda.CriticalExponent.squareOfSum_le_twiceSumOfSquares	HMul.hMul@Subtype,Subtype,Subtype@instDistribOfSemiring
 Ising2DLambda.CriticalExponent.squareOfSum_le_twiceSumOfSquares	Membership.mem@Ising2DLambda.AlgebraicEigenvalue.Qbar,Subfield@SetLike.instMembership
@@ -18212,13 +18227,6 @@ Ising2DLambda.RealEscape.cutRealization_preserves_strict_order	Membership.mem@Is
 Ising2DLambda.RealEscape.cutRealization_preserves_strict_order	Real
 Ising2DLambda.RealEscape.cutRealization_preserves_strict_order	Subfield@Ising2DLambda.AlgebraicEigenvalue.Qbar@Field.toDivisionRing
 Ising2DLambda.RealEscape.cutRealization_preserves_strict_order	Subtype
-Ising2DLambda.RealEscape.cutRealization_realClosedRealization	Membership.mem@Ising2DLambda.AlgebraicEigenvalue.Qbar,Subfield@SetLike.instMembership
-Ising2DLambda.RealEscape.cutRealization_realClosedRealization	MonoidHom.mk@Subtype,Real@NonAssocSemiring.toMulZeroOneClass,NonAssocSemiring.toMulZeroOneClass
-Ising2DLambda.RealEscape.cutRealization_realClosedRealization	OneHom.mk@Subtype,Real@NonAssocSemiring.toMulZeroOneClass,NonAssocSemiring.toMulZeroOneClass
-Ising2DLambda.RealEscape.cutRealization_realClosedRealization	Real
-Ising2DLambda.RealEscape.cutRealization_realClosedRealization	RingHom.mk@Subtype,Real@Semiring.toNonAssocSemiring,Semiring.toNonAssocSemiring
-Ising2DLambda.RealEscape.cutRealization_realClosedRealization	Subfield@Ising2DLambda.AlgebraicEigenvalue.Qbar@Field.toDivisionRing
-Ising2DLambda.RealEscape.cutRealization_realClosedRealization	Subtype
 Ising2DLambda.RealEscape.cutRealization_realLog_finiteProduct	DecidableEq
 Ising2DLambda.RealEscape.cutRealization_realLog_finiteProduct	Eq.mpr
 Ising2DLambda.RealEscape.cutRealization_realLog_finiteProduct	Finset

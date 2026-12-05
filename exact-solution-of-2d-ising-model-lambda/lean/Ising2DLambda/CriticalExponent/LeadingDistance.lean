@@ -7,7 +7,6 @@
   D_L が空でないこと（`claim_fisher_zero_set_nonempty`）        `leadingDistanceFinset_nonempty`
   d_1(L) := D_L の最小元（`claim_real_algebraic_min_unique`）   `leadingDistance`
   d_1(L) が最小元の条件を満たすこと                             `leadingDistance_isMin`
-  最小元の一意性（条件を満たす元は d_1(L) に限る）              `leadingDistance_unique`
 
 有限性は `claim_fisher_zero_set_finite_card_bound`（`fisherZeroSet_finite_ncard_le`）を
 証人に取り、`Set.Finite.toFinset` で有限集合として持つ。
@@ -63,15 +62,5 @@ theorem leadingDistance_isMin (L : ℕ) [NeZero L] (hL : 2 ≤ L)
   Classical.choose_spec
     (existsUnique_realAlgebraicMin data
       (leadingDistanceFinset_nonempty L hL data s hs)).exists
-
-/-- 最小元の条件を満たす元は `d_1(L)` に限る（一意性）。 -/
-theorem leadingDistance_unique (L : ℕ) [NeZero L] (hL : 2 ≤ L)
-    (data : RealClosedSubfieldData) (s : Qbar) (hs : s * s = 2)
-    (m : data.carrier)
-    (hm : IsRealAlgebraicMin data (leadingDistanceFinset L data s hs) m) :
-    m = leadingDistance L hL data s hs :=
-  (existsUnique_realAlgebraicMin data
-    (leadingDistanceFinset_nonempty L hL data s hs)).unique hm
-    (leadingDistance_isMin L hL data s hs)
 
 end Ising2DLambda.CriticalExponent

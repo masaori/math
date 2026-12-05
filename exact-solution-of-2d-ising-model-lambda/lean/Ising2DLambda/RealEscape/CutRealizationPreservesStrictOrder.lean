@@ -10,12 +10,10 @@
   d := b − a、0 <_R d（狭義順序の定義）、
   ρ(b) = ρ(a + d) = ρ(a) + ρ(d) > ρ(a)                                `cutRealization_preserves_strict_order`
   a ≠ b なら三分法で a <_R b か b <_R a、像は異なる                   `cutRealization_injective`
-  四則・単位元・狭義順序の保存をまとめて実現データを作る              `cutRealization_realClosedRealization`
 
 必要十分版の定理・定義は使わない。
 -/
 import Ising2DLambda.RealEscape.CutRealizationPreservesMultiplication
-import Ising2DLambda.CriticalExponent.RealClosedRealization
 
 namespace Ising2DLambda.RealEscape
 
@@ -89,16 +87,5 @@ theorem cutRealization_injective (data : RealClosedSubfieldData) :
   · exact absurd hab (cutRealization_preserves_strict_order data h).ne
   · exact h
   · exact absurd hab (cutRealization_preserves_strict_order data h).ne'
-
-/-- 四則・単位元・狭義順序の保存を合わせると、`def_real_closed_realization` の実現データになる。 -/
-noncomputable def cutRealization_realClosedRealization (data : RealClosedSubfieldData) :
-    RealClosedRealization data where
-  toRingHom :=
-    { toFun := realAlgebraicCutRealization data
-      map_one' := cutRealization_one data
-      map_mul' := cutRealization_preserves_multiplication data
-      map_zero' := cutRealization_zero data
-      map_add' := cutRealization_preserves_addition data }
-  map_lt := fun _ _ h => cutRealization_preserves_strict_order data h
 
 end Ising2DLambda.RealEscape

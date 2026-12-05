@@ -7,8 +7,8 @@ import { defineNotes, displayMath, math, paragraph } from "../schema.ts";
 
 export default defineNotes([
   {
-    id: "note_def_finite_size_scaling_reading_exact_observation",
-    targets: ["def_finite_size_scaling_reading"],
+    id: "note_def_leading_distance_exact_observation",
+    targets: ["def_leading_distance"],
     title: { text: "先頭距離の厳密検算と現時点の計算限界" },
     body: [
       paragraph([
@@ -149,6 +149,48 @@ export default defineNotes([
         "）で全体としては単調でなく（", math(String.raw`L=3,\dots,8`),
         " の六点は単調減少）、減少幅（約 ", math(String.raw`0.012,\ 0.015,\ 0.013,\ 0.010,\ 0.008`),
         "）も一定の差・一定の比に揃わないため、七点でも一般則や収束先を一意に定められない。本文へ昇格する命題候補はまだ無い。",
+      ]),
+    ],
+  },
+  {
+    id: "note_def_leading_distance_finite_size_scaling_reading",
+    targets: ["def_leading_distance", "claim_cut_realization_preserves_strict_order"],
+    title: { text: "有限サイズスケーリングの条件付き読み（本文から退避）" },
+    body: [
+      paragraph([
+        "本文から退避した二つの定義と一つの主張である。どの主定理の証明も引かないので、本文に置かない",
+        "（主定理の閉包に入らない本文のブロックは参照用ノートへ移す。2026-12-04 の研究管理の決定）。",
+        "退避したのは、実閉部分体の順序を保つ実現データ、有限サイズスケーリングの条件付き読み、先頭距離の正値性である。",
+        "SageMath の検算と Lean の具体版・必要十分版・導出は保管する。上の厳密検算の観察で使う読み ",
+        math(String.raw`a_\rho(L)`), " はここで定めたものである。",
+      ]),
+      paragraph([
+        "実現データ。実閉部分体 ", math(String.raw`R\subset\overline{\mathbb{Q}}`),
+        " に対し、写像 ", math(String.raw`\rho_{R\to\mathbb{R}}:R\to\mathbb{R}`),
+        " で、和・積・", math(String.raw`0`), "・", math(String.raw`1`),
+        " を保ち、", math(String.raw`a<_{R}b\Rightarrow\rho_{R\to\mathbb{R}}(a)<\rho_{R\to\mathbb{R}}(b)`),
+        " を満たすもの。本文の下切断による実現写像は、本文の有理数での一致・和の保存・積の保存・狭義順序の保存によりこの条件を満たす。",
+      ]),
+      paragraph([
+        "先頭距離の正値性。", math(String.raw`2\le L`), " なら ", math(String.raw`0<_{R}d_{1}(L)`),
+        " である。", math(String.raw`d_{1}(L)=\mathrm{dsq}_{c}(\xi)`),
+        "（", math(String.raw`\xi`), " は Fisher 零点）と取ると、", math(String.raw`d_{1}(L)=0`),
+        " なら ", math(String.raw`\xi=x_c`), " となり臨界点が Fisher 零点でないことに反する。",
+        "二平方和は ", math(String.raw`R`), " の中で平方 ", math(String.raw`w\cdot w`),
+        " に書け、", math(String.raw`w\ne0`), " なので狭義順序の定義から正である。",
+      ]),
+      paragraph([
+        "条件付き読み。実現データを一つ固定し、",
+      ]),
+      displayMath(String.raw`a_{\rho}(L):=\frac{-\log_{\mathbb{R}}\bigl(\rho_{R\to\mathbb{R}}(d_{1}(L))\bigr)}{2\cdot\log_{\mathbb{R}}\bigl(\iota_{\mathbb{Q}\to\mathbb{R}}(L)\bigr)}\in\mathbb{R}\qquad(L\in\mathbb{N},\ 2\le L)`),
+      paragraph([
+        "と置く（分子の実対数は正値性と実現データの狭義順序の保存から、分母が零でないことは ",
+        math(String.raw`1<L`), " から定まる）。", math(String.raw`\nu\in\mathbb{Q}_{>0}`),
+        " を読めるとは、任意の ", math(String.raw`\varepsilon\in\mathbb{Q}_{>0}`),
+        " に対しある ", math(String.raw`N\in\mathbb{N}`), " があって、", math(String.raw`N\le L`),
+        " の全ての ", math(String.raw`L`), " で ", math(String.raw`|a_{\rho}(L)-1/\nu|<\varepsilon`),
+        " となることである。実数体への脱出は実対数と極限で、可算側の ", math(String.raw`d_{1}(L)`),
+        " は変わらない。条件を満たす ", math(String.raw`\nu`), " の存在は主張していなかった。",
       ]),
     ],
   },
