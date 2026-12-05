@@ -243,269 +243,6 @@ const chapter_tools = defineSection({
                     beforeFocus: [
                       {
                         role: "prerequisiteDefinition",
-                        element: {
-                          id: "tools_definition_natural_numbers_notation",
-                          kind: "definition",
-                          title: { text: "自然数の記法" },
-                          labels: ["def_natural_numbers_notation"],
-                          habitat: "N",
-                          statement: [
-                            paragraph([
-                              "自然数の集合を ",
-                              math(String.raw`\mathbb{N}:=\{0,1,2,\ldots\}`),
-                              " と書く。零を含む。自然数の加法・乗法・順序と帰納法は通常のものを用いる。",
-                              "自然数 ", math(String.raw`n,m\in\mathbb{N}`), " の差 ", math(String.raw`n-m`),
-                              " は ", math(String.raw`n\ge m`), " なら通常の差、", math(String.raw`n<m`),
-                              " なら零とする。冪 ", math(String.raw`n^m`), " は ", math(String.raw`n^0=1`),
-                              " と ", math(String.raw`n^{m+1}=n^m\cdot n`), " で定める。Lean の ",
-                              math(String.raw`\texttt{Nat}`),
-                              " はこの集合に、自然数についての ", math(String.raw`\texttt{HAdd.hAdd}`),
-                              "・", math(String.raw`\texttt{HMul.hMul}`), "・", math(String.raw`\texttt{HSub.hSub}`),
-                              "・", math(String.raw`\texttt{HPow.hPow}`), "・", math(String.raw`\texttt{LT.lt}`),
-                              "・", math(String.raw`\texttt{LE.le}`), " はそれぞれ加法・乗法・差・冪・狭義順序・順序に対応する。",
-                            ]),
-                          ],
-                        },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
-                        element: {
-                          id: "tools_definition_integer_numbers_notation",
-                          kind: "definition",
-                          title: { text: "整数の記法" },
-                          labels: ["def_integer_numbers_notation"],
-                          habitat: "Z",
-                          statement: [
-                            paragraph([
-                              "整数の集合を ",
-                              math(String.raw`\mathbb{Z}:=\{\ldots,-2,-1,0,1,2,\ldots\}`),
-                              " と書く。整数の加法・減法・乗法・順序は通常のものを用いる。Lean でこの集合に対応する型は ",
-                              math(String.raw`\texttt{Int}`),
-                              " である。Lean の整数についての ",
-                              math(String.raw`\texttt{OfNat.ofNat}`), " は零を含む自然数の整数としての数詞、",
-                              math(String.raw`\texttt{HAdd.hAdd}`), "・", math(String.raw`\texttt{HSub.hSub}`),
-                              "・", math(String.raw`\texttt{HMul.hMul}`), "・", math(String.raw`\texttt{Neg.neg}`),
-                              "・", math(String.raw`\texttt{LT.lt}`), "・", math(String.raw`\texttt{LE.le}`),
-                              " はそれぞれ加法・減法・乗法・加法逆元・狭義順序・順序に対応する。",
-                            ]),
-                          ],
-                        },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
-                        element: {
-                          id: "tools_definition_rational_numbers_notation",
-                          kind: "definition",
-                          title: { text: "有理数の記法" },
-                          labels: ["def_rational_numbers_notation"],
-                          habitat: "Q",
-                          statement: [
-                            paragraph([
-                              "有理数の集合を ",
-                              math(String.raw`\mathbb{Q}`),
-                              " と書く。その元は整数 ",
-                              math(String.raw`a\in\mathbb{Z}`),
-                              " と正の自然数 ",
-                              math(String.raw`b\in\mathbb{N}_{>0}`),
-                              " の組が表す分数 ",
-                              math(String.raw`a/b`),
-                              " である。さらに整数 ",
-                              math(String.raw`c\in\mathbb{Z}`),
-                              " と正の自然数 ",
-                              math(String.raw`d\in\mathbb{N}_{>0}`),
-                              " を取る。二つの分数 ",
-                              math(String.raw`a/b`),
-                              " と ",
-                              math(String.raw`c/d`),
-                              " は整数の等式 ",
-                              math(String.raw`ad=bc`),
-                              " が成り立つとき、同じ有理数を表す。有理数の加法・減法・乗法・除法（分母が零でないとき）・順序は通常のものを用いる。Lean でこの集合に対応する型は ",
-                              math(String.raw`\texttt{Rat}`),
-                              " である。Lean の有理数についての ",
-                              math(String.raw`\texttt{OfNat.ofNat}`), " は零を含む自然数を分母一の分数とした数詞、",
-                              math(String.raw`\texttt{HAdd.hAdd}`), "・", math(String.raw`\texttt{HSub.hSub}`),
-                              "・", math(String.raw`\texttt{HMul.hMul}`), "・", math(String.raw`\texttt{Neg.neg}`),
-                              "・", math(String.raw`\texttt{LT.lt}`), "・", math(String.raw`\texttt{LE.le}`),
-                              " はそれぞれ加法・減法・乗法・加法逆元・狭義順序・順序に対応する。",
-                            ]),
-                          ],
-                        },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
-                        element: {
-                          id: "tools_definition_cartesian_product_notation",
-                          kind: "definition",
-                          title: { text: "順序対と直積の記法" },
-                          labels: ["def_cartesian_product_notation"],
-                          habitat: "none",
-                          statement: [
-                            paragraph([
-                              "集合 ", math(String.raw`X,Y`), " に対し、",
-                              math(String.raw`X\times Y:=\{(x,y)\mid x\in X,\ y\in Y\}`),
-                              " と書く。順序対 ", math(String.raw`(x,y)`),
-                              " の第一成分は ", math(String.raw`x\in X`),
-                              "、第二成分は ", math(String.raw`y\in Y`),
-                              " である。Lean の ", math(String.raw`\texttt{Prod}`),
-                              " はこの直積、", math(String.raw`\texttt{Prod.mk}`),
-                              " は順序対の構成、", math(String.raw`\texttt{Prod.fst}`),
-                              " と ", math(String.raw`\texttt{Prod.snd}`),
-                              " はそれぞれ第一・第二成分を取る操作に対応する。",
-                            ]),
-                          ],
-                        },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
-                        element: {
-                          id: "tools_definition_equality_notation",
-                          kind: "definition",
-                          title: { text: "等号の記法" },
-                          labels: ["def_equality_notation"],
-                          habitat: "none",
-                          statement: [
-                            paragraph([
-                              "集合 ",
-                              math(String.raw`X`),
-                              " の元 ",
-                              math(String.raw`a,b\in X`),
-                              " に対し、",
-                              math(String.raw`a=b`),
-                              " は両者が ",
-                              math(String.raw`X`),
-                              " の同じ元であることを表す。等号には反射律・対称律・推移律と、等しい元への置換を用いる。Lean の ",
-                              math(String.raw`\texttt{Eq}`),
-                              " は同じ型の二つの元についてのこの等号に対応する。",
-                            ]),
-                          ],
-                        },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
-                        element: {
-                          id: "tools_definition_conjunction_notation",
-                          kind: "definition",
-                          title: { text: "論理積の記法" },
-                          labels: ["def_conjunction_notation"],
-                          habitat: "none",
-                          statement: [
-                            paragraph([
-                              "命題 ", math(String.raw`P,Q`), " に対し、",
-                              math(String.raw`P\land Q`),
-                              " は両方が成り立つことを表す。Lean の ",
-                              math(String.raw`\texttt{And}`),
-                              " はこの論理積に対応する。",
-                            ]),
-                          ],
-                        },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
-                        element: {
-                          id: "tools_definition_disjunction_notation",
-                          kind: "definition",
-                          title: { text: "論理和の記法" },
-                          labels: ["def_disjunction_notation"],
-                          habitat: "none",
-                          statement: [
-                            paragraph([
-                              "命題 ", math(String.raw`P,Q`), " に対し、",
-                              math(String.raw`P\lor Q`),
-                              " は少なくとも一方が成り立つことを表す。Lean の ",
-                              math(String.raw`\texttt{Or}`),
-                              " はこの論理和に対応する。",
-                            ]),
-                          ],
-                        },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
-                        element: {
-                          id: "tools_definition_existential_notation",
-                          kind: "definition",
-                          title: { text: "存在量化の記法" },
-                          labels: ["def_existential_notation"],
-                          habitat: "none",
-                          statement: [
-                            paragraph([
-                              "集合 ", math(String.raw`X`), " とその元についての条件 ",
-                              math(String.raw`P(x)`), " に対し、",
-                              math(String.raw`\exists x\in X,\ P(x)`),
-                              " は ", math(String.raw`P(x)`),
-                              " を満たす ", math(String.raw`x\in X`),
-                              " があることを表す。Lean の ",
-                              math(String.raw`\texttt{Exists}`),
-                              " はこの存在量化に対応する。",
-                            ]),
-                          ],
-                        },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
-                        element: {
-                          id: "tools_definition_negation_notation",
-                          kind: "definition",
-                          title: { text: "否定の記法" },
-                          labels: ["def_negation_notation"],
-                          habitat: "none",
-                          statement: [
-                            paragraph([
-                              "命題 ", math(String.raw`P`), " に対し、",
-                              math(String.raw`\neg P`),
-                              " は ", math(String.raw`P`),
-                              " が成り立たないことを表す。Lean の ",
-                              math(String.raw`\texttt{Not}`),
-                              " はこの否定に対応する。",
-                            ]),
-                          ],
-                        },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
-                        element: {
-                          id: "tools_definition_inequality_notation",
-                          kind: "definition",
-                          title: { text: "相異なる元の記法" },
-                          labels: ["def_inequality_notation"],
-                          habitat: "none",
-                          statement: [
-                            paragraph([
-                              "集合 ", math(String.raw`X`), " の元 ",
-                              math(String.raw`a,b\in X`), " に対し、",
-                              math(String.raw`a\ne b`),
-                              " は等号 ", ref("def_equality_notation"),
-                              " の否定 ", math(String.raw`\neg(a=b)`),
-                              " を表す。Lean の ",
-                              math(String.raw`\texttt{Ne}`),
-                              " はこの相異なる元の命題に対応する。",
-                            ]),
-                          ],
-                        },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
-                        element: {
-                          id: "tools_definition_equivalence_notation",
-                          kind: "definition",
-                          title: { text: "同値の記法" },
-                          labels: ["def_equivalence_notation"],
-                          habitat: "none",
-                          statement: [
-                            paragraph([
-                              "命題 ", math(String.raw`P,Q`), " に対し、",
-                              math(String.raw`P\Longleftrightarrow Q`),
-                              " は ", math(String.raw`P`), " から ",
-                              math(String.raw`Q`), " と、", math(String.raw`Q`),
-                              " から ", math(String.raw`P`),
-                              " がそれぞれ従うことを表す。Lean の ",
-                              math(String.raw`\texttt{Iff}`),
-                              " はこの同値に対応する。",
-                            ]),
-                          ],
-                        },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
                         element:
                           {
                             id: "free_entropy_definition_prime_exponent",
@@ -4612,76 +4349,6 @@ a+2b&=(a+b)+b
                     beforeFocus: [
                       {
                         role: "prerequisiteDefinition",
-                        element: {
-                          id: "tools_definition_set_notation",
-                          kind: "definition",
-                          title: { text: "集合と所属の記法" },
-                          labels: ["def_set_notation"],
-                          habitat: "none",
-                          statement: [
-                            paragraph([
-                              "集合 ", math(String.raw`A`), " の元からなる集合 ", math(String.raw`X\subseteq A`),
-                              " と元 ", math(String.raw`x\in A`), " に対し、", math(String.raw`x\in X`),
-                              " は ", math(String.raw`x`), " が ", math(String.raw`X`), " に属することを表す。Lean の ",
-                              math(String.raw`\texttt{Set}`), " はこの集合に対応する。",
-                            ]),
-                          ],
-                        },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
-                        element: {
-                          id: "tools_definition_finite_set_notation",
-                          kind: "definition",
-                          title: { text: "有限集合の記法" },
-                          labels: ["def_finite_set_notation"],
-                          habitat: "none",
-                          statement: [
-                            paragraph([
-                              "集合 ", math(String.raw`A`), " の有限な部分集合 ", math(String.raw`F\subseteq A`),
-                              " は、重複しない元の有限列で指定できる。元の並べ方は集合を変えない。Lean の ",
-                              math(String.raw`\texttt{Finset}`), " はこの有限集合に対応する。",
-                            ]),
-                          ],
-                        },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
-                        element: {
-                          id: "tools_definition_finite_index_type_notation",
-                          kind: "definition",
-                          title: { text: "有限な添字集合の記法" },
-                          labels: ["def_finite_index_type_notation"],
-                          habitat: "none",
-                          statement: [
-                            paragraph([
-                              "添字集合 ", math(String.raw`I`), " が有限であるとは、その全ての元を重複なく有限列に並べられることをいう。",
-                              "Lean で ", math(String.raw`I`), " の全要素を列挙できることを表す ",
-                              math(String.raw`\texttt{Fintype}`), " はこの有限性に対応する。",
-                            ]),
-                          ],
-                        },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
-                        element: {
-                          id: "tools_definition_truth_values_notation",
-                          kind: "definition",
-                          title: { text: "真偽値の記法" },
-                          labels: ["def_truth_values_notation"],
-                          habitat: "none",
-                          statement: [
-                            paragraph([
-                              "真偽値の集合を ", math(String.raw`\{\mathrm{T},\mathrm{F}\}`), " と書く。T は真、F は偽を表す。Lean の ",
-                              math(String.raw`\texttt{Bool}`), " はこの集合に対応し、",
-                              math(String.raw`\texttt{Bool.true}`), " と ", math(String.raw`\texttt{Bool.false}`),
-                              " はそれぞれ真と偽に対応する。",
-                            ]),
-                          ],
-                        },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
                         element:
                           {
                             id: "partition_polynomial_definition_cardinality_notation",
@@ -4713,7 +4380,6 @@ a+2b&=(a+b)+b
                             labels: ["def_residue_maps"],
                             habitat: "Z",
                             lean: [
-                              "ZMod",
                               "Ising2DLambda.PartitionPolynomial.residueProjection",
                               "Ising2DLambda.PartitionPolynomial.residueRepresentative",
                               "Ising2DLambda.PartitionPolynomial.residueRepresentative_nonneg",
@@ -5092,7 +4758,6 @@ h_N\cdot h_N
                         labels: ["def_row_permutation", "def_inversion_count", "def_permutation_sign"],
                         habitat: "Z",
                         lean: [
-                          "Equiv.Perm",
                           "Ising2DLambda.AlgebraicEigenvalue.orderedPairs",
                           "Ising2DLambda.AlgebraicEigenvalue.inversionCount",
                           "Ising2DLambda.AlgebraicEigenvalue.permSign",
@@ -5140,9 +4805,7 @@ h_N\cdot h_N
                             math(String.raw`\varphi`),
                             " には逆写像 ",
                             math(String.raw`\varphi^{-1}\in\mathfrak{S}_L`),
-                            " がある。Lean の ",
-                            math(String.raw`\texttt{Equiv.Perm}`),
-                            " はこの全単射を表す型である。",
+                            " がある。",
                           ]),
                           paragraph([
                             "第二に、",
@@ -37656,18 +37319,14 @@ E&=R&&(\because\ (R,C_R)\text{ の極大性の仮定})\\
                         title: { text: "代数的数を係数とする有限個の変数の多項式" },
                         labels: ["def_qbar_multivariate_polynomial_ring"],
                         habitat: "Qbar",
-                        lean: ["Fin", "Ising2DLambda.FisherZero.QbarMvPoly"],
+                        lean: ["Ising2DLambda.FisherZero.QbarMvPoly"],
                         verification: ["sagemath/check/elementary-symmetric-last-variable-zero"],
                         statement: [
                           paragraph([
                             math(String.raw`n\in\mathbb{N}`),
                             " に対して、変数の添字の集合を ",
                             math(String.raw`\mathbb{N}_{<n}:=\{\,k\in\mathbb{N}\mid k<n\,\}`),
-                            " と置く。Lean の ",
-                            math(String.raw`\texttt{Fin n}`),
-                            " はこの集合の元を、自然数と ",
-                            math(String.raw`k<n`),
-                            " の証明の組で表す型である。写像 ",
+                            " と置き、写像 ",
                             math(String.raw`a:\mathbb{N}_{<n}\to\mathbb{N}`),
                             " の全体を ",
                             math(String.raw`\mathrm{Ex}_n`),

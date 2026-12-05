@@ -32,7 +32,7 @@ const leanRoot = join(projectRoot, "lean", "Ising2DLambda");
  * 別名を作ると人手証明の定義と Lean の定義が 2 つになる）。
  */
 const MATHLIB_ALLOWLIST = new Set([
-  "Polynomial.X", "Polynomial.aeval", "Finset.card", "Fintype.card", "HAdd.hAdd", "One.one", "ZMod", "Equiv.Perm", "Fin",
+  "Polynomial.X", "Polynomial.aeval", "Finset.card", "Fintype.card", "HAdd.hAdd", "One.one",
   // 実数体への脱出の章が定義せずに用いる解析の道具（本文の宣言のブロックが使う性質を限る）。
   "Complex.exp", "Real.pi", "Real.cos", "Real.sin", "Real.exp", "intervalIntegral",
   "Filter.Tendsto", "Metric.tendsto_atTop",

@@ -7,7 +7,8 @@
 # 使い方（そのプロジェクトで lake build の後）:
 #   bash scripts/lean-concrete-general-theory/check.sh <プロジェクト>/lean
 #
-# 一般論の接頭辞は general-theory-prefixes.txt にある。見るのはビルド後の Lean の環境で、具体版の各宣言の主張と本体が
+# 一般論の接頭辞は general-theory-prefixes.txt にある。<プロジェクト>/lean/general-theory-extra-prefixes.txt が在れば、
+# その接頭辞もそのプロジェクトだけで一般論に数える（共通の一覧へ足すと、台帳を持つほかのプロジェクトが一斉に落ちるため）。見るのはビルド後の Lean の環境で、具体版の各宣言の主張と本体が
 # 直接使うライブラリの外の定数である（分類は scripts/lean-concrete-necsuf-separation/Separation.lean.in と同じ）。
 # 使われた定数の名前が接頭辞で始まるか、その主張が接頭辞で始まる定数を含めば、その一般論を使ったとみなす。
 #
@@ -39,13 +40,17 @@ fi
 lib="$(awk '/^\[\[lean_lib\]\]/{f=1; next} f && /^name *=/{gsub(/^name *= *"|"$/, ""); print; exit}' lakefile.toml)"
 [ -n "$lib" ] || { echo "NG: lakefile.toml から lean_lib の name を読めない" >&2; exit 1; }
 
-prefixes="$here/general-theory-prefixes.txt"
 ledger=concrete-general-theory-ledger.txt
 declared=declared-general-theory.txt
+extra=general-theory-extra-prefixes.txt
 work=.lake/concrete-general-theory
 dump="$work/uses.tsv"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
+
+prefixes="$tmp/prefixes.txt"
+cat "$here/general-theory-prefixes.txt" > "$prefixes"
+[ -f "$extra" ] && cat "$extra" >> "$prefixes"
 
 status=0
 : > "$tmp/allowed.txt"
