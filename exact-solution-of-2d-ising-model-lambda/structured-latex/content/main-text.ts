@@ -4034,8 +4034,15 @@ g_c(a_{k+1})-g_c(a_k)
                         paragraph([
                           "となり左辺が ", math(String.raw`0`),
                           " であることに矛盾する。よって ", math(String.raw`\chi^{-}_c(k)=0`),
-                          " である。右辺も ", math(String.raw`0`), " である。",
+                          " である。右辺は",
                         ]),
+                        displayMath(String.raw`\begin{aligned}
+\chi^{+}_c(k)-\chi^{-}_c(k)
+&=0-0
+&&\bigl(\because\ \chi^{+}_c(k)=0\text{ と }\chi^{-}_c(k)=0\bigr)\\
+&=0
+&&\bigl(\because\ \mathbb Z\text{ の減法}\bigr)
+\end{aligned}`),
                         paragraph([
                           "三つの場合は左辺の取りうる値を尽くす。次に、主張の左辺を一続きに変形する。",
                         ]),
