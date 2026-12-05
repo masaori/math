@@ -1,7 +1,7 @@
-# 自動ループ Runbook（daily, Λ-statement 版）
+# 作業の手順（Λ-statement 版）
 
-このファイルは daily cron が **毎回まっさらな文脈で** 読み、決定論的に1日分を実行するための手順書。
-状態は `auto-loop-state.md` に永続化する。判断の根拠はこの2ファイル + リポジトリ内一次情報（特に `inputs/seeds/lambda-statement-program.md` と `docs/discussion/対数順序群上の統計力学/`）のみ。
+研究の作業 1 回の手順と規約。状態は `auto-loop-state.md`（状態台帳）に置く。判断の根拠はこの2ファイル + リポジトリ内一次情報（特に `inputs/seeds/lambda-statement-program.md` と `docs/discussion/対数順序群上の統計力学/`）のみ。
+**回ごとの記録はリポジトリに置かない。** 状態台帳と `MEMORY.md` には、いまの状態だけを書き換えて置く。
 
 ## 大方針（最重要・絶対遵守）
 
@@ -38,17 +38,16 @@ cycle 0 は探索方向 **A–F を絞らず広く浅く** 1周回す。各 step
   （イジング側で、主要定理の証明が移行漏れで100コミット以上失われていた事故がある。
   検出ツール `verify-no-lost-proofs.ts` を流用してよい）。
 
-## 1日の実行手順
+## 作業 1 回の手順
 
-1. **同期**: 作業ツリーで `git fetch origin main && git reset --hard origin/main`。
-2. `auto-loop-state.md` を読み、`status: todo` の最初の step を特定する。無ければ「サイクル完了処理」へ。
-3. その step を **1つだけ** 実行する（下の「step 種別」）。`inputs/seeds/lambda-statement-program.md` の梯子・四軸・台帳・選別基準を使う。
-4. **点検チェックリスト**（下）。不合格なら是正、逸脱を `auto-loop-state.md` の「逸脱ログ」へ記録してから合格させる。
-5. `auto-loop-state.md` を更新（step を `done`、観察メモ・日付）。必要なら `MEMORY.md` も更新。
-6. **main へ push**（下の git レシピ）。push 後 `git rev-parse origin/main` でマージを確認。
-7. **次 step があれば 3 に戻る。todo が尽きるまで連続消化する**（リポジトリ CLAUDE.md「自律実行：判断を要さない限り止まらない」）。1発火1 step で止めない。判断が必要な場合（CLAUDE.md の条件）だけ止めて問う。todo が尽きたら「サイクル完了処理」。
+1. `auto-loop-state.md` を読み、`status: todo` の最初の step を特定する。無ければ「サイクル完了処理」へ。
+2. その step を実行する（下の「step 種別」）。`inputs/seeds/lambda-statement-program.md` の梯子・四軸・台帳・選別基準を使う。
+3. **点検チェックリスト**（下）。不合格なら是正してから合格させる。
+4. `auto-loop-state.md` の step を `done` にし、その行に step が残した研究の状態を書く（日付と経緯は書かない）。台帳の数や `MEMORY.md` の該当箇所も、いまの状態に書き換える。
+5. **main へ入れる**（下の git レシピ）。入ったことを `git fetch origin` と `git merge-base --is-ancestor <成果コミット> origin/main` で確かめる（リポジトリ CLAUDE.md「完了の定義」）。
+6. **次 step があれば 2 に戻る。todo が尽きるまで続ける**（リポジトリ CLAUDE.md「自律実行：判断を要さない限り止まらない」）。止まるのは CLAUDE.md の条件で人の判断が要るときだけである。todo が尽きたら「サイクル完了処理」。
 
-> step ごとに必ず 4→5→6 を回す（まとめ push 禁止）。ただし step 完了を理由に停止しない＝点検・push を各 step で行いつつ次 step へ連続して進む。
+> step ごとに必ず点検・台帳の更新・main へ入れることを回す（まとめて入れない）。ただし step 完了を理由に停止しない＝点検と main への反映を各 step で行いつつ次 step へ連続して進む。
 
 ### main マージ結果の報告（厳守・ユーザー指示）
 
@@ -75,26 +74,21 @@ cycle 0 は探索方向 **A–F を絞らず広く浅く** 1周回す。各 step
 
 ## サイクル完了処理
 
-`rank:cycle0` まで done になったら cycle 0 完了。観察に基づき cycle 1 の方向（A–F のどれを深掘りするか／どの模型に絞るか）を決め、`auto-loop-state.md` に cycle 1 step 列を書き起こし `current_cycle` を進める。cycle 1 以降で初めて 06_verify・sagemath 厳密検証（SageMath `ZZ/QQ/QQbar`・素因数分解）を確定方向に投下する。
+`rank:cycle<N>` まで done になったらそのサイクルは完了。観察に基づき次のサイクルの方向（どの方向・模型・主張を深掘りするか）を決め、`auto-loop-state.md` の step 列を次のサイクルのものに置き換え、`current_cycle` を進める。**終わったサイクルの step 列と総括は台帳に残さない。** 観察で分かった研究の事実は、台帳と `MEMORY.md` のいまの状態へ書き換えて反映する。
+06_verify・sagemath 厳密検証（SageMath `ZZ/QQ/QQbar`・素因数分解）は、方向が確定したサイクル（cycle 1 以降）で確定方向に投下する。
 
 ## git レシピ（main へ直接 push）
 
 `main` は branch protection 無し → 直接 fast-forward push。
 
 ```bash
-git -C <worktree> add -A
-git -C <worktree> commit -m "integrable-lattice auto-loop(cycle0): <step>"
-git -C <worktree> push origin HEAD:main
+git add -A
+git commit -m "integrable-lattice cycle<N> <step>: <何をしたか>"
+git push origin HEAD:main
 ```
 
 non-fast-forward で蹴られたら:
 
 ```bash
-git -C <worktree> fetch origin main && git -C <worktree> rebase origin/main && git -C <worktree> push origin HEAD:main
+git fetch origin main && git rebase origin/main && git push origin HEAD:main
 ```
-
-`--delete-branch` や `main` の local checkout は使わない。
-
-## cron 再武装（7日 auto-expire 対策）
-
-recurring cron は7日で失効（session-only）。ループ未完なのに失効間近/失効済みなら同等の daily cron を `CronCreate` で再作成し、`auto-loop-state.md` に再武装日を記録する。

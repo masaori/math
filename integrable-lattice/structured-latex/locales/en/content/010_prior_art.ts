@@ -25,7 +25,7 @@
  * 一次情報:
  *   `../../../../outputs/reports/cycle17_T1_prior_art_check.md` §0 の結論サマリと §7 の敵対的レビュー
  *   `../../../../outputs/reports/cycle18_T1_monsky1989_acquisition.md` §0・§2・§3
- *   `../../../../docs/tasks/auto-loop-state.md` の「cycle 18 総括」
+ *   commit cfb62cfaf の `../../../../docs/tasks/auto-loop-state.md` の「cycle 18 総括」
  *   日本語版本文の既出性の記述（上記）
  *
  * ## `ref()` を使っていない理由

@@ -138,11 +138,11 @@ PDF の出力は印の有無で変えない。
 依存関係と個別の完了条件は
 `docs/tasks/hyperbolic-ising/task-dependency-graph.md` を正本とする。
 
-## 自動 tick
+## 作業の進め方
 
-自動 tick は `docs/tasks/auto-loop-runbook.md` と `docs/tasks/auto-loop-state.md` だけを
-持続状態として読む。各 tick は既存成果をレビューし、依存関係上実行可能な一つの主張だけを前進させ、
-検証、台帳更新、`main` への反映まで行う。
+1 回の作業は、既存成果をレビューし、依存関係上実行可能な一つの主張だけを前進させ、
+検証し、台帳を更新し、`main` へ反映するまでを行う。手順は `docs/tasks/auto-loop-runbook.md`、
+進捗の正本は状態台帳 `docs/tasks/auto-loop-state.md` である。
 
 ## 構成
 
@@ -157,6 +157,5 @@ countable-ising-on-hyperbolic-surfaces/
 ├── sagemath/
 │   ├── check/
 │   └── tools/
-├── docs/tasks/
-└── scripts/
+└── docs/tasks/
 ```
