@@ -253,9 +253,16 @@ const chapter_tools = defineSection({
                             paragraph([
                               "自然数の集合を ",
                               math(String.raw`\mathbb{N}:=\{0,1,2,\ldots\}`),
-                              " と書く。零を含む。自然数の加法・乗法・順序と帰納法は通常のものを用いる。Lean でこの集合に対応する型は ",
+                              " と書く。零を含む。自然数の加法・乗法・順序と帰納法は通常のものを用いる。",
+                              "自然数 ", math(String.raw`n,m\in\mathbb{N}`), " の差 ", math(String.raw`n-m`),
+                              " は ", math(String.raw`n\ge m`), " なら通常の差、", math(String.raw`n<m`),
+                              " なら零とする。冪 ", math(String.raw`n^m`), " は ", math(String.raw`n^0=1`),
+                              " と ", math(String.raw`n^{m+1}=n^m\cdot n`), " で定める。Lean の ",
                               math(String.raw`\texttt{Nat}`),
-                              " である。",
+                              " はこの集合に、自然数についての ", math(String.raw`\texttt{HAdd.hAdd}`),
+                              "・", math(String.raw`\texttt{HMul.hMul}`), "・", math(String.raw`\texttt{HSub.hSub}`),
+                              "・", math(String.raw`\texttt{HPow.hPow}`), "・", math(String.raw`\texttt{LT.lt}`),
+                              "・", math(String.raw`\texttt{LE.le}`), " はそれぞれ加法・乗法・差・冪・狭義順序・順序に対応する。",
                             ]),
                           ],
                         },
@@ -1703,6 +1710,10 @@ q
                                 math(String.raw`0<\operatorname{rat}_{\Lambda}(\nu)`),
                                 " なので、正の有理数を右から掛ける単調性から",
                               ]),
+                              paragraph([
+                                "最後に ", ref("def_log_order_group_order"),
+                                " の順序へ戻す。",
+                              ]),
                               displayMath(String.raw`\begin{aligned}
 \operatorname{rat}_{\Lambda}(\lambda+\nu)
 &=\operatorname{rat}_{\Lambda}(\lambda)\operatorname{rat}_{\Lambda}(\nu)
@@ -1713,10 +1724,6 @@ q
 &=\operatorname{rat}_{\Lambda}(\mu+\nu)
 &&\bigl(\because\ \blkref{claim_rational_of_log_additive}\bigr)
 \end{aligned}`),
-                              paragraph([
-                                "直前の有理数の不等式を ", ref("def_log_order_group_order"),
-                                " の順序へ戻す。",
-                              ]),
                               displayMath(String.raw`\lambda+\nu\le_{\Lambda}\mu+\nu
 \qquad\bigl(\because\ \blkref{def_log_order_group_order}\text{ と直前の有理数の不等式}\bigr)`),
                             ],
