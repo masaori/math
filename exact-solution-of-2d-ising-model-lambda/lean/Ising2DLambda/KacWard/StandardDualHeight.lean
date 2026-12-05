@@ -450,7 +450,30 @@ theorem standardDualHeight_vertical_internal_changes (L m : ℕ) [NeZero L]
   unfold standardDualHeight walkBaseEdgeParity
   omega
 
-/-- 閉歩道では各頂点の局所偶奇が自動的に成り立つ。 -/
+/-- 閉歩道では各頂点の局所偶奇が自動的に成り立つ（本文の証明の前半、`claim_closed_walk_four_edge_parity` の適用）。 -/
+theorem closedWalk_vertical_internal_vertex_parity (L m : ℕ) [NeZero L]
+    (γ : Fin (m + 1) → OrientedEdge L) (hγ : closedNonbacktrackingWalk γ)
+    (i j : ℕ) :
+    ∀ r : ℕ, 1 ≤ r → r ≤ i →
+      (walkBaseEdgeParity γ (edgeOfRow L false (r : ZMod L) (j : ZMod L)) +
+        walkBaseEdgeParity γ
+          (edgeOfRow L false (r : ZMod L) ((j + 1 : ℕ) : ZMod L)) +
+        walkBaseEdgeParity γ
+          (edgeOfRow L true ((r - 1 : ℕ) : ZMod L) ((j + 1 : ℕ) : ZMod L)) +
+        walkBaseEdgeParity γ
+          (edgeOfRow L true (r : ZMod L) ((j + 1 : ℕ) : ZMod L))) % 2 = 0 := by
+  intro r hr1 _
+  have h := closedWalk_four_edge_parity γ hγ
+    (r : ZMod L) ((j + 1 : ℕ) : ZMod L)
+  have hr : ((r : ZMod L) - 1) = ((r - 1 : ℕ) : ZMod L) := by
+    rw [Nat.cast_sub hr1]
+    norm_num
+  have hjcast : (((j + 1 : ℕ) : ZMod L) - 1) = (j : ZMod L) := by
+    simp
+  rw [hr, hjcast] at h
+  omega
+
+/-- 閉歩道の縦方向の内部一歩: 局所偶奇を条件付きの主張へ入れる。 -/
 theorem closedWalk_standardDualHeight_vertical_internal (L m : ℕ) [NeZero L]
     (γ : Fin (m + 1) → OrientedEdge L) (hγ : closedNonbacktrackingWalk γ)
     (i j : ℕ) (hi : i < L) (hj : j + 1 < L) :
@@ -458,20 +481,11 @@ theorem closedWalk_standardDualHeight_vertical_internal (L m : ℕ) [NeZero L]
         ((i : ZMod L), ((j + 1 : ℕ) : ZMod L)) =
       (standardDualHeight L m γ ((i : ZMod L), (j : ZMod L)) +
         walkBaseEdgeParity γ
-          (edgeOfRow L true (i : ZMod L) ((j + 1 : ℕ) : ZMod L))) % 2 := by
-  apply standardDualHeight_vertical_internal L m γ i j hi hj
-  intro r _ _
-  have h := closedWalk_four_edge_parity γ hγ
-    (r : ZMod L) ((j + 1 : ℕ) : ZMod L)
-  have hr : ((r : ZMod L) - 1) = ((r - 1 : ℕ) : ZMod L) := by
-    have : 1 ≤ r := by omega
-    rw [Nat.cast_sub this]
-    norm_num
-  have hjcast : (((j + 1 : ℕ) : ZMod L) - 1) = (j : ZMod L) := by
-    simp
-  rw [hr, hjcast] at h
-  omega
+          (edgeOfRow L true (i : ZMod L) ((j + 1 : ℕ) : ZMod L))) % 2 :=
+  standardDualHeight_vertical_internal L m γ i j hi hj
+    (closedWalk_vertical_internal_vertex_parity L m γ hγ i j)
 
+/-- 本文: 同じ条件付きの主張の「高さが変わる条件」を適用する。 -/
 theorem closedWalk_standardDualHeight_vertical_internal_changes
     (L m : ℕ) [NeZero L]
     (γ : Fin (m + 1) → OrientedEdge L) (hγ : closedNonbacktrackingWalk γ)
@@ -480,10 +494,9 @@ theorem closedWalk_standardDualHeight_vertical_internal_changes
         ((i : ZMod L), ((j + 1 : ℕ) : ZMod L)) ≠
       standardDualHeight L m γ ((i : ZMod L), (j : ZMod L))) ↔
     walkBaseEdgeParity γ
-      (edgeOfRow L true (i : ZMod L) ((j + 1 : ℕ) : ZMod L)) = 1 := by
-  rw [closedWalk_standardDualHeight_vertical_internal L m γ hγ i j hi hj]
-  unfold standardDualHeight walkBaseEdgeParity
-  omega
+      (edgeOfRow L true (i : ZMod L) ((j + 1 : ℕ) : ZMod L)) = 1 :=
+  standardDualHeight_vertical_internal_changes L m γ i j hi hj
+    (closedWalk_vertical_internal_vertex_parity L m γ hγ i j)
 
 /-- 横方向の全周通過偶奇が零なら、切断線でも末項の辺だけ高さが変わる。 -/
 theorem standardDualHeight_horizontal_seam_of_line_parity (L m : ℕ) [NeZero L]
@@ -664,42 +677,5 @@ theorem closedWalk_standardDualHeight_vertical_seam_changes (L m : ℕ) [NeZero 
   rw [closedWalk_standardDualHeight_vertical_seam L m γ hγ hseam i hL hi]
   unfold walkBaseEdgeParity standardDualHeight
   omega
-
-/-- At side length one, the horizontal seam parity is the sole horizontal edge parity. -/
-theorem singleCell_horizontal_seam_edge_parity (m : ℕ)
-    (γ : Fin (m + 1) → OrientedEdge 1) (hγ : closedNonbacktrackingWalk γ)
-    (hseam : (∑ k : Fin (m + 1), horizontalSeamParity (γ k)) % 2 = 0) :
-    walkBaseEdgeParity γ (edgeOfRow 1 false 0 0) = 0 := by
-  -- 本文: 唯一の列での全行和の偶奇の零（`claim_closed_walk_horizontal_column_parity_zero`）の一項和。
-  have hsum := closedWalk_horizontal_column_parity_zero γ hγ hseam 0
-  rw [Fintype.sum_subsingleton _ 0] at hsum
-  unfold walkBaseEdgeParity at hsum ⊢
-  omega
-
-/-- At side length one, the vertical seam parity is the sole vertical edge parity. -/
-theorem singleCell_vertical_seam_edge_parity (m : ℕ)
-    (γ : Fin (m + 1) → OrientedEdge 1) (hγ : closedNonbacktrackingWalk γ)
-    (hseam : (∑ k : Fin (m + 1), verticalSeamParity (γ k)) % 2 = 0) :
-    walkBaseEdgeParity γ (edgeOfRow 1 true 0 0) = 0 := by
-  -- 本文: 唯一の行での全列和の偶奇の零（`claim_closed_walk_vertical_row_parity_zero`）の一項和。
-  have hsum := closedWalk_vertical_row_parity_zero γ hγ hseam 0
-  rw [Fintype.sum_subsingleton _ 0] at hsum
-  unfold walkBaseEdgeParity at hsum ⊢
-  omega
-
-/-- The two endpoints of a seam step name the same cell when the side length is one. -/
-theorem singleCell_standardDualHeight_seam (m : ℕ)
-    (γ : Fin (m + 1) → OrientedEdge 1) (hγ : closedNonbacktrackingWalk γ)
-    (hhor : (∑ k : Fin (m + 1), horizontalSeamParity (γ k)) % 2 = 0)
-    (hver : (∑ k : Fin (m + 1), verticalSeamParity (γ k)) % 2 = 0) :
-    standardDualHeight 1 m γ (0, 0) =
-        (standardDualHeight 1 m γ (0, 0) +
-          walkBaseEdgeParity γ (edgeOfRow 1 false 0 0)) % 2 ∧
-      standardDualHeight 1 m γ (0, 0) =
-        (standardDualHeight 1 m γ (0, 0) +
-          walkBaseEdgeParity γ (edgeOfRow 1 true 0 0)) % 2 := by
-  have hh := singleCell_horizontal_seam_edge_parity m γ hγ hhor
-  have hv := singleCell_vertical_seam_edge_parity m γ hγ hver
-  simp [hh, hv, standardDualHeight]
 
 end Ising2DLambda.KacWard

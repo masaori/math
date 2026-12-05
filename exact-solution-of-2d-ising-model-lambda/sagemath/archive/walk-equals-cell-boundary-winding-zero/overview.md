@@ -1,6 +1,6 @@
 # 境界鎖と係数が一致する閉歩道の巻き付き
 
-**対象ラベル**: `claim_walk_equals_cell_boundary_winding_zero`
+**退避した対象ラベル**: `claim_walk_equals_cell_boundary_winding_zero`
 
 **結果**: 2026-11-04、`check.sage` を実行し、辺長 1・2・3 の単一セル境界と、辺長 3 の隣接二セルの内部辺相殺について、横・縦それぞれの式鎖の等号が `ZZ` 上で通った。全辺での係数一致を仮定した一般の主張は Lean の具体版と必要十分版で証明する。
 

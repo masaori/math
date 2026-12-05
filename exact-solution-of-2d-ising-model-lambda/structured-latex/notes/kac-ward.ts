@@ -8781,4 +8781,329 @@ c(o)
       ]),
     ],
   },
+  {
+    id: "note_kac_ward_dual_cell_component_archived",
+    targets: ["claim_cell_set_boundary_coefficients"],
+    title: { text: "不採用経路: 閉歩道を避ける双対辺の到達セル集合" },
+    body: [
+      paragraph(["本文のどの主定理の証明の閉包にも入らない（主定理から証明の引用をたどって届かない）ので、2026-12-04 の研究管理の決定に従い本文から移した。元の定義・主張と証明を保存する。Lean は lean/archive/kac-ward-unused-claims/、SageMath の検算は sagemath/archive/ に保管する。"]),
+      paragraph(["元の定義「閉歩道を避けるセル間の双対一歩」:"]),
+
+                        paragraph([
+                          "任意の ", math(String.raw`L\ge1`), "、閉じた非後退辺列 ",
+                          math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), " を取る。セルの添字集合を ",
+                          math(String.raw`\mathcal Q_L:=(\mathbb Z/L\mathbb Z)^2`), " とし、任意のセル ",
+                          math(String.raw`p,q\in\mathcal Q_L`),
+                          " について、辺を横断する双対一歩 ", math(String.raw`p\mathrel{D_\gamma}q`),
+                          " を次で定める。辺の名前は ", ref("claim_edge_row_partition"),
+                          "、基底辺は ", ref("def_oriented_edges"), " による。",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+p\mathrel{D_\gamma}q\quad\Longleftrightarrow\quad
+&\exists i,j\in\mathbb Z/L\mathbb Z:\
+  (\forall t\in I_m\ \operatorname{base}(\vec e_t)\ne n_{\mathrm h}(i,j))\ \land\
+  \{p,q\}=\{(i,j),(i-1,j)\}\\
+&\quad\lor\ \exists i,j\in\mathbb Z/L\mathbb Z:\
+  (\forall t\in I_m\ \operatorname{base}(\vec e_t)\ne n_{\mathrm v}(i,j))\ \land\
+  \{p,q\}=\{(i,j-1),(i,j)\}.
+\end{aligned}`),
+                        paragraph([
+                          "ここで両端の集合の等号は両順序を許すという意味である。",
+                          math(String.raw`L=1`), " で両側のセルが一致しても、横辺と縦辺は別々に判定する。",
+                        ]),
+                      
+      paragraph(["元の定義「閉歩道を避けて到達できるセル集合」:"]),
+
+                        paragraph([
+                          "セル ", math(String.raw`p_0\in\mathcal Q_L`), " を選ぶ。",
+                          "元の定義「閉歩道を避けるセル間の双対一歩」",
+                          " の双対一歩を有限回つなぎ、零歩も許して ",
+                          math(String.raw`p_0`), " から到達できるセルの集合を",
+                        ]),
+                        displayMath(String.raw`S_\gamma(p_0):=\{q\in\mathcal Q_L\mid
+\exists k\in\mathbb N\ \exists c:\{0,\ldots,k\}\to\mathcal Q_L:\
+c(0)=p_0,\ c(k)=q,\ \forall t\in\mathbb N\ (t<k\Rightarrow c(t)\mathrel{D_\gamma}c(t+1))\}`),
+                        paragraph(["と定める。添字 ", math(String.raw`p_0`), " は選んだ始点を表す。", math(String.raw`\mathcal Q_L`), " は有限なので ", math(String.raw`S_\gamma(p_0)`), " も有限である。"]),
+                      
+      paragraph(["元の主張「双対一歩で到達できるセル集合は一歩で閉じる」:"]),
+
+                      paragraph([
+                        "任意の ", math(String.raw`p_0\in\mathcal Q_L`), "、",
+                        math(String.raw`p\in S_\gamma(p_0)`), "、",
+                        math(String.raw`q\in\mathcal Q_L`), " について、",
+                        math(String.raw`p\mathrel{D_\gamma}q`), " ならば ",
+                        math(String.raw`q\in S_\gamma(p_0)`), " である。",
+                      ]),
+                    
+      paragraph(["元の証明:"]),
+
+                      paragraph([
+                        math(String.raw`p\in S_\gamma(p_0)`), " と ",
+                        math(String.raw`p\mathrel{D_\gamma}q`), " を仮定する。",
+                        "到達路の末尾にこの一歩を足せば ",
+                        math(String.raw`q\in S_\gamma(p_0)`), " である（", "元の定義「閉歩道を避けて到達できるセル集合」", "）。",
+                        "対偶として、集合の外への双対一歩は存在しない。",
+                        "有限セルと有限路の操作だけを用い、実数体と複素数体は現れない。",
+                      ]),
+                    
+      paragraph(["元の主張「双対一歩で閉じた真のセル集合は非連結性を与える」:"]),
+
+                      paragraph([
+                        "任意の ", math(String.raw`L\ge1`), "、閉じた非後退辺列 ",
+                        math(String.raw`\gamma`), "、セル集合 ", math(String.raw`S\subseteq\mathcal Q_L`),
+                        " とセル ", math(String.raw`p_0\in S`), " を取る。任意の ",
+                        math(String.raw`p\in S`), " と ", math(String.raw`q\in\mathcal Q_L`),
+                        " について ", math(String.raw`p\mathrel{D_\gamma}q\Rightarrow q\in S`),
+                        " と仮定する。さらに ", math(String.raw`q_0\in\mathcal Q_L\setminus S`),
+                        " を取る。このとき ", math(String.raw`S_\gamma(p_0)\ne\mathcal Q_L`), " である。",
+                      ]),
+                    
+      paragraph(["元の証明:"]),
+
+                      paragraph([
+                        "元の定義「閉歩道を避けて到達できるセル集合」", " の到達路の長さ ",
+                        math(String.raw`k\in\mathbb N`), " について帰納する。零歩では到達セルは ",
+                        math(String.raw`p_0\in S`), " である。", math(String.raw`k`),
+                        " 歩後のセルが ", math(String.raw`S`), " に属するなら、仮定した一歩の閉性により ",
+                        math(String.raw`k+1`), " 歩後のセルも ", math(String.raw`S`),
+                        " に属する。従って ", math(String.raw`S_\gamma(p_0)\subseteq S`),
+                        " となる。", math(String.raw`q_0\notin S`), " なら ",
+                        math(String.raw`q_0\notin S_\gamma(p_0)`),
+                        " なので、到達集合は全セル集合と等しくない。有限路と集合の包含だけを使う。",
+                      ]),
+                    
+    ],
+  },
+  {
+    id: "note_kac_ward_single_cell_standard_dual_height_seam_archived",
+    targets: ["def_standard_dual_height"],
+    title: { text: "不採用経路: 辺長一の標準双対路の切断線一歩" },
+    body: [
+      paragraph(["本文のどの主定理の証明の閉包にも入らない（主定理から証明の引用をたどって届かない）ので、2026-12-04 の研究管理の決定に従い本文から移した。元の主張と証明を保存する。Lean は lean/archive/kac-ward-unused-claims/、SageMath の検算は sagemath/archive/ に保管する。"]),
+      paragraph(["元の主張「辺長一の標準双対路の切断線一歩」:"]),
+
+                      paragraph(["辺長 ", math(String.raw`L=1`), " の閉じた非後退辺列 ", math(String.raw`\gamma`),
+                        " を取り、横・縦切断線偶奇 ", math(String.raw`h(\gamma)=v(\gamma)=0`),
+                        " とする（", ref("def_closed_nonbacktracking_walk"), "、", ref("def_edge_sequence_seam_parities"), "）。",
+                        "唯一のセルの高さ ", math(String.raw`f_\gamma(0,0)\in\{0,1\}`),
+                        " と、横・縦の基底辺の通過偶奇について（", ref("def_standard_dual_height"), "、",
+                        ref("def_walk_base_edge_parity"), "）、"]),
+                      displayMath(String.raw`N_\gamma(n_{\mathrm h}(0,0))=N_\gamma(n_{\mathrm v}(0,0))=0`),
+                      paragraph(["が成り立ち、切断線を越える両方向の一歩は同じセルへ戻る。すなわち "]),
+                      displayMath(String.raw`f_\gamma(0,0)=\bigl(f_\gamma(0,0)+N_\gamma(n_{\mathrm h}(0,0))\bigr)\bmod2
+=\bigl(f_\gamma(0,0)+N_\gamma(n_{\mathrm v}(0,0))\bigr)\bmod2`),
+                      paragraph(["であり、どちらの方向でも高さは変わらない。"]),
+                    
+      paragraph(["元の証明:"]),
+
+                      paragraph(["辺長一では各方向の全周は対応する基底辺一つからなる。",
+                        ref("claim_closed_walk_horizontal_column_parity_zero"), " と ",
+                        ref("claim_closed_walk_vertical_row_parity_zero"), " を唯一の列・行に適用すると、"]),
+                      displayMath(String.raw`\begin{aligned}
+N_\gamma(n_{\mathrm h}(0,0))
+&=\left(\sum_{r=0}^{0}N_\gamma(n_{\mathrm h}(r,0))\right)\bmod2
+&&\bigl(\because\ \blkref{def_walk_base_edge_parity}\text{ と一項の和}\bigr)\\
+&=0&&\bigl(\because\ \blkref{claim_closed_walk_horizontal_column_parity_zero}\bigr)\\
+N_\gamma(n_{\mathrm v}(0,0))
+&=\left(\sum_{c=0}^{0}N_\gamma(n_{\mathrm v}(0,c))\right)\bmod2
+&&\bigl(\because\ \blkref{def_walk_base_edge_parity}\text{ と一項の和}\bigr)\\
+&=0&&\bigl(\because\ \blkref{claim_closed_walk_vertical_row_parity_zero}\bigr)
+\end{aligned}`),
+                      paragraph(["唯一のセルの高さは空和で零である（", ref("def_standard_dual_height"), "）。",
+                        "横・縦の通過偶奇の零をそれぞれ代入すると、"]),
+                      displayMath(String.raw`\begin{aligned}
+\bigl(f_\gamma(0,0)+N_\gamma(n_{\mathrm h}(0,0))\bigr)\bmod2
+&=f_\gamma(0,0)\bmod2&&\bigl(\because\ \text{上の横辺の零}\bigr)\\
+&=f_\gamma(0,0)&&\bigl(\because\ \blkref{def_standard_dual_height}\bigr)\\
+\bigl(f_\gamma(0,0)+N_\gamma(n_{\mathrm v}(0,0))\bigr)\bmod2
+&=f_\gamma(0,0)\bmod2&&\bigl(\because\ \text{上の縦辺の零}\bigr)\\
+&=f_\gamma(0,0)&&\bigl(\because\ \blkref{def_standard_dual_height}\bigr)
+\end{aligned}`),
+                    
+    ],
+  },
+  {
+    id: "note_kac_ward_walk_equals_cell_boundary_winding_zero_archived",
+    targets: ["def_signed_edge_coefficient"],
+    title: { text: "不採用経路: 境界鎖と係数が一致する閉歩道の巻き付き" },
+    body: [
+      paragraph(["本文のどの主定理の証明の閉包にも入らない（主定理から証明の引用をたどって届かない）ので、2026-12-04 の研究管理の決定に従い本文から移した。元の主張と証明を保存する。Lean は lean/archive/kac-ward-unused-claims/、SageMath の検算は sagemath/archive/ に保管する。"]),
+      paragraph(["元の主張「境界鎖と係数が一致する閉歩道の巻き付きは零である」:"]),
+
+                      paragraph([
+                        "任意の ", math(String.raw`L\ge1`), "、閉じた非後退辺列 ",
+                        math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), "（",
+                        ref("def_closed_nonbacktracking_walk"), "）、有限セル集合 ",
+                        math(String.raw`S\subset(\mathbb Z/L\mathbb Z)^2`), " について、",
+                        "すべての ", math(String.raw`e\in E_L`), " で ",
+                        math(String.raw`[\gamma]_e=[\partial_\square S]_e`), " ならば、",
+                      ]),
+                      displayMath(String.raw`w_{\mathrm h}(\gamma)=0,\qquad w_{\mathrm v}(\gamma)=0\quad\text{in }\mathbb Z`),
+                      paragraph([
+                        "が成り立つ。係数は ", ref("def_signed_edge_coefficient"),
+                        "、巻き付き数は ", ref("def_directed_winding_numbers"), " による。",
+                        "閉路が実際にあるセル集合の境界と一致することは、この主張の仮定である。",
+                      ]),
+                    
+      paragraph(["元の証明:"]),
+
+                      paragraph([
+                        "任意の辺 ", math(String.raw`e\in E_L`), " と向き付き辺 ",
+                        math(String.raw`\vec f\in\vec E_L`), " について、",
+                        "横・縦切断線指示値は向きに依存せず基底辺だけで決まる（",
+                        ref("def_seam_parities"), "）。有限和を辺ごとに集めると、横方向は",
+                      ]),
+                      displayMath(String.raw`\begin{aligned}
+w_{\mathrm h}(\gamma)
+&=\sum_{t=1}^{m}c_{\mathrm h}(\vec e_t)(1-2d(\vec e_t))
+&&\bigl(\because\ \blkref{def_directed_winding_numbers}\bigr)\\
+&=\sum_{e\in E_L}[\gamma]_e\,c_{\mathrm h}(e,0)
+&&\bigl(\because\ \blkref{def_signed_edge_coefficient}\text{ と有限和の再添字付け}\bigr)\\
+&=\sum_{e\in E_L}[\partial_\square S]_e\,c_{\mathrm h}(e,0)
+&&\bigl(\because\ [\gamma]_e=[\partial_\square S]_e\text{ を各辺へ適用}\bigr)\\
+&=\sum_{\vec f\in\partial_\square S}c_{\mathrm h}(\vec f)(1-2d(\vec f))
+&&\bigl(\because\ \blkref{def_signed_edge_coefficient}\text{ と有限和の再添字付け}\bigr)\\
+&=0
+&&\bigl(\because\ \blkref{claim_finite_cell_set_boundary_winding_zero}\bigr)
+\end{aligned}`),
+                      paragraph(["である。縦方向は同じ有限和を縦切断線指示値で評価する。"]),
+                      displayMath(String.raw`\begin{aligned}
+w_{\mathrm v}(\gamma)
+&=\sum_{t=1}^{m}c_{\mathrm v}(\vec e_t)(1-2d(\vec e_t))
+&&\bigl(\because\ \blkref{def_directed_winding_numbers}\bigr)\\
+&=\sum_{e\in E_L}[\gamma]_e\,c_{\mathrm v}(e,0)
+&&\bigl(\because\ \blkref{def_signed_edge_coefficient}\text{ と有限和の再添字付け}\bigr)\\
+&=\sum_{e\in E_L}[\partial_\square S]_e\,c_{\mathrm v}(e,0)
+&&\bigl(\because\ [\gamma]_e=[\partial_\square S]_e\text{ を各辺へ適用}\bigr)\\
+&=\sum_{\vec f\in\partial_\square S}c_{\mathrm v}(\vec f)(1-2d(\vec f))
+&&\bigl(\because\ \blkref{def_signed_edge_coefficient}\text{ と有限和の再添字付け}\bigr)\\
+&=0
+&&\bigl(\because\ \blkref{claim_finite_cell_set_boundary_winding_zero}\bigr)
+\end{aligned}`),
+                      paragraph(["有限集合の整数係数と有限和だけを用い、実数体も複素数体も現れない。"]),
+                    
+    ],
+  },
+  {
+    id: "note_kac_ward_closed_walk_rotation_phase_sign_archived",
+    targets: ["def_closed_walk_rotation_number"],
+    title: { text: "不採用経路: 閉歩道の回転位相積の符号と横断のない反例" },
+    body: [
+      paragraph(["本文のどの主定理の証明の閉包にも入らない（主定理から証明の引用をたどって届かない）ので、2026-12-04 の研究管理の決定に従い本文から移した。元の二つの主張と証明を保存する。Lean は lean/archive/kac-ward-unused-claims/、SageMath の検算は sagemath/archive/ に保管する。"]),
+      paragraph(["元の主張「閉歩道の回転位相積は回転数の符号である」:"]),
+
+                        paragraph([
+                          "任意の閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
+                          " について、", math(String.raw`\overline{\mathbb Q}`), " の等式",
+                        ]),
+                        displayMath(String.raw`\left(\prod_{k=1}^{m-1}\rho(\vec e_k,\vec e_{k+1})\right)
+\rho(\vec e_m,\vec e_1)=(-1)^{\operatorname{rot}(\gamma)}`),
+                        paragraph(["が成り立つ。左辺は閉歩道の全接続の回転位相積である。"]),
+                      
+      paragraph(["元の証明:"]),
+
+                        displayMath(String.raw`\begin{aligned}
+\left(\prod_{k=1}^{m-1}\rho(\vec e_k,\vec e_{k+1})\right)\rho(\vec e_m,\vec e_1)
+&=\zeta_8^{\,t_{\circ}(\gamma)}
+&&\bigl(\because\ \blkref{claim_closed_walk_rotation_phase}\bigr)\\
+&=\zeta_8^{\,4\operatorname{rot}(\gamma)}
+&&\bigl(\because\ \blkref{def_closed_walk_rotation_number}\bigr)\\
+&=\left(\zeta_8^4\right)^{\operatorname{rot}(\gamma)}
+&&\bigl(\because\ \overline{\mathbb Q}^{\times}\text{ の整数指数の積の法則}\bigr)\\
+&=(-1)^{\operatorname{rot}(\gamma)}
+&&\bigl(\because\ \zeta_8^4=-1\text{、}\blkref{def_rotation_phase}\bigr)
+\end{aligned}`),
+                        paragraph([
+                          "全過程は代数的数の整数冪だけで閉じ、実数体も複素数体も現れない。トーラス上では、この符号を自己交差数だけで表す平面の式は成り立たず、巻き付き偶奇による補正が必要である。たとえば自己交差のない水平一周路は回転数 0 である。後続では補正項を明示して自己交差偶奇と比較する。",
+                        ]),
+                      
+      paragraph(["元の主張「横断のない閉歩道にも単純閉路の符号公式への反例がある」:"]),
+
+                      paragraph([
+                        math(String.raw`L=2`), " とする。向き付き辺を ",
+                        math(String.raw`n_{\mathrm h}(i,j,+),n_{\mathrm v}(i,j,+)`),
+                        " とその反転 ", math(String.raw`n_{\mathrm h}(i,j,-),n_{\mathrm v}(i,j,-)`),
+                        " で書く（", ref("def_oriented_edges"), "、", ref("def_edge_reversal"), "）。辺列",
+                      ]),
+                      displayMath(String.raw`\gamma_{\mathrm c}:=\bigl(
+n_{\mathrm h}(0,0,+),n_{\mathrm h}(0,1,+),n_{\mathrm v}(0,0,+),
+n_{\mathrm h}(1,0,+),n_{\mathrm h}(1,1,+),n_{\mathrm v}(0,0,-)
+\bigr)`),
+                      paragraph([
+                        "は向き付き辺の重複を持たない閉じた非後退辺列であり、台の番号付き辺には重複がある。横断数は ",
+                        math(String.raw`c(\gamma_{\mathrm c})=0`), "、切断線偶奇は ",
+                        math(String.raw`(h(\gamma_{\mathrm c}),v(\gamma_{\mathrm c}))=(0,0)`),
+                        "、回転数は ", math(String.raw`\operatorname{rot}(\gamma_{\mathrm c})=0`), " である。したがって",
+                      ]),
+                      displayMath(String.raw`\left(\prod_{k=1}^{5}\rho(\vec e_k,\vec e_{k+1})\right)
+\rho(\vec e_6,\vec e_1)=1\ne-1=(-1)^{1+h(\gamma_{\mathrm c})+v(\gamma_{\mathrm c})+h(\gamma_{\mathrm c})v(\gamma_{\mathrm c})}`),
+                      paragraph([
+                        "である。ゆえに横断数が零であることだけから、単純閉路に成り立つ回転位相の符号表示を導いてはならない。",
+                      ]),
+                    
+      paragraph(["元の証明:"]),
+
+                      paragraph([
+                        "始点を順に書くと ",
+                        math(String.raw`(0,0),(0,1),(0,0),(1,0),(1,1),(1,0)`),
+                        " であり、最後の辺の終点は ", math(String.raw`(0,0)`),
+                        " である。隣り合う辺は同じ番号付き辺の反転対ではないので、",
+                        ref("def_closed_nonbacktracking_walk"), " により閉じた非後退辺列である。六つの向き付き辺は相異なるが、第三項と第六項は同じ番号付き辺 ",
+                        math(String.raw`n_{\mathrm v}(0,0)`), " の反転対である。",
+                      ]),
+                      paragraph([
+                        "同じ頂点を二度通る二箇所では、いずれの通過も少なくとも一方が曲がる。したがって ",
+                        ref("def_index_pair_crossing"), " の『二つの通過がともに直進する』という条件を満たす添字対はなく、",
+                        math(String.raw`c(\gamma_{\mathrm c})=0`), " である（", ref("def_closed_walk_crossing_number"), "）。",
+                      ]),
+                      paragraph(["六つの接続の一歩の回転数は順に ", math(String.raw`0,1,-1,0,-1,1`), " なので、"]),
+                      displayMath(String.raw`\begin{aligned}
+t_{\circ}(\gamma_{\mathrm c})
+&=0+1+(-1)+0+(-1)+1
+&&\bigl(\because\ \blkref{def_cyclic_total_turning}\text{ と }\blkref{def_step_turning}\bigr)\\
+&=0
+&&\bigl(\because\ \mathbb Z\text{ の加法}\bigr),\\
+\operatorname{rot}(\gamma_{\mathrm c})
+&=t_{\circ}(\gamma_{\mathrm c})/4
+&&\bigl(\because\ \blkref{def_closed_walk_rotation_number}\bigr)\\
+&=0
+&&\bigl(\because\ 0/4=0\text{ in }\mathbb Z\bigr).
+\end{aligned}`),
+                      paragraph([
+                        "横の切断線を横切るのは二番目と五番目の辺だけであり（", math(String.raw`s(j)=1=L-1`),
+                        " の横辺）、縦の切断線を横切る辺は無い（二つの縦辺はいずれも ", math(String.raw`s(i)=0\ne L-1`),
+                        "）。よって二つの偶奇は次の通りである。",
+                      ]),
+                      displayMath(String.raw`\begin{aligned}
+h(\gamma_{\mathrm c})
+&=(0+1+0+0+1+0)\bmod2
+&&\bigl(\because\ \blkref{def_edge_sequence_seam_parities}\bigr)\\
+&=0
+&&\bigl(\because\ 2\bmod2=0\bigr),\\
+v(\gamma_{\mathrm c})
+&=(0+0+0+0+0+0)\bmod2
+&&\bigl(\because\ \blkref{def_edge_sequence_seam_parities}\bigr)\\
+&=0
+&&\bigl(\because\ 0\bmod2=0\bigr).
+\end{aligned}`),
+                      paragraph(["従って"]),
+                      displayMath(String.raw`\begin{aligned}
+\left(\prod_{k=1}^{5}\rho(\vec e_k,\vec e_{k+1})\right)\rho(\vec e_6,\vec e_1)
+&=(-1)^{\operatorname{rot}(\gamma_{\mathrm c})}
+&&\bigl(\because\ \text{元の主張「閉歩道の回転位相積は回転数の符号である」}\bigr)\\
+&=(-1)^0
+&&\bigl(\because\ \operatorname{rot}(\gamma_{\mathrm c})=0\bigr)\\
+&=1
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の零乗}\bigr)\\
+&\ne-1
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の標数は }0\bigr)\\
+&=(-1)^{1+0+0+0\cdot0}
+&&\bigl(\because\ (-1)^1=-1\bigr).
+\end{aligned}`),
+                      paragraph([
+                        "となる。反例の原因は横断ではなく、二つの頂点で曲がる通過どうしが接していることである。全計算は有限トーラス、整数、代数的数だけで閉じ、実数体も複素数体も現れない。",
+                      ]),
+                    
+    ],
+  },
 ]);
