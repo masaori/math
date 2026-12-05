@@ -4612,6 +4612,76 @@ a+2b&=(a+b)+b
                     beforeFocus: [
                       {
                         role: "prerequisiteDefinition",
+                        element: {
+                          id: "tools_definition_set_notation",
+                          kind: "definition",
+                          title: { text: "集合と所属の記法" },
+                          labels: ["def_set_notation"],
+                          habitat: "none",
+                          statement: [
+                            paragraph([
+                              "集合 ", math(String.raw`A`), " の元からなる集合 ", math(String.raw`X\subseteq A`),
+                              " と元 ", math(String.raw`x\in A`), " に対し、", math(String.raw`x\in X`),
+                              " は ", math(String.raw`x`), " が ", math(String.raw`X`), " に属することを表す。Lean の ",
+                              math(String.raw`\texttt{Set}`), " はこの集合に対応する。",
+                            ]),
+                          ],
+                        },
+                      },
+                      {
+                        role: "prerequisiteDefinition",
+                        element: {
+                          id: "tools_definition_finite_set_notation",
+                          kind: "definition",
+                          title: { text: "有限集合の記法" },
+                          labels: ["def_finite_set_notation"],
+                          habitat: "none",
+                          statement: [
+                            paragraph([
+                              "集合 ", math(String.raw`A`), " の有限な部分集合 ", math(String.raw`F\subseteq A`),
+                              " は、重複しない元の有限列で指定できる。元の並べ方は集合を変えない。Lean の ",
+                              math(String.raw`\texttt{Finset}`), " はこの有限集合に対応する。",
+                            ]),
+                          ],
+                        },
+                      },
+                      {
+                        role: "prerequisiteDefinition",
+                        element: {
+                          id: "tools_definition_finite_index_type_notation",
+                          kind: "definition",
+                          title: { text: "有限な添字集合の記法" },
+                          labels: ["def_finite_index_type_notation"],
+                          habitat: "none",
+                          statement: [
+                            paragraph([
+                              "添字集合 ", math(String.raw`I`), " が有限であるとは、その全ての元を重複なく有限列に並べられることをいう。",
+                              "Lean で ", math(String.raw`I`), " の全要素を列挙できることを表す ",
+                              math(String.raw`\texttt{Fintype}`), " はこの有限性に対応する。",
+                            ]),
+                          ],
+                        },
+                      },
+                      {
+                        role: "prerequisiteDefinition",
+                        element: {
+                          id: "tools_definition_truth_values_notation",
+                          kind: "definition",
+                          title: { text: "真偽値の記法" },
+                          labels: ["def_truth_values_notation"],
+                          habitat: "none",
+                          statement: [
+                            paragraph([
+                              "真偽値の集合を ", math(String.raw`\{\mathrm{T},\mathrm{F}\}`), " と書く。T は真、F は偽を表す。Lean の ",
+                              math(String.raw`\texttt{Bool}`), " はこの集合に対応し、",
+                              math(String.raw`\texttt{Bool.true}`), " と ", math(String.raw`\texttt{Bool.false}`),
+                              " はそれぞれ真と偽に対応する。",
+                            ]),
+                          ],
+                        },
+                      },
+                      {
+                        role: "prerequisiteDefinition",
                         element:
                           {
                             id: "partition_polynomial_definition_cardinality_notation",

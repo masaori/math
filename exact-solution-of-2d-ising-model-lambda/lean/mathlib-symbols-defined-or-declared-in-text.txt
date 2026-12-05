@@ -1,5 +1,11 @@
 # 本文で定義または外から持ち込むと宣言した記号。各行は「Lean の記号<TAB>本文の定義ラベル」。
 # 対応が確かめられた記号だけを追加する。
+Set	def_set_notation
+Finset	def_finite_set_notation
+Fintype	def_finite_index_type_notation
+Bool	def_truth_values_notation
+Bool.true	def_truth_values_notation
+Bool.false	def_truth_values_notation
 Nat	def_natural_numbers_notation
 # 自然数の加法・乗法・切り詰めた差・冪・二つの順序は、本文の自然数の記法に対応する。
 HAdd.hAdd@Nat,Nat,Nat@instAddNat	def_natural_numbers_notation
