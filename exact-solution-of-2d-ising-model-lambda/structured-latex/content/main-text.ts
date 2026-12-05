@@ -22059,7 +22059,10 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                     ],
                     proof: [
                       paragraph([ref("claim_matching_pair_bijection"), " の全単射を ", math(String.raw`F:\mathfrak P_{\mathcal J}\to\mathfrak S_{\mathcal J}`), " と書く。任意の ", math(String.raw`(D,E)\in\mathfrak P_{\mathcal J}`), " に対し、", ref("claim_perfect_matching_involution"), " の相手写像を ", math(String.raw`\tau,\upsilon:\mathcal J\to\mathcal J`), " と置く。", ref("claim_matching_pair_permutation"), " の置換は ", math(String.raw`F(D,E)`), " である。対応する第一色の元を小さい順に並べた有限列を取る。この列を使って ", ref("claim_matching_pair_term_equality"), " を適用すると、"]),
-                      displayMath(String.raw`\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(F(D,E)))}\prod_{i\in\mathcal J}A_{i,F(D,E)(i)}=(c_Dc_E)(b_Db_E)\quad(\because\ \blkref{claim_matching_pair_term_equality})`),
+                      displayMath(String.raw`\begin{aligned}
+\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(F(D,E)))}\prod_{i\in\mathcal J}A_{i,F(D,E)(i)}
+&=(c_Dc_E)(b_Db_E)&&\bigl(\because\ \blkref{claim_matching_pair_term_equality}\bigr)
+\end{aligned}`),
                       displayMath(String.raw`\begin{aligned}
 \sum_{\sigma\in\mathfrak S_{\mathcal J}}\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\sigma))}\prod_{i\in\mathcal J}A_{i,\sigma(i)}
 &=\sum_{(D,E)\in\mathfrak P_{\mathcal J}}\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(F(D,E)))}\prod_{i\in\mathcal J}A_{i,F(D,E)(i)}&&\bigl(\because\ \blkref{claim_matching_pair_bijection}\text{ による再添字付け}\bigr)\\
