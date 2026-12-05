@@ -829,10 +829,9 @@ v_p(mn)&=0
                               ]),
                             ],
                             proof: [
-                              paragraph(["準備の等式を作る。"]),
+                              paragraph(["ここで使う積 ", math(String.raw`ab'`), " と ", math(String.raw`a'b`), " は、1 以上の整数の積なので、ともに 1 以上の整数である。次の等式を準備する。"]),
                               displayMath(String.raw`ab'=a'b
 \qquad\bigl(\because\ \frac{a}{b}=\frac{a'}{b'}\text{ の両辺に }bb'\ne0\text{ を掛ける}\bigr)`),
-                              paragraph(["両辺は 1 以上の整数の積なので、1 以上の整数である。"]),
                               displayMath(String.raw`\begin{aligned}
 v_p(a)-v_p(b)
 &=v_p(a)-v_p(b)+v_p(b')-v_p(b')

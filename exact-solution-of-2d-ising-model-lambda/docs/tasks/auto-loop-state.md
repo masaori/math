@@ -46,7 +46,7 @@
 
 | 章 | セクション | 状態 | 備考 |
 |---|---|---|---|
-| 道具（Lean の検査） | 【未定義の記号】残る記号を本文と照合する | 進行中 | 記号の種類ごとに本文の定義ブロックを確認し、許可の一覧へ対応を加えて暫定台帳から除く。残り 19,421 行。すべて照合したら検査を runbook の検証に加える。 2026-12-04 の研究管理: 一回に記号の種類を一つずつ照合し、一日に約 1 万行（40,863→30,948）減った。 **2026-12-05（人の指示「あと1週間で終わるように」）: 照合の回は Lean のビルドも記号の全件検査も打たず、`lean/scripts/mathlib-symbols-undefined-in-text/apply-allowed.sh` で台帳を減らす（runbook「一週間で終える段取り」）。** 12-04 の二回は全件検査が CPU を得られず、一回は 5 時間を超えても終わらなかった。一回に台帳の 2,000 行以上か頭の名前 10 種類以上を束ねる。行数の多い順に、ℕ・ℤ・ℚ・Λ・$\overline{\mathbb Q}$ の四則と順序と数詞と埋め込み（`OfNat.ofNat` 2,827・`HAdd.hAdd` 1,459・`HMul.hMul` 1,137・`LT.lt` 866・`HPow.hPow` 652・`HSub.hSub` 648・`Neg.neg` 556・`LE.le` 552・`Nat.cast`・`Int.cast`・`Rat.cast`・`HDiv.hDiv`・`Inv.inv`・`HMod.hMod`）、有限集合と和と積（`Membership.mem` 1,514・`Finset` 965・`Finset.univ`・`Finset.sum`・`Finset.prod`・`Finset.filter`・`Finset.range`・`Fintype`・`Set`）、部分型と真偽値と場合分け（`Subtype`・`Subtype.val`・`Subtype.mk`・`Bool`・`ite`）、多項式と行列（`Polynomial`・`Polynomial.X`・`Polynomial.C`・`Polynomial.coeff`・`Matrix`）の順に進める。本文が定義せず、外から持ち込むとも宣言できない記号（mathlib の構成の別名として使っているもの。`NeZero`・`DFunLike.coe`・`Classical.propDecidable`・`SimplexCategory.mk` などに多い）は許可の一覧へ載せず、次の行へ残す。 |
+| 道具（Lean の検査） | 【未定義の記号】残る記号を本文と照合する | 進行中 | 記号の種類ごとに本文の定義ブロックを確認し、許可の一覧へ対応を加えて暫定台帳から除く。残り 19,204 行。すべて照合したら検査を runbook の検証に加える。 2026-12-04 の研究管理: 一回に記号の種類を一つずつ照合し、一日に約 1 万行（40,863→30,948）減った。 **2026-12-05（人の指示「あと1週間で終わるように」）: 照合の回は Lean のビルドも記号の全件検査も打たず、`lean/scripts/mathlib-symbols-undefined-in-text/apply-allowed.sh` で台帳を減らす（runbook「一週間で終える段取り」）。** 12-04 の二回は全件検査が CPU を得られず、一回は 5 時間を超えても終わらなかった。一回に台帳の 2,000 行以上か頭の名前 10 種類以上を束ねる。行数の多い順に、ℕ・ℤ・ℚ・Λ・$\overline{\mathbb Q}$ の四則と順序と数詞と埋め込み（`OfNat.ofNat` 2,827・`HAdd.hAdd` 1,459・`HMul.hMul` 1,137・`LT.lt` 866・`HPow.hPow` 652・`HSub.hSub` 648・`Neg.neg` 556・`LE.le` 552・`Nat.cast`・`Int.cast`・`Rat.cast`・`HDiv.hDiv`・`Inv.inv`・`HMod.hMod`）、有限集合と和と積（`Membership.mem` 1,514・`Finset` 965・`Finset.univ`・`Finset.sum`・`Finset.prod`・`Finset.filter`・`Finset.range`・`Fintype`・`Set`）、部分型と真偽値と場合分け（`Subtype`・`Subtype.val`・`Subtype.mk`・`Bool`・`ite`）、多項式と行列（`Polynomial`・`Polynomial.X`・`Polynomial.C`・`Polynomial.coeff`・`Matrix`）の順に進める。本文が定義せず、外から持ち込むとも宣言できない記号（mathlib の構成の別名として使っているもの。`NeZero`・`DFunLike.coe`・`Classical.propDecidable`・`SimplexCategory.mk` などに多い）は許可の一覧へ載せず、次の行へ残す。 |
 | 道具（Lean の検査） | 【未定義の記号】残る違反を修正単位に割る | 未着手 | 上の行で照合できる記号が尽きたら、台帳の残りを具体版の宣言の章で割り、その章を受け持つ表の末尾へ修正する行を足す（runbook「一週間で終える段取り」の受け持ち。転送行列・分配多項式・自由エントロピー・整数行列の章は主経路、Kac--Ward の章は Kac--Ward の繋がりの表、それ以外の章は並列の表）。**その章の【繋がり】の行が済むまで、その章の Lean は直さない**（繋がりの直しで退避・削除される宣言を直す無駄を避ける）。 |
 | 臨界指数を零点列で書く | 先頭距離の列の可算な命題 | 保留 | $L=2,\dots,8$ の七点では定義多項式の次数も実対数へ脱出した読みも一般則・収束先を一意に定めない。命題候補が立つまで本文へ項目を追加しない。 |
 
@@ -100,6 +100,7 @@
 - 2026-12-04（主経路）: 前回の否定・相異なる元・同値の定義を読み、Lean の `Not`・`Ne`・`Iff` との対応に修正は無かった。
 
 ## 式変形の書き方の統一
+- 2026-12-05（主経路）: 「有理数の指数は表示の取り方によらない」で、正の整数の積への帰属を準備の段へ移し、準備の等式と主計算の間の説明を除いた。
 - 2026-12-05（主経路）: 「対数順序群の順序は加法について単調である」で、等式と結論の間の説明を準備に移し、式を連続させた。
 - 2026-12-04（主経路）: 「共通分母を通した順序の判定は共通分母の取り方によらない」で、第二の元の共通分母の等式を省略せず、第一の元と同じ一行一根拠の鎖にした。
 - 2026-12-04（主経路）: 「対数の冪の法則」の零回の場合に、指数の定義のラベルを式の行末に明記した。
