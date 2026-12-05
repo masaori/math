@@ -20,10 +20,6 @@ theorem quadraticZero_mem (s : Qbar) : (0 : Qbar) ∈ quadraticFieldSet s := by
       congrArg (fun z : Qbar => algebraMap ℚ Qbar 0 + z * s)
         (map_zero (algebraMap ℚ Qbar)).symm
 
-/-- 零元を `Q_s` の元として持ち上げる。 -/
-noncomputable def quadraticZeroElement (s : Qbar) : QuadraticFieldElement s :=
-  ⟨0, quadraticZero_mem s⟩
-
 /-- `claim_quadratic_zero_representation` の十四等号。表示の仕様と一意性を別々に使う。 -/
 theorem quadraticRepresentation_eq_zero_iff
     (s : Qbar) (hs : s * s = algebraMap ℚ Qbar 2)

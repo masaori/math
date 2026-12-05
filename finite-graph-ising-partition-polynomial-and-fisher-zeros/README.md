@@ -15,7 +15,7 @@
 定義・主張・定理と Fisher 零点の一般論は、このプロジェクトだけで進める。
 
 対応する厳密検算は `sagemath/check/`、依存関係は `docs/tasks/task-dependency-graph.md`、
-自動 tick の持続状態は `docs/tasks/auto-loop-runbook.md` と `docs/tasks/auto-loop-state.md` に置く。
+研究の作業の手順は `docs/tasks/auto-loop-runbook.md`、研究の状態台帳は `docs/tasks/auto-loop-state.md` に置く。
 
 ## 非可算への脱出
 

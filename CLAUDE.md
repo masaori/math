@@ -304,7 +304,7 @@ git submodule update --init structured-latex                # 入力言語の正
 
 - **`integrable-lattice/` で作業するときは、着手前に必ず
   [その README](integrable-lattice/README.md) と
-  [自動ループ Runbook](integrable-lattice/docs/tasks/auto-loop-runbook.md) を読むこと。**
+  [作業の手順](integrable-lattice/docs/tasks/auto-loop-runbook.md) を読むこと。**
 - 要点: **できる限り対数順序群 Λ の言葉で証明を書き、可算（ℕ/ℚ/Λ/ℚ̄）と非可算（ℝ/ℂ）を
   分別しながら証明する**（ℝ へ脱出した箇所を必ず明示する）。
   **証明は構造化 LaTeX の形式で残す**（新規に Typst で書かない。既存分は順次移行し、

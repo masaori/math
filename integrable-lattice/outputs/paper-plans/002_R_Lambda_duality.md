@@ -13,7 +13,7 @@
   Lean による形式検証を論文の構成要素に含める（`integrable-lattice/lean/`）。
   §6 の「Lean 成果物を含めない」宣言は**撤回**し、G3 の Lean 条項が適用されるようになった。
 - **本 plan はこのまま `paper-plans/` に残す**（企画の履歴を消さない。`README.md` 昇格手順 4）。
-起こし: cycle 12 step 1（`docs/tasks/auto-loop-state.md`）。cycle 1–11 の蓄積を統合。
+起こし: cycle 12 step 1（commit cfb62cfaf の `docs/tasks/auto-loop-state.md`「cycle 12 step 列」）。cycle 1–11 の蓄積を統合。
 
 ---
 

@@ -3,7 +3,7 @@
  *
  * ## なぜ要るか（一次情報）
  *
- * `docs/tasks/auto-loop-state.md` の cycle 29 総括は、**壁の名前を一次情報より先に書く誤りが
+ * commit cfb62cfaf の `docs/tasks/auto-loop-state.md`「cycle 29 総括」は、**壁の名前を一次情報より先に書く誤りが
  * 4 サイクル連続している**と記録し、「台帳に『無い』『持っていない』と書くときは、
  * その場で実在確認のログを残す規律にできないか」を cycle 30 の焦点に挙げた。
  * 実在確認そのものは `lean/scripts/mathlib-gap-survey*.sh` が行い、結果を `lean/logs/*.log` へ残す。

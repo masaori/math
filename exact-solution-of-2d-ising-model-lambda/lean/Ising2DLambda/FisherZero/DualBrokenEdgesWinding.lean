@@ -12,9 +12,6 @@ open Finset Ising2DLambda.PartitionPolynomial Ising2DLambda.TransferMatrix
 /-- 本文の c(+1)=0、c(-1)=1。自然数の値は `.val` で明示的に取り出す。 -/
 def spinBinaryCode (s : SpinValue) : Fin 2 := if s.1 = -1 then 1 else 0
 
-lemma spinBinaryCode_injective : Function.Injective spinBinaryCode := by
-  rintro ⟨s, rfl | rfl⟩ ⟨t, rfl | rfl⟩ h <;> simp_all [spinBinaryCode]
-
 /-- 本文の準備式：両端の四つの場合による破れ指示子の符号化。 -/
 lemma brokenEdge_binary_encoding (L : ℕ) [NeZero L] (sigma : Config L) (e : Edge L) :
     (if e ∈ brokenEdgeSet L sigma then (1 : ℕ) else 0) =
