@@ -1,3 +1,5 @@
+/- 退避: どの本文ブロックも引かず、起点の主定理の依存に入らないため退避した（元は Ising2DLambda/KacWard/OneSidedThreePeriodTurningFromWalk.lean）。
+同じ三項の論法は「非零巻き付きの頂点単純な閉路の循環総回転数は零である」の具体版が本文どおりに直接行う。ビルドの対象ではない。 -/
 import Ising2DLambda.KacWard.OneSidedClosurePeriodDifferenceTurningFromWalk
 import Ising2DLambda.KacWard.ThreeTermPmFourDifferenceZero
 

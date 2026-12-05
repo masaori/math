@@ -17,8 +17,12 @@ theorem oneSidedClosureProjection_cyclicTurning_from_necSuf {L m : ℕ} [NeZero 
     (hγ : closedNonbacktrackingWalk γ)
     (hcontact : contactPairCount γ hγ = 0)
     (hwind : (horizontalDirectedWindingNumber γ,
-      verticalDirectedWindingNumber γ) ≠ (0, 0)) :
-    ∃ k₀ : ℤ, ∀ t c : ℕ, 0 < t → 0 < c →
+      verticalDirectedWindingNumber γ) ≠ (0, 0))
+    (k₀ : ℤ)
+    (hmax : ∀ i : ℕ, i < m + 1 →
+      windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ i) ≤
+        windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ k₀)) :
+    ∀ t c : ℕ, 0 < t → 0 < c →
       let W := oneSidedClosurePoint (m + 1) L (planeLiftIntegerBase γ)
         (verticalDirectedWindingNumber γ) (horizontalDirectedWindingNumber γ) k₀ t c
       let N := oneSidedClosureLength (m + 1) L
@@ -27,13 +31,12 @@ theorem oneSidedClosureProjection_cyclicTurning_from_necSuf {L m : ℕ} [NeZero 
         projectedUnitStep L (W j.val) (W (j.val + 1) - W j.val)
       ∃ hΓ : closedNonbacktrackingWalk Γ,
         cyclicTotalTurning Γ hΓ = 4 ∨ cyclicTotalTurning Γ hΓ = -4 := by
-  obtain ⟨k₀, hsimple⟩ := oneSidedClosurePointFromWalk_injective γ hγ hcontact hwind
+  have hsimple := oneSidedClosurePointFromWalk_injective γ hγ hcontact hwind k₀ hmax
   have hprojection :=
     oneSidedClosureProjectionFromWalk_closedNonbacktracking_of_point_injective
       γ hγ hwind k₀ hsimple
   have hzero := oneSidedClosureProjectionFromWalk_winding_zero_of_projection
     γ hγ hwind k₀ hprojection
-  refine ⟨k₀, ?_⟩
   intro t c ht hc
   have hz := hzero t c ht hc
   have hs := hsimple t c ht hc
@@ -44,34 +47,39 @@ theorem oneSidedClosureProjection_cyclicTurning_from_necSuf {L m : ℕ} [NeZero 
     (verticalDirectedWindingNumber γ) (horizontalDirectedWindingNumber γ) k₀ t c
   let N := oneSidedClosureLength (m + 1) L
     (verticalDirectedWindingNumber γ) (horizontalDirectedWindingNumber γ) t c
-  let start := planeLift (fun j : Fin (N - 1 + 1) =>
-    projectedUnitStep L (W j.val) (W (j.val + 1) - W j.val)) 0
+  have hsum : 0 < (horizontalDirectedWindingNumber γ).natAbs +
+      (verticalDirectedWindingNumber γ).natAbs := by
+    by_contra h
+    have hh0 : horizontalDirectedWindingNumber γ = 0 :=
+      Int.natAbs_eq_zero.mp (by omega)
+    have hv0 : verticalDirectedWindingNumber γ = 0 :=
+      Int.natAbs_eq_zero.mp (by omega)
+    exact hwind (Prod.ext hh0 hv0)
   have hN : N - 1 + 1 = N := by
     dsimp [N, oneSidedClosureLength]
-    have hsum : 0 < (horizontalDirectedWindingNumber γ).natAbs +
-        (verticalDirectedWindingNumber γ).natAbs := by
-      by_contra h
-      have hh0 : horizontalDirectedWindingNumber γ = 0 :=
-        Int.natAbs_eq_zero.mp (by omega)
-      have hv0 : verticalDirectedWindingNumber γ = 0 :=
-        Int.natAbs_eq_zero.mp (by omega)
-      exact hwind (Prod.ext hh0 hv0)
     have hb := Nat.mul_pos ht hsum
     omega
-  have htranslation := oneSidedClosureProjectedLiftFromWalk_translation
-    γ hγ hwind k₀ t c ht hc start
+  -- 射影の平面持ち上げは閉包点列の平行移動である
+  have htranslation := (projectedPlaneCycleLift_translation_and_winding_zero_ofWalk L (N - 1) W
+    (by rw [hN]; exact oneSidedClosureFromWalk_closed γ k₀ t c hc)
+    (by
+      intro j hj
+      exact oneSidedClosureFromWalk_unit_steps γ hγ hwind k₀ t c ht hc j (by omega))
+    hΓ).1
   apply Ising2DLambda.NecSuf.KacWard.translated_injective_path_whitney_turning_necSuf
-    {i : ℕ | i < N} W (projectedClosureLift L W start) (start - W 0)
-  · intro i hi j hj hij
-    exact hs i hi j hj hij
-  · intro i hi
-    have hi' := htranslation i (le_of_lt hi)
-    rw [hi']
+    (Set.univ : Set (Fin (N - 1 + 1))) (fun i => W i.val)
+    (fun i => planeLift (fun j : Fin (N - 1 + 1) =>
+      projectedUnitStep L (W j.val) (W (j.val + 1) - W j.val)) i.castSucc)
+    (planeLift (fun j : Fin (N - 1 + 1) =>
+      projectedUnitStep L (W j.val) (W (j.val + 1) - W j.val)) 0 - W 0)
+  · intro i _ j _ hij
+    exact Fin.ext (hs i.val (by omega) j.val (by omega) hij)
+  · intro i _
+    rw [htranslation i.castSucc]
+    simp only [Fin.val_castSucc]
     abel
   · intro hlift
-    apply vertexSimpleWalk_cyclicTotalTurning_four _ hΓ hh hv
-    apply planeLift_projectedUnitStep_injective L (N - 1) W
-    intro i hi j hj hij
-    exact hlift (show i < N by omega) (show j < N by omega) hij
+    exact vertexSimpleWalk_cyclicTotalTurning_four _ hΓ hh hv
+      (fun i j hij => hlift (Set.mem_univ i) (Set.mem_univ j) hij)
 
 end Ising2DLambda.KacWard

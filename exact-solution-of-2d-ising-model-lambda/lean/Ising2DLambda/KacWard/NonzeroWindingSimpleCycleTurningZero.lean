@@ -3,7 +3,7 @@
 「非零巻き付きの頂点単純な閉路の循環総回転数は零である」
 （`claim_nonzero_winding_simple_cycle_turning_zero`）の具体版。
 
-人手証明と同じ順に組む。一側閉包の基点 `k₀` と反復回数 `t = 1` を取り、
+人手証明と同じ順に組む。一側閉包の基点 `k₀`（一周期の横断座標の最大を達成する添字）と反復回数 `t = 1` を取り、
 周期数 `c = 1, 2, 3` の一側閉包の射影 `Γ_c` を作る。整数 `a := t∘(Γ_1) - t∘(γ)`、`b := t∘(γ)` について
 `a + c b = t∘(Γ_c)` を周期数差の等式（`claim_one_sided_closure_period_difference_turning` の具体版）で示し、
 `t∘(Γ_c) ∈ {4, -4}`（`claim_one_sided_closure_projection_cyclic_turning` の具体版）と合わせて
@@ -70,8 +70,17 @@ theorem nonzeroWindingSimpleCycle_cyclicTotalTurning_zero {L m : ℕ} [NeZero L]
     (hwind : (horizontalDirectedWindingNumber γ,
       verticalDirectedWindingNumber γ) ≠ (0, 0)) :
     cyclicTotalTurning γ hγ = 0 := by
-  -- 一側閉包の基点 k₀ と、射影の循環総回転数が正負四であること
-  obtain ⟨k₀, hpm⟩ := oneSidedClosureProjection_cyclicTurning γ hγ hcontact hwind
+  -- 一周期の横断座標の最大を達成する添字を基点 k₀ に取る
+  obtain ⟨k, hk, hkmax⟩ := Finset.exists_max_image (Finset.range (m + 1))
+    (fun i : ℕ => windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ i))
+    ⟨0, Finset.mem_range.mpr (by omega)⟩
+  let k₀ : ℤ := k
+  have hmax : ∀ i : ℕ, i < m + 1 →
+      windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ i) ≤
+        windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ k₀) :=
+    fun i hi => hkmax i (Finset.mem_range.mpr hi)
+  -- 射影の循環総回転数が正負四であること
+  have hpm := oneSidedClosureProjection_cyclicTurning γ hγ hcontact hwind k₀ hmax
   -- 反復回数 t = 1、周期数 c の一側閉包の射影の循環総回転数 t∘(Γ_c)
   let T : ℕ → ℤ := fun c =>
     oneSidedClosureProjectedTurning (m + 1) L (planeLiftIntegerBase γ)
@@ -93,8 +102,8 @@ theorem nonzeroWindingSimpleCycle_cyclicTotalTurning_zero {L m : ℕ} [NeZero L]
   -- 周期数差の等式（c = 1, 2）
   have hdiff (c : ℕ) (hc : 0 < c) : T (c + 1) - T c = cyclicTotalTurning γ hγ := by
     rw [cyclicTotalTurning_eq_sum_zmod_directionPairTurning]
-    exact oneSidedClosureFromWalk_periodDifferenceTurning γ hγ hwind k₀ 1 c
-      (by omega) hc
+    exact (oneSidedClosureFromWalk_periodDifferenceTurning γ hγ hwind k₀ hmax 1 c
+      (by omega) hc).2
   -- 本文の a, b
   let b : ℤ := cyclicTotalTurning γ hγ
   let a : ℤ := T 1 - b

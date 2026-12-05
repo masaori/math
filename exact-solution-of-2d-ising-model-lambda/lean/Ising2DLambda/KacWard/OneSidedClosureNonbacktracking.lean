@@ -12,42 +12,31 @@ import Ising2DLambda.KacWard.PlaneLiftIntegerBaseEndpoint
 namespace Ising2DLambda.KacWard
 
 
-/-- 一周期の有限個の横断水準から最大値を選び、その添字を切断始点にする。 -/
-theorem periodicPlaneLift_maximum_cut
-    (m L : ℕ) (hm : 0 < m) (base : ℤ → ℤ × ℤ) (wv wh : ℤ) :
-    ∃ k₀ : ℤ, ∀ j : ℕ,
-      windingTransverseCoordinate wh wv
-          (periodicPlaneLift m base L wv wh (k₀ + j)) ≤
-        windingTransverseCoordinate wh wv
-          (periodicPlaneLift m base L wv wh k₀) := by
-  obtain ⟨k, hk, hmax⟩ := Finset.exists_max_image (Finset.range m)
-    (fun i : ℕ => windingTransverseCoordinate wh wv (base i))
-    ⟨0, Finset.mem_range.mpr hm⟩
-  have hkl : k < m := Finset.mem_range.mp hk
-  refine ⟨k, ?_⟩
+/-- 基点の条件（一周期の添字 `0 ≤ i < m + 1` の横断座標の最大を `k₀` が達成すること）から、
+周期持ち上げの全ての点の横断座標が基点の横断座標以下であることを得る。
+周期持ち上げの横断座標は一周期の点の横断座標に等しい（`claim_periodic_plane_lift_transverse_bounded`）。 -/
+theorem periodicPlaneLiftFromWalk_transverse_le_of_period_maximum {L m : ℕ}
+    (γ : Fin (m + 1) → OrientedEdge L) (k₀ : ℤ)
+    (hmax : ∀ i : ℕ, i < m + 1 →
+      windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ i) ≤
+        windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ k₀)) :
+    ∀ j : ℕ,
+      windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ (k₀ + j)) ≤
+        windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ k₀) := by
   intro j
-  rw [periodicPlaneLift_transverseCoordinate_eq_base,
-    periodicPlaneLift_transverseCoordinate_eq_base]
-  have hrem : 0 ≤ ((k : ℤ) + j) % (m : ℤ) := Int.emod_nonneg _ (by omega)
-  have hlt : ((k : ℤ) + j) % (m : ℤ) < m := Int.emod_lt_of_pos _ (by omega)
-  have hle := hmax (((k : ℤ) + j) % (m : ℤ)).toNat
-    (Finset.mem_range.mpr (by omega))
-  have hcast : (((((k : ℤ) + j) % (m : ℤ)).toNat : ℕ) : ℤ) =
-      ((k : ℤ) + j) % (m : ℤ) := Int.toNat_of_nonneg hrem
-  have hkrem : (k : ℤ) % (m : ℤ) = k := Int.emod_eq_of_lt (by omega) (by omega)
-  simpa [hcast, hkrem] using hle
-
-/-- 実際の閉歩道の平面持ち上げにも、最大横断水準の切断始点がある。 -/
-theorem periodicPlaneLiftFromWalk_maximum_cut {L m : ℕ}
-    (γ : Fin (m + 1) → OrientedEdge L) :
-    ∃ k₀ : ℤ, ∀ j : ℕ,
-      windingTransverseCoordinateFromWalk γ
-          (periodicPlaneLiftFromWalk γ (k₀ + j)) ≤
-        windingTransverseCoordinateFromWalk γ
-          (periodicPlaneLiftFromWalk γ k₀) := by
-  exact periodicPlaneLift_maximum_cut (m + 1) L (by omega)
-    (planeLiftIntegerBase γ) (verticalDirectedWindingNumber γ)
-    (horizontalDirectedWindingNumber γ)
+  have hm : (0 : ℤ) < ((m + 1 : ℕ) : ℤ) := by omega
+  have hrem : 0 ≤ (k₀ + j) % ((m + 1 : ℕ) : ℤ) := Int.emod_nonneg _ (by omega)
+  have hlt : (k₀ + j) % ((m + 1 : ℕ) : ℤ) < ((m + 1 : ℕ) : ℤ) := Int.emod_lt_of_pos _ hm
+  have hle := hmax ((k₀ + j) % ((m + 1 : ℕ) : ℤ)).toNat (by omega)
+  have hcast : ((((k₀ + j) % ((m + 1 : ℕ) : ℤ)).toNat : ℕ) : ℤ) =
+      (k₀ + j) % ((m + 1 : ℕ) : ℤ) := Int.toNat_of_nonneg hrem
+  rw [hcast] at hle
+  have hmod : ((k₀ + j) % ((m + 1 : ℕ) : ℤ)) % ((m + 1 : ℕ) : ℤ) =
+      (k₀ + j) % ((m + 1 : ℕ) : ℤ) := Int.emod_emod_of_dvd _ (dvd_refl _)
+  unfold windingTransverseCoordinateFromWalk periodicPlaneLiftFromWalk at hle ⊢
+  rw [periodicPlaneLift_transverseCoordinate_eq_base] at hle ⊢
+  rw [hmod] at hle
+  exact hle
 
 /-- 実際の閉歩道の有限辺列を、周期方向番号の循環非後退条件へ移す。 -/
 theorem closedWalk_periodic_direction_nonbacktracking {L m : ℕ} [NeZero L]
@@ -472,13 +461,18 @@ theorem oneSidedClosurePoint_nonbacktracking
     rw [show W 1 - W 0 = z 0 from hstep 0 hN, hlast]
     exact hfixed.2
 
-/-- 実際の閉歩道の最大横断水準から切断した一側閉包は非後退である。 -/
+/-- 実際の閉歩道の最大横断水準から切断した一側閉包は非後退である。
+基点 `k₀` は一側閉包の基点の条件（一周期の横断座標の最大を達成すること）を満たすとする。 -/
 theorem oneSidedClosurePointFromWalk_nonbacktracking {L m : ℕ} [NeZero L]
     (γ : Fin (m + 1) → OrientedEdge L)
     (hγ : closedNonbacktrackingWalk γ)
     (hwind : (horizontalDirectedWindingNumber γ,
-      verticalDirectedWindingNumber γ) ≠ (0, 0)) :
-    ∃ k₀ : ℤ, ∀ t c : ℕ,
+      verticalDirectedWindingNumber γ) ≠ (0, 0))
+    (k₀ : ℤ)
+    (hmax : ∀ i : ℕ, i < m + 1 →
+      windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ i) ≤
+        windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ k₀)) :
+    ∀ t c : ℕ,
       0 < t → 0 < c →
       let W := oneSidedClosurePoint (m + 1) L (planeLiftIntegerBase γ)
         (verticalDirectedWindingNumber γ) (horizontalDirectedWindingNumber γ) k₀ t c
@@ -486,8 +480,7 @@ theorem oneSidedClosurePointFromWalk_nonbacktracking {L m : ℕ} [NeZero L]
         (verticalDirectedWindingNumber γ) (horizontalDirectedWindingNumber γ) t c
       (∀ j, j + 1 < N → W (j + 2) - W (j + 1) ≠ -(W (j + 1) - W j)) ∧
         W 1 - W 0 ≠ -(W N - W (N - 1)) := by
-  obtain ⟨k₀, hmax⟩ := periodicPlaneLiftFromWalk_maximum_cut γ
-  refine ⟨k₀, ?_⟩
+  have hall := periodicPlaneLiftFromWalk_transverse_le_of_period_maximum γ k₀ hmax
   intro t c ht hc
   have hstep (j : ℕ) (hj : j < m + 1) :
       planeLiftIntegerBase γ ((j : ℤ) + 1) =
@@ -522,6 +515,6 @@ theorem oneSidedClosurePointFromWalk_nonbacktracking {L m : ℕ} [NeZero L]
       dsimp only
       intro j hj
       simpa [windingTransverseCoordinateFromWalk, periodicPlaneLiftFromWalk] using
-        hmax j) hnb
+        hall j) hnb
 
 end Ising2DLambda.KacWard

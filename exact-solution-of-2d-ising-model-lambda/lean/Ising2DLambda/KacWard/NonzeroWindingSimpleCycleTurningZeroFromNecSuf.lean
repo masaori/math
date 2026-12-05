@@ -16,7 +16,16 @@ theorem nonzeroWindingSimpleCycle_cyclicTotalTurning_zero_from_necSuf {L m : ℕ
     (hwind : (horizontalDirectedWindingNumber γ,
       verticalDirectedWindingNumber γ) ≠ (0, 0)) :
     cyclicTotalTurning γ hγ = 0 := by
-  obtain ⟨k₀, hpm⟩ := oneSidedClosureProjection_cyclicTurning γ hγ hcontact hwind
+  -- 一周期の横断座標の最大を達成する添字を基点 k₀ に取る
+  obtain ⟨k, hk, hkmax⟩ := Finset.exists_max_image (Finset.range (m + 1))
+    (fun i : ℕ => windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ i))
+    ⟨0, Finset.mem_range.mpr (by omega)⟩
+  let k₀ : ℤ := k
+  have hmax : ∀ i : ℕ, i < m + 1 →
+      windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ i) ≤
+        windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ k₀) :=
+    fun i hi => hkmax i (Finset.mem_range.mpr hi)
+  have hpm := oneSidedClosureProjection_cyclicTurning γ hγ hcontact hwind k₀ hmax
   let T : ℕ → ℤ := fun c =>
     oneSidedClosureProjectedTurning (m + 1) L (planeLiftIntegerBase γ)
       (verticalDirectedWindingNumber γ) (horizontalDirectedWindingNumber γ) k₀ 1 c
@@ -36,7 +45,8 @@ theorem nonzeroWindingSimpleCycle_cyclicTotalTurning_zero_from_necSuf {L m : ℕ
             (horizontalDirectedWindingNumber γ) k₀ 1 c j)) hΓ] at hfour
     exact hfour
   have hdiff (c : ℕ) (hc : 0 < c) : T (c + 1) = T c + cyclicTotalTurning γ hγ := by
-    have h := oneSidedClosureFromWalk_periodDifferenceTurning γ hγ hwind k₀ 1 c (by omega) hc
+    have h := (oneSidedClosureFromWalk_periodDifferenceTurning γ hγ hwind k₀ hmax 1 c
+      (by omega) hc).2
     rw [← cyclicTotalTurning_eq_sum_zmod_directionPairTurning γ hγ] at h
     change T (c + 1) - T c = _ at h
     omega

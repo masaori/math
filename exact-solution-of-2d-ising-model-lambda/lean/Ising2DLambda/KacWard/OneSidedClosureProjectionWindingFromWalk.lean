@@ -94,36 +94,20 @@ theorem oneSidedClosureProjectionFromWalk_winding_zero_of_projection
     hwalk
   exact ⟨hwalk, by simpa [Γ, hm'] using hresult.2.2⟩
 
-/-- 実際の閉歩道から作った一側閉包の射影辺列は巻き付きが零である。 -/
-theorem oneSidedClosureProjectionFromWalk_winding_zero {L m : ℕ} [NeZero L]
-    (γ : Fin (m + 1) → OrientedEdge L)
-    (hγ : closedNonbacktrackingWalk γ)
-    (hcontact : contactPairCount γ hγ = 0)
-    (hwind : (horizontalDirectedWindingNumber γ,
-      verticalDirectedWindingNumber γ) ≠ (0, 0)) :
-    ∃ k₀ : ℤ, ∀ t c : ℕ, 0 < t → 0 < c →
-      let W := oneSidedClosurePoint (m + 1) L (planeLiftIntegerBase γ)
-        (verticalDirectedWindingNumber γ) (horizontalDirectedWindingNumber γ) k₀ t c
-      let N := oneSidedClosureLength (m + 1) L
-        (verticalDirectedWindingNumber γ) (horizontalDirectedWindingNumber γ) t c
-      let Γ : Fin (N - 1 + 1) → OrientedEdge L := fun j =>
-        projectedUnitStep L (W j.val) (W (j.val + 1) - W j.val)
-      closedNonbacktrackingWalk Γ ∧
-      verticalDirectedWindingNumber Γ = 0 ∧ horizontalDirectedWindingNumber Γ = 0 := by
-  obtain ⟨k₀, hprojection⟩ :=
-    oneSidedClosureProjectionFromWalk_closedNonbacktracking γ hγ hcontact hwind
-  exact ⟨k₀, oneSidedClosureProjectionFromWalk_winding_zero_of_projection
-    γ hγ hwind k₀ hprojection⟩
-
-/-- The same cut point witnesses distinct lift points and zero winding. -/
+/-- 基点の条件を満たす `k₀` で切断した一側閉包の射影は、閉じた非後退辺列で、
+一周期の持ち上げ点が相異なり、巻き付きが零である。 -/
 theorem oneSidedClosureProjectionFromWalk_simple_zero_winding
     {L m : ℕ} [NeZero L]
     (γ : Fin (m + 1) → OrientedEdge L)
     (hγ : closedNonbacktrackingWalk γ)
     (hcontact : contactPairCount γ hγ = 0)
     (hwind : (horizontalDirectedWindingNumber γ,
-      verticalDirectedWindingNumber γ) ≠ (0, 0)) :
-    ∃ k₀ : ℤ, ∀ t c : ℕ, 0 < t → 0 < c →
+      verticalDirectedWindingNumber γ) ≠ (0, 0))
+    (k₀ : ℤ)
+    (hmax : ∀ i : ℕ, i < m + 1 →
+      windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ i) ≤
+        windingTransverseCoordinateFromWalk γ (periodicPlaneLiftFromWalk γ k₀)) :
+    ∀ t c : ℕ, 0 < t → 0 < c →
       let W := oneSidedClosurePoint (m + 1) L (planeLiftIntegerBase γ)
         (verticalDirectedWindingNumber γ) (horizontalDirectedWindingNumber γ) k₀ t c
       let N := oneSidedClosureLength (m + 1) L
@@ -134,13 +118,12 @@ theorem oneSidedClosureProjectionFromWalk_simple_zero_winding
       closedNonbacktrackingWalk Γ ∧
       verticalDirectedWindingNumber Γ = 0 ∧
       horizontalDirectedWindingNumber Γ = 0 := by
-  obtain ⟨k₀, hsimple⟩ := oneSidedClosurePointFromWalk_injective γ hγ hcontact hwind
+  have hsimple := oneSidedClosurePointFromWalk_injective γ hγ hcontact hwind k₀ hmax
   have hprojection :=
     oneSidedClosureProjectionFromWalk_closedNonbacktracking_of_point_injective
       γ hγ hwind k₀ hsimple
   have hzero := oneSidedClosureProjectionFromWalk_winding_zero_of_projection
     γ hγ hwind k₀ hprojection
-  refine ⟨k₀, ?_⟩
   intro t c ht hc
   have hz := hzero t c ht hc
   dsimp only at hz ⊢

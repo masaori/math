@@ -94327,7 +94327,6 @@ P_n(\gamma)
                     lean: [
                       "Ising2DLambda.KacWard.oneSidedClosureProjection_cyclicTurning",
                       "Ising2DLambda.KacWard.oneSidedClosureProjectionFromWalk_simple_zero_winding",
-                      "Ising2DLambda.KacWard.oneSidedClosureProjectionFromWalk_winding_zero",
                       "Ising2DLambda.NecSuf.KacWard.translated_injective_path_whitney_turning_necSuf",
                       "Ising2DLambda.KacWard.oneSidedClosureProjection_cyclicTurning_from_necSuf",
                     ],
