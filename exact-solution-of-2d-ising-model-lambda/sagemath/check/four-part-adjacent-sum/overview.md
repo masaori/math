@@ -44,7 +44,7 @@
 プロジェクト直下で実行する。
 
 ```sh
-micromamba run -p /home/masaori/.local/share/math-mamba/envs/sage sage sagemath/check/four-part-adjacent-sum/check.sage
+sage sagemath/check/four-part-adjacent-sum/check.sage
 ```
 
 個別実行では末尾を上表のファイル名へ替える。

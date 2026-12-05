@@ -50,7 +50,7 @@
 実行方法（プロジェクト直下）:
 
 ```sh
-micromamba run -p /home/masaori/.local/share/math-mamba/envs/sage sage -c "__file__ = 'sagemath/check/no-rational-square-two/check.sage'; load(__file__)"
+sage -c "__file__ = 'sagemath/check/no-rational-square-two/check.sage'; load(__file__)"
 ```
 
 2026-08-13: 既存の統合検算が通過した。記録中の3,200は異なる有理数の個数ではなく入力組数である。

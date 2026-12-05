@@ -280,13 +280,13 @@ $\mathbb N$、$\mathbb Z$ 内で厳密に行う。
 ## 実行方法
 
 ```sh
-micromamba run -p /home/masaori/.local/share/math-mamba/envs/sage sage -c "__file__ = 'sagemath/check/trivial-sector-configuration-reconstruction/check.sage'; load(__file__)"
+sage -c "__file__ = 'sagemath/check/trivial-sector-configuration-reconstruction/check.sage'; load(__file__)"
 ```
 
 統合検算と行別検算をまとめて再実行する場合は、読み込み対象を `__file__` へ明示する。
 
 ```sh
-micromamba run -p /home/masaori/.local/share/math-mamba/envs/sage sage -c "import glob; fs=sorted(glob.glob('sagemath/check/trivial-sector-configuration-reconstruction/check*.sage')); exec('for f in fs:\n    __file__ = f\n    load(f)')"
+sage -c "import glob; fs=sorted(glob.glob('sagemath/check/trivial-sector-configuration-reconstruction/check*.sage')); exec('for f in fs:\n    __file__ = f\n    load(f)')"
 ```
 
 **2026-08-12 実行: すべて通過。**

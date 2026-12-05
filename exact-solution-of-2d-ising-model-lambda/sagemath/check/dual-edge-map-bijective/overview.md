@@ -42,7 +42,7 @@ $L=1,\dots,5$ の各向き55辺、合計110辺を対象にする。
 
 ```sh
 for dual_check_file in sagemath/check/dual-edge-map-bijective/check*.sage; do
-  micromamba run -p /home/masaori/.local/share/math-mamba/envs/sage sage -c \
+  sage -c \
     "__file__ = '$dual_check_file'; load(__file__)" || exit
 done
 ```

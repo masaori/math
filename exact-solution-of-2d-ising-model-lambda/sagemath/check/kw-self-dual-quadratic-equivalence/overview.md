@@ -63,7 +63,7 @@
 プロジェクト直下で実行する。
 
 ```sh
-micromamba run -p /home/masaori/.local/share/math-mamba/envs/sage sage sagemath/check/kw-self-dual-quadratic-equivalence/check.sage
+sage sagemath/check/kw-self-dual-quadratic-equivalence/check.sage
 ```
 
 2026-10-11 実行: 行別45本・計705等式と、既存17点の同値・中間段の統合検査がすべて通過した。

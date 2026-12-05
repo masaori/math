@@ -11,6 +11,6 @@
   $`M=1,2,3`$ で、乱数の種を固定した整数行列について、$`\nu_e`$ と $`\mu_e`$ が和・積・スカラー倍・単位元を保つこと、
   $`\mu_e\circ\nu_e=\mathrm{id}`$、$`\nu_e\circ\mu_e=\mathrm{id}`$ を確かめる。否定の対照として、列だけを別の全単射 $`l\mapsto e_M(2^M+1-l)`$ で付け替えた写像は、
   単位行列も積も保たないことを確かめた。計算は整数の厳密計算（`ZZ`）である。
-- 実行: `micromamba run -n sage sage sagemath/check/reindexing-of-matrices-by-binary-numbering/check_reindexing_of_matrices_by_binary_numbering.sage`（SageMath 10.9、2026-11-12）。
+- 実行: `sage sagemath/check/reindexing-of-matrices-by-binary-numbering/check_reindexing_of_matrices_by_binary_numbering.sage`（SageMath 10.9、2026-11-12）。
 - 結果: 通過。$`M=1,2,3`$ のすべてで全項目が成り立った。
 - 位置づけ: 有限個の $`M`$ と有限個の行列での裏取りであり、証明ではない。

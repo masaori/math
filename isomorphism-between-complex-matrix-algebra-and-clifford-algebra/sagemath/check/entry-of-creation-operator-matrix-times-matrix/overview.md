@@ -8,6 +8,6 @@
   $`i\in S`$ の場合の $`S'\in\mathcal{P}_M`$、条件と $`T=S'`$ の同値、$`(c_i)_{S,T}=\delta_{S',T}\varsigma(N_i(S'))`$、項の書き直し、
   デルタによる一項の取り出し、主張の式を確かめる。成分が不定元なので、$`A`$ の成分の値によらない多項式の等式として確かめている。浮動小数点は使わない。
 - 否定コントロール: 符号 $`\varsigma(N_i(S'))`$ を落とした式 $`A_{S',U}`$ が、符号が $`-1`$ になる 36 組で成分と一致しないことを確かめた。
-- 実行: `micromamba run -n sage sage sagemath/check/entry-of-creation-operator-matrix-times-matrix/check_entry_of_creation_operator_matrix_times_matrix.sage`（SageMath 10.9、2026-11-07）。
+- 実行: `sage sagemath/check/entry-of-creation-operator-matrix-times-matrix/check_entry_of_creation_operator_matrix_times_matrix.sage`（SageMath 10.9、2026-11-07）。
 - 結果: 通過。$`M=1,2,3`$ のすべてで全項目が成り立った。
 - 位置づけ: 有限個の $`M`$ での裏取りであり、すべての $`M`$ についての証明ではない。

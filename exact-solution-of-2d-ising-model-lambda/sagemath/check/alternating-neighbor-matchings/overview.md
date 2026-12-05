@@ -43,8 +43,8 @@
 実行コマンド（プロジェクトのルート）:
 
 ```sh
-/home/masaori/.local/share/math-mamba/envs/sage/bin/sage sagemath/check/alternating-neighbor-matchings/check.sage
-/home/masaori/.local/share/math-mamba/envs/sage/bin/sage sagemath/check/alternating-neighbor-matchings/check_inverse_color_negation.sage
+sage sagemath/check/alternating-neighbor-matchings/check.sage
+sage sagemath/check/alternating-neighbor-matchings/check_inverse_color_negation.sage
 ```
 
 各ファイルの CLI 起動では、自分と同じディレクトリに `_prelude.sage` がある場合だけ `__file__` を使い、それ以外は `sys.argv[0]` から場所を求める。別の作業ディレクトリから絶対パスでの起動も検査する。

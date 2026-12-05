@@ -7,6 +7,6 @@
   部分集合の組をすべて列挙した集合と比べて確かめる。全射の証明で置く $`m:=\eta^{-1}(x)`$（$`x(1)=e_M^{-1}(S)`$、$`x(2)=e_M^{-1}(T)`$）が
   $`p_M(m)=(S,T)`$ を満たすことも確かめる。否定の対照として、第一成分を $`e_M(1)`$ に固定した写像は $`M\ge1`$ で全射にならないことを確かめた。
   整数と有限集合だけの計算で、浮動小数点は使わない。
-- 実行: `micromamba run -n sage sage sagemath/check/numbering-of-pairs-of-subsets/check_numbering_of_pairs_of_subsets.sage`（SageMath 10.9、2026-11-12）。
+- 実行: `sage sagemath/check/numbering-of-pairs-of-subsets/check_numbering_of_pairs_of_subsets.sage`（SageMath 10.9、2026-11-12）。
 - 結果: 通過。$`M=0,\dots,4`$ のすべてで全項目が成り立った。
 - 位置づけ: 有限個の $`M`$ での裏取りであり、すべての $`M`$ についての証明ではない。

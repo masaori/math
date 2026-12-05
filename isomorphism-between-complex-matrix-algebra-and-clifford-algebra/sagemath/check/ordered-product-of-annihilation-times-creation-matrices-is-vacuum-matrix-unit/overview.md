@@ -9,6 +9,6 @@
   準備の二つ目の $`\mathrm{C}_m`$ の同値と（$`\star_2`$）、帰納法の各段の項の等式とデルタが一項を取り出す等式と $`(\Pi_m)_{S,U}=\chi_m(S,U)`$、
   本題の後半の $`\mathrm{C}_M(S,U)`$ と「$`S=U=\emptyset`$」の同値、主張 $`\Pi_M=E_{\emptyset,\emptyset}`$ を確かめる。整数の厳密計算で、浮動小数点は使わない。
 - 否定コントロール: 因子の順を入れ替えた $`c_ic_i^{\mathsf T}`$ の番号順の積が $`E_{\emptyset,\emptyset}`$ にならないことを、$`M=1,2,3`$ の 3 件で確かめた。
-- 実行: `micromamba run -n sage sage sagemath/check/ordered-product-of-annihilation-times-creation-matrices-is-vacuum-matrix-unit/check_ordered_product_of_annihilation_times_creation_matrices_is_vacuum_matrix_unit.sage`（SageMath 10.9、2026-11-07）。
+- 実行: `sage sagemath/check/ordered-product-of-annihilation-times-creation-matrices-is-vacuum-matrix-unit/check_ordered_product_of_annihilation_times_creation_matrices_is_vacuum_matrix_unit.sage`（SageMath 10.9、2026-11-07）。
 - 結果: 通過。$`M=1,2,3`$ のすべてで全項目が成り立った。
 - 位置づけ: 有限個の $`M`$ での裏取りであり、すべての $`M`$ についての証明ではない。

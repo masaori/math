@@ -43,5 +43,5 @@
 `check.sage` は上表の順に各行を実行する。プロジェクト直下で実行する。
 
 ```sh
-micromamba run -p /home/masaori/.local/share/math-mamba/envs/sage sage sagemath/check/repeated-adjacent-sum/check.sage
+sage sagemath/check/repeated-adjacent-sum/check.sage
 ```

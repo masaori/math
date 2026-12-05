@@ -46,7 +46,7 @@ SageMath の逆行列とも比較する。一般の $L$ の証明は本文と Le
 実行方法（プロジェクト直下）:
 
 ```sh
-micromamba run -p /home/masaori/.local/share/math-mamba/envs/sage sage -c "__file__ = 'sagemath/check/diagonal-gauge-inverse/check.sage'; load(__file__)"
+sage -c "__file__ = 'sagemath/check/diagonal-gauge-inverse/check.sage'; load(__file__)"
 ```
 
 2026-10-04 実行: 48行列の独立比較と、行別28本・計517,888等式がすべて通過した。

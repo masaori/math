@@ -59,6 +59,6 @@
   $`\Phi_Y(\gamma_Y(e_m))\neq c_m-c_m^{\mathsf T}`$、$`\Phi_Y(\gamma_Y(e_{M+m}))\neq\mathrm{i}c_m-\mathrm{i}c_m^{\mathsf T}`$、$`\Omega(\gamma_Y(e_m))\neq Y_m`$、$`\Omega(\gamma_Y(e_{M+m}))\neq Z_m`$、
   $`\kappa_{U',U}`$ を落とした $`\Omega\circ\Psi_Y`$ と、$`U'`$ の代わりに $`U`$ で挟んだ合成は乱数の $`F`$ を戻さないこと、$`\Psi_Y`$ の式で $`a_i`$ と $`a^{\dagger}_i`$ の像を取り違えると $`\mathrm{Cl}(Y,Q)`$ の元 $`\gamma_Y(e_{M+1})`$ に戻らないこと、$`\kappa_{U',U}`$ を落とした $`\Omega'\circ\Omega`$ は $`\mathrm{Cl}(Y,Q)`$ の元 $`\gamma_Y(e_1)`$ に戻らないこと。
   $`\kappa_{U,U'}`$ を二度当てる形は $`U\cdot U=2^M\cdot1`$・$`U'\cdot U'=2^{-M}\cdot1`$ のため恒等写像になり対照にならないので、使っていない。
-- 実行: `micromamba run -n sage sage sagemath/check/jordan-wigner-matrices-from-general-even-dimensional-corollary/check_jordan_wigner_matrices_from_general_even_dimensional_corollary.sage`（SageMath 10.9、2026-11-15、約 36 秒）。
+- 実行: `sage sagemath/check/jordan-wigner-matrices-from-general-even-dimensional-corollary/check_jordan_wigner_matrices_from_general_even_dimensional_corollary.sage`（SageMath 10.9、2026-11-15、約 36 秒）。
 - 結果: 通過（確認 1556 件、否定の対照 96 件）。
 - 位置づけ: クリフォード代数の中の等式のうち $`\Phi_Y(\gamma_Y(e_m))=c_m+c_m^{\mathsf T}`$ などは行列への像での確認、$`\Omega'\circ\Omega=\mathrm{id}`$ は具体的な $`\mathrm{Cl}(Y,Q)`$ の中での確認であり、どちらも有限個の例での裏取りで、証明の代わりではない。

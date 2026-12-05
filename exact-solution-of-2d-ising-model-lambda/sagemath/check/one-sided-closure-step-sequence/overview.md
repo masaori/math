@@ -39,5 +39,5 @@
 プロジェクト直下で実行する。
 
 ```sh
-micromamba run -p /home/masaori/.local/share/math-mamba/envs/sage sage sagemath/check/one-sided-closure-step-sequence/check.sage
+sage sagemath/check/one-sided-closure-step-sequence/check.sage
 ```

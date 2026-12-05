@@ -21,7 +21,7 @@
  *   残りはこの長さの回数より早くは終わらない。
  *
  * 使い方: node structured-latex/tools/count-goal-lean-remaining.ts [--tsv]
- *   --tsv を付けると、推移の記録 docs/tasks/goal-lean-remaining.tsv の一行の形で出す。
+ *   --tsv を付けると、推移を記録するためのタブ区切りの一行で出す。
  */
 
 import { execFileSync } from "node:child_process";

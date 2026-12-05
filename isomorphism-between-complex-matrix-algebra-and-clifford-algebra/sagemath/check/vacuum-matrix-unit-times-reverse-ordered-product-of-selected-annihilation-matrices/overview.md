@@ -11,6 +11,6 @@
   $`T^{\langle M\rangle}=T`$、帰納法の命題 $`E_{\emptyset,\emptyset}\Pi_m=E_{\emptyset,T^{\langle m\rangle}}`$、主張 $`E_{\emptyset,\emptyset}\Pi_M=E_{\emptyset,T}`$ を確かめる。
   整数の厳密計算で、浮動小数点は使わない。
 - 否定コントロール: $`z_t`$ を $`t=1,\dots,M`$ の番号順に掛けた積は、$`T`$ の元が 2 個か 3 個なら符号が反転して $`E_{\emptyset,T}`$ にならないことを、$`M=2,3`$ の 5 件で確かめた。
-- 実行: `micromamba run -n sage sage sagemath/check/vacuum-matrix-unit-times-reverse-ordered-product-of-selected-annihilation-matrices/check_vacuum_matrix_unit_times_reverse_ordered_product_of_selected_annihilation_matrices.sage`（SageMath 10.9、2026-11-07）。
+- 実行: `sage sagemath/check/vacuum-matrix-unit-times-reverse-ordered-product-of-selected-annihilation-matrices/check_vacuum_matrix_unit_times_reverse_ordered_product_of_selected_annihilation_matrices.sage`（SageMath 10.9、2026-11-07）。
 - 結果: 通過。$`M=1,2,3`$ のすべてで全項目が成り立った。
 - 位置づけ: 有限個の $`M`$ での裏取りであり、すべての $`M`$ についての証明ではない。

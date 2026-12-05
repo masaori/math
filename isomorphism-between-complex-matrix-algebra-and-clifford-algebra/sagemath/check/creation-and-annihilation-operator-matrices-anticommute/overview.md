@@ -9,6 +9,6 @@
   $`i\neq j`$ での $`\mathrm{D}_1`$・$`\mathrm{D}_2`$ と $`\mathrm{D}`$ の同値、$`\mathrm{D}`$ のもとでの $`S=S'\cup\{i\}`$・$`U=S'\cup\{j\}`$、
   $`j<i`$ と $`i<j`$ の鎖の各行（個数の値・符号の定義の行・分配法則から零までの行）、主張の式を確かめる。整数の厳密計算で、浮動小数点は使わない。
 - 否定コントロール: 符号の打ち消しを落とした式 $`\alpha\beta+\alpha\beta`$ が、$`\mathrm{D}`$ が成り立つ 14 組のすべてで $`0`$ にならないことを確かめた。
-- 実行: `micromamba run -n sage sage sagemath/check/creation-and-annihilation-operator-matrices-anticommute/check_creation_and_annihilation_operator_matrices_anticommute.sage`（SageMath 10.9、2026-11-07）。
+- 実行: `sage sagemath/check/creation-and-annihilation-operator-matrices-anticommute/check_creation_and_annihilation_operator_matrices_anticommute.sage`（SageMath 10.9、2026-11-07）。
 - 結果: 通過。$`M=1,2,3`$ のすべてで全項目が成り立った。
 - 位置づけ: 有限個の $`M`$ での裏取りであり、すべての $`M`$ についての証明ではない。

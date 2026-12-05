@@ -11,7 +11,7 @@
 # 写し元が写している最中にビルドしていると、.olean が書きかけで、.trace が前のビルドのまま残る
 # ことがある。.trace より新しい成果物を持つモジュールは .trace ごと消し、lake に作り直させる。
 #
-# 写し元は ~/git/masaori/math と ~/git/masaori/math.runs/*/ の同じプロジェクトの lean/.lake/build。
+# 写し元は、同じリポジトリの作業ツリー（git worktree list が挙げるもの）の、同じプロジェクトの lean/.lake/build。
 # 依存ディレクトリと違い symlink にしない（片方のビルドがもう片方の成果物を書き換えるため）。
 #
 # 終了コード 0 = 写した、または写す必要が無い、または写し元が無い（lake build が一から作る）。
@@ -28,8 +28,11 @@ fi
 
 best=""
 best_time=0
-for candidate in "$HOME"/git/masaori/math/exact-solution-of-2d-ising-model-lambda/lean \
-                 "$HOME"/git/masaori/math.runs/*/exact-solution-of-2d-ising-model-lambda/lean; do
+# この lean/ の、作業ツリーの根からの相対パス。別の作業ツリーでも同じ相対パスに在る。
+relative="$(git rev-parse --show-prefix)"
+relative="${relative%/}"
+while IFS= read -r worktree; do
+  candidate="$worktree/$relative"
   [ -d "$candidate/$built" ] || continue
   [ "$(cd "$candidate" && pwd -P)" = "$here" ] && continue
   t="$(stat -c %Y "$candidate/$built")"
@@ -37,7 +40,7 @@ for candidate in "$HOME"/git/masaori/math/exact-solution-of-2d-ising-model-lambd
     best="$candidate"
     best_time="$t"
   fi
-done
+done < <(git worktree list --porcelain | sed -n 's/^worktree //p')
 
 if [ -z "$best" ]; then
   echo "OK: 写し元が無い（lake build が一から作る）"

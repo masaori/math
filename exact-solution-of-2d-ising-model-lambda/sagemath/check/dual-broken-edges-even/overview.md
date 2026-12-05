@@ -35,7 +35,7 @@ $L=1$ の自己ループでは同じ辺の二つの端点を別々に数える�
 プロジェクト直下で実行する。`check.sage` は全行別検査の後に全配位の検査を行う。
 
 ```sh
-micromamba run -p /home/masaori/.local/share/math-mamba/envs/sage sage sagemath/check/dual-broken-edges-even/check.sage
+sage sagemath/check/dual-broken-edges-even/check.sage
 ```
 
 **2026-08-12 実行: すべて通過。**

@@ -174,7 +174,7 @@ xi と eta の積を実際に数体で計算する。積の係数公式を検査
 実行は次のとおり。すべて終了コード 0 で通過した。
 
 ```sh
-/home/masaori/.local/share/math-mamba/envs/sage/bin/sage -c "__file__ = 'sagemath/check/quadratic-positive-mul-nonnegative-negative-first/check.sage'; load(__file__)"
+sage -c "__file__ = 'sagemath/check/quadratic-positive-mul-nonnegative-negative-first/check.sage'; load(__file__)"
 ```
 
 統合検査の四場合は、第一の場合の非負第一係数 40060 組・負第一係数 34516 組、

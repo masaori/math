@@ -39,7 +39,7 @@ sage sagemath/check/sector-generating-polynomial/check.sage
 
 2026-10-04: 行別12本と既存の多項式恒等式が全て通過した。
 この VM ではプロジェクト直下で
-`micromamba run -p /home/masaori/.local/share/math-mamba/envs/sage sage -c "__file__ = 'sagemath/check/sector-generating-polynomial/check.sage'; load(__file__)"`
+`sage -c "__file__ = 'sagemath/check/sector-generating-polynomial/check.sage'; load(__file__)"`
 を実行した。
 
 同日の最初の実行は、検算内の既存の局所変数が追加した双対像関数と同名だったため

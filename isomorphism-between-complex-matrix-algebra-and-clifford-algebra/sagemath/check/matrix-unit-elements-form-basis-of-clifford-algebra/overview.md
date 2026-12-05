@@ -10,7 +10,7 @@
   乱数の種を固定した整数の係数 $`\lambda_m`$ について $`\Phi(\sum_m\lambda_mb_m)_{S_j,T_j}=\lambda_j`$、整数行列 $`F`$ について $`\sum_mF_{S_m,T_m}\Phi(b_m)=F`$、
   $`\Phi(b_m)`$ を並べた $`N_M\times 4^M`$ 行列の階数が $`N_M`$ であることを確かめる。否定の対照として、第二成分を第一成分に揃えた族 $`\mathcal{E}_{S_m,S_m}`$ の像の階数は $`N_M`$ より小さいことを確かめた。
   計算は整数行列の厳密計算（`ZZ`）である。
-- 実行: `micromamba run -n sage sage sagemath/check/matrix-unit-elements-form-basis-of-clifford-algebra/check_matrix_unit_elements_form_basis_of_clifford_algebra.sage`（SageMath 10.9、2026-11-12）。
+- 実行: `sage sagemath/check/matrix-unit-elements-form-basis-of-clifford-algebra/check_matrix_unit_elements_form_basis_of_clifford_algebra.sage`（SageMath 10.9、2026-11-12）。
 - 結果: 通過。$`M=1,2,3`$ のすべてで全項目が成り立った。
 - 位置づけ: 行列への像での確認であり、クリフォード代数の中の主張の証明ではない。像の一次独立と張ることは $`\Phi`$ の側の事実であり、
   クリフォード代数の側へ戻すのは証明の中の $`\Psi\circ\Phi=\mathrm{id}`$ の段である。有限個の $`M`$ での裏取りであり、すべての $`M`$ についての証明でもない。

@@ -16,6 +16,6 @@
   $`\mathrm{Cl}(V,q)`$ の元として直接比べた（行列への像での確認ではない）。
   否定の対照: 生成元の像から符号を落とした行列では基底どうしの積を保たないこと（$`M=2,3`$）、$`\Psi`$ の式で $`P`$ を $`1`$ に替えると
   $`\Psi(\Phi(1))=1`$ が崩れること、$`a_i`$ と $`a^{\dagger}_i`$ を取り違えると $`\Psi(\Phi(\gamma(d_1)))=\gamma(d_1)`$ が崩れること。
-- 実行: `micromamba run -n sage sage sagemath/check/inverse-homomorphisms-compared-inside-split-clifford-algebra/check_inverse_homomorphisms_compared_inside_split_clifford_algebra.sage`（SageMath 10.9、2026-11-15）。
+- 実行: `sage sagemath/check/inverse-homomorphisms-compared-inside-split-clifford-algebra/check_inverse_homomorphisms_compared_inside_split_clifford_algebra.sage`（SageMath 10.9、2026-11-15）。
 - 結果: 通過（確認 9014 件、否定の対照 8 件）。
 - 位置づけ: 有限個の $`M`$ での裏取りであり、すべての $`M`$ についての証明ではない。$`\mathrm{Cl}(V,q)`$ の実装は SageMath のものであり、本文の商代数の構成の検算ではない。

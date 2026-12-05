@@ -63,7 +63,7 @@
   一回の `tensor_product` で作った $`Z^{(2^M)}_m`$ までの 7 行を確かめた（$`Y`$ の側は $`\mathfrak{y}`$・$`\varpi_j`$ で同じ）。
   否定の対照（149 件）: 最初の項を落とした和・番号をずらさずに足した和・指数を付け替えない和は一致しないこと、番号 $`M`$ を足すと番号が $`2^{M-1}`$ ずれること、
   因子を一つ変えたクロネッカー積は一致しないこと、2 進の番号付け $`e_M`$ では中央以外のサイトで（一）の最初の行が成り立たないこと、$`j=m`$ の因子を除いた積は一致しないこと。
-- 実行: `micromamba run -n sage sage sagemath/check/jordan-wigner-matrices-indexed-by-numbers/check_jordan_wigner_matrices_indexed_by_numbers.sage`（SageMath 10.9、2026-11-15、約 11 秒）と
-  `micromamba run -n sage sage sagemath/check/jordan-wigner-matrices-indexed-by-numbers/check_rows_of_number_and_reindexing_proofs.sage`（2026-11-15、約 13 秒）。
+- 実行: `sage sagemath/check/jordan-wigner-matrices-indexed-by-numbers/check_jordan_wigner_matrices_indexed_by_numbers.sage`（SageMath 10.9、2026-11-15、約 11 秒）と
+  `sage sagemath/check/jordan-wigner-matrices-indexed-by-numbers/check_rows_of_number_and_reindexing_proofs.sage`（2026-11-15、約 13 秒）。
 - 結果: 通過（前者は確認 603 件・否定の対照 41 件、後者は確認 1175 件・否定の対照 149 件）。
 - 位置づけ: 有限個の $`M`$ と有限個の行列での裏取りであり、証明ではない。

@@ -56,5 +56,5 @@ $\overline{\mathbb Q}[r]$ の多項式の差へ $r=0$ を代入して検査す�
 sage sagemath/check/kw-dual-transform-domain/check.sage
 ```
 
-上記を `/home/masaori/.local/share/math-mamba/envs/sage/bin/sage` で実行し、
+上記を `sage` で実行し、
 すべてのファイルの `RESULT: PASS` と終了コード 0 を確認した。

@@ -64,7 +64,7 @@
 プロジェクト直下から一括実行する。
 
 ```sh
-micromamba run -p /home/masaori/.local/share/math-mamba/envs/sage sage sagemath/check/reversed-parallel-staircase-turning/check.sage
+sage sagemath/check/reversed-parallel-staircase-turning/check.sage
 ```
 
 個別に実行する場合は、末尾を上表の `check_*.sage` に替える。

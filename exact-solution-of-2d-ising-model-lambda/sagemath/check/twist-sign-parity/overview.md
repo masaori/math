@@ -22,7 +22,7 @@
 実行方法（プロジェクト直下）:
 
 ```sh
-/home/masaori/.local/share/math-mamba/envs/sage/bin/sage -c "__file__ = 'sagemath/check/twist-sign-parity/check.sage'; load(__file__)"
+sage -c "__file__ = 'sagemath/check/twist-sign-parity/check.sage'; load(__file__)"
 ```
 
 2026-10-05 実行: 所属・例数の検査と、行別八本・計9,104等式がすべて通過した。

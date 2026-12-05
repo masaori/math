@@ -135,7 +135,7 @@
 プロジェクト直下で実行する。
 
 ```sh
-/home/masaori/.local/share/math-mamba/envs/sage/bin/sage sagemath/check/quadratic-positive-add-mixed-signs/check.sage
+sage sagemath/check/quadratic-positive-add-mixed-signs/check.sage
 ```
 
 2026-10-11 実行: 本文118行・計3458568件の行別検査と、既存67308組の統合検査がすべて通過した。

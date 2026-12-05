@@ -59,7 +59,7 @@ $L\ge2$ は各行の全非零列を実際の整数行列から列挙し、列の
 プロジェクト直下で実行する。`check.sage` は表の全行別検査を呼び出し、その後で独立照合を行う。
 
 ```sh
-micromamba run -p /home/masaori/.local/share/math-mamba/envs/sage sage sagemath/check/reversal-matrix-determinant/check.sage
+sage sagemath/check/reversal-matrix-determinant/check.sage
 ```
 
 2026-10-04 実行: 行別21本、支持集合と交換可能性の2本、独立照合がすべて PASS。

@@ -24,6 +24,6 @@
   固定した 6 例（対による二次形式の形、$`t=-1`$ が要る例を含む）と、対角を一部 0 にした乱数の 40 例（$`n=1,\dots,5`$）で回した。取り替えの段は 33 回、$`t=-1`$ は 3 回通った。
   否定の対照: 張らない族（$`n+1`$ 個がすべて第一座標 0 の超平面に入る）ではどの元とも直交する 0 でない元があること（46 回）、直交化の係数 $`\omega_r`$ の符号を逆にすると $`\alpha\neq0`$ のとき値が $`2\alpha\neq0`$ になること（179 回）、一つの項だけ 0 でない番号順の和は 0 でないこと、係数の 2 を落として $`q(v)`$ で割ると後ろに直交しない元が残ること（100 回）、退化した形 $`\mathrm{diag}(0,1)`$ では第一元と直交しない元が無いこと、
   足す元自身の係数が 0 でない族は基底にならない例があることを確かめた。計算は有理数の厳密計算（`QQ`）である。
-- 実行: `micromamba run -n sage sage sagemath/check/existence-of-orthogonal-basis-for-nondegenerate-quadratic-form/check_existence_of_orthogonal_basis_for_nondegenerate_quadratic_form.sage`（SageMath 10.9、2026-11-15、約 24 秒。乱数の消費が増えたので、乱数の例の行列と回数は前の版と変わった）。
+- 実行: `sage sagemath/check/existence-of-orthogonal-basis-for-nondegenerate-quadratic-form/check_existence_of_orthogonal_basis_for_nondegenerate_quadratic_form.sage`（SageMath 10.9、2026-11-15、約 24 秒。乱数の消費が増えたので、乱数の例の行列と回数は前の版と変わった）。
 - 結果: 通過。
 - 位置づけ: $`\mathbb{C}`$ 上の一般の線型空間についての主張を、$`\mathbb{Q}^n`$ と有限個の例で確かめた裏取りであり、証明の代わりではない。

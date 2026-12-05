@@ -25,6 +25,6 @@
   否定の対照: $`\Phi'(g)`$ を $`(I,-I)`$ にすると基底どうしの積を保たないこと、$`e_\pm`$ の $`\tfrac12`$ を落とすと $`\Psi'(\Phi'(1))=1`$ が崩れること、
   $`e_+`$ と $`e_-`$ を入れ替えると $`\Psi'(\Phi'(g))=g`$ が崩れること、$`\Xi(g)`$ の一行目で第二成分の $`-1_{\mathbb{C}}`$ を落とすと値が $`g`$ にならないこと、
   $`\Xi(j(y))`$ の二行目で $`e_-`$ を $`e_+`$ にすると $`y=1_A`$ で $`1_{A'}`$ にならないこと。
-- 実行: `micromamba run -n sage sage sagemath/check/inverse-homomorphisms-compared-inside-odd-dimensional-clifford-algebra/check_inverse_homomorphisms_compared_inside_odd_dimensional_clifford_algebra.sage`（SageMath 10.9、2026-11-16、約 150 秒）。
+- 実行: `sage sagemath/check/inverse-homomorphisms-compared-inside-odd-dimensional-clifford-algebra/check_inverse_homomorphisms_compared_inside_odd_dimensional_clifford_algebra.sage`（SageMath 10.9、2026-11-16、約 150 秒）。
 - 結果: 通過（2026-11-16 の実行で確認 40700 件、否定の対照 15 件）。
 - 位置づけ: 有限個の $`M`$ での裏取りであり、すべての $`M`$ についての証明ではない。$`\mathrm{Cl}(V',q')`$ の実装は SageMath のものであり、本文の商代数の構成の検算ではない。

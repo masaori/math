@@ -20,4 +20,4 @@
 | `check_pairs_first.sage` | 先頭の余りの評価 | PASS（3,072例） |
 | `check_whole_closure.sage` | 独立に構成した閉点列の四接合 | PASS（3,072例） |
 
-実行日: 2026-10-04。`micromamba run -p /home/masaori/.local/share/math-mamba/envs/sage sage sagemath/check/one-sided-closure-junction-pairs/check.sage` で全11本が通過した。
+実行日: 2026-10-04。`sage sagemath/check/one-sided-closure-junction-pairs/check.sage` で全11本が通過した。

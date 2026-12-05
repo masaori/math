@@ -45,8 +45,8 @@
 プロジェクト直下での実行:
 
 ```sh
-/home/masaori/.local/share/math-mamba/envs/sage/bin/sage sagemath/check/quadratic-positive-cone-add-closed/check.sage
-/home/masaori/.local/share/math-mamba/envs/sage/bin/sage sagemath/check/quadratic-positive-cone-add-closed/check_negative_first_negative_second.sage
+sage sagemath/check/quadratic-positive-cone-add-closed/check.sage
+sage sagemath/check/quadratic-positive-cone-add-closed/check_negative_first_negative_second.sage
 ```
 
 2026-10-12 01:26 UTC: 統合実行が PASS。本文17行は合計877,914件（等式557,568件、含意139,392件、所属180,954件）で通過し、既存69,696組の統合検算も通過した。個別代表 `check_negative_first_negative_second.sage` は `/tmp` から絶対パスで起動し、6,956所属が PASS。CLI 起動時は隣接する `_prelude.sage` の実在を確認してから `__file__` を使い、存在しなければ `sys.argv[0]` から場所を求める。

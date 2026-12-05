@@ -45,8 +45,8 @@
 プロジェクト直下での実行:
 
 ```sh
-/home/masaori/.local/share/math-mamba/envs/sage/bin/sage sagemath/check/quadratic-positive-cone-mul-closed/check.sage
-/home/masaori/.local/share/math-mamba/envs/sage/bin/sage sagemath/check/quadratic-positive-cone-mul-closed/check_negative_first_negative_second.sage
+sage sagemath/check/quadratic-positive-cone-mul-closed/check.sage
+sage sagemath/check/quadratic-positive-cone-mul-closed/check_negative_first_negative_second.sage
 ```
 
 既存の統合検算は2026-08-14に69,696組で PASS。

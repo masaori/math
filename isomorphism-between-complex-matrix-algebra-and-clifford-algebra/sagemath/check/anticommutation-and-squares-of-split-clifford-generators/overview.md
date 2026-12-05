@@ -16,6 +16,6 @@
   比べた等号の数は、$`M=1,2,3`$ の合計で 370 個である（$`a_ia^{\dagger}_j+a^{\dagger}_ja_i`$ が組ごとに 8 個、$`a^{\dagger}_ia^{\dagger}_j+a^{\dagger}_ja^{\dagger}_i`$ が 8 個、$`a_ia_j+a_ja_i`$ が 7 個、二つの平方が 4 個ずつ）。
   否定の対照（各 $`M`$）: $`a_ia^{\dagger}_i+a^{\dagger}_ia_i`$ は 0 でないこと、$`a^{\dagger}_ia_i`$ は 0 でも $`1`$ でもないこと、
   対角に 1 を足した二次形式 $`\sum_ky_ky_{M+k}+\sum_ky_k^2`$ のクリフォード代数では $`a^{\dagger}_i`$ の平方が 0 にならないこと、$`M\ge2`$ で $`a_1a^{\dagger}_2\ne0`$ であること。
-- 実行: `micromamba run -n sage sage sagemath/check/anticommutation-and-squares-of-split-clifford-generators/check_anticommutation_and_squares_of_split_clifford_generators.sage`（SageMath 10.9、2026-11-16、約 25 秒）。
+- 実行: `sage sagemath/check/anticommutation-and-squares-of-split-clifford-generators/check_anticommutation_and_squares_of_split_clifford_generators.sage`（SageMath 10.9、2026-11-16、約 25 秒）。
 - 結果: 通過（確認 397 件、否定の対照 11 件）。
 - 位置づけ: 有限個の $`M`$ での裏取りであり、すべての $`M`$ についての証明ではない。$`\mathrm{Cl}(V,q)`$ の実装は SageMath のものであり、本文の商代数の構成の検算ではない。
