@@ -1,0 +1,3 @@
+[submodule "exact-solution-of-2d-ising-model"]
+	path = exact-solution-of-2d-ising-model
+	url = ../exact-solution-of-2d-ising-model-lean.git

@@ -66,6 +66,8 @@
 `exact-solution-of-2d-ising-model/` で作業するときは、**着手前に必ず
 [その README](exact-solution-of-2d-ising-model/README.md) を読むこと。** 証明を書く・直す・
 形式化する・レビューするすべての判断がそこのゴール設定に従う。
+このディレクトリは `masaori/exact-solution-of-2d-ising-model-lean` の submodule で、中身の正本と作業・定期実行はそのリポジトリにある。
+読むには `git submodule update --init exact-solution-of-2d-ising-model` を打つ。
 
 要点:
 - **丁寧に積み重ねて読めば高校生でも理解できること**がゴール。厳密だが読めない証明は失敗とみなす。

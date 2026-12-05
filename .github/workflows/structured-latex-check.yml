@@ -2,6 +2,8 @@ name: structured-latex check
 
 # 証明の構造化テキストの機械検査。
 # 存在しないラベルへの参照は型検査で落ちる。
+# exact-solution-of-2d-ising-model/ は非公開リポジトリ masaori/exact-solution-of-2d-ising-model-lean の
+# submodule で、既定のトークンでは取り出せない。取り出せないときは論文の段を飛ばし、システムの検査だけを回す。
 on:
   push:
     paths:
@@ -21,6 +23,8 @@ jobs:
         working-directory: exact-solution-of-2d-ising-model/structured-latex
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: false
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -38,9 +42,14 @@ jobs:
       - name: Check system (structured-latex)
         working-directory: structured-latex
         run: npm run check
-      - run: pnpm install --frozen-lockfile
+      - name: Install paper dependencies
+        if: hashFiles('exact-solution-of-2d-ising-model/structured-latex/package.json') != ''
+        run: pnpm install --frozen-lockfile
       # 生成物の鮮度 → 型検査 → 実行時検証 → 移行漏れ検出 → 負テスト → 実行時検証テスト。
-      - run: npm run check
+      - name: Check paper
+        if: hashFiles('exact-solution-of-2d-ising-model/structured-latex/package.json') != ''
+        run: npm run check
       - name: verify check linkage (sagemath ↔ proof)
+        if: hashFiles('exact-solution-of-2d-ising-model/structured-latex/package.json') != ''
         working-directory: exact-solution-of-2d-ising-model
         run: node sagemath/tools/verify-check-linkage.ts

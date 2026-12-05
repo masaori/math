@@ -93,7 +93,7 @@
 
 ### プロジェクト一覧
 
-- `exact-solution-of-2d-ising-model/` — 2次元Ising模型の厳密解の証明
+- `exact-solution-of-2d-ising-model/` — 2次元Ising模型の厳密解の証明（`masaori/exact-solution-of-2d-ising-model-lean` の submodule。中身はそのリポジトリが正本で、そのプロジェクトの作業と定期実行もそのリポジトリで行う。読むには `git submodule update --init exact-solution-of-2d-ising-model` を打つ）
 - `exact-solution-of-2d-ising-model-lambda/` — 同じ厳密解を、対数順序群 Λ と Fisher 零点の
   立場から（可算で閉じる範囲を最大化し、ℝ 脱出を熱力学極限の一点へ隔離して）導出する
 - `integrable-lattice/` — 可算（対数順序群 Λ / ℚ̄）で厳密化できる可解格子模型の statement 探索
