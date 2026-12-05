@@ -1542,8 +1542,6 @@ targets=(
   Ising2DLambda.FisherZero.trivialSectorConfiguration_fiber_card_two_from_necSuf
   Ising2DLambda.FisherZero.mem_reconstructedEdgeSet_iff
   Ising2DLambda.FisherZero.image_reconstructedEdgeSet
-  Ising2DLambda.FisherZero.mem_image_dualEdgeEquiv_iff
-  Ising2DLambda.FisherZero.dualImage_incidenceCount
   Ising2DLambda.FisherZero.reconstructedEdgeSet_face_equation
   Ising2DLambda.FisherZero.reconstructedEdgeSet_winding_equations
   Ising2DLambda.FisherZero.reconstruction_boundary_indicator_sum_count

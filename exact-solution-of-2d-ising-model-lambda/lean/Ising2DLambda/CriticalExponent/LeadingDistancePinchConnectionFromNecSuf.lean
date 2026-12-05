@@ -14,8 +14,8 @@ theorem leadingDistance_pinching_implies_predicate_from_necSuf
           (@leadingDistance L inst hL data.toRealClosedSubfieldData s hs)
           ⟨(eta : Qbar),
             rational_mem_realClosedCarrier data.toRealClosedSubfieldData eta⟩)
-    (eps : PositiveRational) :
-    zeroPinchingPredicate data.toRealClosedSubfieldData eps :=
-  leadingDistance_pinching_implies_predicate data hs hHyp eps
+    :
+    phaseTransitionCountableStatement data.toRealClosedSubfieldData :=
+  leadingDistance_pinching_implies_predicate data hs hHyp
 
 end Ising2DLambda.CriticalExponent

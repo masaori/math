@@ -23,8 +23,13 @@ noncomputable def criticalPointRealClosed (data : RealClosedSubfieldData) (s : Q
 /-- 取り出した元の値はちょうど `-1 + s` である。 -/
 theorem criticalPointRealClosed_val (data : RealClosedSubfieldData) (s : Qbar)
     (hs : s * s = 2) :
-    ((criticalPointRealClosed data s hs : data.carrier) : Qbar) = -1 + s :=
-  Classical.choose_spec (criticalPoint_mem_realClosed data s hs)
+    ((criticalPointRealClosed data s hs : data.carrier) : Qbar) = -1 + s := by
+  have hspec : ((criticalPointRealClosed data s hs : data.carrier) : Qbar) =
+      (criticalPoint s : Qbar) :=
+    Classical.choose_spec (criticalPoint_mem_realClosed data s hs)
+  -- `def_critical_point` により x_c = -1 + s。
+  have hxc : (criticalPoint s : Qbar) = -1 + s := rfl
+  exact hspec.trans hxc
 
 /-- `dsq_c(ξ) := (a-x_c)(a-x_c) + b·b`。 -/
 noncomputable def distanceSquaredToCriticalPoint (data : RealClosedSubfieldData) (s : Qbar)

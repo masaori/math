@@ -16,12 +16,6 @@ def spinReversal (s : SpinValue) : SpinValue :=
 /-- 全スピン反転 `ν_L`（`def_global_spin_reversal`）。 -/
 def globalSpinReversal (L : ℕ) (σ : Config L) : Config L := fun v => spinReversal (σ v)
 
-theorem spinReversal_injective : Function.Injective spinReversal := by
-  intro a b hab
-  apply Subtype.ext
-  have hvalues := congrArg Subtype.val hab
-  simpa [spinReversal] using neg_injective hvalues
-
 /-- 全スピン反転は各辺の破れを保つ。 -/
 theorem globalSpinReversal_brokenEdge_iff (L : ℕ) (σ : Config L) (e : Edge L) :
     globalSpinReversal L σ (boundary0 L e) ≠ globalSpinReversal L σ (boundary1 L e) ↔

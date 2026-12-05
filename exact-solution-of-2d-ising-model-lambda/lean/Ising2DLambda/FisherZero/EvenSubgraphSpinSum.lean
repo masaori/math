@@ -29,21 +29,9 @@ instance (L : ℕ) [NeZero L] (A : Finset (Edge L)) : Decidable (IsEvenEdgeSubse
   unfold IsEvenEdgeSubset
   infer_instance
 
-/-- 偶部分グラフ生成多項式 `P_L(y)`。 -/
-noncomputable def evenSubgraphPolynomial (L : ℕ) [NeZero L] : Polynomial ℤ := by
-  classical
-  exact ∑ A ∈ (univ : Finset (Finset (Edge L))).filter (IsEvenEdgeSubset L),
-    Polynomial.X ^ A.card
-
 /-- 辺部分集合 `A` に対応するスピン単項式の全配位和 `S_L(A)`。 -/
 def edgeSubsetSpinSum (L : ℕ) [NeZero L] (A : Finset (Edge L)) : ℤ :=
   ∑ σ : Config L, ∏ e ∈ A, (σ (boundary0 L e)).1 * (σ (boundary1 L e)).1
-
-lemma spinValue_pow (s : SpinValue) (n : ℕ) :
-    s.1 ^ n = if Even n then 1 else s.1 := by
-  rcases s with ⟨s, rfl | rfl⟩
-  · simp
-  · exact neg_one_pow_eq_ite
 
 lemma sum_spinValue_pow (n : ℕ) :
     ∑ s : SpinValue, s.1 ^ n = if Even n then 2 else 0 := by

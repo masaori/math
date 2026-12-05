@@ -11,6 +11,7 @@
   証人 c₁・c₂・g の用意                                          `hCrit`・`hApprox`・`hSquare`
   t·t = 2 と式変形の鎖（z₁, z₂, z₃ の合成）                     `calc` の各段
   ε² = 4·η の書き戻しと Pinch の証人の提示                       本定理の結び
+  任意の ε について Pinch(ε)（零点の詰め寄りの言明）              `phaseTransitionCountableStatement`
 -/
 import Ising2DLambda.CriticalExponent.LeadingDistanceLtIff
 import Ising2DLambda.CriticalExponent.CriticalPointRationalApproximation
@@ -24,7 +25,7 @@ namespace Ising2DLambda.CriticalExponent
 open Ising2DLambda.AlgebraicEigenvalue
 open Ising2DLambda.FisherZero
 
-/-- 先頭距離の詰め寄りの仮定から、詰め寄りの述語 `Pinch(ε)` が従う。 -/
+/-- 先頭距離の詰め寄りの仮定から、任意の ε について詰め寄りの述語 `Pinch(ε)` が従う（零点の詰め寄りの言明）。 -/
 theorem leadingDistance_pinching_implies_predicate
     (data : RealClosedSubfieldSqrtTwoData s) (hs : s * s = 2)
     (hHyp : ∀ eta : ℚ, 0 < eta →
@@ -33,8 +34,10 @@ theorem leadingDistance_pinching_implies_predicate
           (@leadingDistance L inst hL data.toRealClosedSubfieldData s hs)
           ⟨(eta : Qbar),
             rational_mem_realClosedCarrier data.toRealClosedSubfieldData eta⟩)
-    (eps : PositiveRational) :
-    zeroPinchingPredicate data.toRealClosedSubfieldData eps := by
+    :
+    phaseTransitionCountableStatement data.toRealClosedSubfieldData := by
+  -- 結論「任意の ε について Pinch(ε)」は `def_phase_transition_countable_statement` そのもの。
+  intro eps
   classical
   let base := data.toRealClosedSubfieldData
   -- η := ε²/4 ∈ Q_{>0}（Q の四則と順序）。
