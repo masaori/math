@@ -130,6 +130,15 @@
   進められない場合は**未完了であることを明示**して、何が `origin/main` に入っていないかを報告する。
 - 詳細な運用は [CLAUDE.md](CLAUDE.md) の「作業完了時の main への push と報告」を正本とする。
 
+## 入力言語の正本（リポジトリ直下 `structured-latex/`）は submodule である（厳守）
+
+- `masaori/structured-latex` の submodule で、全ての研究が同じ 1 つの固定したコミットを読む。
+  作業ツリーを作ったら、研究の検査の前に `git submodule update --init structured-latex` と
+  `(cd structured-latex && pnpm install --frozen-lockfile)` を打つ。
+- **この中を直して commit しない。** submodule の中の変更はこのリポジトリのコミットに入らない。
+  システムの変更は `masaori/structured-latex` の main へ入れてから、このリポジトリで固定先を進める
+  （手順は [CLAUDE.md](CLAUDE.md) の「システムを変えるとき」を正本とする）。
+
 ## push 前に必ず通す検証
 
 証明プロジェクト（例: `exact-solution-of-2d-ising-model/`）では以下をすべて通すこと。
