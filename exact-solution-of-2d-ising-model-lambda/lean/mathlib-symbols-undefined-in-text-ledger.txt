@@ -9535,40 +9535,6 @@ Ising2DLambda.KacWard.finiteTorusPolynomial_map_qbar	Polynomial@Ising2DLambda.Al
 Ising2DLambda.KacWard.finiteTransposition	LinearOrder
 Ising2DLambda.KacWard.finiteTransposition	ite@?,Eq@?
 <<<<<<< HEAD
-Ising2DLambda.KacWard.finiteTranspositionChain	LinearOrder
-Ising2DLambda.KacWard.finiteTranspositionChain	List
-Ising2DLambda.KacWard.finiteTranspositionChain	List.cons
-Ising2DLambda.KacWard.finiteTranspositionChain	List.nil
-Ising2DLambda.KacWard.finiteTranspositionChain	Unit
-Ising2DLambda.KacWard.finiteTranspositionChain	Unit.unit
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getElem	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getElem	Fintype
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getElem	GetElem.getElem@List,Nat,?,fun@List.instGetElemNatLtLength
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getElem	LinearOrder
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getElem	List
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getElem	List.Nodup
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getElem	List.cons
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getElem	List.length
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getLast	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getLast	Fintype
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getLast	LinearOrder
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getLast	List
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getLast	List.Nodup
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getLast	List.cons
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getLast	List.getLast
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_getLast	List.nil
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_head	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_head	Fintype
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_head	LinearOrder
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_head	List
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_head	List.Nodup
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_head	List.cons
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_head	List.headD
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_of_notMem	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_of_notMem	Fintype
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_of_notMem	LinearOrder
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_of_notMem	List
-Ising2DLambda.KacWard.finiteTranspositionChain_apply_of_notMem	Membership.mem@?,List@List.instMembership
 =======
 >>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.finiteTranspositionPerm	Equiv.mk
@@ -10531,14 +10497,6 @@ Ising2DLambda.KacWard.iterate_color_parity	Membership.mem@Subtype,Set@Set.instMe
 Ising2DLambda.KacWard.iterate_color_parity	Set
 Ising2DLambda.KacWard.iterate_color_parity	Subtype
 <<<<<<< HEAD
-Ising2DLambda.KacWard.iterate_ne_of_lt_orbitPeriod	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.iterate_ne_of_lt_orbitPeriod	Fintype
-Ising2DLambda.KacWard.iterate_ne_of_lt_orbitPeriod	LinearOrder
-Ising2DLambda.KacWard.iterate_ne_of_lt_orbitPeriod	Nat.iterate
-Ising2DLambda.KacWard.iterate_orbitPeriod	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.iterate_orbitPeriod	Fintype
-Ising2DLambda.KacWard.iterate_orbitPeriod	LinearOrder
-Ising2DLambda.KacWard.iterate_orbitPeriod	Nat.iterate
 =======
 >>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.iterate_succ_val	Classical.propDecidable
@@ -10953,35 +10911,8 @@ Ising2DLambda.KacWard.mem_modeInversionOrbits	NeZero@Nat@Nat.instMulZeroClass
 Ising2DLambda.KacWard.mem_modeInversionOrbits	Set
 Ising2DLambda.KacWard.mem_modeInversionOrbits	Subtype.val
 <<<<<<< HEAD
-Ising2DLambda.KacWard.mem_movedEdgeOrbitSet	DecidableEq
-Ising2DLambda.KacWard.mem_movedEdgeOrbitSet	Finset
-Ising2DLambda.KacWard.mem_movedEdgeOrbitSet	Fintype
-Ising2DLambda.KacWard.mem_movedEdgeOrbitSet	Membership.mem@?,Finset@SetLike.instMembership
-Ising2DLambda.KacWard.mem_movedEdgeOrbitSet	Membership.mem@Finset,Finset@SetLike.instMembership
-Ising2DLambda.KacWard.mem_movedEdgeSet	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.mem_movedEdgeSet	DecidableEq
-Ising2DLambda.KacWard.mem_movedEdgeSet	Finset
-Ising2DLambda.KacWard.mem_movedEdgeSet	Fintype
-Ising2DLambda.KacWard.mem_movedEdgeSet	Membership.mem@?,Finset@SetLike.instMembership
-Ising2DLambda.KacWard.mem_movedOrbit	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.mem_movedOrbit	Finset
-Ising2DLambda.KacWard.mem_movedOrbit	Fintype
-Ising2DLambda.KacWard.mem_movedOrbit	Membership.mem@?,Finset@SetLike.instMembership
-Ising2DLambda.KacWard.mem_movedOrbit	Nat.iterate
-Ising2DLambda.KacWard.mem_movedOrbit_iff_iterate	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.mem_movedOrbit_iff_iterate	Finset
-Ising2DLambda.KacWard.mem_movedOrbit_iff_iterate	Fintype
-Ising2DLambda.KacWard.mem_movedOrbit_iff_iterate	LinearOrder
-Ising2DLambda.KacWard.mem_movedOrbit_iff_iterate	Membership.mem@?,Finset@SetLike.instMembership
-Ising2DLambda.KacWard.mem_movedOrbit_iff_iterate	Nat.iterate
 Ising2DLambda.KacWard.mem_nonbacktrackingSuccessors_reversal	Finset
 Ising2DLambda.KacWard.mem_nonbacktrackingSuccessors_reversal	Membership.mem@Ising2DLambda.KacWard.OrientedEdge,Finset@SetLike.instMembership
-Ising2DLambda.KacWard.mem_orbitTail_iff	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.mem_orbitTail_iff	Fintype
-Ising2DLambda.KacWard.mem_orbitTail_iff	LinearOrder
-Ising2DLambda.KacWard.mem_orbitTail_iff	List
-Ising2DLambda.KacWard.mem_orbitTail_iff	Membership.mem@?,List@List.instMembership
-Ising2DLambda.KacWard.mem_orbitTail_iff	Nat.iterate
 =======
 Ising2DLambda.KacWard.mem_nonbacktrackingSuccessors_reversal	Finset
 Ising2DLambda.KacWard.mem_nonbacktrackingSuccessors_reversal	Membership.mem@Ising2DLambda.KacWard.OrientedEdge,Finset@SetLike.instMembership
@@ -11007,23 +10938,7 @@ Ising2DLambda.KacWard.mem_transpositionInversionSet	LT.lt@?@Lattice.toSemilattic
 Ising2DLambda.KacWard.mem_transpositionInversionSet	LinearOrder
 Ising2DLambda.KacWard.mem_transpositionInversionSet	Membership.mem@Prod,Finset@SetLike.instMembership
 <<<<<<< HEAD
-Ising2DLambda.KacWard.minimalReturnTime	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.minimalReturnTime	DecidableEq
-Ising2DLambda.KacWard.minimalReturnTime	Fintype
-Ising2DLambda.KacWard.minimalReturnTime	Nat.find@fun@?
-Ising2DLambda.KacWard.minimalReturnTime	Nat.iterate
-Ising2DLambda.KacWard.minimalReturnTime_min	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.minimalReturnTime_min	DecidableEq
-Ising2DLambda.KacWard.minimalReturnTime_min	Fintype
-Ising2DLambda.KacWard.minimalReturnTime_min	Nat.iterate
-Ising2DLambda.KacWard.minimalReturnTime_pos	DecidableEq
-Ising2DLambda.KacWard.minimalReturnTime_pos	Fintype
-Ising2DLambda.KacWard.minimalReturnTime_return	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.minimalReturnTime_return	DecidableEq
-Ising2DLambda.KacWard.minimalReturnTime_return	Fintype
-Ising2DLambda.KacWard.minimalReturnTime_return	Nat.iterate
 =======
-Ising2DLambda.KacWard.mod_succ_of_lt_double	HAdd.hAdd@Nat,Nat,Nat@instAddNat
 >>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.mod_succ_of_lt_double	HMod.hMod@Nat,Nat,Nat@Nat.instMod
 Ising2DLambda.KacWard.mod_succ_of_lt_double	ite@Nat,LT.lt@Nat.decLt
@@ -11282,31 +11197,7 @@ Ising2DLambda.KacWard.movedOrbitWeight_phase_twist	Membership.mem@Ising2DLambda.
 Ising2DLambda.KacWard.movedOrbitWeight_phase_twist	Neg.neg@Ising2DLambda.AlgebraicEigenvalue.Qbar@SubNegZeroMonoid.toNegZeroClass
 Ising2DLambda.KacWard.movedOrbitWeight_phase_twist	OfNat.ofNat@Ising2DLambda.AlgebraicEigenvalue.Qbar,1@One.toOfNat1
 <<<<<<< HEAD
-Ising2DLambda.KacWard.movedOrbit_closed_nonbacktracking	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.movedOrbit_closed_nonbacktracking	DecidableEq
-Ising2DLambda.KacWard.movedOrbit_closed_nonbacktracking	Fintype
-Ising2DLambda.KacWard.movedOrbit_closed_nonbacktracking	Nat.iterate
-Ising2DLambda.KacWard.movedOrbit_eq_of_inter_nonempty	DecidableEq
-Ising2DLambda.KacWard.movedOrbit_eq_of_inter_nonempty	Finset
-Ising2DLambda.KacWard.movedOrbit_eq_of_inter_nonempty	Finset.Nonempty
-Ising2DLambda.KacWard.movedOrbit_eq_of_inter_nonempty	Fintype
-Ising2DLambda.KacWard.movedOrbit_eq_of_inter_nonempty	Inter.inter@Finset@Finset.instInter
-Ising2DLambda.KacWard.movedOrbit_eq_of_mem	DecidableEq
-Ising2DLambda.KacWard.movedOrbit_eq_of_mem	Finset
-Ising2DLambda.KacWard.movedOrbit_eq_of_mem	Fintype
-Ising2DLambda.KacWard.movedOrbit_eq_of_mem	Membership.mem@?,Finset@SetLike.instMembership
-Ising2DLambda.KacWard.movedOrbit_mapsTo	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.movedOrbit_mapsTo	Finset
-Ising2DLambda.KacWard.movedOrbit_mapsTo	Fintype
-Ising2DLambda.KacWard.movedOrbit_mapsTo	LinearOrder
-Ising2DLambda.KacWard.movedOrbit_mapsTo	Membership.mem@?,Finset@SetLike.instMembership
-Ising2DLambda.KacWard.movedOrbit_subset_of_mem	DecidableEq
-Ising2DLambda.KacWard.movedOrbit_subset_of_mem	Finset
-Ising2DLambda.KacWard.movedOrbit_subset_of_mem	Fintype
-Ising2DLambda.KacWard.movedOrbit_subset_of_mem	LE.le@Finset@Finset.instPartialOrder
-Ising2DLambda.KacWard.movedOrbit_subset_of_mem	Membership.mem@?,Finset@SetLike.instMembership
 =======
-Ising2DLambda.KacWard.natAbs_pos_of_product_pos	HMul.hMul@Nat,Nat,Nat@instMulNat
 >>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.natAbs_pos_of_product_pos	Int.natAbs
 Ising2DLambda.KacWard.natCast_eq_neg_one_iff_of_lt	Nat.cast@ZMod@Ring.toAddGroupWithOne
@@ -11378,13 +11269,7 @@ Ising2DLambda.KacWard.negatedParallelStaircase_turning_via_projection	Int.natAbs
 Ising2DLambda.KacWard.negatedParallelStaircase_turning_via_projection	NeZero@Nat@Nat.instMulZeroClass
 Ising2DLambda.KacWard.negatedParallelStaircase_turning_zero	Int.natAbs
 <<<<<<< HEAD
-Ising2DLambda.KacWard.nodup_cons_orbitTail	Fintype
-Ising2DLambda.KacWard.nodup_cons_orbitTail	LinearOrder
-Ising2DLambda.KacWard.nodup_cons_orbitTail	List.Nodup
-Ising2DLambda.KacWard.nodup_cons_orbitTail	List.cons
 =======
-Ising2DLambda.KacWard.negatedParallelStaircase_turning_zero	LT.lt@Nat@instLTNat
-Ising2DLambda.KacWard.negatedParallelStaircase_turning_zero	OfNat.ofNat@Int,0@instOfNat
 >>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.nonbacktrackingEdgeSequence	Fin.castSucc
 Ising2DLambda.KacWard.nonbacktrackingEdgeSequence	Fin.succ
@@ -11810,24 +11695,7 @@ Ising2DLambda.KacWard.orbitRepresentative_mem	Finset
 Ising2DLambda.KacWard.orbitRepresentative_mem	Finset.Nonempty
 Ising2DLambda.KacWard.orbitRepresentative_mem	Membership.mem@Prod,Finset@SetLike.instMembership
 <<<<<<< HEAD
-Ising2DLambda.KacWard.orbitTail	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.orbitTail	Fintype
-Ising2DLambda.KacWard.orbitTail	List
-Ising2DLambda.KacWard.orbitTail	List.map
-Ising2DLambda.KacWard.orbitTail	List.range
-Ising2DLambda.KacWard.orbitTail	Nat.iterate
-Ising2DLambda.KacWard.orbitTail_getElem	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.orbitTail_getElem	Fintype
-Ising2DLambda.KacWard.orbitTail_getElem	GetElem.getElem@List,Nat,?,fun@List.instGetElemNatLtLength
-Ising2DLambda.KacWard.orbitTail_getElem	LinearOrder
-Ising2DLambda.KacWard.orbitTail_getElem	List
-Ising2DLambda.KacWard.orbitTail_getElem	List.length
-Ising2DLambda.KacWard.orbitTail_getElem	Nat.iterate
-Ising2DLambda.KacWard.orbitTail_length	Fintype
-Ising2DLambda.KacWard.orbitTail_length	LinearOrder
-Ising2DLambda.KacWard.orbitTail_length	List.length
 =======
-Ising2DLambda.KacWard.orderedIndexPair	HAdd.hAdd@Nat,Nat,Nat@instAddNat
 >>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.orderedIndexPair	LT.lt@Fin@instLTFin
 Ising2DLambda.KacWard.orderedIndexPair	ite@Prod,LT.lt@Fin.decLt
@@ -12172,11 +12040,6 @@ Ising2DLambda.KacWard.perm_eq_iff_four_values	OfNat.ofNat@ZMod,1@One.toOfNat1
 Ising2DLambda.KacWard.perm_eq_iff_four_values	OfNat.ofNat@ZMod,2@instOfNatAtLeastTwo
 Ising2DLambda.KacWard.perm_eq_iff_four_values	OfNat.ofNat@ZMod,3@instOfNatAtLeastTwo
 <<<<<<< HEAD
-Ising2DLambda.KacWard.permutation_moved_iterate	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.permutation_moved_iterate	Nat.iterate
-Ising2DLambda.KacWard.permutation_power_return	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.permutation_power_return	Fintype
-Ising2DLambda.KacWard.permutation_power_return	Nat.iterate
 =======
 >>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.phaseOfTurn	Inv.inv@Ising2DLambda.AlgebraicEigenvalue.Qbar@DivInvOneMonoid.toInvOneClass
@@ -12923,15 +12786,7 @@ Ising2DLambda.KacWard.selected_cell_has_no_missing_shared_edge	Membership.mem@Is
 Ising2DLambda.KacWard.selected_cell_has_no_missing_shared_edge	Membership.mem@Ising2DLambda.KacWard.GridEdge,Finset@SetLike.instMembership
 Ising2DLambda.KacWard.selfDualQuadratic_ne_zero	HPow.hPow@Rat,Nat,Rat@NPow.toPow
 <<<<<<< HEAD
-Ising2DLambda.KacWard.self_mem_movedOrbit	DecidableEq
-Ising2DLambda.KacWard.self_mem_movedOrbit	Finset
-Ising2DLambda.KacWard.self_mem_movedOrbit	Fintype
-Ising2DLambda.KacWard.self_mem_movedOrbit	Membership.mem@?,Finset@SetLike.instMembership
 =======
-Ising2DLambda.KacWard.selfDualQuadratic_ne_zero	HSub.hSub@Rat,Rat,Rat@Rat.instSub
-Ising2DLambda.KacWard.selfDualQuadratic_ne_zero	OfNat.ofNat@Rat,0@Rat.instOfNat
-Ising2DLambda.KacWard.selfDualQuadratic_ne_zero	OfNat.ofNat@Rat,1@Rat.instOfNat
-Ising2DLambda.KacWard.selfDualQuadratic_ne_zero	OfNat.ofNat@Rat,2@Rat.instOfNat
 >>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.shortContribution_nonzero_local	OfNat.ofNat@Polynomial,0@Zero.toOfNat0
 Ising2DLambda.KacWard.shortContribution_nonzero_local	Polynomial@Ising2DLambda.AlgebraicEigenvalue.Qbar@Semifield.toDivisionSemiring
@@ -13108,16 +12963,7 @@ Ising2DLambda.KacWard.sign_identity_eq_one	Fintype
 Ising2DLambda.KacWard.sign_identity_eq_one	LinearOrder
 Ising2DLambda.KacWard.sign_identity_eq_one	OfNat.ofNat@Equiv.Perm,1@One.toOfNat1
 <<<<<<< HEAD
-Ising2DLambda.KacWard.sign_movedEdgeOrbit_product	Finset
-Ising2DLambda.KacWard.sign_movedEdgeOrbit_product	Finset.prod@Finset,Int@Int.instCommMonoid
-Ising2DLambda.KacWard.sign_movedEdgeOrbit_product	Fintype
-Ising2DLambda.KacWard.sign_movedEdgeOrbit_product	HPow.hPow@Int,Nat,Int@NPow.toPow
-Ising2DLambda.KacWard.sign_movedEdgeOrbit_product	LinearOrder
-Ising2DLambda.KacWard.sign_transpositionChain_orbitTail	Fintype
-Ising2DLambda.KacWard.sign_transpositionChain_orbitTail	HPow.hPow@Int,Nat,Int@NPow.toPow
-Ising2DLambda.KacWard.sign_transpositionChain_orbitTail	LinearOrder
 =======
-Ising2DLambda.KacWard.sign_identity_eq_one	OfNat.ofNat@Int,1@instOfNat
 >>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.signedEvenSubgraphAbsMax	Finset.sup'@Rat,Ising2DLambda.KacWard.SpinStructure@Rat.instSemilatticeSup
 Ising2DLambda.KacWard.signedEvenSubgraphAbsMax	Finset.univ@Ising2DLambda.KacWard.SpinStructure@Ising2DLambda.KacWard.instFintypeSpinStructure
@@ -15095,9 +14941,6 @@ Ising2DLambda.KacWard.twoPhaseStaircase_difference_concrete	HSub.hSub@Prod,Prod,
 Ising2DLambda.KacWard.twoPhase_end	HAdd.hAdd@Prod,Prod,Prod@Prod.instAdd
 Ising2DLambda.KacWard.twoPhase_end	HSMul.hSMul@Nat,Prod,Prod@NSMul.toSMul
 <<<<<<< HEAD
-Ising2DLambda.KacWard.two_le_orbitPeriod	DFunLike.coe@Equiv.Perm,?,fun@EquivLike.toFunLike
-Ising2DLambda.KacWard.two_le_orbitPeriod	Fintype
-Ising2DLambda.KacWard.two_le_orbitPeriod	LinearOrder
 =======
 >>>>>>> c7ca2506d (可算二次元イジング（Kac--Ward の繋がり）: 【繋がり】宣言が一つも起点に届かない置換の軌道と符号の 5 モジュール（MovedOrbitClosedWalk・MovedOrbitPartition・TermOrbitWeightFactorization・SignedOrbitTerm・PermutationSignOrbitProduct）の具体版・導出と、それだけが使う必要十分版の計 13 ファイルを lean/archive/kac-ward-permutation-expansion/ へ退避した。どれも参照用ノートの不採用経路へ移した主張の Lean で、本文のどのブロックも欄 lean: に挙げていない。必要十分版の PermutationSignOrbitProduct はほかの章が使うので残した。繋がりの台帳 470→427 行（Kac--Ward 281→238）、未定義の記号の台帳は退避した宣言の 280 行を除き、check-no-sorry の一覧から 18 行を外した。台帳の Kac--Ward の二行の多いファイルの一覧を検査の書き出しで数え直した。lake build・check-no-sorry・分離・一対一・繋がり・npm run check・verify-check-linkage・build:pdf 通過 [skip actions])
 Ising2DLambda.KacWard.two_point_preserved_sum	Finset.sum@Fin,Int@Int.instAddCommMonoid
