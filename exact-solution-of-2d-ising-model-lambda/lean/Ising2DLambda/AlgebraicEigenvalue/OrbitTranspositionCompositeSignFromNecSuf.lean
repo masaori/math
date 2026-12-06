@@ -44,6 +44,13 @@ theorem ambientComposite_sign_from_necSuf {O : Finset (RowConfig L)}
           = orbitTransposition L τ₀ (rowShiftIterate L (k + 1) τ₀) τ' → τ = τ' :=
       injOn_of_leftInverse (g' := orbitTransposition L τ₀ (rowShiftIterate L (k + 1) τ₀))
         (fun τ _ => orbitTransposition_involutive _ _ τ)
+    have hmem₁ : ∀ τ ∈ O,
+        orbitTransposition L τ₀ (rowShiftIterate L (k + 1) τ₀) τ ∈ O :=
+      fun τ hτ => orbitTransposition_mem hτ₀ hmemk hτ
+    have hsurj₁ : ∀ τ ∈ O, ∃ υ ∈ O,
+        orbitTransposition L τ₀ (rowShiftIterate L (k + 1) τ₀) υ = τ := by
+      intro τ hτ
+      exact ⟨_, hmem₁ τ hτ, orbitTransposition_involutive _ _ τ⟩
     show orbitPermSign L O (ambientComposite L τ₀ (k + 1))
       = (-1) * orbitPermSign L O (ambientComposite L τ₀ k)
     calc orbitPermSign L O (ambientComposite L τ₀ (k + 1))
@@ -52,10 +59,10 @@ theorem ambientComposite_sign_from_necSuf {O : Finset (RowConfig L)}
               (ambientComposite L τ₀ k τ)) := rfl
       _ = orbitPermSign L O (orbitTransposition L τ₀ (rowShiftIterate L (k + 1) τ₀))
             * orbitPermSign L O (ambientComposite L τ₀ k) :=
-          orbitPermSign_comp (ambientComposite_mem hO hτ₀ k)
+          (orbitPermSign_comp hmem₁ hsurj₁ (ambientComposite_mem hO hτ₀ k)
             (ambientCompositeInv_mem hO hτ₀ k)
             (ambientCompositeInv_left hO hτ₀ k) (ambientCompositeInv_right hO hτ₀ k)
-            hinj₁
+            hinj₁).2.2.2
       _ = (-1) * orbitPermSign L O (ambientComposite L τ₀ k) := by
           rw [orbitTransposition_sign_of_ne hτ₀ hmemk hne]
 

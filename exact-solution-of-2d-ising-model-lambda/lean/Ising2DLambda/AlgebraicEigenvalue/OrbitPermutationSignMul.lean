@@ -181,12 +181,23 @@ theorem orbit_parity_at_pair {O : Finset (RowConfig L)} {g₁ g₂ : RowConfig L
 つぎに符号の 2 乗が `1` であること（`orbitPermSign_mul_self`）を使って結論を得る。 -/
 theorem orbitPermSign_comp {O : Finset (RowConfig L)}
     {g₁ g₂ g₂' : RowConfig L → RowConfig L}
+    (hmem₁ : ∀ τ ∈ O, g₁ τ ∈ O)
+    (hsurj₁ : ∀ τ ∈ O, ∃ υ ∈ O, g₁ υ = τ)
     (hmem₂ : ∀ τ ∈ O, g₂ τ ∈ O) (hmem₂' : ∀ τ ∈ O, g₂' τ ∈ O)
     (hleft : ∀ τ ∈ O, g₂' (g₂ τ) = τ) (hright : ∀ τ ∈ O, g₂ (g₂' τ) = τ)
     (hinj₁ : ∀ τ ∈ O, ∀ τ' ∈ O, g₁ τ = g₁ τ' → τ = τ') :
+    (∀ τ ∈ O, g₁ (g₂ τ) ∈ O) ∧
+    (∀ τ ∈ O, ∀ τ' ∈ O, g₁ (g₂ τ) = g₁ (g₂ τ') → τ = τ') ∧
+    (∀ τ'' ∈ O, ∃ τ ∈ O, g₁ (g₂ τ) = τ'') ∧
     orbitPermSign L O (fun τ => g₁ (g₂ τ))
       = orbitPermSign L O g₁ * orbitPermSign L O g₂ := by
   have hinj₂ : ∀ τ ∈ O, ∀ τ' ∈ O, g₂ τ = g₂ τ' → τ = τ' := injOn_of_leftInverse hleft
+  have hsurj₂ : ∀ τ ∈ O, ∃ υ ∈ O, g₂ υ = τ := by
+    intro τ hτ
+    exact ⟨g₂' τ, hmem₂' τ hτ, hright τ hτ⟩
+  refine ⟨orbitComp_mem hmem₁ hmem₂,
+    orbitComp_injOn hmem₂ hinj₁ hinj₂,
+    orbitComp_surjOn hsurj₁ hsurj₂, ?_⟩
   -- 3 つの符号の積が 1 であること（人手証明の 1 つめの式変形）。
   have hprod : orbitPermSign L O (fun τ => g₁ (g₂ τ)) * orbitPermSign L O g₁
       * orbitPermSign L O g₂ = 1 := by
