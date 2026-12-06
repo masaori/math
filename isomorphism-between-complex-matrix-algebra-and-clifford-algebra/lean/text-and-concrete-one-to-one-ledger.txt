@@ -1,5 +1,0 @@
-# 本文のブロックと具体版の宣言の既知の食い違いの一覧。scripts/text-and-concrete-one-to-one/check.sh が読む。
-# NO_CONCRETE_DECLARATION <ブロック>: docstring がこのブロックを最初に名指す具体版の宣言が無い。
-# CITED_ONLY_IN_TEXT <ブロック> <主張>: 本文の証明か主張が引くのに具体版の証明が使わない。
-# USED_ONLY_IN_LEAN <ブロック> <主張>: 具体版の証明が使うのに本文の証明も主張も引かない。
-# 行は減らすだけにする。直した行は同じ回に消す。

@@ -104,7 +104,7 @@
 - `finite-graph-ising-partition-polynomial-and-fisher-zeros/` — 任意の有限グラフ上で、破れ辺数から
   Ising 分配多項式を構成し、係数・有理評価・整除性・代数的 Fisher 零点を研究する
 - `isomorphism-between-complex-matrix-algebra-and-clifford-algebra/` — ℂ 上のクリフォード代数と複素行列環の同型を、
-  暗黙の同一視を置かず、逆写像を明示した全単射として証明する
+  暗黙の同一視を置かず、逆写像を明示した全単射として証明する（`masaori/isomorphism-between-complex-matrix-algebra-and-clifford-algebra` の submodule。中身はそのリポジトリが正本で、そのプロジェクトの作業と定期実行もそのリポジトリで行う。読むには `git submodule update --init isomorphism-between-complex-matrix-algebra-and-clifford-algebra` を打つ）
 
 ### 共通ツール
 

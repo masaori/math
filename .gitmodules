@@ -4,3 +4,6 @@
 [submodule "structured-latex"]
 	path = structured-latex
 	url = ../structured-latex.git
+[submodule "isomorphism-between-complex-matrix-algebra-and-clifford-algebra"]
+	path = isomorphism-between-complex-matrix-algebra-and-clifford-algebra
+	url = ../isomorphism-between-complex-matrix-algebra-and-clifford-algebra.git
