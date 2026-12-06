@@ -81,12 +81,12 @@ export default defineNotes([
   },
   {
     id: "note_kac_ward_tagged_matching_term_degree_archived",
-    targets: ["claim_tagged_matching_short_pair_count"],
+    targets: ["claim_tagged_matching_even_complement"],
     title: { text: "参照用: 標識付き完全マッチング項の次数" },
     body: [
       paragraph(["旧主張。非零の標識付き完全マッチング項 ", math(String.raw`M_{D,T}(x)`), " は、非零の ", math(String.raw`c_{D,T}\in\overline{\mathbb Q}`), " を用いて次の単項式で書ける。"]),
       displayMath(String.raw`M_{D,T}(x)=c_{D,T}x^{|P(D,T)|},\qquad\deg M_{D,T}=|P(D,T)|.`),
-      paragraph(["旧証明では、短い標識の対ごとの寄与 ", math(String.raw`xC(q_p)`), " から ", math(String.raw`x^{|T|}`), " を取り出し、長い対の定数寄与とともに係数へまとめる。短い対と補辺の個数の等号（", ref("claim_tagged_matching_short_pair_count"), "）により指数を ", math(String.raw`|P(D,T)|`), " に替える。項の非零性から係数は非零なので次数も一致する。"]),
+      paragraph(["旧証明では、短い標識の対ごとの寄与 ", math(String.raw`xC(q_p)`), " から ", math(String.raw`x^{|T|}`), " を取り出し、長い対の定数寄与とともに係数へまとめる。短い対と補辺の個数の等号（参照用ノート「短い標識の対の個数」）により指数を ", math(String.raw`|P(D,T)|`), " に替える。項の非零性から係数は非零なので次数も一致する。"]),
       paragraph(["後続の本文はこの次数を引用しない。閉路ごとの項の重みは短い対の個数と補辺の対応を直接使うため、この主張を参照用へ退避した。有限検算と Lean 二版は保管した。"]),
     ],
   },
@@ -9322,6 +9322,95 @@ Q_L^{0,0}(1)
 &&\bigl(\because\ Q_L^{0,0}(1)=\epsilon_L^{0,0}2^N,\ 2^N\ne0,\ \blkref{claim_signed_even_subgraph_duality_up_to_sign}\bigr)\\
 &=-1
 &&\bigl(\because\ Q_L^{0,0}(1)=-2^N,\ 2^N\ne0,\ \blkref{claim_finite_torus_polynomial},\ \blkref{claim_coefficient_representation},\ \blkref{claim_coefficient_sum}\bigr)
+\end{aligned}`),
+    ],
+  },
+  {
+    id: "note_kac_ward_claim_tagged_difference_orbit_separation_archived",
+    targets: ["claim_tagged_difference_active_mate_restrictions"],
+    title: { text: "不採用経路: 交互二歩の二つの軌道の分離" },
+    body: [
+      paragraph(["どの証明も交互二歩の軌道の分離を引かないので本文に置かない。元の主張と証明を保存する。"]),
+      paragraph(["元の主張:"]),
+
+                      paragraph([ref("claim_tagged_difference_active_mate_restrictions"), " の活動点 ", math(String.raw`\vec e\in V_{\mathcal A}`), " と二歩置換 ", math(String.raw`F_{\mathcal A}`), " について、"]),
+                      displayMath(String.raw`\operatorname{Orb}_{F_{\mathcal A}}(\vec e)\cap\operatorname{Orb}_{F_{\mathcal A}}(m_D(\vec e))=\varnothing.`),
+                      paragraph(["軌道は ", ref("def_finite_permutation_orbit"), " の意味である。辺長一で長短の対の端点が一致しても、標識と二歩の順序は保持する。"]),
+      paragraph(["元の証明:"]),
+
+                      paragraph([ref("claim_tagged_difference_active_mate_restrictions"), " の制限 ", math(String.raw`m_D^{\mathcal A},m_{\mathcal D_0}^{\mathcal A}`), " は、", math(String.raw`D`), " と基準完全マッチング ", math(String.raw`\mathcal D_0`), "（", ref("claim_reference_long_matching"), "）の相手写像を有限集合 ", math(String.raw`V_{\mathcal A}`), " へ制限したものである。", ref("claim_perfect_matching_involution"), " により各制限は不動点のない対合である。"]),
+                      paragraph([ref("claim_tagged_difference_active_mate_restrictions"), " の定義から、その二対合の合成は ", math(String.raw`F_{\mathcal A}`), " である。よって ", ref("claim_matching_pair_orbit_separation"), " を第一の相手 ", math(String.raw`m_D^{\mathcal A}`), "、第二の相手 ", math(String.raw`m_{\mathcal D_0}^{\mathcal A}`), " に適用すると、", math(String.raw`m_D^{\mathcal A}(\vec e)=m_D(\vec e)`), " だから表示した空共通部分を得る。使った集合は有限であり、実数体と複素数体は現れない。"]),
+    ],
+  },
+  {
+    id: "note_kac_ward_claim_tagged_matching_short_pair_count_archived",
+    targets: ["claim_tagged_matching_even_complement"],
+    title: { text: "不採用経路: 短い標識の対の個数" },
+    body: [
+      paragraph(["どの証明も短い標識の対の個数を引かないので本文に置かない。元の主張と証明を保存する。"]),
+      paragraph(["元の主張:"]),
+
+                      paragraph([ref("claim_tagged_matching_expansion"), " の標識付き完全マッチング ", math(String.raw`(D,T)`), " を取り、その項が零でないとする。", math(String.raw`T`), " は短い標識の対の集合であり、", ref("def_tagged_matching_complement_edges"), " の補辺は ", math(String.raw`P(D,T)\subseteq E_L`), " である。このとき自然数として"]),
+                      displayMath(String.raw`|T|=|P(D,T)|`),
+                      paragraph(["が成り立つ。"]),
+      paragraph(["元の証明:"]),
+
+                      paragraph(["補辺の各辺には端点番号 ", math(String.raw`0,1`), " による二つの向きがある。", ref("claim_perfect_matching_enumeration_complete"), " の完全列挙により、各向き付き辺は ", math(String.raw`D`), " のただ一つの昇順対 ", math(String.raw`r=(\vec e,\vec f)\in E_D`), " に現れる。この対の寄与を ", math(String.raw`c(r):=[p(\vec e)\in P(D,T)]+[p(\vec f)\in P(D,T)]\in\mathbb N`), " と置く（", math(String.raw`p`), " は ", ref("def_oriented_edges"), " の台への射影、", math(String.raw`[\,\cdot\,]`), " は真なら一、偽なら零）。"]),
+                      paragraph([math(String.raw`r\in E_D\setminus T`), " なら、", ref("claim_tagged_matching_nonzero_support"), " より ", math(String.raw`\vec f=\iota(\vec e)`), " であり、二つの向きの台は同じ辺で、そこに長い標識の対があるので ", ref("def_tagged_matching_complement_edges"), " より補辺に入らず、", math(String.raw`c(r)=0`), " である。", math(String.raw`r\in T`), " なら、", math(String.raw`\vec e`), " の台が補辺に入らないとすると、その台の長い標識の対が ", ref("claim_tagged_matching_nonzero_support"), " より ", math(String.raw`\vec e`), " を含み、", math(String.raw`\vec e`), " がただ一つの対に現れることに反する。", math(String.raw`\vec f`), " も同じなので ", math(String.raw`c(r)=2`), " である。したがって"]),
+                      displayMath(String.raw`\begin{aligned}
+2|P(D,T)|
+&=\#\{(e,a)\in\vec E_L\mid e\in P(D,T)\}&&\bigl(\because\ \blkref{def_tagged_matching_complement_edges}\text{ と二つの端点番号}\bigr)\\
+&=\sum_{r\in E_D}c(r)&&\bigl(\because\ \blkref{claim_perfect_matching_enumeration_complete}\text{ の完全列挙}\bigr)\\
+&=\sum_{r\in T}2&&\bigl(\because\ \blkref{claim_tagged_matching_nonzero_support}\text{ と上の }c(r)\text{ の値}\bigr)\\
+&=2|T|&&\bigl(\because\ \text{定数の有限和}\bigr).
+\end{aligned}`),
+                      displayMath(String.raw`|P(D,T)|=|T|\qquad\bigl(\because\ 2|P(D,T)|=2|T|\text{ と自然数の二倍の消去}\bigr)`),
+                      paragraph(["辺長一でも同一の二元集合に長短の別の標識を付けて数え、二つの向きを区別するため、同じ計数が成り立つ。"]),
+    ],
+  },
+  {
+    id: "note_kac_ward_claim_tagged_difference_two_step_orbit_archived",
+    targets: ["claim_tagged_difference_active_mate_restrictions"],
+    title: { text: "不採用経路: 活動点上の交互二歩の周期軌道" },
+    body: [
+      paragraph(["どの証明も交互二歩の写像とその正の帰還を引かないので本文に置かない。元の主張の該当部分と証明を保存する。"]),
+      paragraph(["写像 "]),
+                      displayMath(String.raw`F_{\mathcal A}(\vec e):=m_{\mathcal D_0}^{\mathcal A}(m_D^{\mathcal A}(\vec e))\qquad(\vec e\in V_{\mathcal A})`),
+                      paragraph(["を定める。", math(String.raw`F_{\mathcal A}:V_{\mathcal A}\to V_{\mathcal A}`), " は置換であり、各 ", math(String.raw`\vec e\in V_{\mathcal A}`), " について、ある ", math(String.raw`n\in\mathbb N_{\ge1}`), " が存在して ", math(String.raw`F_{\mathcal A}^{[n]}(\vec e)=\vec e`), " となる。反復は ", ref("def_finite_map_iteration"), " による。長短の対が同じ二元集合を持つ辺長一でも、二つの相手写像を順に適用する。実数体と複素数体は現れない。"]),
+      paragraph(["二写像の合成 ", math(String.raw`F_{\mathcal A}`), " の逆写像は ", math(String.raw`m_D^{\mathcal A}\circ m_{\mathcal D_0}^{\mathcal A}`), " であり、", math(String.raw`F_{\mathcal A}`), " は置換である。"]),
+                      paragraph(["活動点集合は ", ref("def_tagged_difference_active_vertices"), " により有限集合 ", math(String.raw`\vec E_L`), " の部分集合である。", ref("claim_finite_permutation_positive_return"), " を置換 ", math(String.raw`F_{\mathcal A}`), " と始点 ", math(String.raw`\vec e`), " に適用し、正の帰還時刻 ", math(String.raw`n`), " を得る。長短の標識は二つの相手写像の適用順を定めるので、二元集合の一致によって二歩を消していない。"]),
+    ],
+  },
+  {
+    id: "note_kac_ward_claim_reference_matching_constant_term_archived",
+    targets: ["claim_reference_matching_sign_and_long_contribution"],
+    title: { text: "不採用経路: 基準マッチングの長い標識の項は一" },
+    body: [
+      paragraph(["どの証明も基準マッチングに長い標識を付けた項そのものの値を引かないので本文に置かない。元の主張の該当部分と証明を保存する。"]),
+      paragraph([ref("claim_tagged_matching_expansion"), " のこの項を、昇順対集合 ", math(String.raw`E_{\mathcal D_0}`), " と符号因子 ", math(String.raw`c_{\mathcal D_0}`), " で"]),
+                      displayMath(String.raw`M_{\mathcal D_0,\varnothing}(x):=c_{\mathcal D_0}(-1)^{|\varnothing|}
+\left(\prod_{(\vec e,\vec f)\in E_{\mathcal D_0}\setminus\varnothing}\mathsf L_{\vec e,\vec f}\right)
+\left(\prod_{(\vec e,\vec f)\in\varnothing}\mathsf S_{\vec e,\vec f}\right)\in\overline{\mathbb Q}[x]`),
+      paragraph(["と置くと、", math(String.raw`M_{\mathcal D_0,\varnothing}(x)=1`), " である。"]),
+                      paragraph([
+                        "この項は短い標識を持たない。",
+                        ref("def_qbar_polynomial_pfaffian"), " の符号因子は整数の符号を定数多項式へ送ったものである。有限積と符号の等号から",
+                      ]),
+                      displayMath(String.raw`\begin{aligned}
+M_{\mathcal D_0,\varnothing}(x)
+&=c_{\mathcal D_0}(-1)^{|\varnothing|}
+\left(\prod_{(\vec e,\vec f)\in E_{\mathcal D_0}\setminus\varnothing}\mathsf L_{\vec e,\vec f}\right)
+\left(\prod_{(\vec e,\vec f)\in\varnothing}\mathsf S_{\vec e,\vec f}\right)
+&&\bigl(\because\ M_{\mathcal D_0,\varnothing}\text{ の定義}\bigr)\\
+&=c_{\mathcal D_0}\prod_{e\in E_L}\mathsf L_{(e,0),(e,1)}
+&&\bigl(\because\ \text{零乗と空積、上で求めた }E_{\mathcal D_0}\bigr)\\
+&=C(\operatorname{sgn}(\mathcal D_0))
+\prod_{e\in E_L}\mathsf L_{(e,0),(e,1)}
+&&\bigl(\because\ \blkref{def_qbar_polynomial_pfaffian}\text{ の符号因子}\bigr)\\
+&=1\cdot\prod_{e\in E_L}1
+&&\bigl(\because\ \text{上の符号と長い寄与}\bigr)\\
+&=1
+&&\bigl(\because\ \text{有限積の単位元}\bigr)
 \end{aligned}`),
     ],
   },

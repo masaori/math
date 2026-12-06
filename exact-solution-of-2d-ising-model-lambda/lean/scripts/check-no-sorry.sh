@@ -149,8 +149,6 @@ targets=(
   Ising2DLambda.KacWard.twistedMode_ratio_root_from_necSuf
   Ising2DLambda.KacWard.verticalTwistedModes_eq_coset
   Ising2DLambda.KacWard.verticalTwistedModes_eq_coset_from_necSuf
-  Ising2DLambda.KacWard.taggedConcreteTwoStep_apply
-  Ising2DLambda.KacWard.taggedConcreteTwoStep_periodic
   Ising2DLambda.NecSuf.KacWard.activeTwoStep_apply
   Ising2DLambda.NecSuf.KacWard.activeTwoStep_periodic
   Ising2DLambda.KacWard.taggedMatching_recovers_labels
@@ -689,9 +687,6 @@ targets=(
   Ising2DLambda.KacWard.threeTermPmFour_difference_zero
   Ising2DLambda.NecSuf.KacWard.threeTermTwoValue_difference_zero_necSuf
   Ising2DLambda.KacWard.threeTermPmFour_difference_zero_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.orbitEntryProduct_phase_twist_necSuf
-  Ising2DLambda.KacWard.movedOrbitWeight_phase_twist
-  Ising2DLambda.KacWard.movedOrbitWeight_phase_twist_from_necSuf
   Ising2DLambda.NecSuf.KacWard.arfFourierSignProjection_necSuf
   Ising2DLambda.NecSuf.KacWard.reverseBool_involutive
   Ising2DLambda.NecSuf.KacWard.reverseBool_ne
@@ -704,8 +699,6 @@ targets=(
   Ising2DLambda.KacWard.spinStructures_card_from_necSuf
   Ising2DLambda.NecSuf.KacWard.pow_eight_of_pow_four_neg_one
   Ising2DLambda.NecSuf.KacWard.signed_phase_pow_eight
-  Ising2DLambda.KacWard.transitionEntry_mem_mu8
-  Ising2DLambda.KacWard.transitionEntry_mem_mu8_from_necSuf
   Ising2DLambda.PartitionPolynomial.multiplicity_sum_eq_two_pow
   Ising2DLambda.PartitionPolynomial.multiplicity_sum_eq_two_pow_from_necSuf
   Ising2DLambda.NecSuf.PartitionPolynomial.sum_card_fiber_eq_card

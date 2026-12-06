@@ -1,7 +1,6 @@
 import Ising2DLambda.KacWard.LocalPairingMatching
 import Ising2DLambda.KacWard.GaugePairWeightNonzero
 import Ising2DLambda.KacWard.ShortPairCoefficientNonzero
-import Ising2DLambda.KacWard.TaggedMatchingTermDegree
 
 namespace Ising2DLambda.KacWard
 

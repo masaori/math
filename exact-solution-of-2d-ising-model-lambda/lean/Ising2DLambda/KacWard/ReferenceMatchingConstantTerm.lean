@@ -1,7 +1,7 @@
 /-
-「基準マッチングの長い標識の項は一である」（claim_reference_matching_constant_term）の具体版。
+「基準マッチングの符号と長い寄与は一である」（claim_reference_matching_sign_and_long_contribution）の具体版。
 実際の基準完全マッチング（referenceLongPairs）、辞書式順序 orientedEdgeLinearOrder、
-重み gaugePairWeight と長い寄与 gaugedLongContribution について、本文の三つの式鎖を順に示す。
+重み gaugePairWeight と長い寄与 gaugedLongContribution について、本文の二つの式鎖を順に示す。
 
   人手証明                                        このファイル
   各辺の二向きの隣接対を辺番号順に並べた列挙        `referenceLongEnumeration_spec`
@@ -9,7 +9,6 @@
   sgn(D₀) = sgn(id) = 1                            `referenceLongMatching_sign`
   w_{(e,0),(e,1)} の四等号                          `referenceLong_gaugePairWeight`
   長い寄与の三等号                                  `referenceLong_longContribution`
-  M_{D₀,∅}(x) の三等号                              `referenceMatching_constantTerm`
 
 必要十分版は呼ばない。住処は有限集合・ℤ・Qbar・Qbar[x] で、ℝ / ℂ は現れない。
 -/
@@ -180,33 +179,5 @@ theorem referenceLong_longContribution {L : ℕ} (z : Qbar) (hz : z ^ (4 : ℕ) 
         (if_pos (rfl : (referenceLongPair e).2 = reversal (referenceLongPair e).1))
     _ = qbarConst 1 := by rw [referenceLong_gaugePairWeight z hz s e]
     _ = 1 := Polynomial.C_1
-
-/-- 本文の主張。`gaugedPfaffian_taggedMatchingExpansion` の (𝒟₀, ∅) の項は一である。 -/
-theorem referenceMatching_constantTerm {L : ℕ} (z : Qbar) (hz : z ^ (4 : ℕ) = -1)
-    (s : SpinStructure) :
-    matchingSignPolynomial (referenceLongMatching L) *
-        ((-1 : Polynomial Qbar) ^ (∅ : Finset (OrientedEdge L × OrientedEdge L)).card *
-          (∏ p ∈ matchingOrientedPairs (referenceLongMatching L) \ ∅,
-            gaugedLongContribution z s p) *
-          (∏ p ∈ (∅ : Finset (OrientedEdge L × OrientedEdge L)),
-            gaugedShortContribution z s p)) = 1 := by
-  calc
-    matchingSignPolynomial (referenceLongMatching L) *
-        ((-1 : Polynomial Qbar) ^ (∅ : Finset (OrientedEdge L × OrientedEdge L)).card *
-          (∏ p ∈ matchingOrientedPairs (referenceLongMatching L) \ ∅,
-            gaugedLongContribution z s p) *
-          (∏ p ∈ (∅ : Finset (OrientedEdge L × OrientedEdge L)),
-            gaugedShortContribution z s p)) =
-        Polynomial.C ((perfectMatchingSign (referenceLongMatching L) : ℤ) : Qbar) *
-          ∏ e : Edge L, gaugedLongContribution z s (referenceLongPair e) := by
-      rw [card_empty, pow_zero, sdiff_empty, prod_empty, one_mul, mul_one,
-        referenceLongMatching_orientedPairs,
-        prod_image (fun a _ b _ h => referenceLongPair_injective L h)]
-      rfl
-    _ = Polynomial.C (((1 : ℤ) : Qbar)) * ∏ _e : Edge L, (1 : Polynomial Qbar) := by
-      rw [referenceLongMatching_sign]
-      congr 1
-      exact Finset.prod_congr rfl fun e _ => referenceLong_longContribution z hz s e
-    _ = 1 := by simp
 
 end Ising2DLambda.KacWard

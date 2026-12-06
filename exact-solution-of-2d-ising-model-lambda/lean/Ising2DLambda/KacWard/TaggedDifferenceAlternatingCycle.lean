@@ -26,7 +26,7 @@ theorem taggedActive_alternatingCycle {L : ℕ}
   dsimp
   -- 本文の第一段: 基準マッチング `𝒟₀`（`claim_reference_long_matching`）と `D` の相手写像は
   -- `claim_perfect_matching_involution` により不動点のない対合で、
-  -- `claim_tagged_difference_two_step_orbit` の活動点への制限も同じ値を取るので不動点のない対合である。
+  -- `claim_tagged_difference_active_mate_restrictions` の活動点への制限も同じ値を取るので不動点のない対合である。
   let D₀ : PerfectMatching (OrientedEdge L) :=
     ⟨referenceLongPairs L, referenceLongMatching_isPerfectMatching L⟩
   let τ : FixedPointFreeInvolution {i : OrientedEdge L // i ∈ concreteTaggedActiveVertices D t} :=

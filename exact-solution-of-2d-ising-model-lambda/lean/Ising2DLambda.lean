@@ -1181,7 +1181,6 @@ import Ising2DLambda.NecSuf.KacWard.ArfFourierSignProjection
 import Ising2DLambda.KacWard.TorusQuadraticSign
 import Ising2DLambda.KacWard.TorusQuadraticSignFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.TransitionEntries
-import Ising2DLambda.KacWard.TransitionEntries
 import Ising2DLambda.KacWard.DeterminantConstantTerm
 import Ising2DLambda.NecSuf.KacWard.FormalSquareRootUniqueness
 import Ising2DLambda.KacWard.FormalSquareRootUniqueness
@@ -1280,9 +1279,6 @@ import Ising2DLambda.NecSuf.KacWard.ContactSplitPairDescent
 import Ising2DLambda.NecSuf.KacWard.PermutationSignOrbitProduct
 import Ising2DLambda.KacWard.TranspositionSignFiniteOrderedSet
 import Ising2DLambda.KacWard.TranspositionSignFiniteOrderedSetFromNecSuf
-import Ising2DLambda.NecSuf.KacWard.MovedOrbitWeightPhaseTwist
-import Ising2DLambda.KacWard.MovedOrbitWeightPhaseTwist
-import Ising2DLambda.KacWard.MovedOrbitWeightPhaseTwistFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.SignedEvenSubgraphSectorSum
 import Ising2DLambda.KacWard.SignedEvenSubgraphSectorSum
 import Ising2DLambda.KacWard.ReversalFreeMovedSupportEven
@@ -1664,8 +1660,6 @@ import Ising2DLambda.KacWard.TwistSignNonzeroFromNecSuf
 import Ising2DLambda.KacWard.ShortPairRotationPhaseNonzero
 import Ising2DLambda.NecSuf.KacWard.TwistSignNonzero
 import Ising2DLambda.NecSuf.KacWard.ShortPairRotationPhaseNonzero
-import Ising2DLambda.NecSuf.KacWard.TaggedMatchingTermDegree
-import Ising2DLambda.KacWard.TaggedMatchingTermDegree
 import Ising2DLambda.NecSuf.KacWard.GaugedTerminalSkew
 import Ising2DLambda.KacWard.GaugedTerminalSkewFromNecSuf
 import Ising2DLambda.AlgebraicEigenvalue.QbarPolynomialNoninjectiveCancellation
@@ -1868,7 +1862,6 @@ import Ising2DLambda.KacWard.TaggedSymmetricDifferenceActiveVertices
 import Ising2DLambda.NecSuf.KacWard.TaggedDifferenceTwoStepOrbit
 import Ising2DLambda.KacWard.TaggedDifferenceTwoStepOrbit
 import Ising2DLambda.KacWard.TaggedDifferenceTwoStepOrbitFromNecSuf
-import Ising2DLambda.NecSuf.KacWard.TaggedDifferenceOrbitSeparation
 import Ising2DLambda.KacWard.TaggedDifferenceOrbitSeparation
 import Ising2DLambda.KacWard.TaggedDifferenceOrbitSeparationFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.AlternatingCycleEnumeration
@@ -2390,6 +2383,5 @@ import Ising2DLambda.KacWard.SmoothingSplitWalkTurningSumFromNecSuf
 import Ising2DLambda.KacWard.TaggedMatchingEvenComplementFromNecSuf
 import Ising2DLambda.KacWard.TaggedMatchingNonzeroSupportFromNecSuf
 import Ising2DLambda.KacWard.TaggedShortPairSuccessorFromNecSuf
-import Ising2DLambda.KacWard.TransitionEntriesFromNecSuf
 import Ising2DLambda.KacWard.TransverseCrossingFromNecSuf
 import Ising2DLambda.KacWard.VertexCrossingFactorizationFromNecSuf

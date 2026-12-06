@@ -103,14 +103,22 @@ theorem taggedCommonPairs_longContribution (z : Qbar) (hz : z ^ (4 : ℕ) = -1)
   obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hx
   have hrev := (taggedCommonPairs_long D t z s ht hterm p hp).2
   have hlt := (taggedCommonPairs_spec D t p hp).1
-  have hp' : p = (p.1, reversal p.1) := Prod.ext rfl hrev
+  -- 本文: 共通対は昇順なので辺 e の二向きの対 ((e,0),(e,1)) である。
+  have hb : p.1.2 = false := by
+    have h := (orientedEdge_lt_iff L p.1 p.2).mp hlt
+    rw [hrev] at h
+    simp only [reversal, lt_self_iff_false, true_and, false_or] at h
+    by_contra hc
+    have htrue : p.1.2 = true := by simpa using hc
+    rw [htrue] at h
+    exact absurd h (by decide)
+  have hpref : p = referenceLongPair p.1.1 :=
+    Prod.ext (Prod.ext rfl hb) (by rw [hrev]; simp [reversal, referenceLongPair, hb])
+  -- `claim_reference_matching_sign_and_long_contribution` によりその長い寄与は一である。
   calc
-    gaugedLongContribution z s p = qbarConst (gaugePairWeight z s p.1 (reversal p.1)) := by
-      rw [gaugedLongContribution, if_pos hrev, hrev]
-    _ = qbarConst ((pairOrientation (p.1, reversal p.1) : ℤ) : Qbar) := by
-      rw [gaugePairWeight_reversal_orientation z hz s p.1]
-    _ = 1 := by
-      rw [← hp', pairOrientation, if_pos hlt, Int.cast_one, qbarConst, Polynomial.C_1]
+    gaugedLongContribution z s p = gaugedLongContribution z s (referenceLongPair p.1.1) :=
+      congrArg _ hpref
+    _ = 1 := referenceLong_longContribution z hz s p.1.1
 
 end ActualCycles
 

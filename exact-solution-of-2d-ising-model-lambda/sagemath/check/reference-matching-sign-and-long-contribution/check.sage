@@ -1,4 +1,4 @@
-# 対象ラベル: claim_reference_matching_constant_term
+# 対象ラベル: claim_reference_matching_sign_and_long_contribution
 from itertools import product
 
 K = CyclotomicField(8)
@@ -18,7 +18,6 @@ for length in (1, 2, 3):
     assert reference_sign == 1
 
     for a, b in product((0, 1), repeat=2):
-        term = K(reference_sign)
         for edge in edges:
             axis, row, column = edge
             seam = (column == length-1) if axis == 0 else (row == length-1)
@@ -29,7 +28,5 @@ for length in (1, 2, 3):
             u1 = z**(-r1-2*twist)
             long_weight = z**2 * v0 * u1
             assert long_weight == 1
-            term *= long_weight
-        assert term == 1
 
-print("RESULT: PASS; reference matching term at L=1,2,3 and four twists")
+print("RESULT: PASS; reference matching sign and long weights at L=1,2,3 and four twists")

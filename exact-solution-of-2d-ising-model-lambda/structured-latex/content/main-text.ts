@@ -93366,52 +93366,6 @@ d_{P(D,T)}(v)
             role: "subsection",
             element: {
               kind: "section",
-              id: "kac_ward_heading_tagged_matching_short_pair_count",
-              labels: [],
-              title: { text: "短い標識の対と補辺の個数" },
-              children: [{
-                role: "primary",
-                element: {
-                  kind: "elementGroup",
-                  id: "group_of_kac_ward_claim_tagged_matching_short_pair_count",
-                  focus: {
-                    id: "kac_ward_claim_tagged_matching_short_pair_count",
-                    kind: "claim",
-                    title: { text: "短い標識の対の個数は補辺の個数に等しい" },
-                    labels: ["claim_tagged_matching_short_pair_count"],
-                    habitat: "N",
-                    verification: ["sagemath/check/tagged-matching-short-pair-count"],
-                    lean: [
-                      "Ising2DLambda.KacWard.taggedMatching_short_pairs_card",
-                      "Ising2DLambda.NecSuf.KacWard.short_pair_count_of_double_count",
-                    ],
-                    statement: [
-                      paragraph([ref("claim_tagged_matching_expansion"), " の標識付き完全マッチング ", math(String.raw`(D,T)`), " を取り、その項が零でないとする。", math(String.raw`T`), " は短い標識の対の集合であり、", ref("def_tagged_matching_complement_edges"), " の補辺は ", math(String.raw`P(D,T)\subseteq E_L`), " である。このとき自然数として"]),
-                      displayMath(String.raw`|T|=|P(D,T)|`),
-                      paragraph(["が成り立つ。"]),
-                    ],
-                    proof: [
-                      paragraph(["補辺の各辺には端点番号 ", math(String.raw`0,1`), " による二つの向きがある。", ref("claim_perfect_matching_enumeration_complete"), " の完全列挙により、各向き付き辺は ", math(String.raw`D`), " のただ一つの昇順対 ", math(String.raw`r=(\vec e,\vec f)\in E_D`), " に現れる。この対の寄与を ", math(String.raw`c(r):=[p(\vec e)\in P(D,T)]+[p(\vec f)\in P(D,T)]\in\mathbb N`), " と置く（", math(String.raw`p`), " は ", ref("def_oriented_edges"), " の台への射影、", math(String.raw`[\,\cdot\,]`), " は真なら一、偽なら零）。"]),
-                      paragraph([math(String.raw`r\in E_D\setminus T`), " なら、", ref("claim_tagged_matching_nonzero_support"), " より ", math(String.raw`\vec f=\iota(\vec e)`), " であり、二つの向きの台は同じ辺で、そこに長い標識の対があるので ", ref("def_tagged_matching_complement_edges"), " より補辺に入らず、", math(String.raw`c(r)=0`), " である。", math(String.raw`r\in T`), " なら、", math(String.raw`\vec e`), " の台が補辺に入らないとすると、その台の長い標識の対が ", ref("claim_tagged_matching_nonzero_support"), " より ", math(String.raw`\vec e`), " を含み、", math(String.raw`\vec e`), " がただ一つの対に現れることに反する。", math(String.raw`\vec f`), " も同じなので ", math(String.raw`c(r)=2`), " である。したがって"]),
-                      displayMath(String.raw`\begin{aligned}
-2|P(D,T)|
-&=\#\{(e,a)\in\vec E_L\mid e\in P(D,T)\}&&\bigl(\because\ \blkref{def_tagged_matching_complement_edges}\text{ と二つの端点番号}\bigr)\\
-&=\sum_{r\in E_D}c(r)&&\bigl(\because\ \blkref{claim_perfect_matching_enumeration_complete}\text{ の完全列挙}\bigr)\\
-&=\sum_{r\in T}2&&\bigl(\because\ \blkref{claim_tagged_matching_nonzero_support}\text{ と上の }c(r)\text{ の値}\bigr)\\
-&=2|T|&&\bigl(\because\ \text{定数の有限和}\bigr).
-\end{aligned}`),
-                      displayMath(String.raw`|P(D,T)|=|T|\qquad\bigl(\because\ 2|P(D,T)|=2|T|\text{ と自然数の二倍の消去}\bigr)`),
-                      paragraph(["辺長一でも同一の二元集合に長短の別の標識を付けて数え、二つの向きを区別するため、同じ計数が成り立つ。"]),
-                    ],
-                  },
-                },
-              }],
-            },
-          },
-          {
-            role: "subsection",
-            element: {
-              kind: "section",
               id: "kac_ward_heading_tagged_matching_local_pairs",
               labels: [],
               title: { text: "標識付きマッチングから頂点ごとの局所対合を取り出す" },
@@ -94473,77 +94427,32 @@ d_{\vec e}&=r_{\vec e}&&(\because\ \blkref{claim_reference_long_matching}\text{ 
             role: "subsection",
             element: {
               kind: "section",
-              id: "kac_ward_heading_tagged_difference_two_step_orbit",
+              id: "kac_ward_heading_tagged_difference_active_mate_restrictions",
               labels: [],
-              title: { text: "活動点上の交互二歩の周期軌道" },
+              title: { text: "活動点への相手写像の制限" },
               children: [{
                 role: "primary",
                 element: {
                   kind: "elementGroup",
-                  id: "group_of_kac_ward_claim_tagged_difference_two_step_orbit",
+                  id: "group_of_kac_ward_claim_tagged_difference_active_mate_restrictions",
                   focus: {
-                    id: "kac_ward_claim_tagged_difference_two_step_orbit",
+                    id: "kac_ward_claim_tagged_difference_active_mate_restrictions",
                     kind: "claim",
-                    title: { text: "活動点上の交互二歩は周期軌道を持つ" },
-                    labels: ["claim_tagged_difference_two_step_orbit"],
+                    title: { text: "活動点への二つの相手写像の制限は置換である" },
+                    labels: ["claim_tagged_difference_active_mate_restrictions"],
                     habitat: "N",
-                    verification: ["sagemath/check/tagged-difference-two-step-orbit"],
+                    verification: ["sagemath/check/tagged-difference-active-mate-restrictions"],
                     lean: [
-                      "Ising2DLambda.KacWard.taggedConcreteTwoStep_apply",
-                      "Ising2DLambda.KacWard.taggedConcreteTwoStep_periodic",
                       "Ising2DLambda.KacWard.taggedConcreteShortMate",
                       "Ising2DLambda.KacWard.taggedConcreteLongMate",
-                      "Ising2DLambda.KacWard.taggedConcreteTwoStep",
-                      "Ising2DLambda.NecSuf.KacWard.activeTwoStep_apply",
-                      "Ising2DLambda.NecSuf.KacWard.activeTwoStep_periodic",
                     ],
                     statement: [
                       paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " の非零項 ", math(String.raw`(D,T)`), " について、", ref("def_tagged_difference_active_vertices"), " の活動点集合 ", math(String.raw`V_{\mathcal A}`), " を取る。", ref("claim_tagged_difference_active_mates"), " により、二つの相手写像の ", math(String.raw`V_{\mathcal A}`), " への制限 "]),
                       displayMath(String.raw`m_D^{\mathcal A},m_{\mathcal D_0}^{\mathcal A}:V_{\mathcal A}\to V_{\mathcal A},\qquad m_D^{\mathcal A}(\vec e):=m_D(\vec e),\quad m_{\mathcal D_0}^{\mathcal A}(\vec e):=m_{\mathcal D_0}(\vec e)\qquad(\vec e\in V_{\mathcal A})`),
-                      paragraph(["が定まる。写像 "]),
-                      displayMath(String.raw`F_{\mathcal A}(\vec e):=m_{\mathcal D_0}^{\mathcal A}(m_D^{\mathcal A}(\vec e))\qquad(\vec e\in V_{\mathcal A})`),
-                      paragraph(["を定める。", math(String.raw`F_{\mathcal A}:V_{\mathcal A}\to V_{\mathcal A}`), " は置換であり、各 ", math(String.raw`\vec e\in V_{\mathcal A}`), " について、ある ", math(String.raw`n\in\mathbb N_{\ge1}`), " が存在して ", math(String.raw`F_{\mathcal A}^{[n]}(\vec e)=\vec e`), " となる。反復は ", ref("def_finite_map_iteration"), " による。長短の対が同じ二元集合を持つ辺長一でも、二つの相手写像を順に適用する。実数体と複素数体は現れない。"]),
+                      paragraph(["が定まる。", math(String.raw`m_D^{\mathcal A}`), " と ", math(String.raw`m_{\mathcal D_0}^{\mathcal A}`), " はどちらも自分自身を逆写像に持ち、したがって ", math(String.raw`V_{\mathcal A}`), " の置換である。実数体と複素数体は現れない。"]),
                     ],
                     proof: [
-                      paragraph([ref("claim_reference_long_matching"), " により ", math(String.raw`\mathcal D_0`), " は完全マッチングである。", ref("claim_perfect_matching_involution"), " を ", math(String.raw`D`), " と ", math(String.raw`\mathcal D_0`), " に適用すると、", math(String.raw`m_D`), " と ", math(String.raw`m_{\mathcal D_0}`), " はそれぞれ自分自身を逆写像に持つ。制限が全域で定まることは ", ref("claim_tagged_difference_active_mates"), " によるので、", math(String.raw`m_D^{\mathcal A}`), " と ", math(String.raw`m_{\mathcal D_0}^{\mathcal A}`), " もそれぞれ自分自身を逆写像に持つ。従って二写像の合成 ", math(String.raw`F_{\mathcal A}`), " の逆写像は ", math(String.raw`m_D^{\mathcal A}\circ m_{\mathcal D_0}^{\mathcal A}`), " であり、", math(String.raw`F_{\mathcal A}`), " は置換である。"]),
-                      paragraph(["活動点集合は ", ref("def_tagged_difference_active_vertices"), " により有限集合 ", math(String.raw`\vec E_L`), " の部分集合である。", ref("claim_finite_permutation_positive_return"), " を置換 ", math(String.raw`F_{\mathcal A}`), " と始点 ", math(String.raw`\vec e`), " に適用し、正の帰還時刻 ", math(String.raw`n`), " を得る。長短の標識は二つの相手写像の適用順を定めるので、二元集合の一致によって二歩を消していない。"]),
-                    ],
-                  },
-                },
-              }],
-            },
-          },
-          {
-            role: "subsection",
-            element: {
-              kind: "section",
-              id: "kac_ward_heading_tagged_difference_orbit_separation",
-              labels: [],
-              title: { text: "交互二歩の二つの軌道の分離" },
-              children: [{
-                role: "primary",
-                element: {
-                  kind: "elementGroup",
-                  id: "group_of_kac_ward_claim_tagged_difference_orbit_separation",
-                  focus: {
-                    id: "kac_ward_claim_tagged_difference_orbit_separation",
-                    kind: "claim",
-                    title: { text: "活動点の二歩軌道と短い相手の二歩軌道は交わらない" },
-                    labels: ["claim_tagged_difference_orbit_separation"],
-                    habitat: "N",
-                    verification: ["sagemath/check/tagged-difference-orbit-separation"],
-                    lean: [
-                      "Ising2DLambda.KacWard.taggedActive_orbits_disjoint",
-                      "Ising2DLambda.NecSuf.KacWard.activeTwoStep_orbits_disjoint",
-                    ],
-                    statement: [
-                      paragraph([ref("claim_tagged_difference_two_step_orbit"), " の活動点 ", math(String.raw`\vec e\in V_{\mathcal A}`), " と二歩置換 ", math(String.raw`F_{\mathcal A}`), " について、"]),
-                      displayMath(String.raw`\operatorname{Orb}_{F_{\mathcal A}}(\vec e)\cap\operatorname{Orb}_{F_{\mathcal A}}(m_D(\vec e))=\varnothing.`),
-                      paragraph(["軌道は ", ref("def_finite_permutation_orbit"), " の意味である。辺長一で長短の対の端点が一致しても、標識と二歩の順序は保持する。"]),
-                    ],
-                    proof: [
-                      paragraph([ref("claim_tagged_difference_two_step_orbit"), " の制限 ", math(String.raw`m_D^{\mathcal A},m_{\mathcal D_0}^{\mathcal A}`), " は、", math(String.raw`D`), " と基準完全マッチング ", math(String.raw`\mathcal D_0`), "（", ref("claim_reference_long_matching"), "）の相手写像を有限集合 ", math(String.raw`V_{\mathcal A}`), " へ制限したものである。", ref("claim_perfect_matching_involution"), " により各制限は不動点のない対合である。"]),
-                      paragraph([ref("claim_tagged_difference_two_step_orbit"), " の定義から、その二対合の合成は ", math(String.raw`F_{\mathcal A}`), " である。よって ", ref("claim_matching_pair_orbit_separation"), " を第一の相手 ", math(String.raw`m_D^{\mathcal A}`), "、第二の相手 ", math(String.raw`m_{\mathcal D_0}^{\mathcal A}`), " に適用すると、", math(String.raw`m_D^{\mathcal A}(\vec e)=m_D(\vec e)`), " だから表示した空共通部分を得る。使った集合は有限であり、実数体と複素数体は現れない。"]),
+                      paragraph([ref("claim_reference_long_matching"), " により ", math(String.raw`\mathcal D_0`), " は完全マッチングである。", ref("claim_perfect_matching_involution"), " を ", math(String.raw`D`), " と ", math(String.raw`\mathcal D_0`), " に適用すると、", math(String.raw`m_D`), " と ", math(String.raw`m_{\mathcal D_0}`), " はそれぞれ自分自身を逆写像に持つ。制限が全域で定まることは ", ref("claim_tagged_difference_active_mates"), " によるので、", math(String.raw`m_D^{\mathcal A}`), " と ", math(String.raw`m_{\mathcal D_0}^{\mathcal A}`), " もそれぞれ自分自身を逆写像に持つ。"]),
                     ],
                   },
                 },
@@ -94575,12 +94484,12 @@ d_{\vec e}&=r_{\vec e}&&(\because\ \blkref{claim_reference_long_matching}\text{ 
                       "Ising2DLambda.NecSuf.KacWard.alternatingCycleAtRepresentative",
                     ],
                     statement: [
-                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " の非零項 ", math(String.raw`(D,T)`), " と活動点 ", math(String.raw`\vec e\in V_{\mathcal A}`), " を取る。", ref("claim_tagged_difference_two_step_orbit"), " の活動点集合への制限 ", math(String.raw`m_D^{\mathcal A},m_{\mathcal D_0}^{\mathcal A}:V_{\mathcal A}\to V_{\mathcal A}`), " を第一・第二の相手とする。", ref("def_matching_pair_component_minimum"), " の意味で二歩軌道の合併の最小元を ", math(String.raw`m`), " とし、", ref("def_matching_pair_successor"), " の第一の相手を ", math(String.raw`m_D^{\mathcal A}`), "、第二の相手を ", math(String.raw`m_{\mathcal D_0}^{\mathcal A}`), " とした後続置換を ", math(String.raw`\sigma`), " とする。", math(String.raw`n:=\operatorname{per}_{\sigma}(m)\in\mathbb N_{\ge1}`), " は ", ref("def_finite_permutation_minimal_period"), " の最小正周期とする。"]),
+                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " の非零項 ", math(String.raw`(D,T)`), " と活動点 ", math(String.raw`\vec e\in V_{\mathcal A}`), " を取る。", ref("claim_tagged_difference_active_mate_restrictions"), " の活動点集合への制限 ", math(String.raw`m_D^{\mathcal A},m_{\mathcal D_0}^{\mathcal A}:V_{\mathcal A}\to V_{\mathcal A}`), " を第一・第二の相手とする。", ref("def_matching_pair_component_minimum"), " の意味で二歩軌道の合併の最小元を ", math(String.raw`m`), " とし、", ref("def_matching_pair_successor"), " の第一の相手を ", math(String.raw`m_D^{\mathcal A}`), "、第二の相手を ", math(String.raw`m_{\mathcal D_0}^{\mathcal A}`), " とした後続置換を ", math(String.raw`\sigma`), " とする。", math(String.raw`n:=\operatorname{per}_{\sigma}(m)\in\mathbb N_{\ge1}`), " は ", ref("def_finite_permutation_minimal_period"), " の最小正周期とする。"]),
                       displayMath(String.raw`c(r):=\sigma^{[r]}(m)\quad(0\le r<n),\qquad c(n):=c(0)=m`),
                       paragraph(["と置くと、", math(String.raw`n`), " は偶数で、", math(String.raw`c(0),\ldots,c(n-1)`), " は相異なり、二歩軌道の合併をちょうど一度ずつ通る。隣接する二点を結ぶ対は短い標識と長い標識が交互に現れる。最後の点から ", math(String.raw`c(0)`), " へも同じ規則で進むので、頂点（向き付き辺）が相異なる閉路を得る。", math(String.raw`L=1`), " で二元集合として同じ対が二回現れても、長短の標識を区別した二辺閉路である。実数体と複素数体は現れない。"]),
                     ],
                     proof: [
-                      paragraph([ref("claim_reference_long_matching"), " により ", math(String.raw`\mathcal D_0`), " は完全マッチングである。", ref("claim_perfect_matching_involution"), " を ", math(String.raw`D`), " と ", math(String.raw`\mathcal D_0`), " に適用すると ", math(String.raw`m_D,m_{\mathcal D_0}`), " は不動点のない対合である。", ref("claim_tagged_difference_two_step_orbit"), " の制限 ", math(String.raw`m_D^{\mathcal A},m_{\mathcal D_0}^{\mathcal A}`), " は活動点で同じ値を取るので、", ref("def_fixed_point_free_involution"), " の意味で ", math(String.raw`V_{\mathcal A}`), " 上の不動点のない二つの対合である。"]),
+                      paragraph([ref("claim_reference_long_matching"), " により ", math(String.raw`\mathcal D_0`), " は完全マッチングである。", ref("claim_perfect_matching_involution"), " を ", math(String.raw`D`), " と ", math(String.raw`\mathcal D_0`), " に適用すると ", math(String.raw`m_D,m_{\mathcal D_0}`), " は不動点のない対合である。", ref("claim_tagged_difference_active_mate_restrictions"), " の制限 ", math(String.raw`m_D^{\mathcal A},m_{\mathcal D_0}^{\mathcal A}`), " は活動点で同じ値を取るので、", ref("def_fixed_point_free_involution"), " の意味で ", math(String.raw`V_{\mathcal A}`), " 上の不動点のない二つの対合である。"]),
                       paragraph([ref("claim_matching_pair_permutation"), " により ", math(String.raw`\sigma`), " は置換である。", ref("claim_matching_pair_even_orbit"), " により軌道長は偶数である。", ref("claim_finite_permutation_orbit_enumeration"), " により最小正周期未満の反復回数と軌道上の点は一対一に対応し、", ref("claim_matching_pair_reconstructed_orbit"), " によりその軌道は ", math(String.raw`m`), " を含む二歩軌道の合併と一致する。", ref("def_matching_pair_component_minimum"), " により ", math(String.raw`m`), " は ", math(String.raw`\vec e`), " を含む二歩軌道の合併に属するので、", ref("claim_matching_pair_component_basepoint"), " により二つの合併は一致する。従って列 ", math(String.raw`c(0),\ldots,c(n-1)`), " は相異なる点をちょうど一度ずつ並べる。"]),
                       paragraph(["周期の帰還と列の定義から次を得る。"]),
                       displayMath(String.raw`\begin{aligned}
@@ -94619,7 +94528,7 @@ c(n)&=c(0)&& (\because\ \blkref{def_finite_permutation_minimal_period}\text{ の
                       "Ising2DLambda.NecSuf.KacWard.alternatingCycle_pair_step",
                     ],
                     statement: [
-                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、ねじれ ", math(String.raw`(a,b)\in\mathcal S`), "、", ref("claim_tagged_matching_expansion"), " の非零項 ", math(String.raw`(D,T)`), " を取る。", ref("def_tagged_difference_active_vertices"), " の活動点集合を ", math(String.raw`V_{\mathcal A}`), "、", ref("def_tagged_symmetric_difference"), " の標識付き対称差を ", math(String.raw`\mathcal A`), " とする。", ref("claim_tagged_difference_two_step_orbit"), " の制限 ", math(String.raw`m_D^{\mathcal A},m_{\mathcal D_0}^{\mathcal A}`), " を第一・第二の相手とし、", ref("def_matching_pair_step"), " の二歩置換を ", math(String.raw`p`), "、", ref("def_matching_pair_successor"), " の後続置換を ", math(String.raw`\sigma`), " とする。各 ", math(String.raw`\vec e\in V_{\mathcal A}`), " に対し、", ref("def_matching_pair_component"), " の二歩軌道の合併を"]),
+                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、ねじれ ", math(String.raw`(a,b)\in\mathcal S`), "、", ref("claim_tagged_matching_expansion"), " の非零項 ", math(String.raw`(D,T)`), " を取る。", ref("def_tagged_difference_active_vertices"), " の活動点集合を ", math(String.raw`V_{\mathcal A}`), "、", ref("def_tagged_symmetric_difference"), " の標識付き対称差を ", math(String.raw`\mathcal A`), " とする。", ref("claim_tagged_difference_active_mate_restrictions"), " の制限 ", math(String.raw`m_D^{\mathcal A},m_{\mathcal D_0}^{\mathcal A}`), " を第一・第二の相手とし、", ref("def_matching_pair_step"), " の二歩置換を ", math(String.raw`p`), "、", ref("def_matching_pair_successor"), " の後続置換を ", math(String.raw`\sigma`), " とする。各 ", math(String.raw`\vec e\in V_{\mathcal A}`), " に対し、", ref("def_matching_pair_component"), " の二歩軌道の合併を"]),
                       displayMath(String.raw`C(\vec e):=\operatorname{Orb}_p(\vec e)\cup\operatorname{Orb}_p(m_D^{\mathcal A}(\vec e))\subseteq V_{\mathcal A}`),
                       paragraph(["と置く（", ref("claim_tagged_difference_alternating_cycle"), " により、これは ", math(String.raw`\vec e`), " を通る交互閉路の点の集合である）。このとき次が成り立つ。"]),
                       list([
@@ -96185,14 +96094,14 @@ n_{\mathrm{ct}}(\gamma_A)
                 role: "primary",
                 element: {
                   kind: "elementGroup",
-                  id: "group_of_kac_ward_claim_reference_matching_constant_term",
+                  id: "group_of_kac_ward_claim_reference_matching_sign_and_long_contribution",
                   focus: {
-                    id: "kac_ward_claim_reference_matching_constant_term",
+                    id: "kac_ward_claim_reference_matching_sign_and_long_contribution",
                     kind: "claim",
-                    title: { text: "基準マッチングの長い標識の項は一である" },
-                    labels: ["claim_reference_matching_constant_term"],
+                    title: { text: "基準マッチングの符号と長い寄与は一である" },
+                    labels: ["claim_reference_matching_sign_and_long_contribution"],
                     habitat: "Qbar",
-                    verification: ["sagemath/check/reference-matching-constant-term"],
+                    verification: ["sagemath/check/reference-matching-sign-and-long-contribution"],
                     lean: [
                       "Ising2DLambda.KacWard.referenceLongMatching_orientedPairs",
                       "Ising2DLambda.KacWard.referenceLongEnumeration_spec",
@@ -96201,27 +96110,18 @@ n_{\mathrm{ct}}(\gamma_A)
                       "Ising2DLambda.KacWard.referenceLongMatching_sign",
                       "Ising2DLambda.KacWard.referenceLong_gaugePairWeight",
                       "Ising2DLambda.KacWard.referenceLong_longContribution",
-                      "Ising2DLambda.KacWard.referenceMatching_constantTerm",
                       "Ising2DLambda.NecSuf.KacWard.sorted_complete_word_eq_base",
                       "Ising2DLambda.NecSuf.KacWard.reference_pair_weight_necSuf",
-                      "Ising2DLambda.NecSuf.KacWard.reference_term_necSuf",
                     ],
                     statement: [
                       paragraph([
                         math(String.raw`L\in\mathbb N_{>0}`), "、", math(String.raw`(a,b)\in\mathcal S`),
                         " とする。", ref("def_reference_long_pairs"), " と ", ref("claim_reference_long_matching"), " の基準完全マッチング ",
-                        math(String.raw`\mathcal D_0`), " の全ての対に長い標識を付ける。",
-                        ref("claim_tagged_matching_expansion"), " のこの項を、昇順対集合 ", math(String.raw`E_{\mathcal D_0}`), " と符号因子 ", math(String.raw`c_{\mathcal D_0}`), " で",
-                      ]),
-                      displayMath(String.raw`M_{\mathcal D_0,\varnothing}(x):=c_{\mathcal D_0}(-1)^{|\varnothing|}
-\left(\prod_{(\vec e,\vec f)\in E_{\mathcal D_0}\setminus\varnothing}\mathsf L_{\vec e,\vec f}\right)
-\left(\prod_{(\vec e,\vec f)\in\varnothing}\mathsf S_{\vec e,\vec f}\right)\in\overline{\mathbb Q}[x]`),
-                      paragraph([
-                        "と置くと、辺番号を先に、向きを後に比べる辞書式順序で",
+                        math(String.raw`\mathcal D_0`), " を取る。辺番号を先に、向きを後に比べる辞書式順序で、",
+                        ref("def_tagged_matching_contributions"), " の長い寄与について",
                       ]),
                       displayMath(String.raw`\operatorname{sgn}(\mathcal D_0)=1,\qquad
-\mathsf L_{(e,0),(e,1)}=1\quad(e\in E_L),\qquad
-M_{\mathcal D_0,\varnothing}(x)=1.`),
+\mathsf L_{(e,0),(e,1)}=1\quad(e\in E_L).`),
                       paragraph(["この等式は辺長一と四つのねじれを含む。実数体と複素数体は使わない。"]),
                     ],
                     proof: [
@@ -96281,26 +96181,7 @@ w_{(e,0),(e,1)}
 &=1
 &&\bigl(\because\ \blkref{def_qbar_constant_embedding}\text{ の一の保存}\bigr)
 \end{aligned}`),
-                      paragraph([
-                        "この項は短い標識を持たない。",
-                        ref("def_qbar_polynomial_pfaffian"), " の符号因子は整数の符号を定数多項式へ送ったものである。有限積と符号の等号から",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-M_{\mathcal D_0,\varnothing}(x)
-&=c_{\mathcal D_0}(-1)^{|\varnothing|}
-\left(\prod_{(\vec e,\vec f)\in E_{\mathcal D_0}\setminus\varnothing}\mathsf L_{\vec e,\vec f}\right)
-\left(\prod_{(\vec e,\vec f)\in\varnothing}\mathsf S_{\vec e,\vec f}\right)
-&&\bigl(\because\ M_{\mathcal D_0,\varnothing}\text{ の定義}\bigr)\\
-&=c_{\mathcal D_0}\prod_{e\in E_L}\mathsf L_{(e,0),(e,1)}
-&&\bigl(\because\ \text{零乗と空積、上で求めた }E_{\mathcal D_0}\bigr)\\
-&=C(\operatorname{sgn}(\mathcal D_0))
-\prod_{e\in E_L}\mathsf L_{(e,0),(e,1)}
-&&\bigl(\because\ \blkref{def_qbar_polynomial_pfaffian}\text{ の符号因子}\bigr)\\
-&=1\cdot\prod_{e\in E_L}1
-&&\bigl(\because\ \text{上の符号と長い寄与}\bigr)\\
-&=1
-&&\bigl(\because\ \text{有限積の単位元}\bigr)
-\end{aligned}`),
+
                     ],
                   },
                 },
@@ -96543,8 +96424,8 @@ c_Y(2r+1)&=\iota(\iota(c_Y(2r+1)))&&\bigl(\because\ \blkref{claim_reversal_is_in
                       displayMath(String.raw`\Bigl(\prod_{p\in E_D\setminus T}\mathsf L_p\Bigr)\Bigl(\prod_{p\in T}\mathsf S_p\Bigr)
 =\prod_{Y\in\mathcal C(D,T)}\Bigl[\alpha_D(Y)\prod_{r=0}^{k_Y-1}\mathsf S_{\iota(\vec e_{Y,r}),\vec e_{Y,r+1}}\Bigr]\prod_{(\vec e,\iota(\vec e))\in\mathcal P_{\mathrm{com}}}\mathsf L_{\vec e,\iota(\vec e)}
 \qquad\bigl(\because\ \blkref{claim_gauged_terminal_matrix_skew}\text{ の二つの係数の反対称性}\bigr)`),
-                      paragraph(["長い対の重みは昇順へ直す符号で書ける。任意の ", math(String.raw`\vec e\in\vec E_L`), " について、", ref("def_reference_long_pairs"), " の昇順対は ", math(String.raw`\vec e\prec\iota(\vec e)`), " なら ", math(String.raw`(\vec e,\iota(\vec e))`), "、そうでなければ ", math(String.raw`(\iota(\vec e),\vec e)`), " であり、", ref("claim_reference_matching_constant_term"), " によりその長い寄与は一である。", ref("claim_reversal_is_involution"), " の ", math(String.raw`\iota(\iota(\vec e))=\vec e`), " と長い係数の反対称性を合わせると"]),
-                      displayMath(String.raw`w_{\vec e,\iota(\vec e)}=\eta(\vec e,\iota(\vec e))\in\{-1,1\}\qquad\bigl(\because\ \blkref{claim_reference_matching_constant_term},\ \blkref{claim_gauged_terminal_matrix_skew}\bigr)`),
+                      paragraph(["長い対の重みは昇順へ直す符号で書ける。任意の ", math(String.raw`\vec e\in\vec E_L`), " について、", ref("def_reference_long_pairs"), " の昇順対は ", math(String.raw`\vec e\prec\iota(\vec e)`), " なら ", math(String.raw`(\vec e,\iota(\vec e))`), "、そうでなければ ", math(String.raw`(\iota(\vec e),\vec e)`), " であり、", ref("claim_reference_matching_sign_and_long_contribution"), " によりその長い寄与は一である。", ref("claim_reversal_is_involution"), " の ", math(String.raw`\iota(\iota(\vec e))=\vec e`), " と長い係数の反対称性を合わせると"]),
+                      displayMath(String.raw`w_{\vec e,\iota(\vec e)}=\eta(\vec e,\iota(\vec e))\in\{-1,1\}\qquad\bigl(\because\ \blkref{claim_reference_matching_sign_and_long_contribution},\ \blkref{claim_gauged_terminal_matrix_skew}\bigr)`),
                       paragraph(["である。特に共通対は昇順なので、その長い寄与は ", math(String.raw`\mathsf L_{\vec e,\iota(\vec e)}=C(1)=1`), " である。非零項なので ", math(String.raw`T`), " の各短い寄与は零でなく、反転で符号だけが変わるので、", math(String.raw`W`), " の向きの短い寄与も ", ref("def_tagged_matching_contributions"), " の第一の場合に当たる。各 ", math(String.raw`Y`), " で ", math(String.raw`\Phi_Y:=\prod_{r\in\mathbb Z/k_Y\mathbb Z}\varepsilon_{a,b}(\vec e_{Y,r})\rho(\vec e_{Y,r-1},\vec e_{Y,r})\in\overline{\mathbb Q}`), " と置き、", math(String.raw`k:=k_Y`), " と略記すると"]),
                       displayMath(String.raw`\begin{aligned}
 \prod_{r=0}^{k-1}\mathsf S_{\iota(\vec e_{Y,r}),\vec e_{Y,r+1}}
@@ -96579,7 +96460,7 @@ M_{D,T}(x)
 &=c_D\prod_{Y}\Bigl[(-1)^{2k_Y}\alpha_D(Y)\alpha_0(Y)\,x^{k_Y}\,C(\Phi_Y)\Bigr]
 &&\bigl(\because\ \mathbb Z\text{ の積の可換則と指数法則}\bigr)\\
 &=C\bigl(\operatorname{sgn}(D)\operatorname{sgn}(\mathcal D_0)\bigr)\prod_{Y}\Bigl[(-1)^{2k_Y}\alpha_D(Y)\alpha_0(Y)\,x^{k_Y}\,C(\Phi_Y)\Bigr]
-&&\bigl(\because\ c_D=C(\operatorname{sgn}(D))\text{ と }\blkref{claim_reference_matching_constant_term}\text{ の }\operatorname{sgn}(\mathcal D_0)=1\bigr)\\
+&&\bigl(\because\ c_D=C(\operatorname{sgn}(D))\text{ と }\blkref{claim_reference_matching_sign_and_long_contribution}\text{ の }\operatorname{sgn}(\mathcal D_0)=1\bigr)\\
 &=C\Bigl((-1)^{|\mathcal C(D,T)|}\prod_{Y}\alpha_D(Y)\alpha_0(Y)\Bigr)\prod_{Y}\Bigl[(-1)^{2k_Y}\alpha_D(Y)\alpha_0(Y)\,x^{k_Y}\,C(\Phi_Y)\Bigr]
 &&\bigl(\because\ \blkref{claim_alternating_cycle_matching_sign}\bigr)\\
 &=\prod_{Y}\Bigl[-(-1)^{2k_Y}\alpha_D(Y)^2\alpha_0(Y)^2\,x^{k_Y}\,C(\Phi_Y)\Bigr]
