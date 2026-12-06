@@ -16,7 +16,6 @@
 #               = k² log Z^op_{a,a}(q)。
 #   本体 0<q≤1: 2k(k-1)a log q + k² log Z^op_{a,a}(q) = log(下からの評価の値)
 #               ≤_Λ log Z^op_{ka,ka}(q) ≤_Λ log(上からの評価の値) = k² log Z^op_{a,a}(q)。
-#   本体 1≤q: 向きを反転した同じ鎖。
 #   ≤_Λ は rat_Λ を通した QQ の比較（def_log_order_group_order）であり、
 #   claim_rational_log_order_iff の移送（QQ の比較と一致すること）も見る。
 
@@ -157,7 +156,7 @@ def check_block_tiling_log(a, k, q):
     assert r_step2 == prepared_upper  # 整数倍の結合則と k·k=k²
     checks += 3
 
-    # 本体（q = 1 は両場合に属し、両方を見る）。
+    # 本体（0<q≤1）。
     # ≤_Λ の判定と、claim_rational_log_order_iff の移送（QQ の比較と一致）を各段で見る。
     if q <= 1:
         assert log_order_le(prepared_lower, log_square)
@@ -165,18 +164,11 @@ def check_block_tiling_log(a, k, q):
         assert log_order_le(log_square, prepared_upper)
         assert square <= upper_value  # 順序の移送
         checks += 4
-    if q >= 1:
-        assert log_order_le(prepared_upper, log_square)
-        assert upper_value <= square  # 順序の移送
-        assert log_order_le(log_square, prepared_lower)
-        assert square <= lower_value  # 順序の移送
-        checks += 4
 
     return checks
 
 
-test_points = (QQ(1) / 10, QQ(1) / 3, QQ(1) / 2, QQ(2) / 3, QQ(1),
-               QQ(3) / 2, QQ(22) / 7, QQ(5), QQ(11))
+test_points = (QQ(1) / 10, QQ(1) / 3, QQ(1) / 2, QQ(2) / 3, QQ(1))
 sizes = ((1, 1), (1, 2), (1, 3), (2, 1), (2, 2))
 total = 0
 for a, k in sizes:

@@ -58,11 +58,9 @@ def check_iterated_first(a, b, k, q):
     single = partition_value(a, b, q)
     joined = partition_value(k * a, b, q)
     boundary_factor = q ** ((k - 1) * b)
-    # 主張の二場合（q = 1 は両方に属し、両方を見る）。
+    # 主張（0<q≤1）。
     if q <= 1:
         assert boundary_factor * single ** k <= joined <= single ** k
-    if q >= 1:
-        assert single ** k <= joined <= boundary_factor * single ** k
     # 帰納段: 一辺 ka と a の二長方形への接合不等式（正の有理点）と帰納法の仮定の積。
     if k >= 2:
         prev = partition_value((k - 1) * a, b, q)
@@ -72,14 +70,9 @@ def check_iterated_first(a, b, k, q):
             assert q ** b * prev_factor * single ** (k - 1) * single <= q ** b * prev * single
             assert q ** b * prev * single <= joined <= prev * single
             assert prev * single <= single ** (k - 1) * single == single ** k
-        if q >= 1:
-            assert single ** (k - 1) * single <= prev * single <= joined
-            assert joined <= q ** b * prev * single
-            assert q ** b * prev * single <= q ** b * prev_factor * single ** (k - 1) * single
 
 
-test_points = (QQ(1) / 10, QQ(1) / 3, QQ(1) / 2, QQ(2) / 3, QQ(1),
-               QQ(3) / 2, QQ(22) / 7, QQ(5), QQ(11))
+test_points = (QQ(1) / 10, QQ(1) / 3, QQ(1) / 2, QQ(2) / 3, QQ(1))
 sizes = ((1, 1, 1), (1, 1, 2), (1, 1, 3), (1, 1, 4),
          (1, 2, 1), (1, 2, 2), (1, 2, 3),
          (2, 1, 1), (2, 1, 2), (2, 1, 3),

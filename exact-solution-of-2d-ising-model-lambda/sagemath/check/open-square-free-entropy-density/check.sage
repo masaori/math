@@ -6,9 +6,8 @@
 #   2. Z^op_{L,L}(q) は ZZ[x] の開境界分配多項式への代入で、配位ごとの和と一致し、QQ_{>0} に入る
 #      （def_open_rectangle_partition_value_at_positive_rational・claim_open_rectangle_value_at_rational_is_positive）。
 #      よって log Z^op_{L,L}(q) ∈ Λ（素因数分解の指数ベクトル）が定まる。
-#   3. Ψ^op_L(q) := (1/L²)·ι(log Z^op_{L,L}(q)) の各素数での値が (log Z^op_{L,L}(q))(p)/L² に等しい（三段の鎖）。
-#   4. Ψ^op_L(q) の台は log Z^op_{L,L}(q) の台に等しい（有限台）。
-#   5. 具体例 L = 2、q = 1/2: Z^op_{2,2}(1/2) = 41/8、log = ℓ_41 − 3ℓ_2、
+#   3. Ψ^op_L(q) := (1/L²)·ι(log Z^op_{L,L}(q)) の台は log Z^op_{L,L}(q) の台に等しい（有限台）。
+#   4. 具体例 L = 2、q = 1/2: Z^op_{2,2}(1/2) = 41/8、log = ℓ_41 − 3ℓ_2、
 #      Ψ^op_2(1/2)(41) = 1/4、Ψ^op_2(1/2)(2) = −3/4、他は 0。
 # 有限標本での検査であり、普遍量化された定義の性質そのものの証明ではない。
 
@@ -95,18 +94,11 @@ for L in L_RANGE:
         count += 3
         # Ψ^op_L(q) := (1/L²)·ι(log Z^op_{L,L}(q))
         psi = smul(inv, iota(lam))
-        # 3. 各素数での値: 三段の鎖の各段
-        for p in set(lam) | set(psi):
-            step1 = inv * iota(lam).get(p, QQ(0))          # 有理数倍の定義
-            step2 = inv * (QQ(lam.get(p, 0)) / QQ(1))     # ι の定義
-            step3 = QQ(lam.get(p, 0)) / QQ(L * L)          # QQ の積
-            assert psi.get(p, QQ(0)) == step1 == step2 == step3
-            count += 1
-        # 4. 台の一致
+        # 3. 台の一致
         assert set(psi) == set(lam)
         count += 1
 
-# 5. 具体例 L = 2、q = 1/2
+# 4. 具体例 L = 2、q = 1/2
 Z2 = open_partition_polynomial(2, 2)
 assert Z2 == 2 + 12 * x**2 + 2 * x**4
 assert QQ(Z2(QQ(1)/2)) == QQ(41) / QQ(8)

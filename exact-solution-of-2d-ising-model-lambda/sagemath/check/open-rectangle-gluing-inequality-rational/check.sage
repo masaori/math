@@ -92,19 +92,15 @@ def check_first_direction(a, b, c, q):
                 broken_count(a, b, sigma) + broken_count(c, b, tau) + seam
             )
 
-            # 0<q≤1 では q^b ≤ q^s ≤ 1、1≤q では 1 ≤ q^s ≤ q^b（自然数冪の順序）
+            # 0<q≤1 では q^b ≤ q^s ≤ 1（自然数冪の順序）
             if q <= 1:
                 assert q ** b <= q ** seam <= 1
-            if q >= 1:
-                assert 1 <= q ** seam <= q ** b
 
     product_value = partition_value(a, b, q) * partition_value(c, b, q)
     glued_value = partition_value(a + c, b, q)
     assert product_value in QQ and glued_value in QQ
     if q <= 1:
         assert q ** b * product_value <= glued_value <= product_value
-    if q >= 1:
-        assert product_value <= glued_value <= q ** b * product_value
 
 
 def check_second_direction(a, b, c, q):
@@ -126,19 +122,15 @@ def check_second_direction(a, b, c, q):
 
             if q <= 1:
                 assert q ** a <= q ** seam <= 1
-            if q >= 1:
-                assert 1 <= q ** seam <= q ** a
 
     product_value = partition_value(a, b, q) * partition_value(a, c, q)
     glued_value = partition_value(a, b + c, q)
     assert product_value in QQ and glued_value in QQ
     if q <= 1:
         assert q ** a * product_value <= glued_value <= product_value
-    if q >= 1:
-        assert product_value <= glued_value <= q ** a * product_value
 
 
-test_points = (QQ(1) / 10, QQ(1) / 3, QQ(1) / 2, QQ(2) / 3, QQ(1), QQ(3) / 2, QQ(22) / 7, QQ(5), QQ(11))
+test_points = (QQ(1) / 10, QQ(1) / 3, QQ(1) / 2, QQ(2) / 3, QQ(1))
 shapes = [(a, b, c) for a in range(1, 4) for b in range(1, 4) for c in range(1, 4)
           if (a + c) * b <= 12 and a * (b + c) <= 12]
 total = 0

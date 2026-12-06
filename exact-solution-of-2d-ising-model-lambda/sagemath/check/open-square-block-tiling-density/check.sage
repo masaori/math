@@ -20,7 +20,6 @@
 #   本体 0<q≤1: (2(k-1)/(ka))·ι(log q) + Ψ^op_a(q) = (1/(ka)²)·ι(2k(k-1)a log q + k² log Z^op_{a,a}(q))
 #               ≤_{Λ_Q} (1/(ka)²)·ι(log Z^op_{ka,ka}(q)) = Ψ^op_{ka}(q)、
 #               Ψ^op_{ka}(q) = (1/(ka)²)·ι(log Z^op_{ka,ka}(q)) ≤_{Λ_Q} (1/(ka)²)·ι(k² log Z^op_{a,a}(q)) = Ψ^op_a(q)。
-#   本体 1≤q: 向きを反転した同じ鎖。
 #   ≤_{Λ_Q} は def_rational_log_order_group_order の決定手続きで判定し、加えて
 #   claim_scaled_embedding_order_transfer の移送（N=(ka)² を共通分母とする証人の Λ の比較＝
 #   claim_open_square_block_tiling_log の Λ の比較）と一致することも各段で見る。
@@ -225,25 +224,18 @@ def check_block_tiling_density(a, k, q):
     assert l5 == low_form  # 準備の第二
     checks += 6
 
-    # 本体（q = 1 は両場合に属し、両方を見る）。各段で決定手続きと順序の移送の一致を見る。
+    # 本体（0<q≤1）。各段で決定手続きと順序の移送の一致を見る。
     if q <= 1:
         assert scaled_transfer_matches(inv, N, prepared_lower, log_square)
         assert rational_log_order_le(low_form, psi_ka)     # 左の不等式
         assert scaled_transfer_matches(inv, N, log_square, prepared_upper)
         assert rational_log_order_le(psi_ka, psi_a)        # 右の不等式
         checks += 4
-    if q >= 1:
-        assert scaled_transfer_matches(inv, N, prepared_upper, log_square)
-        assert rational_log_order_le(psi_a, psi_ka)        # 左の不等式
-        assert scaled_transfer_matches(inv, N, log_square, prepared_lower)
-        assert rational_log_order_le(psi_ka, low_form)     # 右の不等式
-        checks += 4
 
     return checks
 
 
-test_points = (QQ(1) / 10, QQ(1) / 3, QQ(1) / 2, QQ(2) / 3, QQ(1),
-               QQ(3) / 2, QQ(22) / 7, QQ(5), QQ(11))
+test_points = (QQ(1) / 10, QQ(1) / 3, QQ(1) / 2, QQ(2) / 3, QQ(1))
 sizes = ((1, 1), (1, 2), (1, 3), (2, 1))
 total = 0
 for a, k in sizes:

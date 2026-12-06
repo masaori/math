@@ -4,7 +4,7 @@
 # 値は Z[x] の分配多項式への q の代入（def_open_rectangle_partition_value_at_positive_rational）
 # で取り、配位ごとの和 Σ_σ q^{b^op(σ)} と一致することも見る。
 # 本文の鎖（第一座標方向の反復接合評価・その k 乗・第二座標方向の反復接合評価・合成）を
-# 二場合それぞれ段ごとに検査する。浮動小数点・RR・CC は使わない（主張は Q で閉じている）。
+# 0<q≤1 で段ごとに検査する。浮動小数点・RR・CC は使わない（主張は Q で閉じている）。
 
 from itertools import product
 
@@ -60,7 +60,7 @@ def check_square_tiling(a, k, q):
     square = partition_value(k * a, k * a, q)
     first_factor = q ** ((k - 1) * a)
     second_factor = q ** ((k - 1) * (k * a))
-    # 主張の二場合（q = 1 は両方に属し、両方を見る）。
+    # 主張（0<q≤1）。
     if q <= 1:
         # 第一座標方向の反復接合評価（b = a）
         assert first_factor * block ** k <= strip <= block ** k
@@ -72,17 +72,9 @@ def check_square_tiling(a, k, q):
         assert second_factor * (first_factor * block ** k) ** k <= second_factor * strip ** k
         assert second_factor * (first_factor * block ** k) ** k <= square
         assert square <= (block ** k) ** k
-    if q >= 1:
-        assert block ** k <= strip <= first_factor * block ** k
-        assert (block ** k) ** k <= strip ** k <= (first_factor * block ** k) ** k
-        assert strip ** k <= square <= second_factor * strip ** k
-        assert second_factor * strip ** k <= second_factor * (first_factor * block ** k) ** k
-        assert (block ** k) ** k <= square
-        assert square <= second_factor * (first_factor * block ** k) ** k
 
 
-test_points = (QQ(1) / 10, QQ(1) / 3, QQ(1) / 2, QQ(2) / 3, QQ(1),
-               QQ(3) / 2, QQ(22) / 7, QQ(5), QQ(11))
+test_points = (QQ(1) / 10, QQ(1) / 3, QQ(1) / 2, QQ(2) / 3, QQ(1))
 sizes = ((1, 1), (1, 2), (1, 3), (2, 1), (2, 2))
 total = 0
 for a, k in sizes:

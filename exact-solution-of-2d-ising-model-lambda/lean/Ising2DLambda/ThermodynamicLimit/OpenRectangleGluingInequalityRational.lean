@@ -14,11 +14,8 @@
   「各項は正」                                     pow_pos_by_induction_rat（正の有理数の冪は正）
   項ごとの評価の有限和と有限和の分配則
     （第一方向・0<q≤1 の二つの不等式）             openPartitionValueRat_glueFirst_bounds_of_le_one
-  1≤q での自然数冪の順序 1 ≤ q^s ≤ q^b
-    （第一方向・1≤q の二つの不等式）               openPartitionValueRat_glueFirst_bounds_of_one_le
   第二の座標の向き（同じ置き換え）                 openPartitionValueRat_glueSecond_eq /
-                                                   openPartitionValueRat_glueSecond_bounds_of_le_one /
-                                                   openPartitionValueRat_glueSecond_bounds_of_one_le
+                                                   openPartitionValueRat_glueSecond_bounds_of_le_one
 
 住処: ℕ・ℚ のみ。ℝ / ℂ は現れない。使うのは有理数体の順序体としての性質・自然数冪・
 有限和・有限積だけである。
@@ -121,43 +118,6 @@ theorem openPartitionValueRat_glueFirst_bounds_of_le_one
           (pow_pos_by_induction_rat hq0 _).le
       _ = q ^ (openBrokenBondCount a b σ + openBrokenBondCount c b τ) := mul_one _
 
-/-- `claim_open_rectangle_gluing_inequality_rational` の第一の座標の向き、`1 ≤ q` の場合:
-`Z^op_{a,b}(q) Z^op_{c,b}(q) ≤ Z^op_{a+c,b}(q) ≤ q^b Z^op_{a,b}(q) Z^op_{c,b}(q)`。 -/
-theorem openPartitionValueRat_glueFirst_bounds_of_one_le
-    (ha : 0 < a) (hc : 0 < c) {q : ℚ} (hq : 1 ≤ q) :
-    openPartitionValueRat a b q * openPartitionValueRat c b q ≤
-        openPartitionValueRat (a + c) b q ∧
-      openPartitionValueRat (a + c) b q ≤
-        q ^ b * (openPartitionValueRat a b q * openPartitionValueRat c b q) := by
-  have hq0 : 0 < q := lt_of_lt_of_le zero_lt_one hq
-  constructor
-  · rw [openPartitionValueRat_mul_eq_double_sum a b c b q,
-      openPartitionValueRat_glueFirst_eq a b c ha hc q]
-    refine sum_le_sum fun σ _ => sum_le_sum fun τ _ => ?_
-    calc
-      q ^ (openBrokenBondCount a b σ + openBrokenBondCount c b τ)
-          = q ^ (openBrokenBondCount a b σ + openBrokenBondCount c b τ) * 1 :=
-        (mul_one _).symm
-      _ ≤ q ^ (openBrokenBondCount a b σ + openBrokenBondCount c b τ) *
-            q ^ openSeamBrokenCountFirst a b c ha hc σ τ :=
-        mul_le_mul_of_nonneg_left (one_le_pow_by_induction_rat hq _)
-          (pow_pos_by_induction_rat hq0 _).le
-  · rw [openPartitionValueRat_mul_eq_double_sum a b c b q,
-      openPartitionValueRat_glueFirst_eq a b c ha hc q, mul_sum]
-    refine sum_le_sum fun σ _ => ?_
-    rw [mul_sum]
-    refine sum_le_sum fun τ _ => ?_
-    calc
-      q ^ (openBrokenBondCount a b σ + openBrokenBondCount c b τ) *
-            q ^ openSeamBrokenCountFirst a b c ha hc σ τ
-          ≤ q ^ (openBrokenBondCount a b σ + openBrokenBondCount c b τ) * q ^ b :=
-        mul_le_mul_of_nonneg_left
-          (pow_le_pow_of_one_le_of_exp_le_by_induction_rat hq
-            (openSeamBrokenCountFirst_le a b c ha hc σ τ))
-          (pow_pos_by_induction_rat hq0 _).le
-      _ = q ^ b * q ^ (openBrokenBondCount a b σ + openBrokenBondCount c b τ) :=
-        mul_comm _ _
-
 /-- 二重和への書き換え（第二の座標の向き。人手証明の「同じ全単射・破れボンド数の分解」）。 -/
 lemma openPartitionValueRat_glueSecond_eq (hb : 0 < b) (hc : 0 < c) (q : ℚ) :
     openPartitionValueRat a (b + c) q =
@@ -207,42 +167,5 @@ theorem openPartitionValueRat_glueSecond_bounds_of_le_one
         mul_le_mul_of_nonneg_left (pow_le_one_by_induction_rat hq0.le hq1 _)
           (pow_pos_by_induction_rat hq0 _).le
       _ = q ^ (openBrokenBondCount a b σ + openBrokenBondCount a c τ) := mul_one _
-
-/-- `claim_open_rectangle_gluing_inequality_rational` の第二の座標の向き、`1 ≤ q` の場合:
-`Z^op_{a,b}(q) Z^op_{a,c}(q) ≤ Z^op_{a,b+c}(q) ≤ q^a Z^op_{a,b}(q) Z^op_{a,c}(q)`。 -/
-theorem openPartitionValueRat_glueSecond_bounds_of_one_le
-    (hb : 0 < b) (hc : 0 < c) {q : ℚ} (hq : 1 ≤ q) :
-    openPartitionValueRat a b q * openPartitionValueRat a c q ≤
-        openPartitionValueRat a (b + c) q ∧
-      openPartitionValueRat a (b + c) q ≤
-        q ^ a * (openPartitionValueRat a b q * openPartitionValueRat a c q) := by
-  have hq0 : 0 < q := lt_of_lt_of_le zero_lt_one hq
-  constructor
-  · rw [openPartitionValueRat_mul_eq_double_sum a b a c q,
-      openPartitionValueRat_glueSecond_eq a b c hb hc q]
-    refine sum_le_sum fun σ _ => sum_le_sum fun τ _ => ?_
-    calc
-      q ^ (openBrokenBondCount a b σ + openBrokenBondCount a c τ)
-          = q ^ (openBrokenBondCount a b σ + openBrokenBondCount a c τ) * 1 :=
-        (mul_one _).symm
-      _ ≤ q ^ (openBrokenBondCount a b σ + openBrokenBondCount a c τ) *
-            q ^ openSeamBrokenCountSecond a b c hb hc σ τ :=
-        mul_le_mul_of_nonneg_left (one_le_pow_by_induction_rat hq _)
-          (pow_pos_by_induction_rat hq0 _).le
-  · rw [openPartitionValueRat_mul_eq_double_sum a b a c q,
-      openPartitionValueRat_glueSecond_eq a b c hb hc q, mul_sum]
-    refine sum_le_sum fun σ _ => ?_
-    rw [mul_sum]
-    refine sum_le_sum fun τ _ => ?_
-    calc
-      q ^ (openBrokenBondCount a b σ + openBrokenBondCount a c τ) *
-            q ^ openSeamBrokenCountSecond a b c hb hc σ τ
-          ≤ q ^ (openBrokenBondCount a b σ + openBrokenBondCount a c τ) * q ^ a :=
-        mul_le_mul_of_nonneg_left
-          (pow_le_pow_of_one_le_of_exp_le_by_induction_rat hq
-            (openSeamBrokenCountSecond_le a b c hb hc σ τ))
-          (pow_pos_by_induction_rat hq0 _).le
-      _ = q ^ a * q ^ (openBrokenBondCount a b σ + openBrokenBondCount a c τ) :=
-        mul_comm _ _
 
 end Ising2DLambda.ThermodynamicLimit

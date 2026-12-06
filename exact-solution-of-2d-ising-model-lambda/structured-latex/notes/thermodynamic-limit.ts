@@ -120,4 +120,133 @@ export default defineNotes([
       ]),
     ],
   },
+  {
+    id: "note_thermodynamic_limit_claim_open_rectangle_gluing_inequality_rational_one_le_side_archived",
+    targets: [
+      "claim_open_rectangle_gluing_inequality_rational",
+      "claim_open_rectangle_iterated_gluing_first_rational",
+      "claim_open_rectangle_iterated_gluing_second_rational",
+      "claim_open_square_block_tiling_rational",
+      "claim_open_square_block_tiling_log",
+      "claim_open_square_block_tiling_density",
+    ],
+    title: { text: "参照用: 接合不等式からブロック敷き詰めの密度までの 1 ≤ q の側（本文から退避）" },
+    body: [
+      paragraph([
+        "旧主張は、以下の六つの主張のそれぞれに ", math(String.raw`1\le q`),
+        " の場合を並べていた。どの主定理も ", math(String.raw`0<q\le1`),
+        " の場合だけを述べ、その証明は ", math(String.raw`1\le q`),
+        " の側を引かないので、本文の主張を ", math(String.raw`0<q\le1`), " の側へ割った。",
+        "Lean の具体版と導出は lean/archive/thermodynamic-limit-unused-claims/ の名前が OneLe で終わるファイルに保管した。",
+        "必要十分版は ", math(String.raw`0<q\le1`), " の側と共有しているので本体に残した。",
+        "SageMath の検算は、各主張の検算から ", math(String.raw`1\le q`), " の検査と ", math(String.raw`1`),
+        " より大きい有理点を外した。",
+      ]),
+      paragraph([
+        math(String.raw`a,b,c,k\ge1`), "、", math(String.raw`q\in\mathbb{Q}_{>0}`), "、", math(String.raw`1\le q`),
+        " のとき、旧主張の ", math(String.raw`1\le q`), " の側は次のとおりだった（",
+        ref("claim_open_rectangle_gluing_inequality_rational"), "、",
+        ref("claim_open_rectangle_iterated_gluing_first_rational"), "、",
+        ref("claim_open_rectangle_iterated_gluing_second_rational"), "、",
+        ref("claim_open_square_block_tiling_rational"), "、",
+        ref("claim_open_square_block_tiling_log"), "、",
+        ref("claim_open_square_block_tiling_density"), " の順）。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+&Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)\le Z^{\mathrm{op}}_{a+c,b}(q)\le q^b Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q),\qquad
+Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{a,c}(q)\le Z^{\mathrm{op}}_{a,b+c}(q)\le q^a Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{a,c}(q),\\
+&\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k\le Z^{\mathrm{op}}_{ka,b}(q)\le q^{(k-1)b}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k,\qquad
+\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k\le Z^{\mathrm{op}}_{a,kb}(q)\le q^{(k-1)a}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k,\\
+&\Bigl(\bigl(Z^{\mathrm{op}}_{a,a}(q)\bigr)^k\Bigr)^k\le Z^{\mathrm{op}}_{ka,ka}(q)\le q^{(k-1)(ka)}\Bigl(q^{(k-1)a}\bigl(Z^{\mathrm{op}}_{a,a}(q)\bigr)^k\Bigr)^k,\\
+&k^2\log Z^{\mathrm{op}}_{a,a}(q)\le_{\Lambda}\log Z^{\mathrm{op}}_{ka,ka}(q)\le_{\Lambda}2k(k-1)a\log q+k^2\log Z^{\mathrm{op}}_{a,a}(q),\\
+&\Psi^{\mathrm{op}}_{a}(q)\le_{\Lambda_{\mathbb{Q}}}\Psi^{\mathrm{op}}_{ka}(q)\le_{\Lambda_{\mathbb{Q}}}\tfrac{2(k-1)}{ka}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\log q)+\Psi^{\mathrm{op}}_{a}(q).
+\end{aligned}`),
+      paragraph([
+        "証明はどれも ", math(String.raw`0<q\le1`), " の側と同じ鎖で、不等式の向きだけが反転する。",
+        "接合不等式では、接合面の破れ辺数 ", math(String.raw`0\le s\le b`), " に対する自然数冪の順序が ",
+        math(String.raw`1\le q^{s}\le q^{b}`), " になり、項ごとに掛けて有限和を取る。",
+        "反復接合は同じ帰納法で接合不等式の ", math(String.raw`1\le q`), " の側を引き、敷き詰めは二方向の反復接合を同じ順に合成する。",
+        "対数化は ", ref("claim_rational_log_order_iff"), " で比較を移し、密度は ",
+        ref("claim_scaled_embedding_order_transfer"), " で ", math(String.raw`\frac{1}{(ka)^2}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`),
+        " を通して移す。両端の値を開く準備の等式は ", math(String.raw`0<q\le1`), " の側と共通である。",
+      ]),
+    ],
+  },
+  {
+    id: "note_thermodynamic_limit_claim_open_rectangle_gluing_inequality_rational_log_form_archived",
+    targets: ["claim_open_rectangle_gluing_inequality_rational"],
+    title: { text: "参照用: 開境界長方形の接合不等式の対数化（本文から退避）" },
+    body: [
+      paragraph([
+        "旧主張「開境界長方形の接合不等式の対数化（Λ の鎖）」。どの主定理の証明も引かないので本文に置かない。",
+        "熱力学極限の段は、対数化を正方形のブロック敷き詰めの評価 ", ref("claim_open_square_block_tiling_log"),
+        " の段で行い、長方形の接合不等式そのものの対数化は使わない。",
+        "Lean の具体版と導出は lean/archive/thermodynamic-limit-unused-claims/ の OpenRectangleGluingInequalityLog・OpenRectangleGluingInequalityLogFromNecSuf、",
+        "SageMath の検算は sagemath/archive/open-rectangle-gluing-inequality-log/ に保管した。",
+      ]),
+      paragraph([
+        math(String.raw`a,b,c\ge1`), "、", math(String.raw`q\in\mathbb{Q}_{>0}`), " について、旧主張は第一の座標の向きで次の二場合を述べていた（",
+        math(String.raw`\log`), " は ", ref("def_rational_log"), "、", math(String.raw`\le_{\Lambda}`), " は ",
+        ref("def_log_order_group_order"), "）。第二の座標の向きは ", math(String.raw`Z^{\mathrm{op}}_{c,b}`), " を ",
+        math(String.raw`Z^{\mathrm{op}}_{a,c}`), " へ、", math(String.raw`Z^{\mathrm{op}}_{a+c,b}`), " を ",
+        math(String.raw`Z^{\mathrm{op}}_{a,b+c}`), " へ、係数 ", math(String.raw`b`), " を ", math(String.raw`a`), " へ置き換えたものである。",
+      ]),
+      displayMath(String.raw`\begin{array}{ll}
+0<q\le1:&b\log q+\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q)\le_{\Lambda}\log Z^{\mathrm{op}}_{a+c,b}(q)\le_{\Lambda}\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q),\\[2mm]
+1\le q:&\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q)\le_{\Lambda}\log Z^{\mathrm{op}}_{a+c,b}(q)\le_{\Lambda}b\log q+\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q).
+\end{array}`),
+      paragraph([
+        "証明は、両端の値 ", math(String.raw`q^{b}Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)`), " と ",
+        math(String.raw`Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)`), " の対数を ", ref("claim_log_additive"), " と ",
+        ref("claim_log_power"), " で開き、", ref("claim_open_rectangle_gluing_inequality_rational"),
+        " の有理数の比較を ", ref("claim_rational_log_order_iff"), " で ", math(String.raw`\Lambda`), " へ移すものだった。",
+      ]),
+    ],
+  },
+  {
+    id: "note_thermodynamic_limit_def_open_square_realized_lower_set_free_energy_density_archived",
+    targets: ["def_open_square_realized_lower_set", "def_periodic_free_energy_density_le_one"],
+    title: { text: "参照用: 開境界正方形の自由エネルギー密度と、周期境界の密度との一致（本文から退避）" },
+    body: [
+      paragraph([
+        "旧定義「下組の実現像の上限としての開境界正方形の自由エネルギー密度（実数体への脱出: 完備性）」と、",
+        "旧定義「周期境界の自由エネルギー密度」に添えていた等式 ", math(String.raw`f^{\mathrm{per}}(q)=f^{\mathrm{op}}(q)`),
+        "。どの主定理の証明も引かないので本文に置かない。",
+        "熱力学極限の段は周期境界の密度 ", ref("def_periodic_free_energy_density_le_one"),
+        " を直接扱い、その上限が定まることは開境界正方形の実現像 ", ref("def_open_square_realized_lower_set"),
+        " が空でなく上に有界であることから引く。開境界正方形の側で上限を取った実数は使わない。",
+        "Lean の具体版は lean/archive/thermodynamic-limit-unused-claims/ の OpenSquareFreeEnergyDensitySupremum・PeriodicFreeEnergyDensityEqOpenSquare に保管した。",
+      ]),
+      paragraph([
+        math(String.raw`q\in\mathbb{Q}_{>0}`), " に対し、", ref("def_open_square_realized_lower_set"),
+        " の実現像が空でなく上に有界であることと実数体の完備性から、",
+      ]),
+      displayMath(String.raw`f^{\mathrm{op}}(q):=\sup\rho_{\mathbb{R}}\bigl(A^{\mathrm{op}}(q)\bigr)\ \in\ \mathbb{R}`),
+      paragraph([
+        "と定めていた。上限の定義により、任意の ", math(String.raw`\mu\in A^{\mathrm{op}}(q)`), " で ",
+        math(String.raw`\rho_{\mathbb{R}}(\mu)\le f^{\mathrm{op}}(q)`), "（上界である）、任意の ", math(String.raw`b\in\mathbb{R}`),
+        " について全ての ", math(String.raw`\mu\in A^{\mathrm{op}}(q)`), " で ", math(String.raw`\rho_{\mathbb{R}}(\mu)\le b`),
+        " ならば ", math(String.raw`f^{\mathrm{op}}(q)\le b`), "（最小である）という二つの特徴づけを添えていた。",
+        math(String.raw`0<q\le1`), " では ", ref("claim_periodic_density_lower_set_eq_open_square_le_one"),
+        " により上限を取る二つの集合が等しいので、同じ集合の上限として ", math(String.raw`f^{\mathrm{per}}(q)=f^{\mathrm{op}}(q)`),
+        " が従う。",
+      ]),
+    ],
+  },
+  {
+    id: "note_thermodynamic_limit_def_open_square_free_entropy_density_per_prime_value_archived",
+    targets: ["def_open_square_free_entropy_density"],
+    title: { text: "参照用: 開境界正方形の自由エントロピー密度の各素数での値（本文から退避）" },
+    body: [
+      paragraph([
+        "旧定義に添えていた等式。どの証明も引かないので本文に置かない（定義を使う証明は、有理数倍と ",
+        math(String.raw`\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`), " の性質を直接引く）。",
+        "Lean の具体版は消した。SageMath の検算からも外した。",
+        math(String.raw`L\ge1`), "、", math(String.raw`q\in\mathbb{Q}_{>0}`), "、素数 ", math(String.raw`p`), " について次の三段だった（",
+        ref("def_rational_log_order_group"), " の有理数倍と ", math(String.raw`\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`), " の定義、",
+        math(String.raw`\mathbb{Q}`), " の積）。",
+      ]),
+      displayMath(String.raw`\bigl(\Psi^{\mathrm{op}}_L(q)\bigr)(p)=\frac{1}{L^2}\,\bigl(\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\log Z^{\mathrm{op}}_{L,L}(q))\bigr)(p)=\frac{1}{L^2}\,\bigl((\log Z^{\mathrm{op}}_{L,L}(q))(p)/1\bigr)=\frac{(\log Z^{\mathrm{op}}_{L,L}(q))(p)}{L^2}\ \in\ \mathbb{Q}`),
+    ],
+  },
 ]);

@@ -2,7 +2,7 @@
 
 ## 対象
 
-**対象ラベル**: `claim_open_rectangle_gluing_inequality_log`
+**退避した対象ラベル**: `claim_open_rectangle_gluing_inequality_log`
 
 - 実行日: 2026-08-16
 - 状態: PASS（形 $(a,b,c)$ 10 通り × 正の有理点 9 点 × 二つの座標の向き、1700 検査。所要 10 秒）
@@ -37,5 +37,5 @@ $Z^{\mathrm{op}}_{a+c,b}\to Z^{\mathrm{op}}_{a,b+c}$ と置き換えた同じ段
 ## 実行方法
 
 ```sh
-sage sagemath/check/open-rectangle-gluing-inequality-log/check.sage
+sage sagemath/archive/open-rectangle-gluing-inequality-log/check.sage
 ```

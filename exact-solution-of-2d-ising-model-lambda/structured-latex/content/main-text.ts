@@ -72917,14 +72917,10 @@ Z^{\mathrm{op}}_{a,b}(q)
                       habitat: "Q",
                       lean: [
                         "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_glueFirst_bounds_of_le_one",
-                        "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_glueFirst_bounds_of_one_le",
                         "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_glueSecond_bounds_of_le_one",
-                        "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_glueSecond_bounds_of_one_le",
                         "Ising2DLambda.NecSuf.ThermodynamicLimit.sum_pow_glue_bounds_necSuf",
                         "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_glueFirst_bounds_of_le_one_from_necSuf",
-                        "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_glueFirst_bounds_of_one_le_from_necSuf",
                         "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_glueSecond_bounds_of_le_one_from_necSuf",
-                        "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_glueSecond_bounds_of_one_le_from_necSuf",
                       ],
                       verification: ["sagemath/check/open-rectangle-gluing-inequality-rational"],
                       statement: [
@@ -72936,7 +72932,9 @@ Z^{\mathrm{op}}_{a,b}(q)
                           math(String.raw`b\ge1`),
                           "、",
                           math(String.raw`c\ge1`),
-                          " と、正の有理数 ",
+                          " と、",
+                          math(String.raw`0<q\le1`),
+                          " を満たす正の有理数 ",
                           math(String.raw`q\in\mathbb{Q}_{>0}`),
                           " を任意に取る（開境界分配多項式の正の有理点での値は ",
                           ref("def_open_rectangle_partition_value_at_positive_rational"),
@@ -72948,27 +72946,13 @@ Z^{\mathrm{op}}_{a,b}(q)
                           math(String.raw`\mathbb{Q}`),
                           " の順序）。第一の座標の向きに接ぐと、次が成り立つ。",
                         ]),
-                        displayMath(String.raw`\begin{array}{ll}
-0<q\le1:&
-q^b Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)
+                        displayMath(String.raw`q^b Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)
 \le Z^{\mathrm{op}}_{a+c,b}(q)
-\le Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q),\\[2mm]
-1\le q:&
-Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)
-\le Z^{\mathrm{op}}_{a+c,b}(q)
-\le q^b Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q).
-\end{array}`),
+\le Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q).`),
                         paragraph(["第二の座標の向きに接ぐと、同様に次が成り立つ。"]),
-                        displayMath(String.raw`\begin{array}{ll}
-0<q\le1:&
-q^a Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{a,c}(q)
+                        displayMath(String.raw`q^a Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{a,c}(q)
 \le Z^{\mathrm{op}}_{a,b+c}(q)
-\le Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{a,c}(q),\\[2mm]
-1\le q:&
-Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{a,c}(q)
-\le Z^{\mathrm{op}}_{a,b+c}(q)
-\le q^a Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{a,c}(q).
-\end{array}`),
+\le Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{a,c}(q).`),
                       ],
                       proof: [
                         paragraph([
@@ -73048,8 +73032,6 @@ Z^{\mathrm{op}}_{a+c,b}(q)
 &&\bigl(\because\ q^{m+n}=q^m q^n\bigr)
 \end{aligned}`),
                         paragraph([
-                          math(String.raw`0<q\le1`),
-                          " の場合、",
                           math(String.raw`0\le s^{\leftrightarrow}_{a,c;b}(\sigma,\tau)\le b`),
                           " に対する自然数冪の順序から",
                         ]),
@@ -73083,14 +73065,7 @@ q^{\,b^{\mathrm{op}}_{a,b}(\sigma)}q^{\,b^{\mathrm{op}}_{c,b}(\tau)}
 &&\bigl(\because\ \blkref{def_open_rectangle_partition_value_at_positive_rational}\bigr)
 \end{aligned}`),
                         paragraph([
-                          "であり、第一の場合の二つの不等式を得る。",
-                          math(String.raw`1\le q`),
-                          " の場合は自然数冪の順序が",
-                        ]),
-                        displayMath(String.raw`1\le q^{\,s^{\leftrightarrow}_{a,c;b}(\sigma,\tau)}\le q^b
-\qquad\bigl(\because\ 1\le q\text{ と }0\le s^{\leftrightarrow}_{a,c;b}(\sigma,\tau)\le b\text{ から自然数冪の順序}\bigr)`),
-                        paragraph([
-                          "となる。同じ項ごとの乗法、有限和、上の積への分解を順に適用すると、第二の場合の二つの不等式を得る。",
+                          "であり、二つの不等式を得る。",
                         ]),
                         paragraph([
                           "第二の座標の向きでは、下側と上側への制限を ",
@@ -73113,194 +73088,13 @@ q^{\,b^{\mathrm{op}}_{a,b}(\sigma)}q^{\,b^{\mathrm{op}}_{c,b}(\tau)}
                           math(String.raw`b`),
                           " を接合面の長さ ",
                           math(String.raw`a`),
-                          " へ置き換えた同じ全単射・破れボンド数の分解・項ごとの評価により、第二の座標の向きの二場合も従う。",
+                          " へ置き換えた同じ全単射・破れボンド数の分解・項ごとの評価により、第二の座標の向きの二つの不等式も従う。",
                         ]),
                         paragraph([
                           "以上で使ったのは、有理数の四則と順序（正の元を掛けても順序が保たれること）、正の有理数の自然数冪の順序、",
                           "有限和・有限積だけであり、実数体は現れない。各項 ",
                           math(String.raw`q^{\,b^{\mathrm{op}}_{a,b}(\sigma)+b^{\mathrm{op}}_{c,b}(\tau)}`),
                           " が正であることは、正の有理数の自然数冪が正であることによる。",
-                        ]),
-                      ],
-                    },
-                },
-                {
-                  role: "supportingClaim",
-                  element:
-                    {
-                      id: "thermodynamic_limit_claim_open_rectangle_gluing_inequality_log",
-                      kind: "claim",
-                      title: { text: "開境界長方形の接合不等式の対数化（Λ の鎖）" },
-                      labels: ["claim_open_rectangle_gluing_inequality_log"],
-                      habitat: "Lambda",
-                      verification: ["sagemath/check/open-rectangle-gluing-inequality-log"],
-                      lean: [
-                        "Ising2DLambda.ThermodynamicLimit.logRat_gluingLowerValue_eq",
-                        "Ising2DLambda.ThermodynamicLimit.logRat_gluingUpperValue_eq",
-                        "Ising2DLambda.ThermodynamicLimit.logOrderLE_openRectangleGlueFirstLog_bounds_of_le_one",
-                        "Ising2DLambda.ThermodynamicLimit.logOrderLE_openRectangleGlueFirstLog_bounds_of_one_le",
-                        "Ising2DLambda.ThermodynamicLimit.logOrderLE_openRectangleGlueSecondLog_bounds_of_le_one",
-                        "Ising2DLambda.ThermodynamicLimit.logOrderLE_openRectangleGlueSecondLog_bounds_of_one_le",
-                        "Ising2DLambda.NecSuf.ThermodynamicLimit.twoSided_bounds_transport_through_monotone_map_necSuf",
-                        "Ising2DLambda.ThermodynamicLimit.logOrderLE_openRectangleGlueFirstLog_bounds_of_le_one_from_necSuf",
-                        "Ising2DLambda.ThermodynamicLimit.logOrderLE_openRectangleGlueFirstLog_bounds_of_one_le_from_necSuf",
-                        "Ising2DLambda.ThermodynamicLimit.logOrderLE_openRectangleGlueSecondLog_bounds_of_le_one_from_necSuf",
-                        "Ising2DLambda.ThermodynamicLimit.logOrderLE_openRectangleGlueSecondLog_bounds_of_one_le_from_necSuf",
-                      ],
-                      statement: [
-                        paragraph([
-                          math(String.raw`a,b,c\in\mathbb{N}`),
-                          "、",
-                          math(String.raw`a\ge1`),
-                          "、",
-                          math(String.raw`b\ge1`),
-                          "、",
-                          math(String.raw`c\ge1`),
-                          " と、正の有理数 ",
-                          math(String.raw`q\in\mathbb{Q}_{>0}`),
-                          " を任意に取る。第一の座標の向きに接ぐと、次が成り立つ。",
-                        ]),
-                        displayMath(String.raw`\begin{array}{ll}
-0<q\le1:&
-b\,\log q+\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q)
-\ \le_{\Lambda}\ \log Z^{\mathrm{op}}_{a+c,b}(q)
-\ \le_{\Lambda}\ \log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q),\\[2mm]
-1\le q:&
-\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q)
-\ \le_{\Lambda}\ \log Z^{\mathrm{op}}_{a+c,b}(q)
-\ \le_{\Lambda}\ b\,\log q+\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q).
-\end{array}`),
-                        paragraph(["第二の座標の向きに接ぐと、同様に次が成り立つ。"]),
-                        displayMath(String.raw`\begin{array}{ll}
-0<q\le1:&
-a\,\log q+\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{a,c}(q)
-\ \le_{\Lambda}\ \log Z^{\mathrm{op}}_{a,b+c}(q)
-\ \le_{\Lambda}\ \log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{a,c}(q),\\[2mm]
-1\le q:&
-\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{a,c}(q)
-\ \le_{\Lambda}\ \log Z^{\mathrm{op}}_{a,b+c}(q)
-\ \le_{\Lambda}\ a\,\log q+\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{a,c}(q).
-\end{array}`),
-                        paragraph([
-                          "ここで ",
-                          math(String.raw`Z^{\mathrm{op}}_{a,b}(q),\ Z^{\mathrm{op}}_{c,b}(q),\ Z^{\mathrm{op}}_{a,c}(q),\ Z^{\mathrm{op}}_{a+c,b}(q),\ Z^{\mathrm{op}}_{a,b+c}(q)\in\mathbb{Q}_{>0}`),
-                          " は開境界分配多項式の正の有理点での値（",
-                          ref("def_open_rectangle_partition_value_at_positive_rational"),
-                          "。正値性は ",
-                          ref("claim_open_rectangle_value_at_rational_is_positive"),
-                          "）、",
-                          math(String.raw`\log:\mathbb{Q}_{>0}\to\Lambda`),
-                          " は ",
-                          ref("def_rational_log"),
-                          " の対数、整数倍 ",
-                          math(String.raw`b\,\cdot`),
-                          "、",
-                          math(String.raw`a\,\cdot`),
-                          " と加法は ",
-                          ref("def_log_order_group"),
-                          "、",
-                          math(String.raw`\le_{\Lambda}`),
-                          " は ",
-                          ref("def_log_order_group_order"),
-                          " の順序である。",
-                          ref("claim_open_rectangle_gluing_inequality_rational"),
-                          " の四つの評価の両辺の対数を取ったものであり、実数体も実対数も現れない。",
-                        ]),
-                      ],
-                      proof: [
-                        paragraph([
-                          "第一の座標の向きを示す。準備として 2 つ置く。第一に、",
-                          ref("claim_open_rectangle_value_at_rational_is_positive"),
-                          " を ",
-                          math(String.raw`(a,b):=(a,b)`),
-                          "、",
-                          math(String.raw`(a,b):=(c,b)`),
-                          "、",
-                          math(String.raw`(a,b):=(a+c,b)`),
-                          " で読んで ",
-                          math(String.raw`Z^{\mathrm{op}}_{a,b}(q),\ Z^{\mathrm{op}}_{c,b}(q),\ Z^{\mathrm{op}}_{a+c,b}(q)\in\mathbb{Q}_{>0}`),
-                          " である。また ",
-                          math(String.raw`q\in\mathbb{Q}_{>0}`),
-                          " なので、正の有理数の自然数冪と正の有理数どうしの積は正であることから、",
-                          math(String.raw`q^{b}Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)`),
-                          " と ",
-                          math(String.raw`Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)`),
-                          " はいずれも ",
-                          math(String.raw`\mathbb{Q}_{>0}`),
-                          " の元であり、対数 ",
-                          ref("def_rational_log"),
-                          " を施せる。第二に、",
-                          ref("claim_open_rectangle_gluing_inequality_rational"),
-                          " の第一の座標の向きの二つの評価の両端の値の対数を、",
-                          math(String.raw`\Lambda`),
-                          " の中で開く。",
-                        ]),
-                        displayMath(String.raw`\begin{aligned}
-\log\bigl(q^{b}Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)\bigr)
-&=\log\bigl(q^{b}\bigr)+\log\bigl(Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)\bigr)
-&&(\because\ \blkref{claim_log_additive}\text{ を適用でき、両因子は準備の第一により }\mathbb{Q}_{>0}\text{ の元})\\
-&=b\,\log q+\log\bigl(Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)\bigr)
-&&(\because\ \blkref{claim_log_power}\text{ を }k:=b\text{ で用い、整数倍は }\blkref{def_log_order_group})\\
-&=b\,\log q+\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q)
-&&(\because\ \blkref{claim_log_additive})
-\end{aligned}`),
-                        displayMath(String.raw`\begin{aligned}
-\log\bigl(Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)\bigr)
-&=\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q)
-&&(\because\ \blkref{claim_log_additive})
-\end{aligned}`),
-                        paragraph([
-                          math(String.raw`0<q\le1`),
-                          " とする。主張の左の元から始める次の一続きで示す。",
-                        ]),
-                        displayMath(String.raw`\begin{aligned}
-b\,\log q+\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q)
-&=\log\bigl(q^{b}Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)\bigr)
-&&(\because\ \text{準備の第二の前半を右辺から左辺の向きで読む})\\
-&\le_{\Lambda}\log Z^{\mathrm{op}}_{a+c,b}(q)
-&&(\because\ \blkref{claim_rational_log_order_iff}\text{ で }\blkref{claim_open_rectangle_gluing_inequality_rational}\text{ の第一の座標の向き・}0<q\le1\text{ の下からの評価を移す})\\
-&\le_{\Lambda}\log\bigl(Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)\bigr)
-&&(\because\ \blkref{claim_rational_log_order_iff}\text{ で }\blkref{claim_open_rectangle_gluing_inequality_rational}\text{ の第一の座標の向き・}0<q\le1\text{ の上からの評価を移す})\\
-&=\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q)
-&&(\because\ \text{準備の第二の後半})
-\end{aligned}`),
-                        paragraph([
-                          "この鎖の第二行までが主張の左の不等式、第三行から第四行までが主張の右の不等式である。",
-                          math(String.raw`1\le q`),
-                          " の場合は、",
-                          ref("claim_open_rectangle_gluing_inequality_rational"),
-                          " の二つの評価の向きがともに反転するので、主張の左の元から始める同じ形の一続きで示す。",
-                        ]),
-                        displayMath(String.raw`\begin{aligned}
-\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q)
-&=\log\bigl(Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)\bigr)
-&&(\because\ \text{準備の第二の後半を右辺から左辺の向きで読む})\\
-&\le_{\Lambda}\log Z^{\mathrm{op}}_{a+c,b}(q)
-&&(\because\ \blkref{claim_rational_log_order_iff}\text{ で }\blkref{claim_open_rectangle_gluing_inequality_rational}\text{ の第一の座標の向き・}1\le q\text{ の下からの評価を移す})\\
-&\le_{\Lambda}\log\bigl(q^{b}Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{c,b}(q)\bigr)
-&&(\because\ \blkref{claim_rational_log_order_iff}\text{ で }\blkref{claim_open_rectangle_gluing_inequality_rational}\text{ の第一の座標の向き・}1\le q\text{ の上からの評価を移す})\\
-&=b\,\log q+\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q)
-&&(\because\ \text{準備の第二の前半})
-\end{aligned}`),
-                        paragraph([
-                          "第二の座標の向きは、上の準備と二本の鎖で ",
-                          math(String.raw`Z^{\mathrm{op}}_{c,b}(q)`),
-                          " を ",
-                          math(String.raw`Z^{\mathrm{op}}_{a,c}(q)`),
-                          " へ、",
-                          math(String.raw`Z^{\mathrm{op}}_{a+c,b}(q)`),
-                          " を ",
-                          math(String.raw`Z^{\mathrm{op}}_{a,b+c}(q)`),
-                          " へ、指数と整数倍の ",
-                          math(String.raw`b`),
-                          " を ",
-                          math(String.raw`a`),
-                          " へ置き換え、",
-                          ref("claim_open_rectangle_gluing_inequality_rational"),
-                          " の第二の座標の向きの評価を移すことで、段ごとに同じ根拠で従う。",
-                        ]),
-                        paragraph([
-                          "使ったのは、開境界長方形の接合不等式（正の有理点）、対数が順序を保ちかつ反映すること、対数の加法性と冪の法則だけであり、比較はすべて有理数の比較である。実数体も実対数も現れない。",
                         ]),
                       ],
                     },
@@ -73316,10 +73110,8 @@ b\,\log q+\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q)
                       habitat: "Q",
                       lean: [
                         "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_iteratedGlueFirst_bounds_of_le_one",
-                        "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_iteratedGlueFirst_bounds_of_one_le",
                         "Ising2DLambda.NecSuf.ThermodynamicLimit.iterated_glue_pow_bounds_necSuf",
                         "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_iteratedGlueFirst_bounds_of_le_one_from_necSuf",
-                        "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_iteratedGlueFirst_bounds_of_one_le_from_necSuf",
                       ],
                       verification: ["sagemath/check/open-rectangle-iterated-gluing-first-rational"],
                       statement: [
@@ -73331,7 +73123,9 @@ b\,\log q+\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q)
                           math(String.raw`b\ge1`),
                           "、",
                           math(String.raw`k\ge1`),
-                          " と、正の有理数 ",
+                          " と、",
+                          math(String.raw`0<q\le1`),
+                          " を満たす正の有理数 ",
                           math(String.raw`q\in\mathbb{Q}_{>0}`),
                           " を任意に取る（開境界分配多項式の正の有理点での値は ",
                           ref("def_open_rectangle_partition_value_at_positive_rational"),
@@ -73345,16 +73139,9 @@ b\,\log q+\log Z^{\mathrm{op}}_{a,b}(q)+\log Z^{\mathrm{op}}_{c,b}(q)
                           math(String.raw`k`),
                           " 個接ぐと、次が成り立つ。",
                         ]),
-                        displayMath(String.raw`\begin{array}{ll}
-0<q\le1:&
-q^{(k-1)b}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k
+                        displayMath(String.raw`q^{(k-1)b}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k
 \le Z^{\mathrm{op}}_{ka,b}(q)
-\le\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k,\\[2mm]
-1\le q:&
-\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k
-\le Z^{\mathrm{op}}_{ka,b}(q)
-\le q^{(k-1)b}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k.
-\end{array}`),
+\le\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k.`),
                       ],
                       proof: [
                         paragraph([
@@ -73375,11 +73162,9 @@ q^{(1-1)b}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^1
 &&\bigl(\because u^1=u\bigr)
 \end{aligned}`),
                         paragraph([
-                          "なので、二場合の左右の評価はいずれも等号で成り立つ。",
+                          "なので、左右の評価はいずれも等号で成り立つ。",
                           math(String.raw`k\ge1`),
-                          " で主張が成り立つと仮定する。まず ",
-                          math(String.raw`0<q\le1`),
-                          " とする。接合不等式（",
+                          " で主張が成り立つと仮定する。接合不等式（",
                           ref("claim_open_rectangle_gluing_inequality_rational"),
                           "）を一辺が ",
                           math(String.raw`ka`),
@@ -73416,40 +73201,6 @@ Z^{\mathrm{op}}_{(k+1)a,b}(q)
 &=\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^{k+1}
 &&\bigl(\because\ \text{冪の指数法則}\bigr)
 \end{aligned}`),
-                        paragraph([
-                          "となる。次に ",
-                          math(String.raw`1\le q`),
-                          " とする。同じ接合不等式と帰納法の仮定により、下からの評価は",
-                        ]),
-                        displayMath(String.raw`\begin{aligned}
-\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^{k+1}
-&=\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^kZ^{\mathrm{op}}_{a,b}(q)
-&&\bigl(\because\ \text{冪の指数法則}\bigr)\\
-&\le Z^{\mathrm{op}}_{ka,b}(q)Z^{\mathrm{op}}_{a,b}(q)
-&&\bigl(\because\ \text{帰納法の下からの評価と正数の乗法、}Z^{\mathrm{op}}_{a,b}(q)>0\text{（}\blkref{claim_open_rectangle_value_at_rational_is_positive}\text{）}\bigr)\\
-&\le Z^{\mathrm{op}}_{(k+1)a,b}(q)
-&&\bigl(\because\ \blkref{claim_open_rectangle_gluing_inequality_rational}\bigr)
-\end{aligned}`),
-                        paragraph(["となり、上からの評価は"]),
-                        displayMath(String.raw`\begin{aligned}
-Z^{\mathrm{op}}_{(k+1)a,b}(q)
-&\le q^b Z^{\mathrm{op}}_{ka,b}(q)Z^{\mathrm{op}}_{a,b}(q)
-&&\bigl(\because\ \blkref{claim_open_rectangle_gluing_inequality_rational}\bigr)\\
-&\le q^b\!\left(q^{(k-1)b}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k\right)
-  Z^{\mathrm{op}}_{a,b}(q)
-&&\bigl(\because\ \text{帰納法の上からの評価と正数の乗法、}Z^{\mathrm{op}}_{a,b}(q)>0\text{（}\blkref{claim_open_rectangle_value_at_rational_is_positive}\text{）}\bigr)\\
-&=q^b q^{(k-1)b}\!\left(\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k
-  Z^{\mathrm{op}}_{a,b}(q)\right)
-&&\bigl(\because\ \text{有理数の積の結合則}\bigr)\\
-&=q^b q^{(k-1)b}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^{k+1}
-&&\bigl(\because\ \text{冪の指数法則}\bigr)\\
-&=q^{b+(k-1)b}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^{k+1}
-&&\bigl(\because\ \text{冪の指数法則}\bigr)\\
-&=q^{kb}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^{k+1}
-&&\bigl(\because b+(k-1)b=kb\bigr)\\
-&=q^{((k+1)-1)b}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^{k+1}
-&&\bigl(\because k=(k+1)-1\bigr)
-\end{aligned}`),
                         paragraph(["となる。したがって帰納法により、任意の ", math(String.raw`k\ge1`), " で主張が成り立つ。以上で使ったのは、有理数の四則と順序（正の元を掛けても順序が保たれること）、正の有理数の自然数冪、有限積、および接合不等式（正の有理点）だけであり、実数体は現れない。"]),
                       ],
                     },
@@ -73465,10 +73216,8 @@ Z^{\mathrm{op}}_{(k+1)a,b}(q)
                       habitat: "Q",
                       lean: [
                         "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_iteratedGlueSecond_bounds_of_le_one",
-                        "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_iteratedGlueSecond_bounds_of_one_le",
                         "Ising2DLambda.NecSuf.ThermodynamicLimit.iterated_glue_pow_bounds_necSuf",
                         "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_iteratedGlueSecond_bounds_of_le_one_from_necSuf",
-                        "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_iteratedGlueSecond_bounds_of_one_le_from_necSuf",
                       ],
                       verification: ["sagemath/check/open-rectangle-iterated-gluing-second-rational"],
                       statement: [
@@ -73480,7 +73229,9 @@ Z^{\mathrm{op}}_{(k+1)a,b}(q)
                           math(String.raw`b\ge1`),
                           "、",
                           math(String.raw`k\ge1`),
-                          " と、正の有理数 ",
+                          " と、",
+                          math(String.raw`0<q\le1`),
+                          " を満たす正の有理数 ",
                           math(String.raw`q\in\mathbb{Q}_{>0}`),
                           " を任意に取る（開境界分配多項式の正の有理点での値は ",
                           ref("def_open_rectangle_partition_value_at_positive_rational"),
@@ -73494,16 +73245,9 @@ Z^{\mathrm{op}}_{(k+1)a,b}(q)
                           math(String.raw`k`),
                           " 個接ぐと、次が成り立つ。",
                         ]),
-                        displayMath(String.raw`\begin{array}{ll}
-0<q\le1:&
-q^{(k-1)a}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k
+                        displayMath(String.raw`q^{(k-1)a}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k
 \le Z^{\mathrm{op}}_{a,kb}(q)
-\le\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k,\\[2mm]
-1\le q:&
-\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k
-\le Z^{\mathrm{op}}_{a,kb}(q)
-\le q^{(k-1)a}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k.
-\end{array}`),
+\le\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k.`),
                       ],
                       proof: [
                         paragraph([
@@ -73524,11 +73268,9 @@ q^{(1-1)a}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^1
 &&\bigl(\because u^1=u\bigr)
 \end{aligned}`),
                         paragraph([
-                          "なので、二場合の左右の評価はいずれも等号で成り立つ。",
+                          "なので、左右の評価はいずれも等号で成り立つ。",
                           math(String.raw`k\ge1`),
-                          " で主張が成り立つと仮定する。まず ",
-                          math(String.raw`0<q\le1`),
-                          " とする。接合不等式（",
+                          " で主張が成り立つと仮定する。接合不等式（",
                           ref("claim_open_rectangle_gluing_inequality_rational"),
                           "）を第二座標の長さが ",
                           math(String.raw`kb`),
@@ -73565,40 +73307,6 @@ Z^{\mathrm{op}}_{a,(k+1)b}(q)
 &=\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^{k+1}
 &&\bigl(\because\ \text{冪の指数法則}\bigr)
 \end{aligned}`),
-                        paragraph([
-                          "となる。次に ",
-                          math(String.raw`1\le q`),
-                          " とする。同じ接合不等式と帰納法の仮定により、下からの評価は",
-                        ]),
-                        displayMath(String.raw`\begin{aligned}
-\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^{k+1}
-&=\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^kZ^{\mathrm{op}}_{a,b}(q)
-&&\bigl(\because\ \text{冪の指数法則}\bigr)\\
-&\le Z^{\mathrm{op}}_{a,kb}(q)Z^{\mathrm{op}}_{a,b}(q)
-&&\bigl(\because\ \text{帰納法の下からの評価と正数の乗法、}Z^{\mathrm{op}}_{a,b}(q)>0\text{（}\blkref{claim_open_rectangle_value_at_rational_is_positive}\text{）}\bigr)\\
-&\le Z^{\mathrm{op}}_{a,(k+1)b}(q)
-&&\bigl(\because\ \blkref{claim_open_rectangle_gluing_inequality_rational}\bigr)
-\end{aligned}`),
-                        paragraph(["となり、上からの評価は"]),
-                        displayMath(String.raw`\begin{aligned}
-Z^{\mathrm{op}}_{a,(k+1)b}(q)
-&\le q^a Z^{\mathrm{op}}_{a,kb}(q)Z^{\mathrm{op}}_{a,b}(q)
-&&\bigl(\because\ \blkref{claim_open_rectangle_gluing_inequality_rational}\bigr)\\
-&\le q^a\!\left(q^{(k-1)a}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k\right)
-  Z^{\mathrm{op}}_{a,b}(q)
-&&\bigl(\because\ \text{帰納法の上からの評価と正数の乗法、}Z^{\mathrm{op}}_{a,b}(q)>0\text{（}\blkref{claim_open_rectangle_value_at_rational_is_positive}\text{）}\bigr)\\
-&=q^a q^{(k-1)a}\!\left(\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^k
-  Z^{\mathrm{op}}_{a,b}(q)\right)
-&&\bigl(\because\ \text{有理数の積の結合則}\bigr)\\
-&=q^a q^{(k-1)a}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^{k+1}
-&&\bigl(\because\ \text{冪の指数法則}\bigr)\\
-&=q^{a+(k-1)a}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^{k+1}
-&&\bigl(\because\ \text{冪の指数法則}\bigr)\\
-&=q^{ka}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^{k+1}
-&&\bigl(\because a+(k-1)a=ka\bigr)\\
-&=q^{((k+1)-1)a}\bigl(Z^{\mathrm{op}}_{a,b}(q)\bigr)^{k+1}
-&&\bigl(\because k=(k+1)-1\bigr)
-\end{aligned}`),
                         paragraph(["となる。したがって帰納法により、任意の ", math(String.raw`k\ge1`), " で主張が成り立つ。以上で使ったのは、有理数の四則と順序（正の元を掛けても順序が保たれること）、正の有理数の自然数冪、有限積、および接合不等式（正の有理点）だけであり、実数体は現れない。"]),
                       ],
                     },
@@ -73614,10 +73322,8 @@ Z^{\mathrm{op}}_{a,(k+1)b}(q)
                       habitat: "Q",
                       lean: [
                         "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_squareBlockTiling_bounds_of_le_one",
-                        "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_squareBlockTiling_bounds_of_one_le",
                         "Ising2DLambda.NecSuf.ThermodynamicLimit.two_direction_pow_bounds_necSuf",
                         "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_squareBlockTiling_bounds_of_le_one_from_necSuf",
-                        "Ising2DLambda.ThermodynamicLimit.openPartitionValueRat_squareBlockTiling_bounds_of_one_le_from_necSuf",
                       ],
                       verification: ["sagemath/check/open-square-block-tiling-rational"],
                       statement: [
@@ -73627,7 +73333,9 @@ Z^{\mathrm{op}}_{a,(k+1)b}(q)
                           math(String.raw`a\ge1`),
                           "、",
                           math(String.raw`k\ge1`),
-                          " と、正の有理数 ",
+                          " と、",
+                          math(String.raw`0<q\le1`),
+                          " を満たす正の有理数 ",
                           math(String.raw`q\in\mathbb{Q}_{>0}`),
                           " を任意に取る（開境界分配多項式の正の有理点での値は ",
                           ref("def_open_rectangle_partition_value_at_positive_rational"),
@@ -73645,17 +73353,9 @@ Z^{\mathrm{op}}_{a,(k+1)b}(q)
                           math(String.raw`k^2`),
                           " 個で敷き詰めると、次が成り立つ。",
                         ]),
-                        displayMath(String.raw`\begin{array}{ll}
-0<q\le1:&
-q^{(k-1)(ka)}\!\left(q^{(k-1)a}\bigl(Z^{\mathrm{op}}_{a,a}(q)\bigr)^k\right)^k
+                        displayMath(String.raw`q^{(k-1)(ka)}\!\left(q^{(k-1)a}\bigl(Z^{\mathrm{op}}_{a,a}(q)\bigr)^k\right)^k
 \le Z^{\mathrm{op}}_{ka,ka}(q)
-\le\left(\bigl(Z^{\mathrm{op}}_{a,a}(q)\bigr)^k\right)^k,\\[2mm]
-1\le q:&
-\left(\bigl(Z^{\mathrm{op}}_{a,a}(q)\bigr)^k\right)^k
-\le Z^{\mathrm{op}}_{ka,ka}(q)
-\le q^{(k-1)(ka)}\!\left(q^{(k-1)a}
-\bigl(Z^{\mathrm{op}}_{a,a}(q)\bigr)^k\right)^k.
-\end{array}`),
+\le\left(\bigl(Z^{\mathrm{op}}_{a,a}(q)\bigr)^k\right)^k.`),
                       ],
                       proof: [
                         paragraph([
@@ -73684,8 +73384,7 @@ q^{(k-1)(ka)}\!\left(q^{(k-1)a}\bigl(Z^{\mathrm{op}}_{a,a}(q)\bigr)^k\right)^k
                           "。正の元を掛けても順序が保たれることを二度使う）。",
                         ]),
                         paragraph([
-                          math(String.raw`0<q\le1`),
-                          " とする。第一座標方向の反復接合評価（",
+                          "第一座標方向の反復接合評価（",
                           ref("claim_open_rectangle_iterated_gluing_first_rational"),
                           "）を ",
                           math(String.raw`b=a`),
@@ -73721,25 +73420,7 @@ q^{(k-1)(ka)}\!\left(q^{(k-1)a}\bigl(Z^{\mathrm{op}}_{a,a}(q)\bigr)^k\right)^k
 &&\bigl(\because\ \text{上の上からの評価}\bigr)
 \end{aligned}`),
                         paragraph([
-                          "となる。",
-                          math(String.raw`1\le q`),
-                          " の場合は、二つの反復接合評価の向きがともに反転する。同じ順に第一座標方向、",
-                          "次いで第二座標方向へ適用すると、",
-                        ]),
-                        displayMath(String.raw`\begin{aligned}
-\left(\bigl(Z^{\mathrm{op}}_{a,a}(q)\bigr)^k\right)^k
-&\le\bigl(Z^{\mathrm{op}}_{ka,a}(q)\bigr)^k
-&&\bigl(\because\ \blkref{claim_open_rectangle_iterated_gluing_first_rational}\ \text{と準備（自然数冪は底の順序を保つ）}\bigr)\\
-&\le Z^{\mathrm{op}}_{ka,ka}(q)
-&&\bigl(\because\ \blkref{claim_open_rectangle_iterated_gluing_second_rational}\bigr)\\
-&\le q^{(k-1)(ka)}\bigl(Z^{\mathrm{op}}_{ka,a}(q)\bigr)^k
-&&\bigl(\because\ \blkref{claim_open_rectangle_iterated_gluing_second_rational}\bigr)\\
-&\le q^{(k-1)(ka)}\!\left(q^{(k-1)a}
-  \bigl(Z^{\mathrm{op}}_{a,a}(q)\bigr)^k\right)^k
-&&\bigl(\because\ \blkref{claim_open_rectangle_iterated_gluing_first_rational}\ \text{と準備、正数 }q^{(k-1)(ka)}\text{ の乗法}\bigr)
-\end{aligned}`),
-                        paragraph([
-                          "を得る。以上で使ったのは、有理数の四則と順序（正の元を掛けても順序が保たれること）、正の有理数の自然数冪、および二方向の反復接合評価（正の有理点）だけであり、実数体は現れない。",
+                          "となる。以上で使ったのは、有理数の四則と順序（正の元を掛けても順序が保たれること）、正の有理数の自然数冪、および二方向の反復接合評価（正の有理点）だけであり、実数体は現れない。",
                         ]),
                       ],
                     },
@@ -74092,7 +73773,6 @@ q^{2L}\sum_{\tau\in\Sigma^{\mathrm{op}}_{L,L}}q^{\,b^{\mathrm{op}}_{L,L}(\tau)}
                   verification: ["sagemath/check/open-square-free-entropy-density"],
                   lean: [
                     "Ising2DLambda.ThermodynamicLimit.openScaledFreeEntropy",
-                    "Ising2DLambda.ThermodynamicLimit.openScaledFreeEntropy_apply",
                     "Ising2DLambda.ThermodynamicLimit.openSquareDensitySequence",
                     "Ising2DLambda.ThermodynamicLimit.openSquareDensitySequence_of_ne_zero",
                   ],
@@ -74144,27 +73824,7 @@ q^{2L}\sum_{\tau\in\Sigma^{\mathrm{op}}_{L,L}}q^{\,b^{\mathrm{op}}_{L,L}(\tau)}
                       math(String.raw`\Lambda_{\mathbb{Q}}`),
                       " へ移して有理数 ",
                       math(String.raw`\frac{1}{L^2}`),
-                      " 倍したものである。各素数 ",
-                      math(String.raw`p\in\mathcal{P}`),
-                      " での値は",
-                    ]),
-                    displayMath(String.raw`\begin{aligned}
-\bigl(\Psi^{\mathrm{op}}_L(q)\bigr)(p)
-&=\frac{1}{L^2}\,\bigl(\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\log Z^{\mathrm{op}}_{L,L}(q))\bigr)(p)
-&&(\because\ \blkref{def_rational_log_order_group}\text{ の有理数倍の定義})\\
-&=\frac{1}{L^2}\,\bigl((\log Z^{\mathrm{op}}_{L,L}(q))(p)/1\bigr)
-&&(\because\ \blkref{def_rational_log_order_group}\text{ の }\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}\text{ の定義})\\
-&=\frac{(\log Z^{\mathrm{op}}_{L,L}(q))(p)}{L^2}\ \in\ \mathbb{Q}
-&&(\because\ \mathbb{Q}\text{ の積})
-\end{aligned}`),
-                    paragraph([
-                      "である（",
-                      math(String.raw`(\log Z^{\mathrm{op}}_{L,L}(q))(p)=w_p(Z^{\mathrm{op}}_{L,L}(q))\in\mathbb{Z}`),
-                      " は ",
-                      ref("def_rational_log"),
-                      " の対数の素数 ",
-                      math(String.raw`p`),
-                      " での値）。すべて有理数の四則と有限台写像の演算であり、実数体は現れない。",
+                      " 倍したものである。すべて有理数の四則と有限台写像の演算であり、実数体は現れない。",
                     ]),
                     paragraph([
                       math(String.raw`\Psi^{\mathrm{op}}_L`),
@@ -75675,9 +75335,7 @@ Z^{\mathrm{op}}_{L,L}(q)
                         "Ising2DLambda.ThermodynamicLimit.logRat_blockTilingLowerValue_eq",
                         "Ising2DLambda.ThermodynamicLimit.logRat_blockTilingUpperValue_eq",
                         "Ising2DLambda.ThermodynamicLimit.logOrderLE_openSquareBlockTilingLog_bounds_of_le_one",
-                        "Ising2DLambda.ThermodynamicLimit.logOrderLE_openSquareBlockTilingLog_bounds_of_one_le",
                         "Ising2DLambda.ThermodynamicLimit.logOrderLE_openSquareBlockTilingLog_bounds_of_le_one_from_necSuf",
-                        "Ising2DLambda.ThermodynamicLimit.logOrderLE_openSquareBlockTilingLog_bounds_of_one_le_from_necSuf",
                       ],
                       statement: [
                         paragraph([
@@ -75687,20 +75345,15 @@ Z^{\mathrm{op}}_{L,L}(q)
                           math(String.raw`a\ge1`),
                           "、",
                           math(String.raw`k\ge1`),
-                          " と、各 ",
+                          " と、",
+                          math(String.raw`0<q\le1`),
+                          " を満たす各 ",
                           math(String.raw`q\in\mathbb{Q}_{>0}`),
                           " に対し、次が成り立つ。",
                         ]),
-                        displayMath(String.raw`\begin{array}{ll}
-0<q\le1:&
-2k(k-1)a\,\log q+k^2\,\log Z^{\mathrm{op}}_{a,a}(q)
+                        displayMath(String.raw`2k(k-1)a\,\log q+k^2\,\log Z^{\mathrm{op}}_{a,a}(q)
 \ \le_{\Lambda}\ \log Z^{\mathrm{op}}_{ka,ka}(q)
-\ \le_{\Lambda}\ k^2\,\log Z^{\mathrm{op}}_{a,a}(q),\\[2mm]
-1\le q:&
-k^2\,\log Z^{\mathrm{op}}_{a,a}(q)
-\ \le_{\Lambda}\ \log Z^{\mathrm{op}}_{ka,ka}(q)
-\ \le_{\Lambda}\ 2k(k-1)a\,\log q+k^2\,\log Z^{\mathrm{op}}_{a,a}(q).
-\end{array}`),
+\ \le_{\Lambda}\ k^2\,\log Z^{\mathrm{op}}_{a,a}(q).`),
                         paragraph([
                           "ここで ",
                           math(String.raw`Z^{\mathrm{op}}_{a,a}(q),\ Z^{\mathrm{op}}_{ka,ka}(q)\in\mathbb{Q}_{>0}`),
@@ -75724,7 +75377,7 @@ k^2\,\log Z^{\mathrm{op}}_{a,a}(q)
                           ref("def_log_order_group_order"),
                           " の順序である。",
                           ref("claim_open_square_block_tiling_rational"),
-                          " の二場合の上下評価の両辺の対数を取ったものであり、実数体も実対数も現れない。",
+                          " の上下評価の両辺の対数を取ったものであり、実数体も実対数も現れない。",
                         ]),
                       ],
                       proof: [
@@ -75788,8 +75441,7 @@ k^2\,\log Z^{\mathrm{op}}_{a,a}(q)
 &&(\because\ \blkref{def_log_order_group}\text{ の整数倍の結合則 }n(m\lambda)=(nm)\lambda\text{ と }k\cdot k=k^2)
 \end{aligned}`),
                         paragraph([
-                          math(String.raw`0<q\le1`),
-                          " とする。主張の左の元から始める次の一続きで示す。",
+                          "主張の左の元から始める次の一続きで示す。",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 2k(k-1)a\,\log q+k^2\,\log Z^{\mathrm{op}}_{a,a}(q)
@@ -75804,22 +75456,7 @@ k^2\,\log Z^{\mathrm{op}}_{a,a}(q)
 \end{aligned}`),
                         paragraph([
                           "この鎖の第二行までが主張の左の不等式、第三行から第四行までが主張の右の不等式である。",
-                          math(String.raw`1\le q`),
-                          " の場合は、",
-                          ref("claim_open_square_block_tiling_rational"),
-                          " の二つの評価の向きがともに反転するので、主張の左の元から始める同じ形の一続きで示す。",
                         ]),
-                        displayMath(String.raw`\begin{aligned}
-k^2\,\log Z^{\mathrm{op}}_{a,a}(q)
-&=\log\Bigl(\bigl((Z^{\mathrm{op}}_{a,a}(q))^k\bigr)^k\Bigr)
-&&(\because\ \text{準備の第三を右辺から左辺の向きで読む})\\
-&\le_{\Lambda}\log Z^{\mathrm{op}}_{ka,ka}(q)
-&&(\because\ \blkref{claim_rational_log_order_iff}\text{ で }\blkref{claim_open_square_block_tiling_rational}\text{ の }1\le q\text{ の下からの評価を移す})\\
-&\le_{\Lambda}\log\Bigl(q^{(k-1)(ka)}\bigl(q^{(k-1)a}(Z^{\mathrm{op}}_{a,a}(q))^k\bigr)^k\Bigr)
-&&(\because\ \blkref{claim_rational_log_order_iff}\text{ で }\blkref{claim_open_square_block_tiling_rational}\text{ の }1\le q\text{ の上からの評価を移す})\\
-&=2k(k-1)a\,\log q+k^2\,\log Z^{\mathrm{op}}_{a,a}(q)
-&&(\because\ \text{準備の第二})
-\end{aligned}`),
                         paragraph([
                           "使ったのは、開境界正方形のブロック敷き詰め評価（正の有理点）、対数が順序を保ちかつ反映すること、対数の加法性と冪の法則、および ",
                           ref("def_log_order_group"),
@@ -75841,10 +75478,8 @@ k^2\,\log Z^{\mathrm{op}}_{a,a}(q)
                     "Ising2DLambda.ThermodynamicLimit.scaled_blockTilingUpperForm_eq",
                     "Ising2DLambda.ThermodynamicLimit.scaled_blockTilingLowerForm_eq",
                     "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_openSquareBlockTilingDensity_bounds_of_le_one",
-                    "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_openSquareBlockTilingDensity_bounds_of_one_le",
                     "Ising2DLambda.NecSuf.ThermodynamicLimit.twoSided_bounds_transport_through_monotone_map_necSuf",
                     "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_openSquareBlockTilingDensity_bounds_of_le_one_from_necSuf",
-                    "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_openSquareBlockTilingDensity_bounds_of_one_le_from_necSuf",
                   ],
                   statement: [
                     paragraph([
@@ -75854,22 +75489,17 @@ k^2\,\log Z^{\mathrm{op}}_{a,a}(q)
                       math(String.raw`a\ge1`),
                       "、",
                       math(String.raw`k\ge1`),
-                      " と、各 ",
+                      " と、",
+                      math(String.raw`0<q\le1`),
+                      " を満たす各 ",
                       math(String.raw`q\in\mathbb{Q}_{>0}`),
                       " に対し、",
                       ref("def_open_square_free_entropy_density"),
                       " の開境界正方形の自由エントロピー密度について次が成り立つ。",
                     ]),
-                    displayMath(String.raw`\begin{array}{ll}
-0<q\le1:&
-\dfrac{2(k-1)}{ka}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\log q)+\Psi^{\mathrm{op}}_{a}(q)
+                    displayMath(String.raw`\dfrac{2(k-1)}{ka}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\log q)+\Psi^{\mathrm{op}}_{a}(q)
 \ \le_{\Lambda_{\mathbb{Q}}}\ \Psi^{\mathrm{op}}_{ka}(q)
-\ \le_{\Lambda_{\mathbb{Q}}}\ \Psi^{\mathrm{op}}_{a}(q),\\[3mm]
-1\le q:&
-\Psi^{\mathrm{op}}_{a}(q)
-\ \le_{\Lambda_{\mathbb{Q}}}\ \Psi^{\mathrm{op}}_{ka}(q)
-\ \le_{\Lambda_{\mathbb{Q}}}\ \dfrac{2(k-1)}{ka}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\log q)+\Psi^{\mathrm{op}}_{a}(q).
-\end{array}`),
+\ \le_{\Lambda_{\mathbb{Q}}}\ \Psi^{\mathrm{op}}_{a}(q).`),
                     paragraph([
                       "ここで ",
                       math(String.raw`\log q\in\Lambda`),
@@ -75895,7 +75525,7 @@ k^2\,\log Z^{\mathrm{op}}_{a,a}(q)
                       ref("def_rational_log_order_group_order"),
                       " の順序である。",
                       ref("claim_open_square_block_tiling_log"),
-                      " の二場合の ",
+                      " の ",
                       math(String.raw`\Lambda`),
                       " の評価の両辺を ",
                       math(String.raw`\frac{1}{(ka)^2}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`),
@@ -75993,8 +75623,7 @@ k^2\,\log Z^{\mathrm{op}}_{a,a}(q)
 &&(\because\ \text{準備の第二})
 \end{aligned}`),
                     paragraph([
-                      math(String.raw`0<q\le1`),
-                      " とする。主張の左の不等式を、その左辺から始める次の一続きで示す。",
+                      "主張の左の不等式を、その左辺から始める次の一続きで示す。",
                     ]),
                     displayMath(String.raw`\begin{aligned}
 \frac{2(k-1)}{ka}\cdot\iota(\log q)+\Psi^{\mathrm{op}}_{a}(q)
@@ -76016,33 +75645,6 @@ k^2\,\log Z^{\mathrm{op}}_{a,a}(q)
 &&(\because\ \blkref{claim_scaled_embedding_order_transfer}\text{ を }L:=ka\text{、}\lambda:=\log Z^{\mathrm{op}}_{ka,ka}(q)\text{、}\mu:=k^2\log Z^{\mathrm{op}}_{a,a}(q)\text{ で右辺から左辺の向きに読み、}\blkref{claim_open_square_block_tiling_log}\text{ の }0<q\le1\text{ の右の不等式を移す})\\
 &=\Psi^{\mathrm{op}}_{a}(q)
 &&(\because\ \text{準備の第二})
-\end{aligned}`),
-                    paragraph([
-                      math(String.raw`1\le q`),
-                      " の場合は、",
-                      ref("claim_open_square_block_tiling_log"),
-                      " の二つの不等式の向きがともに反転するので、同じ形の一続き 2 本で示す。左の不等式はその左辺から始める。",
-                    ]),
-                    displayMath(String.raw`\begin{aligned}
-\Psi^{\mathrm{op}}_{a}(q)
-&=\frac{1}{(ka)^2}\cdot\iota\bigl(k^2\,\log Z^{\mathrm{op}}_{a,a}(q)\bigr)
-&&(\because\ \text{準備の第二を右辺から左辺の向きで読む})\\
-&\le_{\Lambda_{\mathbb{Q}}}\frac{1}{(ka)^2}\cdot\iota\bigl(\log Z^{\mathrm{op}}_{ka,ka}(q)\bigr)
-&&(\because\ \blkref{claim_scaled_embedding_order_transfer}\text{ を }L:=ka\text{、}\lambda:=k^2\log Z^{\mathrm{op}}_{a,a}(q)\text{、}\mu:=\log Z^{\mathrm{op}}_{ka,ka}(q)\text{ で右辺から左辺の向きに読み、}\blkref{claim_open_square_block_tiling_log}\text{ の }1\le q\text{ の左の不等式を移す})\\
-&=\Psi^{\mathrm{op}}_{ka}(q)
-&&(\because\ \blkref{def_open_square_free_entropy_density}\text{ を }L:=ka\text{ で読む})
-\end{aligned}`),
-                    paragraph([
-                      "右の不等式もその左辺から始める。",
-                    ]),
-                    displayMath(String.raw`\begin{aligned}
-\Psi^{\mathrm{op}}_{ka}(q)
-&=\frac{1}{(ka)^2}\cdot\iota\bigl(\log Z^{\mathrm{op}}_{ka,ka}(q)\bigr)
-&&(\because\ \blkref{def_open_square_free_entropy_density}\text{ を }L:=ka\text{ で読む})\\
-&\le_{\Lambda_{\mathbb{Q}}}\frac{1}{(ka)^2}\cdot\iota\bigl(2k(k-1)a\,\log q+k^2\,\log Z^{\mathrm{op}}_{a,a}(q)\bigr)
-&&(\because\ \blkref{claim_scaled_embedding_order_transfer}\text{ を }L:=ka\text{、}\lambda:=\log Z^{\mathrm{op}}_{ka,ka}(q)\text{、}\mu:=2k(k-1)a\log q+k^2\log Z^{\mathrm{op}}_{a,a}(q)\text{ で右辺から左辺の向きに読み、}\blkref{claim_open_square_block_tiling_log}\text{ の }1\le q\text{ の右の不等式を移す})\\
-&=\frac{2(k-1)}{ka}\cdot\iota(\log q)+\Psi^{\mathrm{op}}_{a}(q)
-&&(\because\ \text{準備の第三})
 \end{aligned}`),
                     paragraph([
                       "使ったのは、ブロック敷き詰め評価の対数化（",
@@ -108178,7 +107780,7 @@ d^{a,b}_{L,k,l}(\theta_1,\theta_2)&:=f_q(\theta_1,\theta_2)-f_q(t^{a,b}_{L,k,l})
             role: "primary",
             element: {
               kind: "elementGroup",
-              id: "group_of_thermodynamic_limit_def_open_square_free_energy_density",
+              id: "group_of_thermodynamic_limit_def_open_square_realized_lower_set",
               beforeFocus: [
                 {
                   role: "prerequisiteDefinition",
@@ -108944,21 +108546,18 @@ d^{a,b}_{L,k,l}(\theta_1,\theta_2)&:=f_q(\theta_1,\theta_2)-f_q(t^{a,b}_{L,k,l})
               ],
               focus:
                 {
-                  id: "thermodynamic_limit_def_open_square_free_energy_density",
+                  id: "thermodynamic_limit_def_open_square_realized_lower_set",
                   kind: "definition",
-                  title: { text: "下組の実現像の上限としての開境界正方形の自由エネルギー密度（実数体への脱出: 完備性）" },
-                  labels: ["def_open_square_free_energy_density"],
+                  title: { text: "開境界正方形の下組の実現像（実数体への脱出: 実対数）" },
+                  labels: ["def_open_square_realized_lower_set"],
                   habitat: "R",
                   realEscape:
-                    "完備性。可算側の下組 A^op(q) ⊂ Λ_ℚ を実現写像 ρ_ℝ で実数体へ送った像は、空でなく上に有界な ℝ の部分集合である。その上限（最小上界）を取るところで初めて実数体の完備性（上に有界な空でない部分集合は上限を持つ）を使う。実対数について使うのは順序保存（claim_rational_log_order_group_realization_monotone）だけである。",
+                    "実対数（再利用）。可算側の下組 A^op(q) ⊂ Λ_ℚ を実現写像 ρ_ℝ で実数体へ送った像を置き、それが空でなく上に有界な ℝ の部分集合であることを示す。実対数について使うのは順序保存（claim_rational_log_order_group_realization_monotone）だけで、完備性は使わない。",
                   lean: [
                     "Ising2DLambda.ThermodynamicLimit.openSquareRealizedLowerSet",
                     "Ising2DLambda.ThermodynamicLimit.openSquareRealizedLowerSet_nonempty",
                     "Ising2DLambda.ThermodynamicLimit.realizeRational_le_realizeRational_upperBound_of_mem_openSquareDensityLowerSet",
                     "Ising2DLambda.ThermodynamicLimit.openSquareRealizedLowerSet_bddAbove",
-                    "Ising2DLambda.ThermodynamicLimit.openSquareFreeEnergyDensity",
-                    "Ising2DLambda.ThermodynamicLimit.realizeRational_le_openSquareFreeEnergyDensity",
-                    "Ising2DLambda.ThermodynamicLimit.openSquareFreeEnergyDensity_le_of_forall_le",
                   ],
                   statement: [
                     paragraph([
@@ -109012,47 +108611,7 @@ d^{a,b}_{L,k,l}(\theta_1,\theta_2)&:=f_q(\theta_1,\theta_2)-f_q(t^{a,b}_{L,k,l})
                       " の順序）。",
                     ]),
                     paragraph([
-                      "実数体は完備である。すなわち、空でなく上に有界な部分集合 ",
-                      math(String.raw`S\subset\mathbb{R}`),
-                      " には上限（最小上界）",
-                      math(String.raw`\sup S\in\mathbb{R}`),
-                      " がただ一つ存在する。ここで完備性を使う（このブロックの脱出理由に書いた。ここより前の本文は完備性を使っていない）。",
-                      "開境界正方形の自由エネルギー密度を",
-                    ]),
-                    displayMath(String.raw`f^{\mathrm{op}}(q):=\sup\rho_{\mathbb{R}}\bigl(A^{\mathrm{op}}(q)\bigr)\ \in\ \mathbb{R}`),
-                    paragraph([
-                      "と定める。上限の定義により、",
-                      math(String.raw`f^{\mathrm{op}}(q)`),
-                      " は次の二つで特徴づけられる。任意の ",
-                      math(String.raw`\mu\in A^{\mathrm{op}}(q)`),
-                      " について ",
-                      math(String.raw`\rho_{\mathbb{R}}(\mu)\le f^{\mathrm{op}}(q)`),
-                      "（上界である）。任意の実数 ",
-                      math(String.raw`b\in\mathbb{R}`),
-                      " について、すべての ",
-                      math(String.raw`\mu\in A^{\mathrm{op}}(q)`),
-                      " で ",
-                      math(String.raw`\rho_{\mathbb{R}}(\mu)\le b`),
-                      " ならば ",
-                      math(String.raw`f^{\mathrm{op}}(q)\le b`),
-                      "（最小である）。とくに ",
-                      math(String.raw`\rho_{\mathbb{R}}\bigl(-\iota(\ell_2)\bigr)\le f^{\mathrm{op}}(q)\le b(q)`),
-                      " である。",
-                    ]),
-                    paragraph([
-                      "「自由エネルギー密度」の名は、",
-                      ref("def_open_square_free_entropy_density"),
-                      " の自由エントロピー密度 ",
-                      math(String.raw`\Psi^{\mathrm{op}}_L(q)\in\Lambda_{\mathbb{Q}}`),
-                      " の列が ",
-                      math(String.raw`L\to\infty`),
-                      " で近づく先として置いた実数、の意味で使う（符号や逆温度の因子は付けない。",
-                      math(String.raw`x`),
-                      " への代入も行っていない）。列の各項の実現 ",
-                      math(String.raw`\rho_{\mathbb{R}}\bigl(\Psi^{\mathrm{op}}_L(q)\bigr)`),
-                      " がこの値に近づくことは、ここでは主張しない（後で ",
-                      ref("claim_open_square_density_sequence_cauchy_le_one"),
-                      " と合わせて示す）。定義に使ったのは、下組が空でなく上に有界であること（可算側で示した二つの主張と順序保存）と、実数体の完備性だけである。",
+                      "使ったのは、下組が空でないことと上からの評価（可算側の二つの主張）と、実現写像の順序保存だけである。実数体の完備性は使わない。",
                     ]),
                   ],
                 },
@@ -110052,9 +109611,7 @@ b
                       math(String.raw`(\Psi^{\mathrm{op}}_L(q))_{L\ge1}`),
                       " は ",
                       math(String.raw`\Lambda_{\mathbb{Q}}`),
-                      " の中で同じ下組を定める、という主張である。この等号が引かれる先は、周期境界の自由エネルギー密度を ",
-                      math(String.raw`f^{\mathrm{op}}(q)`),
-                      " と同じ実数として定める段（実現像の上限を取る対象が同じ集合になる）である。実数体は現れない。",
+                      " の中で同じ下組を定める、という主張である。この等号が引かれる先は、周期境界の自由エネルギー密度の上限を取る段（実現像が開境界正方形の実現像と同じ集合になり、空でなく上に有界であることをそちらから引く）である。実数体は現れない。",
                     ]),
                   ],
                   proof: [
@@ -110100,11 +109657,11 @@ b
                 {
                   id: "thermodynamic_limit_def_periodic_free_energy_density_le_one",
                   kind: "definition",
-                  title: { text: "下組の実現像の上限としての周期境界の自由エネルギー密度と、開境界正方形のそれとの一致（実数体への脱出: 完備性。q は 1 以下）" },
+                  title: { text: "下組の実現像の上限としての周期境界の自由エネルギー密度（実数体への脱出: 完備性。q は 1 以下）" },
                   labels: ["def_periodic_free_energy_density_le_one"],
                   habitat: "R",
                   realEscape:
-                    "完備性（再利用）。可算側の下組 A^per(q) ⊂ Λ_ℚ を実現写像 ρ_ℝ で実数体へ送った像の上限（最小上界）を取るところで実数体の完備性を使う。像は claim_periodic_density_lower_set_eq_open_square_le_one により開境界正方形の像 ρ_ℝ(A^op(q)) と同じ集合なので、空でなく上に有界であることは def_open_square_free_energy_density で示した二つの性質をそのまま引く。新しい脱出理由は増えない。",
+                    "完備性。可算側の下組 A^per(q) ⊂ Λ_ℚ を実現写像 ρ_ℝ で実数体へ送った像の上限（最小上界）を取るところで初めて実数体の完備性（上に有界な空でない部分集合は上限を持つ）を使う。像は claim_periodic_density_lower_set_eq_open_square_le_one により開境界正方形の像 ρ_ℝ(A^op(q)) と同じ集合なので、空でなく上に有界であることは def_open_square_realized_lower_set で示した二つの性質をそのまま引く。",
                   lean: [
                     "Ising2DLambda.ThermodynamicLimit.periodicRealizedLowerSet",
                     "Ising2DLambda.ThermodynamicLimit.periodicRealizedLowerSet_eq_openSquare_of_le_one",
@@ -110114,7 +109671,6 @@ b
                     "Ising2DLambda.ThermodynamicLimit.periodicFreeEnergyDensity",
                     "Ising2DLambda.ThermodynamicLimit.periodicFreeEnergyDensity_isLUB_of_le_one",
                     "Ising2DLambda.ThermodynamicLimit.periodicFreeEnergyDensity_eq_sSup",
-                    "Ising2DLambda.ThermodynamicLimit.periodicFreeEnergyDensity_eq_openSquare_of_le_one",
                   ],
                   statement: [
                     paragraph([
@@ -110135,7 +109691,7 @@ b
                     displayMath(String.raw`\rho_{\mathbb{R}}\bigl(A^{\mathrm{per}}(q)\bigr):=\{\rho_{\mathbb{R}}(\mu)\in\mathbb{R}\mid\mu\in A^{\mathrm{per}}(q)\}\ \subset\ \mathbb{R}`),
                     paragraph([
                       "と書く。この集合は開境界正方形の像（",
-                      ref("def_open_square_free_energy_density"),
+                      ref("def_open_square_realized_lower_set"),
                       "）と同じ集合である:",
                     ]),
                     displayMath(String.raw`\begin{aligned}
@@ -110145,7 +109701,7 @@ b
 &=\{\rho_{\mathbb{R}}(\mu)\in\mathbb{R}\mid\mu\in A^{\mathrm{op}}(q)\}
 &&(\because\ \blkref{claim_periodic_density_lower_set_eq_open_square_le_one}\text{ を }q:=q\text{ で読む、}0<q\le1)\\
 &=\rho_{\mathbb{R}}\bigl(A^{\mathrm{op}}(q)\bigr)
-&&(\because\ \blkref{def_open_square_free_energy_density}\text{ の像の定義})
+&&(\because\ \blkref{def_open_square_realized_lower_set}\text{ の像の定義})
 \end{aligned}`),
                     paragraph([
                       "したがって ",
@@ -110155,7 +109711,7 @@ b
                       " が属する）、上に有界である（",
                       math(String.raw`b(q)`),
                       " が一つの上界）。どちらも ",
-                      ref("def_open_square_free_energy_density"),
+                      ref("def_open_square_realized_lower_set"),
                       " で ",
                       math(String.raw`\rho_{\mathbb{R}}(A^{\mathrm{op}}(q))`),
                       " について示した性質を、同じ集合について読み直しただけである。",
@@ -110163,28 +109719,15 @@ b
                     ]),
                     displayMath(String.raw`f^{\mathrm{per}}(q):=\sup\rho_{\mathbb{R}}\bigl(A^{\mathrm{per}}(q)\bigr)\ \in\ \mathbb{R}`),
                     paragraph([
-                      "と定める。上限を取る対象の集合が同じなので、その値は開境界正方形の自由エネルギー密度と同じ実数である:",
-                    ]),
-                    displayMath(String.raw`\begin{aligned}
-f^{\mathrm{per}}(q)
-&=\sup\rho_{\mathbb{R}}\bigl(A^{\mathrm{per}}(q)\bigr)
-&&(\because\ \text{上の定義})\\
-&=\sup\rho_{\mathbb{R}}\bigl(A^{\mathrm{op}}(q)\bigr)
-&&(\because\ \text{上で示した }\rho_{\mathbb{R}}(A^{\mathrm{per}}(q))=\rho_{\mathbb{R}}(A^{\mathrm{op}}(q))\text{、同じ集合の上限は同じ})\\
-&=f^{\mathrm{op}}(q)
-&&(\because\ \blkref{def_open_square_free_energy_density})
-\end{aligned}`),
-                    paragraph([
-                      "「自由エネルギー密度」の名の使い方は ",
-                      ref("def_open_square_free_energy_density"),
-                      " と同じである（",
+                      "と定める。「自由エネルギー密度」の名は、",
                       ref("def_finite_free_entropy_density"),
                       " の周期境界の密度 ",
                       math(String.raw`\Psi_L(q)\in\Lambda_{\mathbb{Q}}`),
-                      " の列が近づく先として置いた実数。符号や逆温度の因子は付けず、",
+                      " の列が ",
+                      math(String.raw`L\to\infty`),
+                      " で近づく先として置いた実数、の意味で使う（符号や逆温度の因子は付けず、",
                       math(String.raw`x`),
                       " への代入も行っていない）。定義に使ったのは、下組が等しいこと（可算側の主張）、開境界正方形の像が空でなく上に有界であること、実数体の完備性だけである。",
-                      "周期境界の自由エネルギー密度についての言明は、以後この等式で開境界正方形の側へ移して述べる。",
                     ]),
                   ],
                 },
@@ -110213,7 +109756,7 @@ f^{\mathrm{per}}(q)
                           "、",
                           ref("claim_rational_log_order_group_realization_monotone"),
                           "、",
-                          ref("def_open_square_free_energy_density"),
+                          ref("def_open_square_realized_lower_set"),
                           "、",
                           ref("def_periodic_free_energy_density_le_one"),
                           "）を除き、ここまでの本文はすべて可算な対象（",
@@ -110224,11 +109767,11 @@ f^{\mathrm{per}}(q)
                           math(String.raw`\overline{\mathbb{Q}}`),
                           "）の中で閉じており、実数体は現れていない。",
                           "熱力学極限は実数体を要するが、**要るのは極限の値に名前を与える一点だけ**である。",
-                          "以下はその段の書き方の方針であり、開境界正方形については ",
-                          ref("def_open_square_free_energy_density"),
-                          " で、周期境界については（下組が等しいことを経て）",
+                          "以下はその段の書き方の方針であり、開境界正方形の下組の実現像を ",
+                          ref("def_open_square_realized_lower_set"),
+                          " で置き、周期境界については（下組が等しいことを経て）",
                           ref("def_periodic_free_energy_density_le_one"),
-                          " で実行した。",
+                          " で上限を取った。",
                         ]),
                         list([
                           [
@@ -110290,10 +109833,12 @@ f^{\mathrm{per}}(q)
                             ref("claim_log_order_group_realization_real_log"),
                             " で、順序を保つことは ",
                             ref("claim_rational_log_order_group_realization_monotone"),
-                            " で示した）、下組の実現像の上限（完備性）として実数 ",
-                            math(String.raw`f^{\mathrm{op}}(q)`),
-                            " を一つ取る（",
-                            ref("def_open_square_free_energy_density"),
+                            " で示した）、下組の実現像の上限（完備性）として実数を一つ取る（周期境界の密度 ",
+                            math(String.raw`f^{\mathrm{per}}(q)`),
+                            " は ",
+                            ref("def_periodic_free_energy_density_le_one"),
+                            " で、開境界正方形の下組の実現像と同じ集合の上限として取った。実現像が空でなく上に有界であることは ",
+                            ref("def_open_square_realized_lower_set"),
                             "）。引くのは「空でなく上に有界な実数集合は上限を持つ」ことと実現写像の順序保存だけで、それ以外の理由で実数体を呼ばない。",
                             "脱出したことは、そのブロックの住処と脱出理由に書いてある。",
                           ],
