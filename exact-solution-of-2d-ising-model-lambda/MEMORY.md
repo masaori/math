@@ -31,6 +31,7 @@
 
 - **Lean の依存は作業ツリーの外で共有する。** `lake build` の前に `lean/scripts/use-shared-dependencies.sh` を打つ。`lake update` を打たない（共有ディレクトリは書き込み禁止）。手順は `lean/README.md` の「セットアップと検証」。
 - **検証は変更を全て終えてから一度だけ回す。** 編集の途中は、変えたモジュールだけを `lake build Ising2DLambda.<モジュールの名前>` で作る。`lake build` の後の Lean の五つの検査は `lean/scripts/check-after-build.sh` で同時に回す。ビルド済みの成果物は `lean/scripts/seed-build-from-other-worktrees.sh` が別の作業ツリーから hard link で取り込む（runbook「1 tick の実行手順」の手順 4・5 と「検証コマンド」）。
+- **裏で動かしたビルドや検査は、プロセスの番号で止める。** `pkill -f`・`killall`・`ps | grep` で拾った番号への `kill` は、同じ名前を引数に持つ別の作業のプロセスまで止める（2026-12-06 に 6 つ止めた）。`check-after-build.sh` は本体の番号へ `kill` を送れば五つの検査も止まり、作り直しの要るモジュールがあれば検査を始めない（runbook「検証コマンド」）。
 - **PDF は Linux では CJK フォントを指定して組む**: `ISING_LAMBDA_PDF_CJK_MAIN_FONT="Noto Serif CJK JP"` `ISING_LAMBDA_PDF_CJK_SANS_FONT="Noto Sans CJK JP"`。フォントの不在を本文の欠陥と誤診しない（runbook「PDF を毎 tick 更新する」）。 `npm run check` も同じ組版入力を書き出すので、PDF 生成と同時に実行しない。
 - **回の記録はリポジトリに置かない。** 台帳・MEMORY・runbook には、行の状態と研究のいまの状態だけを書き換えて置く（runbook「回の記録はリポジトリに置かない」）。
 - **本文で $u$ は方向単位ベクトルの名前。** Fourier 分解のモード変数には $u,w$ を使わず $\varpi,\varsigma$ を使う（1 記号 1 意味）。
