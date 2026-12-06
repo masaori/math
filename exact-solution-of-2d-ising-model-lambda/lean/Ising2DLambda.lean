@@ -1263,7 +1263,6 @@ import Ising2DLambda.KacWard.Turn
 import Ising2DLambda.KacWard.DirectionSequence
 import Ising2DLambda.KacWard.DirectionSequenceFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.ReversalRotationPhase
-import Ising2DLambda.KacWard.ReversalRotationPhase
 import Ising2DLambda.NecSuf.KacWard.TotalTurning
 import Ising2DLambda.KacWard.TotalTurning
 import Ising2DLambda.NecSuf.KacWard.ClosedWalkRotationPhase
@@ -1314,8 +1313,6 @@ import Ising2DLambda.NecSuf.KacWard.DirectionUnitVector
 import Ising2DLambda.KacWard.DirectionUnitVector
 import Ising2DLambda.NecSuf.KacWard.LiftedNonbacktracking
 import Ising2DLambda.KacWard.LiftedNonbacktracking
-import Ising2DLambda.NecSuf.KacWard.PrimitiveIntegerPair
-import Ising2DLambda.KacWard.PrimitiveIntegerPair
 import Ising2DLambda.KacWard.SmoothingVertexCrossingNumber
 import Ising2DLambda.KacWard.SmoothingOtherVertexInvariance
 import Ising2DLambda.NecSuf.KacWard.SmoothingCrossingNumberUpdate
@@ -1499,9 +1496,7 @@ import Ising2DLambda.KacWard.OneSidedClosureStaircaseInjectiveFromWalk
 import Ising2DLambda.NecSuf.KacWard.PeriodicPlaneLiftTransverseBounded
 import Ising2DLambda.KacWard.PeriodicPlaneLiftTransverseBounded
 import Ising2DLambda.KacWard.PeriodicPlaneLiftTransverseBoundedFromNecSuf
-import Ising2DLambda.NecSuf.KacWard.PeriodicPlaneLiftParallelIncrease
 import Ising2DLambda.KacWard.PeriodicPlaneLiftParallelIncrease
-import Ising2DLambda.KacWard.PeriodicPlaneLiftParallelIncreaseFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.WindingTransverseStaircase
 import Ising2DLambda.KacWard.Staircase
 import Ising2DLambda.KacWard.StaircaseFromNecSuf
@@ -1521,9 +1516,6 @@ import Ising2DLambda.KacWard.TransverseTranslatedPeriodicPlaneLiftFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.StaircaseAboveUpperAvoidsFamily
 import Ising2DLambda.KacWard.StaircaseFromBandTopAvoidsPeriodicPlaneLift
 import Ising2DLambda.KacWard.StaircaseFromBandTopAvoidsPeriodicPlaneLiftFromNecSuf
-import Ising2DLambda.NecSuf.KacWard.PeriodTranslatesOfIteratedStaircase
-import Ising2DLambda.KacWard.PeriodTranslatesOfIteratedStaircase
-import Ising2DLambda.KacWard.PeriodTranslatesOfIteratedStaircaseFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.ParallelSeparatedStaircases
 import Ising2DLambda.KacWard.ParallelSeparatedStaircases
 import Ising2DLambda.KacWard.ParallelSeparatedStaircasesFromNecSuf
@@ -1532,9 +1524,6 @@ import Ising2DLambda.KacWard.FirstHitConnectingStaircase
 import Ising2DLambda.KacWard.FirstHitConnectingStaircaseFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.PeriodicLiftClosureFromWalk
 import Ising2DLambda.KacWard.PeriodicLiftClosureFromWalk
-import Ising2DLambda.NecSuf.KacWard.PeriodicLiftClosureCycle
-import Ising2DLambda.KacWard.PeriodicLiftClosureCycle
-import Ising2DLambda.KacWard.PeriodicLiftClosureCycleFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.PeriodicLiftClosurePeriodCount
 import Ising2DLambda.KacWard.PeriodicLiftClosurePeriodCount
 import Ising2DLambda.KacWard.PeriodicLiftClosurePeriodCountFromNecSuf
@@ -2467,7 +2456,6 @@ import Ising2DLambda.KacWard.LocalPairingMatchingFromNecSuf
 import Ising2DLambda.KacWard.OddRayInteriorCellsFromNecSuf
 import Ising2DLambda.KacWard.OneSidedClosureNonbacktrackingFromNecSuf
 import Ising2DLambda.KacWard.PlaneCellBoundaryInjectiveFromNecSuf
-import Ising2DLambda.KacWard.PrimitiveIntegerPairFromNecSuf
 import Ising2DLambda.KacWard.ReconnectionTurningDifferenceFromNecSuf
 import Ising2DLambda.KacWard.ReferenceLongMatchingFromNecSuf
 import Ising2DLambda.KacWard.ReferenceLongMateFromNecSuf

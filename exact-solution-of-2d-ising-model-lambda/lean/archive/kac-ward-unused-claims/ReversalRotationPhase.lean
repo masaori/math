@@ -1,3 +1,4 @@
+/- 退避: 本文から参照用ノートへ移した主張の形式化で、どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/KacWard/ReversalRotationPhase.lean）。ビルドの対象ではない。 -/
 /-
 章「離散 Whitney 系: トーラス上の閉歩道の回転数」の「反転辺対の回転位相の積は 1」
 （`claim_reversal_rotation_phase_product`）の具体版。

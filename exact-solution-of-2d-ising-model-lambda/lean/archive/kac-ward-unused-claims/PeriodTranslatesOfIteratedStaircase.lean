@@ -1,3 +1,4 @@
+/- 退避: 本文から参照用ノートへ移した主張の形式化で、どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/KacWard/PeriodTranslatesOfIteratedStaircase.lean）。ビルドの対象ではない。 -/
 /-
 章「Onsager 閉形式への接続」の「反復横断階段は非零の周期並進と交わらない」
 （`claim_period_translates_of_iterated_staircase_disjoint`）の具体版。

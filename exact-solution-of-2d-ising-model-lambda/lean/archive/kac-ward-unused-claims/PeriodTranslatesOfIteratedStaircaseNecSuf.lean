@@ -1,3 +1,4 @@
+/- 退避: 本文から参照用ノートへ移した主張の形式化で、どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/NecSuf/KacWard/PeriodTranslatesOfIteratedStaircase.lean）。ビルドの対象ではない。 -/
 /-
 「反復横断階段は非零の周期並進と交わらない」の必要十分版。
 

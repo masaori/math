@@ -1,3 +1,4 @@
+/- 退避: 本文から参照用ノートへ移した主張の形式化で、どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/KacWard/PeriodicPlaneLiftParallelIncreaseFromNecSuf.lean）。ビルドの対象ではない。 -/
 /-
 具体版が必要十分版の特殊化として得られることの導出。
 平行座標を加法準同型として必要十分版へ渡す。

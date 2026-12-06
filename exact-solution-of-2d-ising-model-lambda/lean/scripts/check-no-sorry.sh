@@ -2189,9 +2189,6 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.offset_reverse_necSuf
   Ising2DLambda.KacWard.directionNumber_reversal
   Ising2DLambda.KacWard.directionNumber_reversal_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.reverse_phase_mul_necSuf
-  Ising2DLambda.KacWard.reversal_rotation_phase_product
-  Ising2DLambda.KacWard.reversal_rotation_phase_product_from_necSuf
   Ising2DLambda.NecSuf.KacWard.phaseOfTurn_eq_zpow_necSuf
   Ising2DLambda.KacWard.phaseOfTurn_eq_zpow
   Ising2DLambda.KacWard.phaseOfTurn_eq_zpow_from_necSuf
@@ -2323,10 +2320,6 @@ targets=(
   Ising2DLambda.KacWard.periodicPlaneLift_transverseCoordinate_eq_base
   Ising2DLambda.KacWard.periodicPlaneLift_transverseCoordinate_eq_base_from_necSuf
   Ising2DLambda.KacWard.periodicPlaneLift_transverseCoordinate_range_finite
-  Ising2DLambda.KacWard.periodicPlaneLift_parallelCoordinate_add_period
-  Ising2DLambda.NecSuf.KacWard.periodic_lift_coordinate_next_period_necSuf
-  Ising2DLambda.KacWard.periodicPlaneLift_parallelCoordinate_add_period_from_necSuf
-  Ising2DLambda.KacWard.windingParallelCoordinate_windingShift_pos
   Ising2DLambda.NecSuf.KacWard.twoPhaseStaircase_step_necSuf
   Ising2DLambda.NecSuf.KacWard.twoPhaseStaircase_injOn_necSuf
   Ising2DLambda.KacWard.windingTransverseStaircase_step_increase

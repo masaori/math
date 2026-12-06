@@ -34,10 +34,4 @@ noncomputable def phaseOfTurn (z : Qbar) : Turn → Qbar
   | .left => z
   | .right => z⁻¹
 
-/-- 辺対を逆順にして両辺を反転したときの場合の対応。左回転と右回転が入れ替わる。 -/
-def reverseTurn : Turn → Turn
-  | .straight => .straight
-  | .left => .right
-  | .right => .left
-
 end Ising2DLambda.KacWard

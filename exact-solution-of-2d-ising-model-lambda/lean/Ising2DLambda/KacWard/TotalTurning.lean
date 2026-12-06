@@ -6,7 +6,7 @@
 一歩の等式は人手証明と同じ三場合の照合で示す。積の等式は末尾の回転を
 分離する帰納法で示し、整数指数の加法則に必要な非零性を `z ^ 4 = -1` から得る。
 -/
-import Ising2DLambda.KacWard.ReversalRotationPhase
+import Ising2DLambda.KacWard.Turn
 
 namespace Ising2DLambda.KacWard
 

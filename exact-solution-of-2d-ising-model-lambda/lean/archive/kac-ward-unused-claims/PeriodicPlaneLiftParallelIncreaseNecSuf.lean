@@ -1,3 +1,4 @@
+/- 退避: 本文から参照用ノートへ移した主張の形式化で、どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/NecSuf/KacWard/PeriodicPlaneLiftParallelIncrease.lean）。ビルドの対象ではない。 -/
 /-
 「周期並進は平行座標を正の定数だけ増やす」の必要十分版。
 
