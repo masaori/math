@@ -8,6 +8,7 @@
 四辺の通過回数が零なので四セルの内外がすべて一致することを使う。
 -/
 import Ising2DLambda.KacWard.VertexSurroundingCellsParityArcs
+import Ising2DLambda.KacWard.VertexIncidentEdgeTraversalEvenOfWalk
 import Mathlib.Tactic
 
 namespace Ising2DLambda.KacWard
@@ -28,7 +29,7 @@ set_option maxHeartbeats 1000000 in
 /-- `claim_boundary_vertex_diagonal_contact_excluded` の具体版。
 仮定は本文の前提だけである: 閉じた非後退辺列 `γ`、零の整数巻き付き数、一周期の持ち上げ点の相異性。
 訪問する頂点では四セルの偶奇弧（`vertexSurroundingCells_formParityArcs`）を引き、
-訪問しない頂点では四辺の通過回数の和が零であること（`vertexIncidentEdgeTraversal_even`）を引く。 -/
+訪問しない頂点では四辺の通過回数の和が零であること（`vertexIncidentEdgeTraversal_even_ofWalk`）を引く。 -/
 theorem boundaryVertex_diagonalContactExcluded {L m : ℕ} [NeZero L]
     (γ : Fin (m + 1) → OrientedEdge L)
     (hγ : closedNonbacktrackingWalk γ)
@@ -80,8 +81,12 @@ theorem boundaryVertex_diagonalContactExcluded {L m : ℕ} [NeZero L]
         simp only [ite_eq_right_iff]
         intro hpoint
         exact False.elim (hvisited ⟨k, hklt, hpoint⟩)
-      have hsum := vertexIncidentEdgeTraversal_even
-        (m + 1) row col a b hunit hclosed.1 hclosed.2
+      have hsum : verticalEdgeTraversalCount (m + 1) row col (a - 1) b +
+          verticalEdgeTraversalCount (m + 1) row col a b +
+          horizontalEdgeTraversalCount (m + 1) row col a (b - 1) +
+          horizontalEdgeTraversalCount (m + 1) row col a b =
+          2 * vertexVisitCount (m + 1) row col a b :=
+        vertexIncidentEdgeTraversal_even_ofWalk γ hγ hh hv a b
       have hleft0 : verticalEdgeTraversalCount (m + 1) row col (a - 1) b = 0 := by omega
       have hright0 : verticalEdgeTraversalCount (m + 1) row col a b = 0 := by omega
       have hdown0 : horizontalEdgeTraversalCount (m + 1) row col a (b - 1) = 0 := by omega

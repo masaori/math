@@ -17,7 +17,8 @@
   `def_smoothing_index_blocks` の `A`・`B` であること（二本が `A`・`B` を一度ずつ尽くすこと）。
 - 証明の「内部の連続は元の非後退接続である」: `closedWalkSegment_closed` の第一成分
   （`closedWalkSuccessor_mod` で剰余の一つ先が巡回後続であることを使う）。
-- 「`f_l = e_{k+1}` なので `γ_A` は閉じる」「`f_k = e_{σ(l)}` なので `γ_B` も閉じる」:
+- 「`f_l = e_{k+1}` なので `γ_A` は閉じる」「`f_k = e_{σ(l)}` なので `γ_B` も閉じる」（出辺は平滑化後継写像
+  `smoothedSuccessorMap` の行き先の辺である、`smoothedExitEdge_eq_map`）:
   `smoothedSplitWalkA_closed`・`smoothedSplitWalkB_closed`。
 -/
 import Ising2DLambda.KacWard.SmoothingIndexBlocks
@@ -263,7 +264,11 @@ theorem smoothedSplitWalkA_closed (γ : Fin (m + 1) → OrientedEdge L)
     rw [show k.val + 1 + (l.val - k.val - 1) = l.val by omega]
     exact Nat.mod_eq_of_lt l.isLt
   rw [hlast, ← hsucc]
-  exact swappedExit_mem_nonbacktrackingSuccessors' hcross.2
+  -- `f_l = e_{σ̃(l)}` で、平滑化後継写像は `σ̃(l) = σ(k)`（`def_smoothed_successor_map`）
+  have hmap : smoothedSuccessorMap γ hγ k l l = closedWalkSuccessor k := by
+    simp [smoothedSuccessorMap, Ne.symm hcross.1]
+  have h := smoothedExitEdge_mem_nonbacktrackingSuccessors γ hγ hcross l
+  rwa [smoothedExitEdge_eq_map γ hγ, hmap] at h
 
 /-- `γ_B` は閉じた非後退辺列である（終辺 `e_k` から始辺 `e_{σ(l)}` へは付け替えた接続 `f_k`）。 -/
 theorem smoothedSplitWalkB_closed (γ : Fin (m + 1) → OrientedEdge L)
@@ -284,7 +289,11 @@ theorem smoothedSplitWalkB_closed (γ : Fin (m + 1) → OrientedEdge L)
     rw [show l.val + 1 + (m - l.val + k.val) = (m + 1) + k.val by omega, Nat.add_mod_left]
     exact Nat.mod_eq_of_lt k.isLt
   rw [hlast, ← hsucc]
-  exact swappedExit_mem_nonbacktrackingSuccessors hcross.2
+  -- `f_k = e_{σ̃(k)}` で、平滑化後継写像は `σ̃(k) = σ(l)`（`def_smoothed_successor_map`）
+  have hmap : smoothedSuccessorMap γ hγ k l k = closedWalkSuccessor l := by
+    simp [smoothedSuccessorMap]
+  have h := smoothedExitEdge_mem_nonbacktrackingSuccessors γ hγ hcross k
+  rwa [smoothedExitEdge_eq_map γ hγ, hmap] at h
 
 end Split
 

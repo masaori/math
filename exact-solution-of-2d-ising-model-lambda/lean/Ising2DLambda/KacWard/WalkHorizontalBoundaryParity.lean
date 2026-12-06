@@ -8,37 +8,6 @@ import Mathlib.Tactic
 
 namespace Ising2DLambda.KacWard
 
-/-- Odd traversal of a horizontal edge separates the two cells that meet there. -/
-theorem horizontalEdge_oddRay_boundary
-    (n : ℕ) (row col : ℕ → ℤ) (cells : Finset GridCell)
-    (hclosedRow : row n = row 0) (hclosedCol : col n = col 0)
-    (hunit : IsUnitGridWalk n row col)
-    (hcell : ∀ r c : ℤ, (r, c) ∈ cells ↔ Odd (rightRayCrossingCount n row col r c))
-    (r c : ℤ)
-    (hodd : Odd (horizontalEdgeTraversalCount n row col (r + 1) c)) :
-    (false, (r + 1, c)) ∈ planeCellBoundary cells := by
-  have hparity := verticallyAdjacentCells_boundaryParity n row col r c
-    hclosedRow hclosedCol hunit
-  have hdiff : ((r, c) ∈ cells ∧ (r + 1, c) ∉ cells) ∨
-      ((r, c) ∉ cells ∧ (r + 1, c) ∈ cells) := by
-    rw [hcell r c, hcell (r + 1) c]
-    simp only [Nat.odd_iff]
-    have hh := Nat.odd_iff.mp hodd
-    omega
-  have hedge : (false, (r + 1, c)) ∈ cellEdges cells := by
-    apply (horizontalEdge_mem_cellEdges_iff cells (r + 1) c).2
-    rcases hdiff with h | h
-    · right
-      simpa using h.1
-    · exact Or.inl h.2
-  simp only [planeCellBoundary, Finset.mem_filter, hedge, Bool.false_eq_true,
-    ↓reduceIte, true_and]
-  rcases hdiff with h | h
-  · right
-    exact ⟨h.2, by simpa using h.1⟩
-  · left
-    exact ⟨h.2, by simpa using h.1⟩
-
 /-- `claim_vertically_adjacent_cells_boundary_parity` を実際の閉歩道について述べたもの。
 零巻き付きから持ち上げの閉性を得て、座標の版に渡す。 -/
 theorem verticallyAdjacentCells_boundaryParity_ofWalk

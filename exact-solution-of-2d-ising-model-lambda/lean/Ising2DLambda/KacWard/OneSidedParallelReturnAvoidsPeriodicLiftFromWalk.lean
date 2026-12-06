@@ -1,5 +1,6 @@
 import Ising2DLambda.KacWard.OneSidedParallelReturnFromWalk
 import Ising2DLambda.KacWard.ParallelStaircaseTransverseWidth
+import Ising2DLambda.KacWard.TransverseTranslatedPeriodicPlaneLift
 import Mathlib.Tactic
 
 namespace Ising2DLambda.KacWard
@@ -53,15 +54,22 @@ theorem oneSidedParallelReturnFromWalk_avoids_periodicLift {L m : ℕ} [NeZero L
     L wh wv (0, 0) (j % n) hrem).1.2
   have hG : κ (windingParallelStaircase L wh wv (j % n)) ≤ 0 := by
     simpa [κ] using hwidth
+  -- 反転平行階段の始点は周期持ち上げの横断平行移動で、横断座標は `t(wh²+wv²)` だけ上がる
+  -- （`def_transverse_translate_of_periodic_plane_lift`）
   have hQ : κ (S + t • (wh, -wv)) = κ S + (t : ℤ) * (wh ^ 2 + wv ^ 2) := by
-    simp [κ, windingTransverseCoordinate, Prod.smul_mk]
-    ring
+    have h := transverseTranslatedPeriodicPlaneLift_coordinate (m + 1) L
+      (planeLiftIntegerBase γ) wv wh (t : ℤ) k₀
+    rw [← transverseTranslatedPeriodicPlaneLiftFromWalk_eq,
+      transverseTranslatedPeriodicPlaneLiftFromWalk, natCast_zsmul] at h
+    exact h
   have hr : κ (oneSidedParallelReturn L wh wv (S + t • (wh, -wv)) c j) =
       κ S + (t : ℤ) * (wh ^ 2 + wv ^ 2) -
         κ (windingParallelStaircase L wh wv (j % n)) := by
-    simp [κ, n, oneSidedParallelReturn, windingTransverseCoordinate,
-      Prod.smul_mk]
-    ring
+    have hsplit : κ (oneSidedParallelReturn L wh wv (S + t • (wh, -wv)) c j) =
+        κ (S + t • (wh, -wv)) - κ (windingParallelStaircase L wh wv (j % n)) := by
+      simp [κ, n, oneSidedParallelReturn, windingTransverseCoordinate, Prod.smul_mk]
+      ring
+    rw [hsplit, hQ]
   have htop := hmax i
   change κ (periodicPlaneLiftFromWalk γ (k₀ + i)) ≤ κ S at htop
   rw [heq, hr] at htop

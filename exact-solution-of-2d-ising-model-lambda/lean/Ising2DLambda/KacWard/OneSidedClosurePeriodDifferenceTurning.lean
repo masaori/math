@@ -1,6 +1,7 @@
 /-
 実際の周期持ち上げから作った一側閉包について、周期数を一つ増やした回転和の差を求める。
-射影、固定四部分列、反復差、元の辺列の一周期、符号反転平行階段の零の順に合成する。
+射影、固定四部分列、反復差、周期持ち上げの一周期、符号反転平行階段の零の順に合成する。
+周期持ち上げの一周期の回転和は仮定で受け、実際の閉歩道の版が `periodicPlaneLiftFromWalk_periodTurning` から渡す。
 方向対の重みは逆向きにも零で定義しているため、等式には単純性を要しない。
 -/
 import Ising2DLambda.KacWard.OneSidedClosureCyclicSum
@@ -321,10 +322,12 @@ theorem oneSidedClosure_periodDifferenceTurning
       base ((j : ℤ) + 1) = base j + orientedEdgeLatticeStep (γ (j : ZMod m)))
     (hend : base m = base 0 + windingShift L wv wh)
     (hn : 0 < L * wh.natAbs + L * wv.natAbs)
-    (hb : 0 < t * (wh.natAbs + wv.natAbs)) (hc : 0 < c) :
+    (hb : 0 < t * (wh.natAbs + wv.natAbs)) (hc : 0 < c) (original : ℤ)
+    (hperiodTurning : cyclicAdjacentSum latticeStepTurning m
+        (fun j => periodicPlaneLift m base L wv wh (k₀ + j + 1) -
+          periodicPlaneLift m base L wv wh (k₀ + j)) = original) :
     oneSidedClosureProjectedTurning m L base wv wh k₀ t (c + 1) -
-        oneSidedClosureProjectedTurning m L base wv wh k₀ t c =
-      ∑ j : ZMod m, directionPairTurning (directionNumber (γ j)) (directionNumber (γ (j + 1))) := by
+        oneSidedClosureProjectedTurning m L base wv wh k₀ t c = original := by
   let p := fun i : ℕ => periodicPlaneLift m base L wv wh (k₀ + i)
   let b := t * (wh.natAbs + wv.natAbs)
   let n := L * wh.natAbs + L * wv.natAbs
@@ -345,14 +348,12 @@ theorem oneSidedClosure_periodDifferenceTurning
     oneSidedClosureProjectedTurning_eq_lattice m L base wv wh k₀ t k γ hstep hend hn hb hk
   have hword (k : ℕ) (hk : 0 < k) : C k = cyclicAdjacentSum latticeStepTurning (N k) (z k) :=
     oneSidedClosure_cyclicTurning_identification m L base wv wh k₀ t k hm hn hb hk
-  have hperiod : cyclicAdjacentSum latticeStepTurning m (extendLatticeWord u) =
-      ∑ j : ZMod m, directionPairTurning (directionNumber (γ j)) (directionNumber (γ (j + 1))) := by
+  have hperiod : cyclicAdjacentSum latticeStepTurning m (extendLatticeWord u) = original := by
     calc
       _ = cyclicAdjacentSum latticeStepTurning m (fun j => p (j + 1) - p j) :=
         cyclicTurning_extend_finite_word m hm _
       _ = _ := by
-        simpa [p, Nat.cast_add, add_assoc] using
-          periodicPlaneLift_periodTurning m L base wv wh γ hstep hend k₀
+        simpa [p, Nat.cast_add, add_assoc] using hperiodTurning
   have hreturn : cyclicAdjacentSum latticeStepTurning n (extendLatticeWord r) = 0 := by
     calc
       _ = cyclicAdjacentSum latticeStepTurning n (negatedParallelStaircaseStep L wh wv) :=
@@ -369,10 +370,8 @@ theorem oneSidedClosure_periodDifferenceTurning
     _ = cyclicAdjacentSum latticeStepTurning m (extendLatticeWord u) +
         cyclicAdjacentSum latticeStepTurning n (extendLatticeWord r) :=
       fourPartRepeated_cyclicTurning_difference m b n b c u v r x hm hb hn hb hc
-    _ = (∑ j : ZMod m, directionPairTurning (directionNumber (γ j)) (directionNumber (γ (j + 1)))) +
-        cyclicAdjacentSum latticeStepTurning n (extendLatticeWord r) := by rw [hperiod]
-    _ = (∑ j : ZMod m, directionPairTurning (directionNumber (γ j)) (directionNumber (γ (j + 1)))) + 0 := by
-      rw [hreturn]
+    _ = original + cyclicAdjacentSum latticeStepTurning n (extendLatticeWord r) := by rw [hperiod]
+    _ = original + 0 := by rw [hreturn]
     _ = _ := add_zero _
 
 end Ising2DLambda.KacWard

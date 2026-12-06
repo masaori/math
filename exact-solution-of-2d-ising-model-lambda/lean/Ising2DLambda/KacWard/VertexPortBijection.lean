@@ -27,8 +27,9 @@ theorem selectedVertexPort_bijective {L : ℕ} [NeZero L]
     exact ⟨e, he.1, he.2, rfl⟩
   constructor
   · intro e he f hf hdir
-    apply sourceDirection_bijective.1
-    exact Prod.ext (he.1.trans hf.1.symm) hdir
+    -- 始点を `v` に固定した向き付き辺から方向番号への写像は単射である
+    exact congrArg Subtype.val
+      ((vertexPort_bijective v).1 (a₁ := ⟨e, he.1⟩) (a₂ := ⟨f, hf.1⟩) hdir)
   · intro d hd
     obtain ⟨e, hsource, hselected, hdir⟩ := hd
     exact ⟨e, ⟨hsource, hselected⟩, hdir⟩

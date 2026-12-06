@@ -78084,7 +78084,6 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                       habitat: "N",
                       verification: ["sagemath/check/transverse-crossing-symmetry"],
                       lean: [
-                        "Ising2DLambda.KacWard.transverse_crossing_symmetric",
                         "Ising2DLambda.KacWard.transverse_crossing_condition_symmetric",
                         "Ising2DLambda.NecSuf.KacWard.transverse_crossing_symmetric_necSuf",
                         "Ising2DLambda.KacWard.transverse_crossing_symmetric_from_necSuf",
@@ -78887,7 +78886,6 @@ r<s,\ \operatorname{tgt}(\vec e_r)=\operatorname{tgt}(\vec e_s),\
                     habitat: "N",
                     verification: ["sagemath/check/smoothing-straight-visit-count"],
                     lean: [
-                      "Ising2DLambda.KacWard.smoothing_crossing_number_update",
                       "Ising2DLambda.KacWard.closedWalk_smoothing_crossing_number_update",
                       "Ising2DLambda.NecSuf.KacWard.single_fiber_update_sum_necSuf",
                       "Ising2DLambda.KacWard.smoothing_crossing_number_update_from_necSuf",
@@ -79252,7 +79250,6 @@ t_{\mathrm{sm}}(\gamma;k,l)
                         labels: ["def_smoothing_index_blocks"],
                         lean: [
                           "Ising2DLambda.KacWard.closedWalkTextIndex",
-                          "Ising2DLambda.KacWard.closedWalkTextIndexEquiv",
                           "Ising2DLambda.KacWard.closedWalkTextIndex_lt_iff",
                           "Ising2DLambda.KacWard.closedWalkTextIndex_le_iff",
                           "Ising2DLambda.KacWard.smoothingIndexBlockA",
@@ -83989,7 +83986,6 @@ N_{r,c}^{\rightarrow}(\gamma)+N_{r+1,c}^{\rightarrow}(\gamma)
                     habitat: "N",
                     verification: ["sagemath/check/adjacent-cells-boundary-parity"],
                     lean: [
-                      "Ising2DLambda.KacWard.horizontalEdge_oddRay_boundary",
                       "Ising2DLambda.KacWard.horizontalEdge_oddRay_boundary_ofWalk",
                       "Ising2DLambda.NecSuf.KacWard.odd_shared_edge_separates_cells_necSuf",
                     ],
@@ -87074,7 +87070,6 @@ H_{a,b}(\gamma)&=0
                       "Ising2DLambda.NecSuf.KacWard.boundary_vertex_side_propagation_necSuf",
                       "Ising2DLambda.KacWard.boundaryVertex_consecutive_sides_eq_from_necSuf",
                       "Ising2DLambda.KacWard.vertexSimpleWalk_adjacent_interior_side_eq",
-                      "Ising2DLambda.KacWard.vertexSimpleWalk_period_seam_interior_side_eq",
                       "Ising2DLambda.KacWard.vertexSimpleWalk_interior_side_constant",
                       "Ising2DLambda.KacWard.vertexSimpleWalk_outgoing_direction_of_interior_left",
                       "Ising2DLambda.KacWard.vertexSimpleWalk_outgoing_direction_of_interior_right",
@@ -90985,7 +90980,6 @@ C_{N_c}\bigl(w^{(c)}\bigr)
                     labels: ["claim_periodic_plane_lift_period_turning"],
                     habitat: "Z",
                     lean: [
-                      "Ising2DLambda.KacWard.periodicPlaneLift_periodTurning",
                       "Ising2DLambda.KacWard.periodicPlaneLiftFromWalk_periodTurning",
                       "Ising2DLambda.NecSuf.KacWard.integerPeriodicLift_periodAdjacentSum_necSuf",
                       "Ising2DLambda.KacWard.periodicPlaneLift_periodTurning_from_necSuf",

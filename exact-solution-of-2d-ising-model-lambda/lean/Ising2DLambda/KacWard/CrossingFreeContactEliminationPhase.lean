@@ -168,11 +168,7 @@ theorem contact_split_walks_pair_descent (γ : Fin (m + 1) → OrientedEdge L)
   have hkS : (k, l) ∈ S := by
     simp only [hS, mem_filter, mem_product, mem_univ, true_and]
     exact ⟨hkl, hcontact⟩
-  have hlA : l ∈ smoothingIndexBlockA γ hγ k l := by
-    change (closedWalkTextIndex k).val < (closedWalkTextIndex l).val ∧
-      (closedWalkTextIndex l).val ≤ (closedWalkTextIndex l).val
-    rw [closedWalkTextIndex_lt_iff, closedWalkTextIndex_le_iff]
-    exact ⟨hkl, le_refl _⟩
+  have hlA : l ∈ smoothingIndexBlockA γ hγ k l := (smoothingIndexBlocks_nonempty γ hγ hkl).1
   have hkSA : (k, l) ∉ SA := by
     intro h
     exact lt_irrefl _ (mem_filter.mp h).2.1.1

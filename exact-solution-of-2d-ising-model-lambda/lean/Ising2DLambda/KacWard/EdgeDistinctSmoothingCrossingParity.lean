@@ -25,6 +25,8 @@
 import Ising2DLambda.KacWard.EdgeDistinctCrossingStraightVisits
 import Ising2DLambda.KacWard.SmoothingCrossingNumberUpdate
 import Ising2DLambda.KacWard.SmoothingSplitMutualCrossing
+import Ising2DLambda.KacWard.VertexwiseCrossingNumber
+import Ising2DLambda.KacWard.SmoothedVertexwiseCrossingNumber
 
 namespace Ising2DLambda.KacWard
 
@@ -110,6 +112,58 @@ theorem smoothedCrossingNumber_eq_localVisit (γ : Fin (m + 1) → OrientedEdge 
 
 omit [NeZero L] in
 open Classical in
+/-- 頂点ごとの横断数 `c_v(γ)`（`def_vertexwise_crossing_number`）は、局所データの横断対のうち
+頂点が `v` のものの数え上げに等しい。 -/
+theorem vertexwiseCrossingNumber_eq_localVisit (γ : Fin (m + 1) → OrientedEdge L)
+    (hγ : closedNonbacktrackingWalk γ) (v : Vertex L) :
+    vertexwiseCrossingNumber γ hγ v =
+      (((Finset.univ ×ˢ Finset.univ).filter fun p : Fin (m + 1) × Fin (m + 1) =>
+        p.1 < p.2 ∧ IndexCrossing (fun r => orientedTarget (γ r))
+          (closedWalkLocalVisit γ fun r => γ (closedWalkSuccessor r)) p.1 p.2).filter
+            fun p => orientedTarget (γ p.1) = v).card := by
+  unfold vertexwiseCrossingNumber
+  rw [Finset.filter_filter]
+  congr 1
+  ext p
+  simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_univ, true_and]
+  unfold indexPairCrossing edgeTransverseCrossing IndexCrossing TransverseCrossing
+    closedWalkPassVertex
+  rw [closedWalkLocalVisit_straight_iff, closedWalkLocalVisit_straight_iff,
+    closedWalkLocalVisit_vertical_ne_iff]
+  constructor
+  · rintro ⟨hlt, ⟨-, -, -, hv, hs1, hs2, hax⟩, hw⟩
+    exact ⟨⟨hlt, hv, hs1, hs2, hax⟩, hw⟩
+  · rintro ⟨⟨hlt, hv, hs1, hs2, hax⟩, hw⟩
+    exact ⟨hlt, ⟨ne_of_lt hlt, closedWalkPass_valid γ hγ p.1, closedWalkPass_valid γ hγ p.2,
+      hv, hs1, hs2, hax⟩, hw⟩
+
+omit [NeZero L] in
+open Classical in
+/-- 平滑化後の頂点ごとの横断数（`def_smoothed_vertexwise_crossing_number`）は、出辺を平滑化後の出辺に
+取った局所データの横断対のうち、頂点が `w` のものの数え上げに等しい。 -/
+theorem smoothedVertexwiseCrossingNumber_eq_localVisit (γ : Fin (m + 1) → OrientedEdge L)
+    (hγ : closedNonbacktrackingWalk γ) (k l : Fin (m + 1)) (w : Vertex L) :
+    smoothedVertexwiseCrossingNumber γ hγ k l w =
+      (((Finset.univ ×ˢ Finset.univ).filter fun p : Fin (m + 1) × Fin (m + 1) =>
+        p.1 < p.2 ∧ IndexCrossing (fun r => orientedTarget (γ r))
+          (closedWalkLocalVisit γ (smoothedExitEdge γ k l)) p.1 p.2).filter
+            fun p => orientedTarget (γ p.1) = w).card := by
+  unfold smoothedVertexwiseCrossingNumber
+  rw [Finset.filter_filter]
+  congr 1
+  ext p
+  simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_univ, true_and]
+  unfold IndexCrossing TransverseCrossing
+  rw [closedWalkLocalVisit_straight_iff, closedWalkLocalVisit_straight_iff,
+    closedWalkLocalVisit_vertical_ne_iff]
+  constructor
+  · rintro ⟨hlt, h1, h2, hs1, hs2, hax⟩
+    exact ⟨⟨hlt, h1.trans h2.symm, hs1, hs2, hax⟩, h1⟩
+  · rintro ⟨⟨hlt, hv, hs1, hs2, hax⟩, hw⟩
+    exact ⟨hlt, hw, hv.symm.trans hw, hs1, hs2, hax⟩
+
+omit [NeZero L] in
+open Classical in
 /-- 直進通過数 `n_{v,a}(γ)` は、局所データの頂点・直進・軸による数え上げに等しい。 -/
 theorem vertexAxisStraightVisitCount_eq_localVisit (γ : Fin (m + 1) → OrientedEdge L)
     (hγ : closedNonbacktrackingWalk γ) (v : Vertex L) (a : ZMod 2) :
@@ -122,6 +176,23 @@ theorem vertexAxisStraightVisitCount_eq_localVisit (γ : Fin (m + 1) → Oriente
   congr 1
   ext r
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, closedWalkPassVertex, closedWalkPass]
+  rw [closedWalkLocalVisit_straight_iff, closedWalkLocalVisit_vertical_eq_iff]
+
+omit [NeZero L] in
+open Classical in
+/-- 平滑化後の直進通過数 `n^{sm}_{v,a}`（`def_smoothing_straight_visit_count`）は、出辺を平滑化後の出辺に
+取った局所データの頂点・直進・軸による数え上げに等しい。 -/
+theorem smoothedStraightVisitCount_eq_localVisit (γ : Fin (m + 1) → OrientedEdge L)
+    (hγ : closedNonbacktrackingWalk γ) (k l : Fin (m + 1)) (v : Vertex L) (a : ZMod 2) :
+    smoothedStraightVisitCount γ hγ k l v a =
+      (Finset.univ.filter fun r : Fin (m + 1) => orientedTarget (γ r) = v ∧
+        (closedWalkLocalVisit γ (smoothedExitEdge γ k l) r).turn = .straight ∧
+        (closedWalkLocalVisit γ (smoothedExitEdge γ k l) r).vertical =
+          decide (a = 1)).card := by
+  unfold smoothedStraightVisitCount
+  congr 1
+  ext r
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
   rw [closedWalkLocalVisit_straight_iff, closedWalkLocalVisit_vertical_eq_iff]
 
 /-- 人手証明（`claim_smoothing_straight_visit_count_update`）の第一段の道具:
@@ -194,15 +265,59 @@ theorem closedWalk_smoothing_crossing_number_update (γ : Fin (m + 1) → Orient
   have hb : (closedWalkLocalVisit γ (smoothedExitEdge γ k l) l).turn ≠ .straight := by
     rw [Ne, closedWalkLocalVisit_straight_iff]
     exact smoothedExit_not_straight_right γ hγ hcross
-  have h := smoothing_crossing_number_update (fun r => orientedTarget (γ r))
-    (closedWalkLocalVisit γ fun r => γ (closedWalkSuccessor r))
-    (closedWalkLocalVisit γ (smoothedExitEdge γ k l)) k l hIndex hother ha hb
-  rw [closedWalkCrossingNumber_eq_localVisit, smoothedCrossingNumber_eq_localVisit,
-    vertexAxisStraightVisitCount_eq_localVisit, vertexAxisStraightVisitCount_eq_localVisit]
   have h0 : decide ((0 : ZMod 2) = 1) = false := by decide
   have h1 : decide ((1 : ZMod 2) = 1) = true := by decide
-  rw [h0, h1]
-  convert h using 3
+  -- 横断数の頂点ごとの分解（`claim_crossing_number_vertex_decomposition`）
+  have hdecomp : closedWalkCrossingNumber γ hγ =
+      ∑ w : Vertex L, vertexwiseCrossingNumber γ hγ w := by
+    rw [closedWalkCrossingNumber_eq_localVisit, crossing_number_vertex_decomposition]
+    exact Finset.sum_congr rfl fun w _ => (vertexwiseCrossingNumber_eq_localVisit γ hγ w).symm
+  have hdecomp' : smoothedCrossingNumber γ hγ k l =
+      ∑ w : Vertex L, smoothedVertexwiseCrossingNumber γ hγ k l w := by
+    rw [smoothedCrossingNumber_eq_localVisit, crossing_number_vertex_decomposition]
+    exact Finset.sum_congr rfl fun w _ =>
+      (smoothedVertexwiseCrossingNumber_eq_localVisit γ hγ k l w).symm
+  -- 横断の頂点の各軸の直進通過数は平滑化で一つ減る（`claim_smoothing_straight_visit_count_update`）
+  have hstraight (a : ZMod 2) (ax : Bool) (hax : decide (a = 1) = ax) :
+      vertexAxisStraightVisitCount γ hγ (orientedTarget (γ k)) a =
+        smoothedStraightVisitCount γ hγ k l (orientedTarget (γ k)) a + 1 := by
+    rw [vertexAxisStraightVisitCount_eq_localVisit, smoothedStraightVisitCount_eq_localVisit, hax,
+      smoothing_straight_visit_count_update (fun r => orientedTarget (γ r))
+        (closedWalkLocalVisit γ fun r => γ (closedWalkSuccessor r))
+        (closedWalkLocalVisit γ (smoothedExitEdge γ k l)) k l hIndex hother ha hb
+        (orientedTarget (γ k)) ax, if_pos rfl]
+  -- 横断の頂点での平滑化前の横断数（`claim_vertex_crossing_number_factorization`）
+  have hbefore : vertexwiseCrossingNumber γ hγ (orientedTarget (γ k)) =
+      vertexAxisStraightVisitCount γ hγ (orientedTarget (γ k)) 0 *
+        vertexAxisStraightVisitCount γ hγ (orientedTarget (γ k)) 1 := by
+    rw [vertexwiseCrossingNumber_eq_localVisit, vertexAxisStraightVisitCount_eq_localVisit,
+      vertexAxisStraightVisitCount_eq_localVisit, h0, h1]
+    exact vertex_crossing_number_factorization _ _ _
+  -- 横断の頂点での平滑化後の横断数（`claim_smoothing_vertex_crossing_number_update`）
+  have hafter : smoothedVertexwiseCrossingNumber γ hγ k l (orientedTarget (γ k)) =
+      (vertexAxisStraightVisitCount γ hγ (orientedTarget (γ k)) 0 - 1) *
+        (vertexAxisStraightVisitCount γ hγ (orientedTarget (γ k)) 1 - 1) := by
+    rw [smoothedVertexwiseCrossingNumber_eq_localVisit, vertexAxisStraightVisitCount_eq_localVisit,
+      vertexAxisStraightVisitCount_eq_localVisit, h0, h1]
+    exact smoothing_vertex_crossing_number_update _ _ _ k l hIndex hother ha hb
+  -- 他の頂点では変わらない（`claim_smoothing_other_vertex_crossing_invariance`）
+  have hinv : ∀ w, w ≠ orientedTarget (γ k) →
+      smoothedVertexwiseCrossingNumber γ hγ k l w = vertexwiseCrossingNumber γ hγ w := by
+    intro w hw
+    rw [smoothedVertexwiseCrossingNumber_eq_localVisit, vertexwiseCrossingNumber_eq_localVisit]
+    exact smoothing_other_vertex_crossing_invariance _ _ _ k l hIndex hother ha hb w (Ne.symm hw)
+  -- 横断の頂点の項と残りの項に分けて足す
+  have hsum := Finset.sum_erase_add (s := Finset.univ) (vertexwiseCrossingNumber γ hγ)
+    (Finset.mem_univ (orientedTarget (γ k)))
+  have hsum' := Finset.sum_erase_add (s := Finset.univ)
+    (smoothedVertexwiseCrossingNumber γ hγ k l) (Finset.mem_univ (orientedTarget (γ k)))
+  have hrest : (Finset.univ.erase (orientedTarget (γ k))).sum
+      (smoothedVertexwiseCrossingNumber γ hγ k l) =
+      (Finset.univ.erase (orientedTarget (γ k))).sum (vertexwiseCrossingNumber γ hγ) :=
+    Finset.sum_congr rfl fun w hw => hinv w (Finset.ne_of_mem_erase hw)
+  rw [hdecomp, hdecomp', ← hsum, ← hsum', hrest, hbefore, hafter]
+  rw [hstraight 0 false h0, hstraight 1 true h1, Nat.add_sub_cancel, Nat.add_sub_cancel]
+  ring
 
 end Update
 

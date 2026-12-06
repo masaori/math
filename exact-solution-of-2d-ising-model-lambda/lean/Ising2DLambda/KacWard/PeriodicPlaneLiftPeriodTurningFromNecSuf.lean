@@ -7,6 +7,16 @@ namespace Ising2DLambda.KacWard
 
 open Ising2DLambda.NecSuf.KacWard
 
+theorem orientedEdgeLatticeStep_turning {L : ℕ} (e f : OrientedEdge L) :
+    latticeStepTurning (orientedEdgeLatticeStep e) (orientedEdgeLatticeStep f) =
+      directionPairTurning (directionNumber e) (directionNumber f) := by
+  calc
+    _ = directionPairTurning (unitStepDirection (orientedEdgeLatticeStep e))
+        (unitStepDirection (orientedEdgeLatticeStep f)) :=
+      (unitStepDirection_turning _ _ (orientedEdgeLatticeStep_unit e)
+        (orientedEdgeLatticeStep_unit f)).symm
+    _ = _ := by rw [orientedEdgeLatticeStep_direction, orientedEdgeLatticeStep_direction]
+
 theorem periodicPlaneLift_periodTurning_from_necSuf
     (m L : ℕ) [NeZero m] (base : ℤ → ℤ × ℤ) (wv wh : ℤ)
     (γ : ZMod m → OrientedEdge L)

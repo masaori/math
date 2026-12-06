@@ -1,7 +1,6 @@
 /-
-周期持ち上げの任意の一周期の回転和を、元の辺列の方向回転和へ同定する。
-本文の整数除法、周期の端をまたぐ一歩の場合分け、方向表、巡回移動に対応する。
-元の辺列が閉じた非後退辺列なら、右辺はその循環総回転数である。
+周期持ち上げの一歩を元の辺の変位として読む補題と、巡回隣接和を剰余類の和へ書き換える補題。
+一周期の回転和の同定は、実際の閉じた非後退辺列について `PeriodicPlaneLiftPeriodTurningOfWalk` が述べる。
 -/
 import Ising2DLambda.KacWard.PeriodicLiftStepRepetition
 import Ising2DLambda.KacWard.PlaneProjectionCyclicTurning
@@ -35,16 +34,6 @@ theorem orientedEdgeLatticeStep_direction {L : ℕ} (e : OrientedEdge L) :
   rcases e with ⟨edge, reverse⟩
   by_cases hh : edge.val < L ^ 2 <;> cases reverse <;>
     norm_num [orientedEdgeLatticeStep, unitStepDirection, directionNumber, hh]
-
-theorem orientedEdgeLatticeStep_turning {L : ℕ} (e f : OrientedEdge L) :
-    latticeStepTurning (orientedEdgeLatticeStep e) (orientedEdgeLatticeStep f) =
-      directionPairTurning (directionNumber e) (directionNumber f) := by
-  calc
-    _ = directionPairTurning (unitStepDirection (orientedEdgeLatticeStep e))
-        (unitStepDirection (orientedEdgeLatticeStep f)) :=
-      (unitStepDirection_turning _ _ (orientedEdgeLatticeStep_unit e)
-        (orientedEdgeLatticeStep_unit f)).symm
-    _ = _ := by rw [orientedEdgeLatticeStep_direction, orientedEdgeLatticeStep_direction]
 
 /-- 漸化式の最後の一歩には、端点の周期並進を代入する。 -/
 theorem periodicPlaneLift_step_edgeDisplacement
@@ -120,39 +109,5 @@ theorem cyclicAdjacentSum_zmod {α : Type*} (weight : α → α → ℤ)
       (Finset.sum_range_succ f (m - 1)).symm
     _ = ∑ j ∈ Finset.range m, f j := by rw [hm]
     _ = _ := hsum.symm
-
-/-- `claim_periodic_plane_lift_period_turning`。元の辺そのものの同一視は使わない。 -/
-theorem periodicPlaneLift_periodTurning
-    (m L : ℕ) [NeZero m] (base : ℤ → ℤ × ℤ) (wv wh : ℤ)
-    (γ : ZMod m → OrientedEdge L)
-    (hstep : ∀ j : ℕ, j < m →
-      base ((j : ℤ) + 1) = base j + orientedEdgeLatticeStep (γ (j : ZMod m)))
-    (hend : base m = base 0 + windingShift L wv wh) (k₀ : ℤ) :
-    cyclicAdjacentSum latticeStepTurning m
-        (fun j => periodicPlaneLift m base L wv wh (k₀ + j + 1) -
-          periodicPlaneLift m base L wv wh (k₀ + j)) =
-      ∑ j : ZMod m, directionPairTurning (directionNumber (γ j)) (directionNumber (γ (j + 1))) := by
-  have hsteps : (fun j : ℕ => periodicPlaneLift m base L wv wh (k₀ + j + 1) -
-      periodicPlaneLift m base L wv wh (k₀ + j)) =
-      (fun j : ℕ => orientedEdgeLatticeStep (γ ((j : ZMod m) + (k₀ : ZMod m)))) := by
-    funext j
-    rw [periodicPlaneLift_step_edgeDisplacement m L base wv wh γ hstep hend]
-    simp [Int.cast_add, add_comm]
-  calc
-    _ = cyclicAdjacentSum latticeStepTurning m
-        (fun j => orientedEdgeLatticeStep (γ ((j : ZMod m) + (k₀ : ZMod m)))) :=
-      congrArg (cyclicAdjacentSum latticeStepTurning m) hsteps
-    _ = ∑ j : ZMod m, latticeStepTurning (orientedEdgeLatticeStep (γ (j + (k₀ : ZMod m))))
-        (orientedEdgeLatticeStep (γ ((j + 1) + (k₀ : ZMod m)))) :=
-      cyclicAdjacentSum_zmod latticeStepTurning m
-        (fun j => orientedEdgeLatticeStep (γ (j + (k₀ : ZMod m))))
-    _ = ∑ j : ZMod m, latticeStepTurning (orientedEdgeLatticeStep (γ j))
-        (orientedEdgeLatticeStep (γ (j + 1))) :=
-      cyclicShift_adjacent_integer_sum (k₀ : ZMod m)
-        (fun i j => latticeStepTurning (orientedEdgeLatticeStep (γ i)) (orientedEdgeLatticeStep (γ j)))
-    _ = _ := by
-      apply Finset.sum_congr rfl
-      intro j _
-      exact orientedEdgeLatticeStep_turning _ _
 
 end Ising2DLambda.KacWard

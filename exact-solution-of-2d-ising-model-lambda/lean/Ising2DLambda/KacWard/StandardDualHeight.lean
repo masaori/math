@@ -529,7 +529,8 @@ theorem standardDualHeight_horizontal_seam_changes_of_line_parity (L m : ℕ) [N
   unfold standardDualHeight walkBaseEdgeParity
   omega
 
-/-- A zero horizontal seam parity supplies the full-line parity required at the seam. -/
+/-- A zero horizontal seam parity supplies the full-line parity required at the seam.
+本文の主張の高さの等式と、高さが変わることの同値の二つを、全周偶奇を仮定した主張へ渡して得る。 -/
 theorem closedWalk_standardDualHeight_horizontal_seam (L m : ℕ) [NeZero L]
     (γ : Fin (m + 1) → OrientedEdge L)
     (hγ : closedNonbacktrackingWalk γ)
@@ -537,7 +538,10 @@ theorem closedWalk_standardDualHeight_horizontal_seam (L m : ℕ) [NeZero L]
     (j : ℕ) (hL : 2 ≤ L) (hj : j < L) :
     standardDualHeight L m γ (0, (j : ZMod L)) =
       (standardDualHeight L m γ (((L - 1 : ℕ) : ZMod L), (j : ZMod L)) +
-        walkBaseEdgeParity γ (edgeOfRow L false 0 (j : ZMod L))) % 2 := by
+        walkBaseEdgeParity γ (edgeOfRow L false 0 (j : ZMod L))) % 2 ∧
+    ((standardDualHeight L m γ (0, (j : ZMod L)) ≠
+      standardDualHeight L m γ (((L - 1 : ℕ) : ZMod L), (j : ZMod L))) ↔
+    walkBaseEdgeParity γ (edgeOfRow L false 0 (j : ZMod L)) = 1) := by
   have hsum :
       (∑ i : ZMod L, walkBaseEdgeParity γ (edgeOfRow L false i (j : ZMod L))) =
         ∑ r ∈ Finset.Icc 0 (L - 1),
@@ -565,7 +569,8 @@ theorem closedWalk_standardDualHeight_horizontal_seam (L m : ℕ) [NeZero L]
       exact (Finset.insert_Icc_succ_left_eq_Icc (by omega : 0 ≤ L - 1)).symm
     rw [hsum, hsplit, Finset.sum_insert (by simp)] at hz
     simpa [add_comm] using hz
-  exact standardDualHeight_horizontal_seam_of_line_parity L m γ j hL hj hline
+  exact ⟨standardDualHeight_horizontal_seam_of_line_parity L m γ j hL hj hline,
+    standardDualHeight_horizontal_seam_changes_of_line_parity L m γ j hL hj hline⟩
 
 theorem closedWalk_standardDualHeight_horizontal_seam_changes (L m : ℕ) [NeZero L]
     (γ : Fin (m + 1) → OrientedEdge L)
@@ -574,10 +579,8 @@ theorem closedWalk_standardDualHeight_horizontal_seam_changes (L m : ℕ) [NeZer
     (j : ℕ) (hL : 2 ≤ L) (hj : j < L) :
     (standardDualHeight L m γ (0, (j : ZMod L)) ≠
       standardDualHeight L m γ (((L - 1 : ℕ) : ZMod L), (j : ZMod L))) ↔
-    walkBaseEdgeParity γ (edgeOfRow L false 0 (j : ZMod L)) = 1 := by
-  rw [closedWalk_standardDualHeight_horizontal_seam L m γ hγ hseam j hL hj]
-  unfold walkBaseEdgeParity standardDualHeight
-  omega
+    walkBaseEdgeParity γ (edgeOfRow L false 0 (j : ZMod L)) = 1 :=
+  (closedWalk_standardDualHeight_horizontal_seam L m γ hγ hseam j hL hj).2
 
 /-- The closed walk supplies local parity; zero full-line parity closes the vertical seam. -/
 theorem closedWalk_standardDualHeight_vertical_seam_of_line_parity (L m : ℕ) [NeZero L]
@@ -636,7 +639,10 @@ theorem closedWalk_standardDualHeight_vertical_seam (L m : ℕ) [NeZero L]
     (i : ℕ) (hL : 2 ≤ L) (hi : i < L) :
     standardDualHeight L m γ ((i : ZMod L), 0) =
       (standardDualHeight L m γ ((i : ZMod L), ((L - 1 : ℕ) : ZMod L)) +
-        walkBaseEdgeParity γ (edgeOfRow L true (i : ZMod L) 0)) % 2 := by
+        walkBaseEdgeParity γ (edgeOfRow L true (i : ZMod L) 0)) % 2 ∧
+    ((standardDualHeight L m γ ((i : ZMod L), 0) ≠
+      standardDualHeight L m γ ((i : ZMod L), ((L - 1 : ℕ) : ZMod L))) ↔
+    walkBaseEdgeParity γ (edgeOfRow L true (i : ZMod L) 0) = 1) := by
   have hsum :
       (∑ j : ZMod L, walkBaseEdgeParity γ (edgeOfRow L true (i : ZMod L) j)) =
         ∑ c ∈ Finset.Icc 0 (L - 1),
@@ -664,7 +670,8 @@ theorem closedWalk_standardDualHeight_vertical_seam (L m : ℕ) [NeZero L]
       exact (Finset.insert_Icc_succ_left_eq_Icc (by omega : 0 ≤ L - 1)).symm
     rw [hsum, hsplit, Finset.sum_insert (by simp)] at hz
     simpa [add_comm] using hz
-  exact closedWalk_standardDualHeight_vertical_seam_of_line_parity L m γ hγ i hL hi hline
+  exact ⟨closedWalk_standardDualHeight_vertical_seam_of_line_parity L m γ hγ i hL hi hline,
+    closedWalk_standardDualHeight_vertical_seam_changes_of_line_parity L m γ hγ i hL hi hline⟩
 
 theorem closedWalk_standardDualHeight_vertical_seam_changes (L m : ℕ) [NeZero L]
     (γ : Fin (m + 1) → OrientedEdge L)
@@ -673,9 +680,7 @@ theorem closedWalk_standardDualHeight_vertical_seam_changes (L m : ℕ) [NeZero 
     (i : ℕ) (hL : 2 ≤ L) (hi : i < L) :
     (standardDualHeight L m γ ((i : ZMod L), 0) ≠
       standardDualHeight L m γ ((i : ZMod L), ((L - 1 : ℕ) : ZMod L))) ↔
-    walkBaseEdgeParity γ (edgeOfRow L true (i : ZMod L) 0) = 1 := by
-  rw [closedWalk_standardDualHeight_vertical_seam L m γ hγ hseam i hL hi]
-  unfold walkBaseEdgeParity standardDualHeight
-  omega
+    walkBaseEdgeParity γ (edgeOfRow L true (i : ZMod L) 0) = 1 :=
+  (closedWalk_standardDualHeight_vertical_seam L m γ hγ hseam i hL hi).2
 
 end Ising2DLambda.KacWard

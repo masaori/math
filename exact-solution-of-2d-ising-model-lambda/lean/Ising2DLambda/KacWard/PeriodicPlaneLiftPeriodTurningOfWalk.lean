@@ -22,7 +22,7 @@ theorem directionUnitVector_unit (d : ZMod 4) :
 
 /-- 剰余類で添字付けた隣接方向対の回転数の和は、循環総回転数（`def_total_turning` の和と閉じ目の一歩、
 `def_cyclic_total_turning`）である。各項は一歩の回転数（`def_step_turning`）を方向対で読んだもの。 -/
-private theorem sum_zmod_directionPairTurning_eq_cyclicTotalTurning {L m : ℕ} [NeZero L]
+theorem sum_zmod_directionPairTurning_eq_cyclicTotalTurning {L m : ℕ} [NeZero L]
     (γ : Fin (m + 1) → OrientedEdge L) (hγ : closedNonbacktrackingWalk γ) :
     (∑ j : ZMod (m + 1),
         directionPairTurning

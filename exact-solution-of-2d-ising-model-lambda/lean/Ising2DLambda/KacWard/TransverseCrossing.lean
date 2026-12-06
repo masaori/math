@@ -36,14 +36,4 @@ structure LocalVisit where
 def TransverseCrossing (u v : LocalVisit) : Prop :=
   u.turn = .straight ∧ v.turn = .straight ∧ u.vertical ≠ v.vertical
 
-/-- 二つの通過の横断関係は順序に依らない（具体版）。 -/
-theorem transverse_crossing_symmetric (u v : LocalVisit) :
-    TransverseCrossing u v ↔ TransverseCrossing v u := by
-  unfold TransverseCrossing
-  constructor
-  · rintro ⟨hu, hv, haxis⟩
-    exact ⟨hv, hu, Ne.symm haxis⟩
-  · rintro ⟨hv, hu, haxis⟩
-    exact ⟨hu, hv, Ne.symm haxis⟩
-
 end Ising2DLambda.KacWard

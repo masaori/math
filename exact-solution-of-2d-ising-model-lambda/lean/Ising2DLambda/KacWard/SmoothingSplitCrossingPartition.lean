@@ -69,7 +69,11 @@ theorem smoothedCrossingNumber_eq_card (γ : Fin (m + 1) → OrientedEdge L)
 
 theorem mem_smoothingIndexBlockB_iff (γ : Fin (m + 1) → OrientedEdge L)
     (hγ : closedNonbacktrackingWalk γ) (k l r : Fin (m + 1)) :
-    r ∈ smoothingIndexBlockB γ hγ k l ↔ r ∉ smoothingIndexBlockA γ hγ k l := Iff.rfl
+    r ∈ smoothingIndexBlockB γ hγ k l ↔ r ∉ smoothingIndexBlockA γ hγ k l := by
+  -- 各添字は `A` と `B` のちょうど一方に属する（`def_smoothing_index_blocks`）
+  rcases smoothingIndexBlocks_partition γ hγ k l r with ⟨hA, hB⟩ | ⟨hA, hB⟩
+  · exact ⟨fun h => absurd h hB, fun h => absurd hA h⟩
+  · exact ⟨fun _ => hA, fun _ => hB⟩
 
 open Classical in
 /-- 第一の準備: `A` と `B` のちょうど一方に属することによる `C^sm` の三分割

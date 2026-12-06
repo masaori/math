@@ -2,6 +2,7 @@ import Ising2DLambda.KacWard.OneSidedClosurePeriodDifferenceTurning
 import Ising2DLambda.KacWard.PlaneLiftIntegerBaseEndpoint
 import Ising2DLambda.KacWard.ClosedNonbacktrackingWalk
 import Ising2DLambda.KacWard.OneSidedClosureNonbacktracking
+import Ising2DLambda.KacWard.PeriodicPlaneLiftPeriodTurningOfWalk
 
 namespace Ising2DLambda.KacWard
 
@@ -61,8 +62,11 @@ theorem oneSidedClosureFromWalk_periodDifferenceTurning {L m : ℕ} [NeZero L]
     exact Nat.mul_pos (NeZero.pos L) hsum
   have hb : 0 < t * ((horizontalDirectedWindingNumber γ).natAbs +
       (verticalDirectedWindingNumber γ).natAbs) := Nat.mul_pos ht hsum
+  -- 周期持ち上げの一周期の回転和は元の辺列の循環総回転数（`claim_periodic_plane_lift_period_turning`）
+  have hperiodTurning := periodicPlaneLiftFromWalk_periodTurning γ hγ k₀
+  rw [← sum_zmod_directionPairTurning_eq_cyclicTotalTurning γ hγ] at hperiodTurning
   exact oneSidedClosure_periodDifferenceTurning (m + 1) L (planeLiftIntegerBase γ)
     (verticalDirectedWindingNumber γ) (horizontalDirectedWindingNumber γ)
-    k₀ t c γz hstep hend hn hb hc
+    k₀ t c γz hstep hend hn hb hc _ hperiodTurning
 
 end Ising2DLambda.KacWard

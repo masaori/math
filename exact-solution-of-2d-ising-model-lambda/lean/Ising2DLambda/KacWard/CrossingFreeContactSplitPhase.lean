@@ -327,14 +327,8 @@ theorem contact_split_index_mutual_crossing_eq_indicator (γ : Fin (m + 1) → O
       then 1 else 0 := by
   classical
   have hne : k ≠ l := ne_of_lt hkl
-  have hlA : l ∈ smoothingIndexBlockA γ hγ k l := by
-    change (closedWalkTextIndex k).val < (closedWalkTextIndex l).val ∧
-      (closedWalkTextIndex l).val ≤ (closedWalkTextIndex l).val
-    rw [closedWalkTextIndex_lt_iff, closedWalkTextIndex_le_iff]
-    exact ⟨hkl, le_refl _⟩
-  have hkB : k ∈ smoothingIndexBlockB γ hγ k l := by
-    rw [smoothingIndexBlockB_membership]
-    exact Or.inl (le_refl _)
+  -- `l ∈ A`・`k ∈ B`（`def_smoothing_index_blocks` の二つの区間は空でない）
+  obtain ⟨hlA, hkB⟩ := smoothingIndexBlocks_nonempty γ hγ hkl
   have hexit_k : smoothedExitEdge γ k l k = γ (closedWalkSuccessor l) := by
     unfold smoothedExitEdge
     rw [if_pos rfl]

@@ -9,17 +9,6 @@ Lean の辺列 `γ : Fin (m + 1) → OrientedEdge L` の添字の対応。Lean �
 def closedWalkTextIndex {m : ℕ} (r : Fin (m + 1)) : {n : ℕ // 1 ≤ n ∧ n ≤ m + 1} :=
   ⟨r.val + 1, Nat.succ_pos _, r.isLt⟩
 
-/-- 添字の対応 `closedWalkTextIndex` は全単射である。 -/
-def closedWalkTextIndexEquiv (m : ℕ) : Fin (m + 1) ≃ {n : ℕ // 1 ≤ n ∧ n ≤ m + 1} where
-  toFun := closedWalkTextIndex
-  invFun n := ⟨n.val - 1, by have := n.property; omega⟩
-  left_inv r := by ext; simp [closedWalkTextIndex]
-  right_inv n := by
-    ext
-    have := n.property
-    simp [closedWalkTextIndex]
-    omega
-
 /-- 添字の対応は順序を保ち、また反映する。 -/
 theorem closedWalkTextIndex_lt_iff {m : ℕ} (r s : Fin (m + 1)) :
     (closedWalkTextIndex r).val < (closedWalkTextIndex s).val ↔ r < s := by

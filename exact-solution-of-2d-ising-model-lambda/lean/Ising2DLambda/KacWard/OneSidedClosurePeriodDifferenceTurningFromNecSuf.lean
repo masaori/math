@@ -1,10 +1,9 @@
 /-
 周期数差の合成を、実際の一側閉包へ特殊化する。
-射影の単位性、四部分の同定、元周期、戻り周期は、それぞれ具体的な既存補題から得る。
+射影の単位性、四部分の同定、戻り周期は具体的な既存補題から得て、元周期の回転和は仮定で受ける。
 -/
 import Ising2DLambda.KacWard.OneSidedClosurePeriodDifferenceTurning
 import Ising2DLambda.KacWard.OneSidedClosureCyclicSumFromNecSuf
-import Ising2DLambda.KacWard.PeriodicPlaneLiftPeriodTurningFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.OneSidedClosurePeriodDifferenceTurning
 
 namespace Ising2DLambda.KacWard
@@ -18,10 +17,12 @@ theorem oneSidedClosure_periodDifferenceTurning_from_necSuf
       base ((j : ℤ) + 1) = base j + orientedEdgeLatticeStep (γ (j : ZMod m)))
     (hend : base m = base 0 + windingShift L wv wh)
     (hn : 0 < L * wh.natAbs + L * wv.natAbs)
-    (hb : 0 < t * (wh.natAbs + wv.natAbs)) (hc : 0 < c) :
+    (hb : 0 < t * (wh.natAbs + wv.natAbs)) (hc : 0 < c) (original : ℤ)
+    (hperiodTurning : cyclicAdjacentSum latticeStepTurning m
+        (fun j => periodicPlaneLift m base L wv wh (k₀ + j + 1) -
+          periodicPlaneLift m base L wv wh (k₀ + j)) = original) :
     oneSidedClosureProjectedTurning m L base wv wh k₀ t (c + 1) -
-        oneSidedClosureProjectedTurning m L base wv wh k₀ t c =
-      ∑ j : ZMod m, directionPairTurning (directionNumber (γ j)) (directionNumber (γ (j + 1))) := by
+        oneSidedClosureProjectedTurning m L base wv wh k₀ t c = original := by
   let p := fun i : ℕ => periodicPlaneLift m base L wv wh (k₀ + i)
   let b := t * (wh.natAbs + wv.natAbs)
   let n := L * wh.natAbs + L * wv.natAbs
@@ -45,8 +46,7 @@ theorem oneSidedClosure_periodDifferenceTurning_from_necSuf
       _ = cyclicAdjacentSum latticeStepTurning m (fun j => p (j + 1) - p j) :=
         cyclicTurning_extend_finite_word m hm _
       _ = _ := by
-        simpa [p, Nat.cast_add, add_assoc] using
-          periodicPlaneLift_periodTurning_from_necSuf m L base wv wh γ hstep hend k₀
+        simpa [p, Nat.cast_add, add_assoc] using hperiodTurning
   · calc
       _ = cyclicAdjacentSum latticeStepTurning n (negatedParallelStaircaseStep L wh wv) :=
         cyclicTurning_extend_finite_word n hn _

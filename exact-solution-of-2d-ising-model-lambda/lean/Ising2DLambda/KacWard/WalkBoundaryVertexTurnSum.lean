@@ -62,6 +62,11 @@ theorem vertexSimpleWalk_sum_endpoint_eq_sum_boundaryVertices
         ∑ j : Fin (m + 1), g (planeLift γ j.castSucc) :=
       -- 巡回の後続 `finRotate (m + 1)` は歩の全単射
       Equiv.sum_comp (finRotate (m + 1)) (fun j => g (planeLift γ j.castSucc))
+    _ = ∑ j : Fin (m + 1), g (e j).val :=
+      -- 出発位置の全単射は、歩 `j` をその出発位置へ送る
+      Finset.sum_congr rfl fun j _ =>
+        (congrArg g (vertexSimpleWalk_departure_equiv_boundaryVertices_apply γ hγ hh hv
+          hdistinct j)).symm
     _ = ∑ x : {v // v ∈ cellBoundaryVertices
           (oddRayInteriorCellsOfWalk_finite γ hγ hh hv).toFinset}, g x.val :=
       -- 出発位置と境界頂点の全単射
