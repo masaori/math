@@ -178,7 +178,7 @@ theorem qbarTotalDegree_elementarySymmetricSubst_le {n : ℕ} (Q : QbarMvPoly n)
     calc elementarySymmetricSubst n Q
         = qbarMvSubst (elementarySymmetricValues n) Q := rfl
       _ = ∑ a ∈ Q.support, C (coeff a Q) * ∏ k, elementarySymmetricValues n k ^ a k := by
-          rw [qbarMvSubst, aeval_def, eval₂_eq', algebraMap_eq]
+          rw [qbarMvSubst, coe_eval₂Hom, eval₂_eq']
   rw [hexp]
   exact qbarTotalDegree_sum_le Q.support _ _ hT
 

@@ -3,11 +3,11 @@
 
   人手証明                                                       このファイル
   主張 `claim_qbar_multivariate_substitution_composition`        `qbarMvSubst_comp`
-    第一の等号（代入の定義）                                     `MvPolynomial.aeval_eq_eval₂Hom`・`MvPolynomial.eval₂_eq'`
+    第一の等号（代入の定義）                                     `MvPolynomial.eval₂_eq'`
     第二の等号（ms_y は有限和・有限積・冪を保つ）                `map_sum`・`map_mul`・`map_prod`・`map_pow`
-    第三の等号（ms_y(mk_m(c)) = mk_p(c)）                        `AlgHom.commutes`
+    第三の等号（ms_y(mk_m(c)) = mk_p(c)）                        `qbarMvSubst_C`
     第四の等号（合成の定義）                                     定義どおり
-    第五の等号（代入の定義）                                     `MvPolynomial.aeval_eq_eval₂Hom`・`MvPolynomial.eval₂_eq'`
+    第五の等号（代入の定義）                                     `MvPolynomial.eval₂_eq'`
   主張 `claim_qbar_elementary_symmetric_is_symmetric`            `elementarySymmetric_isQbarSymmetric`
     第一の準備（∏_{k∈S} X_{ϱ(k)} = ∏_{i∈ϱ(S)} X_i）               `elementarySymmetric_term_perm`
     第二の準備（S ↦ ϱ(S) は j 元部分集合の全単射）                `Finset.sum_nbij'` の五つの段
@@ -36,16 +36,16 @@ theorem qbarMvSubst_comp {n m p : ℕ} (e : Fin n → QbarMvPoly m) (y : Fin m �
     qbarMvSubst y (qbarMvSubst e Q) = qbarMvSubst (fun k => qbarMvSubst y (e k)) Q := by
   -- 第一の等号: 内側の代入の定義。
   have hinner : qbarMvSubst e Q =
-      ∑ d ∈ Q.support, algebraMap Qbar (QbarMvPoly m) (coeff d Q) * ∏ i, e i ^ d i := by
-    rw [qbarMvSubst, aeval_eq_eval₂Hom, coe_eval₂Hom, eval₂_eq']
+      ∑ d ∈ Q.support, C (coeff d Q) * ∏ i, e i ^ d i := by
+    rw [qbarMvSubst, coe_eval₂Hom, eval₂_eq']
   rw [hinner]
   -- 第二の等号: ms_y は有限和・積・有限積・冪を保つ。
   rw [map_sum]
   simp_rw [map_mul, map_prod, map_pow]
   -- 第三の等号: ms_y(mk_m(c)) = mk_p(c)。
-  simp_rw [AlgHom.commutes]
+  simp_rw [qbarMvSubst_C]
   -- 第四・第五の等号: 合成の定義と外側の代入の定義。
-  conv_rhs => rw [qbarMvSubst, aeval_eq_eval₂Hom, coe_eval₂Hom, eval₂_eq']
+  conv_rhs => rw [qbarMvSubst, coe_eval₂Hom, eval₂_eq']
 
 /-- `def_qbar_variable_permutation` の値: `vs_ϱ(X^{(n)}_k) = X^{(n)}_{ϱ(k)}`。 -/
 theorem variablePermutation_X {n : ℕ} (ϱ : Equiv.Perm (Fin n)) (k : Fin n) :
@@ -101,7 +101,7 @@ noncomputable def elementarySymmetricValues (n : ℕ) : Fin n → QbarMvPoly n :
   fun j => qbarElementarySymmetric n (j.val + 1)
 
 /-- `def_elementary_symmetric_substitution` の具体版 `se_n = ms_{ee_n}`。 -/
-noncomputable def elementarySymmetricSubst (n : ℕ) : QbarMvPoly n →ₐ[Qbar] QbarMvPoly n :=
+noncomputable def elementarySymmetricSubst (n : ℕ) : QbarMvPoly n →+* QbarMvPoly n :=
   qbarMvSubst (elementarySymmetricValues n)
 
 /-- `claim_elementary_symmetric_substitution_symmetric` の準備。`vs_ϱ ∘ ee_n = ee_n`。 -/

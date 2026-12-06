@@ -62,7 +62,7 @@ theorem imaginaryUnitConj_zero
 `cjp_ω(g)`。台（係数が零でない番号）の上の単項式の有限和として作る。 -/
 noncomputable def imaginaryUnitConjPoly (F : Subfield Qbar) (omega : Qbar) (g : QbarPoly) :
     QbarPoly :=
-  g.support.sum (fun n => Polynomial.monomial n (imaginaryUnitConj F omega (g.coeff n)))
+  g.support.sum (fun n => Polynomial.C (imaginaryUnitConj F omega (g.coeff n)) * Polynomial.X ^ n)
 
 /-- `def_imaginary_unit_extension_conjugate_polynomial` の係数: `ac_k(cjp_ω(g)) = cj_ω(ac_k(g))`。
 台の外の番号では両辺とも零である（`cj_ω(0) = 0`）。 -/
@@ -73,8 +73,8 @@ theorem imaginaryUnitConjPoly_coeff
   classical
   unfold imaginaryUnitConjPoly
   rw [Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  simp only [Polynomial.coeff_C_mul_X_pow]
+  rw [Finset.sum_ite_eq]
   split_ifs with hk
   · rfl
   · rw [Polynomial.notMem_support_iff.mp hk, imaginaryUnitConj_zero F C hC omega homega]

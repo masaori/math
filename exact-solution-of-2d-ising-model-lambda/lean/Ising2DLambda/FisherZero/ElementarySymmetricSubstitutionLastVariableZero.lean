@@ -5,7 +5,7 @@
   主張 `claim_elementary_symmetric_substitution_last_variable_zero`  `lastVariableZero_elementarySymmetricSubst`
     準備（ms_{z_n} ∘ ee_{n+1} = ms_{ee_n} ∘ z_n）                 `lastVariableZero_comp_elementarySymmetricValues`
       j < n の第四の等号（lz_n(es_{n+1,j+1}) = es_{n,j+1}）       `lastVariableZero_elementarySymmetric`
-      j < n の第六の等号（ms_y(X_k) = y(k)）                       `MvPolynomial.aeval_X`
+      j < n の第六の等号（ms_y(X_k) = y(k)）                       `MvPolynomial.eval₂Hom_X'`
       j = n の第五の等号（es_{n,n+1} = 0）                         `elementarySymmetric_eq_zero_of_lt`
       j = n の第六の等号（ms_y(0) = 0）                            `map_zero`
     第三・第五の等号（代入の合成）                               `qbarMvSubst_comp`
@@ -52,7 +52,7 @@ theorem lastVariableZero_comp_elementarySymmetricValues (n : ℕ) :
       _ = lastVariableZero n (qbarElementarySymmetric (n + 1) (k.val + 1)) := rfl
       _ = qbarElementarySymmetric n (k.val + 1) := lastVariableZero_elementarySymmetric n (k.val + 1)
       _ = elementarySymmetricValues n k := rfl
-      _ = qbarMvSubst (elementarySymmetricValues n) (X k) := (aeval_X _ k).symm
+      _ = qbarMvSubst (elementarySymmetricValues n) (X k) := (eval₂Hom_X' _ _ k).symm
       _ = qbarMvSubst (elementarySymmetricValues n) (lastVariableZeroValues n k.castSucc) := by
           rw [lastVariableZeroValues, Fin.lastCases_castSucc]
 

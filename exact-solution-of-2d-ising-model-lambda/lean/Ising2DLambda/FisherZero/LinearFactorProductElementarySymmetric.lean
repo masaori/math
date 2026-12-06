@@ -16,8 +16,13 @@ open Ising2DLambda.AlgebraicEigenvalue
 open MvPolynomial
 
 /-- `def_qbar_multivariate_point_value` の具体版。各変数 `X^{(n)}_k` に `α k` を代入した値 `mev_{n,α}`。 -/
-noncomputable def qbarMvValue {n : ℕ} (α : Fin n → Qbar) : QbarMvPoly n →ₐ[Qbar] Qbar :=
-  MvPolynomial.aeval α
+noncomputable def qbarMvValue {n : ℕ} (α : Fin n → Qbar) : QbarMvPoly n →+* Qbar :=
+  MvPolynomial.eval₂Hom (RingHom.id Qbar) α
+
+/-- 点での値は定数をその元へ送る。 -/
+theorem qbarMvValue_C {n : ℕ} (α : Fin n → Qbar) (c : Qbar) :
+    qbarMvValue α (C c) = c :=
+  eval₂Hom_C _ _ _
 
 /-- `mev_{n,α}(es_{n,j}) = Σ_{S ⊆ ℕ_{<n}, |S| = j} ∏_{k ∈ S} α(k)`（値が和と積を保つこと）。 -/
 theorem qbarMvValue_elementarySymmetric {n : ℕ} (α : Fin n → Qbar) (j : ℕ) :

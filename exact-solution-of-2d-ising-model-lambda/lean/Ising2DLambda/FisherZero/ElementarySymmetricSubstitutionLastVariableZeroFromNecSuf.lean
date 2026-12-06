@@ -26,7 +26,7 @@ theorem lastVariableZero_comp_elementarySymmetricValues_from_necSuf (n : ℕ) (j
       _ = qbarElementarySymmetric n (k.val + 1) :=
           lastVariableZero_elementarySymmetric_from_necSuf n (k.val + 1)
       _ = elementarySymmetricValues n k := rfl
-      _ = qbarMvSubst (elementarySymmetricValues n) (X k) := (aeval_X _ k).symm
+      _ = qbarMvSubst (elementarySymmetricValues n) (X k) := (eval₂Hom_X' _ _ k).symm
       _ = qbarMvSubst (elementarySymmetricValues n) (lastVariableZeroValues n k.castSucc) := by
           rw [lastVariableZeroValues, Fin.lastCases_castSucc]
 

@@ -7,7 +7,7 @@
   主張 `claim_qbar_variable_permutation_coefficient`        `variablePermutation_coeff`
     準備の一つ目（項の積を ϱ で添字を付け替えて単項式に書く） `variablePermutation_term`
     準備の二つ目（定数と単項式の積の係数）                   `qbarConst_mul_monomial_coeff`
-    第一の等号（代入の定義）                                `MvPolynomial.aeval_eq_eval₂Hom`・`MvPolynomial.eval₂_eq'`
+    第一の等号（代入の定義）                                `MvPolynomial.eval₂_eq'`
     第二の等号（準備の一つ目）                              `variablePermutation_term`
     第三の等号（和の係数）                                  `MvPolynomial.coeff_sum`
     第四・第五の等号（係数が残る指数は a ∘ ϱ だけ）          `qbarConst_mul_monomial_coeff`・`Finset.sum_eq_single`
@@ -31,7 +31,7 @@ noncomputable def variablePermutationValues (n : ℕ) (ϱ : Equiv.Perm (Fin n)) 
 
 /-- `def_qbar_variable_permutation` の具体版 `vs_ϱ = ms_{xv_{n,ϱ}}`。 -/
 noncomputable def variablePermutation (n : ℕ) (ϱ : Equiv.Perm (Fin n)) :
-    QbarMvPoly n →ₐ[Qbar] QbarMvPoly n :=
+    QbarMvPoly n →+* QbarMvPoly n :=
   qbarMvSubst (variablePermutationValues n ϱ)
 
 /-- `def_qbar_variable_permutation` の指数の合成 `a ∘ ϱ`。 -/
@@ -81,13 +81,13 @@ theorem variablePermutation_coeff {n : ℕ} (ϱ : Equiv.Perm (Fin n)) (P : QbarM
     coeff a (variablePermutation n ϱ P) = coeff (exponentComp a ϱ) P := by
   classical
   -- 第一の等号: 代入の定義。
-  rw [variablePermutation, qbarMvSubst, aeval_eq_eval₂Hom, coe_eval₂Hom, eval₂_eq']
+  rw [variablePermutation, qbarMvSubst, coe_eval₂Hom, eval₂_eq']
   -- 第二の等号: 各項の積を単項式 mon_n(b ∘ ϱ^{-1}) に書く。
   simp_rw [variablePermutation_term]
   -- 第三の等号: 和の係数は係数の和。
   rw [coeff_sum]
   -- 第四の等号: 各項の係数は、b ∘ ϱ^{-1} = a のときだけ mco_b(P)。
-  simp_rw [MvPolynomial.algebraMap_eq, qbarConst_mul_monomial_coeff]
+  simp_rw [qbarConst_mul_monomial_coeff]
   -- 第五の等号: b ∘ ϱ^{-1} = a と b = a ∘ ϱ は同値。
   have hiff : ∀ b : Fin n →₀ ℕ, exponentComp b ϱ.symm = a ↔ b = exponentComp a ϱ := by
     intro b

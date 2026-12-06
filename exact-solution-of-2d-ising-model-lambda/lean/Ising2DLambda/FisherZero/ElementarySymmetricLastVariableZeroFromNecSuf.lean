@@ -19,7 +19,7 @@ theorem lastVariableZero_elementarySymmetric_from_necSuf (n j : ℕ) :
     | last => simp
     | cast k => simp [Fin.castSucc_ne_last]
   have h := Ising2DLambda.NecSuf.FisherZero.elementarySymmetric_insert_zero_necSuf
-    (lastVariableZero n).toRingHom (fun k : Fin (n + 1) => (X k : QbarMvPoly (n + 1)))
+    (lastVariableZero n) (fun k : Fin (n + 1) => (X k : QbarMvPoly (n + 1)))
     Fin.castSuccEmb Finset.univ (Fin.last n)
     (by simp [Fin.castSucc_ne_last]) (fun k : Fin n => (X k : QbarMvPoly n))
     (fun k => lastVariableZero_X_castSucc n k) (lastVariableZero_X_last n) j

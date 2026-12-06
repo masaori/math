@@ -79,7 +79,7 @@ theorem variablePermutationValues_comp_lastVariableZeroValues (n : ℕ) (ϱ : Eq
       _ = 0 := map_zero _
       _ = lastVariableZeroValues n (Fin.last n) := by
           rw [lastVariableZeroValues, Fin.lastCases_last]
-      _ = qbarMvSubst (lastVariableZeroValues n) (X (Fin.last n)) := (aeval_X _ _).symm
+      _ = qbarMvSubst (lastVariableZeroValues n) (X (Fin.last n)) := (eval₂Hom_X' _ _ _).symm
       _ = qbarMvSubst (lastVariableZeroValues n) (X (lastFixedExtension n ϱ (Fin.last n))) := by
           rw [show lastFixedExtension n ϱ (Fin.last n) = Fin.last n from
             lastFixedExtensionFun_last n ϱ]
@@ -89,11 +89,11 @@ theorem variablePermutationValues_comp_lastVariableZeroValues (n : ℕ) (ϱ : Eq
     calc qbarMvSubst (variablePermutationValues n ϱ) (lastVariableZeroValues n k.castSucc)
         = qbarMvSubst (variablePermutationValues n ϱ) (X k) := by
           rw [lastVariableZeroValues, Fin.lastCases_castSucc]
-      _ = variablePermutationValues n ϱ k := aeval_X _ k
+      _ = variablePermutationValues n ϱ k := eval₂Hom_X' _ _ k
       _ = X (ϱ k) := rfl
       _ = lastVariableZeroValues n (ϱ k).castSucc := by
           rw [lastVariableZeroValues, Fin.lastCases_castSucc]
-      _ = qbarMvSubst (lastVariableZeroValues n) (X (ϱ k).castSucc) := (aeval_X _ _).symm
+      _ = qbarMvSubst (lastVariableZeroValues n) (X (ϱ k).castSucc) := (eval₂Hom_X' _ _ _).symm
       _ = qbarMvSubst (lastVariableZeroValues n) (X (lastFixedExtension n ϱ k.castSucc)) := by
           rw [show lastFixedExtension n ϱ k.castSucc = (ϱ k).castSucc from
             lastFixedExtensionFun_castSucc n ϱ k]

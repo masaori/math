@@ -18,7 +18,7 @@
                                                                     `pow_mem_subfieldCoefficientMvPolys`
     第二の準備（ee_n(k) = es_{n,k+1} ∈ F[X_{<n}]）                 同じ名前の `have`
     T_a ∈ F[X_{<n}]                                                同じ名前の `have`
-    式鎖の第二の等号（ms_y の定義の有限和）                       `MvPolynomial.aeval_def`・`MvPolynomial.eval₂_eq'`
+    式鎖の第二の等号（ms_y の定義の有限和）                       `MvPolynomial.coe_eval₂Hom`・`MvPolynomial.eval₂_eq'`
 
 本文の帰納法「I の元の個数について、i₀ ∈ I を取り I' = I \ {i₀}」は、`Finset.induction_on` の
 `insert i₀ I'`（`i₀ ∉ I'`）で読む。どちらも I = {i₀} ⊔ I' と分けて I' に帰納法の仮定を使う。
@@ -139,7 +139,7 @@ theorem elementarySymmetricSubst_mem_subfieldCoefficientMvPolys (F : Subfield Qb
     calc elementarySymmetricSubst n Q
         = qbarMvSubst (elementarySymmetricValues n) Q := rfl
       _ = ∑ a ∈ Q.support, C (coeff a Q) * ∏ k, elementarySymmetricValues n k ^ a k := by
-          rw [qbarMvSubst, aeval_def, eval₂_eq', algebraMap_eq]
+          rw [qbarMvSubst, coe_eval₂Hom, eval₂_eq']
   rw [hexp]
   exact sum_mem_subfieldCoefficientMvPolys F Q.support _ hT
 

@@ -9,7 +9,7 @@
     帰納法の零の段（ew(a) = 0 なら a = 0、mon_n(0) = 1）     `qbarMonomial_zero`
     帰納法の段の分解 mon_n(δ_k + a') = X_k · mon_n(a')       `qbarMonomial_single_add`
   主張 `claim_last_variable_zero_coefficient`                `lastVariableZero_coeff`
-    第一の等号（代入の定義）                                `MvPolynomial.aeval_eq_eval₂Hom`・`MvPolynomial.eval₂_eq'`
+    第一の等号（代入の定義）                                `MvPolynomial.eval₂_eq'`
     第二の等号（a(n) ≠ 0 の項は零、a(n) = 0 の項は単項式）   `lastVariableZero_term_of_last_ne_zero`・`lastVariableZero_term_of_last_eq_zero`
     第三の等号（各項の係数）                                `qbarMonomial_mul_coeff`
     第四の等号（係数が残る指数は ez_n(b) だけ）              `Finset.sum_eq_single`
@@ -180,23 +180,23 @@ theorem lastVariableZero_coeff {n : ℕ} (P : QbarMvPoly (n + 1)) (b : Fin n →
     coeff b (lastVariableZero n P) = coeff (exponentZeroExtension b) P := by
   classical
   -- 第一の等号: 代入の定義。
-  rw [lastVariableZero, qbarMvSubst, aeval_eq_eval₂Hom, coe_eval₂Hom, eval₂_eq']
+  rw [lastVariableZero, qbarMvSubst, coe_eval₂Hom, eval₂_eq']
   -- 第二の等号: a(n) ≠ 0 の項を落とし、a(n) = 0 の項を単項式に書く。
   rw [← Finset.sum_filter_add_sum_filter_not _ (fun a => a (Fin.last n) = 0)]
   have hdrop : ∑ a ∈ P.support.filter (fun a => ¬ a (Fin.last n) = 0),
-      algebraMap Qbar (QbarMvPoly n) (coeff a P) * ∏ i, lastVariableZeroValues n i ^ a i = 0 := by
+      C (coeff a P) * ∏ i, lastVariableZeroValues n i ^ a i = 0 := by
     apply Finset.sum_eq_zero
     intro a ha
     rw [lastVariableZero_term_of_last_ne_zero a (Finset.mem_filter.mp ha).2, mul_zero]
   rw [hdrop, add_zero, coeff_sum]
   -- 第三の等号: 各項の係数は、単項式の指数が b に等しいときだけ係数 mco_a(P)。
   have hterm : ∀ a ∈ P.support.filter (fun a => a (Fin.last n) = 0),
-      coeff b (algebraMap Qbar (QbarMvPoly n) (coeff a P) * ∏ i, lastVariableZeroValues n i ^ a i) =
+      coeff b (C (coeff a P) * ∏ i, lastVariableZeroValues n i ^ a i) =
         if Finsupp.comapDomain Fin.castSucc a (Fin.castSucc_injective n).injOn = b
         then coeff a P else 0 := by
     intro a ha
     rw [lastVariableZero_term_of_last_eq_zero a (Finset.mem_filter.mp ha).2, mul_comm,
-      qbarMonomial_mul_coeff, MvPolynomial.algebraMap_eq]
+      qbarMonomial_mul_coeff]
     split_ifs with hle heq heq
     · rw [coeff_C, if_pos]
       rw [heq, tsub_self]

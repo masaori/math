@@ -7,13 +7,13 @@
     第一の準備（pp_ϱ は Pr_d の全単射）                             `pairPermutationFun`・`pairPermutationFun_symm`・`pairPermutation`
     第二の準備（ip_ϱ := ν^{-1} ∘ pp_ϱ ∘ ν ∈ 𝔓_N）                    `pairIndexPermutation`
     第三の準備（vs_ϱ(ps(r)) = ps(ip_ϱ(r))）                          `variablePermutation_pairShiftValues`
-    第四の準備（ms_ps(X^{(N)}_{ip(r)}) = ps(ip(r))）                  式鎖の第四の等号の `MvPolynomial.aeval_X`
+    第四の準備（ms_ps(X^{(N)}_{ip(r)}) = ps(ip(r))）                  式鎖の第四の等号の `MvPolynomial.eval₂Hom_X'`
     式鎖の第二・第五の等号（代入の合成）                           `qbarMvSubst_comp`
     式鎖の第七の等号（基本対称式は対称）                           `elementarySymmetric_isQbarSymmetric`
   主張 `claim_pair_shift_elementary_symmetric_subfield_coefficient` `pairShiftElementarySymmetric_mem_subfieldCoefficientMvPolys`
     第一の準備（y(r) ∈ F[X_{<d}]）                                  `pairShiftValues_mem_subfieldCoefficientMvPolys`
     T_a ∈ F[X_{<d}]                                                 同じ名前の `have`
-    式鎖の第一の等号（ms_y の定義の有限和）                         `MvPolynomial.aeval_def`・`MvPolynomial.eval₂_eq'`
+    式鎖の第一の等号（ms_y の定義の有限和）                         `MvPolynomial.coe_eval₂Hom`・`MvPolynomial.eval₂_eq'`
 
 本文の根の番号の対の集合 `Pr_d = {(i,j) | i < j < d}` は部分型 `RootIndexPair d`、
 全単射 `ν : ℕ_{<N} → Pr_d` は `π : Fin N ≃ RootIndexPair d`、`ps_{c,ν}` は `pairShiftValues c π`、
@@ -89,8 +89,7 @@ theorem variablePermutation_pairShiftValues {d N : ℕ} (c : Qbar) (π : Fin N �
   have hlhs : variablePermutation d ϱ (pairShiftValues c π r) =
       X (ϱ (π r).1.1) + X (ϱ (π r).1.2) + C c * X (ϱ (π r).1.1) * X (ϱ (π r).1.2) := by
     have hC : variablePermutation d ϱ (C c) = C c := by
-      rw [← algebraMap_eq]
-      exact AlgHom.commutes _ _
+      exact qbarMvSubst_C _ _
     simp only [pairShiftValues, map_add, map_mul, hC, variablePermutation_X]
   rw [hlhs, pairShiftValues, hπ]
   simp only [pairPermutationFun]
@@ -193,7 +192,7 @@ theorem pairShiftElementarySymmetric_mem_subfieldCoefficientMvPolys (F : Subfiel
   have hexp : qbarMvSubst (pairShiftValues c π) (qbarElementarySymmetric N k) =
       ∑ a ∈ (qbarElementarySymmetric N k).support,
         C (coeff a (qbarElementarySymmetric N k)) * ∏ r, pairShiftValues c π r ^ a r := by
-    rw [qbarMvSubst, aeval_def, eval₂_eq', algebraMap_eq]
+    rw [qbarMvSubst, coe_eval₂Hom, eval₂_eq']
   rw [hexp]
   exact sum_mem_subfieldCoefficientMvPolys F _ _ hT
 

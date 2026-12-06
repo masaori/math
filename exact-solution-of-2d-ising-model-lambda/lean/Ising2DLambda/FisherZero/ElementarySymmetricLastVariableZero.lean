@@ -18,7 +18,7 @@
 Lean では型が違うので、その包含を `Fin.castSucc` で書き、末尾の `n ∈ ℕ_{<n+1}` を `Fin.last n` で書く。
 本文の変数 `X^{(n)}_k` は `MvPolynomial.X k : QbarMvPoly n`。
 代入が和・積・定数を保つことは本文の定義 `def_qbar_multivariate_substitution` に置いた約束
-（多項式環からの代入が環準同型であること）であり、`MvPolynomial.aeval` の準同型の性質で読む。
+（多項式環からの代入が環準同型であること）であり、`MvPolynomial.eval₂Hom`（定数は `C` で送る）の環準同型の性質で読む。
 
 住処: Qbar。R / C は現れない。
 -/
@@ -36,8 +36,13 @@ abbrev QbarMvPoly (n : ℕ) : Type := MvPolynomial (Fin n) Qbar
 
 /-- `def_qbar_multivariate_substitution` の具体版。各変数 `X^{(n)}_k` に `y k` を代入する写像。 -/
 noncomputable def qbarMvSubst {n m : ℕ} (y : Fin n → QbarMvPoly m) :
-    QbarMvPoly n →ₐ[Qbar] QbarMvPoly m :=
-  MvPolynomial.aeval y
+    QbarMvPoly n →+* QbarMvPoly m :=
+  MvPolynomial.eval₂Hom C y
+
+/-- 代入は定数を同じ定数へ送る（本文の定義の約束: 代入は定数を保つ環準同型である）。 -/
+theorem qbarMvSubst_C {n m : ℕ} (y : Fin n → QbarMvPoly m) (c : Qbar) :
+    qbarMvSubst y (C c) = C c :=
+  eval₂Hom_C _ _ _
 
 /-- `def_qbar_elementary_symmetric_polynomial` の具体版。`es_{n,j} = Σ_{S ⊆ ℕ_{<n}, |S| = j} ∏_{k ∈ S} X^{(n)}_k`。 -/
 noncomputable def qbarElementarySymmetric (n j : ℕ) : QbarMvPoly n :=
@@ -48,7 +53,7 @@ noncomputable def lastVariableZeroValues (n : ℕ) : Fin (n + 1) → QbarMvPoly 
   Fin.lastCases 0 (fun k => X k)
 
 /-- `def_last_variable_zero_substitution` の具体版 `lz_n`。 -/
-noncomputable def lastVariableZero (n : ℕ) : QbarMvPoly (n + 1) →ₐ[Qbar] QbarMvPoly n :=
+noncomputable def lastVariableZero (n : ℕ) : QbarMvPoly (n + 1) →+* QbarMvPoly n :=
   qbarMvSubst (lastVariableZeroValues n)
 
 /-- `def_last_variable_zero_substitution` の第一の値: `k < n` なら `lz_n(X^{(n+1)}_k) = X^{(n)}_k`。 -/

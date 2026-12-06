@@ -35,16 +35,17 @@ theorem qbarMvValue_qbarMvSubst {n m : ℕ} (y : Fin n → QbarMvPoly m) (α : F
     qbarMvValue α (qbarMvSubst y P) = qbarMvValue (fun r => qbarMvValue α (y r)) P := by
   -- 第一の等号: 代入の定義。
   have hinner : qbarMvSubst y P =
-      ∑ a ∈ P.support, algebraMap Qbar (QbarMvPoly m) (coeff a P) * ∏ r, y r ^ a r := by
-    rw [qbarMvSubst, aeval_eq_eval₂Hom, coe_eval₂Hom, eval₂_eq']
+      ∑ a ∈ P.support, C (coeff a P) * ∏ r, y r ^ a r := by
+    rw [qbarMvSubst, coe_eval₂Hom, eval₂_eq']
   rw [hinner]
   -- 第二の等号: 値は有限和・積・有限積・冪を保つ。
   rw [map_sum]
   simp_rw [map_mul, map_prod, map_pow]
   -- 第三の等号: 値は定数をその元へ送る。
-  simp_rw [AlgHom.commutes]
+  simp_rw [qbarMvValue_C]
   -- 第四の等号: 点での値の定義。
-  conv_rhs => rw [qbarMvValue, aeval_eq_eval₂Hom, coe_eval₂Hom, eval₂_eq']
+  conv_rhs => rw [qbarMvValue, coe_eval₂Hom, eval₂_eq']
+  rfl
 
 /-- `claim_subfield_coefficient_multivariate_point_value_mem` の具体版。
 `P ∈ F[X_{<n}]` で各 `α(k) ∈ F` なら `mev_{n,α}(P) ∈ F`。値を有限和に開き、各項の係数・因子の所属と、
@@ -52,7 +53,7 @@ theorem qbarMvValue_qbarMvSubst {n m : ℕ} (y : Fin n → QbarMvPoly m) (α : F
 theorem qbarMvValue_mem_subfield (F : Subfield Qbar) {n : ℕ} {P : QbarMvPoly n}
     (hP : P ∈ subfieldCoefficientMvPolys F n) {α : Fin n → Qbar} (hα : ∀ k, α k ∈ F) :
     qbarMvValue α P ∈ F := by
-  rw [qbarMvValue, aeval_eq_eval₂Hom, coe_eval₂Hom, eval₂_eq']
+  rw [qbarMvValue, coe_eval₂Hom, eval₂_eq']
   refine F.sum_mem fun a _ => F.mul_mem ?_ (F.prod_mem fun k _ => F.pow_mem (hα k) _)
   simpa using hP a
 

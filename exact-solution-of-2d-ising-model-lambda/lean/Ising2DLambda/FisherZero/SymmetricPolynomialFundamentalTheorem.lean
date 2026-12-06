@@ -38,7 +38,7 @@ theorem symmetricPolynomialFundamental_zero (F : Subfield Qbar) (P : QbarMvPoly 
   refine ⟨P, hF, ?_, ?_⟩
   · calc P = C (coeff 0 P) := hP
       -- ms_y(mk_0(c)) = mk_0(c)（def_qbar_multivariate_substitution）。
-      _ = elementarySymmetricSubst 0 (C (coeff 0 P)) := (aeval_C _ _).symm
+      _ = elementarySymmetricSubst 0 (C (coeff 0 P)) := (eval₂Hom_C _ _ _).symm
       _ = elementarySymmetricSubst 0 P := by rw [← hP]
   · -- wsz_0(a) は空集合にわたる和なので 0。
     apply Finset.sup_le
@@ -86,7 +86,7 @@ theorem fundamentalRemainder_isQbarSymmetric {n : ℕ} {P : QbarMvPoly (n + 1)} 
         rw [hsym ϱ]
       -- ms_y(mk(c)) = mk(c)（def_qbar_multivariate_substitution）。
     _ = P + C (-1) * variablePermutation (n + 1) ϱ (elementarySymmetricSubst (n + 1) Q₁) := by
-        rw [show variablePermutation (n + 1) ϱ (C (-1)) = C (-1) from aeval_C _ _]
+        rw [show variablePermutation (n + 1) ϱ (C (-1)) = C (-1) from eval₂Hom_C _ _ _]
       -- claim_elementary_symmetric_substitution_symmetric。
     _ = P + C (-1) * elementarySymmetricSubst (n + 1) Q₁ := by
         rw [elementarySymmetricSubst_isQbarSymmetric Q₁ ϱ]
@@ -106,7 +106,7 @@ theorem fundamentalRemainder_lastVariableZero {n : ℕ} (P : QbarMvPoly (n + 1))
       -- ms_y(mk(c)) = mk(c)。
     _ = lastVariableZero n P + C (-1) *
           lastVariableZero n (elementarySymmetricSubst (n + 1) (lastVariableExtension Q₀)) := by
-        rw [show lastVariableZero n (C (-1)) = C (-1) from aeval_C _ _]
+        rw [show lastVariableZero n (C (-1)) = C (-1) from eval₂Hom_C _ _ _]
       -- claim_elementary_symmetric_substitution_last_variable_zero。
     _ = lastVariableZero n P + C (-1) *
           elementarySymmetricSubst n (lastVariableZero n (lastVariableExtension Q₀)) := by
@@ -247,7 +247,7 @@ theorem symmetricPolynomialFundamental_succ (F : Subfield Qbar) (n : ℕ)
         _ = elementarySymmetricSubst (n + 1) Q₁ +
               elementarySymmetricSubst (n + 1) (X (Fin.last n)) * elementarySymmetricSubst (n + 1) Q₂ := by
             rw [show elementarySymmetricSubst (n + 1) (X (Fin.last n)) =
-              elementarySymmetricValues (n + 1) (Fin.last n) from aeval_X _ _]
+              elementarySymmetricValues (n + 1) (Fin.last n) from eval₂Hom_X' _ _ _]
         -- se は和と積を保つ（def_qbar_multivariate_substitution）。
         _ = elementarySymmetricSubst (n + 1) (Q₁ + X (Fin.last n) * Q₂) := by
             rw [map_add, map_mul]
