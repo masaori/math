@@ -118,7 +118,10 @@ theorem restrictionFamily_glue (α : OrbitPermFamily L) :
   apply Equiv.ext
   intro τ
   calc (restrictionFamily (gluePermOf_orbitPreserving α) O τ)
-      = orbitRestriction (gluePermOf_orbitPreserving α) O.2 τ := rfl
+      = orbitRestriction (gluePermOf_orbitPreserving α) O.2 τ := by
+        apply Subtype.ext
+        simpa only [orbitRestriction_val] using
+          restrictionFamily_apply (gluePermOf_orbitPreserving α) O τ
     _ = extendFamily α O.1 τ := by rw [h]
     _ = α O τ := by rw [extendFamily_apply α O.2]
 
@@ -134,7 +137,10 @@ theorem glue_restrictionFamily {φ : Equiv.Perm (RowConfig L)} (hφ : OrbitPrese
       = extendFamily (restrictionFamily hφ) O :=
         orbitRestriction_gluePerm (extendFamily_bijective (restrictionFamily hφ)) hO
     _ = ⇑(restrictionFamily hφ ⟨O, hO⟩) := extendFamily_apply _ hO
-    _ = orbitRestriction hφ hO := rfl
+    _ = orbitRestriction hφ hO := by
+      funext τ
+      apply Subtype.ext
+      simpa only [orbitRestriction_val] using restrictionFamily_apply hφ ⟨O, hO⟩ τ
 
 /-- 人手証明の主張「χ_U は軌道ごとの置換の組にわたる和である」。
 

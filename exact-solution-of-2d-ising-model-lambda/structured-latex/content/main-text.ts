@@ -58535,11 +58535,9 @@ J_2&:=\bigl\{\,(\tau,\tau')\in J_\varphi(O,O') \;\bigm|\; \tau\in O'\ \text{か�
                           " と ",
                           math(String.raw`\varphi`),
                           " は各軌道への制限が一致する。",
-                          ref("claim_orbit_restriction_determines"),
-                          " より ",
-                          math(String.raw`\mathrm{gl}\bigl(\mathrm{res}(\varphi)\bigr)=\varphi`),
-                          " である。",
                         ]),
+                        displayMath(String.raw`\mathrm{gl}\bigl(\mathrm{res}(\varphi)\bigr)=\varphi
+\quad\bigl(\because\ \blkref{claim_orbit_restriction_determines}\bigr)`),
                         paragraph([
                           "現れるのは有限集合 ",
                           math(String.raw`R_L`),
