@@ -28,13 +28,13 @@ variable (a b : ℕ)
 
 /-- 開境界長方形の分配多項式の正の有理点での値 `Z^op_{a,b}(q)`（多項式への代入。ℚ の元）。 -/
 noncomputable def openPartitionValueRat (q : ℚ) : ℚ :=
-  Polynomial.aeval q (openPartitionPolynomial a b)
+  (openPartitionPolynomial a b).eval₂ (Int.castRingHom ℚ) q
 
 /-- 代入は和と冪を保つ（人手証明の定義の二つ目の等号 `Σ_σ q^{b^op(σ)}`）。 -/
 lemma openPartitionValueRat_eq_sum (q : ℚ) :
     openPartitionValueRat a b q = ∑ σ : OpenConfig a b, q ^ openBrokenBondCount a b σ := by
-  rw [openPartitionValueRat, openPartitionPolynomial, map_sum]
-  exact sum_congr rfl fun σ _ => by rw [map_pow, Polynomial.aeval_X]
+  rw [openPartitionValueRat, openPartitionPolynomial, Polynomial.eval₂_finset_sum]
+  exact sum_congr rfl fun σ _ => by rw [Polynomial.eval₂_X_pow]
 
 /-- 準備: 配位は少なくとも 1 つある（人手証明の `|Σ^op_{a,b}| = 2^{ab} ≥ 1`。定数配位を挙げる）。 -/
 instance instNonemptyOpenConfig : Nonempty (OpenConfig a b) := ⟨fun _ => ⟨1, Or.inl rfl⟩⟩
