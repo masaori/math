@@ -1,4 +1,5 @@
-import Ising2DLambda.FisherZero.MaximalOrderedSubfieldSumOfSquaresIsSquare
+import Ising2DLambda.FisherZero.MaximalOrderedSubfieldPositiveIsSquare
+import Ising2DLambda.FisherZero.OnePlusWeightedSquareSumEvenDegree
 
 namespace Ising2DLambda.FisherZero
 

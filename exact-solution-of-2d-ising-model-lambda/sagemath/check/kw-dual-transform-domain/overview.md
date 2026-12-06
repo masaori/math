@@ -2,7 +2,7 @@
 
 ## 対象
 
-**対象ラベル**: `def_kw_dual_transform`, `claim_kw_dual_transform_domain`
+**対象ラベル**: `def_kw_dual_transform`（主張「双対変換の値は分母を零にしない」`claim_kw_dual_transform_domain` は参照用ノートへ退避した。その検算もここに残す）
 
 - 実行日: 2026-11-04
 - 結果: 主張全体の 16 点と、本文の等号 14 行の各 16 点がすべて PASS

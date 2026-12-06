@@ -4,6 +4,7 @@
 二つの包含へそれぞれ用いる。住処は有限集合と N であり、R / C は現れない。
 -/
 import Ising2DLambda.FisherZero.TrivialSectorConfigurationReconstruction
+import Ising2DLambda.FisherZero.DualBrokenEdgesWinding
 
 namespace Ising2DLambda.FisherZero
 
@@ -34,7 +35,7 @@ theorem attainableDualBrokenEdgeSets_eq_trivialSectorEdgeSets
     rw [attainableBrokenEdgeSets, mem_image] at hB
     obtain ⟨sigma, _, hsigma⟩ := hB
     have hEven := dualBrokenEdgeSet_isEven L sigma
-    have hWinding := dualBrokenEdgeSet_winding_zero L sigma
+    have hWinding := (dualBrokenEdgeSet_mem_trivialSector L sigma).2
     have hDual : B.image (dualEdgeEquiv L) = dualBrokenEdgeSet L sigma := by
       calc
         B.image (dualEdgeEquiv L)

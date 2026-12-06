@@ -6,6 +6,29 @@ namespace Ising2DLambda.FisherZero
 
 open Ising2DLambda.PartitionPolynomial Ising2DLambda.FreeEntropy
 
+/-- 導出が二度使う補助段。低温展開の自明セクター表示・高温展開の多項式恒等式・セクター分解を
+等式の推移でつなぐ（人手証明はこの中間主張を置かず、三つを直接つなぐ）。 -/
+theorem highTemperatureSectorSum_eq_twoPow_mul_trivialSector (L : ℕ) [NeZero L] :
+    highTemperatureSectorPolynomial L (0, 0) +
+          highTemperatureSectorPolynomial L (0, 1) +
+          highTemperatureSectorPolynomial L (1, 0) +
+          highTemperatureSectorPolynomial L (1, 1) =
+      2 ^ (L ^ 2 + 1) * sectorGeneratingPolynomial L (0, 0) := by
+  calc
+    highTemperatureSectorPolynomial L (0, 0) +
+          highTemperatureSectorPolynomial L (0, 1) +
+          highTemperatureSectorPolynomial L (1, 0) +
+          highTemperatureSectorPolynomial L (1, 1) =
+        highTemperaturePolynomial L :=
+      (highTemperatureSectorDecomposition L).symm
+    _ = 2 ^ (L ^ 2) * partitionPolynomial L :=
+      (highTemperaturePolynomial_identity L).symm
+    _ = 2 ^ (L ^ 2) *
+          (2 * sectorGeneratingPolynomial L (0, 0)) := by
+      rw [partitionPolynomial_eq_two_mul_trivialSectorGeneratingPolynomial]
+    _ = 2 ^ (L ^ 2 + 1) * sectorGeneratingPolynomial L (0, 0) := by
+      rw [← mul_assoc, ← pow_succ]
+
 theorem partitionValueDualFactorization_from_necSuf (L : ℕ) [NeZero L]
     {q : ℚ} (hq : q ∈ unitIntervalRationals) :
     2 ^ (L ^ 2) * Polynomial.aeval q (partitionPolynomial L) =

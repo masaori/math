@@ -5,7 +5,9 @@
 正値性を確認してから対数の加法性と冪の法則を一段ずつ適用する。
 住処は Q と Lambda であり、R / C は現れない。
 -/
-import Ising2DLambda.FisherZero.MixedBoundaryDualityIdentity
+import Ising2DLambda.FisherZero.HighTemperatureSectorDecomposition
+import Ising2DLambda.FisherZero.HighTemperaturePolynomial
+import Ising2DLambda.FisherZero.LowTemperatureTrivialSectorExpression
 import Ising2DLambda.FisherZero.SectorValueDuality
 import Ising2DLambda.FreeEntropy.Additivity
 import Ising2DLambda.FreeEntropy.AtOne

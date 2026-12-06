@@ -1,5 +1,5 @@
 import Ising2DLambda.FisherZero.OnePlusWeightedSquareSumEvenDegree
-import Ising2DLambda.FisherZero.SumOfSquaresRootNonnegativeSign
+import Ising2DLambda.FisherZero.ImaginaryUnitSquareRootFormula
 
 namespace Ising2DLambda.FisherZero
 

@@ -189,21 +189,13 @@ export const PLANNED_PARTS: Record<string, { title: string; dependsOn: readonly 
       "claim_elementary_symmetric_substitution_degree_bound",
     ],
   },
-  claim_maximal_ordered_subfield_sum_of_squares_is_square: {
-    title: "極大な順序付き部分体で二つの平方の和が平方である",
-    dependsOn: [],
-  },
   claim_imaginary_unit_square_root_formula: {
     title: "虚数単位を足した元の平方根の明示式",
-    dependsOn: ["claim_maximal_ordered_subfield_sum_of_squares_is_square"],
-  },
-  claim_sum_of_squares_root_nonnegative_sign: {
-    title: "二つの平方の和の根は零か正錐の元に選べる",
-    dependsOn: ["claim_maximal_ordered_subfield_sum_of_squares_is_square"],
+    dependsOn: [],
   },
   claim_sum_of_squares_positive_root_plus_real_positive: {
     title: "非零の虚係数に対する平方和の正の根と実係数の和は正である",
-    dependsOn: ["claim_sum_of_squares_root_nonnegative_sign"],
+    dependsOn: ["claim_subfield_positive_cone_contains_nonzero_squares"],
   },
   claim_imaginary_unit_extension_square_root: {
     title: "虚数単位を足した元は平方根を持つ",

@@ -233,8 +233,6 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_zero_product
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.polynomial_zero_product_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_zero_product_from_necSuf
-  Ising2DLambda.FisherZero.quadraticNatMulValue_spec
-  Ising2DLambda.FisherZero.quadraticNatMulValue_spec_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.finitePermutationOrbit_mem_iff_lt_period
   Ising2DLambda.AlgebraicEigenvalue.finitePermutationOrbitEnumeration
   Ising2DLambda.AlgebraicEigenvalue.finitePermutationOrbitEnumeration_bijective
@@ -1583,12 +1581,6 @@ targets=(
   Ising2DLambda.NecSuf.FisherZero.sum_eq_sum_label_fibers_necSuf
   Ising2DLambda.FisherZero.highTemperatureSectorDecomposition_from_necSuf
   Ising2DLambda.FisherZero.highTemperatureSectorSum_eq_twoPow_mul_trivialSector
-  Ising2DLambda.FisherZero.kwDualTransform_domain
-  Ising2DLambda.NecSuf.FisherZero.kw_dual_transform_domain_necSuf
-  Ising2DLambda.FisherZero.kwDualTransform_domain_from_necSuf
-  Ising2DLambda.FisherZero.kwDualTransform_involution
-  Ising2DLambda.NecSuf.FisherZero.kw_dual_transform_involution_necSuf
-  Ising2DLambda.FisherZero.kwDualTransform_involution_from_necSuf
   Ising2DLambda.FisherZero.kwSelfDual_quadratic_equivalence
   Ising2DLambda.NecSuf.FisherZero.kw_self_dual_quadratic_equivalence_necSuf
   Ising2DLambda.FisherZero.kwSelfDual_quadratic_equivalence_from_necSuf
@@ -1727,23 +1719,6 @@ targets=(
   Ising2DLambda.FisherZero.quadraticPositiveCone_pow_mem
   Ising2DLambda.NecSuf.FisherZero.iteratedPower_mem_necSuf
   Ising2DLambda.FisherZero.quadraticPositiveCone_pow_mem_from_necSuf
-  Ising2DLambda.FisherZero.quadraticNatMulElement_coe
-  Ising2DLambda.FisherZero.quadraticNatMulElement_zero_or_mem_positiveCone
-  Ising2DLambda.NecSuf.FisherZero.natIndexed_mul_zero_or_mem_necSuf
-  Ising2DLambda.FisherZero.quadraticNatMulElement_zero_or_mem_positiveCone_from_necSuf
-  Ising2DLambda.FisherZero.criticalCoefficientTerm_coe
-  Ising2DLambda.FisherZero.multiplicity_zero_pos
-  Ising2DLambda.FisherZero.criticalCoefficientTerm_zero_or_positive
-  Ising2DLambda.FisherZero.criticalPartitionPartialSum_coe
-  Ising2DLambda.FisherZero.qbarPolynomialEval_partitionPolynomial_eq_sum_multiplicity_qbar
-  Ising2DLambda.FisherZero.criticalPartitionValue_mem_positiveCone
-  Ising2DLambda.NecSuf.FisherZero.nonempty_sum_mem_positive_necSuf
-  Ising2DLambda.FisherZero.criticalPartitionValue_mem_positiveCone_from_necSuf
-  Ising2DLambda.FisherZero.criticalPoint_not_mem_fisherZero
-  Ising2DLambda.NecSuf.FisherZero.represented_positive_value_not_mem_zeroSet_necSuf
-  Ising2DLambda.FisherZero.criticalPoint_not_mem_fisherZero_from_necSuf
-  Ising2DLambda.FisherZero.distanceSquaredToCriticalPoint_eq_zero_iff
-  Ising2DLambda.FisherZero.distanceSquaredToCriticalPoint_eq_zero_iff_from_necSuf
   Ising2DLambda.KacWard.vertexSurroundingCells_formParityArcs
   Ising2DLambda.NecSuf.KacWard.four_cells_form_parity_arcs_necSuf
   Ising2DLambda.KacWard.vertexSurroundingCells_formParityArcs_from_necSuf
@@ -1796,7 +1771,6 @@ targets=(
   Ising2DLambda.NecSuf.FisherZero.distance_ne_zero_of_zero_implies_equal_necSuf
   Ising2DLambda.FisherZero.distanceSquaredToPositiveRational_ne_zero_from_necSuf
   Ising2DLambda.NecSuf.ThermodynamicLimit.sum_pow_pos_by_separating_term_necSuf
-  Ising2DLambda.ThermodynamicLimit.allPlusConfig_brokenBondCount_eq_zero
   Ising2DLambda.NecSuf.ThermodynamicLimit.sum_pow_le_uniform_bound_necSuf
   Ising2DLambda.ThermodynamicLimit.card_openVertex
   Ising2DLambda.ThermodynamicLimit.card_openEdge
