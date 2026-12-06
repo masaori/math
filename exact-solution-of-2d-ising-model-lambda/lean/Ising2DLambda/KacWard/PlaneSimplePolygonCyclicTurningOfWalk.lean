@@ -91,18 +91,14 @@ theorem vertexSimpleWalk_cyclicTotalTurning_four {L m : ℕ} [NeZero L]
   -- （`claim_hole_free_cell_set_euler_number_one`）
   have hinside := interiorCellSetOfWalk_nonempty_edgeConnected γ hγ hh hv hdistinct
   have houtside := exteriorCellSetOfWalk_nonempty_edgeConnected γ hγ hh hv hdistinct
-  have hset : (cells : Set GridCell) = oddRayInteriorCellsOfWalk γ hγ hh hv :=
-    Set.Finite.coe_toFinset _
-  have heuler : cellEulerNumber cells = 1 := by
-    apply cellEulerNumber_eq_one_of_actual_even_edge_counts
-    · obtain ⟨x, hx⟩ := hinside.1
-      exact ⟨x, by simpa only [hcells, Set.Finite.mem_toFinset] using hx⟩
-    · simpa only [hset] using hinside.2
-    · simpa only [hset] using houtside.2
+  have heuler : cellEulerNumber cells = 1 :=
+    interiorCellsOfWalk_eulerNumber_eq_one γ hγ hh hv hdistinct
   -- 境界頂点の局所回転数の和 = v₃ - v₁
   have hturnSum := interiorCellsOfWalk_boundary_turn_sum γ hγ hh hv hdistinct
   dsimp only at hvertexIncidence hedgeIncidence hturnSum
+  -- 辺数 E は符号化辺の個数で数える（`claim_hole_free_cell_set_euler_number_one` の E_S）
   unfold cellEulerNumber at heuler
+  rw [cellEdgeEndpointSets_card] at heuler
   simp only [← hcells] at hboundary hvertexIncidence hedgeIncidence heuler hturnSum
   apply planeSimplePolygon_cyclicTurning
     (cellVertices cells).card (cellEdges cells).card cells.card

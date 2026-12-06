@@ -1186,12 +1186,6 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.orbitSum_mul_geom_eq_pow_L
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.pow_add_dvd_pow_add_of_dvd
   Ising2DLambda.AlgebraicEigenvalue.orbitSum_mul_geom_eq_pow_L_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.prod_pair_eq_pow_card
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.prod_pair_eq_pow_card_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.prod_pair_eq_pow_card_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.charPoly_shiftMatrix_dvd_pow_L
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.prod_dvd_pow_card_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.charPoly_shiftMatrix_dvd_pow_L_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.prod_congr_of_eq
   Ising2DLambda.AlgebraicEigenvalue.charPoly_shiftMatrix_eq_prod_orbit_factor
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.prod_congr_of_eq_necSuf
@@ -1216,19 +1210,13 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.qbarAction_product
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.action_product_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarAction_product_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarAction_add
   Ising2DLambda.AlgebraicEigenvalue.qbarAction_smul
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.action_add_necSuf
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.action_smul_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarAction_add_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarAction_smul_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarEigenspace_add
   Ising2DLambda.AlgebraicEigenvalue.qbarEigenspace_smul
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.eigenspace_add_necSuf
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.eigenspace_smul_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarVectorSmul_add
   Ising2DLambda.AlgebraicEigenvalue.qbarVectorSmul_comm
-  Ising2DLambda.AlgebraicEigenvalue.qbarEigenspace_add_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarEigenspace_smul_from_necSuf
   Ising2DLambda.KacWard.projectedPlaneCycleLift_translation_and_winding_zero
   Ising2DLambda.NecSuf.KacWard.projected_cycle_lift_translation_necSuf
@@ -1239,8 +1227,6 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.qbarAction_pow
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.action_pow_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarAction_pow_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarVectorSmul_one
-  Ising2DLambda.AlgebraicEigenvalue.qbarVectorSmul_mul
   Ising2DLambda.KacWard.windingParallelStaircase_step_increase
   Ising2DLambda.NecSuf.KacWard.orderedTwoPhaseStaircase_step_necSuf
   Ising2DLambda.KacWard.windingParallelStaircase_step_increase_from_necSuf
@@ -1263,35 +1249,10 @@ targets=(
   Ising2DLambda.KacWard.oneSidedClosureProjection_cyclicTurning
   Ising2DLambda.KacWard.oneSidedClosureProjection_cyclicTurning_from_necSuf
   Ising2DLambda.NecSuf.KacWard.orderedTwoPhaseStaircase_injOn_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarAction_pow_smul
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.action_pow_smul_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarAction_pow_smul_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarMatrixEval_product
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.matEval_product_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarMatrixEval_product_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarMatrixEval_identity
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.matEval_identity_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarMatrixEval_identity_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarMatrixProduct_assoc
-  Ising2DLambda.AlgebraicEigenvalue.qbarMatrixProduct_assoc_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarIdentityMatrix_mul
-  Ising2DLambda.AlgebraicEigenvalue.qbarMatrix_mul_qbarIdentityMatrix
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.identity_action_right_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarIdentityMatrix_mul_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarMatrix_mul_qbarIdentityMatrix_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarMatrixPow_succ_right
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.pow_succ_right_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarMatrixPow_succ_right_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarMatrixEval_pow
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.eval_pow_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarMatrixEval_pow_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarSmul_eq_zero
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.smul_eq_zero_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarSmul_eq_zero_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarMatrixEval_shiftMatrix_pow_L
-  Ising2DLambda.AlgebraicEigenvalue.shiftMatrix_eigenvalue_rootOfUnity
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.eigenvalue_pow_eq_one_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.shiftMatrix_eigenvalue_rootOfUnity_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarCommuting_preserves_eigenspace
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.commuting_preserves_eigenspace_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarCommuting_preserves_eigenspace_from_necSuf
@@ -1303,9 +1264,6 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.qbarAction_sum
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.action_sum_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarAction_sum_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarSmul_sum
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.smul_sum_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarSmul_sum_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarProjector_action
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.projector_action_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarProjector_action_from_necSuf

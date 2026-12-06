@@ -57,6 +57,7 @@ theorem vertexSimpleWalk_cyclicTotalTurning_four_from_necSuf {L m : ℕ} [NeZero
   have hturnSum := interiorCellsOfWalk_boundary_turn_sum γ hγ hh hv hdistinct
   dsimp only at hvertexIncidence hedgeIncidence hturnSum
   unfold cellEulerNumber at heuler
+  rw [cellEdgeEndpointSets_card] at heuler
   simp only [← hcells] at hboundary hvertexIncidence hedgeIncidence heuler hturnSum
   apply Ising2DLambda.NecSuf.KacWard.plane_simple_polygon_cyclic_turning_necSuf
     ((cellVertices cells).card : ℤ) ((cellEdges cells).card : ℤ) (cells.card : ℤ)

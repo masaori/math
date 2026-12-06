@@ -13,7 +13,7 @@ theorem windingParallelStaircase_transverse_width_bound_from_necSuf
           windingTransverseCoordinate wh wv Q ∧
       windingTransverseCoordinate wh wv (Q + windingParallelStaircase L wh wv s) -
           windingTransverseCoordinate wh wv Q ≤ 0 :=
-  windingParallelStaircase_transverse_width_bound L wh wv Q s hs
+  (windingParallelStaircase_transverse_width_bound L wh wv Q s hs).1
 
 /-- `claim_parallel_staircase_transverse_width_bound` の帯外条件を必要十分版から導いたもの。 -/
 theorem windingParallelStaircase_above_band_avoids_periodicPlaneLift_from_necSuf

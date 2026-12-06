@@ -2,7 +2,7 @@
 
 ## 対象
 
-**対象ラベル**: `claim_qbar_action_add`, `claim_qbar_action_smul`（structured-latex 側の安定識別子）
+**対象ラベル**: `claim_qbar_action_smul`（structured-latex 側の安定識別子）。和の側の主張（旧ラベル claim_qbar_action_add）は参照用ノート「参照用: 固有空間が和で閉じることと、作用が 2 元の和を保つこと」へ退避したが、検算はスカラー倍の側との比較のため残してある
 
 - 本文: `structured-latex/content/main-text.ts` の章「固有値の代数性」の主張 2 件
 - 併せて引く定義: `def_qbar_vector_add`（列ベクトルの和）・`def_qbar_vector_smul`（スカラー倍）・

@@ -1,15 +1,11 @@
 /-
-主張「固有空間は和で閉じる」「固有空間はスカラー倍で閉じる」の必要十分版。
+主張「固有空間はスカラー倍で閉じる」の必要十分版。和で閉じる側の必要十分版は、本文から
+参照用ノートへ移した主張とともに `lean/archive/algebraic-eigenvalue-unused-claims/` へ退避した。
 
 証明手順は具体版（`Ising2DLambda.AlgebraicEigenvalue.QbarEigenspace`）と同じである
-（和: 作用が和を保つことで開く → 固有空間の条件を 2 度当てる → スカラー倍を和へ配る。
-  倍: 作用がスカラー倍を保つことで開く → 固有空間の条件を当てる → 2 つのスカラー倍を入れ替える）。
+（作用がスカラー倍を保つことで開く → 固有空間の条件を当てる → 2 つのスカラー倍を入れ替える）。
 
   使っている性質                なぜ削れないか
-  和: `hact_add`                作用が和を保つこと。鎖の第 1 段。
-  和: `hsmul_add`               スカラー倍が和へ配ること（`z ⊙ (v ⊕ w) = (z ⊙ v) ⊕ (z ⊙ w)`）。
-                                鎖の第 2 段から第 6 段までをまとめたもの。
-                                具体版ではこれが値の側の分配則から出る。
   倍: `hact_smul`               作用がスカラー倍を保つこと。鎖の第 1 段。
   倍: `hsmul_comm`              2 つのスカラー倍が交換できること
                                 （`c ⊙ (z ⊙ v) = z ⊙ (c ⊙ v)`）。鎖の第 5 段から第 7 段まで。
@@ -19,33 +15,13 @@
 有限和も、添字の型が有限であることも、値が代数的数であることも、添字が行配位であることも、
 行列であることさえ使っていない。作用は `V → V` の勝手な写像でよい。
 
-**2 つの主張で仮定が違うことがこの必要十分版の眼目である。** 和で閉じることは
-スカラー倍どうしの交換を要求せず、スカラー倍で閉じることだけがそれを要求する
-（具体版ではそこが積の可換性である）。
+スカラー倍で閉じることはスカラー倍どうしの交換を要求する（具体版ではそこが積の可換性である）。
 
 住処: ここに ℝ / ℂ は現れない（型は勝手な型である）。
 -/
 import Mathlib.Logic.Basic
 
 namespace Ising2DLambda.NecSuf.AlgebraicEigenvalue
-
-/-- 必要十分版（その 1）。作用が和を保ち、スカラー倍が和へ配るならば、
-固有空間の条件は和で閉じる。 -/
-theorem eigenspace_add_necSuf
-    {V S : Type*} (act : V → V) (add : V → V → V) (smul : S → V → V)
-    (hact_add : ∀ v w : V, act (add v w) = add (act v) (act w))
-    (hsmul_add : ∀ (z : S) (v w : V), smul z (add v w) = add (smul z v) (smul z w))
-    (z : S) (v w : V)
-    (hv : act v = smul z v) (hw : act w = smul z w) :
-    act (add v w) = smul z (add v w) :=
-  calc act (add v w)
-      = add (act v) (act w) := hact_add v w
-        -- 第 1 段。作用が和を保つこと。
-    _ = add (smul z v) (smul z w) := by
-        -- 第 3 段。固有空間の条件（v, w ∈ E_A(z)）。
-        rw [hv, hw]
-    _ = smul z (add v w) := (hsmul_add z v w).symm
-        -- 第 5 段。スカラー倍が和へ配ること。
 
 /-- 必要十分版（その 2）。作用がスカラー倍を保ち、2 つのスカラー倍が交換できるならば、
 固有空間の条件はスカラー倍で閉じる。 -/

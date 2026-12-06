@@ -45,7 +45,7 @@ theorem oneSidedParallelReturnFromWalk_avoids_staircases {L m : ℕ} [NeZero L]
         κ (oneSidedParallelReturn L wh wv (S + t • (wh, -wv)) c i) := by
     have hrem : i % n ≤ n := by have := Nat.mod_lt i hn; omega
     have hwidth := (windingParallelStaircase_transverse_width_bound
-      L wh wv (0, 0) (i % n) hrem).2
+      L wh wv (0, 0) (i % n) hrem).1.2
     have hG : κ (windingParallelStaircase L wh wv (i % n)) ≤ 0 := by
       simpa [κ] using hwidth
     have hr : κ (oneSidedParallelReturn L wh wv (S + t • (wh, -wv)) c i) =

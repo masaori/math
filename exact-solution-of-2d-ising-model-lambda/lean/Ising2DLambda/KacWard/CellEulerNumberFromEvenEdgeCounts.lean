@@ -24,7 +24,9 @@ theorem cellEulerNumber_eq_one_of_even_edge_counts
   have hcells : cells.card =
       (cellEdges cells).card + 1 - (cellVertices cells).card :=
     Nat.pow_right_injective (by decide : 1 < 2) hpowers
+  -- `E_S := |ℰ□(S)|` は符号化辺の個数に等しい（`claim_cell_vertex_graph_edge_image` と `θ_S`）。
   unfold cellEulerNumber
+  rw [cellEdgeEndpointSets_card]
   omega
 
 /-- The two counts of the actual graph's even edge sets give its cell Euler number. -/

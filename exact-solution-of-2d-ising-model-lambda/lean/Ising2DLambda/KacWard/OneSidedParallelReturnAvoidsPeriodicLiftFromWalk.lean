@@ -50,7 +50,7 @@ theorem oneSidedParallelReturnFromWalk_avoids_periodicLift {L m : ℕ} [NeZero L
     have := Nat.mod_lt j hn
     omega
   have hwidth := (windingParallelStaircase_transverse_width_bound
-    L wh wv (0, 0) (j % n) hrem).2
+    L wh wv (0, 0) (j % n) hrem).1.2
   have hG : κ (windingParallelStaircase L wh wv (j % n)) ≤ 0 := by
     simpa [κ] using hwidth
   have hQ : κ (S + t • (wh, -wv)) = κ S + (t : ℤ) * (wh ^ 2 + wv ^ 2) := by

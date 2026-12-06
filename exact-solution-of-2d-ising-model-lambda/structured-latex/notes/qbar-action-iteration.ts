@@ -2,12 +2,12 @@ import { defineNotes, displayMath, math, paragraph } from "../schema.ts";
 
 export default defineNotes([
   {
-    id: "note_claim_qbar_eigenvector_pow_action_iteration",
-    targets: ["claim_qbar_eigenvector_pow"],
+    id: "note_claim_qbar_action_product_action_iteration",
+    targets: ["claim_qbar_action_product"],
     title: { text: "行列の冪の作用と作用の反復" },
     body: [
       paragraph([
-        "本文から退避した主張である。後続の固有ベクトルの冪の証明は、",
+        "本文から退避した主張である。固有ベクトルの冪の主張（これも本文から退避した。参照用ノート「参照用: シフト行列の固有値は 1 の L 乗根である」）の証明は、",
         "行列の冪の定義と積の作用から直接帰納するため、この主張を引用しない。",
         "この主張にしか使わない反復記号も本文に置かない。",
       ]),

@@ -9,6 +9,11 @@ namespace Ising2DLambda.KacWard
 def cellEdgeEndpointSets (cells : Finset GridCell) : Finset (Finset GridVertex) :=
   (cellEdges cells).image gridEdgeEndpoints
 
+/-- 有限セル集合の Euler 数 `χ□(S) = |𝒱□(S)| - |ℰ□(S)| + |S|`（`def_cell_euler_number`）。
+辺の個数は端点集合で記した辺集合 `cellEdgeEndpointSets` で数える。 -/
+def cellEulerNumber (cells : Finset GridCell) : ℤ :=
+  ((cellVertices cells).card : ℤ) - ((cellEdgeEndpointSets cells).card : ℤ) + (cells.card : ℤ)
+
 /-- The two endpoints of a cell edge, regarded as vertices of the cell graph. -/
 def cellGraphEdge (cells : Finset GridCell) (e : cellEdges cells) :
     Sym2 (cellVertices cells) := by
@@ -113,6 +118,30 @@ theorem cellVertexGraph_edge_endpoint_image (cells : Finset GridCell) :
     exact Finset.mem_image.mpr ⟨cellGraphEdge cells e,
       Finset.mem_image.mpr ⟨e, Finset.mem_attach _ _, rfl⟩,
       cellGraphEdge_endpointSet cells e⟩
+
+/-- 端点集合で記した辺 `ℰ□(S)` の個数は、符号化辺の個数に等しい。
+`claim_hole_free_cell_set_euler_number_one` の証明の `E_S := |ℰ□(S)|` を置く段で、
+頂点辺グラフの辺が端点集合の像であること（`claim_cell_vertex_graph_edge_image`）と、
+端点集合で記した辺を全単射 `θ_S`（`claim_cell_graph_edge_bijection`）で符号化辺へ戻すことを使う。 -/
+theorem cellEdgeEndpointSets_card (cells : Finset GridCell) :
+    (cellEdgeEndpointSets cells).card = (cellEdges cells).card := by
+  classical
+  rw [← cellVertexGraph_edge_endpoint_image, Finset.card_image_of_injOn]
+  · rw [← Fintype.card_coe (cellVertexGraph cells).edgeFinset,
+      ← Fintype.card_congr (cellGraphEdgeEquiv cells), Fintype.card_coe]
+  · -- 二元集合の辺は、端点の集合から一意に戻る（頂点集合の部分型の値は単射）。
+    intro x _ y _ hxy
+    apply Sym2.ext
+    intro v
+    have hv := congrArg (fun A : Finset GridVertex => v.1 ∈ A) hxy
+    simp only [Finset.mem_image, Sym2.mem_toFinset] at hv
+    constructor
+    · intro hx
+      obtain ⟨w, hw, hwv⟩ := hv.mp ⟨v, hx, rfl⟩
+      rwa [Subtype.ext hwv] at hw
+    · intro hy
+      obtain ⟨w, hw, hwv⟩ := hv.mpr ⟨v, hy, rfl⟩
+      rwa [Subtype.ext hwv] at hw
 
 /-- Restricting the edge correspondence to a selected set preserves each
 vertex's incident-edge count and therefore its parity. -/

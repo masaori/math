@@ -17,8 +17,8 @@
   と、頂点ごとの半辺の使用回数が台の辺係数であることを述べる `walkHalfEdgeUse_eq_support`・
   `walkHalfEdgeUse_coefficients`。
 - 二行目（交差数の定義）: `closedWalkMutualCrossingNumber_eq_intersection` の列の添字の付け替え。
-- 三行目（交差数の値）: `closedWalkMutualCrossingNumber_eq_cutParity` が
-  `evenEdgeChainIntersection_eq_cutParity` を引く。
+- 三行目（交差数の値）と本文の等式の鎖: `closedWalkMutualCrossingNumber_eq_cutParity` が
+  二行目と `evenEdgeChainIntersection_eq_cutParity` を並べる。引く側の証明は、その第一の等号を使う。
 - 「各歩道は閉じているので台は偶辺鎖である」: `closedWalkSupport_even`。
 -/
 import Ising2DLambda.KacWard.ClosedWalkCrossingNumber
@@ -512,7 +512,9 @@ theorem closedWalkMutualCrossingNumber_eq_intersection {m n : ℕ}
             (fun j => by simp)
     _ = evenEdgeChainIntersection L (closedWalkSupport γ) (closedWalkSupport η) := rfl
 
-/-- 本文の主張: 混合横断数の偶奇は交差数に等しく、切断線偶奇で `h_C v_D + v_C h_D` になる。 -/
+/-- 本文の主張の等式の鎖 `c_mut(γ, η) mod 2 = I_L(C, D) = h_C v_D + v_C h_D`。
+第一の等号は `closedWalkMutualCrossingNumber_eq_intersection`、第二の等号は
+各台が偶辺鎖であること（`closedWalkSupport_even`）と交差数の値 `evenEdgeChainIntersection_eq_cutParity`。 -/
 theorem closedWalkMutualCrossingNumber_eq_cutParity {m n : ℕ}
     (γ : Fin (m + 1) → OrientedEdge L) (hγ : closedNonbacktrackingWalk γ)
     (η : Fin (n + 1) → OrientedEdge L) (hη : closedNonbacktrackingWalk η)
@@ -520,13 +522,15 @@ theorem closedWalkMutualCrossingNumber_eq_cutParity {m n : ℕ}
     (hinjη : Function.Injective fun k => (η k).1)
     (hdisjE : ∀ r s, (γ r).1 ≠ (η s).1) :
     (closedWalkMutualCrossingNumber γ hγ η hη : ZMod 2) =
-      (∑ i', horizontalChainCoefficient L (closedWalkSupport γ) i' (-1)) *
-          (∑ j', verticalChainCoefficient L (closedWalkSupport η) (-1) j') +
-        (∑ j', verticalChainCoefficient L (closedWalkSupport γ) (-1) j') *
-          (∑ i', horizontalChainCoefficient L (closedWalkSupport η) i' (-1)) := by
-  rw [closedWalkMutualCrossingNumber_eq_intersection γ hγ η hη hinjγ hinjη hdisjE]
-  exact evenEdgeChainIntersection_eq_cutParity _ _
-    (closedWalkSupport_even γ hγ hinjγ) (closedWalkSupport_even η hη hinjη)
+        evenEdgeChainIntersection L (closedWalkSupport γ) (closedWalkSupport η) ∧
+      evenEdgeChainIntersection L (closedWalkSupport γ) (closedWalkSupport η) =
+        (∑ i', horizontalChainCoefficient L (closedWalkSupport γ) i' (-1)) *
+            (∑ j', verticalChainCoefficient L (closedWalkSupport η) (-1) j') +
+          (∑ j', verticalChainCoefficient L (closedWalkSupport γ) (-1) j') *
+            (∑ i', horizontalChainCoefficient L (closedWalkSupport η) i' (-1)) :=
+  ⟨closedWalkMutualCrossingNumber_eq_intersection γ hγ η hη hinjγ hinjη hdisjE,
+    evenEdgeChainIntersection_eq_cutParity _ _
+      (closedWalkSupport_even γ hγ hinjγ) (closedWalkSupport_even η hη hinjη)⟩
 
 end HalfEdge
 

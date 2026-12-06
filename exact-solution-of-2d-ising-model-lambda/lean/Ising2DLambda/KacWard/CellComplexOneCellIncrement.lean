@@ -1,5 +1,5 @@
 /-
-整数格子のセル・頂点・辺の座標と、有限セル集合の頂点集合・辺集合・Euler 数の定義。
+整数格子のセル・頂点・辺の座標と、有限セル集合の頂点集合と符号化辺の集合の定義。
 -/
 import Mathlib.Tactic
 
@@ -28,9 +28,5 @@ def cellVertices (cells : Finset GridCell) : Finset GridVertex :=
 /-- 有限セル集合の全辺。 -/
 def cellEdges (cells : Finset GridCell) : Finset GridEdge :=
   cells.biUnion edgesOfCell
-
-/-- 有限セル集合の Euler 数。 -/
-def cellEulerNumber (cells : Finset GridCell) : ℤ :=
-  ((cellVertices cells).card : ℤ) - ((cellEdges cells).card : ℤ) + (cells.card : ℤ)
 
 end Ising2DLambda.KacWard

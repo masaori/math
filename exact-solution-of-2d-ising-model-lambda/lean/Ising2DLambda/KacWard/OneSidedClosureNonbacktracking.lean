@@ -180,7 +180,7 @@ theorem negatedParallelStaircaseStep_transverse_end_signs
   have hupper (j : ℕ) (hj : j ≤ n) :
       windingTransverseCoordinate wh wv (windingParallelStaircase L wh wv j) ≤ 0 := by
     simpa only [zero_add, map_zero, sub_zero] using
-      (windingParallelStaircase_transverse_width_bound L wh wv 0 j hj).2
+      (windingParallelStaircase_transverse_width_bound L wh wv 0 j hj).1.2
   constructor
   · have h := hupper 1 (by dsimp [n]; omega)
     rw [negatedParallelStaircaseStep_difference, map_neg, map_sub,

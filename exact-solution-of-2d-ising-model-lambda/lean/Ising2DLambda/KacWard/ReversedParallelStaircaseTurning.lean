@@ -88,7 +88,7 @@ def reversedParallelStaircaseStep (L : ℕ) (wh wv : ℤ) (s : ℕ) : ℤ × ℤ
     windingParallelStaircase L wh wv (L * wh.natAbs + L * wv.natAbs - s)
 
 /-- 本文の二段階階段の座標式から、境界を含む隣接差を直接読む。 -/
-private theorem twoPhaseStaircase_difference_concrete (p : ℕ) (a b : ℤ × ℤ) (j : ℕ) :
+theorem twoPhaseStaircase_difference_concrete (p : ℕ) (a b : ℤ × ℤ) (j : ℕ) :
     twoPhaseStaircase p a b (j + 1) - twoPhaseStaircase p a b j =
       twoBlockSequence p a b j := by
   by_cases hj : j < p

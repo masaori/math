@@ -19,7 +19,7 @@
   `smoothedSplitWalks_edge_disjoint`・`splitMutualCrossingNumber_eq_closedWalkMutualCrossingNumber`。
   二本の辺の標識が相異なること: `smoothedSplitWalkA_edge_injective`・`smoothedSplitWalkB_edge_injective`。
 - 「`c_× mod 2 = I_L(C_A, C_B)`（`claim_disjoint_walk_mutual_crossing_intersection`）」:
-  `closedWalkMutualCrossingNumber_eq_intersection`。
+  `closedWalkMutualCrossingNumber_eq_cutParity` の第一の等号。
 - 「自然数の等式を二で割った余りを取って代入する」: `edge_distinct_smoothing_crossing_parity`。
 -/
 import Ising2DLambda.KacWard.EdgeDistinctCrossingStraightVisits
@@ -261,12 +261,12 @@ theorem edge_distinct_smoothing_crossing_parity (γ : Fin (m + 1) → OrientedEd
   -- c_× = c_mut(γ_A, γ_B)
   have hmutual := splitMutualCrossingNumber_eq_closedWalkMutualCrossingNumber γ hγ hcross hkl
   -- c_mut(γ_A, γ_B) mod 2 = I_L(C_A, C_B)
-  have hintersection := closedWalkMutualCrossingNumber_eq_intersection
+  have hintersection := (closedWalkMutualCrossingNumber_eq_cutParity
     (smoothedSplitWalkA γ hγ k l) (smoothedSplitWalkA_closed γ hγ hcross hkl)
     (smoothedSplitWalkB γ hγ k l) (smoothedSplitWalkB_closed γ hγ hcross hkl)
     (smoothedSplitWalkA_edge_injective γ hγ hinj hkl)
     (smoothedSplitWalkB_edge_injective γ hγ hinj hkl)
-    (smoothedSplitWalks_edge_disjoint γ hγ hinj hkl)
+    (smoothedSplitWalks_edge_disjoint γ hγ hinj hkl)).1
   -- 自然数の加法の消去律: c(γ) = c(γ_A) + c(γ_B) + 1 + c_×
   have hcancel : closedWalkCrossingNumber γ hγ =
       closedWalkCrossingNumber (smoothedSplitWalkA γ hγ k l)

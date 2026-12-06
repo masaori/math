@@ -29,7 +29,8 @@
   空の辺鎖の値が零であることは `evenEdgeChainIntersection_biUnion_left` の空の族）。
 - 横断数の式の一行目 `claim_edge_distinct_smoothing_crossing_parity`: `edge_distinct_smoothing_crossing_parity`。
   二行目「二本への帰納法の仮定」、三行目「上の交差形式の分配と有限和の分割」:
-  `chainPairIntersectionSum_append` と `evenEdgeChainIntersection_chainListUnion`。
+  `chainPairIntersectionSum_append` と、`evenEdgeChainIntersection_biUnion` を二本の台の列へ当てた
+  `evenEdgeChainIntersection_chainListUnion_biUnion`。
 -/
 import Ising2DLambda.KacWard.SmoothingSplitCrossingDescent
 import Ising2DLambda.KacWard.SmoothingSplitWalkSeamParity
@@ -168,6 +169,40 @@ theorem evenEdgeChainIntersection_chainListUnion {Cs Ds : List (Finset (Edge L))
   rw [evenEdgeChainIntersection_chainListUnion_left hCs, chainCrossIntersectionSum]
   congr 1
   exact List.map_congr_left fun C _ => evenEdgeChainIntersection_chainListUnion_right C hDs
+
+/-- 辺鎖の列の合併は、列の添字の有限集合にわたる合併である。 -/
+theorem chainListUnion_eq_biUnion (Cs : List (Finset (Edge L))) :
+    chainListUnion Cs = (univ : Finset (Fin Cs.length)).biUnion (fun i => Cs.get i) := by
+  induction Cs with
+  | nil => simp [chainListUnion]
+  | cons C Cs ih =>
+    ext e
+    simp only [chainListUnion, ih, Finset.mem_union, Finset.mem_biUnion, Finset.mem_univ,
+      true_and, List.length_cons, Fin.exists_fin_succ, List.get_eq_getElem, Fin.val_zero,
+      Fin.val_succ, List.getElem_cons_zero, List.getElem_cons_succ]
+
+/-- 互いに素な列の各項は、添字の有限集合の上で互いに素な族である。 -/
+theorem chainList_get_pairwiseDisjoint {Cs : List (Finset (Edge L))}
+    (hCs : Cs.Pairwise Disjoint) :
+    ((univ : Finset (Fin Cs.length)) : Set (Fin Cs.length)).PairwiseDisjoint
+      (fun i => Cs.get i) := by
+  intro i _ j _ hij
+  rcases lt_or_gt_of_ne hij with h | h
+  · exact List.pairwise_iff_get.mp hCs i j h
+  · exact (List.pairwise_iff_get.mp hCs j i h).symm
+
+/-- 本文の主張に置いた互いに素な合併の等式（`evenEdgeChainIntersection_biUnion`）を、
+二本の台の列へ当てた形: `I_L(⋃_i C_i, ⋃_j D_j) = Σ_i Σ_j I_L(C_i, D_j)`。 -/
+theorem evenEdgeChainIntersection_chainListUnion_biUnion {Cs Ds : List (Finset (Edge L))}
+    (hCs : Cs.Pairwise Disjoint) (hDs : Ds.Pairwise Disjoint) :
+    evenEdgeChainIntersection L (chainListUnion Cs) (chainListUnion Ds) =
+      chainCrossIntersectionSum Cs Ds := by
+  classical
+  rw [chainListUnion_eq_biUnion Cs, chainListUnion_eq_biUnion Ds,
+    evenEdgeChainIntersection_biUnion _ _ (chainList_get_pairwiseDisjoint hCs)
+      _ _ (chainList_get_pairwiseDisjoint hDs),
+    chainCrossIntersectionSum]
+  simp only [List.get_eq_getElem, ← Fin.sum_univ_fun_getElem]
 
 end Intersection
 
@@ -335,7 +370,7 @@ theorem edge_distinct_crossing_elimination_parity [NeZero L] {m : ℕ}
       have hdist : evenEdgeChainIntersection L (closedWalkSupport γA) (closedWalkSupport γB) =
           chainCrossIntersectionSum (αs.map (·.support)) (βs.map (·.support)) := by
         rw [← hαunion, ← hβunion]
-        exact evenEdgeChainIntersection_chainListUnion hαdisj hβdisj
+        exact evenEdgeChainIntersection_chainListUnion_biUnion hαdisj hβdisj
       calc (closedWalkCrossingNumber γ hγ : ZMod 2)
           = ((closedWalkCrossingNumber γA hA + closedWalkCrossingNumber γB hB + 1 : ℕ) : ZMod 2)
               + evenEdgeChainIntersection L (closedWalkSupport γA) (closedWalkSupport γB) :=

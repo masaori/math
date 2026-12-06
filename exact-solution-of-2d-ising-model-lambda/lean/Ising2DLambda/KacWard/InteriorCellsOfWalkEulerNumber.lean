@@ -189,7 +189,7 @@ theorem interiorCellsOfWalk_edgeIncidence_boundary_interior {L m : ℕ} [NeZero 
     calc
       _ = ∑ _e ∈ planeCellBoundary cells, (1 : ℕ) :=
         Finset.sum_congr rfl (fun e he =>
-          (edge_cellIncidence_eq_one_iff_boundary cells e).2 he)
+          ((interiorCellsOfWalk_edgeIncidence_classification γ hγ hh hv e).1).2 he)
       _ = (planeCellBoundary cells).card := by simp
   have hinteriorSum :
       (∑ e ∈ cellEdges cells \ planeCellBoundary cells,
@@ -198,7 +198,7 @@ theorem interiorCellsOfWalk_edgeIncidence_boundary_interior {L m : ℕ} [NeZero 
     calc
       _ = ∑ _e ∈ cellEdges cells \ planeCellBoundary cells, (2 : ℕ) :=
         Finset.sum_congr rfl (fun e he =>
-          (edge_cellIncidence_eq_two_iff_interior cells e).2 he)
+          ((interiorCellsOfWalk_edgeIncidence_classification γ hγ hh hv e).2).2 he)
       _ = 2 * (cellEdges cells \ planeCellBoundary cells).card := by
         simp [mul_comm]
   have htotal := interiorCellsOfWalk_edgeIncidence_sum γ hγ hh hv

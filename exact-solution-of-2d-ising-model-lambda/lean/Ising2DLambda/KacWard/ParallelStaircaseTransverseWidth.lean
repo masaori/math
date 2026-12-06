@@ -158,19 +158,6 @@ private lemma windingParallelStaircase_transverse_between
         rw [hcoord, abs_of_pos horder]
         constructor <;> nlinarith
 
-/-- `claim_parallel_staircase_transverse_width_bound` の幅の具体版。 -/
-theorem windingParallelStaircase_transverse_width_bound
-    (L : ℕ) (wh wv : ℤ) (Q : ℤ × ℤ) (s : ℕ)
-    (hs : s ≤ L * wh.natAbs + L * wv.natAbs) :
-    -(L : ℤ) * |wh * wv| ≤
-        windingTransverseCoordinate wh wv (Q + windingParallelStaircase L wh wv s) -
-          windingTransverseCoordinate wh wv Q ∧
-      windingTransverseCoordinate wh wv (Q + windingParallelStaircase L wh wv s) -
-          windingTransverseCoordinate wh wv Q ≤ 0 := by
-  have hwidth := windingParallelStaircase_transverse_between L wh wv s hs
-  rw [map_add]
-  constructor <;> omega
-
 /-- `claim_parallel_staircase_transverse_width_bound` の帯外条件の具体版。 -/
 theorem windingParallelStaircase_above_band_avoids_periodicPlaneLift
     (m L : ℕ) (base : ℤ → ℤ × ℤ) (wh wv : ℤ) (Q : ℤ × ℤ) (Kmax : ℤ)
@@ -196,5 +183,29 @@ theorem windingParallelStaircase_above_band_avoids_periodicPlaneLift
   -- 本文の最後の不等式: 周期持ち上げの有限幅と `K_max` の定義。
   exact (not_lt_of_ge (periodicPlaneLift_transverseCoordinate_le_of_period_le
     m L hm base wv wh Kmax hupper k)) habove
+
+/-- `claim_parallel_staircase_transverse_width_bound` の具体版。本文の主張は、任意の基点 `Q` と
+`s ≤ n_∥` について、幅の評価 `-L|A| ≤ κ(Q + G_s) - κ(Q) ≤ 0` と、基点が帯外条件
+`κ(Q) - L|A| > K_max` を満たすときに `Q + G_s` が周期延長した平面持ち上げの点と異なることを述べる。 -/
+theorem windingParallelStaircase_transverse_width_bound
+    (L : ℕ) (wh wv : ℤ) (Q : ℤ × ℤ) (s : ℕ)
+    (hs : s ≤ L * wh.natAbs + L * wv.natAbs) :
+    (-(L : ℤ) * |wh * wv| ≤
+        windingTransverseCoordinate wh wv (Q + windingParallelStaircase L wh wv s) -
+          windingTransverseCoordinate wh wv Q ∧
+      windingTransverseCoordinate wh wv (Q + windingParallelStaircase L wh wv s) -
+          windingTransverseCoordinate wh wv Q ≤ 0) ∧
+    ∀ (m : ℕ) (base : ℤ → ℤ × ℤ) (Kmax : ℤ),
+      Kmax < windingTransverseCoordinate wh wv Q - (L : ℤ) * |wh * wv| →
+      0 < m →
+      (∀ r : ℤ, 0 ≤ r → r < (m : ℤ) →
+        windingTransverseCoordinate wh wv (base r) ≤ Kmax) →
+      ∀ k : ℤ, Q + windingParallelStaircase L wh wv s ≠ periodicPlaneLift m base L wv wh k := by
+  have hwidth := windingParallelStaircase_transverse_between L wh wv s hs
+  refine ⟨?_, fun m base Kmax hbase hm hupper k =>
+    windingParallelStaircase_above_band_avoids_periodicPlaneLift
+      m L base wh wv Q Kmax hbase hm hupper s hs k⟩
+  rw [map_add]
+  constructor <;> omega
 
 end Ising2DLambda.KacWard
