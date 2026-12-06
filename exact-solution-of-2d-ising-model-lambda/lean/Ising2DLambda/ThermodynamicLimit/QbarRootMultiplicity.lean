@@ -11,7 +11,6 @@
   読み取り 1: (t-ŵ)^{mult} ∣ f                                       `qbarRootMultiplicity_divides`
   読み取り 2: (t-ŵ)^k ∣ f ⇒ k ≤ mult                                 `qbarRootMultiplicity_ge_of_divides`
   読み取り 3: 係数の上界 n ⇒ mult ≤ n                                `qbarRootMultiplicity_le_of_coeff_bound`
-  （橋渡し）mathlib の `Polynomial.rootMultiplicity` との一致        `qbarRootMultiplicity_eq_rootMultiplicity`
 
 住処: Q̄（実数体・複素数体は現れない）。`natDegree` は使わず係数で書く。
 -/
@@ -88,16 +87,5 @@ theorem qbarRootMultiplicity_ge_of_divides (w : Qbar) (f : QbarPoly) (hf : f ≠
 theorem qbarRootMultiplicity_le_of_coeff_bound (w : Qbar) (f : QbarPoly) (hf : f ≠ 0) (n : ℕ)
     (hn : ∀ i, n < i → f.coeff i = 0) : qbarRootMultiplicity w f hf ≤ n :=
   qbarLinearFactorPowDividesExponentLe w f n hf hn _ (qbarRootMultiplicity_divides w f hf)
-
-/-- 橋渡し: mathlib の `Polynomial.rootMultiplicity` と一致する
-（両向きの不等式を `Polynomial.le_rootMultiplicity_iff` で読み取り 1・2 と結ぶ）。 -/
-theorem qbarRootMultiplicity_eq_rootMultiplicity (w : Qbar) (f : QbarPoly) (hf : f ≠ 0) :
-    qbarRootMultiplicity w f hf = Polynomial.rootMultiplicity w f := by
-  apply le_antisymm
-  · rw [Polynomial.le_rootMultiplicity_iff hf]
-    exact (qbarLinearFactorPowDivides_iff_dvd w _ f).mp (qbarRootMultiplicity_divides w f hf)
-  · apply qbarRootMultiplicity_ge_of_divides
-    rw [qbarLinearFactorPowDivides_iff_dvd]
-    exact (Polynomial.le_rootMultiplicity_iff hf).mp le_rfl
 
 end Ising2DLambda.ThermodynamicLimit

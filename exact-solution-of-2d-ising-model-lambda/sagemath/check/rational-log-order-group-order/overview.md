@@ -17,6 +17,7 @@ $\lambda_N,\mu_N$ を列挙し、定義「ある両方の共通分母 $N$ で $\
 $N_\mu\lambda_{N_\lambda}\le_\Lambda N_\lambda\mu_{N_\mu}$（$N_\lambda N_\mu$ の証人が
 `claim_common_denominator_multiple` のとおりであることも含む）が定義と一致することを検査する。
 $\le_\Lambda$ は $\operatorname{rat}_\Lambda$ の値（正の有理数）の比較で計算する。
+決定手続きの言い換えは本文の定義から参照用ノートへ退避した（どの証明も引かない）。その検査は残し、ノートの内容の裏取りとして扱う。
 
 ## 実行方法
 

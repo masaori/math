@@ -60,7 +60,7 @@ theorem qbarFiniteRootMultiplicitySumLeCoeffBound_from_necSuf
             qbarFactorQuotientCoeffBound f w (n + 1) i (by omega)
         have hsumg : ∑ x ∈ s, qbarRootMultiplicity x g hg ≤ n := ih g hg hcoeffg
         have hdist : qbarRootMultiplicity w f hf ≤ qbarRootMultiplicity w g hg + 1 :=
-          qbarRootMultiplicityLeQuotientSucc w f g hf hg hfactor
+          qbarRootMultiplicityLeQuotientSucc w f g hf hfactor
         have hother : ∀ x ∈ s.erase w,
             qbarRootMultiplicity x f hf ≤ qbarRootMultiplicity x g hg := by
           intro x hx

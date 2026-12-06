@@ -48,8 +48,7 @@ def partition_value_by_sum(configs, edges, q):
     return sum((q ** broken_count(edges, sigma) for sigma in configs), QQ.zero())
 
 
-test_points = (QQ(1) / 10, QQ(1) / 3, QQ(1) / 2, QQ(2) / 3, QQ(1),
-               QQ(3) / 2, QQ(22) / 7, QQ(5), QQ(11))
+test_points = (QQ(1) / 10, QQ(1) / 3, QQ(1) / 2, QQ(2) / 3, QQ(1))
 total = 0
 for L in range(1, 4):
     configs = list(configurations(L))
@@ -83,15 +82,9 @@ for L in range(1, 4):
         # 境界因子の順序（各配位）
         for sigma in configs:
             seam = broken_count(boundary, sigma)
-            if q <= 1:
-                assert q ** (2 * L) <= q ** seam <= 1
-            if q >= 1:
-                assert 1 <= q ** seam <= q ** (2 * L)
-        # 主張の二場合（q=1 は両方に属し、両方を見る）
-        if q <= 1:
-            assert q ** (2 * L) * open_value <= periodic_value <= open_value
-        if q >= 1:
-            assert open_value <= periodic_value <= q ** (2 * L) * open_value
+            assert q ** (2 * L) <= q ** seam <= 1
+        # 主張の上下評価（0 < q ≤ 1）
+        assert q ** (2 * L) * open_value <= periodic_value <= open_value
         total += 1
 
 print(f"周期境界と開境界の境界評価（正の有理点。QQ で厳密）: {total} 組 OK")

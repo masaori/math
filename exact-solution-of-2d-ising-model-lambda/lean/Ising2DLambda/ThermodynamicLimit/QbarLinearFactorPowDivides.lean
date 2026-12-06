@@ -6,7 +6,6 @@
   (t - ŵ)^k ∣ f  :⇔  ∃ g, f = (t - ŵ)^k · g                    `qbarLinearFactorPowDivides`
   k = 0 なら常に割り切る（g := f）                            `qbarLinearFactorPowDivides_zero`
   係数の上界 n と aev_w(f) = 0 から (t - ŵ)^1 ∣ f              `qbarLinearFactorPowDivides_one_of_root`
-  （橋渡し）mathlib の整除 `∣` との一致                        `qbarLinearFactorPowDivides_iff_dvd`
 
 住処: Q̄（実数体・複素数体は現れない）。
 -/
@@ -35,10 +34,5 @@ theorem qbarLinearFactorPowDivides_one_of_root (f : QbarPoly) (w : Qbar) (n : �
   ⟨∑ k ∈ Finset.range (n + 1), qbarConst (f.coeff k) * qbarPolyPowDiffSum w k, by
     rw [pow_one]
     exact qbarFactorTheorem f w n hcoeff hroot⟩
-
-/-- 橋渡し: この述語は mathlib の整除 `(X - C w)^k ∣ f` と一致する（定義の展開だけ）。 -/
-theorem qbarLinearFactorPowDivides_iff_dvd (w : Qbar) (k : ℕ) (f : QbarPoly) :
-    qbarLinearFactorPowDivides w k f ↔ (Polynomial.X - qbarConst w) ^ k ∣ f :=
-  Iff.rfl
 
 end Ising2DLambda.ThermodynamicLimit

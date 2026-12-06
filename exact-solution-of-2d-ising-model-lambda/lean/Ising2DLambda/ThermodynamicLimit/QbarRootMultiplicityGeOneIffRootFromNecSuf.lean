@@ -15,11 +15,11 @@ theorem qbarRootMultiplicityGeOneIffRoot_from_necSuf (w : Qbar) (f : QbarPoly) (
   constructor
   · intro hge
     exact ⟨qbarRootMultiplicity w f hf, hge,
-      (qbarLinearFactorPowDivides_iff_dvd w _ f).mp (qbarRootMultiplicity_divides w f hf)⟩
+      id (qbarRootMultiplicity_divides w f hf)⟩
   · intro h
     obtain ⟨k, hk, hdvd⟩ := h
     exact le_trans hk
       (qbarRootMultiplicity_ge_of_divides w f hf k
-        ((qbarLinearFactorPowDivides_iff_dvd w k f).mpr hdvd))
+        (id hdvd))
 
 end Ising2DLambda.ThermodynamicLimit

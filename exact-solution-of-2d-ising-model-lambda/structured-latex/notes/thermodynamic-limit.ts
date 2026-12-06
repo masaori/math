@@ -249,4 +249,93 @@ Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{a,c}(q)\le Z^{\mathrm{op}}_{a,b+c}(q)\l
       displayMath(String.raw`\bigl(\Psi^{\mathrm{op}}_L(q)\bigr)(p)=\frac{1}{L^2}\,\bigl(\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\log Z^{\mathrm{op}}_{L,L}(q))\bigr)(p)=\frac{1}{L^2}\,\bigl((\log Z^{\mathrm{op}}_{L,L}(q))(p)/1\bigr)=\frac{(\log Z^{\mathrm{op}}_{L,L}(q))(p)}{L^2}\ \in\ \mathbb{Q}`),
     ],
   },
+  {
+    id: "note_thermodynamic_limit_def_rational_disc_real_axis_distance_archived",
+    targets: ["def_rational_disc"],
+    title: { text: "参照用: 実軸上の有理点との距離の二乗との一致（本文から退避）" },
+    body: [
+      paragraph([
+        "旧定義に添えていた等式。どの証明も引かないので本文に置かない。Lean の具体版は消した。",
+        math(String.raw`q\in\mathbb{Q}`), " と ", math(String.raw`\xi\in\overline{\mathbb{Q}}`),
+        " について、", ref("def_distance_squared_to_rational"), " の ", math(String.raw`\mathrm{dsq}`),
+        " と両辺の定義式が一致する（", math(String.raw`b-0=b`), "）ので、次が成り立つ。",
+      ]),
+      displayMath(String.raw`\mathrm{dsq}_{2}(\xi,(q,0))=\mathrm{dsq}(\xi,q)`),
+    ],
+  },
+  {
+    id: "note_thermodynamic_limit_def_finite_free_entropy_density_per_prime_value_archived",
+    targets: ["def_finite_free_entropy_density"],
+    title: { text: "参照用: 有限系の自由エントロピー密度の各素数での値（本文から退避）" },
+    body: [
+      paragraph([
+        "旧定義に添えていた等式。どの証明も引かないので本文に置かない（定義を使う証明は、有理数倍と ",
+        math(String.raw`\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`), " の性質を直接引く）。Lean の具体版は消した。",
+        math(String.raw`L\ge1`), "、", math(String.raw`q\in\mathbb{Q}_{>0}`), "、素数 ", math(String.raw`p`), " について次の三段だった（",
+        ref("def_rational_log_order_group"), " の有理数倍と ", math(String.raw`\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`), " の定義、",
+        math(String.raw`\mathbb{Q}`), " の積）。",
+      ]),
+      displayMath(String.raw`\bigl(\Psi_L(q)\bigr)(p)=\frac{1}{L^2}\,\bigl(\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\Phi_L(q))\bigr)(p)=\frac{1}{L^2}\,\bigl(\Phi_L(q)(p)/1\bigr)=\frac{\Phi_L(q)(p)}{L^2}\ \in\ \mathbb{Q}`),
+    ],
+  },
+  {
+    id: "note_thermodynamic_limit_def_rational_log_order_group_order_decision_procedure_archived",
+    targets: ["def_rational_log_order_group_order"],
+    title: { text: "参照用: 有理係数の対数順序群の順序の決定手続き（本文から退避）" },
+    body: [
+      paragraph([
+        "旧定義に添えていた言い換え。どの証明も引かないので本文に置かない。Lean の具体版は消した。",
+        ref("claim_rational_log_order_group_order_some_iff_all"), " を両方の共通分母 ",
+        math(String.raw`N_{\lambda}N_{\mu}`), "（", ref("claim_common_common_denominator_exists"), "）で読み、",
+        ref("claim_common_denominator_multiple"), " により ",
+        math(String.raw`\lambda_{N_{\lambda}N_{\mu}}=N_{\mu}\lambda_{N_{\lambda}}`), "、",
+        math(String.raw`\mu_{N_{\lambda}N_{\mu}}=N_{\lambda}\mu_{N_{\mu}}`),
+        " とすれば、次が成り立つ。右辺は ", ref("def_log_order_group_order"),
+        " の判定（二つの有理数の比較）一度で決まるので、この関係は決定可能である。",
+      ]),
+      displayMath(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\mu\quad\Longleftrightarrow\quad N_{\mu}\lambda_{N_{\lambda}}\le_{\Lambda}N_{\lambda}\mu_{N_{\mu}}`),
+    ],
+  },
+  {
+    id: "note_thermodynamic_limit_claim_rational_log_order_group_reflexive_antisymmetric_archived",
+    targets: ["claim_rational_log_order_group_linear_order"],
+    title: { text: "参照用: 有理係数の対数順序群の順序の反射律と反対称律（本文から退避）" },
+    body: [
+      paragraph([
+        "旧主張は推移律・比較可能性に加えて反射律と反対称律を述べていた。どの証明も反射律と反対称律を引かないので、本文の主張を二つに縮めた。",
+        "Lean の具体版・必要十分版・導出は lean/archive/thermodynamic-limit-unused-claims/ の RationalLogOrderGroupReflAntisymm で始まるファイルに保管した。",
+        "任意の ", math(String.raw`\lambda,\mu\in\Lambda_{\mathbb{Q}}`), " について、",
+        math(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\lambda`), "（反射律）、および ",
+        math(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\mu`), " かつ ", math(String.raw`\mu\le_{\Lambda_{\mathbb{Q}}}\lambda`),
+        " ならば ", math(String.raw`\lambda=\mu`), "（反対称律）。",
+      ]),
+      paragraph([
+        "証明は推移律と同じく共通の共通分母 ", math(String.raw`N\ge1`), " の証人へ移し、", ref("claim_log_order_group_linear_order"),
+        " の反射律・反対称律へ落とす。反対称律は ", math(String.raw`\lambda_N=\mu_N`), " から次で ",
+        math(String.raw`\Lambda_{\mathbb{Q}}`), " の等号へ戻す（", ref("def_rational_log_order_group"), " の有理数倍の結合則、",
+        ref("def_common_denominator"), "）。",
+      ]),
+      displayMath(String.raw`\lambda=\bigl(N^{-1}\cdot N\bigr)\cdot\lambda=N^{-1}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\lambda_N)=N^{-1}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\mu_N)=\bigl(N^{-1}\cdot N\bigr)\cdot\mu=\mu`),
+    ],
+  },
+  {
+    id: "note_thermodynamic_limit_claim_periodic_open_boundary_comparison_rational_one_le_side_archived",
+    targets: ["claim_periodic_open_boundary_comparison_rational"],
+    title: { text: "参照用: 周期境界と開境界の境界評価の 1 ≤ q の側（本文から退避）" },
+    body: [
+      paragraph([
+        "旧主張は ", math(String.raw`1\le q`), " の場合も並べていた。どの主定理も ", math(String.raw`0<q\le1`),
+        " の場合だけを述べ、その証明は ", math(String.raw`1\le q`), " の側を引かないので、本文の主張を ",
+        math(String.raw`0<q\le1`), " の側へ割った。",
+        "Lean の具体版と導出は lean/archive/thermodynamic-limit-unused-claims/ の PeriodicOpenComparisonInequalityRationalOneLe で始まるファイルに保管した。",
+        "必要十分版は ", math(String.raw`0<q\le1`), " の側と共有しているので本体に残した。",
+        math(String.raw`L\ge1`), "、", math(String.raw`q\in\mathbb{Q}`), "、", math(String.raw`1\le q`), " のとき",
+      ]),
+      displayMath(String.raw`Z^{\mathrm{op}}_{L,L}(q)\le Z_L(q)\le q^{2L}Z^{\mathrm{op}}_{L,L}(q)`),
+      paragraph([
+        "である。証明は ", ref("claim_periodic_open_boundary_comparison_rational"), " と同じ和の書き換えの後、自然数冪の順序が ",
+        math(String.raw`1\le q^{\,s^{\mathrm{bd}}_L(\tau)}\le q^{2L}`), " になり、項ごとに掛けて有限和を取る。",
+      ]),
+    ],
+  },
 ]);

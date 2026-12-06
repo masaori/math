@@ -16,11 +16,11 @@ theorem qbarCoprimeDividesCofactor_from_necSuf (w w' : Qbar) (hne : w ≠ w') (k
     (hdvd : qbarLinearFactorPowDivides w' (m + 1)
       ((Polynomial.X - qbarConst w) ^ (k + 1) * g)) :
     qbarLinearFactorPowDivides w' (m + 1) g :=
-  (qbarLinearFactorPowDivides_iff_dvd w' (m + 1) g).mpr
+  id
     (Ising2DLambda.NecSuf.ThermodynamicLimit.coprime_divides_cofactor_necSuf
       ((Polynomial.X - qbarConst w) ^ (k + 1))
       ((Polynomial.X - qbarConst w') ^ (m + 1)) g
       (qbarLinearFactorPowersBezout w w' hne k m)
-      ((qbarLinearFactorPowDivides_iff_dvd w' (m + 1) _).mp hdvd))
+      (id hdvd))
 
 end Ising2DLambda.ThermodynamicLimit

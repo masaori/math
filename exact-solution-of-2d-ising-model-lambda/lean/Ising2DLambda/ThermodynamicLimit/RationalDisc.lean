@@ -6,7 +6,6 @@
   ξ = a + b·ω のちょうど 1 つの組 (a,b) ∈ R×R（def_real_closed_subfield 第 4 条件）  `realClosedComponents`（既存）
   dsq₂(ξ,c) := (a-c₁)·(a-c₁) + (b-c₂)·(b-c₂) ∈ R                              `distanceSquaredToRationalPoint`
   D(c,r) := { ξ | dsq₂(ξ,c) <_R r·r } ⊂ Qbar                                  `rationalDisc`
-  dsq₂(ξ,(q,0)) = dsq(ξ,q)（両辺の定義式の一致、b-0=b）                       `distanceSquaredToRationalPoint_real_axis`
 
 住処: Q と Qbar（R は Qbar の実閉部分体の担い手）。実数体・複素数体は現れない。
 -/
@@ -32,17 +31,5 @@ noncomputable def rationalDisc
   { xi | realAlgebraicLt data
       (distanceSquaredToRationalPoint data xi c)
       ⟨((r.1 * r.1 : ℚ) : Qbar), rational_mem_realClosedCarrier data (r.1 * r.1)⟩ }
-
-/-- 実軸上の有理点との距離の二乗は既存の `distanceSquaredToRational` に一致する
-（人手証明: 両辺の定義式の一致、`b - 0 = b`）。 -/
-theorem distanceSquaredToRationalPoint_real_axis
-    (data : RealClosedSubfieldData) (xi : Qbar) (q : ℚ) :
-    distanceSquaredToRationalPoint data xi (q, 0) = distanceSquaredToRational data xi q := by
-  unfold distanceSquaredToRationalPoint distanceSquaredToRational
-  -- (b - 0) * (b - 0) = b * b
-  have h0 : (⟨((0 : ℚ) : Qbar), rational_mem_realClosedCarrier data 0⟩ : data.carrier) = 0 := by
-    apply Subtype.ext
-    simp
-  simp only [h0, sub_zero]
 
 end Ising2DLambda.ThermodynamicLimit

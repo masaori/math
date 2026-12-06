@@ -25,9 +25,11 @@ theorem qbarQuotientNeZero (w : Qbar) (f g : QbarPoly) (hf : f ≠ 0)
   intro hg0
   exact hf (by rw [hfg, hg0, mul_zero])
 
-theorem qbarRootMultiplicityLeQuotientSucc (w : Qbar) (f g : QbarPoly) (hf : f ≠ 0) (hg : g ≠ 0)
+/-- 結論の重複度 `mult_w(g)` は、本文と同じく `qbarQuotientNeZero` で得た `g ≠ 0` について取る。 -/
+theorem qbarRootMultiplicityLeQuotientSucc (w : Qbar) (f g : QbarPoly) (hf : f ≠ 0)
     (hfg : f = (Polynomial.X - qbarConst w) * g) :
-    qbarRootMultiplicity w f hf ≤ qbarRootMultiplicity w g hg + 1 := by
+    qbarRootMultiplicity w f hf ≤ qbarRootMultiplicity w g (qbarQuotientNeZero w f g hf hfg) + 1 := by
+  have hg : g ≠ 0 := qbarQuotientNeZero w f g hf hfg
   rcases Nat.eq_zero_or_pos (qbarRootMultiplicity w f hf) with hzero | hpos
   · omega
   · -- M = M' + 1 と書き、読み取り 1 で整除の証人 h を取る。

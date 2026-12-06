@@ -17,8 +17,6 @@
   「各項は正」                                     pow_pos_by_induction_rat（正の有理数の冪は正）
   項ごとの評価の有限和と有限和の分配則
     （0<q≤1 の二つの不等式）                        partitionValueRat_periodicOpen_bounds_of_le_one
-  1≤q での自然数冪の順序 1 ≤ q^{s^bd} ≤ q^{2L}
-    （1≤q の二つの不等式）                          partitionValueRat_periodicOpen_bounds_of_one_le
 
 住処: ℕ・ℚ のみ。ℝ / ℂ は現れない。使うのは有理数体の順序体としての性質・自然数冪・
 有限和だけである。
@@ -77,33 +75,5 @@ theorem partitionValueRat_periodicOpen_bounds_of_le_one
         mul_le_mul_of_nonneg_left (pow_le_one_by_induction_rat hq0.le hq1 _)
           (pow_pos_by_induction_rat hq0 _).le
       _ = q ^ openBrokenBondCount L L τ := mul_one _
-
-/-- `claim_periodic_open_boundary_comparison_rational` の `1 ≤ q` の場合:
-`Z^op_{L,L}(q) ≤ Z_L(q) ≤ q^{2L} Z^op_{L,L}(q)`。 -/
-theorem partitionValueRat_periodicOpen_bounds_of_one_le
-    {q : ℚ} (hq : 1 ≤ q) :
-    openPartitionValueRat L L q ≤ Polynomial.aeval q (partitionPolynomial L) ∧
-      Polynomial.aeval q (partitionPolynomial L) ≤
-        q ^ (2 * L) * openPartitionValueRat L L q := by
-  have hq0 : 0 < q := lt_of_lt_of_le zero_lt_one hq
-  constructor
-  · rw [openPartitionValueRat_eq_sum, partitionValueRat_eq_open_double_product L q]
-    refine sum_le_sum fun τ _ => ?_
-    calc
-      q ^ openBrokenBondCount L L τ
-          = q ^ openBrokenBondCount L L τ * 1 := (mul_one _).symm
-      _ ≤ q ^ openBrokenBondCount L L τ * q ^ periodicBoundaryBrokenCount L τ :=
-        mul_le_mul_of_nonneg_left (one_le_pow_by_induction_rat hq _)
-          (pow_pos_by_induction_rat hq0 _).le
-  · rw [openPartitionValueRat_eq_sum, partitionValueRat_eq_open_double_product L q, mul_sum]
-    refine sum_le_sum fun τ _ => ?_
-    calc
-      q ^ openBrokenBondCount L L τ * q ^ periodicBoundaryBrokenCount L τ
-          ≤ q ^ openBrokenBondCount L L τ * q ^ (2 * L) :=
-        mul_le_mul_of_nonneg_left
-          (pow_le_pow_of_one_le_of_exp_le_by_induction_rat hq
-            (periodicBoundaryBrokenCount_le L τ))
-          (pow_pos_by_induction_rat hq0 _).le
-      _ = q ^ (2 * L) * q ^ openBrokenBondCount L L τ := mul_comm _ _
 
 end Ising2DLambda.ThermodynamicLimit

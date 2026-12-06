@@ -21,7 +21,7 @@ theorem qbarOtherRootMultiplicityLeQuotient_from_necSuf (w w' : Qbar) (hne : w �
     have hdvd : (Polynomial.X - qbarConst w) ^ (M' + 1) ∣
         (Polynomial.X - qbarConst w') ^ (0 + 1) * g := by
       rw [pow_one, ← hfg, ← hM']
-      exact (qbarLinearFactorPowDivides_iff_dvd w _ f).mp
+      exact id
         (qbarRootMultiplicity_divides w f hf)
     have hbez : ∃ P Q : QbarPoly,
         P * (Polynomial.X - qbarConst w') ^ (0 + 1)
@@ -33,7 +33,7 @@ theorem qbarOtherRootMultiplicityLeQuotient_from_necSuf (w w' : Qbar) (hne : w �
         ((Polynomial.X - qbarConst w) ^ (M' + 1)) g hbez hdvd
     have hle : M' + 1 ≤ qbarRootMultiplicity w g hg :=
       qbarRootMultiplicity_ge_of_divides w g hg (M' + 1)
-        ((qbarLinearFactorPowDivides_iff_dvd w _ g).mpr hdvdg)
+        (id hdvdg)
     omega
 
 end Ising2DLambda.ThermodynamicLimit

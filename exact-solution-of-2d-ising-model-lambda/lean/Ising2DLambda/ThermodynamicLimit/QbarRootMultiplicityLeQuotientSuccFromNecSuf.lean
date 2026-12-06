@@ -12,8 +12,9 @@ namespace Ising2DLambda.ThermodynamicLimit
 open Ising2DLambda.AlgebraicEigenvalue
 
 theorem qbarRootMultiplicityLeQuotientSucc_from_necSuf (w : Qbar) (f g : QbarPoly) (hf : f ≠ 0)
-    (hg : g ≠ 0) (hfg : f = (Polynomial.X - qbarConst w) * g) :
-    qbarRootMultiplicity w f hf ≤ qbarRootMultiplicity w g hg + 1 := by
+    (hfg : f = (Polynomial.X - qbarConst w) * g) :
+    qbarRootMultiplicity w f hf ≤ qbarRootMultiplicity w g (qbarQuotientNeZero w f g hf hfg) + 1 := by
+  have hg : g ≠ 0 := qbarQuotientNeZero w f g hf hfg
   rcases Nat.eq_zero_or_pos (qbarRootMultiplicity w f hf) with hzero | hpos
   · omega
   · obtain ⟨M', hM'⟩ : ∃ M' : ℕ, qbarRootMultiplicity w f hf = M' + 1 :=
@@ -21,10 +22,10 @@ theorem qbarRootMultiplicityLeQuotientSucc_from_necSuf (w : Qbar) (f g : QbarPol
     have hdvd : (Polynomial.X - qbarConst w) ^ (M' + 1)
         ∣ (Polynomial.X - qbarConst w) * g := by
       rw [← hfg, ← hM']
-      exact (qbarLinearFactorPowDivides_iff_dvd w _ f).mp (qbarRootMultiplicity_divides w f hf)
+      exact id (qbarRootMultiplicity_divides w f hf)
     have hle : M' ≤ qbarRootMultiplicity w g hg :=
       qbarRootMultiplicity_ge_of_divides w g hg M'
-        ((qbarLinearFactorPowDivides_iff_dvd w M' g).mpr
+        (id
           (Ising2DLambda.NecSuf.ThermodynamicLimit.root_multiplicity_le_quotient_succ_necSuf
             w g M' hdvd))
     omega

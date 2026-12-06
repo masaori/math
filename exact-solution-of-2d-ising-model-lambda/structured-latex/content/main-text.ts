@@ -2653,7 +2653,6 @@ N_{\mu}N_{\lambda}
                         verification: ["sagemath/check/rational-log-order-group-order"],
                         lean: [
                           "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE",
-                          "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_iff_canonical",
                         ],
                         statement: [
                           paragraph([
@@ -2704,38 +2703,8 @@ N_{\mu}N_{\lambda}
                             "）。",
                           ]),
                           paragraph([
-                            "とくに、",
-                            ref("claim_rational_log_order_group_order_some_iff_all"),
-                            " を両方の共通分母 ",
-                            math(String.raw`N_{\lambda}N_{\mu}`),
-                            "（",
-                            ref("claim_common_common_denominator_exists"),
-                            "）で読めば、",
-                            math(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\mu`),
-                            " が成り立つかどうかは、",
-                            ref("claim_common_denominator_exists"),
-                            " の ",
-                            math(String.raw`N_{\lambda},N_{\mu}`),
-                            " とその証人 ",
-                            math(String.raw`\lambda_{N_{\lambda}},\mu_{N_{\mu}}`),
-                            " を有限回の整数の演算で求め、",
-                            ref("claim_common_denominator_multiple"),
-                            " により ",
-                            math(String.raw`\lambda_{N_{\lambda}N_{\mu}}=N_{\mu}\lambda_{N_{\lambda}}`),
-                            "、",
-                            math(String.raw`\mu_{N_{\lambda}N_{\mu}}=N_{\lambda}\mu_{N_{\mu}}`),
-                            "（",
-                            ref("def_log_order_group"),
-                            " の整数倍）を作り、",
-                            ref("def_log_order_group_order"),
-                            " の判定（二つの有理数の比較）を一度行えば決まる。すなわち",
-                          ]),
-                          displayMath(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\mu
-\quad\Longleftrightarrow\quad
-N_{\mu}\lambda_{N_{\lambda}}\le_{\Lambda}N_{\lambda}\mu_{N_{\mu}}`),
-                          paragraph([
-                            "であり、この関係は決定可能である。実数体は現れない。",
-                            "この関係が線型順序であることと加法について単調であることは続く主張で示す。",
+                            "実数体は現れない。",
+                            "この関係の推移律と比較可能性、および加法について単調であることは続く主張で示す。",
                           ]),
                         ],
                       },
@@ -2928,23 +2897,16 @@ N&=(N_{\lambda}N_{\mu})N_{\nu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合
                           {
                             id: "thermodynamic_limit_claim_rational_log_order_group_linear_order",
                             kind: "claim",
-                            title: { text: "有理係数の対数順序群の順序は線型順序である" },
+                            title: { text: "有理係数の対数順序群の順序の推移律と比較可能性" },
                             labels: ["claim_rational_log_order_group_linear_order"],
                             habitat: "Lambda",
                             verification: ["sagemath/check/rational-log-order-group-linear-order"],
                             lean: [
-                              "Ising2DLambda.ThermodynamicLimit.eq_of_commonDenominator_witness_eq",
-                              "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_refl",
                               "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_trans",
-                              "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_antisymm",
                               "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_total",
-                              "Ising2DLambda.NecSuf.ThermodynamicLimit.indexedLE_refl_necSuf",
                               "Ising2DLambda.NecSuf.ThermodynamicLimit.indexedLE_trans_necSuf",
-                              "Ising2DLambda.NecSuf.ThermodynamicLimit.indexedLE_antisymm_necSuf",
                               "Ising2DLambda.NecSuf.ThermodynamicLimit.indexedLE_total_necSuf",
-                              "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_refl_from_necSuf",
                               "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_trans_from_necSuf",
-                              "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_antisymm_from_necSuf",
                               "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_total_from_necSuf",
                             ],
                             statement: [
@@ -2952,14 +2914,11 @@ N&=(N_{\lambda}N_{\mu})N_{\nu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合
                                 ref("def_rational_log_order_group_order"),
                                 " の関係 ",
                                 math(String.raw`\le_{\Lambda_{\mathbb{Q}}}`),
-                                " は ",
-                                math(String.raw`\Lambda_{\mathbb{Q}}`),
-                                " 上の線型順序である。すなわち任意の ",
+                                " について、任意の ",
                                 math(String.raw`\lambda,\mu,\nu\in\Lambda_{\mathbb{Q}}`),
-                                " について次の四つが成り立つ。",
+                                " について次の二つが成り立つ。",
                               ]),
                               list([
-                                ["反射律: ", math(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\lambda`), "。"],
                                 [
                                   "推移律: ",
                                   math(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\mu`),
@@ -2967,15 +2926,6 @@ N&=(N_{\lambda}N_{\mu})N_{\nu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合
                                   math(String.raw`\mu\le_{\Lambda_{\mathbb{Q}}}\nu`),
                                   " ならば ",
                                   math(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\nu`),
-                                  "。",
-                                ],
-                                [
-                                  "反対称律: ",
-                                  math(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\mu`),
-                                  " かつ ",
-                                  math(String.raw`\mu\le_{\Lambda_{\mathbb{Q}}}\lambda`),
-                                  " ならば ",
-                                  math(String.raw`\lambda=\mu`),
                                   "。",
                                 ],
                                 [
@@ -3005,7 +2955,7 @@ N&=(N_{\lambda}N_{\mu})N_{\nu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合
                                 " の一意性）。",
                               ]),
                               paragraph([
-                                "四つとも、",
+                                "二つとも、",
                                 ref("claim_rational_log_order_group_order_some_iff_all"),
                                 " の言い換え「両方の共通分母であるすべての ",
                                 math(String.raw`N`),
@@ -3015,28 +2965,7 @@ N&=(N_{\lambda}N_{\mu})N_{\nu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合
                                 math(String.raw`N`),
                                 " における証人の比較へ移し、",
                                 ref("claim_log_order_group_linear_order"),
-                                " の同じ名前の性質へ落とす。反対称律だけは、",
-                                math(String.raw`\Lambda`),
-                                " の元の等号から ",
-                                math(String.raw`\Lambda_{\mathbb{Q}}`),
-                                " の元の等号へ戻す一段を要する。",
-                              ]),
-                              paragraph([
-                                "反射律。",
-                                math(String.raw`\lambda_N\le_{\Lambda}\lambda_N`),
-                                " は ",
-                                ref("claim_log_order_group_linear_order"),
-                                " の反射律であり、",
-                                math(String.raw`N`),
-                                " は ",
-                                math(String.raw`\lambda`),
-                                " と ",
-                                math(String.raw`\lambda`),
-                                " の両方の共通分母であるから、",
-                                ref("def_rational_log_order_group_order"),
-                                " により ",
-                                math(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\lambda`),
-                                " である。",
+                                " の同じ名前の性質へ落とす。",
                               ]),
                               paragraph([
                                 "推移律。仮定を ",
@@ -3064,39 +2993,6 @@ N&=(N_{\lambda}N_{\mu})N_{\nu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合
                                 " である。",
                               ]),
                               paragraph([
-                                "反対称律。仮定を同様に ",
-                                math(String.raw`N`),
-                                " において読むと ",
-                                math(String.raw`\lambda_N\le_{\Lambda}\mu_N`),
-                                " かつ ",
-                                math(String.raw`\mu_N\le_{\Lambda}\lambda_N`),
-                                " であり、",
-                                ref("claim_log_order_group_linear_order"),
-                                " の反対称律から ",
-                                math(String.raw`\lambda_N=\mu_N`),
-                                " である。すると",
-                              ]),
-                              displayMath(String.raw`\begin{aligned}
-\lambda
-&=\bigl(N^{-1}\cdot N\bigr)\cdot\lambda
-&&(\because\ N\ge1\text{ より }N^{-1}\in\mathbb{Q}\text{、}N^{-1}\cdot N=1\text{、}1\cdot\lambda=\lambda)\\
-&=N^{-1}\cdot\bigl(N\cdot\lambda\bigr)
-&&(\because\ \blkref{def_rational_log_order_group}\text{ の有理数倍の結合則})\\
-&=N^{-1}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\lambda_N)
-&&(\because\ N\text{ は }\lambda\text{ の共通分母、証人 }\lambda_N\text{、}\blkref{def_common_denominator})\\
-&=N^{-1}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\mu_N)
-&&(\because\ \lambda_N=\mu_N)\\
-&=N^{-1}\cdot\bigl(N\cdot\mu\bigr)
-&&(\because\ N\text{ は }\mu\text{ の共通分母、証人 }\mu_N\text{、}\blkref{def_common_denominator})\\
-&=\bigl(N^{-1}\cdot N\bigr)\cdot\mu
-&&(\because\ \blkref{def_rational_log_order_group}\text{ の有理数倍の結合則})\\
-&=\mu
-&&(\because\ N^{-1}\cdot N=1\text{、}1\cdot\mu=\mu)
-\end{aligned}`),
-                              paragraph([
-                                "である。",
-                              ]),
-                              paragraph([
                                 "比較可能性。",
                                 ref("claim_log_order_group_linear_order"),
                                 " の比較可能性から ",
@@ -3122,9 +3018,7 @@ N&=(N_{\lambda}N_{\mu})N_{\nu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合
                                 ref("claim_rational_log_order_group_order_some_iff_all"),
                                 "）、",
                                 math(String.raw`\Lambda`),
-                                " の順序の四つの性質、および ",
-                                math(String.raw`\Lambda_{\mathbb{Q}}`),
-                                " の有理数倍の結合則だけであり、実数体は現れない。",
+                                " の順序の推移律と比較可能性だけであり、実数体は現れない。",
                               ]),
                             ],
                           },
@@ -14300,7 +14194,6 @@ f
                               "Ising2DLambda.ThermodynamicLimit.qbarLinearFactorPowDivides",
                               "Ising2DLambda.ThermodynamicLimit.qbarLinearFactorPowDivides_zero",
                               "Ising2DLambda.ThermodynamicLimit.qbarLinearFactorPowDivides_one_of_root",
-                              "Ising2DLambda.ThermodynamicLimit.qbarLinearFactorPowDivides_iff_dvd",
                             ],
                             statement: [
                               paragraph([
@@ -14681,7 +14574,6 @@ k
                           "Ising2DLambda.ThermodynamicLimit.qbarRootMultiplicity_divides",
                           "Ising2DLambda.ThermodynamicLimit.qbarRootMultiplicity_ge_of_divides",
                           "Ising2DLambda.ThermodynamicLimit.qbarRootMultiplicity_le_of_coeff_bound",
-                          "Ising2DLambda.ThermodynamicLimit.qbarRootMultiplicity_eq_rootMultiplicity",
                         ],
                         statement: [
                           paragraph([
@@ -72194,7 +72086,6 @@ const chapter_thermodynamic_limit = defineSection({
                   verification: ["sagemath/check/finite-free-entropy-density"],
                   lean: [
                     "Ising2DLambda.ThermodynamicLimit.scaledFreeEntropy",
-                    "Ising2DLambda.ThermodynamicLimit.scaledFreeEntropy_apply",
                   ],
                   statement: [
                     paragraph([
@@ -72238,29 +72129,8 @@ const chapter_thermodynamic_limit = defineSection({
                       math(String.raw`\Lambda_{\mathbb{Q}}`),
                       " へ移して有理数 ",
                       math(String.raw`\frac{1}{L^2}`),
-                      " 倍したものである。各素数 ",
-                      math(String.raw`p\in\mathcal{P}`),
-                      " での値は",
-                    ]),
-                    displayMath(String.raw`\begin{aligned}
-\bigl(\Psi_L(q)\bigr)(p)
-&=\frac{1}{L^2}\,\bigl(\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\Phi_L(q))\bigr)(p)
-&&(\because\ \blkref{def_rational_log_order_group}\text{ の有理数倍の定義})\\
-&=\frac{1}{L^2}\,\bigl(\Phi_L(q)(p)/1\bigr)
-&&(\because\ \blkref{def_rational_log_order_group}\text{ の }\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}\text{ の定義})\\
-&=\frac{\Phi_L(q)(p)}{L^2}\ \in\ \mathbb{Q}
-&&(\because\ \mathbb{Q}\text{ の積})
-\end{aligned}`),
-                    paragraph([
-                      "である（",
-                      math(String.raw`\Phi_L(q)(p)\in\mathbb{Z}`),
-                      " は ",
-                      ref("def_log_order_group"),
-                      " の元 ",
-                      math(String.raw`\Phi_L(q)`),
-                      " の素数 ",
-                      math(String.raw`p`),
-                      " での値）。すべて有理数の四則と有限台写像の演算であり、実数体は現れない。",
+                      " 倍したものである。",
+                      "すべて有理数の四則と有限台写像の演算であり、実数体は現れない。",
                     ]),
                     paragraph([
                       math(String.raw`\Psi_L`),
@@ -73434,10 +73304,8 @@ q^{(k-1)(ka)}\!\left(q^{(k-1)a}\bigl(Z^{\mathrm{op}}_{a,a}(q)\bigr)^k\right)^k
                       habitat: "Q",
                       lean: [
                         "Ising2DLambda.ThermodynamicLimit.partitionValueRat_periodicOpen_bounds_of_le_one",
-                        "Ising2DLambda.ThermodynamicLimit.partitionValueRat_periodicOpen_bounds_of_one_le",
                         "Ising2DLambda.NecSuf.ThermodynamicLimit.sum_pow_reindex_bounds_necSuf",
                         "Ising2DLambda.ThermodynamicLimit.partitionValueRat_periodicOpen_bounds_of_le_one_from_necSuf",
-                        "Ising2DLambda.ThermodynamicLimit.partitionValueRat_periodicOpen_bounds_of_one_le_from_necSuf",
                       ],
                       verification: ["sagemath/check/periodic-open-boundary-comparison-rational"],
                       statement: [
@@ -73447,6 +73315,8 @@ q^{(k-1)(ka)}\!\left(q^{(k-1)a}\bigl(Z^{\mathrm{op}}_{a,a}(q)\bigr)^k\right)^k
                           math(String.raw`L\ge1`),
                           " と、正の有理数 ",
                           math(String.raw`q\in\mathbb{Q}_{>0}`),
+                          "、",
+                          math(String.raw`0<q\le1`),
                           " を任意に取る（以下の ",
                           math(String.raw`\le`),
                           " と ",
@@ -73471,16 +73341,9 @@ q^{(k-1)(ka)}\!\left(q^{(k-1)a}\bigl(Z^{\mathrm{op}}_{a,a}(q)\bigr)^k\right)^k
                           ref("def_open_rectangle_partition_value_at_positive_rational"),
                           "）の間に、",
                         ]),
-                        displayMath(String.raw`\begin{array}{ll}
-0<q\le1:&
-q^{2L}Z^{\mathrm{op}}_{L,L}(q)
+                        displayMath(String.raw`q^{2L}Z^{\mathrm{op}}_{L,L}(q)
 \le Z_L(q)
-\le Z^{\mathrm{op}}_{L,L}(q),\\[2mm]
-1\le q:&
-Z^{\mathrm{op}}_{L,L}(q)
-\le Z_L(q)
-\le q^{2L}Z^{\mathrm{op}}_{L,L}(q)
-\end{array}`),
+\le Z^{\mathrm{op}}_{L,L}(q)`),
                         paragraph(["が成り立つ。ここで丸括弧は有理数 ", math(String.raw`q`), " での評価を表す。"]),
                       ],
                       proof: [
@@ -73605,7 +73468,7 @@ q^{\,b^{\mathrm{op}}_{L,L}(\tau)}q^{\,s^{\mathrm{bd}}_L(\tau)}
 \end{aligned}`),
                         paragraph([
                           math(String.raw`0<q\le1`),
-                          " の場合、自然数冪の順序と ",
+                          " なので、自然数冪の順序と ",
                           math(String.raw`0\le s^{\mathrm{bd}}_L(\tau)\le2L`),
                           " から、",
                         ]),
@@ -73629,20 +73492,13 @@ q^{2L}\sum_{\tau\in\Sigma^{\mathrm{op}}_{L,L}}q^{\,b^{\mathrm{op}}_{L,L}(\tau)}
                           ref("def_open_rectangle_partition_value_at_positive_rational"),
                           " により ",
                           math(String.raw`Z^{\mathrm{op}}_{L,L}(q)`),
-                          " なので、第一の場合の二つの不等式が従う。",
-                          math(String.raw`1\le q`),
-                          " の場合は自然数冪の順序が",
-                        ]),
-                        displayMath(String.raw`1\le q^{\,s^{\mathrm{bd}}_L(\tau)}\le q^{2L}`),
-                        paragraph([
-                          "となる。同じ項ごとの乗法と有限和を順に適用し、",
-                          ref("def_open_rectangle_partition_value_at_positive_rational"),
-                          " で和を書き戻すと、第二の場合の二つの不等式を得る。",
+                          " なので、主張の二つの不等式が従う。",
                         ]),
                         paragraph([
                           "以上で使ったのは、有限集合の間の全単射、破れボンド数の分解（",
                           math(String.raw`\mathbb{N}`),
-                                ]),
+                          " の計算）、正の有理数の自然数冪の順序、有限和と有限和の分配則だけであり、実数体は現れない。",
+                        ]),
                       ],
                     },
                 },
@@ -110491,7 +110347,6 @@ const chapter_fisher_zero_density = defineSection({
                   lean: [
                     "Ising2DLambda.ThermodynamicLimit.distanceSquaredToRationalPoint",
                     "Ising2DLambda.ThermodynamicLimit.rationalDisc",
-                    "Ising2DLambda.ThermodynamicLimit.distanceSquaredToRationalPoint_real_axis",
                   ],
                   statement: [
                     paragraph([
@@ -110536,15 +110391,7 @@ const chapter_fisher_zero_density = defineSection({
                       ref("def_real_algebraic_strict_order"),
                       "。",
                       math(String.raw`r\cdot r\in R`),
-                      " は上と同じ理由）。実軸上の有理点との距離の二乗（",
-                      ref("def_distance_squared_to_rational"),
-                      "）はこの特別な場合であり、",
-                    ]),
-                    displayMath(String.raw`\mathrm{dsq}_{2}(\xi,(q,0))=\mathrm{dsq}(\xi,q)\qquad(q\in\mathbb{Q})`),
-                    paragraph([
-                      "が両辺の定義式の一致（",
-                      math(String.raw`b-0=b`),
-                      "）から成り立つ。",
+                      " は上と同じ理由）。",
                       "所属 ",
                       math(String.raw`\xi\in D(c,r)`),
                       " は ",
