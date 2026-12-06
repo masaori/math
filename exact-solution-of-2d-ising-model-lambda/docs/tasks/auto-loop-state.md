@@ -16,7 +16,7 @@
 
 | 章 | セクション | 状態 | 備考 |
 |---|---|---|---|
-| 固有値の代数性（Lean の検査） | 【繋がり】代数的固有値の章: `Determinant` 1・`EmptyPfaffianDeterminant` 1・`FirstRootOfUnitySet` 1・`OrbitBijectionIdOrShift` 1・`OrbitFamilySum` 1・`OrbitPermutationSignValues` 1・`OrbitRestriction` 1・`OrbitSumDividesPowL` 2・`OrbitTransposition` 1・`PerfectMatching` 1・`PerfectMatchingSign` 1 | 未着手 | 台帳の 12 行。直し方は runbook「Lean の点検で見つかった直し」の「繋がり」（具体版・同名の `*FromNecSuf.lean`・`NecSuf/` の必要十分版を合わせて扱う）。一回にこの行のモジュールを全て直してから検証を一度だけ回し、終えたら push する。 |
+| 固有値の代数性（Lean の検査） | 【繋がり】代数的固有値の章: `Determinant` 1・`EmptyPfaffianDeterminant` 1・`FirstRootOfUnitySet` 1・`OrbitFamilySum` 1・`OrbitPermutationSignValues` 1・`OrbitRestriction` 1・`OrbitSumDividesPowL` 2・`PerfectMatching` 1・`PerfectMatchingSign` 1・`ShiftCharTerm` 1 | 未着手 | 台帳の 11 行。具体版・導出・必要十分版の対応を保ち、本文の証明が引く主張だけに依存させる。 |
 | 自由エントロピー・固有値の代数性（Lean の検査） | 【一般論】自由エントロピーと代数的固有値の章: `ValuePositive` 2・`Basic` 1・`AtOne` 2・`AlgebraicNumbersEnumeration` 2 | 未着手 | 台帳 `lean/concrete-general-theory-ledger.txt` の 7 行（2026-12-06 の数え）。直し方は runbook「Lean の点検で見つかった直し」の「一般論」。多くは多項式の評価 `Polynomial.aeval`・`MvPolynomial.aeval`（型が代数の準同型）を使うことによる。同じ章の【繋がり】の行が済んでから進める（runbook「一週間で終える段取り」の「依存」）。受け持ちの外のファイルを直さないと進まないなら、回の記録に書いて次の行へ進む。 |
 | 臨界指数を零点列で書く | 先頭距離の列の可算な命題 | 保留 | $L=2,\dots,8$ の七点では定義多項式の次数も実対数へ脱出した読みも一般則・収束先を一意に定めない。命題候補が立つまで本文へ項目を追加しない。 |
 

@@ -70,7 +70,11 @@ theorem orbitTranspositionComposite_apply_rowShiftIterate {O : Finset (RowConfig
           ⟨rowShiftIterate L r τ₀, rowShiftIterate_mem_of_mem_orbitSet hO hτ₀ r⟩).1
           = orbitTransposition L τ₀ (rowShiftIterate L (k + 1) τ₀)
               ((orbitTranspositionComposite hO hτ₀ k
-                ⟨rowShiftIterate L r τ₀, rowShiftIterate_mem_of_mem_orbitSet hO hτ₀ r⟩).1) := rfl
+                ⟨rowShiftIterate L r τ₀, rowShiftIterate_mem_of_mem_orbitSet hO hτ₀ r⟩).1) :=
+        orbitTranspositionRestriction_val O hτ₀
+          (rowShiftIterate_mem_of_mem_orbitSet hO hτ₀ (k + 1))
+          (orbitTranspositionComposite hO hτ₀ k
+            ⟨rowShiftIterate L r τ₀, rowShiftIterate_mem_of_mem_orbitSet hO hτ₀ r⟩)
       rw [hstep, ih hk hr]
       rcases Nat.lt_trichotomy r k with hlt | heq | hgt
       · -- r < k の場合。Ψ_k の値は S^[r+1](τ₀) で、互換の第 3 の場合に入る。

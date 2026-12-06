@@ -60250,47 +60250,49 @@ S(\tau')
                           " 第 1 の場合）。ここでさらに ",
                           math(String.raw`\tau_b=\tau_a`),
                           " か否かで分ける。",
-                          math(String.raw`\tau_b=\tau_a`),
-                          " ならば ",
-                          math(String.raw`t_{\tau_a,\tau_b}(\tau_b)=t_{\tau_a,\tau_b}(\tau_a)=\tau_b=\tau_a=\tau`),
-                          " である（",
-                          math(String.raw`\because`),
-                          " 第 1 の場合と ",
-                          math(String.raw`\tau_b=\tau_a`),
-                          "）。",
-                          math(String.raw`\tau_b\neq\tau_a`),
-                          " ならば ",
-                          math(String.raw`t_{\tau_a,\tau_b}(\tau_b)=\tau_a=\tau`),
-                          " である（",
-                          math(String.raw`\because`),
-                          " 第 2 の場合）。",
                         ]),
+                        paragraph([math(String.raw`\tau_b=\tau_a`), " ならば、"]),
+                        displayMath(String.raw`\begin{aligned}
+t_{\tau_a,\tau_b}\bigl(t_{\tau_a,\tau_b}(\tau)\bigr)
+&=t_{\tau_a,\tau_b}\bigl(t_{\tau_a,\tau_b}(\tau_a)\bigr)&&\bigl(\because\ \tau=\tau_a\bigr)\\
+&=t_{\tau_a,\tau_b}(\tau_b)&&\bigl(\because\ \blkref{def_orbit_transposition}\text{ の第 1 の場合}\bigr)\\
+&=t_{\tau_a,\tau_b}(\tau_a)&&\bigl(\because\ \tau_b=\tau_a\bigr)\\
+&=\tau_b&&\bigl(\because\ \blkref{def_orbit_transposition}\text{ の第 1 の場合}\bigr)\\
+&=\tau_a&&\bigl(\because\ \tau_b=\tau_a\bigr)\\
+&=\tau&&\bigl(\because\ \tau=\tau_a\bigr)
+\end{aligned}`),
+                        paragraph([math(String.raw`\tau_b\neq\tau_a`), " ならば、"]),
+                        displayMath(String.raw`\begin{aligned}
+t_{\tau_a,\tau_b}\bigl(t_{\tau_a,\tau_b}(\tau)\bigr)
+&=t_{\tau_a,\tau_b}\bigl(t_{\tau_a,\tau_b}(\tau_a)\bigr)&&\bigl(\because\ \tau=\tau_a\bigr)\\
+&=t_{\tau_a,\tau_b}(\tau_b)&&\bigl(\because\ \blkref{def_orbit_transposition}\text{ の第 1 の場合}\bigr)\\
+&=\tau_a&&\bigl(\because\ \tau_b\neq\tau_a,\ \blkref{def_orbit_transposition}\text{ の第 2 の場合}\bigr)\\
+&=\tau&&\bigl(\because\ \tau=\tau_a\bigr)
+\end{aligned}`),
                         paragraph([
                           math(String.raw`\tau\neq\tau_a`),
                           " かつ ",
                           math(String.raw`\tau=\tau_b`),
-                          " の場合。",
-                          math(String.raw`t_{\tau_a,\tau_b}(\tau)=\tau_a`),
-                          " であり（",
-                          math(String.raw`\because`),
-                          " 第 2 の場合）、",
-                          math(String.raw`t_{\tau_a,\tau_b}(\tau_a)=\tau_b=\tau`),
-                          " である（",
-                          math(String.raw`\because`),
-                          " 第 1 の場合）。",
+                          " の場合、",
                         ]),
+                        displayMath(String.raw`\begin{aligned}
+t_{\tau_a,\tau_b}\bigl(t_{\tau_a,\tau_b}(\tau)\bigr)
+&=t_{\tau_a,\tau_b}\bigl(t_{\tau_a,\tau_b}(\tau_b)\bigr)&&\bigl(\because\ \tau=\tau_b\bigr)\\
+&=t_{\tau_a,\tau_b}(\tau_a)&&\bigl(\because\ \tau\neq\tau_a,\ \blkref{def_orbit_transposition}\text{ の第 2 の場合}\bigr)\\
+&=\tau_b&&\bigl(\because\ \blkref{def_orbit_transposition}\text{ の第 1 の場合}\bigr)\\
+&=\tau&&\bigl(\because\ \tau=\tau_b\bigr)
+\end{aligned}`),
                         paragraph([
                           math(String.raw`\tau\neq\tau_a`),
                           " かつ ",
                           math(String.raw`\tau\neq\tau_b`),
-                          " の場合。",
-                          math(String.raw`t_{\tau_a,\tau_b}(\tau)=\tau`),
-                          " であり（",
-                          math(String.raw`\because`),
-                          " 第 3 の場合）、もう一度当てても同じ場合に入るので ",
-                          math(String.raw`t_{\tau_a,\tau_b}(\tau)=\tau`),
-                          " である。",
+                          " の場合、",
                         ]),
+                        displayMath(String.raw`\begin{aligned}
+t_{\tau_a,\tau_b}\bigl(t_{\tau_a,\tau_b}(\tau)\bigr)
+&=t_{\tau_a,\tau_b}(\tau)&&\bigl(\because\ \tau\neq\tau_a,\ \tau\neq\tau_b,\ \blkref{def_orbit_transposition}\text{ の第 3 の場合}\bigr)\\
+&=\tau&&\bigl(\because\ \blkref{def_orbit_transposition}\text{ の第 3 の場合}\bigr)
+\end{aligned}`),
                         paragraph([
                           "第二の主張。同じ 3 つの場合に分ける。第 1 の場合の値は ",
                           math(String.raw`\tau_b`),
@@ -61622,7 +61624,11 @@ S^{[r]}(\tau_0)   & (r>k\ \text{のとき})
                           ref("def_orbit_transposition_composite"),
                           " でこれが ",
                           math(String.raw`\mathfrak{B}_{O}`),
-                          " の元であることを見た）。",
+                          " の元であることを見た）。この制限が ",
+                          math(String.raw`O`),
+                          " 上の全単射であることは ",
+                          ref("claim_orbit_transposition_bijective"),
+                          " による。",
                           math(String.raw`t`),
                           " の定義における第 1 の点は ",
                           math(String.raw`\tau_0`),
