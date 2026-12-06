@@ -1,3 +1,4 @@
+import Ising2DLambda.Tools.FiniteSimpleGraph
 import Ising2DLambda.NecSuf.Tools.RootedLeafEdge
 import Mathlib.Combinatorics.SimpleGraph.Finite
 
@@ -9,7 +10,7 @@ theorem rootedLeafEdge_unselected_from_necSuf (n : ℕ) (G T : SimpleGraph (Fin 
     (U : Finset (Fin n)) (A : Finset (Sym2 (Fin n)))
     (hinside : ∀ f ∈ A, f ∈ T.edgeFinset → ∃ w ∈ f, w ∉ U)
     (leaf parent : {w : Fin n // w ∈ U})
-    (hadj : (T.induce (U : Set (Fin n))).Adj leaf parent) :
+    (hadj : (FiniteInducedSubgraph T (U : Set (Fin n))).Adj leaf parent) :
     s(leaf.1, parent.1) ∉ A := by
   classical
   have hT : T.Adj leaf.1 parent.1 := hadj

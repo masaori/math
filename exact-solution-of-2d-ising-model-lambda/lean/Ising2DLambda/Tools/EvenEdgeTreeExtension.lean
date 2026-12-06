@@ -14,14 +14,15 @@ theorem evenEdge_treeExtension (n : ℕ) (G T : SimpleGraph (Fin n))
       IsEvenEdgeSubsetOf n G A ∧
         A ∩ (G.edgeFinset \ T.edgeFinset) = C := by
   classical
-  have hInduced :
-      (T.induce ((Finset.univ : Finset (Fin n)) : Set (Fin n))).IsTree :=
-    by
-      have hset : ((Finset.univ : Finset (Fin n)) : Set (Fin n)) = Set.univ := by
-        ext v
-        simp
-      rw [hset]
-      exact (SimpleGraph.induceUnivIso T).isTree_iff.mpr hTree
+  have hInduced : FiniteTreeEdgeData
+      (FiniteInducedSubgraphEdgeData (FiniteSimpleGraphEdgeData.ofSimpleGraph T) Finset.univ) := by
+    refine (finiteTreeEdgeData_inducedSubgraph_iff_isTree T Finset.univ).mpr ?_
+    show (T.induce ((Finset.univ : Finset (Fin n)) : Set (Fin n))).IsTree
+    have hset : ((Finset.univ : Finset (Fin n)) : Set (Fin n)) = Set.univ := by
+      ext v
+      simp
+    rw [hset]
+    exact (SimpleGraph.induceUnivIso T).isTree_iff.mpr hTree
   -- The leaf induction constructs the prescribed edge set away from the root.
   obtain ⟨A, hAE, houtside, hother⟩ :=
     evenEdge_treeLeafInduction n G T hTG hInduced root C hC

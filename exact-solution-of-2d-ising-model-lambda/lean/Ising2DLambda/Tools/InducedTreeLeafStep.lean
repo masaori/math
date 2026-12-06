@@ -1,3 +1,4 @@
+import Ising2DLambda.Tools.FiniteSimpleGraph
 import Ising2DLambda.Tools.InducedTreeNonrootLeaf
 import Ising2DLambda.Tools.RootedLeafEdge
 import Ising2DLambda.Tools.EvenEdgeLeafStep
@@ -8,16 +9,17 @@ namespace Ising2DLambda.Tools
 theorem inducedTree_leafStep (n : ℕ) (G T : SimpleGraph (Fin n))
     [DecidableRel G.Adj] [DecidableRel T.Adj] (hTG : T ≤ G)
     (U : Finset (Fin n)) (hU : 2 ≤ U.card)
-    (hTree : (T.induce (U : Set (Fin n))).IsTree)
+    (hTree : FiniteTreeEdgeData
+      (FiniteInducedSubgraphEdgeData (FiniteSimpleGraphEdgeData.ofSimpleGraph T) U))
     (root : {w : Fin n // w ∈ U}) (A : Finset (Sym2 (Fin n)))
     (hAE : A ⊆ G.edgeFinset)
     (hinside : ∀ f ∈ A, f ∈ T.edgeFinset → ∃ w ∈ f, w ∉ U)
     (hprocessed : ∀ w : Fin n, w ∉ U → edgeParity n A w = 0) :
     ∃ (leaf parent : {w : Fin n // w ∈ U}) (A' : Finset (Sym2 (Fin n))),
       leaf ≠ root ∧
-      (T.induce (U : Set (Fin n))).Adj leaf parent ∧
+      (FiniteInducedSubgraph T (U : Set (Fin n))).Adj leaf parent ∧
       (∀ w : {w : Fin n // w ∈ U},
-        (T.induce (U : Set (Fin n))).Adj leaf w → w = parent) ∧
+        (FiniteInducedSubgraph T (U : Set (Fin n))).Adj leaf w → w = parent) ∧
       s(leaf.1, parent.1) ∉ A ∧
       A' ⊆ G.edgeFinset ∧
       (∀ w : Fin n, w ∉ U.erase leaf.1 → edgeParity n A' w = 0) ∧

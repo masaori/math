@@ -1,3 +1,4 @@
+import Ising2DLambda.Tools.FiniteSimpleGraph
 import Ising2DLambda.Tools.FiniteRootedDescent
 import Ising2DLambda.Tools.InducedTreeLeafStep
 import Ising2DLambda.Tools.InducedTreeRemoveLeaf
@@ -9,7 +10,8 @@ namespace Ising2DLambda.Tools
 theorem evenEdge_treeLeafInduction (n : ℕ) (G T : SimpleGraph (Fin n))
     [DecidableRel G.Adj] [DecidableRel T.Adj]
     (hTG : T ≤ G)
-    (hTree : (T.induce ((Finset.univ : Finset (Fin n)) : Set (Fin n))).IsTree)
+    (hTree : FiniteTreeEdgeData
+      (FiniteInducedSubgraphEdgeData (FiniteSimpleGraphEdgeData.ofSimpleGraph T) Finset.univ))
     (root : Fin n)
     (C : Finset (Sym2 (Fin n)))
     (hC : C ⊆ G.edgeFinset \ T.edgeFinset) :
@@ -19,7 +21,8 @@ theorem evenEdge_treeLeafInduction (n : ℕ) (G T : SimpleGraph (Fin n))
   classical
   let P : Finset (Fin n) → Finset (Sym2 (Fin n)) → Prop :=
     fun U A => root ∈ U ∧
-      (T.induce (U : Set (Fin n))).IsTree ∧
+      FiniteTreeEdgeData
+        (FiniteInducedSubgraphEdgeData (FiniteSimpleGraphEdgeData.ofSimpleGraph T) U) ∧
       A ⊆ G.edgeFinset ∧
       (∀ f ∈ A, f ∈ T.edgeFinset → ∃ w ∈ f, w ∉ U) ∧
       (∀ w : Fin n, w ∉ U → edgeParity n A w = 0) ∧
