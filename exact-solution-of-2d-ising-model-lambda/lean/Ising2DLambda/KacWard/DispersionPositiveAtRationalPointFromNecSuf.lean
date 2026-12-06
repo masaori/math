@@ -41,8 +41,8 @@ theorem dispersion_positive_at_rationalPoint_from_necSuf (data : RealClosedSubfi
     twistedModes_subset_doubleRoots L spin (Or.inr hvarsigma)
   obtain ⟨⟨a, b⟩, hab, _⟩ := data.unique_decomposition varpi
   obtain ⟨⟨c, d⟩, hcd, _⟩ := data.unique_decomposition varsigma
-  obtain ⟨hNab, hinvab, hconjab⟩ := rootOfUnity_inverse_realClosedConj data _ hn varpi hvarpiRoot a b hab
-  obtain ⟨hNcd, hinvcd, hconjcd⟩ :=
+  obtain ⟨hNab, hinvab, hconjab, _⟩ := rootOfUnity_inverse_realClosedConj data _ hn varpi hvarpiRoot a b hab
+  obtain ⟨hNcd, hinvcd, hconjcd, _⟩ :=
     rootOfUnity_inverse_realClosedConj data _ hn varsigma hvarsigmaRoot c d hcd
   obtain ⟨D, hD, hlt, hle⟩ :=
     Ising2DLambda.NecSuf.KacWard.dispersion_positive_at_rationalPoint_necSuf

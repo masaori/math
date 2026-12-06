@@ -37,7 +37,7 @@ theorem two_sub_rootOfUnity_sub_inv_eq_square (data : RealClosedSubfieldData) (n
     (hn : 0 < n) (z : Qbar) (hz : z ∈ RootOfUnity n) :
     ∃ c : data.carrier, 2 - z - z⁻¹ = ((c * c : data.carrier) : Qbar) := by
   obtain ⟨⟨a, b⟩, h, _⟩ := data.unique_decomposition z
-  obtain ⟨hN, hinv, hconj⟩ := rootOfUnity_inverse_realClosedConj data n hn z hz a b h
+  obtain ⟨hN, hinv, hconj, _⟩ := rootOfUnity_inverse_realClosedConj data n hn z hz a b h
   obtain ⟨c, hc⟩ := realClosed_sum_of_two_squares_is_square data (1 - a) b
   have hNq : (a : Qbar) * (a : Qbar) + (b : Qbar) * (b : Qbar) = 1 := by
     have hcast := congrArg (fun t : data.carrier => (t : Qbar)) hN

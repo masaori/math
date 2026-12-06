@@ -223,7 +223,22 @@ theorem rootOfUnity_inverse_realClosedConj (data : RealClosedSubfieldData) (n : 
     (z : Qbar) (hz : z ∈ RootOfUnity n) (a b : data.carrier)
     (h : z = (a : Qbar) + (b : Qbar) * data.omega) :
     a * a + b * b = 1 ∧ z⁻¹ = realClosedConj data z ∧
-      realClosedConj data z = (a : Qbar) - (b : Qbar) * data.omega := by
+      realClosedConj data z = (a : Qbar) - (b : Qbar) * data.omega ∧
+      ((∀ w₁ w₂ : Qbar, realClosedConj data (w₁ + w₂) =
+          realClosedConj data w₁ + realClosedConj data w₂) ∧
+        (∀ w₁ w₂ : Qbar, realClosedConj data (w₁ * w₂) =
+          realClosedConj data w₁ * realClosedConj data w₂) ∧
+        (∀ r : data.carrier, realClosedConj data (r : Qbar) = r) ∧
+        Function.Bijective (realClosedConj data)) := by
+  -- 本文の第一段: `conj_R` は `R` を点ごとに固定する体の自己同型である。
+  have hauto : (∀ w₁ w₂ : Qbar, realClosedConj data (w₁ + w₂) =
+          realClosedConj data w₁ + realClosedConj data w₂) ∧
+        (∀ w₁ w₂ : Qbar, realClosedConj data (w₁ * w₂) =
+          realClosedConj data w₁ * realClosedConj data w₂) ∧
+        (∀ r : data.carrier, realClosedConj data (r : Qbar) = r) ∧
+        Function.Bijective (realClosedConj data) :=
+    ⟨realClosedConj_add data, realClosedConj_mul data,
+      realClosedConj_of_mem data, realClosedConj_bijective data⟩
   have hpow := realClosedNorm_pow_eq_one data n z hz a b h
   obtain ⟨c, hc0, hc⟩ := rootOfUnity_realClosedNorm_pos data n hn a b hpow
   have hN1 : a * a + b * b = 1 :=
@@ -234,7 +249,7 @@ theorem rootOfUnity_inverse_realClosedConj (data : RealClosedSubfieldData) (n : 
     rw [hz0, zero_pow hn.ne'] at hzn
     exact zero_ne_one hzn
   have hNq : ((a * a + b * b : data.carrier) : Qbar) = 1 := by rw [hN1]; rfl
-  refine ⟨hN1, ?_, realClosedConj_eq data z a b h⟩
+  refine ⟨hN1, ?_, realClosedConj_eq data z a b h, hauto⟩
   calc z⁻¹ = z⁻¹ * 1 := (mul_one _).symm
     _ = z⁻¹ * ((a * a + b * b : data.carrier) : Qbar) := by rw [hNq]
     _ = z⁻¹ * (z * realClosedConj data z) := by rw [realClosedConj_norm data z a b h]

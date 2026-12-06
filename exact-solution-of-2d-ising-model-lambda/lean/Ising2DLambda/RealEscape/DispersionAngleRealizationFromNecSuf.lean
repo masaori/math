@@ -29,8 +29,8 @@ theorem dispersion_angle_realization_from_necSuf (data : RealClosedSubfieldData)
     twistedModes_subset_doubleRoots L s (Or.inr hvarsigma)
   obtain ⟨⟨α, β⟩, hαβ, _⟩ := data.unique_decomposition varpi
   obtain ⟨⟨γ, δ⟩, hγδ, _⟩ := data.unique_decomposition varsigma
-  obtain ⟨_, hinv₁, hconj₁⟩ := rootOfUnity_inverse_realClosedConj data (2 * L) hn varpi hvarpiRoot α β hαβ
-  obtain ⟨_, hinv₂, hconj₂⟩ :=
+  obtain ⟨_, hinv₁, hconj₁, _⟩ := rootOfUnity_inverse_realClosedConj data (2 * L) hn varpi hvarpiRoot α β hαβ
+  obtain ⟨_, hinv₂, hconj₂, _⟩ :=
     rootOfUnity_inverse_realClosedConj data (2 * L) hn varsigma hvarsigmaRoot γ δ hγδ
   have hexp₁ : complexAlgebraicRealization data varpi =
       Complex.exp ((modeAngle L s.1 k : ℂ) * Complex.I) := by

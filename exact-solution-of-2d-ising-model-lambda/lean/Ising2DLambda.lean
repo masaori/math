@@ -1182,12 +1182,6 @@ import Ising2DLambda.KacWard.TorusQuadraticSign
 import Ising2DLambda.KacWard.TorusQuadraticSignFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.TransitionEntries
 import Ising2DLambda.KacWard.DeterminantConstantTerm
-import Ising2DLambda.NecSuf.KacWard.FormalSquareRootUniqueness
-import Ising2DLambda.KacWard.FormalSquareRootUniqueness
-import Ising2DLambda.KacWard.FormalSquareRootUniquenessFromNecSuf
-import Ising2DLambda.NecSuf.KacWard.FormalSquareRootExistence
-import Ising2DLambda.KacWard.FormalSquareRootExistence
-import Ising2DLambda.KacWard.FormalSquareRootExistenceFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.WalkTwistSign
 import Ising2DLambda.KacWard.WalkTwistSign
 import Ising2DLambda.KacWard.WalkTwistSignFromNecSuf

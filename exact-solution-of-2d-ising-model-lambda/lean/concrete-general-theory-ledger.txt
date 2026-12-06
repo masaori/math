@@ -73,7 +73,6 @@ GT	Ising2DLambda.FreeEntropy.freeEntropy	AlgHom
 GT	Ising2DLambda.FreeEntropy.freeEntropy_at_one	AlgHom
 GT	Ising2DLambda.FreeEntropy.partitionPolynomial_eval_one	AlgHom
 GT	Ising2DLambda.FreeEntropy.partitionPolynomial_eval_pos	AlgHom
-GT	Ising2DLambda.KacWard.formalSquareRoot_exists	LinearMap
 GT	Ising2DLambda.KacWard.freeEntropy_eq_logRat_partitionValue	AlgHom
 GT	Ising2DLambda.KacWard.highTemperatureDualBounds	AlgHom
 GT	Ising2DLambda.KacWard.partitionValue_eq_aeval	AlgHom

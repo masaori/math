@@ -22,7 +22,13 @@ theorem rootOfUnity_inverse_realClosedConj_from_necSuf (data : RealClosedSubfiel
     (n : ℕ) (hn : 0 < n) (z : Qbar) (hz : z ∈ RootOfUnity n) (a b : data.carrier)
     (h : z = (a : Qbar) + (b : Qbar) * data.omega) :
     a * a + b * b = 1 ∧ z⁻¹ = realClosedConj data z ∧
-      realClosedConj data z = (a : Qbar) - (b : Qbar) * data.omega := by
+      realClosedConj data z = (a : Qbar) - (b : Qbar) * data.omega ∧
+      ((∀ w₁ w₂ : Qbar, realClosedConj data (w₁ + w₂) =
+          realClosedConj data w₁ + realClosedConj data w₂) ∧
+        (∀ w₁ w₂ : Qbar, realClosedConj data (w₁ * w₂) =
+          realClosedConj data w₁ * realClosedConj data w₂) ∧
+        (∀ r : data.carrier, realClosedConj data (r : Qbar) = r) ∧
+        Function.Bijective (realClosedConj data)) := by
   obtain ⟨hN, hinv, hconj⟩ :=
     Ising2DLambda.NecSuf.KacWard.rootOfUnity_inverse_conj_necSuf data.carrier.subtype data.omega
       data.omega_sq data.unique_decomposition
@@ -31,6 +37,7 @@ theorem rootOfUnity_inverse_realClosedConj_from_necSuf (data : RealClosedSubfiel
       (fun a b => (realAlgebraicLt_trichotomy data a b).1)
       n hn z hz a b h
   rw [← realClosedConj_eq_conjOf] at hinv hconj
-  exact ⟨hN, (inv_eq_of_mul_eq_one_right hinv), hconj⟩
+  exact ⟨hN, (inv_eq_of_mul_eq_one_right hinv), hconj,
+    (rootOfUnity_inverse_realClosedConj data n hn z hz a b h).2.2.2⟩
 
 end Ising2DLambda.KacWard

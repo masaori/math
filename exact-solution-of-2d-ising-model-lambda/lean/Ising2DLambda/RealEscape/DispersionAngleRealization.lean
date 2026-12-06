@@ -65,7 +65,7 @@ theorem twistedMode_add_inv_decomposition (data : RealClosedSubfieldData) (n : �
     (h : z = (a : Qbar) + (b : Qbar) * data.omega) :
     z ≠ 0 ∧ z + z⁻¹ = ((2 * a : data.carrier) : Qbar) + ((0 : data.carrier) : Qbar) * data.omega := by
   -- `claim_root_of_unity_inverse_is_real_closed_conjugate`: ϖ⁻¹ = α − βω
-  obtain ⟨_, hinv, hconj⟩ := rootOfUnity_inverse_realClosedConj data n hn z hz a b h
+  obtain ⟨_, hinv, hconj, _⟩ := rootOfUnity_inverse_realClosedConj data n hn z hz a b h
   have hz0 : z ≠ 0 := by
     intro h0
     have hzn : z ^ n = 1 := hz
