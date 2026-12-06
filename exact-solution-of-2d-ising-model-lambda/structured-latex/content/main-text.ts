@@ -21182,8 +21182,12 @@ W_{\upsilon}(w)&:=[\tau(c_1),\upsilon(\tau(c_1)),\ldots,\tau(c_m),\upsilon(\tau(
                     ],
                     proof: [
                       paragraph([ref("claim_matching_pair_permutation"), " により、", ref("def_matching_pair_successor"), " の写像 ", math(String.raw`\sigma=\sigma_{\tau,\upsilon}`), " は ", math(String.raw`\operatorname{Perm}(\mathcal J)`), " の元である。各 ", math(String.raw`c_r\in C`), " について、", ref("claim_matching_pair_coloring_alternates"), " より ", math(String.raw`\tau(c_r)\notin C`), " である。", ref("def_matching_pair_successor"), " の二場合から"]),
-                      displayMath(String.raw`\sigma(c_r)=\tau(c_r)\quad\bigl(\because\ \blkref{def_matching_pair_successor}\text{ の第一色の場合}\bigr)`),
-                      displayMath(String.raw`\sigma(\tau(c_r))=\upsilon(\tau(c_r))\quad\bigl(\because\ \blkref{def_matching_pair_successor}\text{ の第二色の場合}\bigr)`),
+                      displayMath(String.raw`\begin{aligned}
+\sigma(c_r)&=\tau(c_r)
+&&\bigl(\because\ c_r\in C,\ \blkref{def_matching_pair_successor}\text{ の第一色の場合}\bigr)\\
+\sigma(\tau(c_r))&=\upsilon(\tau(c_r))
+&&\bigl(\because\ \tau(c_r)\notin C,\ \blkref{def_matching_pair_successor}\text{ の第二色の場合}\bigr)
+\end{aligned}`),
                       displayMath(String.raw`\begin{aligned}
 \sigma(W_{\tau}(w))
 &=[\sigma(c_1),\sigma(\tau(c_1)),\ldots,\sigma(c_m),\sigma(\tau(c_m))]
