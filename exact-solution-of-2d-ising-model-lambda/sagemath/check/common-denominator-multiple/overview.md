@@ -5,7 +5,7 @@
 **対象ラベル**: `claim_common_denominator_multiple`（あわせて `claim_common_common_denominator_exists`
 ——$N_\lambda N_\mu$ が $\lambda$ と $\mu$ の両方の共通分母であること——も確かめる）
 
-- 実行日: 2026-08-16
+- 実行日: 2026-12-06
 - 状態: PASS（512 ベクトル、$(N,k)$ の組 8836 件、二元の組 262144 件）
 - 帰属: `ZZ`/`QQ` と素因数分解による厳密計算。浮動小数点は使わない。
 

@@ -11,9 +11,7 @@
     ≤ q^{b^op(τ_+)} + Σ_{σ≠τ_+} q^{b^op(σ)}           （加えた和は 0 以上）
     = Σ_σ q^{b^op(σ)}                                （分離した 1 項を有限和へ戻す）
     = Z^op_{a,b}(q)                                 （代入は環準同型。`openPartitionValueRat_eq_sum`）
-住処は ℕ・ℚ のみで、ℝ / ℂ は現れない。周期境界の `one_le_partitionPolynomial_eval_rat`
-（`PartitionValueGeOneRational.lean`）と同じ形。実数側の `one_le_openPartitionValue`
-（`OpenRectangleValueAtLeastOne.lean`）はこの実数側の像であり、旧経路の撤去まで併存させる。
+住処は ℕ・ℚ のみで、ℝ / ℂ は現れない。
 -/
 import Ising2DLambda.ThermodynamicLimit.OpenRectanglePartitionValueRational
 import Ising2DLambda.ThermodynamicLimit.OpenRectangleConstantPlusConfiguration

@@ -1,9 +1,8 @@
-/- 必要十分版（`upperBound_transport_through_two_monotone_maps_necSuf`。周期境界と共有。二つの順序を保つ写像を
+/- 必要十分版（`upperBound_transport_through_two_monotone_maps_necSuf`。二つの順序を保つ写像を
 通した上界の移送であり、格子の境界条件にも値の具体形にも依らない）を、`ell := log`（`ℚ_{>0} → Λ`）、
 `emb := λ ↦ (1/L²)·ι(λ)`（`Λ → Λ_ℚ`）、上界 `Z^op_{L,L}(q) ≤ 2^{L²}(1+q)^{2L²}`、
 二つの等式 `logRat_upperBound_eq`・`scaled_toRational_upperBound_eq` へ特殊化する。 -/
 import Ising2DLambda.ThermodynamicLimit.OpenSquareFreeEntropyDensityUpperBound
-import Ising2DLambda.ThermodynamicLimit.FiniteFreeEntropyDensityUpperBound
 import Ising2DLambda.NecSuf.ThermodynamicLimit.FiniteFreeEntropyDensityUpperBound
 
 namespace Ising2DLambda.ThermodynamicLimit

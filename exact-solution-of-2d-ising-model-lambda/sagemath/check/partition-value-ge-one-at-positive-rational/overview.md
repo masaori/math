@@ -2,14 +2,13 @@
 
 ## 対象
 
-**対象ラベル**: `claim_partition_value_ge_one_at_positive_rational`
+**対象ラベル**: `claim_constant_plus_breaks_no_bond`（あわせて `def_constant_plus_configuration` の
+$\sigma_+$ が配位の全列挙に含まれることを検査する）
 
-準備として次も検査する（$\sigma_+$ が配位の全列挙に含まれること、$b(\sigma_+)=0$）。
+正の有理点での分配多項式の値が 1 以上であること（旧ラベル `claim_partition_value_ge_one_at_positive_rational`）の
+検算は、本文から参照用ノート「周期境界の有限系の自由エントロピー密度の非負性と上界」へ移した内容を見るものとして残している。
 
-- `def_constant_plus_configuration`
-- `claim_constant_plus_breaks_no_bond`
-
-- 実行日: 2026-08-16
+- 実行日: 2026-12-06
 - 状態: PASS（$L\in\{1,2,3,4\}$、正の有理点 9 点。準備の各項の正値性 594594 件、式変形の各行と $1\le Z_L(q)$ 252 件、合計 594846 件）
 - 帰属: `ZZ`/`QQ` の厳密計算。浮動小数点・ball 算術は使わない（主張は $\mathbb Q$ で閉じている）。
 

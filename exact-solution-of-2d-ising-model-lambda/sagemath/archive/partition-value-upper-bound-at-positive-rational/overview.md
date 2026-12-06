@@ -2,7 +2,7 @@
 
 ## 対象
 
-**対象ラベル**: `claim_partition_value_upper_bound_at_positive_rational`
+**退避した対象ラベル**: `claim_partition_value_upper_bound_at_positive_rational`
 
 - 実行日: 2026-08-16
 - 状態: PASS（$L\in\{1,2,3,4\}$、正の有理点 9 点。準備 1251 件（冪の正値性 162・底の単調性 486・指数の単調性 567・定数の有限和 36）、式変形の各行と主張 332 件、合計 1583 件）
@@ -26,5 +26,5 @@ $L\in\{1,2,3,4\}$ と正の有理数 $q\in\{1/10,1/3,1/2,2/3,1,3/2,22/7,5,11\}$ 
 
 ```sh
 cd exact-solution-of-2d-ising-model-lambda
-sage sagemath/check/partition-value-upper-bound-at-positive-rational/check.sage
+sage sagemath/archive/partition-value-upper-bound-at-positive-rational/check.sage
 ```

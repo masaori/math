@@ -2425,7 +2425,7 @@ N\lambda\le_{\Lambda}N\mu
                                 " がその証人である。",
                               ]),
                               displayMath(String.raw`\lambda_{kN}=k\lambda_N
-\qquad\bigl(\because\ \blkref{def_common_denominator}\text{ の証人の一意性}\bigr)`),
+\qquad\bigl(\because\ \blkref{def_common_denominator}\text{ の証人の一意性、すなわち }\blkref{claim_rational_log_order_group_embedding}\text{ の単射性}\bigr)`),
                               paragraph([
                                 "使ったのは有理数倍の結合則と、整数倍と ",
                                 math(String.raw`\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`),
@@ -72488,7 +72488,7 @@ L^2\cdot\left(\frac{1}{L^2}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\lambda)\
                       "）。",
                     ]),
                     paragraph([
-                      "直後の正の有理点での値の下界の証明がこの配位の項を分離するので、参照できるようここで定義として独立させる。",
+                      "直後の主張と、Fisher 零点と双対性の章の臨界点での値の正錐への所属の証明がこの配位を引くので、参照できるようここで定義として独立させる。",
                       "この定義は有限集合の上の写像だけで書けており、実数体を使っていない。",
                     ]),
                   ],
@@ -72499,40 +72499,37 @@ L^2\cdot\left(\frac{1}{L^2}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\lambda)\
             role: "supporting",
             element: {
               kind: "elementGroup",
-              id: "group_of_thermodynamic_limit_claim_finite_free_entropy_density_upper_bound",
-              beforeFocus: [
+              id: "group_of_thermodynamic_limit_claim_constant_plus_breaks_no_bond",
+              focus:
                 {
-                  role: "supportingClaim",
-                  element:
-                    {
-                      id: "thermodynamic_limit_claim_constant_plus_breaks_no_bond",
-                      kind: "claim",
-                      title: { text: "全て正の定数配位の破れボンド数は零である" },
-                      labels: ["claim_constant_plus_breaks_no_bond"],
-                      habitat: "N",
-                      lean: ["Ising2DLambda.ThermodynamicLimit.allPlusConfig_brokenBondCount_eq_zero"],
-                      verification: ["sagemath/check/partition-value-ge-one-at-positive-rational"],
-                      statement: [
-                        paragraph([
-                          "各 ",
-                          math(String.raw`L\in\mathbb{N}`),
-                          "、",
-                          math(String.raw`L\ge1`),
-                          " に対し、",
-                          math(String.raw`b(\sigma_{+})=0`),
-                          " である（",
-                          math(String.raw`\sigma_{+}`),
-                          " は ",
-                          ref("def_constant_plus_configuration"),
-                          "、",
-                          math(String.raw`b`),
-                          " は ",
-                          ref("def_broken_bond_count"),
-                          "）。",
-                        ]),
-                      ],
-                      proof: [
-                        displayMath(String.raw`\begin{aligned}
+                  id: "thermodynamic_limit_claim_constant_plus_breaks_no_bond",
+                  kind: "claim",
+                  title: { text: "全て正の定数配位の破れボンド数は零である" },
+                  labels: ["claim_constant_plus_breaks_no_bond"],
+                  habitat: "N",
+                  lean: ["Ising2DLambda.ThermodynamicLimit.allPlusConfig_brokenBondCount_eq_zero"],
+                  verification: ["sagemath/check/partition-value-ge-one-at-positive-rational"],
+                  statement: [
+                    paragraph([
+                      "各 ",
+                      math(String.raw`L\in\mathbb{N}`),
+                      "、",
+                      math(String.raw`L\ge1`),
+                      " に対し、",
+                      math(String.raw`b(\sigma_{+})=0`),
+                      " である（",
+                      math(String.raw`\sigma_{+}`),
+                      " は ",
+                      ref("def_constant_plus_configuration"),
+                      "、",
+                      math(String.raw`b`),
+                      " は ",
+                      ref("def_broken_bond_count"),
+                      "）。",
+                    ]),
+                  ],
+                  proof: [
+                    displayMath(String.raw`\begin{aligned}
 b(\sigma_{+})
 &=\bigl|\bigl\{\,e\in E_L \;\bigm|\; \sigma_{+}(\partial_0(e))\ne\sigma_{+}(\partial_1(e))\,\bigr\}\bigr|
 &&(\because\ \text{破れボンド数の定義 }\blkref{def_broken_bond_count})\\
@@ -72543,654 +72540,8 @@ b(\sigma_{+})
 &=0
 &&(\because\ \text{空集合の元の個数})
 \end{aligned}`),
-                        paragraph([
-                          "この証明は有限集合の数え上げだけで書けており、実数体を使っていない。",
-                        ]),
-                      ],
-                    },
-                },
-                {
-                  role: "supportingClaim",
-                  element:
-                    {
-                      id: "thermodynamic_limit_claim_partition_value_ge_one_at_positive_rational",
-                      kind: "claim",
-                      title: { text: "正の有理点での分配多項式の値は 1 以上である" },
-                      labels: ["claim_partition_value_ge_one_at_positive_rational"],
-                      habitat: "Q",
-                      verification: ["sagemath/check/partition-value-ge-one-at-positive-rational"],
-                      lean: [
-                        "Ising2DLambda.ThermodynamicLimit.one_le_partitionPolynomial_eval_rat",
-                        "Ising2DLambda.NecSuf.ThermodynamicLimit.one_le_sum_pow_of_exponent_zero_necSuf",
-                        "Ising2DLambda.ThermodynamicLimit.one_le_partitionPolynomial_eval_rat_from_necSuf",
-                      ],
-                      statement: [
-                        paragraph([
-                          "各 ",
-                          math(String.raw`L\in\mathbb{N}`),
-                          "、",
-                          math(String.raw`L\ge1`),
-                          " と、各 ",
-                          math(String.raw`q\in\mathbb{Q}_{>0}`),
-                          " に対し、",
-                          ref("def_partition_polynomial"),
-                          " の分配多項式へ ",
-                          math(String.raw`q`),
-                          " を代入した値は",
-                        ]),
-                        displayMath(String.raw`1\le Z_L(q)`),
-                        paragraph([
-                          "を満たす。ここで ",
-                          math(String.raw`\le`),
-                          " は有理数体 ",
-                          math(String.raw`\mathbb{Q}`),
-                          " の順序であり、代入は ",
-                          ref("def_partition_polynomial"),
-                          " の約束どおり可換環 ",
-                          math(String.raw`\mathbb{Q}`),
-                          " とその元 ",
-                          math(String.raw`q`),
-                          " についての評価である（",
-                          math(String.raw`Z_L(q)\in\mathbb{Q}_{>0}`),
-                          " であることは ",
-                          ref("claim_value_at_rational_is_positive"),
-                          "）。実数体は現れない。",
-                        ]),
-                      ],
-                      proof: [
-                        paragraph([
-                          "準備として、各 ",
-                          math(String.raw`\sigma\in\Sigma_L`),
-                          " について ",
-                          math(String.raw`0<q^{\,b(\sigma)}`),
-                          " である（",
-                          math(String.raw`b(\sigma)\in\mathbb{N}`),
-                          " は ",
-                          ref("def_broken_bond_count"),
-                          "。正の有理数を ",
-                          math(String.raw`b(\sigma)`),
-                          " 個掛けたものは正であり、",
-                          math(String.raw`b(\sigma)=0`),
-                          " のときは空積で ",
-                          math(String.raw`q^{0}=1>0`),
-                          "）。また ",
-                          math(String.raw`\sigma_{+}\in\Sigma_L`),
-                          "（",
-                          ref("def_constant_plus_configuration"),
-                          "）なので、有限和 ",
-                          math(String.raw`\sum_{\sigma\in\Sigma_L}q^{\,b(\sigma)}`),
-                          " から ",
-                          math(String.raw`\sigma_{+}`),
-                          " の項 1 個を分離できる。主張の左辺 ",
-                          math(String.raw`1`),
-                          " から始める次の一続きで示す。",
-                        ]),
-                        displayMath(String.raw`\begin{aligned}
-1
-&=q^{0}
-&&(\because\ \text{冪の指数 }0\text{ の約束 }q^{0}=1)\\
-&=q^{\,b(\sigma_{+})}
-&&(\because\ b(\sigma_{+})=0\text{、}\blkref{claim_constant_plus_breaks_no_bond})\\
-&\le q^{\,b(\sigma_{+})}+\sum_{\sigma\in\Sigma_L\setminus\{\sigma_{+}\}}q^{\,b(\sigma)}
-&&(\because\ \text{加えた和は正の有理数の有限和なので }0\le\text{（準備、}\mathbb{Q}\text{ の順序は加法と両立する）})\\
-&=\sum_{\sigma\in\Sigma_L}q^{\,b(\sigma)}
-&&(\because\ \sigma_{+}\in\Sigma_L\text{（}\blkref{def_constant_plus_configuration}\text{）なので分離した 1 項を有限和へ戻せる})\\
-&=Z_L(q)
-&&(\because\ \text{代入は環準同型であり、和を値の和へ、単項式を冪へ移す、}\blkref{def_partition_polynomial})
-\end{aligned}`),
-                        paragraph([
-                          "以上は有理数の四則と順序、および有限和だけからなり、実数体も実対数も現れない。",
-                        ]),
-                      ],
-                    },
-                },
-                {
-                  role: "supportingClaim",
-                  element:
-                    {
-                      id: "thermodynamic_limit_claim_finite_free_entropy_density_nonnegative",
-                      kind: "claim",
-                      title: { text: "有限系の自由エントロピー密度は非負である" },
-                      labels: ["claim_finite_free_entropy_density_nonnegative"],
-                      habitat: "Lambda",
-                      verification: ["sagemath/check/finite-free-entropy-density-nonnegative"],
-                      lean: [
-                        "Ising2DLambda.ThermodynamicLimit.scaled_toRational_zero",
-                        "Ising2DLambda.ThermodynamicLimit.logOrderLE_zero_freeEntropy",
-                        "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_zero_scaledFreeEntropy",
-                        "Ising2DLambda.NecSuf.ThermodynamicLimit.le_base_transport_of_monotone_necSuf",
-                        "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_zero_scaledFreeEntropy_from_necSuf",
-                      ],
-                      statement: [
-                        paragraph([
-                          "各 ",
-                          math(String.raw`L\in\mathbb{N}`),
-                          "、",
-                          math(String.raw`L\ge1`),
-                          " と、各 ",
-                          math(String.raw`q\in\mathbb{Q}_{>0}`),
-                          " に対し、",
-                          ref("def_finite_free_entropy_density"),
-                          " の有限系の自由エントロピー密度は",
-                        ]),
-                        displayMath(String.raw`0\ \le_{\Lambda_{\mathbb{Q}}}\ \Psi_L(q)`),
-                        paragraph([
-                          "を満たす。ここで左辺の ",
-                          math(String.raw`0`),
-                          " は ",
-                          math(String.raw`\Lambda_{\mathbb{Q}}`),
-                          " の単位元（零写像。",
-                          ref("def_rational_log_order_group"),
-                          "）、",
-                          math(String.raw`\le_{\Lambda_{\mathbb{Q}}}`),
-                          " は ",
-                          ref("def_rational_log_order_group_order"),
-                          " の順序である。実数体も実対数も現れない。",
-                        ]),
-                      ],
-                      proof: [
-                        paragraph([
-                          "準備として 3 つ置く。第一に、",
-                          ref("claim_value_at_rational_is_positive"),
-                          " により ",
-                          math(String.raw`Z_L(q)\in\mathbb{Q}_{>0}`),
-                          " であり、",
-                          ref("claim_partition_value_ge_one_at_positive_rational"),
-                          " により ",
-                          math(String.raw`1\le Z_L(q)`),
-                          " である（",
-                          math(String.raw`\le`),
-                          " は ",
-                          math(String.raw`\mathbb{Q}`),
-                          " の順序。",
-                          math(String.raw`1\in\mathbb{Q}_{>0}`),
-                          "）。第二に、",
-                          ref("claim_log_power"),
-                          " の ",
-                          math(String.raw`k=0`),
-                          " の場合により ",
-                          math(String.raw`\log 1=0`),
-                          " である（右辺の ",
-                          math(String.raw`0`),
-                          " は ",
-                          math(String.raw`\Lambda`),
-                          " の単位元）。第三に、",
-                          math(String.raw`\frac{1}{L^2}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(0)=0`),
-                          "（右辺は ",
-                          math(String.raw`\Lambda_{\mathbb{Q}}`),
-                          " の単位元）である。写像の等号は各素数 ",
-                          math(String.raw`p\in\mathcal{P}`),
-                          " での値の等号なので、",
-                        ]),
-                        displayMath(String.raw`\begin{aligned}
-\Bigl(\frac{1}{L^2}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(0)\Bigr)(p)
-&=\frac{1}{L^2}\,\bigl(\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(0)\bigr)(p)
-&&(\because\ \blkref{def_rational_log_order_group}\text{ の有理数倍の定義})\\
-&=\frac{1}{L^2}\,\bigl(0(p)/1\bigr)
-&&(\because\ \blkref{def_rational_log_order_group}\text{ の }\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}\text{ の定義})\\
-&=\frac{1}{L^2}\,\bigl(0/1\bigr)
-&&(\because\ \Lambda\text{ の単位元は零写像なので }0(p)=0\text{、}\blkref{def_log_order_group})\\
-&=0
-&&(\because\ \mathbb{Q}\text{ の積で }0\text{ 倍は }0)\\
-&=0(p)
-&&(\because\ \Lambda_{\mathbb{Q}}\text{ の単位元は零写像、}\blkref{def_rational_log_order_group})
-\end{aligned}`),
-                        paragraph([
-                          "であり、両辺は ",
-                          math(String.raw`\Lambda_{\mathbb{Q}}`),
-                          " の元として等しい。",
-                        ]),
-                        paragraph([
-                          "まず ",
-                          math(String.raw`\Lambda`),
-                          " の中で ",
-                          math(String.raw`0\le_{\Lambda}\Phi_L(q)`),
-                          " を、左辺の ",
-                          math(String.raw`0`),
-                          " から始める次の一続きで示す。",
-                        ]),
-                        displayMath(String.raw`\begin{aligned}
-0
-&=\log 1
-&&(\because\ \text{準備の第二})\\
-&\le_{\Lambda}\log Z_L(q)
-&&(\because\ \blkref{claim_rational_log_order_iff}\text{ を }q:=1\text{、}q':=Z_L(q)\text{ で読み、準備の第一 }1\le Z_L(q)\text{ を移す})\\
-&=\Phi_L(q)
-&&(\because\ \blkref{def_finite_free_entropy})
-\end{aligned}`),
-                        paragraph([
-                          "次に ",
-                          math(String.raw`\Lambda_{\mathbb{Q}}`),
-                          " の中で、主張の左辺 ",
-                          math(String.raw`0`),
-                          " から始める次の一続きで示す。",
-                        ]),
-                        displayMath(String.raw`\begin{aligned}
-0
-&=\frac{1}{L^2}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(0)
-&&(\because\ \text{準備の第三})\\
-&\le_{\Lambda_{\mathbb{Q}}}\frac{1}{L^2}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}\bigl(\Phi_L(q)\bigr)
-&&(\because\ \blkref{claim_scaled_embedding_order_transfer}\text{ の右辺から左辺の向きを }\lambda:=0\text{、}\mu:=\Phi_L(q)\text{ で読み、上の }0\le_{\Lambda}\Phi_L(q)\text{ を移す})\\
-&=\Psi_L(q)
-&&(\because\ \blkref{def_finite_free_entropy_density})
-\end{aligned}`),
-                        paragraph([
-                          "使ったのは、正の有理点での分配多項式の値の下界、",
-                          math(String.raw`\log 1=0`),
-                          "、対数が順序を保つこと、有理数倍と ",
-                          math(String.raw`\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`),
-                          " が単位元を単位元へ移すこと、および有理数倍と埋め込みを通した順序の移送だけであり、",
-                          "比較はすべて有理数の比較である。実数体も実対数も現れない。",
-                        ]),
-                      ],
-                    },
-                },
-                {
-                  role: "supportingClaim",
-                  element:
-                    {
-                      id: "thermodynamic_limit_claim_partition_value_upper_bound_at_positive_rational",
-                      kind: "claim",
-                      title: { text: "正の有理点での分配多項式の値の上からの評価" },
-                      labels: ["claim_partition_value_upper_bound_at_positive_rational"],
-                      habitat: "Q",
-                      verification: ["sagemath/check/partition-value-upper-bound-at-positive-rational"],
-                      lean: [
-                        "Ising2DLambda.ThermodynamicLimit.partitionPolynomial_eval_rat_le_upperBound",
-                        "Ising2DLambda.NecSuf.ThermodynamicLimit.sum_pow_le_uniform_bound_necSuf",
-                        "Ising2DLambda.ThermodynamicLimit.partitionPolynomial_eval_rat_le_upperBound_from_necSuf",
-                      ],
-                      statement: [
-                        paragraph([
-                          "各 ",
-                          math(String.raw`L\in\mathbb{N}`),
-                          "、",
-                          math(String.raw`L\ge1`),
-                          " と、各 ",
-                          math(String.raw`q\in\mathbb{Q}_{>0}`),
-                          " に対し、",
-                          ref("def_partition_polynomial"),
-                          " の分配多項式へ ",
-                          math(String.raw`q`),
-                          " を代入した値は",
-                        ]),
-                        displayMath(String.raw`Z_L(q)\le 2^{L^2}\cdot(1+q)^{2L^2}`),
-                        paragraph([
-                          "を満たす。ここで ",
-                          math(String.raw`\le`),
-                          " は有理数体 ",
-                          math(String.raw`\mathbb{Q}`),
-                          " の順序、",
-                          math(String.raw`2^{L^2}\in\mathbb{N}\subset\mathbb{Q}`),
-                          " と ",
-                          math(String.raw`(1+q)^{2L^2}\in\mathbb{Q}_{>0}`),
-                          " は ",
-                          math(String.raw`\mathbb{Q}`),
-                          " の中の冪、代入は ",
-                          ref("def_partition_polynomial"),
-                          " の約束どおり可換環 ",
-                          math(String.raw`\mathbb{Q}`),
-                          " とその元 ",
-                          math(String.raw`q`),
-                          " についての評価である（",
-                          math(String.raw`Z_L(q)\in\mathbb{Q}_{>0}`),
-                          " であることは ",
-                          ref("claim_value_at_rational_is_positive"),
-                          "）。実数体は現れない。",
-                        ]),
-                      ],
-                      proof: [
-                        paragraph([
-                          "準備として 4 つ置く。いずれも有理数体 ",
-                          math(String.raw`\mathbb{Q}`),
-                          " の四則と順序（正の元どうしの和と積は正、正の元を掛けることは順序と両立する、",
-                          math(String.raw`0<1`),
-                          "）だけを使う。第一に、任意の ",
-                          math(String.raw`w\in\mathbb{Q}`),
-                          "、",
-                          math(String.raw`0<w`),
-                          " と任意の ",
-                          math(String.raw`k\in\mathbb{N}`),
-                          " について ",
-                          math(String.raw`0<w^{k}`),
-                          " である。これは指数 ",
-                          math(String.raw`k`),
-                          " についての帰納法による: 指数が ",
-                          math(String.raw`0`),
-                          " のとき ",
-                          math(String.raw`w^{0}=1`),
-                          " であり ",
-                          math(String.raw`0<1`),
-                          "。指数が ",
-                          math(String.raw`k`),
-                          " で成り立つとき、",
-                          math(String.raw`w^{k+1}=w^{k}\cdot w`),
-                          " は正の元どうしの積なので正である。",
-                        ]),
-                        paragraph([
-                          "第二に、任意の ",
-                          math(String.raw`u,v\in\mathbb{Q}`),
-                          "、",
-                          math(String.raw`0<u`),
-                          "、",
-                          math(String.raw`u\le v`),
-                          " と任意の ",
-                          math(String.raw`k\in\mathbb{N}`),
-                          " について ",
-                          math(String.raw`u^{k}\le v^{k}`),
-                          " である（底の単調性）。これも指数 ",
-                          math(String.raw`k`),
-                          " についての帰納法による: 指数が ",
-                          math(String.raw`0`),
-                          " のとき両辺とも ",
-                          math(String.raw`1`),
-                          " で等しい。指数が ",
-                          math(String.raw`k`),
-                          " で成り立つとき、",
-                          math(String.raw`u^{k+1}=u^{k}\cdot u\le v^{k}\cdot u`),
-                          "（帰納法の仮定と ",
-                          math(String.raw`0<u`),
-                          "。正の元を掛けることは順序と両立する）、さらに ",
-                          math(String.raw`v^{k}\cdot u\le v^{k}\cdot v=v^{k+1}`),
-                          "（",
-                          math(String.raw`u\le v`),
-                          " と、",
-                          math(String.raw`0<u\le v`),
-                          " から ",
-                          math(String.raw`0<v`),
-                          " なので準備の第一より ",
-                          math(String.raw`0<v^{k}`),
-                          "）。",
-                        ]),
-                        paragraph([
-                          "第三に、任意の ",
-                          math(String.raw`w\in\mathbb{Q}`),
-                          "、",
-                          math(String.raw`1\le w`),
-                          " と任意の ",
-                          math(String.raw`m,n\in\mathbb{N}`),
-                          "、",
-                          math(String.raw`m\le n`),
-                          " について ",
-                          math(String.raw`w^{m}\le w^{n}`),
-                          " である（指数の単調性）。まず任意の ",
-                          math(String.raw`k\in\mathbb{N}`),
-                          " で ",
-                          math(String.raw`1\le w^{k}`),
-                          " を指数についての帰納法で示す: 指数が ",
-                          math(String.raw`0`),
-                          " のとき ",
-                          math(String.raw`w^{0}=1`),
-                          "。指数が ",
-                          math(String.raw`k`),
-                          " で成り立つとき ",
-                          math(String.raw`1=1\cdot1\le w^{k}\cdot1\le w^{k}\cdot w=w^{k+1}`),
-                          "（",
-                          math(String.raw`0<1`),
-                          " と ",
-                          math(String.raw`0<w^{k}`),
-                          "（",
-                          math(String.raw`0<1\le w`),
-                          " と準備の第一）。正の元を掛けることは順序と両立する）。次に ",
-                          math(String.raw`m\le n`),
-                          " なので ",
-                          math(String.raw`n=m+d`),
-                          " を満たす ",
-                          math(String.raw`d\in\mathbb{N}`),
-                          " が取れる（",
-                          math(String.raw`\mathbb{N}`),
-                          " の計算）。よって ",
-                          math(String.raw`w^{m}=w^{m}\cdot1\le w^{m}\cdot w^{d}=w^{m+d}=w^{n}`),
-                          "（",
-                          math(String.raw`1\le w^{d}`),
-                          " と ",
-                          math(String.raw`0<w^{m}`),
-                          "、冪の指数法則 ",
-                          math(String.raw`w^{m}\cdot w^{d}=w^{m+d}`),
-                          " は乗法の結合則から ",
-                          math(String.raw`d`),
-                          " についての帰納法で従う）。",
-                        ]),
-                        paragraph([
-                          "第四に、有限集合 ",
-                          math(String.raw`S`),
-                          " と元 ",
-                          math(String.raw`c\in\mathbb{Q}`),
-                          " について ",
-                          math(String.raw`\sum_{s\in S}c=|S|\cdot c`),
-                          " である（",
-                          math(String.raw`|S|\in\mathbb{N}\subset\mathbb{Q}`),
-                          " は元の個数）。これは ",
-                          math(String.raw`|S|`),
-                          " についての帰納法による: ",
-                          math(String.raw`S=\varnothing`),
-                          " のとき両辺とも ",
-                          math(String.raw`0`),
-                          "（空和の約束と ",
-                          math(String.raw`0\cdot c=0`),
-                          "）。元を 1 つ加えると左辺は ",
-                          math(String.raw`c`),
-                          " だけ増え、右辺は ",
-                          math(String.raw`(|S|+1)\cdot c=|S|\cdot c+1\cdot c`),
-                          " と分配則で開けて同じく ",
-                          math(String.raw`c`),
-                          " だけ増える。",
-                        ]),
-                        paragraph([
-                          "本体の式変形は、主張の左辺 ",
-                          math(String.raw`Z_L(q)`),
-                          " から始める次の一続きである。",
-                        ]),
-                        displayMath(String.raw`\begin{aligned}
-Z_L(q)
-&=\sum_{\sigma\in\Sigma_L}q^{\,b(\sigma)}
-&&(\because\ \text{代入は環準同型であり、和を値の和へ、単項式を冪へ移す、}\blkref{def_partition_polynomial})\\
-&\le\sum_{\sigma\in\Sigma_L}(1+q)^{\,b(\sigma)}
-&&(\because\ 0<q\text{ と }q\le1+q\text{（}0<1\text{ を }q\text{ へ足す）と準備の第二を各項へ同時適用、有限和は各項の比較と両立する})\\
-&\le\sum_{\sigma\in\Sigma_L}(1+q)^{2L^2}
-&&(\because\ \text{各 }\sigma\text{ で }b(\sigma)\le2L^2\text{（}\blkref{def_broken_bond_count}\text{）と }1\le1+q\text{（}0<q\text{ を }1\text{ へ足す）と準備の第三を各項へ同時適用、同上})\\
-&=|\Sigma_L|\cdot(1+q)^{2L^2}
-&&(\because\ \sigma\text{ に依らない同じ元の有限和、準備の第四})\\
-&=2^{L^2}\cdot(1+q)^{2L^2}
-&&(\because\ |\Sigma_L|=2^{L^2}\text{、}\blkref{def_configuration})
-\end{aligned}`),
-                        paragraph([
-                          "以上は有理数の四則と順序、有限和、および ",
-                          math(String.raw`\mathbb{N}`),
-                          " の計算だけからなり、実数体も実対数も現れない。上界の底を ",
-                          math(String.raw`\max`),
-                          " ではなく ",
-                          math(String.raw`1+q`),
-                          " に取ったのは、",
-                          math(String.raw`q\le1`),
-                          " と ",
-                          math(String.raw`1\le q`),
-                          " の場合分けを避けるためである（どちらの場合も ",
-                          math(String.raw`q\le1+q`),
-                          " と ",
-                          math(String.raw`1\le1+q`),
-                          " が同時に成り立つ）。",
-                        ]),
-                      ],
-                    },
-                },
-              ],
-              focus:
-                {
-                  id: "thermodynamic_limit_claim_finite_free_entropy_density_upper_bound",
-                  kind: "claim",
-                  title: { text: "有限系の自由エントロピー密度の上からの評価" },
-                  labels: ["claim_finite_free_entropy_density_upper_bound"],
-                  habitat: "Lambda",
-                  verification: ["sagemath/check/finite-free-entropy-density-upper-bound"],
-                  lean: [
-                    "Ising2DLambda.ThermodynamicLimit.logRat_upperBound_eq",
-                    "Ising2DLambda.ThermodynamicLimit.logOrderLE_freeEntropy_upperBound",
-                    "Ising2DLambda.ThermodynamicLimit.scaled_toRational_upperBound_eq",
-                    "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_scaledFreeEntropy_upperBound",
-                    "Ising2DLambda.NecSuf.ThermodynamicLimit.upperBound_transport_through_two_monotone_maps_necSuf",
-                    "Ising2DLambda.ThermodynamicLimit.rationalLogOrderLE_scaledFreeEntropy_upperBound_from_necSuf",
-                  ],
-                  statement: [
                     paragraph([
-                      "各 ",
-                      math(String.raw`L\in\mathbb{N}`),
-                      "、",
-                      math(String.raw`L\ge1`),
-                      " と、各 ",
-                      math(String.raw`q\in\mathbb{Q}_{>0}`),
-                      " に対し、",
-                      ref("def_finite_free_entropy_density"),
-                      " の有限系の自由エントロピー密度は",
-                    ]),
-                    displayMath(
-                      String.raw`\Psi_L(q)\ \le_{\Lambda_{\mathbb{Q}}}\ \iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\ell_2)+2\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}\bigl(\log(1+q)\bigr)`,
-                    ),
-                    paragraph([
-                      "を満たす。ここで ",
-                      math(String.raw`\ell_2\in\Lambda`),
-                      " は素数 ",
-                      math(String.raw`2`),
-                      " に対応する生成元（",
-                      ref("def_log_order_group"),
-                      "）、",
-                      math(String.raw`\log(1+q)\in\Lambda`),
-                      " は ",
-                      ref("def_rational_log"),
-                      " の対数（",
-                      math(String.raw`0<q`),
-                      " と ",
-                      math(String.raw`0<1`),
-                      " から ",
-                      math(String.raw`1+q\in\mathbb{Q}_{>0}`),
-                      "）、",
-                      math(String.raw`\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`),
-                      " と右辺の有理数倍 ",
-                      math(String.raw`2\cdot`),
-                      "（",
-                      math(String.raw`2\in\mathbb{Q}`),
-                      "）と加法は ",
-                      ref("def_rational_log_order_group"),
-                      "、",
-                      math(String.raw`\le_{\Lambda_{\mathbb{Q}}}`),
-                      " は ",
-                      ref("def_rational_log_order_group_order"),
-                      " の順序である。右辺は ",
-                      math(String.raw`L`),
-                      " に依らず、",
-                      math(String.raw`q`),
-                      " だけで決まる。実数体も実対数も現れない。",
-                    ]),
-                  ],
-                  proof: [
-                    paragraph([
-                      "準備として 3 つ置く。第一に、",
-                      ref("claim_value_at_rational_is_positive"),
-                      " により ",
-                      math(String.raw`Z_L(q)\in\mathbb{Q}_{>0}`),
-                      " であり、",
-                      ref("claim_partition_value_upper_bound_at_positive_rational"),
-                      " により ",
-                      math(String.raw`Z_L(q)\le2^{L^2}\cdot(1+q)^{2L^2}`),
-                      " である（",
-                      math(String.raw`\le`),
-                      " は ",
-                      math(String.raw`\mathbb{Q}`),
-                      " の順序。右辺は正の有理数どうしの積なので ",
-                      math(String.raw`\mathbb{Q}_{>0}`),
-                      " の元）。第二に、",
-                      math(String.raw`\log2=\ell_2`),
-                      " である。実際、素数 ",
-                      math(String.raw`p\in\mathcal{P}`),
-                      " を任意に取ると",
-                    ]),
-                    displayMath(String.raw`\begin{aligned}
-(\log 2)(p)
-&=w_p(2)
-&&(\because\ \blkref{def_rational_log})\\
-&=v_p(2)-v_p(1)
-&&(\because\ \blkref{def_rational_log}\text{ を表示 }2=2/1\text{ へ適用})\\
-&=v_p(2)
-&&(\because\ v_p(1)=0\text{（}\blkref{def_prime_exponent}\text{）})\\
-&=\ell_2(p)
-&&(\because\ 2\text{ は素数なので }v_2(2)=1\text{、}p\ne2\Rightarrow v_p(2)=0\text{（}\blkref{def_prime_exponent}\text{）、および }\blkref{def_log_order_group}\text{ の生成元の定義})
-\end{aligned}`),
-                    paragraph([
-                      "であり、両辺は ",
-                      math(String.raw`\Lambda`),
-                      " の元として等しい。第三に、任意の ",
-                      math(String.raw`n\in\mathbb{Z}`),
-                      "、",
-                      math(String.raw`\nu\in\Lambda`),
-                      " について ",
-                      math(String.raw`n\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\nu)=\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(n\nu)`),
-                      "（左辺の ",
-                      math(String.raw`n`),
-                      " は分母 ",
-                      math(String.raw`1`),
-                      " の有理数として読む有理数倍、右辺の ",
-                      math(String.raw`n\nu`),
-                      " は ",
-                      ref("def_log_order_group"),
-                      " の整数倍）である。これは ",
-                      ref("claim_rational_embedding_commutes_with_integer_multiple"),
-                      " である。",
-                    ]),
-                    paragraph([
-                      "まず ",
-                      math(String.raw`\Lambda`),
-                      " の中で、",
-                      math(String.raw`\Phi_L(q)`),
-                      " から始める次の一続きで示す。",
-                    ]),
-                    displayMath(String.raw`\begin{aligned}
-\Phi_L(q)
-&=\log Z_L(q)
-&&(\because\ \blkref{def_finite_free_entropy})\\
-&\le_{\Lambda}\log\bigl(2^{L^2}\cdot(1+q)^{2L^2}\bigr)
-&&(\because\ \blkref{claim_rational_log_order_iff}\text{ を }q:=Z_L(q)\text{、}q':=2^{L^2}\cdot(1+q)^{2L^2}\text{ で読み、準備の第一を移す})\\
-&=\log\bigl(2^{L^2}\bigr)+\log\bigl((1+q)^{2L^2}\bigr)
-&&(\because\ \blkref{claim_log_additive}\text{ を適用し、}2^{L^2},\ (1+q)^{2L^2}\in\mathbb{Q}_{>0})\\
-&=L^2\,\log2+2L^2\,\log(1+q)
-&&(\because\ \blkref{claim_log_power}\text{ を }k:=L^2\text{ と }k:=2L^2\text{ で二項へ同時適用し、整数倍は }\blkref{def_log_order_group})\\
-&=L^2\,\ell_2+2L^2\,\log(1+q)
-&&(\because\ \text{準備の第二})
-\end{aligned}`),
-                    paragraph([
-                      "次に ",
-                      math(String.raw`\Lambda_{\mathbb{Q}}`),
-                      " の中で、主張の左辺 ",
-                      math(String.raw`\Psi_L(q)`),
-                      " から始める次の一続きで示す。以下 ",
-                      math(String.raw`\iota:=\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`),
-                      " と略記する（この証明の中だけ）。",
-                    ]),
-                    displayMath(String.raw`\begin{aligned}
-\Psi_L(q)
-&=\frac{1}{L^2}\cdot\iota\bigl(\Phi_L(q)\bigr)
-&&(\because\ \blkref{def_finite_free_entropy_density})\\
-&\le_{\Lambda_{\mathbb{Q}}}\frac{1}{L^2}\cdot\iota\bigl(L^2\,\ell_2+2L^2\,\log(1+q)\bigr)
-&&(\because\ \blkref{claim_scaled_embedding_order_transfer}\text{ の右辺から左辺の向きを }\lambda:=\Phi_L(q)\text{、}\mu:=L^2\ell_2+2L^2\log(1+q)\text{ で読み、上の }\Lambda\text{ の比較を移す})\\
-&=\frac{1}{L^2}\cdot\bigl(\iota(L^2\,\ell_2)+\iota(2L^2\,\log(1+q))\bigr)
-&&(\because\ \iota\text{ は加法を保つ（}\blkref{claim_rational_log_order_group_embedding}\text{）})\\
-&=\frac{1}{L^2}\cdot\iota(L^2\,\ell_2)+\frac{1}{L^2}\cdot\iota(2L^2\,\log(1+q))
-&&(\because\ \blkref{def_rational_log_order_group}\text{ の有理数倍の分配則 }r\cdot(\lambda+\mu)=r\cdot\lambda+r\cdot\mu)\\
-&=\frac{1}{L^2}\cdot\bigl(L^2\cdot\iota(\ell_2)\bigr)+\frac{1}{L^2}\cdot\bigl(2L^2\cdot\iota(\log(1+q))\bigr)
-&&(\because\ \text{準備の第三を }n:=L^2,\ \nu:=\ell_2\text{ と }n:=2L^2,\ \nu:=\log(1+q)\text{ で二項へ同時適用})\\
-&=\Bigl(\frac{1}{L^2}\cdot L^2\Bigr)\cdot\iota(\ell_2)+\Bigl(\frac{1}{L^2}\cdot2L^2\Bigr)\cdot\iota(\log(1+q))
-&&(\because\ \blkref{def_rational_log_order_group}\text{ の有理数倍の結合則 }(rs)\cdot\lambda=r\cdot(s\cdot\lambda)\text{ を二項へ同時適用})\\
-&=1\cdot\iota(\ell_2)+2\cdot\iota(\log(1+q))
-&&(\because\ L\ge1\text{ なので }L^2\ne0\text{、}\mathbb{Q}\text{ の約分を二項へ同時適用})\\
-&=\iota(\ell_2)+2\cdot\iota(\log(1+q))
-&&(\because\ \blkref{def_rational_log_order_group}\text{ の }1\cdot\lambda=\lambda)
-\end{aligned}`),
-                    paragraph([
-                      "使ったのは、正の有理点での分配多項式の値の上からの評価、対数が順序を保つこと、対数の加法性と冪、",
-                      math(String.raw`\log2=\ell_2`),
-                      "、有理数倍と埋め込みを通した順序の移送、",
-                      math(String.raw`\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`),
-                      " が加法と整数倍を保つこと、および有理数倍の分配則・結合則だけであり、比較はすべて有理数の比較である。",
-                      "実数体も実対数も現れない。",
+                      "この証明は有限集合の数え上げだけで書けており、実数体を使っていない。",
                     ]),
                   ],
                 },
@@ -75304,21 +74655,27 @@ b^{\mathrm{op}}_{a,b}(\tau_{+})
                           math(String.raw`\frac{1}{L^2}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(0)=0`),
                           "（右辺は ",
                           math(String.raw`\Lambda_{\mathbb{Q}}`),
-                          " の単位元）である。これは ",
-                          ref("claim_finite_free_entropy_density_nonnegative"),
-                          " の証明の準備の第三で示した各素数での値の等号（有理数倍の定義・",
-                          math(String.raw`\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`),
-                          " の定義・",
-                          math(String.raw`\Lambda`),
-                          " の単位元は零写像・",
-                          math(String.raw`\mathbb{Q}`),
-                          " の ",
-                          math(String.raw`0`),
-                          " 倍・",
+                          " の単位元）である。写像の等号は各素数 ",
+                          math(String.raw`p\in\mathcal{P}`),
+                          " での値の等号なので、",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\Bigl(\frac{1}{L^2}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(0)\Bigr)(p)
+&=\frac{1}{L^2}\,\bigl(\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(0)\bigr)(p)
+&&(\because\ \blkref{def_rational_log_order_group}\text{ の有理数倍の定義})\\
+&=\frac{1}{L^2}\,\bigl(0(p)/1\bigr)
+&&(\because\ \blkref{def_rational_log_order_group}\text{ の }\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}\text{ の定義})\\
+&=\frac{1}{L^2}\,\bigl(0/1\bigr)
+&&(\because\ \Lambda\text{ の単位元は零写像なので }0(p)=0\text{、}\blkref{def_log_order_group})\\
+&=0
+&&(\because\ \mathbb{Q}\text{ の積で }0\text{ 倍は }0)\\
+&=0(p)
+&&(\because\ \Lambda_{\mathbb{Q}}\text{ の単位元は零写像、}\blkref{def_rational_log_order_group})
+\end{aligned}`),
+                        paragraph([
+                          "であり、両辺は ",
                           math(String.raw`\Lambda_{\mathbb{Q}}`),
-                          " の単位元は零写像）そのものであり、",
-                          math(String.raw`L`),
-                          " 以外に依らないので、そのまま使う。",
+                          " の元として等しい。",
                         ]),
                         paragraph([
                           "まず ",
@@ -75358,9 +74715,7 @@ b^{\mathrm{op}}_{a,b}(\tau_{+})
                           "、対数が順序を保つこと、有理数倍と ",
                           math(String.raw`\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`),
                           " が単位元を単位元へ移すこと、および有理数倍と埋め込みを通した順序の移送だけであり、",
-                          "比較はすべて有理数の比較である。周期境界の ",
-                          ref("claim_finite_free_entropy_density_nonnegative"),
-                          " と同じ論法である。実数体も実対数も現れない。",
+                          "比較はすべて有理数の比較である。実数体も実対数も現れない。",
                         ]),
                       ],
                     },
@@ -75417,9 +74772,7 @@ b^{\mathrm{op}}_{a,b}(\tau_{+})
                           math(String.raw`b:=L`),
                           " と読めば ",
                           math(String.raw`Z^{\mathrm{op}}_{L,L}(q)\le2^{L^2}\cdot(1+q)^{2L^2}`),
-                          " であり、周期境界の ",
-                          ref("claim_partition_value_upper_bound_at_positive_rational"),
-                          " と同じ形の上界になる。実数体は現れない。",
+                          " である。実数体は現れない。",
                         ]),
                       ],
                       proof: [
@@ -76178,9 +75531,7 @@ Z^{\mathrm{op}}_{L,L}(q)
                           math(String.raw`\le_{\Lambda_{\mathbb{Q}}}`),
                           " は ",
                           ref("def_rational_log_order_group_order"),
-                          " の順序である。右辺は周期境界の ",
-                          ref("claim_finite_free_entropy_density_upper_bound"),
-                          " の右辺と同じであり、",
+                          " の順序である。右辺は ",
                           math(String.raw`L`),
                           " に依らず ",
                           math(String.raw`q`),
@@ -76301,13 +75652,7 @@ Z^{\mathrm{op}}_{L,L}(q)
                           "、有理数倍と埋め込みを通した順序の移送、",
                           math(String.raw`\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`),
                           " が加法と整数倍を保つこと、および有理数倍の分配則・結合則だけであり、比較はすべて有理数の比較である。",
-                          "周期境界の自由エントロピー密度の上からの評価と同じ論法であり、違いは ",
-                          math(String.raw`\Phi_L(q)=\log Z_L(q)`),
-                          " の代わりに ",
-                          ref("def_rational_log"),
-                          " の対数 ",
-                          math(String.raw`\log Z^{\mathrm{op}}_{L,L}(q)`),
-                          " を直接置き、値の上界を開境界のものへ替えた点だけである。実数体も実対数も現れない。",
+                          "実数体も実対数も現れない。",
                         ]),
                       ],
                     },
@@ -112196,7 +111541,6 @@ const chapter_fisher_zero_density = defineSection({
                   lean: [
                     "Ising2DLambda.ThermodynamicLimit.fisherZeroSet_inter_rationalDisc_finite",
                     "Ising2DLambda.ThermodynamicLimit.fisherZeroCountInRationalDisc",
-                    "Ising2DLambda.ThermodynamicLimit.fisherZeroCountInRationalDisc_le_ncard",
                   ],
                   statement: [
                     paragraph([
@@ -112229,11 +111573,7 @@ const chapter_fisher_zero_density = defineSection({
                       math(String.raw`\lvert\,\cdot\,\rvert`),
                       " は有限集合の元の個数。",
                       ref("claim_fisher_zero_set_finite_card_bound"),
-                      " と同じ意味）。有限集合の部分集合の元の個数は全体の元の個数を超えないので、",
-                    ]),
-                    displayMath(String.raw`N_{L}(c,r)\le\lvert\mathcal{F}_{L}\rvert`),
-                    paragraph([
-                      "である。",
+                      " と同じ意味）。",
                       math(String.raw`N_{L}(c,r)`),
                       " は、代数的数の有限集合の各元について ",
                       math(String.raw`R`),
@@ -112447,6 +111787,14 @@ N^{\mathrm{mult}}_{L}(c,r)
 &&(\because\ \blkref{def_fisher_zero_mult_count_in_rational_disc})\\
 &\le2L^{2}
 &&(\because\ \blkref{claim_qbar_finite_root_multiplicity_sum_le_coeff_bound})
+\end{aligned}`),
+                    paragraph(["である。挟み込みは、主張の左端から始める次の一続きで得る。"]),
+                    displayMath(String.raw`\begin{aligned}
+N_{L}(c,r)
+&\le N^{\mathrm{mult}}_{L}(c,r)
+&&(\because\ \blkref{claim_fisher_zero_count_le_mult_count})\\
+&\le2L^{2}
+&&(\because\ \text{上の不等式})
 \end{aligned}`),
                     paragraph([
                       "これで主張を得た。議論は代数的数係数多項式と自然数の有限和の中で閉じ、",

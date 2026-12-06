@@ -1,4 +1,4 @@
-# 対象ラベル: claim_partition_value_ge_one_at_positive_rational
+# 対象ラベル: claim_constant_plus_breaks_no_bond（あわせて参照用ノートへ移した旧主張 claim_partition_value_ge_one_at_positive_rational の検算）
 # 帰属: ZZ / QQ の厳密計算だけを使う。浮動小数点・ball 算術は使わない（主張は Q で閉じている）。
 # 有限標本での検査であり、普遍量化された主張そのものの証明ではない（それは本文の人手証明が担う）。
 

@@ -33,17 +33,17 @@ theorem commonDenominator_three_exists (l m n : RationalLogOrderGroup) :
         (Nat.one_le_iff_ne_zero.mp (denominatorProduct_pos n)))
   · -- λ: (N_μ N_ν)·N_λ、ℕ の積の可換性と結合則で N_λ N_μ N_ν
     have h := commonDenominator_mul (denominatorProduct m * denominatorProduct n)
-      (denominatorProduct l) l (commonDenominatorWitness l) (commonDenominator_exists l)
+      (denominatorProduct l) l (commonDenominatorWitness l) (commonDenominator_exists l) |>.1
     rw [Nat.mul_comm, ← Nat.mul_assoc] at h
     exact h
   · -- μ: (N_λ N_ν)·N_μ
     have h := commonDenominator_mul (denominatorProduct l * denominatorProduct n)
-      (denominatorProduct m) m (commonDenominatorWitness m) (commonDenominator_exists m)
+      (denominatorProduct m) m (commonDenominatorWitness m) (commonDenominator_exists m) |>.1
     rw [Nat.mul_assoc, Nat.mul_comm (denominatorProduct n), ← Nat.mul_assoc] at h
     exact h
   · -- ν: (N_λ N_μ)·N_ν
-    exact commonDenominator_mul (denominatorProduct l * denominatorProduct m)
-      (denominatorProduct n) n (commonDenominatorWitness n) (commonDenominator_exists n)
+    exact (commonDenominator_mul (denominatorProduct l * denominatorProduct m)
+      (denominatorProduct n) n (commonDenominatorWitness n) (commonDenominator_exists n)).1
 
 /-- 準備（反対称律で使う）: 同じ `N ≥ 1` の証人が一致すれば元も一致する。
 `N·λ = ι(λ_N) = ι(μ_N) = N·μ` を `N⁻¹` 倍で戻す。 -/

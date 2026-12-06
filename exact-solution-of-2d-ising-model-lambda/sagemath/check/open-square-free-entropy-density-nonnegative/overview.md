@@ -4,7 +4,7 @@
 
 **対象ラベル**: `claim_open_square_free_entropy_density_nonnegative`
 
-- 実行日: 2026-08-16
+- 実行日: 2026-12-06
 - 状態: PASS（$L\in\{1,2,3\}$、正の有理点 9 点。準備 16 件、鎖の各行と主張 81 件、合計 97 件）
 - 帰属: `ZZ`/`QQ` と素因数分解、有限台辞書の厳密計算。浮動小数点は使わない（主張は $\Lambda_{\mathbb Q}$ で閉じている）。
 
@@ -20,14 +20,13 @@ $L\in\{1,2,3\}$ と正の有理数 $q\in\{1/10,1/3,1/2,2/3,1,3/2,22/7,5,11\}$ �
   （$\le_{\Lambda_{\mathbb Q}}$ は決定手続きで判定。$N=L^2$ が両方の共通分母で証人が $0,\log Z^{\mathrm{op}}_{L,L}(q)$ であること、
   証人の比較と一致すること（順序の移送）も見る）。
 
-周期境界の `finite-free-entropy-density-nonnegative` と同じ検査を、$Z_L(q)$ の代わりに $Z^{\mathrm{op}}_{L,L}(q)$ で行う。
 有限標本での検査であり、普遍量化された主張そのものの証明ではない（それは本文の人手証明が担う）。
 
 ## Lean
 
 具体版 `logOrderLE_zero_logRat_openPartitionValueRat`・`rationalLogOrderLE_zero_openScaledFreeEntropy`
 （`lean/Ising2DLambda/ThermodynamicLimit/OpenSquareFreeEntropyDensityNonnegative.lean`）、
-必要十分版は周期境界の `le_base_transport_of_monotone_necSuf` を共有、導出版
+必要十分版は `le_base_transport_of_monotone_necSuf`、導出版
 `OpenSquareFreeEntropyDensityNonnegativeFromNecSuf.lean`（2026-08-16）。
 
 ## 実行方法

@@ -4,7 +4,7 @@
 
 **対象ラベル**: `claim_open_square_free_entropy_density_upper_bound`
 
-- 実行日: 2026-08-16
+- 実行日: 2026-12-06
 - 状態: PASS（$L\in\{1,2,3\}$、正の有理点 9 点。準備の第二 6 件、各 $(L,q)$ で準備の第一 1 件・第三 2 件・$\Lambda$ の鎖 1 件・$\Lambda_{\mathbb Q}$ の鎖 1 件、合計 141 件）
 - 帰属: `ZZ`/`QQ` と素因数分解、有限台辞書の厳密計算。浮動小数点は使わない（主張は $\Lambda_{\mathbb Q}$ で閉じている）。
 
@@ -24,15 +24,14 @@ $L\in\{1,2,3\}$ と正の有理数 $q\in\{1/10,1/3,1/2,2/3,1,3/2,22/7,5,11\}$ �
   （$\le_{\Lambda_{\mathbb Q}}$ は決定手続きで判定。$N=L^2$ が共通分母で証人が $\log Z^{\mathrm{op}}_{L,L}(q)$ と $L^2\ell_2+2L^2\log(1+q)$ であること、
   証人の比較と一致すること（順序の移送）も見る）。
 
-周期境界の `finite-free-entropy-density-upper-bound` と同じ検査を、$Z_L(q)$ の代わりに $Z^{\mathrm{op}}_{L,L}(q)$ で行う。
 有限標本での検査であり、普遍量化された主張そのものの証明ではない（それは本文の人手証明が担う）。
 
 ## Lean
 
 具体版 `logOrderLE_logRat_openPartitionValueRat_upperBound`・`rationalLogOrderLE_openScaledFreeEntropy_upperBound`
-（`lean/Ising2DLambda/ThermodynamicLimit/OpenSquareFreeEntropyDensityUpperBound.lean`。周期境界の
-`logRat_upperBound_eq`・`scaled_toRational_upperBound_eq` を共有）、
-必要十分版は周期境界の `upperBound_transport_through_two_monotone_maps_necSuf` を共有、導出版
+（`lean/Ising2DLambda/ThermodynamicLimit/OpenSquareFreeEntropyDensityUpperBound.lean`。準備の段の等式は
+`logRat_upperBound_eq`・`scaled_toRational_upperBound_eq`）、
+必要十分版は `upperBound_transport_through_two_monotone_maps_necSuf`、導出版
 `rationalLogOrderLE_openScaledFreeEntropy_upperBound_from_necSuf`（`OpenSquareFreeEntropyDensityUpperBoundFromNecSuf.lean`）。
 
 ## 実行方法

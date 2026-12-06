@@ -15,7 +15,6 @@
 #            = 1·ι(ℓ_2) + 2·ι(log(1+q)) = ι(ℓ_2) + 2·ι(log(1+q))
 #     （≤_{Λ_Q} は def_rational_log_order_group_order の決定手続きで判定。
 #       加えて、共通分母 N = L² での証人の比較とも一致することを見る = 順序の移送）。
-#   周期境界の finite-free-entropy-density-upper-bound と同じ項目を、開境界正方形の値で検査する。
 
 import os
 

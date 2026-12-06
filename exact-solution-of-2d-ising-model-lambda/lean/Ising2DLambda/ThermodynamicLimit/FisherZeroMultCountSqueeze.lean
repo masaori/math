@@ -5,7 +5,8 @@
   ξ ∈ F_L ∩ D(c,r) なら aev_ξ(Ẑ_L^F) = Ev^F_ξ(Z_L) = 0             `hroot`
   よって 1 ≤ mult_ξ(Ẑ_L^F)                                          `qbarRootMultiplicityGeOneIffRoot`
   N_L = Σ 1 ≤ Σ mult_ξ = N^mult_L                                   `fisherZeroCount_le_fisherZeroMultCount`
-  Ẑ_L^F ≠ 0 と 2L^2 < i で係数が零なので Σ mult_ξ ≤ 2L^2            `fisherZeroMultCount_le_edge_bound`
+  Ẑ_L^F ≠ 0 と 2L^2 < i で係数が零なので Σ mult_ξ ≤ 2L^2、
+  合わせて挟み込み N_L ≤ N^mult_L ≤ 2L^2                            `fisherZeroMultCount_le_edge_bound`
 
 住処: Qbar と ℕ。実数体・複素数体は現れない。
 -/
@@ -50,14 +51,19 @@ theorem fisherZeroCount_le_fisherZeroMultCount
             (integerPolynomialQbarLift_partitionPolynomial_ne_zero L) :=
         Finset.sum_le_sum (one_le_fisherZeroMultiplicity L data c r)
 
-/-- `claim_fisher_zero_mult_count_le_edge_bound` の具体版: `N^mult_L(c,r) ≤ 2L^2`。 -/
+/-- `claim_fisher_zero_mult_count_le_edge_bound` の具体版: `N^mult_L(c,r) ≤ 2L^2`、
+`claim_fisher_zero_count_le_mult_count` と合わせた挟み込み `N_L(c,r) ≤ N^mult_L(c,r) ≤ 2L^2`。 -/
 theorem fisherZeroMultCount_le_edge_bound
     (data : RealClosedSubfieldData) (c : ℚ × ℚ) (r : {r : ℚ // 0 < r}) :
-    fisherZeroMultCountInRationalDisc L data c r ≤ 2 * L ^ 2 :=
-  qbarFiniteRootMultiplicitySumLeCoeffBound
-    (integerPolynomialQbarLift (partitionPolynomial L))
-    (fisherZeroMultCountIndex L data c r) (2 * L ^ 2)
-    (integerPolynomialQbarLift_partitionPolynomial_ne_zero L)
-    (integerPolynomialQbarLift_partitionPolynomial_coeff_eq_zero_of_lt L)
+    fisherZeroCountInRationalDisc L data c r ≤ fisherZeroMultCountInRationalDisc L data c r ∧
+      fisherZeroMultCountInRationalDisc L data c r ≤ 2 * L ^ 2 := by
+  have hmult : fisherZeroMultCountInRationalDisc L data c r ≤ 2 * L ^ 2 :=
+    qbarFiniteRootMultiplicitySumLeCoeffBound
+      (integerPolynomialQbarLift (partitionPolynomial L))
+      (fisherZeroMultCountIndex L data c r) (2 * L ^ 2)
+      (integerPolynomialQbarLift_partitionPolynomial_ne_zero L)
+      (integerPolynomialQbarLift_partitionPolynomial_coeff_eq_zero_of_lt L)
+  -- 挟み込み: N_L ≤ N^mult_L（claim_fisher_zero_count_le_mult_count）と上の不等式
+  exact ⟨fisherZeroCount_le_fisherZeroMultCount L data c r, hmult⟩
 
 end Ising2DLambda.ThermodynamicLimit

@@ -1,4 +1,4 @@
-/- 必要十分版 `le_base_transport_of_monotone_necSuf`（周期境界と共有。順序を保つ写像による下界の移送）を
+/- 必要十分版 `le_base_transport_of_monotone_necSuf`（順序を保つ写像による下界の移送）を
 二度特殊化して具体版を得る。
 一度目: `X := ℚ`、`P := (0 < ·)`、`leX := ≤`、`Y := Λ`、`leY := logOrderLE`、`f := logRat`、
 `x₀ := 1`、`y₀ := 0`（`logRat_one`）、`z := Z^op_{L,L}(q)`（`1 ≤ Z^op_{L,L}(q)` は `one_le_openPartitionValueRat`）。

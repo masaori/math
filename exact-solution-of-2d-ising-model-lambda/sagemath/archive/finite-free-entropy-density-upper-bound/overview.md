@@ -2,7 +2,7 @@
 
 ## 対象
 
-**対象ラベル**: `claim_finite_free_entropy_density_upper_bound`
+**退避した対象ラベル**: `claim_finite_free_entropy_density_upper_bound`
 
 - 実行日: 2026-08-16
 - 状態: PASS（$L\in\{1,2,3\}$、正の有理点 9 点。準備の第二 6 件、各 $(L,q)$ で準備の第一 1 件・準備の第三 2 件・$\Lambda$ の鎖 1 件・$\Lambda_{\mathbb Q}$ の鎖と主張 1 件、合計 141 件）
@@ -24,5 +24,5 @@ $L\in\{1,2,3\}$ と正の有理数 $q\in\{1/10,1/3,1/2,2/3,1,3/2,22/7,5,11\}$ �
 
 ```sh
 cd exact-solution-of-2d-ising-model-lambda
-sage sagemath/check/finite-free-entropy-density-upper-bound/check.sage
+sage sagemath/archive/finite-free-entropy-density-upper-bound/check.sage
 ```

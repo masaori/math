@@ -5,7 +5,7 @@
 # 検査すること（claim_open_square_free_entropy_density_nonnegative の証明の中身）:
 #   準備の第一: Z^op_{L,L}(q) ∈ QQ_{>0}（ZZ[x] の開境界分配多項式への代入が配位和と一致）、1 ≤ Z^op_{L,L}(q)。
 #   準備の第二: log 1 = 0（Λ の零写像）。
-#   準備の第三: (1/L²)·ι(0) = 0（Λ_Q の零写像。周期境界と共有の五段の鎖）。
+#   準備の第三: (1/L²)·ι(0) = 0（Λ_Q の零写像。各素数での五段の鎖）。
 #   Λ の鎖: 0 = log 1 ≤_Λ log Z^op_{L,L}(q)（≤_Λ は rat_Λ を通した QQ の比較。def_log_order_group_order）。
 #   Λ_Q の鎖: 0 = (1/L²)·ι(0) ≤_{Λ_Q} (1/L²)·ι(log Z^op_{L,L}(q)) = Ψ^op_L(q)
 #     （≤_{Λ_Q} は def_rational_log_order_group_order の決定手続きで判定。

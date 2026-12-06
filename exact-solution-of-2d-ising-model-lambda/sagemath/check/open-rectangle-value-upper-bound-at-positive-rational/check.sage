@@ -3,8 +3,8 @@
 #
 # 開境界長方形の正の有理点での値の上からの評価 Z^op_{a,b}(q) ≤ 2^{ab}·(1+q)^{2ab} を検査する。
 # 準備の第五（b^op(σ) ≤ |E^op| = a(b-1)+(a-1)b ≤ 2ab の鎖）と、本体の式変形の各行を見る。
-# 準備の第一〜第四（冪の正値性・底の単調性・指数の単調性・定数の有限和）は周期境界の
-# partition-value-upper-bound-at-positive-rational で検査済みの有理数体の性質であり、ここでは本体で使う組だけを見る。
+# 準備の第一〜第四（冪の正値性・底の単調性・指数の単調性・定数の有限和）は、ここでは本体で使う組だけを見る
+# （一般形の検算は退避した sagemath/archive/partition-value-upper-bound-at-positive-rational にある）。
 # 有限標本での検査であり、普遍量化された主張そのものの証明ではない（それは本文の人手証明が担う）。
 
 from itertools import product

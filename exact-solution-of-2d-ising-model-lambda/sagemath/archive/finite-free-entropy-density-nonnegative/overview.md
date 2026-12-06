@@ -2,7 +2,7 @@
 
 ## 対象
 
-**対象ラベル**: `claim_finite_free_entropy_density_nonnegative`
+**退避した対象ラベル**: `claim_finite_free_entropy_density_nonnegative`
 
 - 実行日: 2026-11-13
 - 状態: PASS（$L\in\{1,2,3\}$、正の有理点 9 点。準備 16 件、鎖の各行と主張 81 件、合計 97 件）
@@ -26,5 +26,5 @@ $L\in\{1,2,3\}$ と正の有理数 $q\in\{1/10,1/3,1/2,2/3,1,3/2,22/7,5,11\}$ �
 
 ```sh
 cd exact-solution-of-2d-ising-model-lambda
-sage sagemath/check/finite-free-entropy-density-nonnegative/check.sage
+sage sagemath/archive/finite-free-entropy-density-nonnegative/check.sage
 ```

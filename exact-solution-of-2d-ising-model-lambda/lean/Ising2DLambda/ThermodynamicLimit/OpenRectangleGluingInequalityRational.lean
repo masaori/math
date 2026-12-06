@@ -31,7 +31,7 @@
 -/
 import Ising2DLambda.ThermodynamicLimit.OpenRectangleGluing
 import Ising2DLambda.ThermodynamicLimit.OpenRectanglePartitionValueRational
-import Ising2DLambda.ThermodynamicLimit.PartitionValueUpperBoundRational
+import Ising2DLambda.ThermodynamicLimit.OpenRectangleValueUpperBoundRational
 
 namespace Ising2DLambda.ThermodynamicLimit
 
