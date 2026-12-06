@@ -67,23 +67,34 @@ theorem matchingPair_bijection_left
     (p : FixedPointFreeInvolution J × FixedPointFreeInvolution J) :
     evenOrbitToMatchingPair (matchingPairToEvenOrbit p) = p := by
   rcases p with ⟨τ, υ⟩
+  let σ := matchingPairPermutation τ υ
+  let heven := matchingPairPermutation_even_orbit τ υ
   have hcolor : finitePermutationEvenColor (matchingPairPermutation τ υ) =
       matchingPairColor τ υ := by
     ext i
     exact matchingPair_evenColor_eq τ υ i
+  have hfirst : recoveredFirstInvolution σ heven = τ := by
+    have hD : involutionToPerfectMatching (recoveredFirstInvolution σ heven) =
+        involutionToPerfectMatching τ := by
+      apply Subtype.ext
+      change alternatingNeighborPairs σ (finitePermutationEvenColor σ) = involutionPairs τ
+      rw [hcolor]
+      exact matchingPair_first_pairs_recovered τ υ
+    exact perfectMatchingEquivInvolution.symm.injective hD
+  have hsecond : recoveredSecondInvolution σ heven = υ := by
+    have hE : involutionToPerfectMatching (recoveredSecondInvolution σ heven) =
+        involutionToPerfectMatching υ := by
+      apply Subtype.ext
+      change alternatingNeighborPairs σ.symm (finitePermutationEvenColor σ) =
+        involutionPairs υ
+      rw [hcolor]
+      exact matchingPair_second_pairs_recovered τ υ
+    exact perfectMatchingEquivInvolution.symm.injective hE
   apply Prod.ext
-  · apply Subtype.ext
-    funext i
-    change alternatingNeighbor (matchingPairPermutation τ υ)
-      (finitePermutationEvenColor (matchingPairPermutation τ υ)) i = τ.val i
-    rw [hcolor]
-    exact matchingPair_first_neighbor_recovered τ υ i
-  · apply Subtype.ext
-    funext i
-    change alternatingNeighbor (matchingPairPermutation τ υ).symm
-      (finitePermutationEvenColor (matchingPairPermutation τ υ)) i = υ.val i
-    rw [hcolor]
-    exact matchingPair_second_neighbor_recovered τ υ i
+  · change recoveredFirstInvolution σ heven = τ
+    exact hfirst
+  · change recoveredSecondInvolution σ heven = υ
+    exact hsecond
 
 theorem matchingPair_bijection_right (s : EvenOrbitPermutation J) :
     matchingPairToEvenOrbit (evenOrbitToMatchingPair s) = s := by
