@@ -58,12 +58,9 @@ def check_condition_square_trichotomy():
 
 
 def check_condition_imaginary_unit():
-    # 第 3 条件: ω·ω = -1。あわせて ω^4 = 1（ω ∈ μ_4）も確かめる。
+    # 第 3 条件: ω·ω = -1。
     assert omega * omega == QQbar(-1)
-    assert omega ** 4 == (omega ** 2) * (omega ** 2)
-    assert (omega ** 2) * (omega ** 2) == (omega * omega) * (omega * omega)
-    assert omega ** 4 == QQbar(1)
-    print("第 3 条件（虚数単位）: 通過（ω^2 = -1, ω^4 = 1）", flush=True)
+    print("第 3 条件（虚数単位）: 通過（ω^2 = -1）", flush=True)
 
 
 def check_condition_unique_representation():

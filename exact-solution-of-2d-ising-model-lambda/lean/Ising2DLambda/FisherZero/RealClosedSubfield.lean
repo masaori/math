@@ -2,7 +2,6 @@
 人手証明の定義「実閉部分体と虚数単位」（ラベル `def_real_closed_subfield`）の具体版。
 
 R を Qbar の部分体として持ち、本文の平方の三分法、虚数単位、一意表示をそのまま記録する。
-本文中の帰結 ω⁴ = 1 は、本文と同じ三段で示す。
 
 住処: Qbar。R / C は現れない。
 -/
@@ -35,13 +34,5 @@ structure RealClosedSubfieldData where
 structure RealClosedSubfieldSqrtTwoData (s : Qbar) extends RealClosedSubfieldData where
   sqrtTwo_square : ∃ w : toRealClosedSubfieldData.carrier,
     w ≠ 0 ∧ s = (w : Qbar) * (w : Qbar)
-
-/-- 本文どおり、固定した虚数単位は四乗すると一になる。 -/
-theorem realClosedOmega_pow_four (data : RealClosedSubfieldData) :
-    data.omega ^ 4 = 1 := by
-  calc
-    data.omega ^ 4 = (data.omega * data.omega) * (data.omega * data.omega) := by ring
-    _ = (-1) * (-1) := by rw [data.omega_sq]
-    _ = 1 := by ring
 
 end Ising2DLambda.FisherZero

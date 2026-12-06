@@ -37,7 +37,9 @@ theorem oddDegree_positiveCone_extension_from_necSuf (F : Subfield Qbar) (CF : S
       exact IsAlgClosed.exists_root g hdeg)
     α hodd
     (fun y => by
-      rw [hE, subfieldPolynomialValuesSubfield_coe]
+      have hcoe : (subfieldPolynomialValuesSubfield F α : Set Qbar) =
+          subfieldPolynomialValues F α := rfl
+      rw [hE, hcoe]
       constructor
       · rintro ⟨g, hg, hgy⟩
         exact ⟨g, hg, by rw [← qbarPolyEval_eq_eval]; exact hgy⟩

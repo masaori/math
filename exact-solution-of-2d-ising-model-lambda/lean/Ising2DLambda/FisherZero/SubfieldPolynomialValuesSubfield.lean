@@ -282,8 +282,4 @@ noncomputable def subfieldPolynomialValuesSubfield (F : Subfield Qbar) (α : Qba
       exact subfield_subset_subfieldPolynomialValues F α 0 F.zero_mem
     · exact subfieldPolynomialValues_inv_mem F α y hy hy0
 
-/-- 台が `Val_F(α)` であること。 -/
-theorem subfieldPolynomialValuesSubfield_coe (F : Subfield Qbar) (α : Qbar) :
-    (subfieldPolynomialValuesSubfield F α : Set Qbar) = subfieldPolynomialValues F α := rfl
-
 end Ising2DLambda.FisherZero

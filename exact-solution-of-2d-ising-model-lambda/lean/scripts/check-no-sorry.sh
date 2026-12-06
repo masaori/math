@@ -248,9 +248,6 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.finitePermutationIterate_injOn_period
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.iterate_injOn_of_no_short_return_necSuf
   Ising2DLambda.AlgebraicEigenvalue.finitePermutationIterate_injOn_period_from_necSuf
-  Ising2DLambda.FisherZero.quadraticPowElement_eq_iteratedPower
-  Ising2DLambda.FisherZero.quadraticPowElement_coe_from_necSuf
-  Ising2DLambda.NecSuf.FisherZero.iteratedPower_value_necSuf
   Ising2DLambda.AlgebraicEigenvalue.finitePermutation_positive_return
   Ising2DLambda.AlgebraicEigenvalue.finitePermutationMinimalPeriod
   Ising2DLambda.AlgebraicEigenvalue.finitePermutationMinimalPeriod_spec
@@ -259,8 +256,6 @@ targets=(
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.finiteInjectiveMinimalPeriod_spec
   Ising2DLambda.AlgebraicEigenvalue.finitePermutation_positive_return_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.finitePermutationMinimalPeriod_spec_from_necSuf
-  Ising2DLambda.FisherZero.positiveRational_value_representation
-  Ising2DLambda.NecSuf.FisherZero.embedded_coefficient_positive_necSuf
   Ising2DLambda.AlgebraicEigenvalue.finitePermutationIterate_injective
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.iterate_injective_necSuf
   Ising2DLambda.AlgebraicEigenvalue.finitePermutationIterate_injective_from_necSuf
@@ -1522,7 +1517,6 @@ targets=(
   Ising2DLambda.FisherZero.dualBrokenEdgeSet_winding_zero
   Ising2DLambda.FisherZero.dualBrokenEdgeSet_winding_zero_from_necSuf
   Ising2DLambda.FisherZero.globalSpinReversal_dualBrokenEdgeSet
-  Ising2DLambda.FisherZero.sameDualBrokenEdges_eq_or_globalSpinReversal
   Ising2DLambda.FisherZero.trivialSectorConfiguration_fiber_card_two_of_exists
   Ising2DLambda.NecSuf.FisherZero.paired_fiber_card_two_necSuf
   Ising2DLambda.FisherZero.trivialSectorConfiguration_fiber_card_two_from_necSuf
@@ -1560,11 +1554,9 @@ targets=(
   Ising2DLambda.NecSuf.FisherZero.vertical_periodic_path_difference_necSuf
   Ising2DLambda.FisherZero.reconstructionPathParity_vertical_boundary_difference_from_necSuf
   Ising2DLambda.FisherZero.reconstructionPathParity_vertical_difference
-  Ising2DLambda.FisherZero.reconstructionSpin_val_eq_neg_one_pow_val
   Ising2DLambda.FisherZero.reconstructionParityPower_eq_one_or_neg_one
   Ising2DLambda.NecSuf.FisherZero.two_exponent_values_necSuf
   Ising2DLambda.FisherZero.reconstructionParityPower_eq_one_or_neg_one_from_necSuf
-  Ising2DLambda.FisherZero.reconstructionSpin_ne_iff_add_eq_one
   Ising2DLambda.FisherZero.reconstructedConfiguration
   Ising2DLambda.FisherZero.reconstructedConfiguration_brokenEdgeSet
   Ising2DLambda.FisherZero.reconstructedConfiguration_dualBrokenEdgeSet
@@ -1611,7 +1603,6 @@ targets=(
   Ising2DLambda.FisherZero.quadraticRepresentation_eq
   Ising2DLambda.FisherZero.quadraticRepresentation_generator
   Ising2DLambda.FisherZero.quadraticGenerator_mem_positiveCone
-  Ising2DLambda.FisherZero.quadraticFieldSet_neg
   Ising2DLambda.FisherZero.quadraticZero_mem
   Ising2DLambda.NecSuf.FisherZero.zero_mem_necSuf
   Ising2DLambda.FisherZero.quadraticZero_mem_from_necSuf
@@ -1695,30 +1686,16 @@ targets=(
   Ising2DLambda.FisherZero.selfDualRootPlus_mem
   Ising2DLambda.NecSuf.FisherZero.selfDualRootMinus_mem_necSuf
   Ising2DLambda.FisherZero.selfDualRootPlus_mem_from_necSuf
-  Ising2DLambda.FisherZero.selfDualRootPlus_representation
-  Ising2DLambda.NecSuf.FisherZero.selfDualRootPlus_representation_necSuf
-  Ising2DLambda.FisherZero.selfDualRootPlus_representation_from_necSuf
   Ising2DLambda.FisherZero.selfDualRootMinus_mem
   Ising2DLambda.FisherZero.selfDualRootMinus_mem_from_necSuf
   Ising2DLambda.FisherZero.selfDualRootMinus_representation
   Ising2DLambda.FisherZero.selfDualRootMinus_representation_from_necSuf
-  Ising2DLambda.FisherZero.selfDualRootPlus_mem_positiveCone
-  Ising2DLambda.NecSuf.FisherZero.positive_of_representation_necSuf
-  Ising2DLambda.FisherZero.selfDualRootPlus_mem_positiveCone_from_necSuf
   Ising2DLambda.FisherZero.selfDualRootMinus_not_mem_positiveCone
   Ising2DLambda.NecSuf.FisherZero.not_positive_of_representation_necSuf
   Ising2DLambda.FisherZero.selfDualRootMinus_not_mem_positiveCone_from_necSuf
   Ising2DLambda.FisherZero.selfDualPositiveRoot_unique
   Ising2DLambda.NecSuf.FisherZero.positive_root_unique_necSuf
   Ising2DLambda.FisherZero.selfDualPositiveRoot_unique_from_necSuf
-  Ising2DLambda.FisherZero.positiveRational_mem_quadraticFieldSet
-  Ising2DLambda.FisherZero.positiveRational_representation
-  Ising2DLambda.FisherZero.positiveRational_mem_positiveCone
-  Ising2DLambda.FisherZero.positiveRational_mem_positiveCone_from_necSuf
-  Ising2DLambda.FisherZero.quadraticPowElement_coe
-  Ising2DLambda.FisherZero.quadraticPositiveCone_pow_mem
-  Ising2DLambda.NecSuf.FisherZero.iteratedPower_mem_necSuf
-  Ising2DLambda.FisherZero.quadraticPositiveCone_pow_mem_from_necSuf
   Ising2DLambda.KacWard.vertexSurroundingCells_formParityArcs
   Ising2DLambda.NecSuf.KacWard.four_cells_form_parity_arcs_necSuf
   Ising2DLambda.KacWard.vertexSurroundingCells_formParityArcs_from_necSuf
@@ -1751,9 +1728,6 @@ targets=(
   Ising2DLambda.FisherZero.positiveRational_not_mem_fisherZero
   Ising2DLambda.NecSuf.FisherZero.embedded_nonzero_value_not_mem_zeroSet_necSuf
   Ising2DLambda.FisherZero.positiveRational_not_mem_fisherZero_from_necSuf
-  Ising2DLambda.FisherZero.realClosedOmega_pow_four
-  Ising2DLambda.NecSuf.FisherZero.omega_pow_four_of_square_neg_one_necSuf
-  Ising2DLambda.FisherZero.realClosedOmega_pow_four_from_necSuf
   Ising2DLambda.FisherZero.rational_mem_realClosedCarrier
   Ising2DLambda.NecSuf.FisherZero.rational_mem_of_closure_necSuf
   Ising2DLambda.FisherZero.rational_mem_realClosedCarrier_from_necSuf

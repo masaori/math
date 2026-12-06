@@ -69,15 +69,4 @@ theorem quadraticGenerator_mem_positiveCone
   rw [quadraticRepresentation_generator s hs]
   exact Or.inl ⟨le_rfl, zero_le_one, by norm_num⟩
 
-/-- `remark_positive_cone_sign_choice` の台集合の等号。 -/
-theorem quadraticFieldSet_neg (s : Qbar) : quadraticFieldSet s = quadraticFieldSet (-s) := by
-  ext xi
-  constructor
-  · rintro ⟨a, b, rfl⟩
-    refine ⟨a, -b, ?_⟩
-    simp
-  · rintro ⟨a, b, rfl⟩
-    refine ⟨a, -b, ?_⟩
-    simp
-
 end Ising2DLambda.FisherZero

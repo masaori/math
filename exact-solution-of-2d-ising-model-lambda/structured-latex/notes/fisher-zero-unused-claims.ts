@@ -109,8 +109,8 @@ b(\sigma_{+})
                           displayMath(String.raw`\begin{aligned}
 0_{\mathbb N}&<c&&\bigl(\because\ 0_{\mathbb N}<1\le c\text{ と順序の推移律}\bigr),\\
 0_{\mathbb Q}&<\nu(c)&&\bigl(\because\ \nu\text{ は自然数の狭義順序を保つ}\bigr),\\
-\iota(\nu(c))&\in Q_s&&\bigl(\because\ \blkref{claim_positive_rational_in_positive_cone}\text{ を }q=\nu(c)\text{ へ適用}\bigr),\\
-\iota(\nu(c))&\in P_s&&\bigl(\because\ \blkref{claim_positive_rational_in_positive_cone}\text{ を }q=\nu(c)\text{ へ適用}\bigr),\\
+\iota(\nu(c))&\in Q_s&&\bigl(\because\ \text{「正の有理数は正錐の元である」}\text{ を }q=\nu(c)\text{ へ適用}\bigr),\\
+\iota(\nu(c))&\in P_s&&\bigl(\because\ \text{「正の有理数は正錐の元である」}\text{ を }q=\nu(c)\text{ へ適用}\bigr),\\
 \iota(\nu(c))\cdot\xi&\in Q_s&&\bigl(\because\ \blkref{claim_quadratic_multiplication_mem}\bigr),\\
 \iota(\nu(c))\cdot\xi&\in P_s&&\bigl(\because\ \blkref{claim_quadratic_positive_cone_mul_closed}\text{ と二因子の正錐への所属}\bigr)
 \end{aligned}`),
@@ -164,10 +164,10 @@ b(\sigma_+)
 &&\bigl(\because\ \blkref{def_multiplicity}\bigr)\\
 x_c
 &\in P_s
-&&\bigl(\because\ \blkref{claim_self_dual_root_plus_positive}\bigr)\\
+&&\bigl(\because\ \text{「根 −1+s は正である」}\bigr)\\
 x_c^0
 &\in P_s
-&&\bigl(\because\ \blkref{claim_quadratic_positive_cone_pow_closed}\bigr)\\
+&&\bigl(\because\ \text{「正錐の元の冪は正錐の元である」}\bigr)\\
 \Omega_L(0)\,x_c^0
 &\in P_s
 &&\bigl(\because\ 1\le\Omega_L(0),\ \text{「正錐の元の自然数倍は零元または正錐の元である」}\bigr)
@@ -189,9 +189,9 @@ S_0
                           math(String.raw`S_n\in P_s`), " を仮定する。次項の冪は",
                         ]),
                         displayMath(String.raw`x_c^{n+1}\in P_s
-\quad\bigl(\because\ \blkref{claim_quadratic_positive_cone_pow_closed}\bigr)`),
+\quad\bigl(\because\ \text{「正錐の元の冪は正錐の元である」}\bigr)`),
                         paragraph([
-                          "である（", ref("claim_quadratic_positive_cone_pow_closed"), "）。",
+                          "である（", "「正錐の元の冪は正錐の元である」", "）。",
                           math(String.raw`\Omega_L(n+1)\in\mathbb N`), " なので、零か正かで場合を分ける。",
                           math(String.raw`\Omega_L(n+1)=0`), " の場合は",
                         ]),
@@ -869,6 +869,359 @@ c^2&=(-d)^2&&(\because\ c=-d)\\
                         "選び方により ", math(String.raw`c=0`), " または ",
                         math(String.raw`c\in C_R`), " である。",
                       ]),
+    ],
+  },
+  {
+    id: "note_fisher_zero_claim_positive_rational_in_positive_cone_archived",
+    targets: ["def_quadratic_positive_cone"],
+    title: { text: "参照用: 正の有理数は正錐の元である（本文から退避）" },
+    body: [
+      paragraph(["旧主張「正の有理数は正錐の元である」。どの主定理の証明も引かないので本文に置かない。引いていたのは、本文から退避した「正錐の元の冪は正錐の元である」だけである。"]),
+      paragraph(["Lean の具体版・導出は lean/archive/fisher-zero-unused-claims/PositiveRationalInPositiveCone.lean、SageMath の検算は sagemath/archive/positive-rational-in-positive-cone に保管した。以下は本文にあったときの文と証明である。"]),
+
+                              paragraph([
+                                math(String.raw`\iota_{\mathbb Q}:\mathbb Q\hookrightarrow\overline{\mathbb Q}`),
+                                " を有理数の包含とする（", ref("def_algebraic_numbers"), "）。",
+                                math(String.raw`s\in\overline{\mathbb Q}`), " を ",
+                                math(String.raw`s\cdot s=\iota_{\mathbb Q}(2)`),
+                                " を満たす元とする（", ref("claim_sqrt_two_exists"), "）。任意の ",
+                                math(String.raw`q\in\mathbb Q_{>0}`), " について、",
+                                math(String.raw`\iota_{\mathbb Q}(q)\in Q_s`),
+                                "（", ref("def_quadratic_field_set"), "）であり、",
+                                math(String.raw`\iota_{\mathbb Q}(q)\in P_s`),
+                                "（", ref("def_quadratic_positive_cone"), "）である。",
+                              ]),
+                              paragraph([
+                                "この主張は、のちに分配多項式の臨界点での値を評価するとき、",
+                                "自然数係数 ", math(String.raw`\Omega_L(m)\ge1`),
+                                " を正錐の元として扱う根拠になる（正錐は積で閉じる。",
+                                ref("claim_quadratic_positive_cone_mul_closed"), "）。",
+                              ]),
+      paragraph(["旧証明。"]),
+
+                              paragraph([
+                                "係数の零を ", math(String.raw`0_{\mathbb Q}\in\mathbb Q`),
+                                "、代数的数の零を ", math(String.raw`0_{\overline{\mathbb Q}}\in\overline{\mathbb Q}`),
+                                " と書く。有理係数 ", math(String.raw`q,0_{\mathbb Q}\in\mathbb Q`),
+                                " を用い、代数的数の中で次の鎖を得る。",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+\iota_{\mathbb Q}(q)
+&=\iota_{\mathbb Q}(q)+0_{\overline{\mathbb Q}}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の加法単位元}\bigr)\\
+&=\iota_{\mathbb Q}(q)+0_{\overline{\mathbb Q}}\cdot s
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の零元の乗法}\bigr)\\
+&=\iota_{\mathbb Q}(q)+\iota_{\mathbb Q}(0_{\mathbb Q})\cdot s
+&&\bigl(\because\ \text{包含が零を保つ、}\blkref{def_algebraic_numbers}\bigr)\\
+&\in Q_s
+&&\bigl(\because\ \text{有理係数の組 }(q,0_{\mathbb Q})\text{ が }\blkref{def_quadratic_field_set}\text{ の証人}\bigr)
+\end{aligned}`),
+                              displayMath(String.raw`\begin{aligned}
+\mathrm{rep}_s\bigl(\iota_{\mathbb Q}(q)\bigr)
+&=(q,0_{\mathbb Q})
+&&\bigl(\because\ \text{上の表示、}\blkref{def_quadratic_representation_map},\ \blkref{claim_quadratic_representation_unique}\bigr)
+\end{aligned}`),
+                              paragraph([
+                                math(String.raw`(a,b):=(q,0_{\mathbb Q})\in\mathbb Q\times\mathbb Q`),
+                                " と置く。以下の不等号と零はすべて有理数体 ",
+                                math(String.raw`\mathbb Q`), " のものである。正錐の第一条件を各行で確かめる。",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+a
+&=q
+&&\bigl(\because\ (a,b)=(q,0)\bigr)\\
+b
+&=0
+&&\bigl(\because\ (a,b)=(q,0)\bigr)\\
+0
+&\le a
+&&\bigl(\because\ 0<q,\ a=q\text{ と順序の性質}\bigr)\\
+0
+&\le b
+&&\bigl(\because\ b=0\text{ と順序の反射性}\bigr)\\
+q
+&\ne0
+&&\bigl(\because\ 0<q\text{ と狭義順序の非反射性}\bigr)\\
+(a,b)
+&\ne(0,0)
+&&\bigl(\because\ a=q\ne0\text{ と組の第一成分の比較}\bigr)\\
+\iota_{\mathbb Q}(q)
+&\in P_s
+&&\bigl(\because\ \text{上の表示が }\blkref{def_quadratic_positive_cone}\text{ の第一条件を満たす}\bigr)
+\end{aligned}`),
+                              paragraph([
+                                "全過程は有理数の四則と順序、および代数的数の表示の中で閉じ、実数体も複素数体も現れない。",
+                              ]),
+    ],
+  },
+  {
+    id: "note_fisher_zero_claim_quadratic_positive_cone_pow_closed_archived",
+    targets: ["def_quadratic_positive_cone"],
+    title: { text: "参照用: 正錐の元の冪は正錐の元である（本文から退避）" },
+    body: [
+      paragraph(["旧主張「正錐の元の冪は正錐の元である」。どの主定理の証明も引かないので本文に置かない。引いていたのは、本文から退避した「分配多項式の臨界点での値は正錐の元である」だけである。"]),
+      paragraph(["Lean の具体版・導出・必要十分版は lean/archive/fisher-zero-unused-claims/PositiveConePow.lean、SageMath の検算は sagemath/archive/positive-cone-pow に保管した。以下は本文にあったときの文と証明である。"]),
+
+                              paragraph([
+                                math(String.raw`\iota_{\mathbb Q}:\mathbb Q\hookrightarrow\overline{\mathbb Q}`),
+                                " を有理数の包含とする（", ref("def_algebraic_numbers"), "）。",
+                                math(String.raw`s\in\overline{\mathbb Q}`), " を ",
+                                math(String.raw`s\cdot s=\iota_{\mathbb Q}(2)`),
+                                " を満たす元とする（", ref("claim_sqrt_two_exists"), "）。任意の ",
+                                math(String.raw`\xi\in P_s`),
+                                "（", ref("def_quadratic_positive_cone"), "）と任意の ",
+                                math(String.raw`m\in\mathbb{N}`),
+                                " について、", math(String.raw`\overline{\mathbb{Q}}`),
+                                " の冪 ", math(String.raw`\xi^m`), " は ",
+                                math(String.raw`Q_s`), " に属し、", math(String.raw`\xi^m\in P_s`),
+                                " である。ここで ", math(String.raw`\xi^0:=1_{\overline{\mathbb Q}}`),
+                                "、", math(String.raw`\xi^{m+1}:=\xi^m\cdot\xi`),
+                                " とする。",
+                              ]),
+                              paragraph([
+                                "この主張は、分配多項式の臨界点での値を評価するとき、",
+                                math(String.raw`x_c^m`),
+                                " がすべて正錐に留まる根拠として繰り返し使う。",
+                              ]),
+      paragraph(["旧証明。"]),
+
+                              paragraph([
+                                "係数の一を ", math(String.raw`1_{\mathbb Q}\in\mathbb Q`),
+                                "、代数的数の一を ", math(String.raw`1_{\overline{\mathbb Q}}\in\overline{\mathbb Q}`),
+                                " と書く。始点の台集合への所属を明示すると、",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+\xi
+&\in Q_s
+&&\bigl(\because\ \xi\in P_s\text{ と }\blkref{def_quadratic_positive_cone}\bigr)
+\end{aligned}`),
+                              paragraph([
+                                math(String.raw`m\in\mathbb N`), " について二つの所属を同時に帰納法で示す。",
+                                "出発点 ", math(String.raw`m=0`), " に必要な所属は、",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+0_{\mathbb Q}
+&<1_{\mathbb Q}
+&&\bigl(\because\ \mathbb Q\text{ の順序}\bigr),\\
+\iota_{\mathbb Q}(1_{\mathbb Q})
+&\in Q_s
+&&\bigl(\because\ \text{「正の有理数は正錐の元である」}\text{ を }q=1_{\mathbb Q}\text{ へ適用}\bigr),\\
+\iota_{\mathbb Q}(1_{\mathbb Q})
+&\in P_s
+&&\bigl(\because\ \text{「正の有理数は正錐の元である」}\text{ を }q=1_{\mathbb Q}\text{ へ適用}\bigr)
+\end{aligned}`),
+                              paragraph(["「正の有理数は正錐の元である」", " の二つの所属を冪へ移すため、次の鎖を使う。"]),
+                              displayMath(String.raw`\begin{aligned}
+\xi^0
+&=1_{\overline{\mathbb Q}}
+&&\bigl(\because\ \text{零乗の定義}\bigr)\\
+&=\iota_{\mathbb Q}(1_{\mathbb Q})
+&&\bigl(\because\ \text{包含が一を保つ、}\blkref{def_algebraic_numbers}\bigr)
+\end{aligned}`),
+                              displayMath(String.raw`\begin{aligned}
+\xi^0
+&\in Q_s
+&&\bigl(\because\ \text{上の等号を }\iota_{\mathbb Q}(1_{\mathbb Q})\in Q_s\text{ へ代入}\bigr),\\
+\xi^0
+&\in P_s
+&&\bigl(\because\ \text{上の等号を }\iota_{\mathbb Q}(1_{\mathbb Q})\in P_s\text{ へ代入}\bigr)
+\end{aligned}`),
+                              paragraph([
+                                "次に、ある ", math(String.raw`m\in\mathbb{N}`), " について ",
+                                math(String.raw`\xi^m\in Q_s`), " かつ ",
+                                math(String.raw`\xi^m\in P_s`),
+                                " と仮定する。積の二つの所属を先に得る。",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+\xi^m\cdot\xi
+&\in Q_s
+&&\bigl(\because\ \blkref{claim_quadratic_multiplication_mem}\text{ を }\xi^m,\xi\in Q_s\text{ へ適用}\bigr),\\
+\xi^m\cdot\xi
+&\in P_s
+&&\bigl(\because\ \blkref{claim_quadratic_positive_cone_mul_closed}
+\text{ を }\xi^m,\xi\in P_s\text{ へ適用}\bigr)
+\end{aligned}`),
+                              paragraph([ref("claim_quadratic_multiplication_mem"), " と ", ref("claim_quadratic_positive_cone_mul_closed"), " の所属を、次の等号で後者の冪へ移す。"]),
+                              displayMath(String.raw`\xi^{m+1}=\xi^m\cdot\xi
+\qquad\bigl(\because\ \text{後者の冪の定義}\bigr)`),
+                              displayMath(String.raw`\begin{aligned}
+\xi^{m+1}
+&\in Q_s
+&&\bigl(\because\ \text{直前の等号を }\xi^m\cdot\xi\in Q_s\text{ へ代入}\bigr),\\
+\xi^{m+1}
+&\in P_s
+&&\bigl(\because\ \text{直前の等号を }\xi^m\cdot\xi\in P_s\text{ へ代入}\bigr)
+\end{aligned}`),
+                              paragraph([
+                                "したがって任意の ", math(String.raw`m\in\mathbb{N}`),
+                                " について主張が成り立つ。全過程は自然数についての帰納法、有理数の四則と順序、",
+                                "および代数的数の積だけで閉じていた（実数体・複素数体は現れない）。",
+                              ]),
+    ],
+  },
+  {
+    id: "note_fisher_zero_claim_self_dual_root_plus_representation_archived",
+    targets: ["def_critical_point"],
+    title: { text: "参照用: 根 −1+s の表示（本文から退避）" },
+    body: [
+      paragraph(["旧主張「根 −1+s の表示」。どの主定理の証明も引かないので本文に置かない。引いていたのは、本文から退避した「根 −1+s は正である」だけである。"]),
+      paragraph(["Lean の具体版・導出・必要十分版は lean/archive/fisher-zero-unused-claims/SelfDualRootPlusPositive.lean、SageMath の行別検算は sagemath/archive/self-dual-root-plus-positive に保管した。以下は本文にあったときの文と証明である。"]),
+
+                        paragraph([
+                          "包含写像を ", math(String.raw`\iota:\mathbb Q\hookrightarrow\overline{\mathbb Q}`),
+                          "（", ref("def_algebraic_numbers"), "）と書く。",
+                          math(String.raw`s\in\overline{\mathbb Q}`), " を ",
+                          math(String.raw`s\cdot s=\iota(2_{\mathbb Q})`),
+                          " を満たす元とする（", ref("claim_sqrt_two_exists"), "）。",
+                          ref("claim_self_dual_root_plus_mem"),
+                          " により ", math(String.raw`-1_{\overline{\mathbb Q}}+s\in Q_s`),
+                          " であり、",
+                          math(String.raw`\mathrm{rep}_s(-1_{\overline{\mathbb Q}}+s)=(-1_{\mathbb Q},1_{\mathbb Q})\in\mathbb Q\times\mathbb Q`),
+                          "（", ref("def_quadratic_representation_map"), "）である。",
+                        ]),
+      paragraph(["旧証明。"]),
+
+                        paragraph([
+                          "まず根と表示写像の値の所属を確かめる。",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+-1_{\overline{\mathbb Q}}+s&\in Q_s
+&&\bigl(\because\ \blkref{claim_self_dual_root_plus_mem}\bigr),\\
+\mathrm{rep}_s(-1_{\overline{\mathbb Q}}+s)&\in\mathbb Q\times\mathbb Q
+&&\bigl(\because\ \blkref{def_quadratic_representation_map}\bigr).
+\end{aligned}`),
+                        paragraph([
+                          math(String.raw`(a,b):=\mathrm{rep}_s(-1_{\overline{\mathbb Q}}+s)\in\mathbb Q\times\mathbb Q`),
+                          " と置く。有理数体の一を ", math(String.raw`1_{\mathbb Q}\in\mathbb Q`),
+                          "、代数的数の体の一を ", math(String.raw`1_{\overline{\mathbb Q}}\in\overline{\mathbb Q}`),
+                          " と区別する。表示が復元する値を代数的数の体で計算すると、",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\iota(a)+\iota(b)\cdot s
+&=-1_{\overline{\mathbb Q}}+s
+&&\bigl(\because\ \blkref{def_quadratic_representation_map}\bigr)\\
+&=(-\iota(1_{\mathbb Q}))+s
+&&\bigl(\because\ \iota\text{ の一の保存}\ \blkref{def_algebraic_numbers}\bigr)\\
+&=\iota(-1_{\mathbb Q})+s
+&&\bigl(\because\ \iota\text{ の負号の保存}\ \blkref{def_algebraic_numbers}\bigr)\\
+&=\iota(-1_{\mathbb Q})+1_{\overline{\mathbb Q}}\cdot s
+&&\bigl(\because\ 1_{\overline{\mathbb Q}}\cdot s=s\text{ という左単位元則}\bigr)\\
+&=\iota(-1_{\mathbb Q})+\iota(1_{\mathbb Q})\cdot s
+&&\bigl(\because\ \iota\text{ の一の保存}\ \blkref{def_algebraic_numbers}\bigr).
+\end{aligned}`),
+                        paragraph(["したがって、有理係数の組は次のように確定する。"]),
+                        displayMath(String.raw`\begin{aligned}
+\mathrm{rep}_s(-1_{\overline{\mathbb Q}}+s)
+&=(-1_{\mathbb Q},1_{\mathbb Q})
+&&\bigl(\because\ \blkref{claim_quadratic_representation_unique}\text{ を上の等式へ適用}\bigr).
+\end{aligned}`),
+                        paragraph([
+                          "全過程は体 ",
+                          math(String.raw`\mathbb{Q}`), " と ",
+                          math(String.raw`\overline{\mathbb{Q}}`),
+                          " の四則の中で閉じ、実数体も複素数体も現れない。",
+                        ]),
+    ],
+  },
+  {
+    id: "note_fisher_zero_claim_self_dual_root_plus_positive_archived",
+    targets: ["def_critical_point", "def_quadratic_positive_cone"],
+    title: { text: "参照用: 根 −1+s は正である（本文から退避）" },
+    body: [
+      paragraph(["旧主張「根 −1+s は正である」。どの主定理の証明も引かないので本文に置かない。定義「臨界点」は自己双対方程式の根で正錐に属するものが臨界点に限ることだけを述べ（「自己双対方程式の正の根は一意である」）、臨界点が正錐に属することはここに置く。引いていたのは、本文から退避した「分配多項式の臨界点での値は正錐の元である」だけである。"]),
+      paragraph(["Lean の具体版・導出・必要十分版は lean/archive/fisher-zero-unused-claims/SelfDualRootPlusPositive.lean、SageMath の行別検算は sagemath/archive/self-dual-root-plus-positive に保管した。以下は本文にあったときの文と証明である。"]),
+
+                        paragraph([
+                          math(String.raw`s\in\overline{\mathbb{Q}}`),
+                          "（", ref("def_algebraic_numbers"), "）を ",
+                          math(String.raw`s\cdot s=2`),
+                          " を満たす元とする（", ref("claim_sqrt_two_exists"), "）。",
+                          ref("claim_self_dual_root_plus_mem"),
+                          " により ", math(String.raw`-1+s\in Q_s`),
+                          " であり、",
+                          math(String.raw`-1+s\in P_s`),
+                          "（", ref("def_quadratic_positive_cone"), "）である。",
+                        ]),
+      paragraph(["旧証明。"]),
+
+                        paragraph([
+                          math(String.raw`(a,b):=\mathrm{rep}_s(-1+s)`),
+                          " と置く。不等号と四則は有理数体 ",
+                          math(String.raw`\mathbb{Q}`), " の中で扱う。",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+-1+s&\in Q_s
+&&\bigl(\because\ \blkref{claim_self_dual_root_plus_mem}\bigr)\\
+(a,b)&\in\mathbb{Q}\times\mathbb{Q}
+&&\bigl(\because\ \blkref{def_quadratic_representation_map}\bigr)\\
+a,b&\in\mathbb{Q}
+&&\bigl(\because\ \text{直積の各成分}\bigr)
+\end{aligned}`),
+                        displayMath(String.raw`\begin{aligned}
+a&=-1
+&&\bigl(\because\ \text{「根 −1+s の表示」}\bigr)\\
+&<0
+&&\bigl(\because\ -1<0\text{ は }\mathbb{Q}\text{ の順序}\bigr)\\
+0&<1
+&&\bigl(\because\ 0<1\text{ は }\mathbb{Q}\text{ の順序}\bigr)\\
+&=b
+&&\bigl(\because\ \text{「根 −1+s の表示」}\bigr)
+\end{aligned}`),
+                        displayMath(String.raw`\begin{aligned}
+a\cdot a&=(-1)\cdot(-1)
+&&\bigl(\because\ a=-1\bigr)\\
+&=1\cdot1
+&&\bigl(\because\ \text{積の符号規則}\bigr)\\
+&=1
+&&\bigl(\because\ \text{左単位元との積}\bigr)\\
+&<2
+&&\bigl(\because\ 1<2\text{ は }\mathbb{Q}\text{ の順序}\bigr)\\
+&=2\cdot1
+&&\bigl(\because\ \text{右単位元との積}\bigr)\\
+&=2\cdot(1\cdot1)
+&&\bigl(\because\ \text{左単位元との積}\bigr)\\
+&=2\cdot(b\cdot b)
+&&\bigl(\because\ b=1\bigr)\\
+&=(2\cdot b)\cdot b
+&&\bigl(\because\ \text{積の結合律}\bigr)
+\end{aligned}`),
+                        displayMath(String.raw`\begin{aligned}
+-1+s&\in P_s
+&&\bigl(\because\ a<0,\ 0<b,\ a\cdot a<(2\cdot b)\cdot b,\ \blkref{def_quadratic_positive_cone}\bigr)
+\end{aligned}`),
+                        paragraph([
+                          "正錐の第三の条件を有理数の四則と順序だけで確かめた。実数体も複素数体も現れない。",
+                        ]),
+    ],
+  },
+  {
+    id: "note_zero_pinching_def_real_closed_subfield_omega_fourth_power_archived",
+    targets: ["def_real_closed_subfield"],
+    title: { text: "参照用: 固定した虚数単位の四乗は一である（本文から退避）" },
+    body: [
+      paragraph(["旧定義「実閉部分体と虚数単位」に添えていた帰結。どの証明も ω の四乗も ω∈μ_4 も引かないので本文に置かない。"]),
+      paragraph(["Lean の具体版・導出・必要十分版は lean/archive/fisher-zero-unused-claims/RealClosedOmegaPowFour.lean に保管した。以下は本文にあったときの文である。"]),
+                          paragraph([
+                            "また、冪の定義と第 3 条件から",
+                          ]),
+                          displayMath(String.raw`\begin{aligned}
+\omega^{4}
+&=\omega^{2}\cdot\omega^{2}
+&&(\because\ \text{自然数の指数法則 }4=2+2)\\
+&=(\omega\cdot\omega)\cdot(\omega\cdot\omega)
+&&(\because\ \text{二乗の定義})\\
+&=(-1)\cdot(-1)
+&&(\because\ \omega\cdot\omega=-1)\\
+&=1
+&&(\because\ \overline{\mathbb{Q}}\ \text{の乗法})
+\end{aligned}`),
+                          paragraph([
+                            "である。したがって ",
+                            math(String.raw`\omega\in\mu_{4}`),
+                            "（",
+                            ref("def_root_of_unity_set"),
+                            "）である。",
+                          ]),
     ],
   },
 ]);

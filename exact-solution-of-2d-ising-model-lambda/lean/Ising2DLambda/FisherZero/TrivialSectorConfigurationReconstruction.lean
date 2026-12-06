@@ -851,22 +851,10 @@ lemma reconstructionParityPower_eq_one_or_neg_one (q : ZMod 2) :
 def reconstructionSpin (q : ZMod 2) : SpinValue :=
   ⟨(-1 : ℤ) ^ q.val, reconstructionParityPower_eq_one_or_neg_one q⟩
 
-/-- 人手証明の自然数代表 `s₂(q)` は `q.val` であり、整数の冪を定める。 -/
-lemma reconstructionSpin_val_eq_neg_one_pow_val (q : ZMod 2) :
-    (reconstructionSpin q).val = (-1 : ℤ) ^ q.val := rfl
-
 /-- 所属判定の四場合。整数冪の不一致と剰余類の和が一であることを比較する。 -/
 lemma reconstructionParityPower_ne_iff_add_eq_one (a b : ZMod 2) :
     (-1 : ℤ) ^ a.val ≠ (-1 : ℤ) ^ b.val ↔ a + b = 1 := by
   fin_cases a <;> fin_cases b <;> decide
-
-lemma reconstructionSpin_ne_iff_add_eq_one (a b : ZMod 2) :
-    reconstructionSpin a ≠ reconstructionSpin b ↔ a + b = 1 := by
-  calc
-    reconstructionSpin a ≠ reconstructionSpin b ↔
-        (-1 : ℤ) ^ a.val ≠ (-1 : ℤ) ^ b.val := by
-      exact not_congr Subtype.ext_iff
-    _ ↔ a + b = 1 := reconstructionParityPower_ne_iff_add_eq_one a b
 
 /-- 人手証明の `σ_A(i,j)=(-1)^{s₂(t(i,j))}`。 -/
 noncomputable def reconstructedConfiguration (L : ℕ) [NeZero L]
@@ -952,15 +940,6 @@ theorem sameDualBrokenEdges_brokenEdgeSet_eq (L : ℕ) [NeZero L]
     _ = brokenEdgeSet L σ := by
       simp only [dualBrokenEdgeSet, image_image, Function.comp_def,
         Equiv.symm_apply_apply, image_id']
-
-theorem sameDualBrokenEdges_eq_or_globalSpinReversal (L : ℕ) [NeZero L]
-    (σ τ : Config L) (hdual : dualBrokenEdgeSet L τ = dualBrokenEdgeSet L σ) :
-    τ = σ ∨ τ = globalSpinReversal L σ := by
-  apply sameBrokenEdges_eq_or_globalSpinReversal L σ τ
-  intro e
-  have hsets := sameDualBrokenEdges_brokenEdgeSet_eq L (dualBrokenEdgeSet L σ) σ τ hdual rfl
-  simpa only [brokenEdgeSet, mem_filter, mem_univ, true_and] using
-    (Finset.ext_iff.mp hsets e).symm
 
 /-- 復元した配位が一つ存在すれば、双対破れ像の原像はその配位と全反転の二つだけである。 -/
 theorem trivialSectorConfiguration_fiber_card_two_of_exists

@@ -1,0 +1,66 @@
+/-
+参照用ノートへ移した「根 −1+s の表示」「根 −1+s は正である」の必要十分版。
+もとは Ising2DLambda/NecSuf/FisherZero/SelfDualPositiveRoot.lean に置いていた。
+-/
+import Mathlib
+
+namespace Ising2DLambda.NecSuf.FisherZero
+
+/-- 根の表示復元、包含の一・負号保存、左単位元則を本文の五等号へ対応させる。
+表示の一意性は二つの係数を比較するために必要であり、表示の結論は仮定しない。
+体構造と平方根の関係は一意性を与える側でのみ必要となる。 -/
+theorem selfDualRootPlus_representation_necSuf
+    {A K : Type*} [One A] [Neg A] [One K] [Neg K] [Add K] [Mul K]
+    (j : A → K) (s : K) (p : A × A)
+    (hSpec : -1 + s = j p.1 + j p.2 * s)
+    (hOne : j 1 = 1) (hNegOne : j (-1) = -(j 1))
+    (hOneMul : (1 : K) * s = s)
+    (hUnique : ∀ a b c d : A,
+      j a + j b * s = j c + j d * s → a = c ∧ b = d) :
+    p = (-1, 1) := by
+  have hvalue : j p.1 + j p.2 * s = j (-1) + j 1 * s := calc
+    _ = -1 + s := hSpec.symm
+    _ = (-(j 1)) + s := congrArg (fun x : K => -x + s) hOne.symm
+    _ = j (-1) + s := congrArg (fun x : K => x + s) hNegOne.symm
+    _ = j (-1) + 1 * s := congrArg (fun x : K => j (-1) + x) hOneMul.symm
+    _ = j (-1) + j 1 * s := congrArg (fun x : K => j (-1) + x * s) hOne.symm
+  have hcoeff := hUnique p.1 p.2 (-1) 1 hvalue
+  exact Prod.ext hcoeff.1 hcoeff.2
+
+/-- 正錐の第三条件を、表示と三つの基本比較、指定した積の法則から構成する。
+比較の前後は等号なので順序の推移律は使わず、LT だけで足りる。
+加法、体構造、全順序性は不要。第三条件の挿入は正錐の定義を接続する規則である。 -/
+theorem positive_of_representation_necSuf
+    {A K : Type*} [Zero A] [One A] [OfNat A 2] [Neg A] [Mul A] [LT A]
+    (rep : K → A × A) (positive : A × A → Prop) (x : K)
+    (hrep : rep x = (-1, 1))
+    (hNeg : (-1 : A) < 0) (hPos : (0 : A) < 1) (hTwo : (1 : A) < 2)
+    (hNegMul : (-1 : A) * (-1) = 1 * 1)
+    (hOneMul : (1 : A) * 1 = 1) (hMulOne : (2 : A) * 1 = 2)
+    (hAssoc : ∀ b : A, 2 * (b * b) = (2 * b) * b)
+    (hThird : ∀ p : A × A,
+      p.1 < 0 → 0 < p.2 → p.1 * p.1 < (2 * p.2) * p.2 → positive p) :
+    positive (rep x) := by
+  let p : A × A := rep x
+  let a : A := p.1
+  let b : A := p.2
+  have ha : a = -1 := congrArg Prod.fst hrep
+  have hb : b = 1 := congrArg Prod.snd hrep
+  have haNeg : a < 0 := calc
+    a = -1 := ha
+    _ < 0 := hNeg
+  have hbPos : 0 < b := calc
+    (0 : A) < 1 := hPos
+    _ = b := hb.symm
+  have hSquare : a * a < (2 * b) * b := calc
+    a * a = (-1) * (-1) := congrArg (fun t : A => t * t) ha
+    _ = 1 * 1 := hNegMul
+    _ = 1 := hOneMul
+    _ < 2 := hTwo
+    _ = 2 * 1 := hMulOne.symm
+    _ = 2 * (1 * 1) := congrArg (fun t : A => 2 * t) hOneMul.symm
+    _ = 2 * (b * b) := congrArg (fun t : A => 2 * (t * t)) hb.symm
+    _ = (2 * b) * b := hAssoc b
+  exact hThird p haNeg hbPos hSquare
+
+end Ising2DLambda.NecSuf.FisherZero
