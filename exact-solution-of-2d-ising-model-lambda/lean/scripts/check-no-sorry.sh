@@ -982,7 +982,6 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.existsUnique_rowConfigMin
   Ising2DLambda.AlgebraicEigenvalue.rowConfigMin_isMin
   Ising2DLambda.AlgebraicEigenvalue.rowConfigMin_mem
-  Ising2DLambda.AlgebraicEigenvalue.rowConfigMin_le
   Ising2DLambda.AlgebraicEigenvalue.rowShiftOrbit_nonempty
   Ising2DLambda.AlgebraicEigenvalue.rowConfigMin_orbit_ne
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.exists_min

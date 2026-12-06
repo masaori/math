@@ -10,7 +10,6 @@
   空でない X の最小元がちょうど 1 つ           existsUnique_rowConfigMin
   μ(X)                                        rowConfigMin
   μ(X) ∈ X                                    rowConfigMin_mem
-  τ = μ(X) または μ(X) ≺ τ                    rowConfigMin_le
   相異なる軌道の最小元は相異なる               rowConfigMin_orbit_ne
 
 存在の帰納法は、人手証明と同じ形（1 元の場合から始め、元を 1 つ足す）で書く。
@@ -94,11 +93,6 @@ theorem rowConfigMin_isMin {X : Finset (RowConfig L)} (hX : X.Nonempty) :
 theorem rowConfigMin_mem {X : Finset (RowConfig L)} (hX : X.Nonempty) :
     rowConfigMin L hX ∈ X :=
   (rowConfigMin_isMin hX).1
-
-/-- 人手証明が定義の中で書いている「任意の `τ ∈ X` について `τ = μ(X)` または `μ(X) ≺ τ`」。 -/
-theorem rowConfigMin_le {X : Finset (RowConfig L)} (hX : X.Nonempty) {τ : RowConfig L}
-    (hτ : τ ∈ X) : τ = rowConfigMin L hX ∨ rowConfigLess L (rowConfigMin L hX) τ :=
-  (rowConfigMin_isMin hX).2 τ hτ
 
 /-- 軌道は空でない（`claim_row_config_orbit_partition` の第 1 の条件）。
 `μ(O)` を書くために要る。 -/
