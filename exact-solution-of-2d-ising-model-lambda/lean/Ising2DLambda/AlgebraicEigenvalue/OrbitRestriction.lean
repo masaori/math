@@ -62,7 +62,11 @@ theorem orbitRestriction_bijective {φ : Equiv.Perm (RowConfig L)} (hφ : OrbitP
   constructor
   · -- 単射性: (φ↾_O)(τ₁) = (φ↾_O)(τ₂) → φ(τ₁) = φ(τ₂) → τ₁ = τ₂
     intro τ₁ τ₂ hτ
-    have h₁ : φ τ₁.1 = φ τ₂.1 := congrArg Subtype.val hτ
+    have h₁ : φ τ₁.1 = φ τ₂.1 := by
+      calc
+        φ τ₁.1 = (orbitRestriction hφ hO τ₁).1 := (orbitRestriction_val hφ hO τ₁).symm
+        _ = (orbitRestriction hφ hO τ₂).1 := congrArg Subtype.val hτ
+        _ = φ τ₂.1 := orbitRestriction_val hφ hO τ₂
     exact Subtype.ext (φ.injective h₁)
   · -- 全射性: τ' ∈ O = O.image φ なので φ(τ₃) = τ' を満たす τ₃ ∈ O が取れる
     intro τ'

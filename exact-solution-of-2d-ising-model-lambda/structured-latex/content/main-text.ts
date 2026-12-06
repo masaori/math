@@ -63925,9 +63925,9 @@ t^{d(k+1)}+u
                         displayMath(String.raw`\begin{aligned}
 \lvert O\rvert
 &=\lvert O(\tau_0)\rvert
-&&(\because\ O=O(\tau_0))\\
+&&\bigl(\because\ O=O(\tau_0)\bigr)\\
 &=e(\tau_0)
-&&(\because\ \blkref{claim_row_config_orbit_card})
+&&\bigl(\because\ \blkref{claim_row_config_orbit_card}\bigr)
 \end{aligned}`),
                         paragraph([
                           "であり、",
@@ -63946,19 +63946,19 @@ t^{d(k+1)}+u
                         ]),
                         displayMath(String.raw`\begin{aligned}
 L&=e(\tau_0)\cdot k
-&&(\because\ e(\tau_0)\mid L\text{ と自然数の整除の定義})\\
+&&\bigl(\because\ e(\tau_0)\mid L\text{ と自然数の整除の定義}\bigr)\\
 &=\lvert O\rvert\cdot k
-&&(\because\ \blkref{claim_row_config_orbit_card})
+&&\bigl(\because\ \blkref{claim_row_config_orbit_card}\bigr)
 \end{aligned}`),
                         paragraph(["である。したがって次が成り立つ。"]),
                         displayMath(String.raw`\begin{aligned}
 t^{L}+u
 &=t^{\lvert O\rvert k}+u
-&&(\because\ L=\lvert O\rvert\cdot k)\\
+&&\bigl(\because\ L=\lvert O\rvert\cdot k\bigr)\\
 &=\bigl(t^{\lvert O\rvert}+u\bigr)\cdot\sum_{j<k}t^{\lvert O\rvert j}
-&&(\because\ \blkref{claim_power_sum_telescope}\ \text{の}\ d=\lvert O\rvert\ \text{の場合})\\
+&&\bigl(\because\ \blkref{claim_power_sum_telescope}\ \text{の}\ d=\lvert O\rvert\ \text{の場合}\bigr)\\
 &=\Bigl(\sum_{\psi\in\mathfrak{B}_{O}}W_{O}\bigl(\mathrm{ch}(U),\psi\bigr)\Bigr)\cdot\sum_{j<k}t^{\lvert O\rvert j}
-&&(\because\ \blkref{claim_orbit_sum_two_terms})
+&&\bigl(\because\ \blkref{claim_orbit_sum_two_terms}\bigr)
 \end{aligned}`),
                         paragraph([
                           "現れるのは ",
