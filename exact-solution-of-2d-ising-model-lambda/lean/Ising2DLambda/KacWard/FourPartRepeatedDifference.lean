@@ -55,21 +55,38 @@ theorem fourPartRepeated_cyclicTurning_difference
           latticeStepTurning (X (d - 1)) (extendLatticeWord u 0) := by
     have hkm : 0 < k * m := Nat.mul_pos hk hm
     have hkn : 0 < k * n := Nat.mul_pos hk hn
-    -- 二列分割を三回使い、四つの内部和と四つの接合に分ける。
-    have huv : joinDirectionSequence U V (k * m) (k * m + b - 1) = V (b - 1) := by
-      simp [joinDirectionSequence, show ¬k * m + b - 1 < k * m by omega,
-        show k * m + b - 1 - k * m = b - 1 by omega]
-    have huvr : joinDirectionSequence (joinDirectionSequence U V (k * m)) R
-        (k * m + b) (k * m + b + k * n - 1) = R (k * n - 1) := by
-      simp [joinDirectionSequence, show ¬k * m + b + k * n - 1 < k * m + b by omega,
-        show k * m + b + k * n - 1 - (k * m + b) = k * n - 1 by omega]
-    have hlast : z k (N k - 1) = X (d - 1) := by
-      simp [z, N, joinDirectionSequence,
-        show ¬k * m + b + k * n + d - 1 < k * m + b + k * n by omega,
-        show k * m + b + k * n + d - 1 - (k * m + b + k * n) = d - 1 by omega]
-    have hfirst : z k 0 = U 0 := by
-      simp [z, joinDirectionSequence, hkm, show 0 < k * m + b by omega,
-        show 0 < k * m + b + k * n by omega]
+    -- 反復二列の先頭 k 周期分を有限列 Uk・Rk として切り出し、
+    -- 本文の四部分分解（claim_four_part_adjacent_sum）を適用する。
+    let Uk : Fin (k * m) → ℤ × ℤ := fun i => U i.val
+    let Rk : Fin (k * n) → ℤ × ℤ := fun i => R i.val
+    have hz : z k = joinDirectionSequence
+        (joinDirectionSequence
+          (joinDirectionSequence (extendLatticeWord Uk) (extendLatticeWord v) (k * m))
+          (extendLatticeWord Rk) (k * m + b))
+        (extendLatticeWord x) (k * m + b + k * n) := by
+      funext j
+      simp only [z, V, X, Uk, Rk, joinDirectionSequence, extendLatticeWord]
+      split_ifs <;> first | rfl | omega
+    have hUk : internalAdjacentSum latticeStepTurning (k * m) (extendLatticeWord Uk) =
+        internalAdjacentSum latticeStepTurning (k * m) U := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      have hj' := Finset.mem_range.mp hj
+      simp [Uk, extendLatticeWord, show j < k * m by omega, show j + 1 < k * m by omega]
+    have hRk : internalAdjacentSum latticeStepTurning (k * n) (extendLatticeWord Rk) =
+        internalAdjacentSum latticeStepTurning (k * n) R := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      have hj' := Finset.mem_range.mp hj
+      simp [Rk, extendLatticeWord, show j < k * n by omega, show j + 1 < k * n by omega]
+    have hUlast : extendLatticeWord Uk (k * m - 1) = U (k * m - 1) := by
+      simp [Uk, extendLatticeWord, show k * m - 1 < k * m by omega]
+    have hU0 : extendLatticeWord Uk 0 = U 0 := by
+      simp [Uk, extendLatticeWord, hkm]
+    have hRlast : extendLatticeWord Rk (k * n - 1) = R (k * n - 1) := by
+      simp [Rk, extendLatticeWord, show k * n - 1 < k * n by omega]
+    have hR0 : extendLatticeWord Rk 0 = R 0 := by
+      simp [Rk, extendLatticeWord, hkn]
     have hu0 : U 0 = extendLatticeWord u 0 := by
       simp [U, repeatedLatticeWord, repeatDirectionSequence]
     have hr0 : R 0 = extendLatticeWord r 0 := by
@@ -78,6 +95,8 @@ theorem fourPartRepeated_cyclicTurning_difference
       repeatedLatticeWord_last u k hm hk
     have hrlast : R (k * n - 1) = extendLatticeWord r (n - 1) :=
       repeatedLatticeWord_last r k hn hk
+    have hfour := fourPart_latticeCyclicTurning (k * m) b (k * n) d Uk v Rk x hkm hb hkn hd
+    dsimp only at hfour
     calc
       _ = internalAdjacentSum latticeStepTurning (k * m) U +
             latticeStepTurning (U (k * m - 1)) (V 0) +
@@ -87,12 +106,8 @@ theorem fourPartRepeated_cyclicTurning_difference
             latticeStepTurning (R (k * n - 1)) (X 0) +
           internalAdjacentSum latticeStepTurning d X +
             latticeStepTurning (X (d - 1)) (U 0) := by
-        rw [hlast, hfirst]
-        dsimp only [N, z]
-        rw [latticeInternalTurning_join _ X _ d (by omega) hd]
-        rw [latticeInternalTurning_join _ R _ (k * n) (by omega) hkn]
-        rw [latticeInternalTurning_join U V (k * m) b hkm hb]
-        rw [huv, huvr]
+        dsimp only [N]
+        rw [hz, hfour, hUk, hRk, hUlast, hU0, hRlast, hR0]
       _ = _ := by rw [hulast, hr0, hrlast, hu0]
   -- 共通の内部和二つと接合四つを差から消す。
   calc

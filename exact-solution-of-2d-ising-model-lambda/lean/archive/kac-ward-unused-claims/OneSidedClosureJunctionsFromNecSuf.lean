@@ -1,3 +1,4 @@
+/- 退避: 本文から参照用ノートへ移した定義・主張の形式化で、どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/KacWard/OneSidedClosureJunctionsFromNecSuf.lean）。ビルドの対象ではない。 -/
 /- 具体的な四部分の同定を行い、整数格子の固定列へ必要十分版を特殊化する。 -/
 import Ising2DLambda.KacWard.DirectionSequenceFromNecSuf
 import Ising2DLambda.KacWard.OneSidedClosureJunctions

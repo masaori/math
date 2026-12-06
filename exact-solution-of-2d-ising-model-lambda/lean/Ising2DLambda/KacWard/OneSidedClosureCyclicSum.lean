@@ -99,15 +99,16 @@ theorem oneSidedClosure_concrete_parts
     simpa [repeatedLatticeWord, repeatDirectionSequence, extendLatticeWord, hir,
       Nat.cast_add, Int.natCast_mod, add_assoc] using hrem
   · intro i hi
-    have h := oneSidedTransverseSteps_base_independent wh wv
-      (S + c • windingShift L wv wh) t false i hi
+    have h := (oneSidedTransverseSteps_closure_columns wh wv S
+      (windingShift L wv wh) t c i hi).1
     simpa [extendLatticeWord, hi, S, p] using h
   · intro i _
     have hir : i % n < n := Nat.mod_lt i hn
     simpa [repeatedLatticeWord, repeatDirectionSequence, extendLatticeWord, n, hir, S, p] using
       oneSidedParallelReturn_step L wh wv (S + t • (wh, -wv)) c hn i
   · intro i hi
-    have h := oneSidedTransverseSteps_base_independent wh wv S t true i hi
+    have h := (oneSidedTransverseSteps_closure_columns wh wv S
+      (windingShift L wv wh) t c i hi).2
     simpa [extendLatticeWord, hi, S, p] using h
 
 /-- `claim_one_sided_closure_cyclic_sum`。閉包の実際の歩を固定四部分列へ移す。 -/

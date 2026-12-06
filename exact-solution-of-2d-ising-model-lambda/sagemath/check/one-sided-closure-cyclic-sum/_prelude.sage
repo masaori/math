@@ -5,7 +5,7 @@ import sys
 
 check_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 if 'junction_rows' not in globals():
-    load(os.path.join(check_directory, '../one-sided-closure-junction-pairs/construction.sage'))
+    load(os.path.join(check_directory, '_construction.sage'))
 
 
 def turning(a, b):

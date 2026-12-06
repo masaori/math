@@ -1,10 +1,7 @@
 /-
 章「Onsager 閉形式への接続」の
-「横断幅を超えて離した周期持ち上げは交わらない」
-（`claim_transverse_translates_of_periodic_plane_lift_disjoint`）の具体版。
-
-人手証明と同じく、横断移動後の座標を整数の分配則で計算し、周期持ち上げの
-横断座標の上下界と幅の不等式をつないで二つの像を分離する。住処は ℤ だけである。
+周期延長した持ち上げの整数横断平行移動（`def_transverse_translate_of_periodic_plane_lift`）の具体版と、
+横断移動後の横断座標の等式。住処は ℤ だけである。
 -/
 import Ising2DLambda.KacWard.PeriodicPlaneLiftTransverseBounded
 import Ising2DLambda.KacWard.PlaneLift
@@ -52,37 +49,5 @@ theorem transverseTranslatedPeriodicPlaneLift_coordinate
         simp [windingTransverseCoordinate]
         ring
       rw [hshift]
-
-/-- `claim_transverse_translates_of_periodic_plane_lift_disjoint` の分離部分。 -/
-theorem transverseTranslatedPeriodicPlaneLifts_disjoint
-    (m L : ℕ) (base : ℤ → ℤ × ℤ) (wv wh : ℤ)
-    (Kmin Kmax u v : ℤ) (hm : 0 < m)
-    (hlower : ∀ r : ℤ, 0 ≤ r → r < (m : ℤ) →
-      Kmin ≤ windingTransverseCoordinate wh wv (base r))
-    (hupper : ∀ r : ℤ, 0 ≤ r → r < (m : ℤ) →
-      windingTransverseCoordinate wh wv (base r) ≤ Kmax)
-    (hgap : (v - u) * (wh ^ 2 + wv ^ 2) > Kmax - Kmin) :
-    ∀ k k', transverseTranslatedPeriodicPlaneLift m L base wv wh u k ≠
-      transverseTranslatedPeriodicPlaneLift m L base wv wh v k' := by
-  intro k k' heq
-  have hleft := transverseTranslatedPeriodicPlaneLift_coordinate
-    m L base wv wh u k
-  have hright := transverseTranslatedPeriodicPlaneLift_coordinate
-    m L base wv wh v k'
-  have hstrict : windingTransverseCoordinate wh wv
-      (transverseTranslatedPeriodicPlaneLift m L base wv wh u k) <
-      windingTransverseCoordinate wh wv
-        (transverseTranslatedPeriodicPlaneLift m L base wv wh v k') := by
-    rw [hleft, hright]
-    -- 本文の不等式の一行目と三行目: 周期持ち上げの有限幅と `K_max`・`K_min` の定義。
-    have hk := periodicPlaneLift_transverseCoordinate_le_of_period_le
-      m L hm base wv wh Kmax hupper k
-    have hk' := periodicPlaneLift_transverseCoordinate_ge_of_period_ge
-      m L hm base wv wh Kmin hlower k'
-    have hmul : (v - u) * (wh ^ 2 + wv ^ 2) =
-        v * (wh ^ 2 + wv ^ 2) - u * (wh ^ 2 + wv ^ 2) := by ring
-    rw [hmul] at hgap
-    omega
-  exact (ne_of_lt hstrict) (congrArg (windingTransverseCoordinate wh wv) heq)
 
 end Ising2DLambda.KacWard

@@ -653,10 +653,6 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.mappedMatrix_mul_determinant_necSuf
   Ising2DLambda.KacWard.polynomialReversalMatrix_determinant_from_necSuf
   Ising2DLambda.KacWard.terminalMatrix_determinant_from_necSuf
-  Ising2DLambda.KacWard.oneSidedClosureJunctionPairs_normalize
-  Ising2DLambda.KacWard.oneSidedClosureJunctionPairs_eq_fixed
-  Ising2DLambda.NecSuf.KacWard.fourJunctionPairs_repetition_necSuf
-  Ising2DLambda.KacWard.oneSidedClosureJunctionPairs_eq_fixed_from_necSuf
   Ising2DLambda.KacWard.oneSidedTransverseSteps_closure_columns
   Ising2DLambda.KacWard.oneSidedTransverseSteps_closure_columns_from_necSuf
   Ising2DLambda.KacWard.oneSidedTransverseSteps_base_independent
@@ -2317,9 +2313,7 @@ targets=(
   Ising2DLambda.KacWard.iteratedTransverseStaircase_unit_step
   Ising2DLambda.KacWard.iteratedTransverseStaircase_lower_bound_from_necSuf
   Ising2DLambda.NecSuf.KacWard.translatedFamily_coordinate_necSuf
-  Ising2DLambda.NecSuf.KacWard.translatedFamilies_disjoint_necSuf
   Ising2DLambda.KacWard.transverseTranslatedPeriodicPlaneLift_coordinate
-  Ising2DLambda.KacWard.transverseTranslatedPeriodicPlaneLifts_disjoint
   Ising2DLambda.KacWard.transverseTranslatedPeriodicPlaneLift_coordinate_from_necSuf
   Ising2DLambda.NecSuf.KacWard.internalAdjacentSum_join_necSuf
   Ising2DLambda.NecSuf.KacWard.fourPart_cyclicAdjacentSum_necSuf

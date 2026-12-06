@@ -90547,7 +90547,9 @@ t_{\circ}(\gamma)
                           math(String.raw`k\in\{0,\ldots,m-1\}`), " では ",
                           math(String.raw`q=0`), "、", math(String.raw`r=k`), " なので ",
                           math(String.raw`\widetilde P_k(\gamma)=P_k(\gamma)`),
-                          " である。整数の組だけで閉じ、実数体も複素数体も現れない。",
+                          " である。右辺で ", math(String.raw`q`), " 倍した整数の組を一周期の並進ベクトルと呼び、",
+                          math(String.raw`B_{\gamma}:=\bigl(L\,w_{\mathrm v}(\gamma),L\,w_{\mathrm h}(\gamma)\bigr)\in\mathbb Z\times\mathbb Z`),
+                          " と書く。整数の組だけで閉じ、実数体も複素数体も現れない。",
                         ]),
                       ],
                     },
@@ -91137,117 +91139,44 @@ D^{\gamma,Q,t}_{s+1}-D^{\gamma,Q,t}_s
                 role: "primary",
                 element: {
                   kind: "elementGroup",
-                  id: "group_of_kac_ward_claim_transverse_translates_of_periodic_plane_lift_disjoint",
-                  beforeFocus: [{
-                    role: "prerequisiteDefinition",
-                    element: {
-                      id: "kac_ward_definition_transverse_translate_of_periodic_plane_lift",
-                      kind: "definition",
-                      title: { text: "周期延長した持ち上げの整数横断平行移動" },
-                      labels: ["def_transverse_translate_of_periodic_plane_lift"],
-                      habitat: "Z",
-                      lean: [
-                        "Ising2DLambda.KacWard.transverseTranslatedPeriodicPlaneLiftFromWalk",
-                        "Ising2DLambda.NecSuf.KacWard.translatedFamily",
-                        "Ising2DLambda.KacWard.transverseTranslatedPeriodicPlaneLiftFromWalk_from_necSuf",
-                      ],
-                      statement: [
-                        paragraph([
-                          "閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
-                          "（", ref("def_closed_nonbacktracking_walk"), "）の整数巻き付き数（",
-                          ref("def_directed_winding_numbers"), "）が ",
-                          math(String.raw`(w_{\mathrm h}(\gamma),w_{\mathrm v}(\gamma))\ne(0,0)`),
-                          " を満たすとする。整数横断移動ベクトルとその横断幅を",
-                        ]),
-                        displayMath(String.raw`d_{\perp}(\gamma):=\bigl(w_{\mathrm h}(\gamma),-w_{\mathrm v}(\gamma)\bigr)\in\mathbb Z\times\mathbb Z,\qquad
-W_{\perp}(\gamma):=w_{\mathrm h}(\gamma)^2+w_{\mathrm v}(\gamma)^2\in\mathbb N`),
-                        paragraph([
-                          "で定める。巻き付きベクトルが零でないので ",
-                          math(String.raw`W_{\perp}(\gamma)\ge1`), " である。周期延長した平面持ち上げ（",
-                          ref("def_periodic_plane_lift"), "）について、整数 ", math(String.raw`u\in\mathbb Z`),
-                          " と ", math(String.raw`k\in\mathbb Z`), " に対し",
-                        ]),
-                        displayMath(String.raw`\widetilde P^{[u]}_k(\gamma):=\widetilde P_k(\gamma)+u\,d_{\perp}(\gamma)\in\mathbb Z\times\mathbb Z`),
-                        paragraph([
-                          "と定め、これを ", math(String.raw`u`), " 回横断平行移動した周期持ち上げと呼ぶ。",
-                          "また、一周期の横断座標の有限集合（", ref("claim_periodic_plane_lift_transverse_bounded"), "）の最小元と最大元を",
-                        ]),
-                        displayMath(String.raw`K_{\min}(\gamma):=\min_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z,\qquad
-K_{\max}(\gamma):=\max_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z`),
-                        paragraph([
-                          "と書く。これらは空でない有限整数集合の最小元と最大元なので定まる。",
-                          "定義に現れる演算は整数の有限集合・四則・順序だけで閉じる。",
-                        ]),
-                      ],
-                    },
-                  }],
+                  id: "group_of_kac_ward_definition_transverse_translate_of_periodic_plane_lift",
                   focus: {
-                    id: "kac_ward_claim_transverse_translates_of_periodic_plane_lift_disjoint",
-                    kind: "claim",
-                    title: { text: "横断幅を超えて離した周期持ち上げは交わらない" },
-                    labels: ["claim_transverse_translates_of_periodic_plane_lift_disjoint"],
+                    id: "kac_ward_definition_transverse_translate_of_periodic_plane_lift",
+                    kind: "definition",
+                    title: { text: "周期延長した持ち上げの整数横断平行移動" },
+                    labels: ["def_transverse_translate_of_periodic_plane_lift"],
                     habitat: "Z",
-                    verification: ["sagemath/check/transverse-translates-of-periodic-plane-lift"],
                     lean: [
-                      "Ising2DLambda.KacWard.transverseTranslatedPeriodicPlaneLift_coordinate",
-                      "Ising2DLambda.KacWard.transverseTranslatedPeriodicPlaneLifts_disjoint",
-                      "Ising2DLambda.NecSuf.KacWard.translatedFamily_coordinate_necSuf",
-                      "Ising2DLambda.NecSuf.KacWard.translatedFamilies_disjoint_necSuf",
-                      "Ising2DLambda.KacWard.transverseTranslatedPeriodicPlaneLift_coordinate_from_necSuf",
+                      "Ising2DLambda.KacWard.transverseTranslatedPeriodicPlaneLiftFromWalk",
+                      "Ising2DLambda.NecSuf.KacWard.translatedFamily",
+                      "Ising2DLambda.KacWard.transverseTranslatedPeriodicPlaneLiftFromWalk_from_necSuf",
                     ],
                     statement: [
                       paragraph([
-                        "整数 ", math(String.raw`u\in\mathbb Z`), " と ", math(String.raw`k\in\mathbb Z`),
-                        " に対し、横断平行移動した周期持ち上げ（",
-                        ref("def_transverse_translate_of_periodic_plane_lift"), "）の横断座標は",
+                        "閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
+                        "（", ref("def_closed_nonbacktracking_walk"), "）の整数巻き付き数（",
+                        ref("def_directed_winding_numbers"), "）が ",
+                        math(String.raw`(w_{\mathrm h}(\gamma),w_{\mathrm v}(\gamma))\ne(0,0)`),
+                        " を満たすとする。整数横断移動ベクトルとその横断幅を",
                       ]),
-                      displayMath(String.raw`\kappa_{\gamma}\!\left(\widetilde P^{[u]}_k(\gamma)\right)
-=\kappa_{\gamma}\!\left(\widetilde P_k(\gamma)\right)+uW_{\perp}(\gamma)`),
+                      displayMath(String.raw`d_{\perp}(\gamma):=\bigl(w_{\mathrm h}(\gamma),-w_{\mathrm v}(\gamma)\bigr)\in\mathbb Z\times\mathbb Z,\qquad
+W_{\perp}(\gamma):=w_{\mathrm h}(\gamma)^2+w_{\mathrm v}(\gamma)^2\in\mathbb N`),
                       paragraph([
-                        "を満たす。したがって ", math(String.raw`u,v\in\mathbb Z`), " が ",
-                        math(String.raw`u<v`), " かつ",
+                        "で定める。巻き付きベクトルが零でないので ",
+                        math(String.raw`W_{\perp}(\gamma)\ge1`), " である。周期延長した平面持ち上げ（",
+                        ref("def_periodic_plane_lift"), "）について、整数 ", math(String.raw`u\in\mathbb Z`),
+                        " と ", math(String.raw`k\in\mathbb Z`), " に対し",
                       ]),
-                      displayMath(String.raw`(v-u)W_{\perp}(\gamma)>K_{\max}(\gamma)-K_{\min}(\gamma)`),
+                      displayMath(String.raw`\widetilde P^{[u]}_k(\gamma):=\widetilde P_k(\gamma)+u\,d_{\perp}(\gamma)\in\mathbb Z\times\mathbb Z`),
                       paragraph([
-                        "を満たすなら、二つの点集合 ",
-                        math(String.raw`\{\widetilde P^{[u]}_k(\gamma)\mid k\in\mathbb Z\}`), " と ",
-                        math(String.raw`\{\widetilde P^{[v]}_k(\gamma)\mid k\in\mathbb Z\}`),
-                        " は交わらない。",
+                        "と定め、これを ", math(String.raw`u`), " 回横断平行移動した周期持ち上げと呼ぶ。",
+                        "また、一周期の横断座標の有限集合（", ref("claim_periodic_plane_lift_transverse_bounded"), "）の最小元と最大元を",
                       ]),
-                    ],
-                    proof: [
+                      displayMath(String.raw`K_{\min}(\gamma):=\min_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z,\qquad
+K_{\max}(\gamma):=\max_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z`),
                       paragraph([
-                        math(String.raw`u,k\in\mathbb Z`), " を任意に取る。横断座標を定義どおりに計算すると",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-\kappa_{\gamma}\!\left(\widetilde P^{[u]}_k(\gamma)\right)
-&=\kappa_{\gamma}\!\left(\widetilde P_k(\gamma)+u\,d_{\perp}(\gamma)\right)
-&&\bigl(\because\ \blkref{def_transverse_translate_of_periodic_plane_lift}\bigr)\\
-&=\kappa_{\gamma}\!\left(\widetilde P_k(\gamma)\right)+u\,\kappa_{\gamma}\!\left(d_{\perp}(\gamma)\right)
-&&\bigl(\because\ \blkref{def_winding_transverse_coordinate}\text{ と整数の分配則}\bigr)\\
-&=\kappa_{\gamma}\!\left(\widetilde P_k(\gamma)\right)+u\bigl(w_{\mathrm h}(\gamma)^2+w_{\mathrm v}(\gamma)^2\bigr)
-&&\bigl(\because\ d_{\perp}(\gamma)=(w_{\mathrm h}(\gamma),-w_{\mathrm v}(\gamma))\ \text{（}\blkref{def_transverse_translate_of_periodic_plane_lift}\text{）}\bigr)\\
-&=\kappa_{\gamma}\!\left(\widetilde P_k(\gamma)\right)+uW_{\perp}(\gamma)
-&&\bigl(\because\ \blkref{def_transverse_translate_of_periodic_plane_lift}\bigr).
-\end{aligned}`),
-                      paragraph([
-                        "次に ", math(String.raw`u<v`), " と幅の不等式を仮定する。任意の ",
-                        math(String.raw`k,k'\in\mathbb Z`), " について、周期持ち上げの有限幅（",
-                        ref("claim_periodic_plane_lift_transverse_bounded"), "）と直前の等式から",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-\kappa_{\gamma}\!\left(\widetilde P^{[u]}_k(\gamma)\right)
-&\le K_{\max}(\gamma)+uW_{\perp}(\gamma)
-&&\bigl(\because\ \blkref{claim_periodic_plane_lift_transverse_bounded}\text{ と直前の等式}\bigr)\\
-&<K_{\min}(\gamma)+vW_{\perp}(\gamma)
-&&\bigl(\because\ (v-u)W_{\perp}(\gamma)>K_{\max}(\gamma)-K_{\min}(\gamma)\text{ の整数の移項}\bigr)\\
-&\le\kappa_{\gamma}\!\left(\widetilde P^{[v]}_{k'}(\gamma)\right)
-&&\bigl(\because\ \blkref{claim_periodic_plane_lift_transverse_bounded}\text{ と直前の等式}\bigr).
-\end{aligned}`),
-                      paragraph([
-                        "よって二つの点の横断座標は異なり、点そのものも異なる。",
-                        math(String.raw`k,k'`), " は任意だったので二つの点集合は交わらない。",
-                        "全過程は整数の四則・順序と有限集合だけで閉じ、実数体も複素数体も現れない。",
+                        "と書く。これらは空でない有限整数集合の最小元と最大元なので定まる。",
+                        "定義に現れる演算は整数の有限集合・四則・順序だけで閉じる。",
                       ]),
                     ],
                   },
@@ -91505,262 +91434,6 @@ K_{\max}(\gamma):=\max_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z`),
             role: "subsection",
             element: {
               kind: "section",
-              id: "kac_ward_heading_first_hit_connecting_staircase",
-              labels: [],
-              title: { text: "移動後の持ち上げへ最初に当たる接続階段" },
-              children: [{
-                role: "primary",
-                element: {
-                  kind: "elementGroup",
-                  id: "group_of_kac_ward_claim_first_hit_connecting_staircase_meets_lifts_only_at_ends",
-                  beforeFocus: [{
-                    role: "prerequisiteDefinition",
-                    element: {
-                      id: "kac_ward_definition_first_hit_connecting_staircase",
-                      kind: "definition",
-                      title: { text: "最初に当たる歩数で打ち切った接続階段" },
-                      labels: ["def_first_hit_connecting_staircase"],
-                      habitat: "Z",
-                      lean: [
-                        "Ising2DLambda.KacWard.firstHitStepSetFromWalk",
-                        "Ising2DLambda.KacWard.firstHitStepSetFromWalk_nonempty",
-                        "Ising2DLambda.KacWard.firstHitStepFromWalk",
-                        "Ising2DLambda.KacWard.firstHitConnectingStaircaseFromWalk",
-                        "Ising2DLambda.NecSuf.KacWard.firstHitStepSet",
-                        "Ising2DLambda.NecSuf.KacWard.firstHitStep",
-                        "Ising2DLambda.NecSuf.KacWard.firstHitPrefix",
-                        "Ising2DLambda.KacWard.firstHitConnectingStaircaseFromWalk_eq_necSuf",
-                      ],
-                      statement: [
-                        paragraph([
-                          "閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
-                          "（", ref("def_closed_nonbacktracking_walk"), "）の整数巻き付き数（",
-                          ref("def_directed_winding_numbers"), "）が ",
-                          math(String.raw`(w_{\mathrm h}(\gamma),w_{\mathrm v}(\gamma))\ne(0,0)`),
-                          " を満たすとする。移動回数 ", math(String.raw`u\in\mathbb N`), "、",
-                          math(String.raw`u\ge1`), " は横断幅の分離条件",
-                        ]),
-                        displayMath(String.raw`u\,W_{\perp}(\gamma)\ >\ K_{\max}(\gamma)-K_{\min}(\gamma)`),
-                        paragraph([
-                          "（", ref("def_transverse_translate_of_periodic_plane_lift"),
-                          "）を満たすとする。基点の添字 ", math(String.raw`k_0\in\mathbb Z`), " は",
-                        ]),
-                        displayMath(String.raw`\kappa_{\gamma}\!\left(\widetilde P_{k_0}(\gamma)\right)=K_{\max}(\gamma)`),
-                        paragraph([
-                          "を満たすものとする（周期延長した持ち上げの横断座標の値全体は一周期の有限集合に等しいので（",
-                          ref("claim_periodic_plane_lift_transverse_bounded"),
-                          "）、その最大元 ", math(String.raw`K_{\max}(\gamma)`),
-                          " を取る添字 ", math(String.raw`k_0`), " が存在する）。",
-                          math(String.raw`Q:=\widetilde P_{k_0}(\gamma)\in\mathbb Z\times\mathbb Z`),
-                          " と置き、基点 ", math(String.raw`Q`), "・反復回数 ", math(String.raw`u`),
-                          " の反復横断階段 ",
-                          math(String.raw`D^{\gamma,Q,u}_0,\ldots,D^{\gamma,Q,u}_{u\,n_{\perp}}`),
-                          "（", ref("def_iterated_transverse_staircase"), "）を取る。当たり歩数の集合を",
-                        ]),
-                        displayMath(String.raw`S(\gamma,k_0,u):=\bigl\{\,s\in\{1,\ldots,u\,n_{\perp}\}\ \bigm|\ \text{ある }k\in\mathbb Z\text{ が存在して }D^{\gamma,Q,u}_s=\widetilde P^{[u]}_k(\gamma)\,\bigr\}`),
-                        paragraph([
-                          "で定める。終端では ",
-                          math(String.raw`D^{\gamma,Q,u}_{u\,n_{\perp}}=Q+u\cdot(w_{\mathrm h}(\gamma),-w_{\mathrm v}(\gamma))=\widetilde P_{k_0}(\gamma)+u\,d_{\perp}(\gamma)=\widetilde P^{[u]}_{k_0}(\gamma)`),
-                          "（", ref("def_iterated_transverse_staircase"), "、",
-                          ref("def_transverse_translate_of_periodic_plane_lift"),
-                          "）なので ", math(String.raw`u\,n_{\perp}\in S(\gamma,k_0,u)`),
-                          " であり、", math(String.raw`S(\gamma,k_0,u)`),
-                          " は自然数の空でない有限部分集合である。その最小元を",
-                        ]),
-                        displayMath(String.raw`s_{\mathrm{hit}}(\gamma,k_0,u):=\min S(\gamma,k_0,u)\in\{1,\ldots,u\,n_{\perp}\}`),
-                        paragraph([
-                          "と書き、有限列 ",
-                          math(String.raw`E^{\gamma,k_0,u}_s:=D^{\gamma,Q,u}_s`),
-                          "（", math(String.raw`s\in\{0,\ldots,s_{\mathrm{hit}}(\gamma,k_0,u)\}`),
-                          "）を接続階段と呼ぶ。各 ", math(String.raw`s`), " が ",
-                          math(String.raw`S(\gamma,k_0,u)`), " に属するかは、",
-                          math(String.raw`k=qm+r`), " の整数の除法（",
-                          ref("def_periodic_plane_lift"), "）により、各 ",
-                          math(String.raw`r\in\{0,\ldots,m-1\}`), " について差 ",
-                          math(String.raw`D^{\gamma,Q,u}_s-P_r(\gamma)-u\,d_{\perp}(\gamma)`),
-                          " が零でない周期並進ベクトル ",
-                          math(String.raw`(L\,w_{\mathrm v}(\gamma),L\,w_{\mathrm h}(\gamma))`),
-                          " の整数倍かどうかを見る有限回の整数の割り算に帰着する。",
-                          "全過程は整数の除法・四則・順序と有限集合だけで定まり、実数体も複素数体も現れない。",
-                        ]),
-                      ],
-                    },
-                  }],
-                  focus: {
-                    id: "kac_ward_claim_first_hit_connecting_staircase_meets_lifts_only_at_ends",
-                    kind: "claim",
-                    title: { text: "接続階段は元の持ち上げと始点でのみ、移動後の持ち上げと終点でのみ交わる" },
-                    labels: ["claim_first_hit_connecting_staircase_meets_lifts_only_at_ends"],
-                    habitat: "Z",
-                    lean: [
-                      "Ising2DLambda.KacWard.firstHitConnectingStaircase_meets_lifts_only_at_ends",
-                      "Ising2DLambda.NecSuf.KacWard.first_hit_prefix_meets_families_only_at_ends_necSuf",
-                      "Ising2DLambda.KacWard.firstHitConnectingStaircase_meets_lifts_only_at_ends_from_necSuf",
-                    ],
-                    verification: ["sagemath/check/first-hit-connecting-staircase"],
-                    statement: [
-                      paragraph([
-                        "接続階段 ",
-                        math(String.raw`E^{\gamma,k_0,u}_0,\ldots,E^{\gamma,k_0,u}_{s_{\mathrm{hit}}(\gamma,k_0,u)}`),
-                        "（", ref("def_first_hit_connecting_staircase"), "）は次を満たす。",
-                      ]),
-                      paragraph([
-                        "第一に、頂点はすべて相異なる。第二に、始点は ",
-                        math(String.raw`E^{\gamma,k_0,u}_0=\widetilde P_{k_0}(\gamma)`),
-                        " であり、任意の ",
-                        math(String.raw`s\in\{1,\ldots,s_{\mathrm{hit}}(\gamma,k_0,u)\}`),
-                        " と任意の ", math(String.raw`k\in\mathbb Z`), " について ",
-                        math(String.raw`E^{\gamma,k_0,u}_s\ne\widetilde P_k(\gamma)`),
-                        "（", ref("def_periodic_plane_lift"), "）。第三に、ある ",
-                        math(String.raw`k\in\mathbb Z`), " が存在して ",
-                        math(String.raw`E^{\gamma,k_0,u}_{s_{\mathrm{hit}}(\gamma,k_0,u)}=\widetilde P^{[u]}_k(\gamma)`),
-                        "（", ref("def_transverse_translate_of_periodic_plane_lift"),
-                        "）であり、任意の ",
-                        math(String.raw`s\in\{0,\ldots,s_{\mathrm{hit}}(\gamma,k_0,u)-1\}`),
-                        " と任意の ", math(String.raw`k\in\mathbb Z`), " について ",
-                        math(String.raw`E^{\gamma,k_0,u}_s\ne\widetilde P^{[u]}_k(\gamma)`),
-                        " である。",
-                      ]),
-                    ],
-                    proof: [
-                      paragraph([
-                        "第一の主張を示す。接続階段の頂点は反復横断階段 ",
-                        math(String.raw`D^{\gamma,Q,u}`),
-                        " の先頭部分なので、その頂点がすべて相異なること（",
-                        ref("claim_iterated_transverse_staircase_lower_bound"),
-                        "）から相異なる。",
-                      ]),
-                      paragraph([
-                        "第二の主張を示す。始点について、",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-E^{\gamma,k_0,u}_0
-&=D^{\gamma,Q,u}_0
-&&\bigl(\because\ \blkref{def_first_hit_connecting_staircase}\bigr)\\
-&=Q
-&&\bigl(\because\ \blkref{def_iterated_transverse_staircase}\bigr)\\
-&=\widetilde P_{k_0}(\gamma)
-&&\bigl(\because\ \blkref{def_first_hit_connecting_staircase}\text{ の }Q\text{ の定義}\bigr).
-\end{aligned}`),
-                      paragraph([
-                        "基点は ",
-                        math(String.raw`K_{\max}(\gamma)\le\kappa_{\gamma}(Q)`),
-                        " を等号で満たす（", ref("def_first_hit_connecting_staircase"),
-                        " の ", math(String.raw`k_0`), " の取り方）ので、反復回数 ",
-                        math(String.raw`u`), " の反復横断階段の ",
-                        math(String.raw`s\ge1`),
-                        " の全頂点は周期延長した持ち上げのどの点とも異なる（",
-                        ref("claim_staircase_from_band_top_meets_lift_only_at_base"),
-                        "）。", math(String.raw`\{1,\ldots,s_{\mathrm{hit}}(\gamma,k_0,u)\}\subset\{1,\ldots,u\,n_{\perp}\}`),
-                        " なので第二の主張が従う。",
-                      ]),
-                      paragraph([
-                        "第三の主張を示す。",
-                        math(String.raw`s_{\mathrm{hit}}(\gamma,k_0,u)\in S(\gamma,k_0,u)`),
-                        "（空でない有限集合の最小元はその集合に属する）なので、当たり歩数の集合の定義（",
-                        ref("def_first_hit_connecting_staircase"), "）から、ある ",
-                        math(String.raw`k\in\mathbb Z`), " が存在して ",
-                        math(String.raw`E^{\gamma,k_0,u}_{s_{\mathrm{hit}}(\gamma,k_0,u)}=\widetilde P^{[u]}_k(\gamma)`),
-                        " である。次に ",
-                        math(String.raw`s\in\{1,\ldots,s_{\mathrm{hit}}(\gamma,k_0,u)-1\}`),
-                        " について、もしある ", math(String.raw`k\in\mathbb Z`), " で ",
-                        math(String.raw`E^{\gamma,k_0,u}_s=\widetilde P^{[u]}_k(\gamma)`),
-                        " なら ", math(String.raw`s\in S(\gamma,k_0,u)`),
-                        " かつ ", math(String.raw`s<s_{\mathrm{hit}}(\gamma,k_0,u)=\min S(\gamma,k_0,u)`),
-                        " となり、最小元の定義に反する。最後に ",
-                        math(String.raw`s=0`), " について、任意の ", math(String.raw`k\in\mathbb Z`),
-                        " に対し横断座標を比較すると",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-\kappa_{\gamma}\!\left(\widetilde P^{[u]}_k(\gamma)\right)
-&=\kappa_{\gamma}\!\left(\widetilde P_k(\gamma)\right)+u\,W_{\perp}(\gamma)
-&&\bigl(\because\ \blkref{claim_transverse_translates_of_periodic_plane_lift_disjoint}\text{ の横断座標の等式}\bigr)\\
-&\ge K_{\min}(\gamma)+u\,W_{\perp}(\gamma)
-&&\bigl(\because\ \blkref{claim_periodic_plane_lift_transverse_bounded}\text{ と }K_{\min}(\gamma)\text{ の定義（}\blkref{def_transverse_translate_of_periodic_plane_lift}\text{）}\bigr)\\
-&>K_{\min}(\gamma)+K_{\max}(\gamma)-K_{\min}(\gamma)
-&&\bigl(\because\ u\,W_{\perp}(\gamma)>K_{\max}(\gamma)-K_{\min}(\gamma)\text{（}\blkref{def_first_hit_connecting_staircase}\text{ の分離条件）と整数の順序の加法性}\bigr)\\
-&=K_{\max}(\gamma)
-&&\bigl(\because\ \mathbb Z\text{ の四則}\bigr)\\
-&=\kappa_{\gamma}\!\left(E^{\gamma,k_0,u}_0\right)
-&&\bigl(\because\ E^{\gamma,k_0,u}_0=\widetilde P_{k_0}(\gamma)\text{ と }k_0\text{ の取り方（}\blkref{def_first_hit_connecting_staircase}\text{）}\bigr).
-\end{aligned}`),
-                      paragraph([
-                        "横断座標の値が異なるので ",
-                        math(String.raw`E^{\gamma,k_0,u}_0\ne\widetilde P^{[u]}_k(\gamma)`),
-                        " である。全過程は整数の除法・四則・順序と有限集合だけで閉じ、実数体も複素数体も現れない。",
-                      ]),
-                    ],
-                  },
-                },
-              }],
-            },
-          },
-          {
-            role: "subsection",
-            element: {
-              kind: "section",
-              id: "kac_ward_heading_periodic_lift_closure_cycle",
-              labels: [],
-              title: { text: "接続階段と周期持ち上げから作る有限列" },
-              children: [{
-                role: "primary",
-                element: {
-                  kind: "elementGroup",
-                  id: "group_of_kac_ward_definition_periodic_lift_closure_cycle",
-                  focus: {
-                      id: "kac_ward_definition_periodic_lift_closure_cycle",
-                      kind: "definition",
-                      title: { text: "接続階段と二つの周期持ち上げから作る閉路" },
-                      labels: ["def_periodic_lift_closure_cycle"],
-                      habitat: "Z",
-                      lean: [
-                        "Ising2DLambda.KacWard.firstHitLiftIndexFromWalk",
-                        "Ising2DLambda.KacWard.periodicLiftClosureFromWalk",
-                        "Ising2DLambda.KacWard.fourPartClosure",
-                      ],
-                      statement: [
-                        paragraph([
-                          "接続階段（", ref("def_first_hit_connecting_staircase"), "）の終点を ",
-                          math(String.raw`E^{\gamma,k_0,u}_{h}=\widetilde P^{[u]}_{k_1}(\gamma)`),
-                          " と書く。ただし ", math(String.raw`h:=s_{\mathrm{hit}}(\gamma,k_0,u)`),
-                          " であり、", math(String.raw`k_1\in\mathbb Z`), " はこの等式を満たす唯一の整数である。",
-                          "存在は接続階段の端点の主張（", ref("claim_first_hit_connecting_staircase_meets_lifts_only_at_ends"),
-                          "）、一意性は周期延長した持ち上げの点の相異なり（",
-                          ref("claim_periodic_plane_lift_points_distinct"), "）による。一周期の並進ベクトルを",
-                        ]),
-                        displayMath(String.raw`B_{\gamma}:=\bigl(L\,w_{\mathrm v}(\gamma),L\,w_{\mathrm h}(\gamma)\bigr)\in\mathbb Z\times\mathbb Z`),
-                        paragraph([
-                          "と書く。周期数 ", math(String.raw`c\in\mathbb N`), "、",
-                          math(String.raw`c\ge1`), " を任意に取り、",
-                          math(String.raw`N:=2h+2cm`), " と置き、有限列 ",
-                          math(String.raw`C^{\gamma,k_0,u,c}_0,\ldots,C^{\gamma,k_0,u,c}_N\in\mathbb Z\times\mathbb Z`),
-                          " を次の四部分で定める。境界の値は周期延長した持ち上げの定義（",
-                          ref("def_periodic_plane_lift"), "）により一致する。",
-                        ]),
-                        displayMath(String.raw`C^{\gamma,k_0,u,c}_j:=
-\begin{cases}
-E^{\gamma,k_0,u}_j,&0\le j\le h,\\
-\widetilde P^{[u]}_{k_1+j-h}(\gamma),&h\le j\le h+cm,\\
-E^{\gamma,k_0,u}_{2h+cm-j}+c\,B_{\gamma},&h+cm\le j\le 2h+cm,\\
-\widetilde P_{k_0+2h+2cm-j}(\gamma),&2h+cm\le j\le 2h+2cm.
-\end{cases}`),
-                        paragraph([
-                          "これは接続階段を進み、移動後の周期持ち上げを ", math(String.raw`c`),
-                          " 周期分進み、接続階段の ", math(String.raw`c`),
-                          " 周期並進を逆向きに戻り、元の周期持ち上げを ", math(String.raw`c`),
-                          " 周期分だけ逆向きに戻る有限列である。全ての添字、点、演算は整数と有限列だけで定まり、",
-                          "実数体も複素数体も現れない。",
-                        ]),
-                      ],
-                  },
-                },
-              }],
-            },
-          },
-          {
-            role: "subsection",
-            element: {
-              kind: "section",
               id: "kac_ward_heading_winding_parallel_staircase",
               labels: [],
               title: { text: "巻き付きベクトルの平行階段" },
@@ -91815,7 +91488,7 @@ E^{\gamma,k_0,u}_{2h+cm-j}+c\,B_{\gamma},&h+cm\le j\le 2h+cm,\\
                           math(String.raw`G^{\gamma}_0=(0,0)`), " かつ ",
                           math(String.raw`G^{\gamma}_{n_{\parallel}}
 =\bigl(L\,w_{\mathrm v}(\gamma),L\,w_{\mathrm h}(\gamma)\bigr)=B_{\gamma}`),
-                          "（一周期の並進ベクトルは ", ref("def_periodic_lift_closure_cycle"),
+                          "（一周期の並進ベクトルは ", ref("def_periodic_plane_lift"),
                           "）である。絶対値・場合分け・有限列はいずれも整数と自然数の中で定まる。",
                           "二つの座標軸を進む順序は横断座標が正にならない向きに選んでいる。",
                           "逆向きに読めば一周期の並進を打ち消す整数格子路になるので、",
@@ -92036,7 +91709,7 @@ G^{\gamma}_{s+1}-G^{\gamma}_s
                           math(String.raw`(w_{\mathrm h}(\gamma),w_{\mathrm v}(\gamma))\ne(0,0)`),
                           " を満たすとする。周期延長した平面持ち上げ ", math(String.raw`\widetilde P_k(\gamma)`),
                           "（", ref("def_periodic_plane_lift"), "）、一周期の並進ベクトル ",
-                          math(String.raw`B_{\gamma}`), "（", ref("def_periodic_lift_closure_cycle"),
+                          math(String.raw`B_{\gamma}`), "（", ref("def_periodic_plane_lift"),
                           "）、横断移動ベクトル ", math(String.raw`d_{\perp}(\gamma)`), "・横断幅 ",
                           math(String.raw`W_{\perp}(\gamma)`), "・最大水準 ", math(String.raw`K_{\max}(\gamma)`),
                           "（", ref("def_transverse_translate_of_periodic_plane_lift"),
@@ -93596,7 +93269,7 @@ v_s&=(-G^{\gamma}_{s+1})-(-G^{\gamma}_s)
 &&\bigl(\because\ \blkref{def_winding_parallel_staircase}\text{ の両端点}\bigr)\\
 &=-B_{\gamma}&&\bigl(\because\ \mathbb Z^2\text{ の零元}\bigr)\\
 &=(-Lw_{\mathrm v},-Lw_{\mathrm h})
-&&\bigl(\because\ \blkref{def_periodic_lift_closure_cycle}\bigr)
+&&\bigl(\because\ \blkref{def_periodic_plane_lift}\text{ の }B_{\gamma}\text{ の定義}\bigr)
 \end{aligned}`),
                       paragraph([
                         "両成分は ", math(String.raw`L`), " の倍数なので射影後は閉じる（",
@@ -93977,128 +93650,6 @@ x^{(c)}_i&=D^S_{b-(i+1)}-D^S_{b-i}
             role: "subsection",
             element: {
               kind: "section",
-              id: "kac_ward_heading_one_sided_closure_junction_pairs",
-              labels: [],
-              title: { text: "一側閉包の接合方向の周期数不変性" },
-              children: [{
-                role: "primary",
-                element: {
-                  kind: "elementGroup",
-                  id: "group_of_kac_ward_claim_one_sided_closure_junction_pairs",
-                  focus: {
-                    id: "kac_ward_claim_one_sided_closure_junction_pairs",
-                    kind: "claim",
-                    title: { text: "一側閉包の四接合の歩ベクトル対は周期数に依らない" },
-                    labels: ["claim_one_sided_closure_junction_pairs"],
-                    habitat: "Z",
-                    lean: [
-                      "Ising2DLambda.KacWard.oneSidedClosureJunctionPairs_normalize",
-                      "Ising2DLambda.KacWard.oneSidedClosureJunctionPairs_eq_fixed",
-                      "Ising2DLambda.NecSuf.KacWard.fourJunctionPairs_repetition_necSuf",
-                      "Ising2DLambda.KacWard.oneSidedClosureJunctionPairs_eq_fixed_from_necSuf",
-                    ],
-                    verification: ["sagemath/check/one-sided-closure-junction-pairs"],
-                    statement: [
-                      paragraph([
-                        "一側閉包（", ref("def_one_sided_periodic_lift_closure"), "）の入力 ",
-                        math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m),k_0,t`), " を固定し、周期数 ", math(String.raw`c\ge1`),
-                        " を変える。", math(String.raw`n:=n_{\parallel},b:=t\,n_{\perp}`),
-                        " と置く。", math(String.raw`m,n,b\in\mathbb N_{>0}`), " である。四部分それぞれの歩ベクトル列を ",
-                        math(String.raw`A_c,V_c,R_c,X_c`), " と呼び、その長さを順に ",
-                        math(String.raw`cm,b,cn,b`), " とする。添字は零から取り、各値は ",
-                        math(String.raw`\mathbb Z^2`), " に属する。四部分表示（",
-                        ref("claim_one_sided_closure_step_sequence"), "）による四接合の順序付き対の列を",
-                      ]),
-                      displayMath(String.raw`J_c:=\bigl(
-  (A_c(cm-1),V_c(0)),\ (V_c(b-1),R_c(0)),\
-  (R_c(cn-1),X_c(0)),\ (X_c(b-1),A_c(0))
-\bigr)`),
-                      paragraph([
-                        "と定める。最後の対は閉包を閉じる接合である。原点 ", math(String.raw`0\in\mathbb Z^2`),
-                        " を基点とする反復横断階段を ", math(String.raw`D^0_i:=D^{\gamma,0,t}_i`),
-                        "（", ref("def_iterated_transverse_staircase"), "）と書き、固定列を",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-u(j)&:=\widetilde P_{k_0+j+1}(\gamma)-\widetilde P_{k_0+j}(\gamma)
-&& (0\le j<m),\\
-r(s)&:=-(G^{\gamma}_{s+1}-G^{\gamma}_s)
-&& (0\le s<n),\\
-v(i)&:=D^0_{i+1}-D^0_i
-&& (0\le i<b),\\
-x(i)&:=D^0_{b-i-1}-D^0_{b-i}
-&& (0\le i<b)
-\end{aligned}`),
-                      paragraph(["で定める。各添字は自然数であり、各値は ", math(String.raw`\mathbb Z^2`), " に属する。このとき"]),
-                      displayMath(String.raw`J_c=\bigl(
-  (u(m-1),v(0)),\ (v(b-1),r(0)),\
-  (r(n-1),x(0)),\ (x(b-1),u(0))
-\bigr)`),
-                      paragraph(["が成り立つ。右辺は周期数 ", math(String.raw`c`), " を含まない。"]),
-                    ],
-                    proof: [
-                      paragraph([
-                        "準備として各部分の歩を固定列へ移す。任意の自然数添字 ",
-                        math(String.raw`0\le j<cm`), "、", math(String.raw`0\le s<cn`),
-                        "、", math(String.raw`0\le i<b`), " について、",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-A_c(j)&=u(j\bmod m)
-&&\bigl(\because\ \blkref{claim_one_sided_periodic_lift_repetition}\bigr),\\
-V_c(i)&=v(i)
-&&\bigl(\because\ \blkref{claim_one_sided_transverse_steps_base_independent}\bigr),\\
-R_c(s)&=r(s\bmod n)
-&&\bigl(\because\ \blkref{claim_one_sided_parallel_return_repetition}\bigr),\\
-X_c(i)&=x(i)
-&&\bigl(\because\ \blkref{claim_one_sided_transverse_steps_base_independent}\bigr)
-\end{aligned}`),
-                      paragraph([
-                        "反復列の末項の添字を確定する。任意の ", math(String.raw`h\in\mathbb N_{>0}`),
-                        " に対し、", math(String.raw`c\ge1`), " なので",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-(ch-1)\bmod h
-&=((c-1)h+(h-1))\bmod h
-&&\bigl(\because\ \mathbb Z\text{ の四則と }c,h\ge1\bigr)\\
-&=(h-1)\bmod h
-&&\bigl(\because\ \text{整数倍の加算は余りを変えない}\bigr)\\
-&=h-1
-&&\bigl(\because\ 0\le h-1<h\bigr).
-\end{aligned}`),
-                      paragraph([
-                        "これを ", math(String.raw`h=m,n`), " に適用し、先頭については ",
-                        math(String.raw`0\bmod h=0`), " を使う。求める対の列は、",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-J_c
-&=\Bigl(
-  (u((cm-1)\bmod m),v(0)),\ (v(b-1),r(0\bmod n)),\\[-2pt]
-&\hspace{15mm}(r((cn-1)\bmod n),x(0)),\ (x(b-1),u(0\bmod m))
-\Bigr)
-&&\bigl(\because\ \text{四部分の歩について上で示した四等式}\bigr)\\
-&=\Bigl(
-  (u(m-1),v(0)),\ (v(b-1),r(0\bmod n)),\\[-2pt]
-&\hspace{15mm}(r(n-1),x(0)),\ (x(b-1),u(0\bmod m))
-\Bigr)
-&&\bigl(\because\ \text{上で示した末項の余りの等式}\bigr)\\
-&=\Bigl(
-  (u(m-1),v(0)),\ (v(b-1),r(0)),\\[-2pt]
-&\hspace{15mm}(r(n-1),x(0)),\ (x(b-1),u(0))
-\Bigr)
-&&\bigl(\because\ 0\bmod m=0,\ 0\bmod n=0\bigr).
-\end{aligned}`),
-                      paragraph([
-                        "比較したのは歩ベクトルの順序付き対であり、基点が異なる射影辺を同じ辺として扱っていない。",
-                      ]),
-                    ],
-                  },
-                },
-              }],
-            },
-          },
-          {
-            role: "subsection",
-            element: {
-              kind: "section",
               id: "kac_ward_heading_four_part_repeated_difference",
               labels: [],
               title: { text: "四部分列の反復二列を延ばしたときの差" },
@@ -94372,10 +93923,26 @@ t_{\circ}(\Pi(W))
                         math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m),k_0,t`),
                         " と周期数 ", math(String.raw`c\in\mathbb N_{>0}`), " を取る。",
                         math(String.raw`n:=n_{\parallel},\ b:=t n_{\perp}`), " と置くと ",
-                        math(String.raw`m,n,b\in\mathbb N_{>0}`), " である。固定した四つの歩ベクトル列 ",
-                        math(String.raw`u,v,r,x`), " と、一側閉包の四部分の歩ベクトル列 ",
-                        math(String.raw`A_c,V_c,R_c,X_c`), " は ", ref("claim_one_sided_closure_junction_pairs"),
-                        " の定義を使う。長さは順に ", math(String.raw`m,b,n,b`), " と ",
+                        math(String.raw`m,n,b\in\mathbb N_{>0}`), " である。一側閉包の四部分表示（",
+                        ref("claim_one_sided_closure_step_sequence"), "）による四部分それぞれの歩ベクトル列を ",
+                        math(String.raw`A_c,V_c,R_c,X_c`), " と呼ぶ。原点 ", math(String.raw`0\in\mathbb Z^2`),
+                        " を基点とする反復横断階段を ", math(String.raw`D^0_i:=D^{\gamma,0,t}_i`),
+                        "（", ref("def_iterated_transverse_staircase"), "）と書き、固定した四つの歩ベクトル列を",
+                      ]),
+                      displayMath(String.raw`\begin{aligned}
+u(j)&:=\widetilde P_{k_0+j+1}(\gamma)-\widetilde P_{k_0+j}(\gamma)
+&& (0\le j<m),\\
+r(s)&:=-(G^{\gamma}_{s+1}-G^{\gamma}_s)
+&& (0\le s<n),\\
+v(i)&:=D^0_{i+1}-D^0_i
+&& (0\le i<b),\\
+x(i)&:=D^0_{b-i-1}-D^0_{b-i}
+&& (0\le i<b)
+\end{aligned}`),
+                      paragraph([
+                        "で定める（", math(String.raw`\widetilde P`), " は ", ref("def_periodic_plane_lift"), "、",
+                        math(String.raw`G^{\gamma}`), " は ", ref("def_winding_parallel_staircase"),
+                        "）。各添字は自然数である。長さは順に ", math(String.raw`m,b,n,b`), " と ",
                         math(String.raw`cm,b,cn,b`),
                         "、値は ", math(String.raw`\mathbb Z^2`), "、範囲外の値は零ベクトルとする。",
                         "連結（", ref("def_finite_sequence_concatenation"), "）と循環隣接和（", ref("def_cyclic_adjacent_sum"), "）を使って、",

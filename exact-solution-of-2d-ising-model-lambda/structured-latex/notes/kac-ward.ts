@@ -127,11 +127,45 @@ export default defineNotes([
     ],
   },
   {
+    id: "note_kac_ward_first_hit_periodic_lift_closure_archived",
+    targets: ["def_one_sided_periodic_lift_closure", "def_transverse_translate_of_periodic_plane_lift"],
+    title: { text: "参照用: 最初の当たりの接続階段と、それから作る周期持ち上げの閉路" },
+    body: [
+      paragraph(["旧定義と旧主張。旧ラベルは def_first_hit_connecting_staircase、claim_first_hit_connecting_staircase_meets_lifts_only_at_ends、def_periodic_lift_closure_cycle、claim_transverse_translates_of_periodic_plane_lift_disjoint。"]),
+      paragraph(["横断平行移動の分離。", ref("def_transverse_translate_of_periodic_plane_lift"), " の記号で、任意の ", math(String.raw`u,k\in\mathbb Z`), " について"]),
+      displayMath(String.raw`\kappa_{\gamma}\!\left(\widetilde P^{[u]}_k(\gamma)\right)=\kappa_{\gamma}\!\left(\widetilde P_k(\gamma)\right)+uW_{\perp}(\gamma)`),
+      paragraph(["が成り立ち、", math(String.raw`u<v`), " かつ ", math(String.raw`(v-u)W_{\perp}(\gamma)>K_{\max}(\gamma)-K_{\min}(\gamma)`), " なら ", math(String.raw`\{\widetilde P^{[u]}_k(\gamma)\}_{k}`), " と ", math(String.raw`\{\widetilde P^{[v]}_k(\gamma)\}_{k}`), " は交わらない。証明は横断座標の加法性と ", ref("claim_periodic_plane_lift_transverse_bounded"), " の有限幅による。"]),
+      paragraph(["最初の当たりの接続階段。", math(String.raw`u\ge1`), " が ", math(String.raw`uW_{\perp}(\gamma)>K_{\max}(\gamma)-K_{\min}(\gamma)`), " を満たし、", math(String.raw`\kappa_{\gamma}(\widetilde P_{k_0}(\gamma))=K_{\max}(\gamma)`), " となる ", math(String.raw`k_0`), " を取る。", math(String.raw`Q:=\widetilde P_{k_0}(\gamma)`), " を基点とする反復横断階段 ", math(String.raw`D^{\gamma,Q,u}`), "（", ref("def_iterated_transverse_staircase"), "）について"]),
+      displayMath(String.raw`S(\gamma,k_0,u):=\bigl\{\,s\in\{1,\ldots,u\,n_{\perp}\}\ \bigm|\ \exists k\in\mathbb Z,\ D^{\gamma,Q,u}_s=\widetilde P^{[u]}_k(\gamma)\,\bigr\},\qquad s_{\mathrm{hit}}:=\min S(\gamma,k_0,u)`),
+      paragraph(["と置き（", math(String.raw`u\,n_{\perp}\in S(\gamma,k_0,u)`), " なので空でない）、", math(String.raw`E_s:=D^{\gamma,Q,u}_s`), "（", math(String.raw`0\le s\le s_{\mathrm{hit}}`), "）を接続階段と呼んだ。旧主張は、接続階段の頂点が相異なり、元の持ち上げとは始点だけで、移動後の持ち上げとは終点だけで交わるというものである。証明は ", ref("claim_iterated_transverse_staircase_lower_bound"), "、", ref("claim_staircase_from_band_top_meets_lift_only_at_base"), "、最小元の定義と、上の横断座標の等式による。"]),
+      paragraph(["周期持ち上げの閉路。終点を ", math(String.raw`E_{h}=\widetilde P^{[u]}_{k_1}(\gamma)`), "（", math(String.raw`h:=s_{\mathrm{hit}}`), "）と書き、周期数 ", math(String.raw`c\ge1`), " と ", math(String.raw`N:=2h+2cm`), " について、", math(String.raw`B_{\gamma}`), " を ", ref("def_periodic_plane_lift"), " の一周期の並進ベクトルとして"]),
+      displayMath(String.raw`C_j:=
+\begin{cases}
+E_j,&0\le j\le h,\\
+\widetilde P^{[u]}_{k_1+j-h}(\gamma),&h\le j\le h+cm,\\
+E_{2h+cm-j}+c\,B_{\gamma},&h+cm\le j\le 2h+cm,\\
+\widetilde P_{k_0+2h+2cm-j}(\gamma),&2h+cm\le j\le 2h+2cm
+\end{cases}`),
+      paragraph(["と定めた。この閉路は元の周期持ち上げを逆向きに戻るので、周期数の差から持ち上げの回転数を取り出す論法が成立しない（参照用ノート「周期数を増やした閉包の回転数差では持ち上げの回転数を取り出せない」）。採用した一側閉包（", ref("def_one_sided_periodic_lift_closure"), "）は逆向きの周期持ち上げを使わず、接続階段・この閉路・二つの横断平行移動の分離のどれも引用しない。どの主定理の証明も引かないので本文から退避した。一周期の並進ベクトル ", math(String.raw`B_{\gamma}`), " は後続が使うので ", ref("def_periodic_plane_lift"), " で定める。有限検算と Lean 二版は保管した。"]),
+    ],
+  },
+  {
+    id: "note_kac_ward_one_sided_closure_junction_pairs_archived",
+    targets: ["claim_one_sided_closure_cyclic_sum"],
+    title: { text: "参照用: 一側閉包の四接合の歩ベクトル対は周期数に依らない" },
+    body: [
+      paragraph(["旧主張。旧ラベルは claim_one_sided_closure_junction_pairs。", ref("claim_one_sided_closure_cyclic_sum"), " の記号で、四部分の歩ベクトル列の四接合の順序付き対の列を"]),
+      displayMath(String.raw`J_c:=\bigl((A_c(cm-1),V_c(0)),\ (V_c(b-1),R_c(0)),\ (R_c(cn-1),X_c(0)),\ (X_c(b-1),A_c(0))\bigr)`),
+      paragraph(["と定めると、", math(String.raw`J_c=\bigl((u(m-1),v(0)),(v(b-1),r(0)),(r(n-1),x(0)),(x(b-1),u(0))\bigr)`), " が成り立ち、右辺は周期数 ", math(String.raw`c`), " を含まない。証明は四部分の歩を固定列へ移す四等式と、", math(String.raw`c,h\ge1`), " での ", math(String.raw`(ch-1)\bmod h=h-1`), " による。"]),
+      paragraph([ref("claim_one_sided_closure_cyclic_sum"), " は閉包の歩の列全体を固定列の連結へ移すので、接合の対だけを取り出したこの主張を引用しない。どの主定理の証明も引かないので本文から退避した。四部分の歩ベクトル列と固定列の定義は ", ref("claim_one_sided_closure_cyclic_sum"), " の主張に移した。有限検算と Lean 二版は保管した。"]),
+    ],
+  },
+  {
     id: "note_kac_ward_periodic_lift_closure_simple_cycle_archived",
-    targets: ["def_periodic_lift_closure_cycle"],
+    targets: ["def_one_sided_periodic_lift_closure"],
     title: { text: "参照用: 接続階段の周期並進による単純閉路" },
     body: [
-      paragraph(["旧主張は、周期数 ", math(String.raw`c\ge1`), " で接続階段、移動後の周期持ち上げ、並進した接続階段の逆向き、元の周期持ち上げの逆向きを合成した有限列（", ref("def_periodic_lift_closure_cycle"), "）が、閉じた単位格子路であり、終点以外の頂点が二つずつ相異なるというものである。"]),
+      paragraph(["旧主張は、周期数 ", math(String.raw`c\ge1`), " で接続階段、移動後の周期持ち上げ、並進した接続階段の逆向き、元の周期持ち上げの逆向きを合成した有限列（旧定義。参照用ノート「参照用: 最初の当たりの接続階段と、それから作る周期持ち上げの閉路」）が、閉じた単位格子路であり、終点以外の頂点が二つずつ相異なるというものである。"]),
       displayMath(String.raw`C^{\gamma,k_0,u,c}_0=C^{\gamma,k_0,u,c}_N=\widetilde P_{k_0}(\gamma),\qquad C^{\gamma,k_0,u,c}_0,\ldots,C^{\gamma,k_0,u,c}_{N-1}\text{ は二つずつ相異なる}.`),
       paragraph(["閉性は四部分の境界で周期延長の等式を使い、各連続差の単位性は接続階段と二つの持ち上げの各一歩から得る。頂点の相異なりは、各部分内の相異なり、接続階段と二つの持ち上げとの交点の限定、接続階段と周期並進の分離、二つの持ち上げの横断幅による分離を、四部分の全ての組へ適用する。"]),
       paragraph(["この閉包を使った周期数の差による回転数の取り出しは、順向きと逆向きの周期語が相殺するため成立しない。採用した一側閉包の証明は旧主張を引用せず、有限トーラス公式と Onsager 閉形式の到達点にも依存しないため退避した。周期並進ベクトルの定義は後続が使うので本文に残した。有限検算と Lean 二版は保管した。"]),
@@ -6451,7 +6485,7 @@ c_{\oplus}(\omega,k)
   },
   {
     id: "note_kac_ward_claim_periodic_lift_closure_turning_difference_cancellation",
-    targets: ["def_periodic_lift_closure_cycle", "def_cyclic_total_turning"],
+    targets: ["def_one_sided_periodic_lift_closure", "def_cyclic_total_turning"],
     title: { text: "周期数を増やした閉包の回転数差では持ち上げの回転数を取り出せない" },
     body: [
       paragraph([

@@ -1,3 +1,4 @@
+/- 退避: 本文から参照用ノートへ移した定義・主張の形式化で、どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/NecSuf/KacWard/PeriodicLiftClosurePeriodCount.lean）。ビルドの対象ではない。 -/
 /-
 「閉包の周期数の一般化」の必要十分版。
 

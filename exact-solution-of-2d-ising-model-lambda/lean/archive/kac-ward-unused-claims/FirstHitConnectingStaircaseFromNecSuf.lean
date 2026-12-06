@@ -1,3 +1,4 @@
+/- 退避: 本文から参照用ノートへ移した定義・主張の形式化で、どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/KacWard/FirstHitConnectingStaircaseFromNecSuf.lean）。ビルドの対象ではない。 -/
 /- 具体版が必要十分版の整数格子上の接続階段への特殊化であることの導出。 -/
 import Ising2DLambda.KacWard.FirstHitConnectingStaircase
 import Ising2DLambda.NecSuf.KacWard.FirstHitConnectingStaircase

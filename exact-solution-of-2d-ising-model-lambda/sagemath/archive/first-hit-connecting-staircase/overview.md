@@ -1,5 +1,7 @@
 # SageMath Check: 最初に当たる歩数で打ち切った接続階段
 
+本文から参照用ノートへ退避した定義・主張の検算を保管する（参照用ノート「参照用: 最初の当たりの接続階段と、それから作る周期持ち上げの閉路」「参照用: 一側閉包の四接合の歩ベクトル対は周期数に依らない」）。
+
 **対象ラベル**: `def_first_hit_connecting_staircase`, `claim_first_hit_connecting_staircase_meets_lifts_only_at_ends`
 
 $L=1,2,3$ の非零巻き付きの頂点単純な閉じた非後退辺列について、横断座標が一周期の
