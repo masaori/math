@@ -64,7 +64,8 @@ theorem torusQuadraticSign_polarization (a b h₁ v₁ h₂ v₂ : Bool) :
         (-1 : ℤ) ^ (h₁.toNat * v₂.toNat + h₂.toNat * v₁.toNat) := by
   calc torusQuadraticSign a b (xor h₁ h₂) (xor v₁ v₂)
       -- 定義（`def_torus_quadratic_sign`）
-      = parityToSign (torusQuadraticParity a b (xor h₁ h₂) (xor v₁ v₂)) := rfl
+      = parityToSign (torusQuadraticParity a b (xor h₁ h₂) (xor v₁ v₂)) :=
+        torusQuadraticSign_eq_parityToSign a b (xor h₁ h₂) (xor v₁ v₂)
       -- 上の合同式（指数の式鎖）
     _ = parityToSign (xor (xor (torusQuadraticParity a b h₁ v₁) (torusQuadraticParity a b h₂ v₂))
           (xor (h₁ && v₂) (h₂ && v₁))) := by
@@ -76,6 +77,8 @@ theorem torusQuadraticSign_polarization (a b h₁ v₁ h₂ v₂ : Bool) :
         rw [parityToSign_xor, parityToSign_xor, parityToSign_xor_and]
       -- 定義（`def_torus_quadratic_sign`）
     _ = torusQuadraticSign a b h₁ v₁ * torusQuadraticSign a b h₂ v₂ *
-          (-1 : ℤ) ^ (h₁.toNat * v₂.toNat + h₂.toNat * v₁.toNat) := rfl
+          (-1 : ℤ) ^ (h₁.toNat * v₂.toNat + h₂.toNat * v₁.toNat) := by
+        rw [torusQuadraticSign_eq_parityToSign a b h₁ v₁,
+          torusQuadraticSign_eq_parityToSign a b h₂ v₂]
 
 end Ising2DLambda.KacWard

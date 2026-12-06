@@ -61,7 +61,10 @@ theorem signedEvenSubgraphPolynomial_rational_sign_from_necSuf (data : RealClose
               (Int.castRingHom ℚ)).eval q < 0) ∧
           (s ≠ (false, false) →
             0 < ((signedEvenSubgraphPolynomial L (spinComponentFin s.1) (spinComponentFin s.2)).map
-              (Int.castRingHom ℚ)).eval q)) := by
+              (Int.castRingHom ℚ)).eval q)) ∧
+      q ^ 2 + 2 * q - 1 ≠ 0 := by
+  -- 本文の第一段: `q² + 2q − 1 ≠ 0`
+  have hc0 := rationalPoint_selfDualQuadratic_ne_zero q
   set F := ∏ O ∈ ((modeInversionOrbits L s).filter (fun O => O.card = 1)).filter
     (fun O => orbitRepresentative O = ((1 : Qbar), (1 : Qbar))), (oneElementOrbitFactor O).eval (q : Qbar)
   have hsplit := orbitExplicitProduct_eval_split L s (q : Qbar)
@@ -87,6 +90,6 @@ theorem signedEvenSubgraphPolynomial_rational_sign_from_necSuf (data : RealClose
       · left; simp
       · right; rfl)
   refine ⟨hcomp.1, fun hc => ⟨fun hs => hcomp.2.1 hc (by rw [hFval, if_pos hs]; simp),
-    fun hs => hcomp.2.2 (by rw [hFval, if_neg hs])⟩⟩
+    fun hs => hcomp.2.2 (by rw [hFval, if_neg hs])⟩, hc0⟩
 
 end Ising2DLambda.KacWard

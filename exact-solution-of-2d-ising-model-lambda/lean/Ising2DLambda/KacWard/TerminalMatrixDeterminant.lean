@@ -82,8 +82,11 @@ theorem terminalMatrix_determinant (L : ℕ) (z : Qbar) (s : SpinStructure) :
     _ = 1 * Matrix.det (spinKacWardPolynomialMatrix L z s) := by
       rw [polynomialReversalMatrix_determinant]
     _ = Matrix.det (spinKacWardPolynomialMatrix L z s) := one_mul _
+    _ = qbarPolynomialDeterminant (spinKacWardPolynomialMatrix L z s) :=
+      (qbarPolynomialDeterminant_eq_mathlib _).symm
     _ = kacWardDeterminant (kacWardTransitionMatrix L z s) := by
-      rw [kacWardDeterminant_eq_mathlib]
+      -- 定義「四つの Kac--Ward 行列式」: D は det_x K
+      rw [kacWardDeterminant_eq_qbarPolynomialDeterminant]
       rfl
 
 end Ising2DLambda.KacWard

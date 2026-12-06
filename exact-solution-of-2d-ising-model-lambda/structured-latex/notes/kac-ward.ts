@@ -9140,4 +9140,189 @@ v(\gamma_{\mathrm c})
                     
     ],
   },
+  {
+    id: "note_kac_ward_claim_signed_even_subgraph_duality_sign_archived",
+    targets: ["claim_signed_even_subgraph_duality_up_to_sign"],
+    title: { text: "不採用経路: 自己双対変換の符号の確定" },
+    body: [
+      paragraph(["どの証明もこの符号の確定を引かないので本文に置かない。元の主張と証明を保存する。"]),
+      paragraph(["元の主張:"]),
+
+                  paragraph([
+                    "辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " とスピン構造 ",
+                    math(String.raw`(a,b)\in\mathcal S`), " を任意に取り、",
+                    math(String.raw`N:=L^2`), " と置く。",
+                    ref("claim_signed_even_subgraph_duality_up_to_sign"), " の符号は",
+                  ]),
+                  displayMath(String.raw`\epsilon_L^{a,b}=\begin{cases}-1&((a,b)=(0,0)),\\1&((a,b)\ne(0,0))\end{cases}`),
+                  paragraph(["である。従って、係数を ", math(String.raw`\overline{\mathbb Q}`), " に送った多項式について"]),
+                  displayMath(String.raw`(1+x)^{2N}Q_L^{a,b}(\mathrm{KW}(x))=\epsilon_L^{a,b}2^NQ_L^{a,b}(x)\quad\text{in }\overline{\mathbb Q}[x].`),
+                  paragraph(["実数体・複素数体は使わない。"]),
+      paragraph(["元の証明:"]),
+
+                  paragraph([
+                    "まず ", math(String.raw`(a,b)\ne(0,0)`), " とする。臨界点 ",
+                    math(String.raw`x_c\in\overline{\mathbb Q}`), " は ", ref("def_critical_point"),
+                    " により定まり、", math(String.raw`x_c^2+2x_c-1=0`), "、",
+                    math(String.raw`\mathrm{KW}(x_c)=x_c`), " および ",
+                    math(String.raw`(1+x_c)^2=2`), " は ", ref("def_critical_point"), " に従う。",
+                    math(String.raw`x_c=0`), " なら ", math(String.raw`x_c^2+2x_c-1=-1\ne0`),
+                    " となるので ", math(String.raw`x_c\ne0`), " である。",
+                    math(String.raw`x_c^2=1`), " なら",
+                  ]),
+                  displayMath(String.raw`\begin{aligned}
+2x_c
+&=(x_c^2+2x_c-1)-(x_c^2-1)
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則}\bigr)\\
+&=0-0
+&&\bigl(\because\ x_c^2+2x_c-1=0,\ x_c^2=1\bigr)\\
+&=0
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則}\bigr)
+\end{aligned}`),
+                  paragraph([
+                    "となり ", math(String.raw`x_c=0`), " に戻って矛盾するので、",
+                    math(String.raw`x_c^2\ne1`), " である。従って ",
+                    math(String.raw`\overline{\mathbb Q}`), " は体なので ",
+                    math(String.raw`x_c(1-x_c^2)\ne0`), " である。",
+                    "任意の ", math(String.raw`(\varpi,\varsigma)\in\mathcal U_a\times\mathcal W_b`),
+                    " を取る。", ref("claim_twisted_modes_are_double_roots"), " により ",
+                    math(String.raw`\varpi,\varsigma\in\mu_{2L}`), " であり、",
+                    math(String.raw`2L\in\mathbb N_{\ge1}`), " である。",
+                    ref("def_real_closed_subfield"), " の一意表示により ",
+                    math(String.raw`\varpi=\alpha+\beta\omega`), "、",
+                    math(String.raw`\varsigma=\gamma+\delta\omega`), " と書ける（",
+                    math(String.raw`\alpha,\beta,\gamma,\delta\in R`), "）。",
+                    ref("claim_root_of_unity_inverse_is_real_closed_conjugate"),
+                    " を指数 ", math(String.raw`2L`), " で二つのモードへ適用すると",
+                  ]),
+                  displayMath(String.raw`\alpha^2+\beta^2=1,\quad\varpi^{-1}=\alpha-\beta\omega,\qquad
+\gamma^2+\delta^2=1,\quad\varsigma^{-1}=\gamma-\delta\omega.`),
+                  paragraph([
+                    ref("claim_real_closed_sum_of_two_squares_is_square"), " により、",
+                    math(String.raw`(1-\alpha)^2+\beta^2=c_\varpi\cdot c_\varpi`), " と ",
+                    math(String.raw`(1-\gamma)^2+\delta^2=c_\varsigma\cdot c_\varsigma`),
+                    " を満たす ", math(String.raw`c_\varpi,c_\varsigma\in R`), " を取る。",
+                  ]),
+                  displayMath(String.raw`\begin{aligned}
+2-\varpi-\varpi^{-1}
+&=2-(\alpha+\beta\omega)-(\alpha-\beta\omega)
+&&\bigl(\because\ \varpi\text{ の表示と }\blkref{claim_root_of_unity_inverse_is_real_closed_conjugate}\bigr)\\
+&=2-2\alpha
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の加法}\bigr)\\
+&=1-2\alpha+(\alpha^2+\beta^2)
+&&\bigl(\because\ \alpha^2+\beta^2=1\bigr)\\
+&=(1-\alpha)^2+\beta^2
+&&\bigl(\because\ R\text{ の分配律}\bigr)\\
+&=c_\varpi\cdot c_\varpi
+&&\bigl(\because\ c_\varpi\text{ の取り方}\bigr),\\[4pt]
+2-\varsigma-\varsigma^{-1}
+&=2-(\gamma+\delta\omega)-(\gamma-\delta\omega)
+&&\bigl(\because\ \varsigma\text{ の表示と }\blkref{claim_root_of_unity_inverse_is_real_closed_conjugate}\bigr)\\
+&=2-2\gamma
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の加法}\bigr)\\
+&=1-2\gamma+(\gamma^2+\delta^2)
+&&\bigl(\because\ \gamma^2+\delta^2=1\bigr)\\
+&=(1-\gamma)^2+\delta^2
+&&\bigl(\because\ R\text{ の分配律}\bigr)\\
+&=c_\varsigma\cdot c_\varsigma
+&&\bigl(\because\ c_\varsigma\text{ の取り方}\bigr),\\[4pt]
+\Delta(x_c;\varpi,\varsigma)
+&=(x_c^2+2x_c-1)^2+x_c(1-x_c^2)\bigl((2-\varpi-\varpi^{-1})+(2-\varsigma-\varsigma^{-1})\bigr)
+&&\bigl(\because\ \blkref{claim_dispersion_positive_decomposition}\bigr)\\
+&=x_c(1-x_c^2)\bigl((2-\varpi-\varpi^{-1})+(2-\varsigma-\varsigma^{-1})\bigr)
+&&\bigl(\because\ x_c^2+2x_c-1=0,\ \blkref{def_critical_point}\bigr)\\
+&=x_c(1-x_c^2)\bigl(c_\varpi\cdot c_\varpi+c_\varsigma\cdot c_\varsigma\bigr)
+&&\bigl(\because\ \text{上の二つの等式}\bigr).
+\end{aligned}`),
+                  paragraph([
+                    "仮に ", math(String.raw`\Delta(x_c;\varpi,\varsigma)=0`), " とする。",
+                    math(String.raw`x_c(1-x_c^2)\ne0`), " なので ",
+                    math(String.raw`c_\varpi\cdot c_\varpi+c_\varsigma\cdot c_\varsigma=0`),
+                    " であり、", ref("claim_real_closed_sum_of_two_squares_zero"), " により ",
+                    math(String.raw`c_\varpi=c_\varsigma=0`), " である。すると ",
+                    math(String.raw`(1-\alpha)^2+\beta^2=0\cdot0=0`), " なので、",
+                    ref("claim_real_closed_sum_of_two_squares_zero"), " を ",
+                    math(String.raw`1-\alpha,\beta\in R`), " へ適用して ",
+                    math(String.raw`\alpha=1`), "、", math(String.raw`\beta=0`), "、従って ",
+                    math(String.raw`\varpi=1+0\cdot\omega=1`), " である。同様に ",
+                    math(String.raw`\varsigma=1`), " である。しかし ",
+                    math(String.raw`(a,b)\ne(0,0)`), " なので ",
+                    ref("def_horizontal_twisted_modes"), " と ", ref("def_vertical_twisted_modes"),
+                    " により ", math(String.raw`(1,1)\notin\mathcal U_a\times\mathcal W_b`),
+                    " である（", math(String.raw`1^L=1\ne-1`), "）。ゆえに各分散因子は零でない。",
+                    ref("claim_dispersion_mode_product"), " と ",
+                    ref("claim_determinant_signed_even_subgraph_square"), " から",
+                  ]),
+                  displayMath(String.raw`\begin{aligned}
+Q_L^{a,b}(x_c)^2
+&=D_L^{a,b}(x_c)
+&&\bigl(\because\ \blkref{claim_determinant_signed_even_subgraph_square}\bigr)\\
+&=\prod_{(\varpi,\varsigma)\in\mathcal U_a\times\mathcal W_b}\Delta(x_c;\varpi,\varsigma)
+&&\bigl(\because\ \blkref{claim_dispersion_mode_product}\bigr)\\
+&\ne0
+&&\bigl(\because\ \text{非零因子の有限積は非零}\bigr).
+\end{aligned}`),
+                  paragraph([
+                    "従って ", math(String.raw`Q_L^{a,b}(x_c)\ne0`), " である。",
+                    ref("claim_signed_even_subgraph_duality_up_to_sign"), " を ",
+                    math(String.raw`x=x_c`), " で評価すると",
+                  ]),
+                  displayMath(String.raw`\begin{aligned}
+2^NQ_L^{a,b}(x_c)
+&=(1+x_c)^{2N}Q_L^{a,b}(\mathrm{KW}(x_c))
+&&\bigl(\because\ (1+x_c)^2=2,\ \mathrm{KW}(x_c)=x_c\bigr)\\
+&=\epsilon_L^{a,b}2^NQ_L^{a,b}(x_c)
+&&\bigl(\because\ \blkref{claim_signed_even_subgraph_duality_up_to_sign}\bigr).
+\end{aligned}`),
+                  displayMath(String.raw`\begin{aligned}
+\epsilon_L^{a,b}
+&=\frac{\epsilon_L^{a,b}2^NQ_L^{a,b}(x_c)}{2^NQ_L^{a,b}(x_c)}
+&&\bigl(\because\ Q_L^{a,b}(x_c)\ne0,\ 2^N\ne0\bigr)\\
+&=\frac{2^NQ_L^{a,b}(x_c)}{2^NQ_L^{a,b}(x_c)}
+&&\bigl(\because\ \text{直前の等式}\bigr)\\
+&=1
+&&\bigl(\because\ Q_L^{a,b}(x_c)\ne0,\ 2^N\ne0\bigr).
+\end{aligned}`),
+                  paragraph([
+                    "次に ", math(String.raw`(a,b)=(0,0)`), " とする。",
+                    ref("def_signed_even_subgraph_polynomial"), " より、空の偶部分グラフだけが定数項へ寄与し、",
+                    math(String.raw`Q_L^{a,b}(0)=1`), " は四つのスピン構造すべてで成り立つ。",
+                    "上の三つの符号と ", ref("claim_signed_even_subgraph_duality_up_to_sign"),
+                    " を ", math(String.raw`x=0`), " で評価すると、非自明な三つの ",
+                    math(String.raw`(a,b)`), " について ", math(String.raw`Q_L^{a,b}(1)=2^N`), " である。",
+                    ref("claim_finite_torus_polynomial"), "、", ref("claim_coefficient_representation"),
+                    " と ", ref("claim_coefficient_sum"), " により",
+                  ]),
+                  displayMath(String.raw`\begin{aligned}
+Q_L^{0,0}(1)
+&=2Z_L(1)-\sum_{(a,b)\in\mathcal S\setminus\{(0,0)\}}Q_L^{a,b}(1)
+&&\bigl(\because\ \blkref{claim_finite_torus_polynomial}\bigr)\\
+&=2\cdot2^N-3\cdot2^N
+&&\bigl(\because\ \blkref{claim_coefficient_representation},\ \blkref{claim_coefficient_sum}\text{ と上の三つの評価}\bigr)\\
+&=-2^N
+&&\bigl(\because\ \mathbb Z\text{ の四則}\bigr)
+\end{aligned}`),
+                  paragraph([
+                    "一方、", ref("claim_signed_even_subgraph_duality_up_to_sign"),
+                    " を ", math(String.raw`x=0`), "、", math(String.raw`(a,b)=(0,0)`),
+                    " で評価すると",
+                  ]),
+                  displayMath(String.raw`\begin{aligned}
+Q_L^{0,0}(1)
+&=(1+0)^{2N}Q_L^{0,0}(\mathrm{KW}(0))
+&&\bigl(\because\ \mathrm{KW}(0)=1,\ \blkref{def_kw_dual_transform}\bigr)\\
+&=\epsilon_L^{0,0}2^NQ_L^{0,0}(0)
+&&\bigl(\because\ \blkref{claim_signed_even_subgraph_duality_up_to_sign}\bigr)\\
+&=\epsilon_L^{0,0}2^N
+&&\bigl(\because\ Q_L^{0,0}(0)=1,\ \blkref{def_signed_even_subgraph_polynomial}\bigr)
+\end{aligned}`),
+                  displayMath(String.raw`\begin{aligned}
+\epsilon_L^{0,0}
+&=\frac{Q_L^{0,0}(1)}{2^N}
+&&\bigl(\because\ Q_L^{0,0}(1)=\epsilon_L^{0,0}2^N,\ 2^N\ne0,\ \blkref{claim_signed_even_subgraph_duality_up_to_sign}\bigr)\\
+&=-1
+&&\bigl(\because\ Q_L^{0,0}(1)=-2^N,\ 2^N\ne0,\ \blkref{claim_finite_torus_polynomial},\ \blkref{claim_coefficient_representation},\ \blkref{claim_coefficient_sum}\bigr)
+\end{aligned}`),
+    ],
+  },
 ]);

@@ -11,22 +11,6 @@ namespace Ising2DLambda.KacWard
 open Ising2DLambda.AlgebraicEigenvalue
 open scoped BigOperators
 
-lemma directionStandardRepresentative_nonneg (d : ZMod 4) :
-    0 ≤ directionStandardRepresentative d := Int.natCast_nonneg _
-
-lemma directionStandardRepresentative_lt_four (d : ZMod 4) :
-    directionStandardRepresentative d < 4 := by
-  have h := ZMod.val_lt d
-  unfold directionStandardRepresentative
-  omega
-
-lemma directionStandardRepresentative_eq_zero_or_one_or_two_or_three (d : ZMod 4) :
-    directionStandardRepresentative d = 0 ∨ directionStandardRepresentative d = 1 ∨
-      directionStandardRepresentative d = 2 ∨ directionStandardRepresentative d = 3 := by
-  have hnonneg := directionStandardRepresentative_nonneg d
-  have hlt := directionStandardRepresentative_lt_four d
-  omega
-
 /-- 実際の二つの切断線とねじれから得る、自然数値の偶奇。 -/
 def twistParity {L : ℕ} (s : SpinStructure) (e : OrientedEdge L) : ℕ :=
   (s.1.toNat * horizontalSeamParity e + s.2.toNat * verticalSeamParity e) % 2

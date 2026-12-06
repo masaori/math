@@ -65,8 +65,8 @@ theorem signedEvenSubgraphValue_ne_zero (data : RealClosedSubfieldData) {L : ℕ
     exact ne_of_gt (hsign.1 hc)
   · -- `q² + 2q − 1 > 0`: `(0,0)` だけ負、残りは正
     by_cases hs : s = (false, false)
-    · exact ne_of_lt ((hsign.2 hc).1 hs)
-    · exact ne_of_gt ((hsign.2 hc).2 hs)
+    · exact ne_of_lt ((hsign.2.1 hc).1 hs)
+    · exact ne_of_gt ((hsign.2.1 hc).2 hs)
 
 /-- `M^abs_L(q) > 0`（`M^abs_L(q) ≥ |Q^{0,0}_L(q)| > 0`）。 -/
 theorem signedEvenSubgraphAbsMax_pos (data : RealClosedSubfieldData) {L : ℕ} [NeZero L]

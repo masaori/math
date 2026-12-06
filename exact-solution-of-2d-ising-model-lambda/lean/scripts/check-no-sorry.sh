@@ -73,12 +73,6 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.algebraicNumbersEnumeration
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.algebraicExtensionEnumeration
   Ising2DLambda.AlgebraicEigenvalue.algebraicNumbersEnumeration_from_necSuf
-  Ising2DLambda.KacWard.signedEvenSubgraphDuality_nontrivial_positive_sign
-  Ising2DLambda.NecSuf.KacWard.duality_nontrivial_positive_sign
-  Ising2DLambda.KacWard.signedEvenSubgraphDuality_nontrivial_positive_sign_from_necSuf
-  Ising2DLambda.KacWard.signedEvenSubgraphDuality_trivial_negative_sign
-  Ising2DLambda.NecSuf.KacWard.duality_trivial_negative_sign
-  Ising2DLambda.KacWard.signedEvenSubgraphDuality_trivial_negative_sign_from_necSuf
   Ising2DLambda.KacWard.signedEvenSubgraph_critical_nonzero
   Ising2DLambda.NecSuf.KacWard.signed_value_nonzero_of_mode_product
   Ising2DLambda.KacWard.signedEvenSubgraph_critical_nonzero_from_necSuf
@@ -582,9 +576,6 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.mappedMatrices_mul_inverse_necSuf
   Ising2DLambda.KacWard.polynomialDiagonalGauge_mul_inverse_from_necSuf
   Ising2DLambda.KacWard.directionStandardRepresentative
-  Ising2DLambda.KacWard.directionStandardRepresentative_nonneg
-  Ising2DLambda.KacWard.directionStandardRepresentative_lt_four
-  Ising2DLambda.KacWard.directionStandardRepresentative_eq_zero_or_one_or_two_or_three
   Ising2DLambda.KacWard.twistParity
   Ising2DLambda.KacWard.twistParity_lt_two
   Ising2DLambda.KacWard.twistParity_eq_zero_or_one
@@ -702,8 +693,6 @@ targets=(
   Ising2DLambda.KacWard.movedOrbitWeight_phase_twist
   Ising2DLambda.KacWard.movedOrbitWeight_phase_twist_from_necSuf
   Ising2DLambda.NecSuf.KacWard.arfFourierSignProjection_necSuf
-  Ising2DLambda.KacWard.arfFourierSignProjection
-  Ising2DLambda.KacWard.arfFourierSignProjection_from_necSuf
   Ising2DLambda.NecSuf.KacWard.reverseBool_involutive
   Ising2DLambda.NecSuf.KacWard.reverseBool_ne
   Ising2DLambda.NecSuf.KacWard.card_bool_product
@@ -2058,9 +2047,6 @@ targets=(
   Ising2DLambda.CriticalExponent.leadingDistance_pinching_implies_predicate
   Ising2DLambda.NecSuf.CriticalExponent.pinch_bound_necSuf
   Ising2DLambda.CriticalExponent.leadingDistance_pinching_implies_predicate_from_necSuf
-  Ising2DLambda.KacWard.kacWardDeterminant_coeff_zero
-  Ising2DLambda.NecSuf.KacWard.det_one_sub_X_mul_coeff_zero
-  Ising2DLambda.KacWard.kacWardDeterminant_coeff_zero_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarPolynomialSquareRoot_unique
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.polynomialSquareRoot_unique_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarPolynomialSquareRoot_unique_from_necSuf
@@ -2145,9 +2131,6 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.contactSplitConnections_necSuf
   Ising2DLambda.NecSuf.KacWard.two_point_sum_difference_necSuf
   Ising2DLambda.NecSuf.KacWard.exclusive_split_witness_descent_necSuf
-  Ising2DLambda.NecSuf.KacWard.determinantEntryProduct_ne_zero_iff
-  Ising2DLambda.KacWard.kacWardDeterminantEntryProduct_ne_zero_iff
-  Ising2DLambda.KacWard.kacWardDeterminantEntryProduct_ne_zero_from_necSuf
   Ising2DLambda.NecSuf.KacWard.sign_transposition
   Ising2DLambda.NecSuf.KacWard.sign_noncommProd
   Ising2DLambda.NecSuf.KacWard.transpositionChain_apply_of_notMem

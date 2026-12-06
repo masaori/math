@@ -708,7 +708,6 @@ export const ALL_LABELS = [
   "claim_shifted_mode_riemann_sums",
   "claim_short_pair_coefficient_nonzero",
   "claim_short_pair_rotation_phase_nonzero",
-  "claim_signed_even_subgraph_duality_sign",
   "claim_signed_even_subgraph_duality_up_to_sign",
   "claim_signed_even_subgraph_orbit_product",
   "claim_signed_even_subgraph_rational_sign",

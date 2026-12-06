@@ -187,7 +187,10 @@ theorem signedEvenSubgraphPolynomial_rational_sign (data : RealClosedSubfieldDat
               (Int.castRingHom ℚ)).eval q < 0) ∧
           (s ≠ (false, false) →
             0 < ((signedEvenSubgraphPolynomial L (spinComponentFin s.1) (spinComponentFin s.2)).map
-              (Int.castRingHom ℚ)).eval q)) := by
+              (Int.castRingHom ℚ)).eval q)) ∧
+      q ^ 2 + 2 * q - 1 ≠ 0 := by
+  -- 本文の第一段: `q² + 2q − 1 ≠ 0`
+  have hc0 := rationalPoint_selfDualQuadratic_ne_zero q
   set Qq := ((signedEvenSubgraphPolynomial L (spinComponentFin s.1) (spinComponentFin s.2)).map
     (Int.castRingHom ℚ)).eval q with hQq
   set c : ℚ := q ^ 2 + 2 * q - 1 with hc
@@ -211,7 +214,7 @@ theorem signedEvenSubgraphPolynomial_rational_sign (data : RealClosedSubfieldDat
         exact Finset.mem_singleton.mp this) hne
   by_cases hs : s = (false, false)
   · rw [if_pos hs, Finset.prod_singleton, hF11] at hsplit
-    refine ⟨fun hcneg => ?_, fun hcpos => ⟨fun _ => ?_, fun hs' => absurd hs hs'⟩⟩
+    refine ⟨fun hcneg => ?_, fun hcpos => ⟨fun _ => ?_, fun hs' => absurd hs hs'⟩, hc0⟩
     · -- `q² + 2q − 1 < 0`: `−(q² + 2q − 1) > 0` も正なので全因子が正
       apply rat_pos_of_rPositive data
       rw [← hPQ, hsplit]
@@ -237,6 +240,6 @@ theorem signedEvenSubgraphPolynomial_rational_sign (data : RealClosedSubfieldDat
       apply rat_pos_of_rPositive data
       rw [← hPQ, hsplit]
       exact hrest
-    exact ⟨fun _ => hpos, fun _ => ⟨fun hs' => absurd hs' hs, fun _ => hpos⟩⟩
+    exact ⟨fun _ => hpos, fun _ => ⟨fun hs' => absurd hs' hs, fun _ => hpos⟩, hc0⟩
 
 end Ising2DLambda.KacWard
