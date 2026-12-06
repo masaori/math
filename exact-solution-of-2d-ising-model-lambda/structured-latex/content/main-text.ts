@@ -21424,7 +21424,13 @@ W_{\upsilon}(w)&:=[\tau(c_1),\upsilon(\tau(c_1)),\ldots,\tau(c_m),\upsilon(\tau(
                       displayMath(String.raw`\tau(c)\notin C\quad\bigl(\because\ \blkref{claim_matching_pair_coloring_alternates}\bigr)`),
                       displayMath(String.raw`\tau(c)\ne c\quad\bigl(\because\ \blkref{def_fixed_point_free_involution}\bigr)`),
                       displayMath(String.raw`\tau(\tau(c))=c\quad\bigl(\because\ \blkref{def_fixed_point_free_involution}\bigr)`),
-                      paragraph(["相異なる ", math(String.raw`c,d\in C`), " に対して二組 ", math(String.raw`\{c,\tau(c)\}`), " と ", math(String.raw`\{d,\tau(d)\}`), " が元を共有すると仮定する。", math(String.raw`c=d`), " は列 ", math(String.raw`w`), " の重複なしに反し、", math(String.raw`c=\tau(d)`), " と ", math(String.raw`\tau(c)=d`), " は第一色と第二色の排反に反する。残る ", math(String.raw`\tau(c)=\tau(d)`), " は対合性から ", math(String.raw`c=d`), " を含意する。よって列 ", math(String.raw`W_\tau(w)`), " に重複はない。"]),
+                      paragraph(["相異なる ", math(String.raw`c,d\in C`), " に対して二組 ", math(String.raw`\{c,\tau(c)\}`), " と ", math(String.raw`\{d,\tau(d)\}`), " が元を共有すると仮定する。", math(String.raw`c=d`), " は列 ", math(String.raw`w`), " の重複なしに反し、", math(String.raw`c=\tau(d)`), " と ", math(String.raw`\tau(c)=d`), " は第一色と第二色の排反に反する。残る ", math(String.raw`\tau(c)=\tau(d)`), " の場合は"]),
+                      displayMath(String.raw`\begin{aligned}
+c&=\tau(\tau(c))&&\bigl(\because\ \blkref{def_fixed_point_free_involution}\bigr)\\
+&=\tau(\tau(d))&&\bigl(\because\ \tau(c)=\tau(d)\text{ の仮定}\bigr)\\
+&=d&&\bigl(\because\ \blkref{def_fixed_point_free_involution}\bigr)
+\end{aligned}`),
+                      paragraph(["となり、相異なる ", math(String.raw`c,d`), " に反する。よって列 ", math(String.raw`W_\tau(w)`), " に重複はない。"]),
                       paragraph(["任意の ", math(String.raw`x\in\mathcal J`), " を取る。", math(String.raw`x\in C`), " なら ", math(String.raw`x`), " は ", math(String.raw`w`), " のある項 ", math(String.raw`c_r`), " に等しいので ", math(String.raw`W_\tau(w)`), " に現れる。", math(String.raw`x\notin C`), " なら ", ref("claim_matching_pair_coloring_alternates"), " により ", math(String.raw`\tau(x)\in C`), " である。このとき ", math(String.raw`\tau(x)=c_r`), " となる ", math(String.raw`r`), " があり、"]),
                       displayMath(String.raw`\begin{aligned}
 x&=\tau(\tau(x))&&\bigl(\because\ \blkref{def_fixed_point_free_involution}\bigr)\\

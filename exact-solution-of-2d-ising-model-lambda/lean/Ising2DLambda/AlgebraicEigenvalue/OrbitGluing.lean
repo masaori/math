@@ -138,7 +138,7 @@ theorem orbitRestriction_gluePerm {α : OrbitFamily L} (hbij : OrbitFamilyBiject
     orbitRestriction (gluePerm_orbitPreserving hbij) hO = α O := by
   funext τ
   refine Subtype.ext ?_
-  show glueFun α τ.1 = (α O τ).1
-  rw [glueFun_apply_of_mem α hO τ.2, Subtype.coe_eta]
+  show gluePerm hbij τ.1 = (α O τ).1
+  rw [gluePerm_apply, glueFun_apply_of_mem α hO τ.2, Subtype.coe_eta]
 
 end Ising2DLambda.AlgebraicEigenvalue
