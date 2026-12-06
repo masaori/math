@@ -1200,7 +1200,6 @@ targets=(
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.eigenspace_smul_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarVectorSmul_comm
   Ising2DLambda.AlgebraicEigenvalue.qbarEigenspace_smul_from_necSuf
-  Ising2DLambda.KacWard.projectedPlaneCycleLift_translation_and_winding_zero
   Ising2DLambda.NecSuf.KacWard.projected_cycle_lift_translation_necSuf
   Ising2DLambda.KacWard.projectedPlaneCycleLift_translation_and_winding_zero_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarIdentity_action
@@ -2072,7 +2071,6 @@ targets=(
   Ising2DLambda.KacWard.four_dvd_cyclicTotalTurning
   Ising2DLambda.KacWard.cyclicTotalTurning_residue_eq_zero_from_necSuf
   Ising2DLambda.NecSuf.KacWard.dvd_four_bounded_mem_necSuf
-  Ising2DLambda.KacWard.reconnection_turning_difference
   Ising2DLambda.KacWard.reconnection_turning_difference_from_necSuf
   Ising2DLambda.NecSuf.KacWard.transverse_crossing_symmetric_necSuf
   Ising2DLambda.KacWard.transverse_crossing_symmetric
@@ -2103,16 +2101,11 @@ targets=(
   Ising2DLambda.KacWard.smoothedSuccessorMap
   Ising2DLambda.KacWard.smoothedExitEdge_eq_map
   Ising2DLambda.KacWard.smoothedSuccessorMap_from_necSuf
-  Ising2DLambda.KacWard.smoothing_cyclic_turning_invariance
-  Ising2DLambda.KacWard.smoothing_cyclic_turning_invariance_from_necSuf
   Ising2DLambda.NecSuf.KacWard.smoothing_split_closed_connections_necSuf
-  Ising2DLambda.KacWard.smoothing_split_closed_connections
   Ising2DLambda.KacWard.smoothing_split_closed_connections_from_necSuf
   Ising2DLambda.NecSuf.KacWard.interval_split_sum_necSuf
-  Ising2DLambda.KacWard.smoothing_split_turning_sum
   Ising2DLambda.KacWard.smoothing_split_turning_sum_from_necSuf
   Ising2DLambda.NecSuf.KacWard.interval_split_parity_pair_necSuf
-  Ising2DLambda.KacWard.smoothing_split_seam_parity
   Ising2DLambda.KacWard.smoothing_split_seam_parity_from_necSuf
   Ising2DLambda.NecSuf.KacWard.three_way_filter_card_necSuf
   Ising2DLambda.KacWard.smoothing_split_crossing_partition
@@ -2183,7 +2176,6 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.periodic_lift_coordinate_eq_base_necSuf
   Ising2DLambda.KacWard.periodicPlaneLift_transverseCoordinate_eq_base
   Ising2DLambda.KacWard.periodicPlaneLift_transverseCoordinate_eq_base_from_necSuf
-  Ising2DLambda.KacWard.periodicPlaneLift_transverseCoordinate_range_finite
   Ising2DLambda.NecSuf.KacWard.twoPhaseStaircase_step_necSuf
   Ising2DLambda.NecSuf.KacWard.twoPhaseStaircase_injOn_necSuf
   Ising2DLambda.KacWard.windingTransverseStaircase_step_increase
@@ -2218,7 +2210,6 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.fourPartRepeated_cyclicAdjacentSum_difference_necSuf
   Ising2DLambda.KacWard.fourPartRepeated_cyclicTurning_difference
   Ising2DLambda.KacWard.fourPartRepeated_cyclicTurning_difference_from_necSuf
-  Ising2DLambda.KacWard.directionPairTurning_eq_turnValue
   Ising2DLambda.KacWard.cellBoundary_turn_sum
   Ising2DLambda.KacWard.interiorCellsOfWalk_boundary_turn_sum
   Ising2DLambda.NecSuf.KacWard.boundary_turn_sum

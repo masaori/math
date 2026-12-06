@@ -1,5 +1,5 @@
 /- 具体版が必要十分版の特殊化として得られることの導出。 -/
-import Ising2DLambda.KacWard.SmoothingSplitSeamParity
+import Ising2DLambda.KacWard.Basic
 import Ising2DLambda.NecSuf.KacWard.SmoothingSplitSeamParity
 
 namespace Ising2DLambda.KacWard
@@ -16,6 +16,7 @@ theorem smoothing_split_seam_parity_from_necSuf {L : ℕ}
           + ∑ r ∈ Finset.Ioc 0 k, vertical (edge r)) % 2) % 2) =
     ((∑ r ∈ Finset.Ioc 0 m, horizontal (edge r)) % 2,
       (∑ r ∈ Finset.Ioc 0 m, vertical (edge r)) % 2) :=
-  smoothing_split_seam_parity horizontal vertical edge m k l hkl hlm
+  Ising2DLambda.NecSuf.KacWard.interval_split_parity_pair_necSuf
+    (fun r => horizontal (edge r)) (fun r => vertical (edge r)) m k l (le_of_lt hkl) hlm
 
 end Ising2DLambda.KacWard

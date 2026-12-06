@@ -1204,7 +1204,6 @@ import Ising2DLambda.KacWard.ClosedWalkRotationPhase
 import Ising2DLambda.NecSuf.KacWard.CyclicTurningVanishes
 import Ising2DLambda.KacWard.CyclicTurningVanishes
 import Ising2DLambda.NecSuf.KacWard.ReconnectionTurningDifference
-import Ising2DLambda.KacWard.ReconnectionTurningDifference
 import Ising2DLambda.NecSuf.KacWard.TransverseCrossing
 import Ising2DLambda.KacWard.TransverseCrossing
 import Ising2DLambda.NecSuf.KacWard.ClosedWalkPasses
@@ -1235,8 +1234,6 @@ import Ising2DLambda.NecSuf.KacWard.SmoothedSuccessorMap
 import Ising2DLambda.KacWard.SmoothedSuccessorMap
 import Ising2DLambda.NecSuf.KacWard.SmoothingIndexBlocks
 import Ising2DLambda.KacWard.SmoothingIndexBlocks
-import Ising2DLambda.NecSuf.KacWard.SmoothedSplitEdgeSequences
-import Ising2DLambda.KacWard.SmoothedSplitEdgeSequences
 import Ising2DLambda.NecSuf.KacWard.SmoothedSplitClosedWalks
 import Ising2DLambda.KacWard.SmoothedSplitClosedWalks
 import Ising2DLambda.NecSuf.KacWard.SplitMutualCrossingNumber
@@ -1252,18 +1249,14 @@ import Ising2DLambda.KacWard.SmoothingOtherVertexInvariance
 import Ising2DLambda.NecSuf.KacWard.SmoothingCrossingNumberUpdate
 import Ising2DLambda.KacWard.SmoothingCrossingNumberUpdate
 import Ising2DLambda.NecSuf.KacWard.SmoothingTurningInvariance
-import Ising2DLambda.KacWard.SmoothingTurningInvariance
 import Ising2DLambda.NecSuf.KacWard.SmoothingClosedWalkSplit
-import Ising2DLambda.KacWard.SmoothingClosedWalkSplit
 import Ising2DLambda.NecSuf.KacWard.SmoothingSplitTurningSum
-import Ising2DLambda.KacWard.SmoothingSplitTurningSum
 import Ising2DLambda.KacWard.SmoothingSplitTurningSumFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.SmoothingSplitWalkTurningSum
 import Ising2DLambda.KacWard.SmoothingSplitWalkTurningSum
 import Ising2DLambda.NecSuf.KacWard.SmoothingCyclicTurningInvarianceWalk
 import Ising2DLambda.KacWard.SmoothingCyclicTurningInvarianceWalk
 import Ising2DLambda.NecSuf.KacWard.SmoothingSplitSeamParity
-import Ising2DLambda.KacWard.SmoothingSplitSeamParity
 import Ising2DLambda.NecSuf.KacWard.SmoothingSplitWalkSeamParity
 import Ising2DLambda.KacWard.SmoothingSplitWalkSeamParity
 import Ising2DLambda.NecSuf.KacWard.SmoothingSplitCrossingPartition
@@ -1479,7 +1472,6 @@ import Ising2DLambda.KacWard.EdgeDistinctCrossingStraightVisits
 import Ising2DLambda.NecSuf.KacWard.EdgeDistinctSmoothingCrossingParity
 import Ising2DLambda.KacWard.EdgeDistinctSmoothingCrossingParity
 import Ising2DLambda.NecSuf.KacWard.ProjectedPlaneCycleLiftTranslation
-import Ising2DLambda.KacWard.ProjectedPlaneCycleLiftTranslation
 import Ising2DLambda.KacWard.ProjectedPlaneCycleLiftTranslationFromNecSuf
 import Ising2DLambda.KacWard.ProjectedPlaneCycleLiftOfWalk
 import Ising2DLambda.NecSuf.KacWard.OneSidedClosureProjectionCyclicTurning
@@ -2372,7 +2364,6 @@ import Ising2DLambda.KacWard.TotalTurningFromNecSuf
 import Ising2DLambda.KacWard.ShortPairCoefficientNonzeroFromNecSuf
 import Ising2DLambda.KacWard.ShortPairRotationPhaseNonzeroFromNecSuf
 import Ising2DLambda.KacWard.SmoothedSplitClosedWalksFromNecSuf
-import Ising2DLambda.KacWard.SmoothedSplitEdgeSequencesFromNecSuf
 import Ising2DLambda.KacWard.SmoothingClosedWalkSplitFromNecSuf
 import Ising2DLambda.KacWard.SmoothingCrossingNumberUpdateFromNecSuf
 import Ising2DLambda.KacWard.SmoothingIndexBlocksFromNecSuf

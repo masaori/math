@@ -20,7 +20,7 @@
 - 「`f_l = e_{k+1}` なので `γ_A` は閉じる」「`f_k = e_{σ(l)}` なので `γ_B` も閉じる」:
   `smoothedSplitWalkA_closed`・`smoothedSplitWalkB_closed`。
 -/
-import Ising2DLambda.KacWard.SmoothedSplitEdgeSequences
+import Ising2DLambda.KacWard.SmoothingIndexBlocks
 import Ising2DLambda.KacWard.DisjointWalkMutualCrossing
 
 namespace Ising2DLambda.KacWard

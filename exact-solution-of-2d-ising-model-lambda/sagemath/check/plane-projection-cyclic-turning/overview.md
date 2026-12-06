@@ -21,7 +21,7 @@
 実行: `sage sagemath/check/plane-projection-cyclic-turning/check.sage`
 
 Lean の数値表は逆向きの対に零を割り当てて全域に拡張している。
-`directionPairTurning_eq_turnValue` が有効な三回転で本文の表と一致することを保証する。
+`stepTurning_eq_directionPairTurning` が非後退な接続で本文の表（`def_step_turning`）と一致することを保証する。
 具体版は辺番号の方向表と各有限和の置換を行い、必要十分版は内部隣接対と
 閉じ目の重みの一致だけを可換加法モノイドへ抽出する。
 

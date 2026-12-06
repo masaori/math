@@ -42,7 +42,8 @@ theorem planeLift_coordinates {L m : ℕ} [NeZero L]
        residueRepresentative L (planeLiftVertex γ k).2 + (L : ℤ) * horizontalPrefix γ k) := by
   induction k using Fin.induction with
   | zero =>
-    simp [planeLift_zero, planeLiftVertex, verticalPrefix, horizontalPrefix,
+    rw [planeLift_zero]
+    simp [planeLiftVertex, verticalPrefix, horizontalPrefix,
       residueRepresentative]
   | succ k ih =>
     have hsrc := planeLiftVertex_succ_source γ hγ k

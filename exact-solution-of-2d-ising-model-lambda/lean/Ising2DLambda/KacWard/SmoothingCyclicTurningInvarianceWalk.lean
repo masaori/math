@@ -11,9 +11,8 @@
 - 第二の準備の四つの接続: 横断の第一・第二成分（元の接続）と、
   `def_smoothed_cyclic_total_turning` の確認 `swappedExit_mem_nonbacktrackingSuccessors`（交換分）。
 - 「`claim_reconnection_turning_difference` を `e = e_k`、`e' = e_l`、`f = e_{σ(k)}`、`f' = e_{σ(l)}` に適用」:
-  `edge_reconnection_turning_difference`。その主張の具体版 `reconnection_turning_difference` は方向番号と
-  回転を仮定で受けるので、ここでは実際の向き付き辺について同じ証明（`step_advances_direction` の
-  四つの適用 → 二つの鎖 → 剰余の一致 → 4 の整除 → 値域）を書く。
+  その主張の具体版 `edge_reconnection_turning_difference`（実際の向き付き辺について、`step_advances_direction` の
+  四つの適用 → 二つの鎖 → 剰余の一致 → 4 の整除 → 値域）。
 - 「`−S ∈ {−4,0,4}`、`S ∈ {−4,0,4}`、`−2 ≤ S ≤ 2` から `S = 0`」: `stepTurning_mem` の場合分けと整数の線型算術。
 - 式変形の一行目〜六行目（二項を分ける → `f_r` の定義 → `S = 0` → 第一の準備 → 二項を戻す）:
   `sum_split_two_indices` と `smoothedExitEdge_of_ne`。

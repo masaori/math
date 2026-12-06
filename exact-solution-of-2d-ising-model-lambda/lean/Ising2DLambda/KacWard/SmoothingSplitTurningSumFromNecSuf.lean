@@ -3,7 +3,6 @@
 必要十分版 `interval_split_sum_necSuf`（加法可換モノイドの値の区間分割）の特殊化として得られることの記録。
 各項を平滑化後の出辺の項へ書き換える段は具体版と同じで、区間の合併だけを必要十分版で行う。
 -/
-import Ising2DLambda.KacWard.SmoothingSplitTurningSum
 import Ising2DLambda.NecSuf.KacWard.SmoothingSplitTurningSum
 
 namespace Ising2DLambda.KacWard

@@ -36,10 +36,6 @@ theorem directionPairTurning_reversed (a b : ZMod 4) :
   fin_cases a <;> fin_cases b <;>
     decide
 
-theorem directionPairTurning_eq_turnValue (a : ZMod 4) (turn : Turn) :
-    directionPairTurning a (a + (turnValue turn : ZMod 4)) = turnValue turn := by
-  fin_cases a <;> cases turn <;> decide
-
 theorem projectedUnitStep_direction (L : ℕ) [NeZero L] (p u : ℤ × ℤ) :
     directionNumber (projectedUnitStep L p u) = unitStepDirection u := by
   have horizontal (i j : ZMod L) : (edgeOfRow L false i j).val < L ^ 2 := by

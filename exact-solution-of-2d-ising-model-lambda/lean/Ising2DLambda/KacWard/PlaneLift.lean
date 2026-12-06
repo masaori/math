@@ -30,12 +30,4 @@ def periodicPlaneLiftFromWalk {L m : ℕ} (γ : Fin (m + 1) → OrientedEdge L)
   periodicPlaneLift (m + 1) (planeLiftIntegerBase γ) L
     (verticalDirectedWindingNumber γ) (horizontalDirectedWindingNumber γ) k
 
-theorem periodicPlaneLiftFromWalk_eq {L m : ℕ}
-    (γ : Fin (m + 1) → OrientedEdge L) (k : ℤ) :
-    periodicPlaneLiftFromWalk γ k =
-      planeLiftIntegerBase γ (k % ((m + 1 : ℕ) : ℤ)) +
-        (k / ((m + 1 : ℕ) : ℤ)) •
-          windingShift L (verticalDirectedWindingNumber γ)
-            (horizontalDirectedWindingNumber γ) := rfl
-
 end Ising2DLambda.KacWard

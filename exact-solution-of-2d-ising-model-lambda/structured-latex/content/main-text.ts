@@ -77821,7 +77821,6 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                       habitat: "Z",
                       verification: ["sagemath/check/reconnection-turning-difference"],
                       lean: [
-                        "Ising2DLambda.KacWard.reconnection_turning_difference",
                         "Ising2DLambda.NecSuf.KacWard.dvd_four_bounded_mem_necSuf",
                         "Ising2DLambda.KacWard.reconnection_turning_difference_from_necSuf",
                         "Ising2DLambda.KacWard.edge_reconnection_turning_difference",
@@ -79296,26 +79295,6 @@ B:=I_m\setminus A=\{r\in I_m:\ r\le k\}\cup\{r\in I_m:\ l<r\}`),
                       title: { text: "平滑化で分かれる二本の辺列" },
                       labels: ["def_smoothed_split_edge_sequences"],
                       lean: [
-                        "Ising2DLambda.KacWard.smoothedSplitEdgeSequenceA",
-                        "Ising2DLambda.KacWard.smoothedSplitEdgeSequenceB",
-                        "Ising2DLambda.NecSuf.KacWard.smoothedSplitEdgeSequenceA",
-                        "Ising2DLambda.NecSuf.KacWard.smoothedSplitEdgeSequenceB",
-                        "Ising2DLambda.KacWard.smoothedSplitEdgeSequenceA_from_necSuf",
-                        "Ising2DLambda.KacWard.smoothedSplitEdgeSequenceB_from_necSuf",
-                        "Ising2DLambda.KacWard.smoothingIndexSequenceA",
-                        "Ising2DLambda.KacWard.smoothingIndexSequenceB",
-                        "Ising2DLambda.KacWard.smoothingIndexSequenceA_mem",
-                        "Ising2DLambda.KacWard.smoothingIndexSequenceB_mem",
-                        "Ising2DLambda.KacWard.smoothingIndexSequenceA_nodup",
-                        "Ising2DLambda.KacWard.smoothingIndexSequenceB_nodup",
-                        "Ising2DLambda.KacWard.smoothingIndexSequenceA_from_necSuf",
-                        "Ising2DLambda.KacWard.smoothingIndexSequenceB_from_necSuf",
-                        "Ising2DLambda.NecSuf.KacWard.smoothingIndexSequenceA_mem",
-                        "Ising2DLambda.NecSuf.KacWard.smoothingIndexSequenceB_mem",
-                        "Ising2DLambda.NecSuf.KacWard.smoothingIndexSequenceA_nodup",
-                        "Ising2DLambda.NecSuf.KacWard.smoothingIndexSequenceB_nodup",
-                        "Ising2DLambda.NecSuf.KacWard.smoothingIndexSequences_nonempty",
-                        "Ising2DLambda.KacWard.smoothedSplitEdgeSequences_nonempty",
                         "Ising2DLambda.KacWard.closedWalkSegment",
                         "Ising2DLambda.NecSuf.KacWard.cyclicSegment",
                         "Ising2DLambda.KacWard.closedWalkSegment_from_necSuf",
@@ -79364,7 +79343,6 @@ B:=I_m\setminus A=\{r\in I_m:\ r\le k\}\cup\{r\in I_m:\ l<r\}`),
                     habitat: "N",
                     verification: ["sagemath/check/smoothing-straight-visit-count"],
                     lean: [
-                      "Ising2DLambda.KacWard.smoothing_split_closed_connections",
                       "Ising2DLambda.NecSuf.KacWard.smoothing_split_closed_connections_necSuf",
                       "Ising2DLambda.KacWard.smoothing_split_closed_connections_from_necSuf",
                       "Ising2DLambda.KacWard.closedWalkSegment_closed",
@@ -80052,8 +80030,6 @@ d_k&=1-d_k
               habitat: "N",
               verification: ["sagemath/check/edge-simple-contact-split"],
               lean: [
-                "Ising2DLambda.KacWard.smoothing_split_seam_parity",
-                "Ising2DLambda.KacWard.contactSplit_seam_sum",
                 "Ising2DLambda.KacWard.closedWalk_contact_split_seam_parity",
                 "Ising2DLambda.NecSuf.KacWard.interval_split_parity_pair_necSuf",
                 "Ising2DLambda.KacWard.smoothing_split_seam_parity_from_necSuf",
@@ -87473,7 +87449,6 @@ t_{\circ}(\gamma)
                       lean: [
                         "Ising2DLambda.KacWard.periodicPlaneLift",
                         "Ising2DLambda.KacWard.periodicPlaneLiftFromWalk",
-                        "Ising2DLambda.KacWard.periodicPlaneLiftFromWalk_eq",
                         "Ising2DLambda.KacWard.planeLiftIntegerBase_step",
                         "Ising2DLambda.KacWard.planeLiftIntegerBase_endpoint",
                       ],
@@ -87641,7 +87616,6 @@ s(i_r)-s(i_{r'})
                       lean: [
                         "Ising2DLambda.KacWard.windingTransverseCoordinate",
                         "Ising2DLambda.KacWard.windingTransverseCoordinateFromWalk",
-                        "Ising2DLambda.KacWard.windingTransverseCoordinateFromWalk_apply",
                       ],
                       statement: [
                         paragraph([
@@ -87669,7 +87643,6 @@ s(i_r)-s(i_{r'})
                       "Ising2DLambda.KacWard.periodicPlaneLift_transverseCoordinate_eq_base",
                       "Ising2DLambda.NecSuf.KacWard.periodic_lift_coordinate_eq_base_necSuf",
                       "Ising2DLambda.KacWard.periodicPlaneLift_transverseCoordinate_eq_base_from_necSuf",
-                      "Ising2DLambda.KacWard.periodicPlaneLift_transverseCoordinate_range_finite",
                     ],
                     statement: [
                       paragraph([
@@ -87748,8 +87721,6 @@ s(i_r)-s(i_{r'})
                       habitat: "Z",
                       lean: [
                         "Ising2DLambda.KacWard.windingParallelCoordinate",
-                        "Ising2DLambda.KacWard.windingParallelCoordinateFromWalk",
-                        "Ising2DLambda.KacWard.windingParallelCoordinateFromWalk_apply",
                       ],
                       statement: [
                         paragraph([
@@ -89202,7 +89173,6 @@ cL W_{\perp}(\gamma)
                     labels: ["claim_projected_plane_cycle_lift_translation"],
                     habitat: "Z",
                     lean: [
-                      "Ising2DLambda.KacWard.projectedPlaneCycleLift_translation_and_winding_zero",
                       "Ising2DLambda.KacWard.projectedPlaneCycleLift_translation_and_winding_zero_ofWalk",
                       "Ising2DLambda.NecSuf.KacWard.projected_cycle_lift_translation_necSuf",
                       "Ising2DLambda.KacWard.projectedPlaneCycleLift_translation_and_winding_zero_from_necSuf",
