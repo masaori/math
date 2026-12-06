@@ -6,15 +6,6 @@ namespace Ising2DLambda.KacWard
 
 open Ising2DLambda.AlgebraicEigenvalue Polynomial
 
-/-- The actual dispersion factor after clearing the four denominators. -/
-theorem dispersionPolynomial_duality_cleared (varpi varsigma : Qbar) :
-    ((1 + (X : QbarPoly)) ^ 2 + (1 - X) ^ 2) ^ 2 -
-      (1 - X) * ((1 + X) ^ 2 - (1 - X) ^ 2) * (1 + X) *
-        (C varpi + C varpi⁻¹ + C varsigma + C varsigma⁻¹) =
-      4 * dispersionPolynomial varpi varsigma := by
-  unfold dispersionPolynomial
-  ring
-
 /-- The dispersion identity at one mode after evaluating the KW rational map:
 本文 `claim_dispersion_kw_duality` の等式 `(1+x)^4 Δ(KW(x); ϖ, ς) = 4 Δ(x; ϖ, ς)` を、
 定数の埋め込み `Qbar → Qbar(x)` の像で評価し、埋め込みの単射性で `Qbar` の等式へ戻したもの。 -/

@@ -9414,4 +9414,255 @@ M_{\mathcal D_0,\varnothing}(x)
 \end{aligned}`),
     ],
   },
+  {
+    id: "note_kac_ward_claim_twisted_fourier_left_inverse_archived",
+    targets: ["claim_twisted_fourier_right_inverse"],
+    title: { text: "不採用経路: 双対 Fourier 行列から作った逆候補は左逆である" },
+    body: [
+      paragraph(["どの証明も左逆の等式を引かないので本文に置かない。正方行列では右逆から左逆が従う。元の主張と証明を保存する。"]),
+      paragraph(["元の主張:"]),
+
+                  paragraph([
+                    "辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、スピン構造 ",
+                    math(String.raw`(a,b)\in\mathcal S`), " と ", ref("claim_edge_mode_index_bijection"),
+                    " の全単射 ", math(String.raw`\kappa:\vec E_L\to\mathcal M_{a,b}`),
+                    " を任意に固定する。", ref("def_twisted_fourier_matrix"), " と ",
+                    ref("def_dual_fourier_matrix_inverse_candidate"), " の ",
+                    math(String.raw`\overline{\mathbb Q}`), " 係数行列について",
+                  ]),
+                  displayMath(String.raw`G^{a,b,\kappa}F^{a,b,\kappa}=I_{\vec E_L}`),
+                  paragraph(["が成り立つ。実数体・複素数体は使わない。"]),
+      paragraph(["元の証明:"]),
+
+                  paragraph([
+                    "任意の ", math(String.raw`\vec g,\vec h\in\vec E_L`), " を取る。",
+                    math(String.raw`\kappa(\vec g)=(\varpi,\varsigma,\delta)`), "、",
+                    math(String.raw`\kappa(\vec h)=(\varpi',\varsigma',\delta')`),
+                    " と書く。", math(String.raw`\delta\ne\delta'`), " の場合は ",
+                    "「異なる方向の双対 Fourier ベクトルの内積は零である」", "、",
+                    math(String.raw`\delta=\delta'`), " の場合は ",
+                    "「同方向の双対 Fourier ベクトルの内積はモードを直交させる」",
+                    " を使う。全単射 ", math(String.raw`\kappa`), " により二つのモード添字が等しいことと ",
+                    math(String.raw`\vec g=\vec h`), " は同値である。",
+                    "角括弧 ", math(String.raw`[\vec g=\vec h]`), " は等しいとき一、異なるとき零の ",
+                    math(String.raw`\overline{\mathbb Q}`), " の値を表す。",
+                  ]),
+                  displayMath(String.raw`\begin{aligned}
+(G^{a,b,\kappa}F^{a,b,\kappa})_{\vec g,\vec h}
+&=\sum_{\vec e\in\vec E_L}G^{a,b,\kappa}_{\vec g,\vec e}F^{a,b,\kappa}_{\vec e,\vec h}
+&&\bigl(\because\ \text{行列積の定義}\bigr)\\
+&=L^{-2}\sum_{\vec e\in\vec E_L}
+\bar\psi^{\varpi,\varsigma,\delta}(\vec e)
+\psi^{\varpi',\varsigma',\delta'}(\vec e)
+&&\bigl(\because\ \blkref{def_dual_fourier_matrix_inverse_candidate},\ \blkref{def_twisted_fourier_matrix}\bigr)\\
+&=L^{-2}L^2\,[\vec g=\vec h]
+&&\bigl(\because\ \text{「異なる方向の双対 Fourier ベクトルの内積は零である」},\ \text{「同方向の双対 Fourier ベクトルの内積はモードを直交させる」},\ \kappa\text{ の単射性}\bigr)\\
+&=[\vec g=\vec h]
+&&\bigl(\because\ L\ge1\text{ と }\overline{\mathbb Q}\text{ の四則}\bigr)\\
+&=(I_{\vec E_L})_{\vec g,\vec h}
+&&\bigl(\because\ \text{恒等行列の定義}\bigr).
+\end{aligned}`),
+    ],
+  },
+  {
+    id: "note_kac_ward_claim_same_direction_dual_inner_orthogonality_archived",
+    targets: ["claim_twisted_fourier_right_inverse"],
+    title: { text: "不採用経路: 同方向の双対 Fourier ベクトルの内積はモードを直交させる" },
+    body: [
+      paragraph(["この直交性を引くのは左逆の等式の証明だけで、左逆の等式も本文に置かないので、本文に置かない。元の主張と証明を保存する。"]),
+      paragraph(["元の主張:"]),
+
+                  paragraph([
+                    "辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、スピン構造 ",
+                    math(String.raw`(a,b)\in\mathcal S`), "、二つのモード ",
+                    math(String.raw`(\varpi,\varsigma),(\varpi',\varsigma')\in\mathcal U_a\times\mathcal W_b`),
+                    " と方向番号 ", math(String.raw`\delta\in\mathbb Z/4\mathbb Z`), " を任意に取る。このとき ",
+                    math(String.raw`\overline{\mathbb Q}`), " の有限和について",
+                  ]),
+                  displayMath(String.raw`\sum_{\vec e\in\vec E_L}
+\bar\psi^{\varpi,\varsigma,\delta}(\vec e)
+\psi^{\varpi',\varsigma',\delta}(\vec e)
+=\begin{cases}L^2,&(\varpi,\varsigma)=(\varpi',\varsigma'),\\
+0,&(\varpi,\varsigma)\ne(\varpi',\varsigma').\end{cases}`),
+                  paragraph([
+                    "二つのベクトルは ", ref("def_dual_endpoint_mode_vector"), " と ",
+                    ref("def_endpoint_mode_vector"), " に従う。右辺の自然数は ",
+                    math(String.raw`\mathbb N\hookrightarrow\overline{\mathbb Q}`),
+                    " で移した値である。実数体・複素数体は使わない。",
+                  ]),
+      paragraph(["元の証明:"]),
+
+                  paragraph([
+                    math(String.raw`r:=\varpi'/\varpi`), " と ",
+                    math(String.raw`t:=\varsigma'/\varsigma`), " を ",
+                    math(String.raw`\overline{\mathbb Q}`), " に置く。モードは零でないので商が定義できる。",
+                    "「同じねじれの二つのモードの比は一の冪根である」", " より ",
+                    math(String.raw`r,t\in\mu_L`), " である。",
+                    ref("claim_target_direction_bijection"), " で終点と方向を再添字付けすると、",
+                    ref("def_lattice"), " と ", ref("def_residue_maps"),
+                    " により二つの座標の代表はそれぞれ ",
+                    math(String.raw`0,\ldots,L-1`), " を一度ずつ走る。",
+                  ]),
+                  displayMath(String.raw`\begin{aligned}
+\sum_{\vec e\in\vec E_L}\bar\psi^{\varpi,\varsigma,\delta}(\vec e)
+\psi^{\varpi',\varsigma',\delta}(\vec e)
+&=\sum_{(i,j)\in V_L}\varpi^{-s(j)}\varsigma^{-s(i)}
+(\varpi')^{s(j)}(\varsigma')^{s(i)}
+&&\bigl(\because\ \blkref{claim_target_direction_bijection},\ \blkref{def_dual_endpoint_mode_vector},\ \blkref{def_endpoint_mode_vector}\bigr)\\
+&=\sum_{(i,j)\in V_L}r^{s(j)}t^{s(i)}
+&&\bigl(\because\ r=\varpi'/\varpi,\ t=\varsigma'/\varsigma\text{ と体の冪法則}\bigr)\\
+&=\sum_{i=0}^{L-1}\sum_{j=0}^{L-1}r^jt^i
+&&\bigl(\because\ \blkref{def_lattice},\ \blkref{def_residue_maps}\text{ の代表による再添字付け}\bigr)\\
+&=\left(\sum_{j=0}^{L-1}r^j\right)
+\left(\sum_{i=0}^{L-1}t^i\right)
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の有限和の分配律}\bigr).
+\end{aligned}`),
+                  paragraph([
+                    math(String.raw`r=1`), " なら ",
+                    math(String.raw`\sum_{j=0}^{L-1}r^j=L`), " である。",
+                    math(String.raw`r\ne1`), " なら ", ref("claim_root_of_unity_geometric_sum_zero"),
+                    " によりその和は零である。縦の ", math(String.raw`t`), " も同じである。",
+                    "また、分母が零でないので ", math(String.raw`r=1\iff\varpi'=\varpi`),
+                    " および ", math(String.raw`t=1\iff\varsigma'=\varsigma`),
+                    " が体の四則から従う。ゆえに上の積はモードの組が等しい場合だけ ",
+                    math(String.raw`L^2`), " であり、それ以外は零である。",
+                  ]),
+    ],
+  },
+  {
+    id: "note_kac_ward_claim_distinct_direction_dual_inner_zero_archived",
+    targets: ["claim_twisted_fourier_right_inverse"],
+    title: { text: "不採用経路: 異なる方向の双対 Fourier ベクトルの内積は零である" },
+    body: [
+      paragraph(["この零を引くのは左逆の等式の証明だけで、左逆の等式も本文に置かないので、本文に置かない。元の主張と証明を保存する。"]),
+      paragraph(["元の主張:"]),
+
+                  paragraph([
+                    "辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、スピン構造 ",
+                    math(String.raw`(a,b)\in\mathcal S`), "、二つのモード ",
+                    math(String.raw`(\varpi,\varsigma),(\varpi',\varsigma')\in\mathcal U_a\times\mathcal W_b`),
+                    " と相異なる方向番号 ",
+                    math(String.raw`\delta,\delta'\in\mathbb Z/4\mathbb Z`), " を任意に取る。",
+                    "このとき ", math(String.raw`\overline{\mathbb Q}`), " の有限和について",
+                  ]),
+                  displayMath(String.raw`\sum_{\vec e\in\vec E_L}
+\bar\psi^{\varpi,\varsigma,\delta}(\vec e)
+\psi^{\varpi',\varsigma',\delta'}(\vec e)=0`),
+                  paragraph([
+                    "が成り立つ。向き付き辺集合は ", ref("def_oriented_edges"),
+                    "、二つのベクトルは ", ref("def_dual_endpoint_mode_vector"),
+                    " と ", ref("def_endpoint_mode_vector"), " に従う。",
+                    "実数体・複素数体は使わない。",
+                  ]),
+      paragraph(["元の証明:"]),
+
+                  paragraph([
+                    "任意の ", math(String.raw`\vec e\in\vec E_L`), " を取る。",
+                    math(String.raw`\operatorname{dir}(\vec e)=\delta`),
+                    " なら ", math(String.raw`\operatorname{dir}(\vec e)\ne\delta'`),
+                    " であり、そうでなければ双対ベクトルの成分が零である。",
+                    "したがって各項は零である。",
+                  ]),
+                  displayMath(String.raw`\begin{aligned}
+\sum_{\vec e\in\vec E_L}\bar\psi^{\varpi,\varsigma,\delta}(\vec e)
+\psi^{\varpi',\varsigma',\delta'}(\vec e)
+&=\sum_{\vec e\in\vec E_L}0
+&&\bigl(\because\ \blkref{def_dual_endpoint_mode_vector},\ \blkref{def_endpoint_mode_vector}\text{ と }\delta\ne\delta'\bigr)\\
+&=0&&\bigl(\because\ \overline{\mathbb Q}\text{ の有限和の零元}\bigr).
+\end{aligned}`),
+    ],
+  },
+  {
+    id: "note_kac_ward_claim_twisted_mode_ratio_root_archived",
+    targets: ["claim_twisted_fourier_right_inverse"],
+    title: { text: "不採用経路: 同じねじれの二つのモードの比は一の冪根である" },
+    body: [
+      paragraph(["この比の主張を引くのは同じ方向の双対内積の直交性の証明だけで、それも本文に置かないので、本文に置かない。元の主張と証明を保存する。"]),
+      paragraph(["元の主張:"]),
+
+                  paragraph([
+                    "辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " とスピン構造 ",
+                    math(String.raw`(a,b)\in\mathcal S`), " を任意に取る。横モード ",
+                    math(String.raw`\varpi,\varpi'\in\mathcal U_a`), " と縦モード ",
+                    math(String.raw`\varsigma,\varsigma'\in\mathcal W_b`), " について",
+                  ]),
+                  displayMath(String.raw`\varpi'/\varpi\in\mu_L,\qquad\varsigma'/\varsigma\in\mu_L`),
+                  paragraph([
+                    "が成り立つ。モード集合は ", ref("def_horizontal_twisted_modes"), " と ",
+                    ref("def_vertical_twisted_modes"), "、一の冪根は ",
+                    ref("def_root_of_unity_set"), " に従う。比は ",
+                    math(String.raw`\overline{\mathbb Q}`), " の元であり、実数体・複素数体は使わない。",
+                  ]),
+      paragraph(["元の証明:"]),
+
+                  paragraph([
+                    ref("def_horizontal_twisted_modes"), " より ",
+                    math(String.raw`\varpi^L=(\varpi')^L=(-1)^a`), " である。",
+                    math(String.raw`(-1)^a\ne0`), " なので ",
+                    math(String.raw`\varpi\ne0`), " であり、商を取れる。",
+                  ]),
+                  displayMath(String.raw`\begin{aligned}
+(\varpi'/\varpi)^L
+&=(\varpi')^L/\varpi^L&&\bigl(\because\ \overline{\mathbb Q}\text{ の冪の商法則}\bigr)\\
+&=(-1)^a/(-1)^a&&\bigl(\because\ \blkref{def_horizontal_twisted_modes}\bigr)\\
+&=1&&\bigl(\because\ (-1)^a\ne0\text{ と体の四則}\bigr)
+\end{aligned}`),
+                  paragraph([
+                    ref("def_root_of_unity_set"), " より ",
+                    math(String.raw`\varpi'/\varpi\in\mu_L`), " である。",
+                    ref("def_vertical_twisted_modes"), " より ",
+                    math(String.raw`\varsigma^L=(\varsigma')^L=(-1)^b`), " である。",
+                    math(String.raw`(-1)^b\ne0`), " なので縦モードの商を取れる。",
+                  ]),
+                  displayMath(String.raw`\begin{aligned}
+(\varsigma'/\varsigma)^L
+&=(\varsigma')^L/\varsigma^L&&\bigl(\because\ \overline{\mathbb Q}\text{ の冪の商法則}\bigr)\\
+&=(-1)^b/(-1)^b&&\bigl(\because\ \blkref{def_vertical_twisted_modes}\bigr)\\
+&=1&&\bigl(\because\ (-1)^b\ne0\text{ と体の四則}\bigr)
+\end{aligned}`),
+                  paragraph([
+                    ref("def_root_of_unity_set"), " より ",
+                    math(String.raw`\varsigma'/\varsigma\in\mu_L`), " である。",
+                  ]),
+    ],
+  },
+  {
+    id: "note_kac_ward_claim_dispersion_algebraic_onsager_form_archived",
+    targets: ["claim_onsager_hyperbolic_integral_form"],
+    title: { text: "不採用経路: 分散因子と Onsager 表示の代数的対応" },
+    body: [
+      paragraph(["どの証明もこの代数的な書換えを引かないので本文に置かない。Onsager 表示の証明は実数の側で同じ書換えを行う。元の主張と証明を保存する。"]),
+      paragraph(["元の主張:"]),
+
+                  paragraph([
+                    math(String.raw`q\in\overline{\mathbb Q}\setminus\{0\}`), " と ",
+                    math(String.raw`\varpi,\varsigma\in\overline{\mathbb Q}\setminus\{0\}`),
+                    " を取る。以下の四つの量はすべて ", math(String.raw`\overline{\mathbb Q}`),
+                    " に属する。",
+                  ]),
+                  displayMath(String.raw`C_2(q):=\frac{1+q^2}{2q},\quad S_2(q):=\frac{1-q^2}{2q},\quad c:\overline{\mathbb Q}\setminus\{0\}\to\overline{\mathbb Q},\quad c(z):=\frac{z+z^{-1}}2\quad(z\in\overline{\mathbb Q}\setminus\{0\}).`),
+                  paragraph([
+                    "このとき次の等式が ", math(String.raw`\overline{\mathbb Q}`), " で成り立つ。左辺は ",
+                    ref("claim_mode_small_matrix_determinant_dispersion"),
+                    " の多項式を ", math(String.raw`x=q`), " で評価した値である。",
+                  ]),
+                  displayMath(String.raw`(1+q^2)^2-q(1-q^2)(\varpi+\varpi^{-1}+\varsigma+\varsigma^{-1})=4q^2\bigl(C_2(q)^2-S_2(q)(c(\varpi)+c(\varsigma))\bigr).`),
+                  paragraph([
+                    math(String.raw`C_2,S_2,c`), " はそれぞれ設計ノートの ",
+                    math(String.raw`\cosh 2K,\sinh 2K,\cos\theta`),
+                    " に対応する代数的略記であり、解析関数や実数の角を定義しない。",
+                  ]),
+      paragraph(["元の証明:"]),
+
+                  displayMath(String.raw`\begin{aligned}
+4q^2\bigl(C_2(q)^2-S_2(q)(c(\varpi)+c(\varsigma))\bigr)
+&=4q^2\left(\frac{(1+q^2)^2}{4q^2}-\frac{1-q^2}{2q}\left(\frac{\varpi+\varpi^{-1}}2+\frac{\varsigma+\varsigma^{-1}}2\right)\right)
+&&\bigl(\because\ C_2,S_2,c\text{ の定義}\bigr)\\
+&=(1+q^2)^2-q(1-q^2)\bigl((\varpi+\varpi^{-1})+(\varsigma+\varsigma^{-1})\bigr)
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則と }q\ne0\bigr)\\
+&=(1+q^2)^2-q(1-q^2)(\varpi+\varpi^{-1}+\varsigma+\varsigma^{-1})
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の結合律}\bigr).
+\end{aligned}`),
+    ],
+  },
 ]);

@@ -43,7 +43,8 @@ theorem twistedFourier_rightInverse_from_necSuf {L : ℕ} [NeZero L]
         u.1 ^ y.val * (u.1⁻¹) ^ y'.val) =
         if y = y' then (L : Qbar) else 0 := by
     intro y y'
-    have h := twistedMode_coordinateKernel hL hσa hξa y.val y'.val
+    have h := twistedMode_coordinateKernel hL (horizontalTwistedModes L s) hσa (fun z => z.2) hξa
+      (horizontalTwistedModes_powerSum hL s hξa) y.val y'.val
       (ZMod.val_lt y) (ZMod.val_lt y')
     have heq : y.val = y'.val ↔ y = y' := by
       constructor
@@ -51,16 +52,14 @@ theorem twistedFourier_rightInverse_from_necSuf {L : ℕ} [NeZero L]
         exact ZMod.val_injective L h
       · intro hyy
         rw [hyy]
-    change (∑ z : {z : Qbar // z ^ L = σa},
-      z.1 ^ y.val * (z.1⁻¹) ^ y'.val) =
-        if y = y' then (L : Qbar) else 0
     simpa only [heq] using h
   have hV : ∀ x x' : ZMod L,
       (∑ v : {z : Qbar // z ∈ verticalTwistedModes L s},
         v.1 ^ x.val * (v.1⁻¹) ^ x'.val) =
         if x = x' then (L : Qbar) else 0 := by
     intro x x'
-    have h := twistedMode_coordinateKernel hL hσb hξb x.val x'.val
+    have h := twistedMode_coordinateKernel hL (verticalTwistedModes L s) hσb (fun z => z.2) hξb
+      (verticalTwistedModes_powerSum hL s hξb) x.val x'.val
       (ZMod.val_lt x) (ZMod.val_lt x')
     have heq : x.val = x'.val ↔ x = x' := by
       constructor
@@ -68,9 +67,6 @@ theorem twistedFourier_rightInverse_from_necSuf {L : ℕ} [NeZero L]
         exact ZMod.val_injective L h
       · intro hxx
         rw [hxx]
-    change (∑ z : {z : Qbar // z ^ L = σb},
-      z.1 ^ x.val * (z.1⁻¹) ^ x'.val) =
-        if x = x' then (L : Qbar) else 0
     simpa only [heq] using h
   have hgen := fourier_rightInverse_necSuf κ' orientedTarget directionNumber
     targetDirection_bijective.1

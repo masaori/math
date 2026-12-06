@@ -138,23 +138,25 @@ theorem verticalTwistedModes_powerSum {L : ℕ} (hL : 1 ≤ L)
   rw [hset]
   exact (verticalTwistedModes_eq_coset L ξ (by simpa [hs] using hξ)).2
 
-/-- The twisted power sum evaluates a pair of target-coordinate monomials. -/
+/-- ねじれたモード集合 `U` の冪和 `hsum` から、座標の単項式の対の和を求める。 -/
 theorem twistedMode_coordinateKernel {L : ℕ} (hL : 1 ≤ L)
-    [Fintype (RootOfUnity L)] {σ ξ : Qbar}
-    [Fintype {z : Qbar // z ^ L = σ}] (hσ : σ ≠ 0)
-    (hξ : ξ ^ L = σ) (i j : ℕ) (hi : i < L) (hj : j < L) :
-    (∑ z : {z : Qbar // z ^ L = σ}, z.1 ^ i * (z.1⁻¹) ^ j) =
+    (U : Set Qbar) [Fintype U] {σ ξ : Qbar} (hσ : σ ≠ 0)
+    (hmem : ∀ z : U, z.1 ^ L = σ) (hξ : ξ ^ L = σ)
+    (hsum : ∀ k : ℕ, (∑ z : U, z.1 ^ k) =
+      ξ ^ k * (if L ∣ k then algebraMap ℚ Qbar (L : ℚ) else 0))
+    (i j : ℕ) (hi : i < L) (hj : j < L) :
+    (∑ z : U, z.1 ^ i * (z.1⁻¹) ^ j) =
       if i = j then (L : Qbar) else 0 := by
   classical
   let k := i + L - j
   have hjle : j ≤ i + L := by omega
   have hkadd : k + j = i + L := Nat.sub_add_cancel hjle
-  have hterm (z : {z : Qbar // z ^ L = σ}) :
+  have hterm (z : U) :
       z.1 ^ i * (z.1⁻¹) ^ j = σ⁻¹ * z.1 ^ k := by
     have hz0 : z.1 ≠ 0 := by
       intro hzero
       apply hσ
-      rw [← z.property, hzero]
+      rw [← hmem z, hzero]
       simp [Nat.ne_of_gt hL]
     apply (mul_right_cancel₀ (pow_ne_zero j hz0))
     have hright : (σ⁻¹ * z.1 ^ k) * z.1 ^ j = z.1 ^ i := by
@@ -162,7 +164,7 @@ theorem twistedMode_coordinateKernel {L : ℕ} (hL : 1 ≤ L)
         (σ⁻¹ * z.1 ^ k) * z.1 ^ j = σ⁻¹ * z.1 ^ (k + j) := by
           rw [mul_assoc, pow_add]
         _ = σ⁻¹ * z.1 ^ (i + L) := by rw [hkadd]
-        _ = σ⁻¹ * (z.1 ^ i * σ) := by rw [pow_add, z.property]
+        _ = σ⁻¹ * (z.1 ^ i * σ) := by rw [pow_add, hmem z]
         _ = z.1 ^ i := by field_simp
     calc
       (z.1 ^ i * (z.1⁻¹) ^ j) * z.1 ^ j = z.1 ^ i := by
@@ -186,19 +188,15 @@ theorem twistedMode_coordinateKernel {L : ℕ} (hL : 1 ≤ L)
       have hk_eq : k = L := by omega
       rw [hk_eq]
   calc
-    (∑ z : {z : Qbar // z ^ L = σ}, z.1 ^ i * (z.1⁻¹) ^ j)
-        = ∑ z : {z : Qbar // z ^ L = σ}, σ⁻¹ * z.1 ^ k := by
+    (∑ z : U, z.1 ^ i * (z.1⁻¹) ^ j)
+        = ∑ z : U, σ⁻¹ * z.1 ^ k := by
           apply Finset.sum_congr rfl
           intro z _
           exact hterm z
-    _ = σ⁻¹ * (∑ z : {z : Qbar // z ^ L = σ}, z.1 ^ k) := by
+    _ = σ⁻¹ * (∑ z : U, z.1 ^ k) := by
       rw [Finset.mul_sum]
     _ = σ⁻¹ * (ξ ^ k * (if L ∣ k then algebraMap ℚ Qbar (L : ℚ) else 0)) := by
-      -- 本文の横モード和の二行目: `claim_twisted_mode_power_sum`。
-      congr 1
-      convert twistedMode_powerSum hL hσ hξ k using 2
-      congr 1
-      exact Subsingleton.elim _ _
+      rw [hsum k]
     _ = if i = j then (L : Qbar) else 0 := by
       simp only [hdiv]
       by_cases heq : i = j

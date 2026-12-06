@@ -16,8 +16,8 @@ theorem shortPairCoefficient_ne_zero {L : ℕ} [NeZero L]
       rotationPhase z (reversal e) f ≠ 0 := by
   have hw : gaugePairWeight z s e f ≠ 0 :=
     gaugePairWeight_ne_zero z hz s e f
-  have hε : (twistSign s f : Qbar) ≠ 0 :=
-    twistSign_qbar_ne_zero s f
+  have hε : (twistSign s f : Qbar) ≠ 0 := fun h =>
+    twistSign_constant_nonzero s f (by rw [h, Polynomial.C_0])
   have hρ : rotationPhase z (reversal e) f ≠ 0 :=
     shortPairRotationPhase_ne_zero z hz e f hsource hne
   have hpair : gaugePairWeight z s e f * (twistSign s f : Qbar) ≠ 0 :=

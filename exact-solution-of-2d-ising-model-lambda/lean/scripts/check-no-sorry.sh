@@ -73,9 +73,6 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.algebraicNumbersEnumeration
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.algebraicExtensionEnumeration
   Ising2DLambda.AlgebraicEigenvalue.algebraicNumbersEnumeration_from_necSuf
-  Ising2DLambda.KacWard.signedEvenSubgraph_critical_nonzero
-  Ising2DLambda.NecSuf.KacWard.signed_value_nonzero_of_mode_product
-  Ising2DLambda.KacWard.signedEvenSubgraph_critical_nonzero_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.finiteOrderedSign_comp
   Ising2DLambda.AlgebraicEigenvalue.finiteOrderedSign_comp_mul_mul
   Ising2DLambda.AlgebraicEigenvalue.finiteOrdered_parity_at_pair
@@ -144,9 +141,6 @@ targets=(
   Ising2DLambda.KacWard.horizontalTwistedModes_eq_coset
   Ising2DLambda.KacWard.horizontalTwistedModes_eq_coset_from_necSuf
   Ising2DLambda.NecSuf.KacWard.twistedModes_eq_coset_necSuf
-  Ising2DLambda.KacWard.twistedMode_ratio_root
-  Ising2DLambda.NecSuf.KacWard.equalPower_ratio_root_necSuf
-  Ising2DLambda.KacWard.twistedMode_ratio_root_from_necSuf
   Ising2DLambda.KacWard.verticalTwistedModes_eq_coset
   Ising2DLambda.KacWard.verticalTwistedModes_eq_coset_from_necSuf
   Ising2DLambda.NecSuf.KacWard.activeTwoStep_apply

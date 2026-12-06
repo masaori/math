@@ -54,15 +54,13 @@ private theorem twistedFourier_modeSum {L : ℕ} [NeZero L] (s : SpinStructure)
   have hU (i j : ℕ) (hi : i < L) (hj : j < L) :
       (∑ z : {z : Qbar // z ∈ horizontalTwistedModes L s},
         z.1 ^ i * (z.1⁻¹) ^ j) = if i = j then (L : Qbar) else 0 := by
-    change (∑ z : {z : Qbar // z ^ L = σa},
-      z.1 ^ i * (z.1⁻¹) ^ j) = if i = j then (L : Qbar) else 0
-    exact twistedMode_coordinateKernel hL hσa hξa i j hi hj
+    exact twistedMode_coordinateKernel hL (horizontalTwistedModes L s) hσa (fun z => z.2) hξa
+      (horizontalTwistedModes_powerSum hL s hξa) i j hi hj
   have hW (i j : ℕ) (hi : i < L) (hj : j < L) :
       (∑ z : {z : Qbar // z ∈ verticalTwistedModes L s},
         z.1 ^ i * (z.1⁻¹) ^ j) = if i = j then (L : Qbar) else 0 := by
-    change (∑ z : {z : Qbar // z ^ L = σb},
-      z.1 ^ i * (z.1⁻¹) ^ j) = if i = j then (L : Qbar) else 0
-    exact twistedMode_coordinateKernel hL hσb hξb i j hi hj
+    exact twistedMode_coordinateKernel hL (verticalTwistedModes L s) hσb (fun z => z.2) hξb
+      (verticalTwistedModes_powerSum hL s hξb) i j hi hj
   let p := modeIndexProductEquiv L s
   calc
     (∑ g : OrientedEdge L,
