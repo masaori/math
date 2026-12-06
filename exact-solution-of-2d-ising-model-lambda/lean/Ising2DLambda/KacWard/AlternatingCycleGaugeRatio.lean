@@ -149,12 +149,4 @@ theorem alternating_cycle_gauge_ratio {L : ℕ} (z : Qbar) (hz : z ^ (4 : ℕ) =
     _ = (-1) ^ (m + 1) * ∏ r : Fin (m + 1), gaugePairWeight z s (γ r) (reversal (γ r)) := by
       rw [alternating_cycle_gauge_ratio_quotient z hz s γ]
 
-/-- 実際の閉じた非後退辺列（本文の射影した閉歩道）への適用。 -/
-theorem closedWalk_gauge_ratio {L : ℕ} (z : Qbar) (hz : z ^ (4 : ℕ) = -1)
-    (s : SpinStructure) (δ : ClosedNonbacktrackingWalkData L) :
-    ∏ r : Fin (δ.len + 1), gaugePairWeight z s (reversal (δ.walk (r - 1))) (δ.walk r) =
-      (-1) ^ (δ.len + 1) *
-        ∏ r : Fin (δ.len + 1), gaugePairWeight z s (δ.walk r) (reversal (δ.walk r)) :=
-  alternating_cycle_gauge_ratio z hz s δ.walk
-
 end Ising2DLambda.KacWard

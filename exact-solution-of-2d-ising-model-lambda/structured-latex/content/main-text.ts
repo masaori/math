@@ -81207,7 +81207,6 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                           labels: ["def_direction_axis"],
                           lean: [
                             "Ising2DLambda.KacWard.directionAxis",
-                            "Ising2DLambda.KacWard.directionAxis_values",
                             "Ising2DLambda.NecSuf.KacWard.residueAxis",
                             "Ising2DLambda.KacWard.directionAxis_from_necSuf",
                           ],
@@ -81733,7 +81732,6 @@ c_v(\gamma)&=|H_v\times V_v|
                       verification: ["sagemath/check/smoothing-straight-visit-count"],
                       lean: [
                         "Ising2DLambda.KacWard.smoothing_straight_visit_count_update",
-                        "Ising2DLambda.KacWard.closedWalk_smoothing_straight_visit_count_update",
                         "Ising2DLambda.KacWard.smoothedExit_not_straight_left",
                         "Ising2DLambda.KacWard.smoothedExit_not_straight_right",
                         "Ising2DLambda.NecSuf.KacWard.flip_single_membership_card_necSuf",
@@ -83133,12 +83131,8 @@ c(\gamma_A)+c(\gamma_B)+2
                 "sagemath/check/edge-simple-contact-split",
               ],
               lean: [
-                "Ising2DLambda.KacWard.edgeSimpleReconnectionNonbacktracking",
                 "Ising2DLambda.NecSuf.KacWard.reversal_avoidance_necSuf",
-                "Ising2DLambda.KacWard.edgeSimpleReconnectionNonbacktracking_from_necSuf",
-                "Ising2DLambda.KacWard.edgeSimpleContactSplitConnections",
                 "Ising2DLambda.NecSuf.KacWard.contactSplitConnections_necSuf",
-                "Ising2DLambda.KacWard.edgeSimpleContactSplitConnections_from_necSuf",
                 "Ising2DLambda.KacWard.contactSwappedExit_mem_nonbacktrackingSuccessors",
                 "Ising2DLambda.KacWard.contactSplitWalkA_closed",
                 "Ising2DLambda.KacWard.contactSplitWalkB_closed",
@@ -83307,10 +83301,8 @@ d_k&=1-d_k
               habitat: "Z",
               verification: ["sagemath/check/edge-simple-contact-split"],
               lean: [
-                "Ising2DLambda.KacWard.contact_split_turning_update",
                 "Ising2DLambda.KacWard.contact_split_walk_turning_update",
                 "Ising2DLambda.NecSuf.KacWard.two_point_sum_difference_necSuf",
-                "Ising2DLambda.KacWard.contact_split_turning_update_from_necSuf",
                 "Ising2DLambda.KacWard.contactSplitWalkA_cyclicTotalTurning",
                 "Ising2DLambda.KacWard.contactSplitWalkB_cyclicTotalTurning",
               ],
@@ -83473,11 +83465,9 @@ t_{\circ}(\gamma_A)+t_{\circ}(\gamma_B)-t_{\circ}(\gamma)
               habitat: "N",
               verification: ["sagemath/check/edge-simple-contact-split"],
               lean: [
-                "Ising2DLambda.KacWard.contact_split_pair_descent",
                 "Ising2DLambda.KacWard.contactPairCount_reindex",
                 "Ising2DLambda.KacWard.contact_split_walks_pair_descent",
                 "Ising2DLambda.NecSuf.KacWard.exclusive_split_witness_descent_necSuf",
-                "Ising2DLambda.KacWard.contact_split_pair_descent_from_necSuf",
               ],
               statement: [
                 paragraph([
@@ -85047,8 +85037,6 @@ f_\gamma(i,j+1)
                     verification: ["sagemath/check/finite-cell-set-boundary-winding-zero"],
                     lean: [
                       "Ising2DLambda.KacWard.cellSetBoundaryEvaluation",
-                      "Ising2DLambda.KacWard.horizontalSeamContribution_reverse",
-                      "Ising2DLambda.KacWard.verticalSeamContribution_reverse",
                       "Ising2DLambda.KacWard.cellSetBoundary_horizontalSeam_sum_zero",
                       "Ising2DLambda.KacWard.cellSetBoundary_verticalSeam_sum_zero",
                       "Ising2DLambda.NecSuf.KacWard.finiteBoundaryEvaluation_zero",
@@ -90335,7 +90323,6 @@ H_{a,b}(\gamma)&=0
                       "Ising2DLambda.NecSuf.KacWard.reversed_pair_turn_sign_necSuf",
                       "Ising2DLambda.KacWard.cellBoundary_turn_by_incidence",
                       "Ising2DLambda.NecSuf.KacWard.local_turn_by_cell_count",
-                      "Ising2DLambda.KacWard.cellBoundary_local_edges_ne",
                       "Ising2DLambda.NecSuf.KacWard.local_incoming_outgoing_sides_ne",
                       "Ising2DLambda.KacWard.cellBoundary_local_directions_selected_left",
                       "Ising2DLambda.NecSuf.KacWard.local_directions_selected_left",
@@ -98786,7 +98773,6 @@ q_{a,b}(h,v)
                     habitat: "N",
                     lean: [
                       "Ising2DLambda.KacWard.evenEdgeChain_torusNormalForm",
-                      "Ising2DLambda.KacWard.evenEdgeChain_torusNormalForm_of_finset",
                       "Ising2DLambda.NecSuf.KacWard.ringEvenEdgeChain_torusNormalForm",
                       "Ising2DLambda.KacWard.evenEdgeChain_torusNormalForm_from_necSuf",
                     ],
@@ -100046,7 +100032,6 @@ M_{\mathcal D_0,\varnothing}(x)
                       "Ising2DLambda.KacWard.prod_fin_cyclic_pred",
                       "Ising2DLambda.KacWard.alternating_cycle_gauge_ratio_quotient",
                       "Ising2DLambda.KacWard.alternating_cycle_gauge_ratio",
-                      "Ising2DLambda.KacWard.closedWalk_gauge_ratio",
                       "Ising2DLambda.NecSuf.KacWard.cycle_gauge_ratio_necSuf",
                       "Ising2DLambda.KacWard.alternating_cycle_gauge_ratio_from_necSuf",
                     ],

@@ -1,3 +1,4 @@
+/- 退避: どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/KacWard/ContactSplitTurningUpdate.lean）。ビルドの対象ではない。 -/
 /-
 「接触点分割の循環総回転数のずれは、交換した二接続の回転数差に等しい」
 （`claim_contact_split_turning_update`）の具体版。

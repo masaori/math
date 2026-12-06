@@ -11,7 +11,6 @@ import Ising2DLambda.KacWard.InteriorCellReachesWalkSideBand
 
 namespace Ising2DLambda.KacWard
 
-
 /-- 内側帯へ届く二セルを、帯の中の道でつなぐ。 -/
 theorem edgeConnected_of_band_reaches
     (S band : Set (ℤ × ℤ))
@@ -48,33 +47,6 @@ theorem edgeConnected_of_band_reaches
   have hbyy : Relation.ReflTransGen step bridgeY y :=
     (Relation.ReflTransGen.mono (r := Function.swap step) hswap bridgeY y) hreverse
   exact hxbx.trans (hcorePath.trans hbyy)
-
-/-- 内側帯と行方向到達を合成する局所版。 -/
-theorem interiorCellSet_nonempty_edgeConnected_local
-    (n : ℕ) (row col : ℕ → ℤ) (hn : 0 < n)
-    (hnonempty : ∀ k < n, (surroundingInteriorCells n row col k).Nonempty)
-    (hlocal : ∀ k < n, EdgeConnectedCellSet (surroundingInteriorCells n row col k))
-    (hbridge : ∀ k, k + 1 < n → ∃ p,
-      p ∈ surroundingInteriorCells n row col k ∧
-      p ∈ surroundingInteriorCells n row col (k + 1))
-    (hreaches : ∀ x ∈ oddRayInteriorCells n row col, ∃ b ∈ walkSideInteriorBand n row col,
-      Relation.ReflTransGen
-        (fun a b =>
-          a ∈ oddRayInteriorCells n row col ∧
-          b ∈ oddRayInteriorCells n row col ∧
-          CellEdgeAdjacent a b)
-        x b) :
-    (oddRayInteriorCells n row col).Nonempty ∧
-      EdgeConnectedCellSet (oddRayInteriorCells n row col) := by
-  have hband := walkSideInteriorBand_nonempty_edgeConnected_local
-    n row col hn hnonempty hlocal hbridge
-  apply edgeConnected_of_band_reaches
-    (oddRayInteriorCells n row col) (walkSideInteriorBand n row col)
-    hband.1
-  · rintro p ⟨k, hk, hp⟩
-    exact hp.2
-  · exact hband.2
-  · exact hreaches
 
 /-- `claim_interior_cell_set_edge_connected` の具体版。
 実際の閉歩道では、内側帯と各セルから帯への有限路が内側全体をつなぐ。 -/

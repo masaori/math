@@ -1,3 +1,4 @@
+/- 退避: どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/NecSuf/KacWard/CellComplexOneCellIncrement.lean）。ビルドの対象ではない。 -/
 /-
 「一セルを追加したときの Euler 数の増分」の必要十分版。
 

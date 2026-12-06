@@ -54,6 +54,14 @@ theorem admissibleDirectionPermutationSigns :
         directionPermSign σ = (if (σ 0 = 0 ∧ σ 1 = 1 ∧ σ 2 = 2 ∧ σ 3 = 3) ∨
           (σ 0 = 1 ∧ σ 1 = 0 ∧ σ 2 = 3 ∧ σ 3 = 2) ∨
           (σ 0 = 3 ∧ σ 1 = 2 ∧ σ 2 = 1 ∧ σ 3 = 0) then 1 else -1) := by
-  decide
+  intro σ hσ
+  -- `def_permutation_sign` の等式 sgn(σ) = (-1)^inv(σ) へ、上の転倒数の表を代入する。
+  unfold directionPermSign
+  rw [admissibleDirectionPermutationInversionCounts σ hσ]
+  -- 列挙の完全性は `claim_admissible_direction_permutations`。
+  rcases (admissibleDirectionPermutations σ).1 hσ with
+    h | h | h | h | h | h | h | h | h <;>
+    obtain ⟨h0, h1, h2, h3⟩ := h <;>
+    simp only [h0, h1, h2, h3] <;> decide
 
 end Ising2DLambda.KacWard

@@ -9,7 +9,6 @@ import Ising2DLambda.KacWard.TransverseCrossing
 
 namespace Ising2DLambda.KacWard
 
-
 /-- 添字対の横断（`def_index_pair_crossing`）: 通過の頂点が等しく、
 二つの通過がその頂点で横断すること。 -/
 def IndexCrossing {m : ℕ} {V : Type} (vertex : Fin m → V)
@@ -21,12 +20,5 @@ instance {m : ℕ} {V : Type} [DecidableEq V] (vertex : Fin m → V)
     Decidable (IndexCrossing vertex visit k l) := by
   unfold IndexCrossing TransverseCrossing
   infer_instance
-
-/-- 横断の対称性（人手証明の第二段が使う形）: 頂点の等式の対称性と
-`transverse_crossing_symmetric` を合わせる。 -/
-theorem indexCrossing_symm {m : ℕ} {V : Type} (vertex : Fin m → V)
-    (visit : Fin m → LocalVisit) (k l : Fin m)
-    (h : IndexCrossing vertex visit k l) : IndexCrossing vertex visit l k :=
-  ⟨h.1.symm, (transverse_crossing_symmetric (visit k) (visit l)).mp h.2⟩
 
 end Ising2DLambda.KacWard

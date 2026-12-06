@@ -60,9 +60,6 @@ theorem cellEulerNumber_eq_one_of_actual_even_edge_counts
       _ = 2 ^ ((cellVertexGraph cells).edgeFinset.card + 1 -
             (cellVertices cells).card) := hgraph
       _ = 2 ^ ((cellEdges cells).card + 1 - (cellVertices cells).card) := by rw [hedges]
-  have hcells : cells.card =
-      (cellEdges cells).card + 1 - (cellVertices cells).card :=
-    Nat.pow_right_injective (by decide : 1 < 2) hpowers
   have hG := edgeConnectedCellSet_actualVertexGraphConnected
     cells hnonempty hconnected
   -- Enumerate the actual cell-corner vertices before applying the finite-graph construction.
@@ -113,7 +110,7 @@ theorem cellEulerNumber_eq_one_of_actual_even_edge_counts
       rw [← iso.card_edgeFinset_eq]
       exact hedges
     simpa [n, Fintype.card_coe, hEdges] using hTreeBound
-  unfold cellEulerNumber
-  omega
+  -- 二つの数え上げが等しいことと頂点数の上界から、Euler 数が 1 であることを読む。
+  exact cellEulerNumber_eq_one_of_even_edge_counts cells (2 ^ cells.card) rfl hpowers hvertices
 
 end Ising2DLambda.KacWard

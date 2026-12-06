@@ -23,9 +23,7 @@ open Finset Ising2DLambda.PartitionPolynomial
 /-- `𝔽₂` では `2 = 0`。同じ正方形境界を二度加えると消える。 -/
 theorem zmodTwo_two_eq_zero : (2 : ZMod 2) = 0 := by decide
 
-
 open Finset
-
 
 /-- 正方形境界 `P_{a,b}` の横辺 `(i,j)` の係数。上辺 `H_{a,b}` と下辺 `H_{a+1,b}`。 -/
 def squareBoundaryHorizontal {L : ℕ} (a b i j : ZMod L) : ZMod 2 :=
@@ -219,21 +217,5 @@ theorem evenEdgeChain_torusNormalForm {L : ℕ} [NeZero L]
     have e1 := hVvval i j
     simp only [hVv] at e1
     linear_combination e1 - (pv i j + pv i (j - 1) + q i) * zmodTwo_two_eq_zero
-
-
-/-- 本文の辺鎖 `C`（辺の有限集合）の横辺・縦辺係数について述べた形。 -/
-theorem evenEdgeChain_torusNormalForm_of_finset {L : ℕ} [NeZero L] (C : Finset (Edge L))
-    (heven : ∀ i j, horizontalChainCoefficient L C i j + horizontalChainCoefficient L C i (j - 1) +
-      verticalChainCoefficient L C i j + verticalChainCoefficient L C (i - 1) j = 0) :
-    ∃ p : ZMod L → ZMod L → ZMod 2,
-      (∀ i j, horizontalChainCoefficient L C i j =
-          (∑ i', horizontalChainCoefficient L C i' (-1)) * fundamentalRowHorizontal i j +
-            (∑ j', verticalChainCoefficient L C (-1) j') * 0 +
-            ∑ a, ∑ b, p a b * squareBoundaryHorizontal a b i j) ∧
-      (∀ i j, verticalChainCoefficient L C i j =
-          (∑ i', horizontalChainCoefficient L C i' (-1)) * 0 +
-            (∑ j', verticalChainCoefficient L C (-1) j') * fundamentalColumnVertical i j +
-            ∑ a, ∑ b, p a b * squareBoundaryVertical a b i j) :=
-  evenEdgeChain_torusNormalForm (horizontalChainCoefficient L C) (verticalChainCoefficient L C) heven
 
 end Ising2DLambda.KacWard

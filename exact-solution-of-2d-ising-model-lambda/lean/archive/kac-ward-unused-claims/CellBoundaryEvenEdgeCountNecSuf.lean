@@ -1,3 +1,4 @@
+/- 退避: どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/NecSuf/KacWard/CellBoundaryEvenEdgeCount.lean）。ビルドの対象ではない。 -/
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Tactic
 

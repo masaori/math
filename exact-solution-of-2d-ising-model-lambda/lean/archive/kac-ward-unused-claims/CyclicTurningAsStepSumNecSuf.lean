@@ -1,3 +1,4 @@
+/- 退避: どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/NecSuf/KacWard/CyclicTurningAsStepSum.lean）。ビルドの対象ではない。 -/
 import Ising2DLambda.NecSuf.KacWard.CyclicTotalTurning
 import Mathlib.Tactic
 

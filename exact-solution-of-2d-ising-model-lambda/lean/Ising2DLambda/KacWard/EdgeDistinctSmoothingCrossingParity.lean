@@ -167,58 +167,6 @@ theorem smoothedExit_not_straight_right (γ : Fin (m + 1) → OrientedEdge L)
   have hek := direction_eq_of_stepTurning_eq_zero _ _ hk hsk
   exact haxis (by rw [← hek, hfl])
 
-omit [NeZero L] in
-open Classical in
-/-- 平滑化後の直進通過数 `n^sm_{w,a}(γ;k,l)` は、出辺を平滑化後の出辺に取った局所データの
-頂点・直進・軸による数え上げに等しい。 -/
-theorem smoothedStraightVisitCount_eq_localVisit (γ : Fin (m + 1) → OrientedEdge L)
-    (hγ : closedNonbacktrackingWalk γ) (k l : Fin (m + 1)) (w : Vertex L) (a : ZMod 2) :
-    smoothedStraightVisitCount γ hγ k l w a =
-      (Finset.univ.filter fun r : Fin (m + 1) => orientedTarget (γ r) = w ∧
-        (closedWalkLocalVisit γ (smoothedExitEdge γ k l) r).turn = .straight ∧
-        (closedWalkLocalVisit γ (smoothedExitEdge γ k l) r).vertical = decide (a = 1)).card := by
-  unfold smoothedStraightVisitCount
-  congr 1
-  ext r
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-  rw [closedWalkLocalVisit_straight_iff, closedWalkLocalVisit_vertical_eq_iff]
-
-/-- `claim_smoothing_straight_visit_count_update` を実際の閉じた非後退辺列と横断する添字 `k, l`
-について述べたもの: `n_{w,a}(γ) = n^sm_{w,a}(γ;k,l) + [w = v]`（`v = tgt(e_k)` は横断の頂点）。
-第一段（選んだ二添字は平滑化後に直進でない）は `smoothedExit_not_straight_left`・
-`smoothedExit_not_straight_right`、集合の等式と二つの場合の数え上げは
-`smoothing_straight_visit_count_update`。 -/
-theorem closedWalk_smoothing_straight_visit_count_update (γ : Fin (m + 1) → OrientedEdge L)
-    (hγ : closedNonbacktrackingWalk γ) {k l : Fin (m + 1)} (hcross : indexPairCrossing γ hγ k l)
-    (w : Vertex L) (a : ZMod 2) :
-    vertexAxisStraightVisitCount γ hγ w a =
-      smoothedStraightVisitCount γ hγ k l w a
-        + (if orientedTarget (γ k) = w then 1 else 0) := by
-  classical
-  have hIndex : IndexCrossing (fun r => orientedTarget (γ r))
-      (closedWalkLocalVisit γ fun r => γ (closedWalkSuccessor r)) k l := by
-    obtain ⟨-, -, -, hv, hs1, hs2, hax⟩ := hcross
-    refine ⟨hv, ?_, ?_, ?_⟩
-    · exact (closedWalkLocalVisit_straight_iff _ _ _).mpr hs1
-    · exact (closedWalkLocalVisit_straight_iff _ _ _).mpr hs2
-    · exact (closedWalkLocalVisit_vertical_ne_iff _ _ _ _ _).mpr hax
-  have hother : ∀ r, r ≠ k → r ≠ l →
-      closedWalkLocalVisit γ (smoothedExitEdge γ k l) r =
-        closedWalkLocalVisit γ (fun r => γ (closedWalkSuccessor r)) r := by
-    intro r hrk hrl
-    simp only [closedWalkLocalVisit, smoothedExitEdge, if_neg hrk, if_neg hrl]
-  have ha : (closedWalkLocalVisit γ (smoothedExitEdge γ k l) k).turn ≠ .straight := by
-    rw [Ne, closedWalkLocalVisit_straight_iff]
-    exact smoothedExit_not_straight_left γ hγ hcross
-  have hb : (closedWalkLocalVisit γ (smoothedExitEdge γ k l) l).turn ≠ .straight := by
-    rw [Ne, closedWalkLocalVisit_straight_iff]
-    exact smoothedExit_not_straight_right γ hγ hcross
-  rw [vertexAxisStraightVisitCount_eq_localVisit, smoothedStraightVisitCount_eq_localVisit]
-  convert smoothing_straight_visit_count_update (fun r => orientedTarget (γ r))
-    (closedWalkLocalVisit γ fun r => γ (closedWalkSuccessor r))
-    (closedWalkLocalVisit γ (smoothedExitEdge γ k l)) k l hIndex hother ha hb w (decide (a = 1))
-    using 2
-
 /-- `claim_smoothing_crossing_number_update` を実際の閉歩道へ当てはめたもの:
 `c(γ) + 1 = c_sm(γ; k, l) + n_{v,0}(γ) + n_{v,1}(γ)`（`v` は横断の頂点）。 -/
 theorem closedWalk_smoothing_crossing_number_update (γ : Fin (m + 1) → OrientedEdge L)

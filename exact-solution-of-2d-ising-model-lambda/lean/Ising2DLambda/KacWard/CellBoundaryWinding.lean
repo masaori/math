@@ -31,16 +31,6 @@ def horizontalSeamContribution {L : ℕ} (e : OrientedEdge L) : ℤ :=
 def verticalSeamContribution {L : ℕ} (e : OrientedEdge L) : ℤ :=
   (verticalSeamParity e : ℤ) * (1 - 2 * (e.2.toNat : ℤ))
 
-theorem horizontalSeamContribution_reverse {L : ℕ} (e : OrientedEdge L) :
-    horizontalSeamContribution (e.1, !e.2) = -horizontalSeamContribution e := by
-  rcases e with ⟨edge, reverse⟩
-  cases reverse <;> simp [horizontalSeamContribution, horizontalSeamParity]
-
-theorem verticalSeamContribution_reverse {L : ℕ} (e : OrientedEdge L) :
-    verticalSeamContribution (e.1, !e.2) = -verticalSeamContribution e := by
-  rcases e with ⟨edge, reverse⟩
-  cases reverse <;> simp [verticalSeamContribution, verticalSeamParity]
-
 theorem cellBoundary_horizontalSeam_sum_zero (L : ℕ) [NeZero L]
     (i j : ZMod L) :
     ((cellBoundaryEdges L i j).map horizontalSeamContribution).sum = 0 := by

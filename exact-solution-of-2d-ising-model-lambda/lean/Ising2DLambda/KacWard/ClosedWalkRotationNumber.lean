@@ -8,11 +8,6 @@ def closedWalkRotationNumber {L m : ℕ}
     (hγ : closedNonbacktrackingWalk γ) : ℤ :=
   cyclicTotalTurning γ hγ / 4
 
-theorem closedWalkRotationNumber_eq {L m : ℕ}
-    (γ : Fin (m + 1) → OrientedEdge L)
-    (hγ : closedNonbacktrackingWalk γ) :
-    closedWalkRotationNumber γ hγ = cyclicTotalTurning γ hγ / 4 := rfl
-
 theorem four_mul_closedWalkRotationNumber {L m : ℕ}
     (γ : Fin (m + 1) → OrientedEdge L)
     (hγ : closedNonbacktrackingWalk γ)

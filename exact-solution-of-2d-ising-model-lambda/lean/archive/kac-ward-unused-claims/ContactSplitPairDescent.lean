@@ -1,3 +1,4 @@
+/- 退避: どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/KacWard/ContactSplitPairDescent.lean）。ビルドの対象ではない。 -/
 /-
 「接触点で分けた二本の閉歩道の接触対の個数の和は元より真に小さい」
 （`claim_contact_split_pair_descent`）の具体版。

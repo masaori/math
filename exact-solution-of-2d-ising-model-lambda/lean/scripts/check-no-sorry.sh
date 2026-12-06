@@ -2257,17 +2257,9 @@ targets=(
   Ising2DLambda.KacWard.smoothing_split_crossing_descent
   Ising2DLambda.KacWard.smoothing_split_crossing_descent_from_necSuf
   Ising2DLambda.NecSuf.KacWard.reversal_avoidance_necSuf
-  Ising2DLambda.KacWard.edgeSimpleReconnectionNonbacktracking
-  Ising2DLambda.KacWard.edgeSimpleReconnectionNonbacktracking_from_necSuf
   Ising2DLambda.NecSuf.KacWard.contactSplitConnections_necSuf
-  Ising2DLambda.KacWard.edgeSimpleContactSplitConnections
-  Ising2DLambda.KacWard.edgeSimpleContactSplitConnections_from_necSuf
   Ising2DLambda.NecSuf.KacWard.two_point_sum_difference_necSuf
-  Ising2DLambda.KacWard.contact_split_turning_update
-  Ising2DLambda.KacWard.contact_split_turning_update_from_necSuf
   Ising2DLambda.NecSuf.KacWard.exclusive_split_witness_descent_necSuf
-  Ising2DLambda.KacWard.contact_split_pair_descent
-  Ising2DLambda.KacWard.contact_split_pair_descent_from_necSuf
   Ising2DLambda.NecSuf.KacWard.determinantEntryProduct_ne_zero_iff
   Ising2DLambda.KacWard.kacWardDeterminantEntryProduct_ne_zero_iff
   Ising2DLambda.KacWard.kacWardDeterminantEntryProduct_ne_zero_from_necSuf
@@ -2310,9 +2302,6 @@ targets=(
   Ising2DLambda.KacWard.outsideBoundingRectangle_subset_exteriorCells
   Ising2DLambda.KacWard.outsideBoundingRectangle_subset_exteriorCellsOfWalk
   Ising2DLambda.KacWard.exteriorCellSet_nonempty_edgeConnected_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.cellComplex_oneCellIncrement_necSuf
-  Ising2DLambda.KacWard.cellEulerNumber_insert
-  Ising2DLambda.KacWard.cellEulerNumber_insert_from_necSuf
   Ising2DLambda.NecSuf.KacWard.cellEuler_eq_one_of_even_edge_counts
   Ising2DLambda.KacWard.cellEulerNumber_eq_one_of_actual_even_edge_counts
   Ising2DLambda.KacWard.interiorCellsOfWalk_eulerNumber_eq_one

@@ -20,13 +20,6 @@ open Finset Ising2DLambda.PartitionPolynomial
 def coefficientIntersection {L : ℕ} [NeZero L] (HC VC HD VD : ZMod L → ZMod L → ZMod 2) : ZMod 2 :=
   ∑ i : ZMod L, ∑ j : ZMod L, (HC i j * VD (i - 1) (j + 1) + VC i j * HD i j)
 
-/-- 辺の有限集合で与えた交差数は、その係数の交差数である。 -/
-theorem evenEdgeChainIntersection_eq_coefficientIntersection (L : ℕ) [NeZero L]
-    (C D : Finset (Edge L)) :
-    evenEdgeChainIntersection L C D =
-      coefficientIntersection (horizontalChainCoefficient L C) (verticalChainCoefficient L C)
-        (horizontalChainCoefficient L D) (verticalChainCoefficient L D) := rfl
-
 /-- 指示関数を掛けた二重和は、その一点の値である。 -/
 theorem sum_sum_indicator_mul {L : ℕ} [NeZero L] (a b : ZMod L) (f : ZMod L → ZMod L → ZMod 2) :
     ∑ i : ZMod L, ∑ j : ZMod L, (if i = a ∧ j = b then (1 : ZMod 2) else 0) * f i j = f a b := by
@@ -321,6 +314,5 @@ theorem evenEdgeChainIntersection_eq_cutParity {L : ℕ} [NeZero L] (C D : Finse
       (∑ i', horizontalChainCoefficient L C i' (-1)) * (∑ j', verticalChainCoefficient L D (-1) j') +
         (∑ j', verticalChainCoefficient L C (-1) j') * (∑ i', horizontalChainCoefficient L D i' (-1)) :=
   coefficientIntersection_eq_cutParity _ _ _ _ hevenC hevenD
-
 
 end Ising2DLambda.KacWard
