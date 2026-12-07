@@ -2,7 +2,7 @@
 具体版が必要十分版の特殊化として得られることの明示（`lean/README.md` の要件 4）。
 
 必要十分版に α := RowConfig L、lt := rowConfigLess L、s := F(O,O) を代入すると、
-具体版の 3 主張が出る。代入する仮定は次の 2 つだけである。
+具体版の 2 主張が出る。代入する仮定は次の 2 つだけである。
 
   台の対が ≺ で順序づけられていること   ← mem_crossOrderedPairs（F(O,O) の作り方）
   ≺ の非対称性                          ← claim_row_config_order_linear の三分律の一部
@@ -27,21 +27,14 @@ theorem orbitPermSign_eq_necSuf (O : Finset (RowConfig L)) (g : RowConfig L → 
     orbitPermSign L O g
       = NecSuf.AlgebraicEigenvalue.signOn (rowConfigLess L) (crossOrderedPairs L O O) g := rfl
 
-/-- 第一の主張を、必要十分版から導いたもの。 -/
-theorem orbitPermSign_eq_one_or_neg_one_from_necSuf (O : Finset (RowConfig L))
-    (g : RowConfig L → RowConfig L) :
-    orbitPermSign L O g = 1 ∨ orbitPermSign L O g = -1 := by
-  rw [orbitPermSign_eq_necSuf]
-  exact NecSuf.AlgebraicEigenvalue.signOn_eq_or (rowConfigLess L) _ g
-
-/-- 第二の主張を、必要十分版から導いたもの。 -/
+/-- 符号の 2 乗の主張を、必要十分版から導いたもの。 -/
 theorem orbitPermSign_mul_self_from_necSuf (O : Finset (RowConfig L))
     (g : RowConfig L → RowConfig L) :
     orbitPermSign L O g * orbitPermSign L O g = 1 := by
   rw [orbitPermSign_eq_necSuf]
   exact NecSuf.AlgebraicEigenvalue.signOn_mul_self (rowConfigLess L) _ g
 
-/-- 第三の主張を、必要十分版から導いたもの。渡す仮定は台の順序づけと非対称性の 2 つだけである。 -/
+/-- 恒等写像の符号の主張を、必要十分版から導いたもの。渡す仮定は台の順序づけと非対称性の 2 つだけである。 -/
 theorem orbitPermSign_id_from_necSuf (O : Finset (RowConfig L)) :
     orbitPermSign L O (fun τ => τ) = 1 := by
   rw [orbitPermSign_eq_necSuf]

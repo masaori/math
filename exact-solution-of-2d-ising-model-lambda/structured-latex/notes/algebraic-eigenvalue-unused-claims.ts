@@ -837,4 +837,109 @@ z\,z^{k+1}&=z\bigl(z^{k}z\bigr)
                           ]),
     ],
   },
+  {
+    id: "note_algebraic_eigenvalue_orbit_permutation_sign_plus_minus_one_archived",
+    targets: ["claim_orbit_permutation_sign_square"],
+    title: { text: "参照用: 軌道の上の全単射の符号は +1 か -1 である" },
+    body: [
+      paragraph([
+        "本文で後続の証明から引かれない主張「軌道の上の全単射の符号は +1 か -1 である」を保存する。",
+      ]),
+      paragraph([
+        math(String.raw`O\in\mathcal{O}_L`),
+        "（",
+        ref("def_row_config_orbit_set"),
+        "）と ",
+        math(String.raw`\psi\in\mathfrak{B}_{O}`),
+        "（",
+        ref("def_orbit_bijection_set"),
+        "）を任意に取る。",
+        ref("def_orbit_permutation_sign"),
+        " の符号について ",
+        math(String.raw`\mathrm{sgn}_{O}(\psi)=+1`),
+        " または ",
+        math(String.raw`\mathrm{sgn}_{O}(\psi)=-1`),
+        " である。",
+      ]),
+      paragraph([
+        "証明。",
+        ref("def_orbit_inversion_count"),
+        " の転倒数 ",
+        math(String.raw`\mathrm{inv}_{O}(\psi)`),
+        " は自然数であり、自然数は偶数か奇数のいずれかである。この 2 つの場合に分ける。",
+      ]),
+      paragraph([
+        "転倒数が偶数の場合。ある ",
+        math(String.raw`k\in\mathbb{N}`),
+        " があって ",
+        math(String.raw`\mathrm{inv}_{O}(\psi)=2k`),
+        " である（",
+        math(String.raw`\because`),
+        " 偶数の定義）。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\mathrm{sgn}_{O}(\psi)
+&=(-1)^{\mathrm{inv}_{O}(\psi)}
+&&\bigl(\because\ \blkref{def_orbit_permutation_sign}\bigr)\\
+&=(-1)^{2k}
+&&\bigl(\because\ \mathrm{inv}_{O}(\psi)=2k\bigr)\\
+&=\bigl((-1)^{2}\bigr)^{k}
+&&\bigl(\because\ \text{指数法則}\bigr)\\
+&=1^{k}
+&&\bigl(\because\ (-1)^{2}=1\bigr)\\
+&=1
+&&\bigl(\because\ 1\ \text{の冪は}\ 1\bigr)
+\end{aligned}`),
+      paragraph([
+        "転倒数が奇数の場合。ある ",
+        math(String.raw`k\in\mathbb{N}`),
+        " があって ",
+        math(String.raw`\mathrm{inv}_{O}(\psi)=2k+1`),
+        " である（",
+        math(String.raw`\because`),
+        " 奇数の定義）。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\mathrm{sgn}_{O}(\psi)
+&=(-1)^{\mathrm{inv}_{O}(\psi)}
+&&\bigl(\because\ \blkref{def_orbit_permutation_sign}\bigr)\\
+&=(-1)^{2k+1}
+&&\bigl(\because\ \mathrm{inv}_{O}(\psi)=2k+1\bigr)\\
+&=(-1)^{2k}\cdot(-1)
+&&\bigl(\because\ \text{指数法則}\bigr)\\
+&=\bigl((-1)^{2}\bigr)^{k}\cdot(-1)
+&&\bigl(\because\ \text{指数法則}\bigr)\\
+&=1^{k}\cdot(-1)
+&&\bigl(\because\ (-1)^{2}=1\bigr)\\
+&=1\cdot(-1)
+&&\bigl(\because\ 1\ \text{の冪は}\ 1\bigr)\\
+&=-1
+&&\bigl(\because\ 1\ \text{は乗法の単位元}\bigr)
+\end{aligned}`),
+      paragraph([
+        "いずれの場合も ",
+        math(String.raw`\mathrm{sgn}_{O}(\psi)=+1`),
+        " または ",
+        math(String.raw`\mathrm{sgn}_{O}(\psi)=-1`),
+        " である。",
+      ]),
+    ],
+  },
+  {
+    id: "note_tools_perfect_matching_sign_empty_archived",
+    targets: ["claim_perfect_matching_sign_enumeration_independent"],
+    title: { text: "参照用: 空集合の唯一の完全マッチングの符号は 1 である" },
+    body: [
+      paragraph([
+        "本文で後続の証明から引かれない主張「空集合の唯一の完全マッチングの符号は 1 である」を保存する。",
+        "主張「完全マッチングの符号は対の列挙順序に依存しない」の特別な場合として述べていた。",
+      ]),
+      paragraph(["空集合では対の列挙も端点の列も空である。", ref("def_matching_word_sign"), " の置換は空集合上の恒等置換で、転倒対は存在しない。したがって"]),
+      displayMath(String.raw`\begin{aligned}
+\operatorname{sgn}(\varnothing)&=\operatorname{sgn}(\operatorname{id}_{\varnothing})&&\bigl(\because\ \blkref{def_perfect_matching_sign}\bigr)\\
+ &=(-1)^0&&\bigl(\because\ \blkref{def_permutation_sign},\ \text{転倒対は空}\bigr)\\
+ &=1&&\bigl(\because\ \text{整数の零乗}\bigr)
+\end{aligned}`),
+    ],
+  },
 ]);

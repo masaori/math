@@ -9,7 +9,7 @@
 - 併せて使う定義・主張: `def_row_config_order` / `def_row_config_orbit` /
   `def_row_config_orbit_set` / `def_orbit_bijection_set` / `def_cross_orbit_ordered_pairs` /
   `def_orbit_inversion_count` / `def_orbit_permutation_sign` / `claim_row_config_order_linear` /
-  `claim_orbit_permutation_sign_values`
+  `claim_orbit_permutation_sign_square`
 
 ### 何を確定させるための検証か
 

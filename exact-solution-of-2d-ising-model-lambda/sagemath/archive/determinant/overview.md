@@ -2,11 +2,12 @@
 
 ## 対象
 
-**対象ラベル**: `def_constant_polynomial` / `def_identity_matrix` / `def_determinant`
-（structured-latex 側の安定識別子）
+**退避した対象ラベル**: `def_determinant`
 
-- 本文: `structured-latex/content/main-text.ts` の章「固有値の代数性」の定義
-  「定数多項式を与える写像、単位行列、そして行列式」
+- 本文から参照用ノート（`structured-latex/notes/algebraic-eigenvalue-unused-definitions.ts` の
+  「参照用: 整係数多項式を成分とする行列の行列式」）へ移した定義の検証である。どの証明もこの行列式を引かない。
+  定数多項式を与える写像と単位行列の検証は `sagemath/check/constant-polynomial/` と
+  `sagemath/check/identity-matrix/` が持つ。
 - 併せて使う定義: `def_row_configuration` / `def_matrix_over_row_configs` /
   `def_row_permutation` / `def_permutation_sign` / `def_transfer_matrix`
 
@@ -64,7 +65,7 @@ Sage の行列式は分数自由なアルゴリズムで計算されており、
 ## 実行
 
 ```sh
-sage sagemath/check/determinant/check.sage
+sage sagemath/archive/determinant/check.sage
 ```
 
 ## 結果

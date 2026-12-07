@@ -1,11 +1,10 @@
 /-
-主張「軌道の上の全単射の符号は +1 か -1 であり、恒等写像の符号は +1 である」の必要十分版。
+主張「軌道の上の全単射の符号を自身と掛けると 1 である」と「軌道の上の恒等写像の符号は +1 である」の必要十分版。
 
 具体版（`Ising2DLambda.AlgebraicEigenvalue.OrbitPermutationSignValues`）の証明が実際に
-使っているのは次だけである。証明手順は具体版と同じ（同じ 3 主張、同じ順序の等式変形）。
+使っているのは次だけである。証明手順は具体版と同じ（同じ 2 主張、同じ順序の等式変形）。
 
   主張                          使っている性質
-  signOn_eq_or                    何も要らない（`(-1)^n` が ±1 であることだけ）
   signOn_mul_self                 何も要らない（指数法則と `(-1)^2 = 1` だけ）
   inversionCountOn_id           台の各対 `(a,b)` について `lt a b` から `¬ lt b a` が出ること
   signOn_id                       同上
@@ -46,26 +45,13 @@ noncomputable def inversionCountOn (s : Finset (α × α)) (g : α → α) : ℕ
 noncomputable def signOn (s : Finset (α × α)) (g : α → α) : ℤ :=
   (-1) ^ inversionCountOn lt s g
 
-/-- 第一の主張の必要十分版。`(-1)` の冪であることしか使わない。
-
-手順は具体版と同じ（転倒数が偶数か奇数かで分け、それぞれ指数法則で計算する）。 -/
-theorem signOn_eq_or (s : Finset (α × α)) (g : α → α) :
-    signOn lt s g = 1 ∨ signOn lt s g = -1 := by
-  rcases Nat.even_or_odd (inversionCountOn lt s g) with h | h
-  · obtain ⟨k, hk⟩ := h
-    left
-    rw [signOn, hk, ← two_mul, pow_mul, neg_one_sq, one_pow]
-  · obtain ⟨k, hk⟩ := h
-    right
-    rw [signOn, hk, pow_succ, pow_mul, neg_one_sq, one_pow, one_mul]
-
-/-- 第二の主張の必要十分版。指数法則と `(-1)^2 = 1` しか使わない。 -/
+/-- 符号の 2 乗の主張の必要十分版。指数法則と `(-1)^2 = 1` しか使わない。 -/
 theorem signOn_mul_self (s : Finset (α × α)) (g : α → α) :
     signOn lt s g * signOn lt s g = 1 := by
   unfold signOn
   rw [← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow]
 
-/-- 第三の主張の前半の必要十分版。恒等写像の転倒数は 0 である。
+/-- 恒等写像の符号の主張の前半の必要十分版。恒等写像の転倒数は 0 である。
 
 要るのは、台の対が `lt` で順序づけられていること（`hsupport`）と、`lt` の非対称性
 （`hasymm`）だけである。台が軌道から作られていることは使っていない。 -/
@@ -77,7 +63,7 @@ theorem inversionCountOn_id {s : Finset (α × α)}
   intro p hp
   exact hasymm p.1 p.2 (hsupport p hp)
 
-/-- 第三の主張の必要十分版。恒等写像の符号は +1 である。 -/
+/-- 恒等写像の符号の主張の必要十分版。恒等写像の符号は +1 である。 -/
 theorem signOn_id {s : Finset (α × α)}
     (hsupport : ∀ p ∈ s, lt p.1 p.2)
     (hasymm : ∀ a b : α, lt a b → ¬ lt b a) :

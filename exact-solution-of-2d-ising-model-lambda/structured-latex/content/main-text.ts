@@ -5427,32 +5427,19 @@ C:=\{(a,b)\}
                   role: "primary",
                   element: {
                     kind: "elementGroup",
-                    id: "group_of_algebraic_eigenvalue_definition_determinant",
+                    id: "group_of_algebraic_eigenvalue_definition_constant_polynomial",
                     focus:
                       {
-                        id: "algebraic_eigenvalue_definition_determinant",
+                        id: "algebraic_eigenvalue_definition_constant_polynomial",
                         kind: "definition",
-                        title: { text: "定数多項式を与える写像、単位行列、そして行列式" },
-                        labels: ["def_constant_polynomial", "def_identity_matrix", "def_determinant"],
+                        title: { text: "整数から定数多項式を与える写像" },
+                        labels: ["def_constant_polynomial"],
                         habitat: "Z",
-                        lean: [
-                          "Ising2DLambda.AlgebraicEigenvalue.constPoly",
-                          "Ising2DLambda.AlgebraicEigenvalue.identityRowMatrix",
-                          "Ising2DLambda.AlgebraicEigenvalue.determinant",
-                        ],
-                        verification: ["sagemath/check/determinant"],
+                        lean: ["Ising2DLambda.AlgebraicEigenvalue.constPoly"],
+                        verification: ["sagemath/check/constant-polynomial"],
                         statement: [
                           paragraph([
-                            ref("def_matrix_over_row_configs"),
-                            " の行列 ",
-                            math(String.raw`A\in\mathrm{Mat}_{\mathcal{J}}(\mathbb{Z}[x])`),
-                            " の行列式を、",
-                            ref("def_permutation_sign"),
-                            " の符号を係数とする置換にわたる和として定める。",
-                            "その前に、整数を成分として書くための写像と単位行列を用意する。",
-                          ]),
-                          paragraph([
-                            "第一に、整数 ",
+                            "整数 ",
                             math(String.raw`n\in\mathbb{Z}`),
                             " に対して定数多項式を与える写像 ",
                             math(String.raw`\kappa:\mathbb{Z}\to\mathbb{Z}[x]`),
@@ -5479,7 +5466,30 @@ C:=\{(a,b)\}
                             "（どちらの集合の中で計算しているかを式に残すため）。",
                           ]),
                           paragraph([
-                            "第二に、単位行列 ",
+                            "現れるのは整数と整係数多項式だけであり、実数体も複素数体も現れない。",
+                          ]),
+                        ],
+                      },
+                  },
+                },
+                {
+                  role: "primary",
+                  element: {
+                    kind: "elementGroup",
+                    id: "group_of_algebraic_eigenvalue_definition_identity_matrix",
+                    focus:
+                      {
+                        id: "algebraic_eigenvalue_definition_identity_matrix",
+                        kind: "definition",
+                        title: { text: "整係数多項式を成分とする単位行列" },
+                        labels: ["def_identity_matrix"],
+                        habitat: "Z",
+                        lean: ["Ising2DLambda.AlgebraicEigenvalue.identityRowMatrix"],
+                        verification: ["sagemath/check/identity-matrix"],
+                        statement: [
+                          paragraph([
+                            ref("def_matrix_over_row_configs"),
+                            " の行列のうち、単位行列 ",
                             math(String.raw`I\in\mathrm{Mat}_{\mathcal{J}}(\mathbb{Z}[x])`),
                             " を",
                           ]),
@@ -5490,41 +5500,15 @@ C:=\{(a,b)\}
 \end{cases}
 \qquad(u,u'\in \mathcal{J})`),
                           paragraph([
-                            "で定める。",
-                          ]),
-                          paragraph([
-                            "第三に、行列式 ",
-                            math(String.raw`\det A\in\mathbb{Z}[x]`),
-                            " を",
-                          ]),
-                          displayMath(
-                            String.raw`\det A:=\sum_{\varphi\in\mathfrak{S}_L}\kappa\bigl(\mathrm{sgn}(\varphi)\bigr)\cdot\prod_{u\in \mathcal{J}}A_{u,\varphi(u)}`,
-                          ),
-                          paragraph([
-                            "で定める。右辺が ",
-                            math(String.raw`\mathbb{Z}[x]`),
-                            " の元として確定することを見る。",
-                            ref("def_row_permutation"),
-                            " の ",
-                            math(String.raw`\mathfrak{S}_L`),
-                            " は有限集合であり ",
+                            "で定める（",
+                            math(String.raw`\kappa`),
+                            " は ",
+                            ref("def_constant_polynomial"),
+                            "）。",
+                            "二つの場合は互いに排反で、",
                             math(String.raw`\mathcal{J}`),
-                            " も有限集合なので、和も積も有限個の項からなる。",
-                            math(String.raw`\mathbb{Z}[x]`),
-                            " の積は可換かつ結合的なので、",
-                            math(String.raw`\prod_{u\in \mathcal{J}}`),
-                            " は因子を並べる順序によらず定まる",
-                            "（すなわちこの積を書くのに順序 ",
-                            math(String.raw`\prec`),
-                            " は要らない。",
-                            math(String.raw`\prec`),
-                            " が要るのは符号 ",
-                            math(String.raw`\mathrm{sgn}(\varphi)`),
-                            " を転倒数で定める箇所だけである）。",
-                          ]),
-                          paragraph([
-                            "以上に現れるのは有限集合の上の和と積、整数、および整係数多項式だけであり、",
-                            "実数体も複素数体も現れない。",
+                            " の元の対はちょうど一方に入るので、成分は確定する。",
+                            "現れるのは有限集合の元の比較と整係数多項式だけであり、実数体も複素数体も現れない。",
                           ]),
                         ],
                       },
@@ -5763,15 +5747,13 @@ C:=\{(a,b)\}
                                 " だけであり、新しい写像は導入しない。",
                               ]),
                               paragraph([
-                                ref("def_determinant"),
-                                " の ",
-                                math(String.raw`\det`),
-                                " とは値の住む集合が違うので、記号を分けて ",
-                                math(String.raw`\mathrm{det}_{t}`),
-                                " と書く。",
-                                "右辺が定まる理由は ",
-                                ref("def_determinant"),
-                                " と同じである。和も積も有限個の項からなり、",
+                                "右辺は ",
+                                math(String.raw`\mathbb{Z}[x][t]`),
+                                " の元として確定する。",
+                                math(String.raw`\mathfrak{S}_L`),
+                                " と ",
+                                math(String.raw`\mathcal{J}`),
+                                " は有限集合なので和も積も有限個の項からなり、",
                                 math(String.raw`\mathbb{Z}[x][t]`),
                                 " の積は可換かつ結合的なので ",
                                 math(String.raw`\prod_{u\in \mathcal{J}}`),
@@ -15699,7 +15681,6 @@ p&\in\mathcal D_{m_{\mathcal D}}&&\bigl(\because\ \blkref{def_fixed_point_free_i
                       "Ising2DLambda.AlgebraicEigenvalue.matchingWordSign_pair_perm",
                       "Ising2DLambda.AlgebraicEigenvalue.perfectMatchingSign_enumeration_independent",
                       "Ising2DLambda.AlgebraicEigenvalue.perfectMatchingSign_eq_one_or_neg_one",
-                      "Ising2DLambda.AlgebraicEigenvalue.perfectMatchingSign_empty",
                       "Ising2DLambda.NecSuf.AlgebraicEigenvalue.matchingWord_value_pair_perm",
                       "Ising2DLambda.AlgebraicEigenvalue.perfectMatchingSign_enumeration_independent_from_necSuf",
                     ],
@@ -15707,7 +15688,7 @@ p&\in\mathcal D_{m_{\mathcal D}}&&\bigl(\because\ \blkref{def_fixed_point_free_i
                     statement: [
                       paragraph([ref("def_perfect_matching_enumeration"), " の任意の昇順対の列挙 ", math(String.raw`\mathcal L`), " について、", ref("def_perfect_matching_sign"), " の符号は"]),
                       displayMath(String.raw`\varepsilon(W(\mathcal L))=\operatorname{sgn}(\mathcal D)\in\{-1,1\}\subset\mathbb Z`),
-                      paragraph(["を満たす。特に空集合の唯一の完全マッチングの符号は ", math(String.raw`1\in\mathbb Z`), " である。"]),
+                      paragraph(["を満たす。"]),
                     ],
                     proof: [
                       paragraph(["まず隣り合う二対 ", math(String.raw`(a,b),(c,d)`), " の交換を考える。", ref("claim_perfect_matching_enumeration_complete"), " により ", math(String.raw`U\mathbin{+\!+}[a,b,c,d]\mathbin{+\!+}V`), " は完全列挙で、四点は相異なる。ここで ", math(String.raw`U,V`), " は交換部分の前後にある端点の列である。四回の隣接交換を次のように行う。"]),
@@ -15738,12 +15719,6 @@ p&\in\mathcal D_{m_{\mathcal D}}&&\bigl(\because\ \blkref{def_fixed_point_free_i
  &=\operatorname{sgn}(\varphi)&&\bigl(\because\ \blkref{def_matching_word_sign}\bigr)\\
  &=(-1)^{\operatorname{inv}(\varphi)}&&\bigl(\because\ \blkref{def_permutation_sign}\bigr)\\
  &\in\{-1,1\}&&\bigl(\because\ \text{整数 }(-1)^k\text{ は }k\in\mathbb N\text{ が偶数なら }1\text{、奇数なら }-1\bigr)
-\end{aligned}`),
-                      paragraph(["空集合では対の列挙も端点の列も空である。", ref("def_matching_word_sign"), " の置換は空集合上の恒等置換で、転倒対は存在しない。したがって"]),
-                      displayMath(String.raw`\begin{aligned}
-\operatorname{sgn}(\varnothing)&=\operatorname{sgn}(\operatorname{id}_{\varnothing})&&\bigl(\because\ \blkref{def_perfect_matching_sign}\bigr)\\
- &=(-1)^0&&\bigl(\because\ \blkref{def_permutation_sign},\ \text{転倒対は空}\bigr)\\
- &=1&&\bigl(\because\ \text{整数の零乗}\bigr)
 \end{aligned}`),
                       paragraph(["すべての集合と列は有限で、符号の計算は整数の中で閉じる。実数体・複素数体への脱出はない。"]),
                     ],
@@ -57831,27 +57806,20 @@ S(\tau')
                   role: "supportingClaim",
                   element:
                     {
-                      id: "algebraic_eigenvalue_claim_orbit_permutation_sign_values",
+                      id: "algebraic_eigenvalue_claim_orbit_permutation_sign_square",
                       kind: "claim",
                       title: {
-                        text: "軌道の上の全単射の符号は +1 か -1 であり、恒等写像の符号は +1 である",
+                        text: "軌道の上の全単射の符号を自身と掛けると 1 である",
                       },
-                      labels: ["claim_orbit_permutation_sign_values"],
+                      labels: ["claim_orbit_permutation_sign_square"],
                       habitat: "Z",
                       lean: [
-                        "Ising2DLambda.AlgebraicEigenvalue.orbitPermSign_eq_one_or_neg_one",
                         "Ising2DLambda.AlgebraicEigenvalue.orbitPermSign_mul_self",
-                        "Ising2DLambda.AlgebraicEigenvalue.orbitPermSign_id",
-                        "Ising2DLambda.NecSuf.AlgebraicEigenvalue.signOn_eq_or",
                         "Ising2DLambda.NecSuf.AlgebraicEigenvalue.signOn_mul_self",
-                        "Ising2DLambda.NecSuf.AlgebraicEigenvalue.inversionCountOn_id",
-                        "Ising2DLambda.NecSuf.AlgebraicEigenvalue.signOn_id",
                         "Ising2DLambda.AlgebraicEigenvalue.orbitPermSign_eq_necSuf",
-                        "Ising2DLambda.AlgebraicEigenvalue.orbitPermSign_eq_one_or_neg_one_from_necSuf",
                         "Ising2DLambda.AlgebraicEigenvalue.orbitPermSign_mul_self_from_necSuf",
-                        "Ising2DLambda.AlgebraicEigenvalue.orbitPermSign_id_from_necSuf",
                       ],
-                      verification: ["sagemath/check/orbit-permutation-sign-values"],
+                      verification: ["sagemath/check/orbit-permutation-sign-square"],
                       statement: [
                         paragraph([
                           math(String.raw`O\in\mathcal{O}_L`),
@@ -57869,104 +57837,20 @@ S(\tau')
                           ref("def_orbit_permutation_sign"),
                           " の符号 ",
                           math(String.raw`\mathrm{sgn}_{O}`),
-                          " は次の 3 つを満たす。",
-                        ]),
-                        list([
-                          [
-                            "任意の ",
-                            math(String.raw`\psi\in\mathfrak{B}_{O}`),
-                            " について ",
-                            math(String.raw`\mathrm{sgn}_{O}(\psi)=+1`),
-                            " または ",
-                            math(String.raw`\mathrm{sgn}_{O}(\psi)=-1`),
-                            " である。",
-                          ],
-                          [
-                            "任意の ",
-                            math(String.raw`\psi\in\mathfrak{B}_{O}`),
-                            " について ",
-                            math(String.raw`\mathrm{sgn}_{O}(\psi)\cdot\mathrm{sgn}_{O}(\psi)=1`),
-                            " である。",
-                          ],
-                          [
-                            math(String.raw`\mathrm{sgn}_{O}(\mathrm{id}_{O})=+1`),
-                            " である（",
-                            math(String.raw`\mathrm{id}_{O}`),
-                            " は ",
-                            math(String.raw`O`),
-                            " の上の恒等写像である）。",
-                          ],
+                          " は次を満たす。",
                         ]),
                         paragraph([
-                          "いずれも ",
+                          "任意の ",
+                          math(String.raw`\psi\in\mathfrak{B}_{O}`),
+                          " について ",
+                          math(String.raw`\mathrm{sgn}_{O}(\psi)\cdot\mathrm{sgn}_{O}(\psi)=1`),
+                          " である。",
+                          "これは ",
                           math(String.raw`\mathbb{Z}`),
                           " の中の等式であり、実数体も複素数体も現れない。",
                         ]),
                       ],
                       proof: [
-                        paragraph([
-                          "第一の主張。",
-                          ref("def_orbit_inversion_count"),
-                          " の転倒数 ",
-                          math(String.raw`\mathrm{inv}_{O}(\psi)`),
-                          " は自然数であり、自然数は偶数か奇数のいずれかである。この 2 つの場合に分ける。",
-                        ]),
-                        paragraph([
-                          "転倒数が偶数の場合。ある ",
-                          math(String.raw`k\in\mathbb{N}`),
-                          " があって ",
-                          math(String.raw`\mathrm{inv}_{O}(\psi)=2k`),
-                          " である（",
-                          math(String.raw`\because`),
-                          " 偶数の定義）。",
-                        ]),
-                        displayMath(String.raw`\begin{aligned}
-\mathrm{sgn}_{O}(\psi)
-&=(-1)^{\mathrm{inv}_{O}(\psi)}
-&&\bigl(\because\ \blkref{def_orbit_permutation_sign}\bigr)\\
-&=(-1)^{2k}
-&&\bigl(\because\ \mathrm{inv}_{O}(\psi)=2k\bigr)\\
-&=\bigl((-1)^{2}\bigr)^{k}
-&&\bigl(\because\ \text{指数法則}\bigr)\\
-&=1^{k}
-&&\bigl(\because\ (-1)^{2}=1\bigr)\\
-&=1
-&&\bigl(\because\ 1\ \text{の冪は}\ 1\bigr)
-\end{aligned}`),
-                        paragraph([
-                          "転倒数が奇数の場合。ある ",
-                          math(String.raw`k\in\mathbb{N}`),
-                          " があって ",
-                          math(String.raw`\mathrm{inv}_{O}(\psi)=2k+1`),
-                          " である（",
-                          math(String.raw`\because`),
-                          " 奇数の定義）。",
-                        ]),
-                        displayMath(String.raw`\begin{aligned}
-\mathrm{sgn}_{O}(\psi)
-&=(-1)^{\mathrm{inv}_{O}(\psi)}
-&&\bigl(\because\ \blkref{def_orbit_permutation_sign}\bigr)\\
-&=(-1)^{2k+1}
-&&\bigl(\because\ \mathrm{inv}_{O}(\psi)=2k+1\bigr)\\
-&=(-1)^{2k}\cdot(-1)
-&&\bigl(\because\ \text{指数法則}\bigr)\\
-&=\bigl((-1)^{2}\bigr)^{k}\cdot(-1)
-&&\bigl(\because\ \text{指数法則}\bigr)\\
-&=1^{k}\cdot(-1)
-&&\bigl(\because\ (-1)^{2}=1\bigr)\\
-&=1\cdot(-1)
-&&\bigl(\because\ 1\ \text{の冪は}\ 1\bigr)\\
-&=-1
-&&\bigl(\because\ 1\ \text{は乗法の単位元}\bigr)
-\end{aligned}`),
-                        paragraph([
-                          "いずれの場合も ",
-                          math(String.raw`\mathrm{sgn}_{O}(\psi)=+1`),
-                          " または ",
-                          math(String.raw`\mathrm{sgn}_{O}(\psi)=-1`),
-                          " である。",
-                        ]),
-                        paragraph(["第二の主張。"]),
                         displayMath(String.raw`\begin{aligned}
 \mathrm{sgn}_{O}(\psi)\cdot\mathrm{sgn}_{O}(\psi)
 &=(-1)^{\mathrm{inv}_{O}(\psi)}\cdot(-1)^{\mathrm{inv}_{O}(\psi)}
@@ -57979,7 +57863,66 @@ S(\tau')
 &&\bigl(\because\ 1\ \text{の冪は}\ 1\bigr)
 \end{aligned}`),
                         paragraph([
-                          "第三の主張。",
+                          "現れるのは自然数 ",
+                          math(String.raw`\mathrm{inv}_{O}(\psi)`),
+                          " と整数 ",
+                          math(String.raw`-1`),
+                          " の冪だけであり、実数体も複素数体も現れない。",
+                        ]),
+                      ],
+                    },
+                },
+                {
+                  role: "supportingClaim",
+                  element:
+                    {
+                      id: "algebraic_eigenvalue_claim_orbit_permutation_sign_identity",
+                      kind: "claim",
+                      title: {
+                        text: "軌道の上の恒等写像の符号は +1 である",
+                      },
+                      labels: ["claim_orbit_permutation_sign_identity"],
+                      habitat: "Z",
+                      lean: [
+                        "Ising2DLambda.AlgebraicEigenvalue.orbitPermSign_id",
+                        "Ising2DLambda.NecSuf.AlgebraicEigenvalue.inversionCountOn_id",
+                        "Ising2DLambda.NecSuf.AlgebraicEigenvalue.signOn_id",
+                        "Ising2DLambda.AlgebraicEigenvalue.orbitPermSign_id_from_necSuf",
+                      ],
+                      verification: ["sagemath/check/orbit-permutation-sign-identity"],
+                      statement: [
+                        paragraph([
+                          math(String.raw`O\in\mathcal{O}_L`),
+                          "（",
+                          ref("def_row_config_orbit_set"),
+                          "）を任意に取る。",
+                          ref("def_orbit_bijection_set"),
+                          " の ",
+                          math(String.raw`\mathfrak{B}_{O}`),
+                          "（",
+                          math(String.raw`O`),
+                          " から ",
+                          math(String.raw`O`),
+                          " への全単射の全体）について、",
+                          ref("def_orbit_permutation_sign"),
+                          " の符号 ",
+                          math(String.raw`\mathrm{sgn}_{O}`),
+                          " は次を満たす。",
+                        ]),
+                        paragraph([
+                          math(String.raw`\mathrm{sgn}_{O}(\mathrm{id}_{O})=+1`),
+                          " である（",
+                          math(String.raw`\mathrm{id}_{O}`),
+                          " は ",
+                          math(String.raw`O`),
+                          " の上の恒等写像である）。",
+                          "これは ",
+                          math(String.raw`\mathbb{Z}`),
+                          " の中の等式であり、実数体も複素数体も現れない。",
+                        ]),
+                      ],
+                      proof: [
+                        paragraph([
                           math(String.raw`(\tau,\tau')\in F(O,O)`),
                           " ならば ",
                           math(String.raw`\tau\prec\tau'`),
@@ -60182,7 +60125,7 @@ C&:=\bigl\{\,(\tau,\tau')\in F(O,O) \bigm| \psi_1\bigl(\mathrm{srt}_{\psi_2}(\ta
 &=\mathrm{sgn}_{O}(\psi_1\circ\psi_2)\cdot1\cdot1
 &&\bigl(\because\ 1\text{ は乗法の単位元}\bigr)\\
 &=\mathrm{sgn}_{O}(\psi_1\circ\psi_2)\cdot\bigl(\mathrm{sgn}_{O}(\psi_1)\cdot\mathrm{sgn}_{O}(\psi_1)\bigr)\cdot\bigl(\mathrm{sgn}_{O}(\psi_2)\cdot\mathrm{sgn}_{O}(\psi_2)\bigr)
-&&(\because\ \blkref{claim_orbit_permutation_sign_values}\ \text{の第二の主張})\\
+&&(\because\ \blkref{claim_orbit_permutation_sign_square})\\
 &=\bigl(\mathrm{sgn}_{O}(\psi_1\circ\psi_2)\cdot\mathrm{sgn}_{O}(\psi_1)\cdot\mathrm{sgn}_{O}(\psi_2)\bigr)\cdot\mathrm{sgn}_{O}(\psi_1)\cdot\mathrm{sgn}_{O}(\psi_2)
 &&\bigl(\because\ \mathbb Z\text{ の積の可換則と結合則}\bigr)\\
 &=1\cdot\mathrm{sgn}_{O}(\psi_1)\cdot\mathrm{sgn}_{O}(\psi_2)
@@ -60398,7 +60341,7 @@ C&:=\bigl\{\,(\tau,\tau')\in F(O,O) \bigm| \psi_1\bigl(\mathrm{srt}_{\psi_2}(\ta
 &=\mathrm{sgn}_{O}\bigl(\mathrm{id}_{O}\bigr)
 &&(\because\ \blkref{def_orbit_transposition_composite})\\
 &=+1
-&&(\because\ \blkref{claim_orbit_permutation_sign_values}\ \text{の第三の主張})\\
+&&(\because\ \blkref{claim_orbit_permutation_sign_identity})\\
 &=(-1)^{0}
 &&(\because\ \text{整数の}\ 0\ \text{乗は}\ 1)
 \end{aligned}`),
@@ -61116,7 +61059,7 @@ W_{O}\bigl(\mathrm{ch}(U),\mathrm{id}_{O}\bigr)
 &=\iota\bigl(\kappa(\mathrm{sgn}_{O}(\mathrm{id}_{O}))\bigr)\cdot\prod_{\tau\in O}\mathrm{ch}(U)_{\tau,\mathrm{id}_{O}(\tau)}
 &&\bigl(\because\ \blkref{def_orbit_term_factor}\bigr)\\
 &=\iota\bigl(\kappa(1)\bigr)\cdot\prod_{\tau\in O}\mathrm{ch}(U)_{\tau,\mathrm{id}_{O}(\tau)}
-&&\bigl(\because\ \blkref{claim_orbit_permutation_sign_values}\ \text{の第 3 の主張}\bigr)\\
+&&\bigl(\because\ \blkref{claim_orbit_permutation_sign_identity}\bigr)\\
 &=\iota\bigl(\kappa(1)\bigr)\cdot\prod_{\tau\in O}\mathrm{ch}(U)_{\tau,\tau}
 &&\bigl(\because\ \mathrm{id}_{O}(\tau)=\tau\bigr)\\
 &=\prod_{\tau\in O}\mathrm{ch}(U)_{\tau,\tau}

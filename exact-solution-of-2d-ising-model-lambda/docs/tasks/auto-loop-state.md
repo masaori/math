@@ -24,9 +24,7 @@
 
 **Kac--Ward の章の反転した平行階段と、行列式・符号の主張の割りと退避の残り**（上から順に進める。runbook「表を分けて並行して進める」）。
 
-| 章 | セクション | 状態 | 備考 |
-|---|---|---|---|
-| 固有値の代数性・道具（Lean の検査） | 【繋がり】一つのブロックに束ねた主張と定義の割りと、引かれない部分の退避: `determinant`・`orbitPermSign_eq_one_or_neg_one`・`perfectMatchingSign_empty` | 未着手 | 台帳の 3 行。上の行と別の Lean ファイル（`AlgebraicEigenvalue/Determinant.lean`・`OrbitPermutationSignValues*.lean` と必要十分版・`PerfectMatchingSign.lean`）なので、上の行が詰まったらこちらを先に行ってよい。**決めた直し方（2026-12-07 15:50 JST の研究管理）**: 三つとも docs/context の「1 ブロック 1 主張」に反するブロックで、割ると引かれない部分が出る。(1) 定義「定数多項式を与える写像、単位行列、そして行列式」（ラベル `def_constant_polynomial`・`def_identity_matrix`・`def_determinant`）を三つの定義ブロックに割る。行列式 `def_determinant` を引くのは定義「二変数の行列式」（`def_second_determinant`）の「記号を分けて det_t と書く」「右辺が定まる理由は同じ」の注だけなので、その注の文と行列式の定義を参照用ノートへ移し（定まる理由は二変数の側に既に書いてある）、`determinant` を退避する。(2) 主張「軌道の上の全単射の符号は +1 か -1 であり、恒等写像の符号は +1 である」（`claim_orbit_permutation_sign_values`）を三つの主張ブロックに割る。引くのは第二（平方は 1）と第三（恒等写像は +1）だけなので、引く側の `\blkref{…}\ \text{の第二の主張}` を新しいラベルへ向け直し、第一（±1）を参照用ノートへ移して `orbitPermSign_eq_one_or_neg_one` と、それだけが使う必要十分版を退避する。(3) 主張「完全マッチングの符号は対の列挙順序に依存しない」の「特に空集合の唯一の完全マッチングの符号は 1」とその証明の段落は、空の Pfaffian の主張を退避した後どこからも引かれない。参照用ノートへ移し、欄 `lean:` から `perfectMatchingSign_empty` を外して退避する。 |
+この表の行は全て済んだ。
 
 **セクションを割り直したら、この表を書き換える。** 番号は振らない（内容の分かる名前で書く）。
 
