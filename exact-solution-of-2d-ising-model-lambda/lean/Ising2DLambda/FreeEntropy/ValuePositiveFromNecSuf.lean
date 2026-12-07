@@ -25,7 +25,7 @@ variable (L : ℕ) [NeZero L]
 
 /-- 具体版の定理を、必要十分版から導いたもの。 -/
 theorem partitionPolynomial_eval_pos_from_necSuf {q : ℚ} (hq : 0 < q) :
-    0 < Polynomial.aeval q (partitionPolynomial L) := by
+    0 < Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L) := by
   haveI : Nonempty (Config L) :=
     Fintype.card_pos_iff.mp (by rw [card_config L]; exact pow_pos (by norm_num) _)
   rw [eval_partitionPolynomial L q]

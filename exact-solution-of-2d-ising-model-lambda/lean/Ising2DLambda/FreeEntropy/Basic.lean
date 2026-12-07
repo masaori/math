@@ -73,8 +73,9 @@ lemma logRat_apply (q : ℚ) (p : Nat.Primes) :
     logRat q p = rationalExponent p q.num.natAbs q.den := rfl
 
 /-- `def_finite_free_entropy`。`Φ_L(q) = log Z_L(q) ∈ Λ`。
-`Z_L(q)` は分配多項式 `Z_L ∈ ℤ[x]` の有理点 `q` での値（係数環 ℤ から ℚ への準同型による評価）。 -/
+`Z_L(q)` は分配多項式 `Z_L ∈ ℤ[x]` の有理点 `q` での値で、本文の定義どおり、係数環 ℤ から ℚ への
+環準同型 `Int.castRingHom ℚ` で係数を移して `x` に `q` を代入する評価 `Polynomial.eval₂` で書く。 -/
 noncomputable def freeEntropy (L : ℕ) [NeZero L] (q : ℚ) : LogOrderGroup :=
-  logRat (Polynomial.aeval q (PartitionPolynomial.partitionPolynomial L))
+  logRat (Polynomial.eval₂ (Int.castRingHom ℚ) q (PartitionPolynomial.partitionPolynomial L))
 
 end Ising2DLambda.FreeEntropy

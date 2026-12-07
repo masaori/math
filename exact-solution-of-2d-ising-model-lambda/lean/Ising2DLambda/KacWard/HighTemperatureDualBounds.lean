@@ -92,12 +92,12 @@ theorem highTemperatureDualBounds (data : RealClosedSubfieldData) {L : ℕ} [NeZ
   -- `claim_partition_value_dual_factorization` を `q` で評価したもの
   have hfac : 2 ^ (L ^ 2) * partitionValue L q =
       (1 + q) ^ (2 * L ^ 2) * dualSectorValueSum L q := by
-    rw [partitionValue_eq_aeval]
+    rw [partitionValue_eq_eval₂]
     exact partitionValueDualFactorization L hqI
   -- `claim_low_temperature_trivial_sector_expression` を `t` で評価したもの
   have htriv : partitionValue L t =
       2 * intPolynomialEval t (sectorGeneratingPolynomial L (0, 0)) := by
-    rw [partitionValue_eq_aeval, ← intPolynomialEval_eq_aeval,
+    rw [partitionValue_eq_eval₂, ← intPolynomialEval_eq_eval₂,
       partitionPolynomial_eq_two_mul_trivialSectorGeneratingPolynomial]
     simp [intPolynomialEval]
   have h2pos : (0 : ℚ) < 2 ^ (L ^ 2) := by positivity

@@ -48,11 +48,11 @@ variable (L : ℕ) [NeZero L]
 
 /-- 第 2–第 4 の等号。`Z_L(1) = Σ_m Ω_L(m) = 2^{L²}`。 -/
 theorem partitionPolynomial_eval_one :
-    Polynomial.aeval (1 : ℚ) (partitionPolynomial L) = ((2 ^ L ^ 2 : ℕ) : ℚ) := by
+    Polynomial.eval₂ (Int.castRingHom ℚ) (1 : ℚ) (partitionPolynomial L) = ((2 ^ L ^ 2 : ℕ) : ℚ) := by
   -- 第 2・第 3 の等号。係数表示へ書き直し、代入が和と積を保つことと `1^m = 1` を使う。
-  rw [partitionPolynomial_eq_sum_multiplicity L, map_sum]
+  rw [partitionPolynomial_eq_sum_multiplicity L, Polynomial.eval₂_finsetSum]
   have : ∀ m ∈ range (2 * L ^ 2 + 1),
-      Polynomial.aeval (1 : ℚ)
+      Polynomial.eval₂ (Int.castRingHom ℚ) (1 : ℚ)
           (Polynomial.C (PartitionPolynomial.multiplicity L m : ℤ) * Polynomial.X ^ m)
         = ((PartitionPolynomial.multiplicity L m : ℕ) : ℚ) := by
     intro m _

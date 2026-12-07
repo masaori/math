@@ -14,8 +14,8 @@ open Finset PartitionPolynomial
 theorem partitionValueRat_periodicOpen_bounds_of_le_one_from_necSuf
     (L : ℕ) [NeZero L] {q : ℚ} (hq0 : 0 < q) (hq1 : q ≤ 1) :
     q ^ (2 * L) * openPartitionValueRat L L q ≤
-        Polynomial.aeval q (partitionPolynomial L) ∧
-      Polynomial.aeval q (partitionPolynomial L) ≤ openPartitionValueRat L L q := by
+        Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L) ∧
+      Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L) ≤ openPartitionValueRat L L q := by
   have h := NecSuf.ThermodynamicLimit.sum_pow_reindex_bounds_necSuf
     (periodicOpenConfigEquiv L) q
     (openBrokenBondCount L L) (brokenBondCount L) (periodicBoundaryBrokenCount L)

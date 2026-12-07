@@ -11,7 +11,7 @@ theorem positiveRational_not_mem_fisherZero_from_necSuf
     (q : Qbar) ∉ FisherZeroSet L := by
   apply Ising2DLambda.NecSuf.FisherZero.embedded_nonzero_value_not_mem_zeroSet_necSuf
     (fun r : ℚ => (r : Qbar)) (q : Qbar)
-    (Polynomial.aeval q (partitionPolynomial L))
+    (Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L))
     (qbarPolynomialEval (q : Qbar) (partitionPolynomial L))
     (FisherZeroSet L)
   · exact qbarPolynomialEval_partitionPolynomial_eq_ratEval L q

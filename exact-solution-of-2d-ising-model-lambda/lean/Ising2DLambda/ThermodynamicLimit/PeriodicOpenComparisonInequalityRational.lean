@@ -3,7 +3,7 @@
 （`claim_periodic_open_boundary_comparison_rational`）の具体版（人手証明と 1 対 1 に対応させる）。
 
 実数版 `PeriodicOpenComparisonInequality.lean` と同じ手順を、評価点を正の有理数 `q : ℚ` に
-置いて辿る。周期境界の値は `Z[x]` の分配多項式への代入 `Polynomial.aeval q (partitionPolynomial L)`
+置いて辿る。周期境界の値は `Z[x]` の分配多項式への代入 `Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L)`
 （`FreeEntropy.eval_partitionPolynomial` が定義の右辺 `Σ_σ q^{b(σ)}` を与える）、開境界の値は
 `openPartitionValueRat`（`OpenRectanglePartitionValueRational.lean`）。全単射 `r_L`・境界横断辺の
 破れ本数 `s^bd`・破れボンド数の分解は実数版と共有する（`PeriodicOpenComparison.lean`。ℕ の計算で
@@ -39,7 +39,7 @@ variable (L : ℕ) [NeZero L]
 /-- 人手証明の「代入を配位の和へ配る」「全単射 `r_L` に沿う和の並べ替え」「破れボンド数の分解」
 「`q^{m+n} = q^m q^n`」の四段: 周期境界の値の有限和を、開境界配位の和へ書き換える。 -/
 lemma partitionValueRat_eq_open_double_product (q : ℚ) :
-    Polynomial.aeval q (partitionPolynomial L) =
+    Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L) =
       ∑ τ : OpenConfig L L,
         q ^ openBrokenBondCount L L τ * q ^ periodicBoundaryBrokenCount L τ := by
   rw [FreeEntropy.eval_partitionPolynomial]
@@ -54,8 +54,8 @@ lemma partitionValueRat_eq_open_double_product (q : ℚ) :
 theorem partitionValueRat_periodicOpen_bounds_of_le_one
     {q : ℚ} (hq0 : 0 < q) (hq1 : q ≤ 1) :
     q ^ (2 * L) * openPartitionValueRat L L q ≤
-        Polynomial.aeval q (partitionPolynomial L) ∧
-      Polynomial.aeval q (partitionPolynomial L) ≤ openPartitionValueRat L L q := by
+        Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L) ∧
+      Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L) ≤ openPartitionValueRat L L q := by
   constructor
   · rw [openPartitionValueRat_eq_sum, partitionValueRat_eq_open_double_product L q, mul_sum]
     refine sum_le_sum fun τ _ => ?_

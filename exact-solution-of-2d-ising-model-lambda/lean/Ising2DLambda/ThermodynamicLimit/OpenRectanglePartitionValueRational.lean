@@ -33,7 +33,7 @@ noncomputable def openPartitionValueRat (q : ℚ) : ℚ :=
 /-- 代入は和と冪を保つ（人手証明の定義の二つ目の等号 `Σ_σ q^{b^op(σ)}`）。 -/
 lemma openPartitionValueRat_eq_sum (q : ℚ) :
     openPartitionValueRat a b q = ∑ σ : OpenConfig a b, q ^ openBrokenBondCount a b σ := by
-  rw [openPartitionValueRat, openPartitionPolynomial, Polynomial.eval₂_finset_sum]
+  rw [openPartitionValueRat, openPartitionPolynomial, Polynomial.eval₂_finsetSum]
   exact sum_congr rfl fun σ _ => by rw [Polynomial.eval₂_X_pow]
 
 /-- 準備: 配位は少なくとも 1 つある（人手証明の `|Σ^op_{a,b}| = 2^{ab} ≥ 1`。定数配位を挙げる）。 -/

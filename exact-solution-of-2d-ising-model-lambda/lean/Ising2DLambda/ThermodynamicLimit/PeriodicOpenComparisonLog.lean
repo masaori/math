@@ -41,7 +41,7 @@ theorem logOrderLE_periodicOpenLog_bounds_of_le_one
         (freeEntropy L q) ∧
       logOrderLE (freeEntropy L q) (logRat (openPartitionValueRat L L q)) := by
   -- 準備の第一: 値の正値性
-  have hZ : 0 < Polynomial.aeval q (PartitionPolynomial.partitionPolynomial L) :=
+  have hZ : 0 < Polynomial.eval₂ (Int.castRingHom ℚ) q (PartitionPolynomial.partitionPolynomial L) :=
     partitionPolynomial_eval_pos L hq0
   have hZop : 0 < openPartitionValueRat L L q := openPartitionValueRat_pos L L hq0
   have hlow : 0 < q ^ (2 * L) * openPartitionValueRat L L q := mul_pos (pow_pos hq0 _) hZop

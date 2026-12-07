@@ -23,17 +23,15 @@ noncomputable def dualSectorValueSum (L : ℕ) [NeZero L] (q : ℚ) : ℚ :=
     intPolynomialEval (kwDualRational q) (sectorGeneratingPolynomial L (1, 0)) +
     intPolynomialEval (kwDualRational q) (sectorGeneratingPolynomial L (1, 1))
 
-lemma intPolynomialEval_eq_aeval (q : ℚ) (f : Polynomial ℤ) :
-    intPolynomialEval q f = Polynomial.aeval q f := by
-  rw [Polynomial.aeval_def]
-  rfl
+lemma intPolynomialEval_eq_eval₂ (q : ℚ) (f : Polynomial ℤ) :
+    intPolynomialEval q f = Polynomial.eval₂ (Int.castRingHom ℚ) q f := rfl
 
 /-- `claim_partition_value_dual_factorization` の具体版。
 人手証明の鎖と同じく、高温展開の多項式恒等式（第 1 の等号）、セクター分解（第 2 の等号）、
 四つのセクターへのセクター多項式の値の双対関係（第 4 の等号）、共通因子の括り出し（第 5 の等号）の順に進む。 -/
 theorem partitionValueDualFactorization (L : ℕ) [NeZero L]
     {q : ℚ} (hq : q ∈ unitIntervalRationals) :
-    2 ^ (L ^ 2) * Polynomial.aeval q (partitionPolynomial L) =
+    2 ^ (L ^ 2) * Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L) =
       (1 + q) ^ (2 * L ^ 2) * dualSectorValueSum L q := by
   have hHigh := congrArg (intPolynomialEval q) (highTemperaturePolynomial_identity L)
   have hDecomposition := congrArg (intPolynomialEval q) (highTemperatureSectorDecomposition L)
@@ -42,12 +40,12 @@ theorem partitionValueDualFactorization (L : ℕ) [NeZero L]
   have hTwo : intPolynomialEval q 2 = 2 := by
     simp [intPolynomialEval]
   rw [hTwo] at hHigh
-  have hHigh' : 2 ^ (L ^ 2) * Polynomial.aeval q (partitionPolynomial L) =
+  have hHigh' : 2 ^ (L ^ 2) * Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L) =
       intPolynomialEval q (highTemperaturePolynomial L) := by
-    rw [← intPolynomialEval_eq_aeval]
+    rw [← intPolynomialEval_eq_eval₂]
     exact hHigh
   calc
-    2 ^ (L ^ 2) * Polynomial.aeval q (partitionPolynomial L) =
+    2 ^ (L ^ 2) * Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L) =
         intPolynomialEval q (highTemperaturePolynomial L) := hHigh'
     _ = intPolynomialEval q (highTemperatureSectorPolynomial L (0, 0)) +
           intPolynomialEval q (highTemperatureSectorPolynomial L (0, 1)) +
@@ -74,21 +72,21 @@ theorem freeEntropyDualRelation (L : ℕ) [NeZero L]
       (2 * L ^ 2) • logRat (1 + q) + logRat (dualSectorValueSum L q) := by
   rcases hq with ⟨hqPos, hqLtOne⟩
   have hOnePlus : 0 < 1 + q := by linarith
-  have hZ : 0 < Polynomial.aeval q (partitionPolynomial L) :=
+  have hZ : 0 < Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L) :=
     partitionPolynomial_eval_pos L hqPos
   have hFactor := partitionValueDualFactorization L ⟨hqPos, hqLtOne⟩
   have hSum : 0 < dualSectorValueSum L q := by
-    have hLeft : 0 < 2 ^ (L ^ 2) * Polynomial.aeval q (partitionPolynomial L) :=
+    have hLeft : 0 < 2 ^ (L ^ 2) * Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L) :=
       mul_pos (pow_pos (by norm_num) _) hZ
     have hCommon : 0 < (1 + q) ^ (2 * L ^ 2) := pow_pos hOnePlus _
     nlinarith
   calc
     (L ^ 2) • generator ⟨2, Nat.prime_two⟩ + freeEntropy L q =
-        (L ^ 2) • logRat 2 + logRat (Polynomial.aeval q (partitionPolynomial L)) := by
+        (L ^ 2) • logRat 2 + logRat (Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L)) := by
       rw [freeEntropy, logRat_two]
-    _ = logRat (2 ^ (L ^ 2)) + logRat (Polynomial.aeval q (partitionPolynomial L)) := by
+    _ = logRat (2 ^ (L ^ 2)) + logRat (Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L)) := by
       rw [logRat_pow (by norm_num : (0 : ℚ) < 2)]
-    _ = logRat (2 ^ (L ^ 2) * Polynomial.aeval q (partitionPolynomial L)) := by
+    _ = logRat (2 ^ (L ^ 2) * Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L)) := by
       rw [logRat_mul (pow_pos (by norm_num) _) hZ]
     _ = logRat ((1 + q) ^ (2 * L ^ 2) * dualSectorValueSum L q) := by rw [hFactor]
     _ = logRat ((1 + q) ^ (2 * L ^ 2)) + logRat (dualSectorValueSum L q) := by

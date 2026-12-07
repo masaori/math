@@ -32,11 +32,11 @@ theorem highTemperatureDualBounds_from_necSuf (data : RealClosedSubfieldData) {L
           intPolynomialEval t (sectorGeneratingPolynomial L (0, 1)) +
           intPolynomialEval t (sectorGeneratingPolynomial L (1, 0)) +
           intPolynomialEval t (sectorGeneratingPolynomial L (1, 1))) := by
-    rw [partitionValue_eq_aeval]
+    rw [partitionValue_eq_eval₂]
     exact partitionValueDualFactorization L hqI
   have htriv : partitionValue L t =
       2 * intPolynomialEval t (sectorGeneratingPolynomial L (0, 0)) := by
-    rw [partitionValue_eq_aeval, ← intPolynomialEval_eq_aeval,
+    rw [partitionValue_eq_eval₂, ← intPolynomialEval_eq_eval₂,
       partitionPolynomial_eq_two_mul_trivialSectorGeneratingPolynomial]
     simp [intPolynomialEval]
   have hpow : (2 : ℚ) ^ (L ^ 2 + 2) = 2 ^ (L ^ 2) * 4 := by

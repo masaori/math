@@ -18,7 +18,7 @@ theorem logOrderLE_periodicOpenLog_bounds_of_le_one_from_necSuf
     logOrderLE ((2 * L) • logRat q + logRat (openPartitionValueRat L L q))
         (freeEntropy L q) ∧
       logOrderLE (freeEntropy L q) (logRat (openPartitionValueRat L L q)) := by
-  have hZ : 0 < Polynomial.aeval q (PartitionPolynomial.partitionPolynomial L) :=
+  have hZ : 0 < Polynomial.eval₂ (Int.castRingHom ℚ) q (PartitionPolynomial.partitionPolynomial L) :=
     partitionPolynomial_eval_pos L hq0
   have hZop : 0 < openPartitionValueRat L L q := openPartitionValueRat_pos L L hq0
   have hlow : 0 < q ^ (2 * L) * openPartitionValueRat L L q := mul_pos (pow_pos hq0 _) hZop
@@ -29,7 +29,7 @@ theorem logOrderLE_periodicOpenLog_bounds_of_le_one_from_necSuf
     (leK := fun u v => u.1 ≤ v.1) (leA := logOrderLE)
     (ell := fun u => logRat u.1)
     (lower := ⟨q ^ (2 * L) * openPartitionValueRat L L q, hlow⟩)
-    (x := ⟨Polynomial.aeval q (PartitionPolynomial.partitionPolynomial L), hZ⟩)
+    (x := ⟨Polynomial.eval₂ (Int.castRingHom ℚ) q (PartitionPolynomial.partitionPolynomial L), hZ⟩)
     (upper := ⟨openPartitionValueRat L L q, hZop⟩)
     (lowForm := (2 * L) • logRat q + logRat (openPartitionValueRat L L q))
     (upForm := logRat (openPartitionValueRat L L q))

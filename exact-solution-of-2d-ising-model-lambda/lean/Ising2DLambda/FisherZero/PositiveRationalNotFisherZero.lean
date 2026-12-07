@@ -32,17 +32,17 @@ lemma qbarPolynomialEval_partitionPolynomial_eq_sum_multiplicity (q : ℚ) :
 /-- 人手証明の第 2 行。Qbar の評価は Q での代入値を埋め込んだ元に等しい。 -/
 lemma qbarPolynomialEval_partitionPolynomial_eq_ratEval (q : ℚ) :
     qbarPolynomialEval (q : Qbar) (partitionPolynomial L) =
-      (Polynomial.aeval q (partitionPolynomial L) : Qbar) := by
+      ((Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L) : ℚ) : Qbar) := by
   rw [qbarPolynomialEval_partitionPolynomial_eq_sum_multiplicity L q]
-  rw [partitionPolynomial_eq_sum_multiplicity]
+  rw [partitionPolynomial_eq_sum_multiplicity, Polynomial.eval₂_finsetSum]
   simp
 
 /-- 正の有理点は有限格子の Fisher 零点ではない。 -/
 theorem positiveRational_not_mem_fisherZero {q : ℚ} (hq : 0 < q) :
     (q : Qbar) ∉ FisherZeroSet L := by
-  have hpositive : 0 < Polynomial.aeval q (partitionPolynomial L) :=
+  have hpositive : 0 < Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L) :=
     Ising2DLambda.FreeEntropy.partitionPolynomial_eval_pos L hq
-  have hnonzeroQ : Polynomial.aeval q (partitionPolynomial L) ≠ 0 := ne_of_gt hpositive
+  have hnonzeroQ : Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L) ≠ 0 := ne_of_gt hpositive
   have hnonzeroQbar : qbarPolynomialEval (q : Qbar) (partitionPolynomial L) ≠ 0 := by
     rw [qbarPolynomialEval_partitionPolynomial_eq_ratEval L q]
     exact_mod_cast hnonzeroQ

@@ -40,19 +40,19 @@ open Ising2DLambda.FreeEntropy
 noncomputable def signedEvenSubgraphAbsMax (L : ℕ) [NeZero L] (q : ℚ) : ℚ :=
   Finset.univ.sup' spinStructure_univ_nonempty (fun s => |signedEvenSubgraphValue L q s|)
 
-/-- `Z_L(q)` を係数の写像 `ℤ → ℚ` と評価で書いた値は、`ℤ`-代数としての評価に等しい。 -/
-theorem partitionValue_eq_aeval (L : ℕ) [NeZero L] (q : ℚ) :
-    partitionValue L q = Polynomial.aeval q (partitionPolynomial L) := by
-  rw [partitionValue, Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map, algebraMap_int_eq]
+/-- 係数を `ℚ` へ移してから評価した `Z_L(q)` は、環準同型 `ℤ → ℚ` による代入の値に等しい。 -/
+theorem partitionValue_eq_eval₂ (L : ℕ) [NeZero L] (q : ℚ) :
+    partitionValue L q = Polynomial.eval₂ (Int.castRingHom ℚ) q (partitionPolynomial L) := by
+  rw [partitionValue, Polynomial.eval_map]
 
 /-- `def_finite_free_entropy`: `Φ_L(q) = log Z_L(q)`。 -/
 theorem freeEntropy_eq_logRat_partitionValue (L : ℕ) [NeZero L] (q : ℚ) :
     freeEntropy L q = logRat (partitionValue L q) := by
-  rw [freeEntropy, partitionValue_eq_aeval]
+  rw [freeEntropy, partitionValue_eq_eval₂]
 
 /-- `claim_value_at_rational_is_positive`: `0 < q` なら `Z_L(q) > 0`。 -/
 theorem partitionValue_pos (L : ℕ) [NeZero L] {q : ℚ} (hq : 0 < q) : 0 < partitionValue L q := by
-  rw [partitionValue_eq_aeval]
+  rw [partitionValue_eq_eval₂]
   exact partitionPolynomial_eval_pos L hq
 
 /-- `claim_log_power` を `2² = 4` に当てたもの: `log 4 = 2ℓ₂`。 -/

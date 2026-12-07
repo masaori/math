@@ -25,12 +25,12 @@ theorem mem_fisherZero {L : ℕ} [NeZero L] {xi : Qbar} :
 
 /-- 人手証明の第 1 の鎖。`Z_L(1) = Σ_m Ω_L(m) 1^m = Σ_m Ω_L(m) = 2^(L^2)`。 -/
 theorem partitionPolynomial_eval_one_eq_two_pow (L : ℕ) [NeZero L] :
-    Polynomial.aeval (1 : ℚ) (partitionPolynomial L) = ((2 ^ L ^ 2 : ℕ) : ℚ) := by
+    Polynomial.eval₂ (Int.castRingHom ℚ) (1 : ℚ) (partitionPolynomial L) = ((2 ^ L ^ 2 : ℕ) : ℚ) := by
   -- 第 1 の等号: 係数表示（`claim_coefficient_representation`）。代入は和と積を保つ。
-  rw [partitionPolynomial_eq_sum_multiplicity L, map_sum]
+  rw [partitionPolynomial_eq_sum_multiplicity L, Polynomial.eval₂_finsetSum]
   -- 第 2 の等号: `1^m = 1`。
   have hterm : ∀ m ∈ Finset.range (2 * L ^ 2 + 1),
-      Polynomial.aeval (1 : ℚ)
+      Polynomial.eval₂ (Int.castRingHom ℚ) (1 : ℚ)
           (Polynomial.C (PartitionPolynomial.multiplicity L m : ℤ) * Polynomial.X ^ m)
         = ((PartitionPolynomial.multiplicity L m : ℕ) : ℚ) := by
     intro m _
@@ -43,7 +43,7 @@ theorem partitionPolynomial_eval_one_eq_two_pow (L : ℕ) [NeZero L] :
 theorem partitionPolynomial_ne_zero (L : ℕ) [NeZero L] : partitionPolynomial L ≠ 0 := by
   intro hzero
   have hvalue := partitionPolynomial_eval_one_eq_two_pow L
-  rw [hzero, map_zero] at hvalue
+  rw [hzero, Polynomial.eval₂_zero] at hvalue
   have hpow : (0 : ℚ) < ((2 ^ L ^ 2 : ℕ) : ℚ) := by positivity
   exact (ne_of_lt hpow) hvalue
 
