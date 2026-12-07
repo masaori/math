@@ -22,11 +22,4 @@ theorem vertexLocalPairingChoices_mem_iff {L : ℕ} [NeZero L]
   classical
   exact Fintype.mem_piFinset
 
-theorem vertexLocalPairingChoices_card {L : ℕ} [NeZero L]
-    (P : Finset (Edge L)) :
-    (vertexLocalPairingChoices P).card =
-      ∏ v : Vertex L, (localPairingChoices (selectedPortNumbers P v)).card := by
-  classical
-  exact Fintype.card_piFinset _
-
 end Ising2DLambda.KacWard

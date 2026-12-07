@@ -12,10 +12,4 @@ theorem localChoiceFamilies_mem_iff {V : Type*} [Fintype V] [DecidableEq V]
   classical
   exact Fintype.mem_piFinset
 
-theorem localChoiceFamilies_card {V : Type*} [Fintype V] [DecidableEq V]
-    (S : V → Finset (Fin 4)) :
-    (localChoiceFamilies S).card = ∏ v : V, (localPairingChoices (S v)).card := by
-  classical
-  exact Fintype.card_piFinset _
-
 end Ising2DLambda.NecSuf.KacWard

@@ -9829,4 +9829,20 @@ M_{\mathcal D_0,\varnothing}(x)
                         ]),
     ],
   },
+  {
+    id: "note_kac_ward_definition_vertex_local_pairing_choices_card_archived",
+    targets: ["def_vertex_local_pairing_choices"],
+    title: { text: "参照用: 頂点ごとの局所対合の選択数は局所選択数の積である" },
+    body: [
+      paragraph(["どの証明もこの個数の等式を引かないので本文に置かない。局所対合の符号付き和は、", ref("def_vertex_local_pairing_choices"), " の集合が各頂点の局所対合集合の直積であることだけを使う。元の主張と証明を保存する。元のラベルは claim_vertex_local_pairing_product。"]),
+      paragraph(["元の主張: ", ref("def_vertex_local_pairing_choices"), " の集合 ", math(String.raw`\mathcal C(P)`), " について"]),
+      displayMath(String.raw`|\mathcal C(P)|=\prod_{v\in V_L}|\mathcal K(S_v(P))|.`),
+      paragraph(["元の証明: 各頂点 ", math(String.raw`v\in V_L`), " で局所対合 ", math(String.raw`\kappa_v\in\mathcal K(S_v(P))`), " を一つ選んだ族は、定義により ", math(String.raw`\mathcal C(P)`), " の元である。逆に ", math(String.raw`\mathcal C(P)`), " の元を各頂点へ射影すれば、各 ", math(String.raw`\mathcal K(S_v(P))`), " の元を一つずつ得る。二操作は各頂点で互いに逆なので一対一対応である。有限集合 ", math(String.raw`V_L`), " 上の直積を、一つの頂点を追加するごとに積の原理で数える。"]),
+      displayMath(String.raw`\begin{aligned}
+|\mathcal C(P)|
+&=\prod_{v\in V_L}|\mathcal K(S_v(P))|
+&&\bigl(\because\ \mathcal C(P)\text{ の定義と有限集合の積の原理}\bigr).
+\end{aligned}`),
+    ],
+  },
 ]);

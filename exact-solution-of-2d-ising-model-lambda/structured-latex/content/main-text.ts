@@ -93865,38 +93865,26 @@ E_D\setminus T_P&=E_D\setminus T&&\bigl(\because\ T_P=T\text{ と集合の差の
               kind: "section",
               id: "kac_ward_heading_vertex_local_pairing_product",
               labels: [],
-              title: { text: "頂点ごとの局所対合の独立な選択" },
+              title: { text: "頂点ごとの局所対合の選択の集合" },
               children: [{
                 role: "primary",
                 element: {
                   kind: "elementGroup",
-                  id: "group_of_kac_ward_claim_vertex_local_pairing_product",
+                  id: "group_of_kac_ward_definition_vertex_local_pairing_choices",
                   focus: {
-                    id: "kac_ward_claim_vertex_local_pairing_product",
-                    kind: "claim",
-                    title: { text: "頂点ごとの局所対合の選択数は局所選択数の積である" },
-                    labels: ["claim_vertex_local_pairing_product"],
+                    id: "kac_ward_definition_vertex_local_pairing_choices",
+                    kind: "definition",
+                    title: { text: "頂点ごとの局所対合の選択の集合" },
+                    labels: ["def_vertex_local_pairing_choices"],
                     habitat: "N",
-                    verification: ["sagemath/check/vertex-local-pairing-product"],
                     lean: [
-                      "Ising2DLambda.KacWard.vertexLocalPairingChoices_card",
-                      "Ising2DLambda.NecSuf.KacWard.localChoiceFamilies_card",
+                      "Ising2DLambda.KacWard.vertexLocalPairingChoices",
+                      "Ising2DLambda.NecSuf.KacWard.localChoiceFamilies",
                     ],
                     statement: [
                       paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " と偶部分グラフ ", math(String.raw`P\subseteq E_L`), " を固定する。各頂点 ", math(String.raw`v\in V_L`), " の選択半辺の方向番号集合 ", math(String.raw`S_v(P)\subseteq I`), " は ", ref("claim_vertex_port_bijection"), " に従う。", ref("claim_local_pairing_four_ports_count"), " の局所対合集合を ", math(String.raw`\mathcal K(S_v(P))`), " とし、頂点ごとの選択の集合を"]),
                       displayMath(String.raw`\mathcal C(P):=\{(\kappa_v)_{v\in V_L}\mid\forall v\in V_L,\ \kappa_v\in\mathcal K(S_v(P))\}`),
-                      paragraph(["と定める。このとき"]),
-                      displayMath(String.raw`|\mathcal C(P)|=\prod_{v\in V_L}|\mathcal K(S_v(P))|.`),
-                      paragraph(["各辺の選択は ", math(String.raw`P`), " に固定されている。頂点ごとの半辺の対合は別の半辺集合上で定義されるため、異なる頂点間に追加の一致条件はない。辺長一でも端点番号付き半辺を区別する。実数体と複素数体は現れない。"]),
-                    ],
-                    proof: [
-                      paragraph(["各頂点 ", math(String.raw`v\in V_L`), " で局所対合 ", math(String.raw`\kappa_v\in\mathcal K(S_v(P))`), " を一つ選んだ族は、定義により ", math(String.raw`\mathcal C(P)`), " の元である。逆に ", math(String.raw`\mathcal C(P)`), " の元を各頂点へ射影すれば、各 ", math(String.raw`\mathcal K(S_v(P))`), " の元を一つずつ得る。二操作は各頂点で互いに逆なので一対一対応である。"]),
-                      paragraph(["有限集合 ", math(String.raw`V_L`), " 上の直積を、一つの頂点を追加するごとに積の原理で数える。"]),
-                      displayMath(String.raw`\begin{aligned}
-|\mathcal C(P)|
-&=\prod_{v\in V_L}|\mathcal K(S_v(P))|
-&&\bigl(\because\ \mathcal C(P)\text{ の定義と有限集合の積の原理}\bigr).
-\end{aligned}`),
+                      paragraph(["と定める。各辺の選択は ", math(String.raw`P`), " に固定されている。頂点ごとの半辺の対合は別の半辺集合上で定義されるため、異なる頂点間に追加の一致条件はない。辺長一でも端点番号付き半辺を区別する。実数体と複素数体は現れない。"]),
                     ],
                   },
                 },
@@ -96348,7 +96336,7 @@ M_{D,T}(x)
                     ],
                     verification: ["sagemath/check/local-pairing-signed-sum"],
                     statement: [
-                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{>0}`), " と偶部分グラフ ", math(String.raw`P\subseteq E_L`), " を固定する。", ref("claim_vertex_port_bijection"), " の各頂点の選択方向集合を ", math(String.raw`S_v(P)\subseteq I`), "、", ref("claim_vertex_local_pairing_product"), " の局所対合族の集合を ", math(String.raw`\mathcal C(P)`), " とする。各 ", math(String.raw`\boldsymbol\kappa=(\kappa_v)_{v\in V_L}\in\mathcal C(P)`), " について、", math(String.raw`c_v(\kappa_v)\in\{0,1\}`), " は ", math(String.raw`S_v(P)=I`), " かつ ", math(String.raw`\kappa_v(0)=2,\ \kappa_v(1)=3`), " のときだけ一、その他は零とする。", math(String.raw`t_P(\boldsymbol\kappa):=\sum_{v\in V_L}c_v(\kappa_v)\in\mathbb N`), " と置く。このとき整数の等式"]),
+                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{>0}`), " と偶部分グラフ ", math(String.raw`P\subseteq E_L`), " を固定する。", ref("claim_vertex_port_bijection"), " の各頂点の選択方向集合を ", math(String.raw`S_v(P)\subseteq I`), "、", ref("def_vertex_local_pairing_choices"), " の局所対合族の集合を ", math(String.raw`\mathcal C(P)`), " とする。各 ", math(String.raw`\boldsymbol\kappa=(\kappa_v)_{v\in V_L}\in\mathcal C(P)`), " について、", math(String.raw`c_v(\kappa_v)\in\{0,1\}`), " は ", math(String.raw`S_v(P)=I`), " かつ ", math(String.raw`\kappa_v(0)=2,\ \kappa_v(1)=3`), " のときだけ一、その他は零とする。", math(String.raw`t_P(\boldsymbol\kappa):=\sum_{v\in V_L}c_v(\kappa_v)\in\mathbb N`), " と置く。このとき整数の等式"]),
                       displayMath(String.raw`\sum_{\boldsymbol\kappa\in\mathcal C(P)}(-1)^{t_P(\boldsymbol\kappa)}=1`),
                       paragraph(["が成り立つ。非零項を持ち、補辺が ", math(String.raw`P`), " に等しい標識付き完全マッチング全体についても、", ref("claim_tagged_matching_local_pairs"), " と ", ref("claim_tagged_matching_label_recovery"), " による対応の下で ", math(String.raw`t_P(\boldsymbol\kappa)=t(D,T)`), "（", ref("claim_tagged_matching_quadratic_crossing_weight"), "）だから、"]),
                       displayMath(String.raw`\sum_{\substack{(D,T):\ M_{D,T}(x)\ne0\\P(D,T)=P}}(-1)^{t(D,T)}=1.`),
@@ -96374,7 +96362,7 @@ M_{D,T}(x)
 &=1
 &&\bigl(\because\ \mathbb Z\text{ の加法}\bigr).
 \end{aligned}`),
-                      paragraph([math(String.raw`\mathcal C(P)`), " は主張文で各頂点の ", math(String.raw`\mathcal K(S_v(P))`), " の直積として置いた集合なので、各頂点の選択は独立である。", math(String.raw`(-1)^{\sum_v c_v}=\prod_v(-1)^{c_v}`), " は整数の冪の法則である。有限和への分配律を一頂点ずつ適用して"]),
+                      paragraph([math(String.raw`\mathcal C(P)`), " は ", ref("def_vertex_local_pairing_choices"), " で各頂点の ", math(String.raw`\mathcal K(S_v(P))`), " の直積として置いた集合なので、各頂点の選択は独立である。", math(String.raw`(-1)^{\sum_v c_v}=\prod_v(-1)^{c_v}`), " は整数の冪の法則である。有限和への分配律を一頂点ずつ適用して"]),
                       displayMath(String.raw`\begin{aligned}
 \sum_{\boldsymbol\kappa\in\mathcal C(P)}(-1)^{t_P(\boldsymbol\kappa)}
 &=\sum_{\boldsymbol\kappa\in\mathcal C(P)}\prod_{v\in V_L}(-1)^{c_v(\kappa_v)}
