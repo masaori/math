@@ -232,7 +232,7 @@ export default defineNotes([
         " を任意に取ると、",
         ref("def_qbar_matrix_action"),
         " の作用と ",
-        ref("def_qbar_vector_add"),
+        "参照用ノートに保管した二項の和",
         " の和について",
       ]),
       displayMath(String.raw`A\cdot(v\oplus w)=(A\cdot v)\oplus(A\cdot w)`),

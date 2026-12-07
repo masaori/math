@@ -6591,45 +6591,6 @@ z^{n}
                             ],
                           },
                       },
-                      {
-                        role: "prerequisiteDefinition",
-                        element:
-                          {
-                            id: "algebraic_eigenvalue_definition_qbar_vector_add",
-                            kind: "definition",
-                            title: { text: "代数的数を成分とする列ベクトルの和" },
-                            labels: ["def_qbar_vector_add"],
-                            habitat: "Qbar",
-                            lean: ["Ising2DLambda.AlgebraicEigenvalue.qbarVectorAdd"],
-                            verification: ["sagemath/check/qbar-action-linear"],
-                            statement: [
-                              paragraph([
-                                math(String.raw`v,w\in V_{\mathcal{J}}`),
-                                "（",
-                                ref("def_qbar_vector"),
-                                "）に対し、和 ",
-                                math(String.raw`v\oplus w\in V_{\mathcal{J}}`),
-                                " を",
-                              ]),
-                              displayMath(String.raw`(v\oplus w)(u):=v(u)+w(u)\qquad(u\in \mathcal{J})`),
-                              paragraph([
-                                "で定める。右辺の ",
-                                math(String.raw`+`),
-                                " は ",
-                                math(String.raw`\overline{\mathbb{Q}}`),
-                                "（",
-                                ref("def_algebraic_numbers"),
-                                "）の加法であり、左辺の ",
-                                math(String.raw`\oplus`),
-                                " は列ベクトルどうしの演算である。",
-                                "同じ記号を使うと、どちらの集合の演算かが式に書かれないので、記号を分けて書く。",
-                                "実数体も複素数体も現れない（",
-                                math(String.raw`\overline{\mathbb{Q}}`),
-                                " は可算集合である）。",
-                              ]),
-                            ],
-                          },
-                      },
                     ],
                     focus:
                       {
@@ -6660,9 +6621,6 @@ z^{n}
                             " のものであり、左辺の ",
                             math(String.raw`\odot`),
                             " は代数的数と列ベクトルの演算である。",
-                            "和（",
-                            ref("def_qbar_vector_add"),
-                            "）と同じ理由で記号を分けて書く。",
                             "実数体も複素数体も現れない。",
                           ]),
                         ],
@@ -6673,11 +6631,8 @@ z^{n}
                   role: "supporting",
                   element: {
                     kind: "elementGroup",
-                    id: "group_of_algebraic_eigenvalue_definition_qbar_zero_vector",
-                    beforeFocus: [
-                      {
-                        role: "supportingClaim",
-                        element:
+                    id: "group_of_algebraic_eigenvalue_claim_qbar_action_smul",
+                    focus:
                           {
                             id: "algebraic_eigenvalue_claim_qbar_action_smul",
                             kind: "claim",
@@ -6761,39 +6716,7 @@ z^{n}
                                 "実数体も複素数体も現れない。",
                               ]),
                             ],
-                          },
-                      },
-                    ],
-                    focus:
-                      {
-                        id: "algebraic_eigenvalue_definition_qbar_zero_vector",
-                        kind: "definition",
-                        title: { text: "零ベクトル" },
-                        labels: ["def_qbar_zero_vector"],
-                        habitat: "Qbar",
-                        lean: ["Ising2DLambda.AlgebraicEigenvalue.qbarZeroVector"],
-                        verification: ["sagemath/check/qbar-eigenspace"],
-                        statement: [
-                          paragraph([
-                            "零ベクトル ",
-                            math(String.raw`o_{\mathcal{J}}\in V_{\mathcal{J}}`),
-                            "（",
-                            ref("def_qbar_vector"),
-                            "）を",
-                          ]),
-                          displayMath(String.raw`o_{\mathcal{J}}(u):=0\qquad(u\in \mathcal{J})`),
-                          paragraph([
-                            "で定める。右辺の ",
-                            math(String.raw`0`),
-                            " は ",
-                            math(String.raw`\overline{\mathbb{Q}}`),
-                            "（",
-                            ref("def_algebraic_numbers"),
-                            "）の零元である。",
-                            "実数体も複素数体も現れない。",
-                          ]),
-                        ],
-                      },
+                          }
                   },
                 },
               ],
@@ -6812,101 +6735,6 @@ z^{n}
                   element: {
                     kind: "elementGroup",
                     id: "group_of_algebraic_eigenvalue_definition_qbar_eigenspace",
-                    beforeFocus: [
-                      {
-                        role: "prerequisiteDefinition",
-                        element:
-                          {
-                            id: "algebraic_eigenvalue_definition_qbar_eigenvector",
-                            kind: "definition",
-                            title: { text: "代数的数を成分とする行列の固有ベクトル" },
-                            labels: ["def_qbar_eigenvector"],
-                            habitat: "Qbar",
-                            lean: ["Ising2DLambda.AlgebraicEigenvalue.IsQbarEigenvector"],
-                            verification: ["sagemath/check/qbar-eigenspace"],
-                            statement: [
-                              paragraph([
-                                math(String.raw`A\in\mathrm{Mat}_{\mathcal{J}}(\overline{\mathbb{Q}})`),
-                                "（",
-                                ref("def_qbar_matrix"),
-                                "）と ",
-                                math(String.raw`z\in\overline{\mathbb{Q}}`),
-                                " と ",
-                                math(String.raw`v\in V_{\mathcal{J}}`),
-                                " について、",
-                              ]),
-                              displayMath(String.raw`A\cdot v=z\odot v\quad\text{かつ}\quad v\ne o_{\mathcal{J}}`),
-                              paragraph([
-                                "が成り立つとき、",
-                                math(String.raw`v`),
-                                " は ",
-                                math(String.raw`A`),
-                                " の ",
-                                math(String.raw`z`),
-                                " に属する固有ベクトルであるという（点は ",
-                                ref("def_qbar_matrix_action"),
-                                "、",
-                                math(String.raw`\odot`),
-                                " は ",
-                                ref("def_qbar_vector_smul"),
-                                "、",
-                                math(String.raw`o_{\mathcal{J}}`),
-                                " は ",
-                                ref("def_qbar_zero_vector"),
-                                "）。",
-                                "零ベクトルを除くのは、除かないと任意の ",
-                                math(String.raw`z`),
-                                " について ",
-                                math(String.raw`o_{\mathcal{J}}`),
-                                " が条件を満たしてしまい、",
-                                math(String.raw`z`),
-                                " が ",
-                                math(String.raw`A`),
-                                " から何も決まらなくなるためである。",
-                              ]),
-                            ],
-                          },
-                      },
-                      {
-                        role: "prerequisiteDefinition",
-                        element:
-                          {
-                            id: "algebraic_eigenvalue_definition_qbar_eigenvalue",
-                            kind: "definition",
-                            title: { text: "代数的数を成分とする行列の固有値" },
-                            labels: ["def_qbar_eigenvalue"],
-                            habitat: "Qbar",
-                            lean: ["Ising2DLambda.AlgebraicEigenvalue.IsQbarEigenvalue"],
-                            verification: ["sagemath/check/qbar-eigenspace"],
-                            statement: [
-                              paragraph([
-                                math(String.raw`A\in\mathrm{Mat}_{\mathcal{J}}(\overline{\mathbb{Q}})`),
-                                " と ",
-                                math(String.raw`z\in\overline{\mathbb{Q}}`),
-                                " について、",
-                                math(String.raw`z`),
-                                " に属する ",
-                                math(String.raw`A`),
-                                " の固有ベクトル（",
-                                ref("def_qbar_eigenvector"),
-                                "）が少なくとも 1 つ存在するとき、",
-                                math(String.raw`z`),
-                                " は ",
-                                math(String.raw`A`),
-                                " の固有値であるという。",
-                              ]),
-                              paragraph([
-                                "固有ベクトルは ",
-                                math(String.raw`V_{\mathcal{J}}`),
-                                " の元、固有値は ",
-                                math(String.raw`\overline{\mathbb{Q}}`),
-                                " の元であり、別の集合の対象である。",
-                                "実数体も複素数体も現れない。",
-                              ]),
-                            ],
-                          },
-                      },
-                    ],
                     focus:
                       {
                         id: "algebraic_eigenvalue_definition_qbar_eigenspace",
@@ -6928,37 +6756,6 @@ z^{n}
                           ),
                           paragraph([
                             "と定める。",
-                            "固有ベクトルの定義（",
-                            ref("def_qbar_eigenvector"),
-                            "）と違い、条件から ",
-                            math(String.raw`v\ne o_{\mathcal{J}}`),
-                            " を外してある。",
-                            "外すのは、外さないと和とスカラー倍で閉じなくなるためである",
-                            "（",
-                            math(String.raw`v`),
-                            " が条件を満たすとき ",
-                            math(String.raw`0\odot v=o_{\mathcal{J}}`),
-                            " も満たすので、零ベクトルを除いた集合はスカラー倍で閉じない。",
-                            "ここで ",
-                            math(String.raw`0\odot v=o_{\mathcal{J}}`),
-                            " は、各 ",
-                            math(String.raw`u\in \mathcal{J}`),
-                            " について ",
-                            math(String.raw`(0\odot v)(u)=0\,v(u)=0=o_{\mathcal{J}}(u)`),
-                            " であることによる。第 1 の等号はスカラー倍の定義（",
-                            ref("def_qbar_vector_smul"),
-                            "）、第 2 の等号は ",
-                            math(String.raw`\overline{\mathbb{Q}}`),
-                            " の零元との積が零元であること、第 3 の等号は零ベクトルの定義（",
-                            ref("def_qbar_zero_vector"),
-                            "）である）。",
-                            "したがって ",
-                            math(String.raw`E_A(z)`),
-                            " の元は固有ベクトルとは限らず、",
-                            math(String.raw`o_{\mathcal{J}}`),
-                            " 以外の元がちょうど ",
-                            math(String.raw`z`),
-                            " に属する固有ベクトルである。",
                           ]),
                         ],
                       },
@@ -8111,9 +7908,7 @@ A\cdot(B\cdot v)
                             ref("def_algebraic_numbers"),
                             "）の有限個の元の和であり、左辺の ",
                             math(String.raw`\bigoplus`),
-                            " は列ベクトルどうしの演算である。2 元の和（",
-                            ref("def_qbar_vector_add"),
-                            "）と同じ理由で、",
+                            " は列ベクトルどうしの有限和であり、",
                             math(String.raw`\overline{\mathbb{Q}}`),
                             " の加法とは記号を分けて書く。",
                           ]),
@@ -8124,13 +7919,6 @@ A\cdot(B\cdot v)
                             "（成分ごとに置けば、それは ",
                             math(String.raw`\overline{\mathbb{Q}}`),
                             " の有限和が持つ性質にそのまま帰着する）。",
-                            "とくに ",
-                            math(String.raw`s=\emptyset`),
-                            " のとき ",
-                            math(String.raw`\bigoplus_{i\in s}v_i=o_{\mathcal{J}}`),
-                            "（",
-                            ref("def_qbar_zero_vector"),
-                            "）である。",
                             "実数体も複素数体も現れない。",
                           ]),
                         ],
@@ -96732,17 +96520,17 @@ G^{a,b,\kappa}_{\vec g,\vec f}
                   paragraph(["前進の等式は仮定を一度代入して得る。"]),
                   displayMath(String.raw`\begin{aligned}
 \sigma z^0
-&=\sigma\quad(\because z^0=1)\\
-&=z^L\quad(\because z^L=\sigma)
+&=\sigma&&\bigl(\because z^0=1\bigr)\\
+&=z^L&&\bigl(\because z^L=\sigma\bigr)
 \end{aligned}`),
                   paragraph(["後退ではまず積を計算する。"]),
                   displayMath(String.raw`\begin{aligned}
 (\sigma z^{L-1})z
-&=\sigma(z^{L-1}z)\quad(\because \text{乗法の結合律})\\
-&=\sigma z^{(L-1)+1}\quad(\because \text{冪の加法則})\\
-&=\sigma z^L\quad(\because L\ge1)\\
-&=\sigma^2\quad(\because z^L=\sigma)\\
-&=1\quad(\because \sigma\in\{1,-1\})
+&=\sigma(z^{L-1}z)&&\bigl(\because \text{乗法の結合律}\bigr)\\
+&=\sigma z^{(L-1)+1}&&\bigl(\because \text{冪の加法則}\bigr)\\
+&=\sigma z^L&&\bigl(\because L\ge1\bigr)\\
+&=\sigma^2&&\bigl(\because z^L=\sigma\bigr)\\
+&=1&&\bigl(\because \sigma\in\{1,-1\}\bigr)
 \end{aligned}`),
                   paragraph(["非零の ", math(String.raw`z`), " の逆元を右から掛ける。"]),
                   displayMath(String.raw`\begin{aligned}

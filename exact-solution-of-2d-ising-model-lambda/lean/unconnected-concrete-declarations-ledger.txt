@@ -1,12 +1,8 @@
 # 起点（通しの定理 Ising2DLambda.RealEscape.goalTheorems と、本文の主定理の具体版）の依存に入らない具体版の宣言の既知の一覧。scripts/connection-to-goal-theorems/check.sh が読む。
 # 行は減らすだけにする。繋いだか消した宣言の行は同じ回に消す。
-Ising2DLambda.AlgebraicEigenvalue.IsQbarEigenvalue
-Ising2DLambda.AlgebraicEigenvalue.IsQbarEigenvector
 Ising2DLambda.AlgebraicEigenvalue.determinant
 Ising2DLambda.AlgebraicEigenvalue.orbitPermSign_eq_one_or_neg_one
 Ising2DLambda.AlgebraicEigenvalue.perfectMatchingSign_empty
-Ising2DLambda.AlgebraicEigenvalue.qbarVectorAdd
-Ising2DLambda.AlgebraicEigenvalue.qbarZeroVector
 Ising2DLambda.KacWard.reversedParallelStaircaseStep
 Ising2DLambda.KacWard.reversedParallelStaircaseStep_eq
 Ising2DLambda.KacWard.reversedParallelStaircaseStep_turn_spec

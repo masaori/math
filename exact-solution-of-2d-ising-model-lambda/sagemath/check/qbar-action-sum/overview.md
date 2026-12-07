@@ -6,8 +6,8 @@
 
 - 本文: `structured-latex/content/main-text.ts` の章「固有値の代数性」の定義 1 件と主張 1 件
 - 併せて引く定義: `def_qbar_matrix`（代数的数を成分とする行列）・`def_qbar_vector`（列ベクトル）・
-  `def_qbar_matrix_action`（行列の作用）・`def_qbar_vector_add`（2 元の和）・
-  `def_qbar_zero_vector`（零ベクトル）
+  `def_qbar_matrix_action`（行列の作用）
+- 2 元の和と零ベクトルは参照用ノートに保管した。検算中の比較例は残す。
 
 ### 何を確定させるための検証か
 

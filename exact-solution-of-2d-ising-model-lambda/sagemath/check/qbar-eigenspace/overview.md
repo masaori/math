@@ -5,11 +5,10 @@
 **対象ラベル**: `claim_qbar_eigenspace_smul`
 （structured-latex 側の安定識別子）。和で閉じる側の主張（旧ラベル claim_qbar_eigenspace_add）は参照用ノート「参照用: 固有空間が和で閉じることと、作用が 2 元の和を保つこと」へ退避したが、検算はスカラー倍の側との比較のため残してある
 
-- 本文: `structured-latex/content/main-text.ts` の章「固有値の代数性」の主張 2 件
-- 併せて引く定義: `def_qbar_zero_vector`（零ベクトル）・`def_qbar_eigenvector`（固有ベクトル）・
-  `def_qbar_eigenvalue`（固有値）・`def_qbar_eigenspace`（固有空間）・
-  `def_qbar_vector_add`（列ベクトルの和）・`def_qbar_vector_smul`（スカラー倍）・
+- 本文: `structured-latex/content/main-text.ts` の章「固有値の代数性」の主張 1 件
+- 併せて引く定義: `def_qbar_eigenspace`（固有空間）・`def_qbar_vector_smul`（スカラー倍）・
   `def_qbar_matrix`・`def_qbar_vector`・`def_qbar_matrix_action`
+- 零ベクトル・固有ベクトル・固有値・列ベクトルの二項の和は参照用ノートに保管した。検算中の比較例は残す。
 
 ### 何を確定させるための検証か
 

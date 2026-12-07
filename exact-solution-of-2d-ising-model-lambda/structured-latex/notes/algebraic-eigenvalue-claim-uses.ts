@@ -228,7 +228,7 @@ export default defineNotes([
         " が ",
         math(String.raw`\mathrm{Ev}_{\xi}(U)`),
         " の固有値（",
-        ref("def_qbar_eigenvalue"),
+        "参照用ノートに保管した固有値の定義",
         "）ならば ",
         math(String.raw`z\in\mu_{L}`),
         "（",

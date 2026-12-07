@@ -22,6 +22,7 @@ import type { AnyLocaleLabel, Label, TranslationOnlyLabel } from './labels.gener
 import blocks_main_text from './content/main-text.ts'
 import notes_algebraic_eigenvalue_claim_uses from './notes/algebraic-eigenvalue-claim-uses.ts'
 import notes_algebraic_eigenvalue_unused_claims from './notes/algebraic-eigenvalue-unused-claims.ts'
+import notes_algebraic_eigenvalue_unused_definitions from './notes/algebraic-eigenvalue-unused-definitions.ts'
 import notes_connected_graph_crossing_edge from './notes/connected-graph-crossing-edge.ts'
 import notes_critical_exponent from './notes/critical-exponent.ts'
 import notes_fisher_zero_unused_claims from './notes/fisher-zero-unused-claims.ts'
@@ -44,6 +45,7 @@ export type AllBlocks = [
 export type AllNotes = [
   ...typeof notes_algebraic_eigenvalue_claim_uses,
   ...typeof notes_algebraic_eigenvalue_unused_claims,
+  ...typeof notes_algebraic_eigenvalue_unused_definitions,
   ...typeof notes_connected_graph_crossing_edge,
   ...typeof notes_critical_exponent,
   ...typeof notes_fisher_zero_unused_claims,
