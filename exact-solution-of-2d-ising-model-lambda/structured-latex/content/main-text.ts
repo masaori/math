@@ -47355,33 +47355,16 @@ n_{\mathrm{v}}(i,j):=L^2+L\cdot s(i)+s(j)+1`,
                           math(String.raw`\Sigma_L`),
                           " に等しいことと、互いに素であることである。",
                         ]),
-                        paragraph([
-                          "合併が等しいこと。",
-                          math(String.raw`A_{L,m}`),
-                          " の定義より ",
-                          math(String.raw`A_{L,m}\subset\Sigma_L`),
-                          " なので、合併も ",
-                          math(String.raw`\Sigma_L`),
-                          " に含まれる。逆を示す。任意の ",
-                          math(String.raw`\sigma\in\Sigma_L`),
-                          " に対し、",
-                          ref("def_broken_bond_count"),
-                          " より ",
-                          math(String.raw`b(\sigma)\in\mathbb{N}`),
-                          " かつ ",
-                          math(String.raw`b(\sigma)\le 2L^2`),
-                          " である。そこで ",
-                          math(String.raw`m:=b(\sigma)`),
-                          " と置くと ",
-                          math(String.raw`m\in\{0,1,\dots,2L^2\}`),
-                          " であり、",
-                          math(String.raw`b(\sigma)=m`),
-                          " なので ",
-                          math(String.raw`\sigma\in A_{L,m}`),
-                          " である。よって ",
-                          math(String.raw`\sigma`),
-                          " は合併に属する。",
-                        ]),
+                        paragraph(["合併が等しいこと。定義による置き換えと、和集合の所属条件を順に用いる。"]),
+                        displayMath(String.raw`\begin{aligned}
+\bigcup_{m=0}^{2L^2}A_{L,m}
+&=\bigcup_{m=0}^{2L^2}\{\sigma\in\Sigma_L\mid b(\sigma)=m\}
+&&\bigl(\because\ A_{L,m}\text{ の定義}\bigr)\\
+&=\{\sigma\in\Sigma_L\mid b(\sigma)\in\{0,1,\dots,2L^2\}\}
+&&\bigl(\because\ \text{和集合の所属条件}\bigr)\\
+&=\Sigma_L
+&&\bigl(\because\ \blkref{def_broken_bond_count}\text{ より }b(\sigma)\in\mathbb N,\ b(\sigma)\le2L^2\bigr)
+\end{aligned}`),
                         paragraph([
                           "互いに素であること。",
                           math(String.raw`m\ne m'`),
