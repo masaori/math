@@ -20679,7 +20679,21 @@ A\mathbin\triangle B&\subset A\cup B&&\bigl(\because\ \text{対称差の定義}\
                           "これはその頂点での偶数性に反する。",
                         ]),
                         displayMath(String.raw`D=\varnothing\quad\bigl(\because\ D\ne\varnothing\text{ なら接続辺数が一かつ偶数の頂点がある}\bigr)`),
-                        displayMath(String.raw`A=B\quad\bigl(\because\ D=A\mathbin\triangle B\text{ かつ }D=\varnothing\bigr)`),
+                        displayMath(String.raw`\begin{aligned}
+A
+&=A\mathbin\triangle\varnothing
+&&\bigl(\because\ \text{空集合との対称差は元の集合に等しい}\bigr)\\
+&=A\mathbin\triangle D
+&&\bigl(\because\ D=\varnothing\bigr)\\
+&=A\mathbin\triangle(A\mathbin\triangle B)
+&&\bigl(\because\ D=A\mathbin\triangle B\bigr)\\
+&=(A\mathbin\triangle A)\mathbin\triangle B
+&&\bigl(\because\ \text{対称差の結合法則}\bigr)\\
+&=\varnothing\mathbin\triangle B
+&&\bigl(\because\ A\mathbin\triangle A=\varnothing\bigr)\\
+&=B
+&&\bigl(\because\ \text{空集合との対称差は元の集合に等しい}\bigr)
+\end{aligned}`),
                       ],
                     },
                   },
