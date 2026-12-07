@@ -54,11 +54,11 @@ theorem rowShift_orbitRestriction_bijective {O : Finset (RowConfig L)}
 
 /-- 人手証明の `S↾_O`（巡回シフトの軌道への制限。`𝔅_O` の元）。
 
-`claim_orbit_restriction_bijective`（`orbitRestriction_bijective`）で全単射性が出るので、
-前のセクションの `restrictionFamily` をそのまま当てればよい。 -/
+`claim_orbit_restriction_bijective` を当てて得た全単射性から構成する。 -/
 noncomputable def shiftOrbitRestriction (O : OrbitIndex L) :
     {τ : RowConfig L // τ ∈ O.1} ≃ {τ : RowConfig L // τ ∈ O.1} :=
-  restrictionFamily rowShift_orbitPreserving O
+  Equiv.ofBijective (orbitRestriction rowShift_orbitPreserving O.2)
+    (rowShift_orbitRestriction_bijective O.2)
 
 @[simp]
 theorem shiftOrbitRestriction_val (O : OrbitIndex L) (τ : {τ : RowConfig L // τ ∈ O.1}) :

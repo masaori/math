@@ -58415,9 +58415,19 @@ S(\tau)
                           ref("def_orbit_bijection_set"),
                           "）とくに単射であり、そこから ",
                           math(String.raw`\tau'=\tau`),
-                          " が出る。このとき ",
-                          math(String.raw`\psi(\tau')=\psi(\tau)=\tau=\tau'`),
-                          " なので、いずれの場合も ",
+                          " が出る。このとき",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\psi(\tau')
+&=\psi(\tau)
+&&(\because\ \tau'=\tau)\\
+&=\tau
+&&(\because\ \tau\in F)\\
+&=\tau'
+&&(\because\ \tau'=\tau)
+\end{aligned}`),
+                        paragraph([
+                          "なので、いずれの場合も ",
                           math(String.raw`\psi(\tau')=\tau'`),
                           "、すなわち ",
                           math(String.raw`\tau'\in F`),
