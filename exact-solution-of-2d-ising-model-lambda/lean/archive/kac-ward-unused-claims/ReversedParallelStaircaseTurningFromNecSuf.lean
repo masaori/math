@@ -1,3 +1,4 @@
+/- 退避: 本文から参照用ノートへ移した主張「反転平行階段の循環総回転数は零である」の導出で、どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/KacWard/ReversedParallelStaircaseTurningFromNecSuf.lean）。ビルドの対象ではない。 -/
 /- 二区間の相殺を、整数格子の回転数へ特殊化する。 -/
 import Ising2DLambda.KacWard.ReversedParallelStaircaseTurning
 import Ising2DLambda.KacWard.DirectionSequenceFromNecSuf

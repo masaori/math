@@ -2,7 +2,7 @@
 import os
 import sys
 load(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])),
-                  '../reversed-parallel-staircase-turning/construction.sage'))
+                  '../../_shared/parallel-staircase-construction.sage'))
 
 
 def return_rows(mode):

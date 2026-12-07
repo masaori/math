@@ -45,20 +45,26 @@ theorem negatedParallelStaircaseStep_turn_spec (L : ℕ) (wh wv : ℤ) (s t : �
   have := hu.2
   omega
 
-/-- 本文の「反転平行階段の回転表の照合」を、符号反転の歩へ適用する。 -/
+/-- 回転の重みと一歩の回転数の照合（`claim_lattice_turning_weight_step_turning_agreement`）を、
+符号反転の歩へ適用する。逆向きでないことは各歩の平行座標が負であることから得る。 -/
 theorem negatedParallelStaircase_turnValue_sum_eq (L : ℕ) (wh wv : ℤ)
     (hn : 0 < L * wh.natAbs + L * wv.natAbs) :
     cyclicAdjacentSum (fun u v => turnValue (latticeTurnOfSteps u v))
       (L * wh.natAbs + L * wv.natAbs) (negatedParallelStaircaseStep L wh wv) =
     cyclicAdjacentSum latticeStepTurning (L * wh.natAbs + L * wv.natAbs)
-      (negatedParallelStaircaseStep L wh wv) :=
-  cyclicTurnValue_sum_eq_latticeTurning _ _ hn
+      (negatedParallelStaircaseStep L wh wv) := by
+  have hback (s t : ℕ) (hs : s < L * wh.natAbs + L * wv.natAbs)
+      (ht : t < L * wh.natAbs + L * wv.natAbs) :
+      negatedParallelStaircaseStep L wh wv t ≠ -negatedParallelStaircaseStep L wh wv s := by
+    intro hrev
+    have hnegative := (negatedParallelStaircaseStep_unit_negative L wh wv t ht).2
+    rw [hrev, map_neg] at hnegative
+    have := (negatedParallelStaircaseStep_unit_negative L wh wv s hs).2
+    omega
+  exact cyclicTurnValue_sum_eq_latticeTurning _ _ hn
     (fun s hs => (negatedParallelStaircaseStep_unit_negative L wh wv s hs).1)
-    (fun s t hs ht hback => by
-      have hnegative := (negatedParallelStaircaseStep_unit_negative L wh wv t ht).2
-      rw [hback, map_neg] at hnegative
-      have := (negatedParallelStaircaseStep_unit_negative L wh wv s hs).2
-      omega)
+    (fun s hs => hback s (s + 1) (by omega) hs)
+    (hback _ 0 (by omega) hn)
 
 /-- 本文の二区間の表。空区間の方向は実際の歩として使われない。 -/
 theorem negatedParallelStaircaseStep_eq (L : ℕ) (wh wv : ℤ) (s : ℕ) :

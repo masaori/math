@@ -62,15 +62,4 @@ theorem twoPhaseStaircase_difference_necSuf {G : Type*} [AddCommGroup G]
       simp [twoPhaseStaircase, twoBlockSequence, hs, show ¬s ≤ p by omega,
         show ¬s + 1 ≤ p by omega, hsub, add_nsmul]
 
-theorem reversedTwoPhaseStaircase_difference_necSuf {G : Type*} [AddCommGroup G]
-    (p q : ℕ) (a b : G) (s : ℕ) (hs : s < p + q) :
-    twoPhaseStaircase p a b (p + q - 1 - s) -
-        twoPhaseStaircase p a b (p + q - s) =
-      twoBlockSequence q (-b) (-a) s := by
-  have hindex : p + q - s = (p + q - 1 - s) + 1 := by omega
-  rw [hindex, ← neg_sub, twoPhaseStaircase_difference_necSuf]
-  by_cases hsq : s < q
-  · simp [twoBlockSequence, hsq, show ¬p + q - 1 - s < p by omega]
-  · simp [twoBlockSequence, hsq, show p + q - 1 - s < p by omega]
-
 end Ising2DLambda.NecSuf.KacWard

@@ -1,6 +1,6 @@
 # SageMath Check: 反転平行階段の循環総回転数零
 
-**対象ラベル**: `claim_reversed_parallel_staircase_turning_zero`
+**退避した対象ラベル**: `claim_reversed_parallel_staircase_turning_zero`（本文から参照用ノートへ移した。回転の重みと一歩の回転数の照合は `check/lattice-turning-weight-step-turning-agreement`、逆順の組の打ち消しは `check/lattice-turning-weight-reversal` が検査する）
 
 本文の階段の座標式から反転歩を作り、補助列の隣接差、歩の二つの一定区間、平行座標による非後退性、回転表、内部和と閉じる項の相殺を一等号一ファイルで検査する。場合分けを持つ等号は場合ごとに分け、不等号も別ファイルで検査する。併せて `def_winding_parallel_staircase`、`def_winding_parallel_coordinate`、`def_step_turning`、`def_cyclic_total_turning` を照合する。
 
@@ -64,7 +64,7 @@
 プロジェクト直下から一括実行する。
 
 ```sh
-sage sagemath/check/reversed-parallel-staircase-turning/check.sage
+sage sagemath/archive/reversed-parallel-staircase-turning/check.sage
 ```
 
 個別に実行する場合は、末尾を上表の `check_*.sage` に替える。

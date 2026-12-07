@@ -88043,193 +88043,6 @@ P_j(\Gamma)=P_{j'}(\Gamma)
             role: "subsection",
             element: {
               kind: "section",
-              id: "kac_ward_heading_reversed_parallel_staircase_turning",
-              labels: [],
-              title: { text: "反転平行階段の循環総回転数" },
-              children: [{
-                role: "primary",
-                element: {
-                  kind: "elementGroup",
-                  id: "group_of_kac_ward_claim_reversed_parallel_staircase_turning_zero",
-                  focus: {
-                    id: "kac_ward_claim_reversed_parallel_staircase_turning_zero",
-                    kind: "claim",
-                    title: { text: "反転平行階段の循環総回転数は零である" },
-                    labels: ["claim_reversed_parallel_staircase_turning_zero"],
-                    habitat: "Z",
-                    lean: [
-                      "Ising2DLambda.KacWard.reversedParallelStaircase_turning_zero",
-                      "Ising2DLambda.NecSuf.KacWard.twoBlock_cyclicAdjacentSum_zero_necSuf",
-                      "Ising2DLambda.KacWard.reversedParallelStaircase_turning_zero_from_necSuf",
-                      "Ising2DLambda.KacWard.reversedParallelStaircaseStep_eq",
-                      "Ising2DLambda.KacWard.latticeStepTurning_eq_turnValue",
-                      "Ising2DLambda.KacWard.cyclicTurnValue_sum_eq_latticeTurning",
-                    ],
-                    verification: ["sagemath/check/reversed-parallel-staircase-turning"],
-                    statement: [
-                      paragraph([
-                        "正の平行階段（", ref("def_winding_parallel_staircase"), "）を逆向きに読む。",
-                        math(String.raw`n:=n_{\parallel}\ge1`), " と略記し、トーラス射影（",
-                        ref("def_plane_unit_path_torus_projection"), "）を ",
-                        math(String.raw`R:=\Pi(G^{\gamma}_n,G^{\gamma}_{n-1},\ldots,G^{\gamma}_0)
-=(\vec r_1,\ldots,\vec r_n)`), " と置く。この閉じた非後退辺列について、",
-                      ]),
-                      displayMath(String.raw`t_{\circ}(R)=0.`),
-                    ],
-                    proof: [
-                      paragraph([
-                        "巻き付き数を ", math(String.raw`w_{\mathrm h},w_{\mathrm v}\in\mathbb Z`),
-                        "、その絶対値を ", math(String.raw`H,V\in\mathbb N`), "、積を ",
-                        math(String.raw`A=w_{\mathrm h}w_{\mathrm v}\in\mathbb Z`), " と略記する。",
-                        "反転後の二つの区間の長さ ", math(String.raw`p,q\in\mathbb N`),
-                        " と歩 ", math(String.raw`a,b\in\mathbb Z^2`), " を",
-                      ]),
-                      displayMath(String.raw`(p,q,a,b):=
-\begin{cases}
-(LV,LH,(-\varepsilon(w_{\mathrm v}),0),(0,-\varepsilon(w_{\mathrm h}))),&A>0,\\
-(LH,LV,(0,-\varepsilon(w_{\mathrm h})),(-\varepsilon(w_{\mathrm v}),0)),&A\le0
-\end{cases}`),
-                      paragraph([
-                        "で定める。従って ", math(String.raw`p+q=n\ge1`), " である。",
-                        "元の階段は先に ", math(String.raw`q`), " 歩だけ ", math(String.raw`-b`),
-                        "、続いて ", math(String.raw`p`), " 歩だけ ", math(String.raw`-a`),
-                        " へ進む。区間の境界を含めて隣接差を確かめるため、整数格子の列 ",
-                        math(String.raw`F_j:=\begin{cases}jB,&j\le q,\\qB+(j-q)C,&j>q\end{cases}`),
-                        " を ", math(String.raw`B=-b,\ C=-a`), " で置く。",
-                        ref("def_winding_parallel_staircase"), " の座標式はこの ", math(String.raw`F_j`),
-                        " と一致する。任意の ", math(String.raw`j\in\{0,\ldots,n-1\}`), " について、",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-F_{j+1}-F_j
-&=\begin{cases}(j+1)B-jB,&j<q,\\qB+C-qB,&j=q,\\
-(qB+(j+1-q)C)-(qB+(j-q)C),&j>q\end{cases}
-&&\bigl(\because\ F\text{ の定義を代入}\bigr)\\
-&=\begin{cases}((j+1)-j)B,&j<q,\\C,&j=q,\\
-((j+1-q)-(j-q))C,&j>q\end{cases}
-&&\bigl(\because\ \mathbb Z^2\text{ の分配則と共通項の相殺}\bigr)\\
-&=\begin{cases}B,&j<q,\\C,&j\ge q\end{cases}
-&&\bigl(\because\ \mathbb Z\text{ の減法}\bigr)
-\end{aligned}`),
-                      paragraph([
-                        "反転した歩を ", math(String.raw`u_s:=G^{\gamma}_{n-1-s}-G^{\gamma}_{n-s}\in\mathbb Z^2`),
-                        "（", math(String.raw`0\le s<n`), "）と置く。直前の式の ",
-                        math(String.raw`j=n-1-s`), " への代入により、",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-u_s
-&=-(G^{\gamma}_{n-s}-G^{\gamma}_{n-1-s})
-&&\bigl(\because\ \mathbb Z^2\text{ の減法と加法逆元}\bigr)\\
-&=\begin{cases}-B,&n-1-s<q,\\-C,&n-1-s\ge q\end{cases}
-&&\bigl(\because\ \text{直前の隣接差の式}\bigr)\\
-&=\begin{cases}a,&s<p,\\b,&s\ge p\end{cases}
-&&\bigl(\because\ n=p+q,\ B=-b,\ C=-a\text{ を代入}\bigr)
-\end{aligned}`),
-                      paragraph([
-                        "現れる歩は単位歩（", ref("claim_winding_parallel_staircase_step_increase"),
-                        "）である。同じ主張で正の歩の平行座標が増加するので、反転歩では減少する。",
-                        math(String.raw`0\le s<n`), " に対し、",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-\operatorname{par}_{\gamma}(u_s)
-&=\operatorname{par}_{\gamma}(G^{\gamma}_{n-1-s})-\operatorname{par}_{\gamma}(G^{\gamma}_{n-s})
-&&\bigl(\because\ \blkref{def_winding_parallel_coordinate}\text{ の加法性}\bigr)\\
-&<0&&\bigl(\because\ \blkref{claim_winding_parallel_staircase_step_increase}\bigr).
-\end{aligned}`),
-                      paragraph([
-                        "二つの反転歩が ", math(String.raw`u_t=-u_s`), " を満たすと仮定すると、",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-\operatorname{par}_{\gamma}(u_t)&=\operatorname{par}_{\gamma}(-u_s)
-&&\bigl(\because\ u_t=-u_s\text{ を代入}\bigr)\\
-&=-\operatorname{par}_{\gamma}(u_s)
-&&\bigl(\because\ \blkref{def_winding_parallel_coordinate}\text{ の加法性}\bigr)\\
-&>0&&\bigl(\because\ \operatorname{par}_{\gamma}(u_s)<0\text{ と整数の順序}\bigr)
-\end{aligned}`),
-                      paragraph([
-                        "となり、直前の負値に反する。従って内部の隣接歩も末歩と始歩も逆向きではない。",
-                        "端点の差は ", math(String.raw`-B_{\gamma}=(-Lw_{\mathrm v},-Lw_{\mathrm h})`),
-                        " だから射影後は閉じる（", ref("def_plane_unit_path_torus_projection"), "）。",
-                        math(String.raw`R`), " は閉じた非後退辺列である。",
-                        "整数ベクトル ", math(String.raw`u=(u_1,u_2),v=(v_1,v_2)\in\mathbb Z^2`),
-                        " の表を ", math(String.raw`\vartheta(u,v):=u_2v_1-u_1v_2\in\mathbb Z`),
-                        " と置く。四つの単位歩 ", math(String.raw`u`),
-                        " と、直進・左回転・右回転の三場合を代入すると、",
-                      ]),
-                      displayMath(String.raw`\vartheta(u,v)
-=\begin{cases}0,&v=u,\\1,&v=(u_2,-u_1),\\-1,&v=(-u_2,u_1)\end{cases}
-\qquad\bigl(\because\ \vartheta\text{ の定義に四方向と三つの回転を代入}\bigr)`),
-                      paragraph([
-                        "これは一歩の回転数（", ref("def_step_turning"), "）の三場合と一致する。",
-                        "射影は歩の方向を保つ（", ref("def_plane_unit_path_torus_projection"),
-                        "）ので、循環総回転数は次の整数の有限和である。",
-                      ]),
-                      displayMath(String.raw`t_{\circ}(R)
-=\sum_{s=0}^{n-2}\vartheta(u_s,u_{s+1})+\vartheta(u_{n-1},u_0)
-\qquad\bigl(\because\ \blkref{def_cyclic_total_turning}\text{ と直前の回転数の照合}\bigr).`),
-                      paragraph([
-                        math(String.raw`n=1`), " の内部和は空和の零とする。同じ歩の寄与は、",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-\vartheta(a,a)&=a_2a_1-a_1a_2
-&&\bigl(\because\ \vartheta\text{ の定義}\bigr)\\
-&=0&&\bigl(\because\ \mathbb Z\text{ の乗法の交換律と減法}\bigr).
-\end{aligned}`),
-                      paragraph([
-                        math(String.raw`b`), " についても同じである。まず ", math(String.raw`p=0`),
-                        " または ", math(String.raw`q=0`), " の場合を扱う。全歩はそれぞれ ",
-                        math(String.raw`b`), " または ", math(String.raw`a`),
-                        " に等しいので、その共通の歩を ", math(String.raw`d\in\mathbb Z^2`), " と書くと、",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-t_{\circ}(R)
-&=\sum_{s=0}^{n-2}\vartheta(d,d)+\vartheta(d,d)
-&&\bigl(\because\ \text{全ての }u_s=d\text{ を代入}\bigr)\\
-&=\sum_{s=0}^{n-2}0+0
-&&\bigl(\because\ \vartheta(d,d)=0\bigr)\\
-&=0&&\bigl(\because\ \text{零の有限和}\bigr).
-\end{aligned}`),
-                      paragraph([
-                        "次に ", math(String.raw`p,q\ge1`), " の場合を扱う。内部で歩が変わる添字は ",
-                        math(String.raw`s=p-1`), " だけである。", math(String.raw`s<p-1`),
-                        " では隣接歩はともに ", math(String.raw`a`), "、", math(String.raw`s\ge p`),
-                        " ではともに ", math(String.raw`b`), " であるから、",
-                      ]),
-                      displayMath(String.raw`\begin{aligned}
-\sum_{s=0}^{n-2}\vartheta(u_s,u_{s+1})
-&=\vartheta(a,b)
-&&\bigl(\because\ \text{唯一の非零になり得る項 }s=p-1\text{ を取り出す}\bigr),\\
-\vartheta(u_{n-1},u_0)&=\vartheta(b,a)
-&&\bigl(\because\ p,q\ge1\text{ と歩の二場合の式}\bigr).
-\end{aligned}`),
-                      paragraph(["逆順の接合では符号が反転する。"]),
-                      displayMath(String.raw`\begin{aligned}
-\vartheta(b,a)&=b_2a_1-b_1a_2
-&&\bigl(\because\ \vartheta\text{ の定義}\bigr)\\
-&=a_1b_2-a_2b_1
-&&\bigl(\because\ \mathbb Z\text{ の乗法の交換律}\bigr)\\
-&=-(a_2b_1-a_1b_2)
-&&\bigl(\because\ \mathbb Z\text{ の減法と加法逆元}\bigr)\\
-&=-\vartheta(a,b)
-&&\bigl(\because\ \vartheta\text{ の定義}\bigr).
-\end{aligned}`),
-                      displayMath(String.raw`\begin{aligned}
-t_{\circ}(R)&=\vartheta(a,b)+\vartheta(b,a)
-&&\bigl(\because\ \text{内部和と閉じる項の二等式を代入}\bigr)\\
-&=\vartheta(a,b)-\vartheta(a,b)
-&&\bigl(\because\ \text{直前の符号反転}\bigr)\\
-&=0&&\bigl(\because\ \mathbb Z\text{ の加法逆元の相殺}\bigr).
-\end{aligned}`),
-                      paragraph(["二場合で全てを尽くした。全過程は整数格子・有限列・整数の有限和で閉じ、実数体も複素数体も現れない。"]),
-                    ],
-                  },
-                },
-              }],
-            },
-          },
-          {
-            role: "subsection",
-            element: {
-              kind: "section",
               id: "kac_ward_heading_four_part_adjacent_sum",
               labels: [],
               title: { text: "四部分の循環隣接和の分割" },
@@ -88328,6 +88141,101 @@ t_{\circ}(R)&=\vartheta(a,b)+\vartheta(b,a)
                         ],
                       },
                     },
+                    {
+                      role: "supportingClaim",
+                      element: {
+                        id: "kac_ward_claim_lattice_turning_weight_step_turning_agreement",
+                        kind: "claim",
+                        title: { text: "単位歩の閉じた非後退列では循環総回転数は回転の重みの循環隣接和に等しい" },
+                        labels: ["claim_lattice_turning_weight_step_turning_agreement"],
+                        habitat: "Z",
+                        lean: [
+                          "Ising2DLambda.KacWard.cyclicTurnValue_sum_eq_latticeTurning",
+                          "Ising2DLambda.KacWard.latticeTurnOfSteps_spec",
+                          "Ising2DLambda.KacWard.latticeStepTurning_eq_turnValue",
+                        ],
+                        verification: ["sagemath/check/lattice-turning-weight-step-turning-agreement"],
+                        statement: [
+                          paragraph([
+                            math(String.raw`n\in\mathbb N`), "、", math(String.raw`n\ge1`),
+                            " とし、整数格子の点 ", math(String.raw`G_0,\ldots,G_n\in\mathbb Z\times\mathbb Z`),
+                            " の歩 ", math(String.raw`u_s:=G_{s+1}-G_s`), "（", math(String.raw`0\le s<n`),
+                            "）が全て ", math(String.raw`(0,1),(1,0),(0,-1),(-1,0)`),
+                            " のいずれかであるとする。隣接する歩は逆向きでない、すなわち ",
+                            math(String.raw`u_{s+1}\ne-u_s`), "（", math(String.raw`0\le s<n-1`), "）かつ ",
+                            math(String.raw`u_0\ne-u_{n-1}`), " とし、トーラス射影（",
+                            ref("def_plane_unit_path_torus_projection"), "）",
+                            math(String.raw`R:=\Pi(G_0,\ldots,G_n)=(\vec r_1,\ldots,\vec r_n)`),
+                            " は閉じているとする。このとき回転の重み ", math(String.raw`\vartheta`), "（",
+                            ref("def_lattice_turning_weight"), "）について、",
+                          ]),
+                          displayMath(String.raw`t_{\circ}(R)=\sum_{s=0}^{n-2}\vartheta(u_s,u_{s+1})+\vartheta(u_{n-1},u_0).`),
+                          paragraph([
+                            math(String.raw`n=1`), " の右辺の和は空和の零とする。",
+                          ]),
+                        ],
+                        proof: [
+                          paragraph([
+                            "四つの単位歩 ", math(String.raw`u=(u_1,u_2)`),
+                            " と、直進・左回転・右回転の三場合を回転の重みの定義に代入すると、",
+                          ]),
+                          displayMath(String.raw`\vartheta(u,v)
+=\begin{cases}0,&v=u,\\1,&v=(u_2,-u_1),\\-1,&v=(-u_2,u_1)\end{cases}
+\qquad\bigl(\because\ \blkref{def_lattice_turning_weight}\text{ に四方向と三つの回転を代入}\bigr)`),
+                          paragraph([
+                            "単位歩 ", math(String.raw`u`), " に逆向きでない単位歩 ", math(String.raw`v`),
+                            " は、四つの単位歩から ", math(String.raw`-u`),
+                            " を除いた三つであり、この三場合のどれかである。これは一歩の回転数（",
+                            ref("def_step_turning"), "）の三場合と一致する。射影は歩の方向を保つ（",
+                            ref("def_plane_unit_path_torus_projection"), "）ので、",
+                            math(String.raw`0\le s\le n-2`), " について ",
+                            math(String.raw`\tau(\vec r_{s+1},\vec r_{s+2})=\vartheta(u_s,u_{s+1})`),
+                            "、また ", math(String.raw`\tau(\vec r_n,\vec r_1)=\vartheta(u_{n-1},u_0)`),
+                            " である。従って",
+                          ]),
+                          displayMath(String.raw`\begin{aligned}
+t_{\circ}(R)&=\sum_{s=0}^{n-2}\tau(\vec r_{s+1},\vec r_{s+2})+\tau(\vec r_n,\vec r_1)
+&&\bigl(\because\ \blkref{def_cyclic_total_turning}\bigr)\\
+&=\sum_{s=0}^{n-2}\vartheta(u_s,u_{s+1})+\vartheta(u_{n-1},u_0)
+&&\bigl(\because\ \text{各項へ直前の照合を適用}\bigr).
+\end{aligned}`),
+                          paragraph(["全過程は整数格子・有限列・整数の有限和で閉じ、実数体も複素数体も現れない。"]),
+                        ],
+                      },
+                    },
+                    {
+                      role: "supportingClaim",
+                      element: {
+                        id: "kac_ward_claim_lattice_turning_weight_reversal",
+                        kind: "claim",
+                        title: { text: "逆順の組の回転の重みは符号が反転する" },
+                        labels: ["claim_lattice_turning_weight_reversal"],
+                        habitat: "Z",
+                        lean: ["Ising2DLambda.KacWard.latticeStepTurning_reverse_cancel"],
+                        verification: ["sagemath/check/lattice-turning-weight-reversal"],
+                        statement: [
+                          paragraph([
+                            "整数ベクトル ", math(String.raw`a=(a_1,a_2),b=(b_1,b_2)\in\mathbb Z^2`),
+                            " と回転の重み ", math(String.raw`\vartheta`), "（", ref("def_lattice_turning_weight"),
+                            "）について、",
+                          ]),
+                          displayMath(String.raw`\vartheta(b,a)=-\vartheta(a,b).`),
+                        ],
+                        proof: [
+                          displayMath(String.raw`\begin{aligned}
+\vartheta(b,a)&=b_2a_1-b_1a_2
+&&\bigl(\because\ \blkref{def_lattice_turning_weight}\bigr)\\
+&=a_1b_2-a_2b_1
+&&\bigl(\because\ \mathbb Z\text{ の乗法の交換律}\bigr)\\
+&=-(a_2b_1-a_1b_2)
+&&\bigl(\because\ \mathbb Z\text{ の減法と加法逆元}\bigr)\\
+&=-\vartheta(a,b)
+&&\bigl(\because\ \blkref{def_lattice_turning_weight}\bigr).
+\end{aligned}`),
+                          paragraph(["整数の積と差だけで閉じる。"]),
+                        ],
+                      },
+                    },
                   ],
                   focus: {
                     id: "kac_ward_claim_four_part_adjacent_sum",
@@ -88368,7 +88276,7 @@ C_{a+b+c+d}(z)={}&I_a(u)+\vartheta(u_{a-1},v_0)+I_b(v)+\vartheta(v_{b-1},w_0)\\
                         " は一歩の回転数（", ref("def_step_turning"),
                         "）と一致するため、この和は循環総回転数（", ref("def_cyclic_total_turning"),
                         "）の分割に使える。方向と回転の照合は ",
-                        ref("claim_reversed_parallel_staircase_turning_zero"), " の証明で行った。",
+                        ref("claim_lattice_turning_weight_step_turning_agreement"), " である。",
                       ]),
                     ],
                     proof: [
@@ -88778,9 +88686,7 @@ F_{j+1}-F_j&=S_{N-(j+1)}-S_{N-j}&&\bigl(\because\ F\text{ の第四の場合}\bi
                       displayMath(String.raw`t_{\circ}(R_-)=0.`),
                       paragraph([
                         "この点列の歩は ", math(String.raw`-(G^{\gamma}_{s+1}-G^{\gamma}_s)`),
-                        "（", math(String.raw`0\le s<n`), "）である。",
-                        ref("claim_reversed_parallel_staircase_turning_zero"),
-                        " の逆順の点列とは区別する。一側閉包の第三部分（",
+                        "（", math(String.raw`0\le s<n`), "）であり、点列を逆順には読まない。一側閉包の第三部分（",
                         ref("def_one_sided_periodic_lift_closure"),
                         "）が一周期内で使うのは、この同じ添字順の符号反転である。",
                       ]),
@@ -88866,16 +88772,16 @@ v_s&=(-G^{\gamma}_{s+1})-(-G^{\gamma}_s)
 \end{aligned}`),
                       paragraph([
                         "両成分は ", math(String.raw`L`), " の倍数なので射影後は閉じる（",
-                        ref("def_plane_unit_path_torus_projection"), "）。整数の表 ",
-                        math(String.raw`\vartheta(u,v):=u_2v_1-u_1v_2`), "（",
-                        math(String.raw`u,v\in\mathbb Z^2`), "）と一歩の回転数との照合は ",
-                        ref("claim_reversed_parallel_staircase_turning_zero"), " の証明による。従って、",
+                        ref("def_plane_unit_path_torus_projection"), "）。歩は単位歩で隣接する対は逆向きでないので、回転の重み ",
+                        math(String.raw`\vartheta`), "（", ref("def_lattice_turning_weight"),
+                        "）と一歩の回転数の照合 ", ref("claim_lattice_turning_weight_step_turning_agreement"),
+                        " を適用できる。従って、",
                       ]),
                       displayMath(String.raw`\begin{aligned}
 t_{\circ}(R_-)&=\sum_{s=0}^{n-2}\tau(\vec r_{s+1},\vec r_{s+2})+\tau(\vec r_n,\vec r_1)
 &&\bigl(\because\ \blkref{def_cyclic_total_turning}\bigr)\\
 &=\sum_{s=0}^{n-2}\vartheta(v_s,v_{s+1})+\vartheta(v_{n-1},v_0)
-&&\bigl(\because\ \blkref{claim_reversed_parallel_staircase_turning_zero}\text{ の回転表の照合}\bigr)
+&&\bigl(\because\ \blkref{claim_lattice_turning_weight_step_turning_agreement}\bigr)
 \end{aligned}`),
                       paragraph([
                         "長さ一の内部和は空和とする。", math(String.raw`p=0`), " または ",
@@ -88898,7 +88804,7 @@ t_{\circ}(R_-)&=\vartheta(-a,-b)+\vartheta(v_{n-1},v_0)
 &=\vartheta(-a,-b)+\vartheta(-b,-a)
 &&\bigl(\because\ v_{n-1}=-b,\ v_0=-a\bigr)\\
 &=\vartheta(-a,-b)-\vartheta(-a,-b)
-&&\bigl(\because\ \blkref{claim_reversed_parallel_staircase_turning_zero}\text{ の接合相殺}\bigr)\\
+&&\bigl(\because\ \blkref{claim_lattice_turning_weight_reversal}\bigr)\\
 &=0&&\bigl(\because\ \mathbb Z\text{ の加法逆元の相殺}\bigr)
 \end{aligned}`),
                       paragraph(["二区間の長さの全場合を尽くした。有限列と整数の演算だけで閉じる。"]),
