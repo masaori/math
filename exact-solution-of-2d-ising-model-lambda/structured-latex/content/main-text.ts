@@ -6027,18 +6027,18 @@ t+\iota\bigl(-A_{u,u}\bigr) & (u=u'\ \text{のとき})\\
                           ]),
                           paragraph([
                             math(String.raw`s`),
-                            " が空のとき、",
-                            ref("def_constant_polynomial"),
-                            " と ",
-                            ref("def_second_constant_embedding"),
-                            " により定数埋め込みは単位元を保つ。両辺をつなぐと",
+                            " が空のとき。",
                           ]),
                           displayMath(String.raw`\begin{aligned}
 \iota\Bigl(\kappa\bigl(\textstyle\prod_{i\in\varnothing}n_i\bigr)\Bigr)
 &=\iota\bigl(\kappa(1)\bigr)
 &&(\because\ \mathbb Z\text{ の空積は }1)\\
+&=\iota(1)
+&&(\because\ \blkref{def_constant_polynomial}\ \text{の}\ \kappa\ \text{は単位元を保つ})\\
+&=1
+&&(\because\ \blkref{def_second_constant_embedding}\ \text{の}\ \iota\ \text{は単位元を保つ})\\
 &=\prod_{i\in\varnothing}\iota\bigl(\kappa(n_i)\bigr)
-&&(\because\ \blkref{def_constant_polynomial},\ \blkref{def_second_constant_embedding},\ \text{空積の定義})
+&&(\because\ \text{空積の定義})
 \end{aligned}`),
                           paragraph([
                             math(String.raw`s`),

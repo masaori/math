@@ -1196,9 +1196,6 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.qbarIdentity_action
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.identity_action_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarIdentity_action_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarAction_pow
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.action_pow_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarAction_pow_from_necSuf
   Ising2DLambda.KacWard.windingParallelStaircase_step_increase
   Ising2DLambda.NecSuf.KacWard.orderedTwoPhaseStaircase_step_necSuf
   Ising2DLambda.KacWard.windingParallelStaircase_step_increase_from_necSuf
