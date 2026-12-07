@@ -88033,8 +88033,7 @@ P_j(\Gamma)=P_{j'}(\Gamma)
                       "Ising2DLambda.KacWard.reversedParallelStaircase_turning_zero_from_necSuf",
                       "Ising2DLambda.KacWard.reversedParallelStaircaseStep_eq",
                       "Ising2DLambda.KacWard.latticeStepTurning_eq_turnValue",
-                      "Ising2DLambda.KacWard.reversedParallelStaircaseStep_turn_spec",
-                      "Ising2DLambda.KacWard.reversedParallelStaircase_turnValue_sum_eq",
+                      "Ising2DLambda.KacWard.cyclicTurnValue_sum_eq_latticeTurning",
                     ],
                     verification: ["sagemath/check/reversed-parallel-staircase-turning"],
                     statement: [

@@ -659,8 +659,7 @@ targets=(
   Ising2DLambda.KacWard.oneSidedClosure_stepSequence_from_necSuf
   Ising2DLambda.KacWard.latticeTurnOfSteps_spec
   Ising2DLambda.KacWard.reversedParallelStaircaseStep_unit_negative
-  Ising2DLambda.KacWard.reversedParallelStaircaseStep_turn_spec
-  Ising2DLambda.KacWard.reversedParallelStaircase_turnValue_sum_eq
+  Ising2DLambda.KacWard.cyclicTurnValue_sum_eq_latticeTurning
   Ising2DLambda.KacWard.reversedParallelStaircase_latticeTurning_zero
   Ising2DLambda.KacWard.latticeStepTurning_eq_turnValue
   Ising2DLambda.KacWard.latticeStepTurning_self

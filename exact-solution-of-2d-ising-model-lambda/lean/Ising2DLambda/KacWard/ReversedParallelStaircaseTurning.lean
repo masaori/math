@@ -39,6 +39,23 @@ theorem latticeTurnOfSteps_spec (u v : ℤ × ℤ)
   rw [hturn] at hvalue
   exact hvalue.symm
 
+/-- 本文の回転表の照合。単位歩が隣接する対（末歩と始歩を含む）で逆向きにならなければ、
+循環総回転数の各項は整数の表の各項に等しい。 -/
+theorem cyclicTurnValue_sum_eq_latticeTurning (n : ℕ) (u : ℕ → ℤ × ℤ) (hn : 0 < n)
+    (hunit : ∀ s < n, u s = (0, 1) ∨ u s = (1, 0) ∨ u s = (0, -1) ∨ u s = (-1, 0))
+    (hback : ∀ s t, s < n → t < n → u t ≠ -u s) :
+    cyclicAdjacentSum (fun u v => turnValue (latticeTurnOfSteps u v)) n u =
+      cyclicAdjacentSum latticeStepTurning n u := by
+  unfold cyclicAdjacentSum
+  congr 1
+  · apply Finset.sum_congr rfl
+    intro s hs
+    have hs' := Finset.mem_range.mp hs
+    exact (latticeTurnOfSteps_spec _ _ (hunit s (by omega)) (hunit (s + 1) (by omega))
+      (hback s (s + 1) (by omega) (by omega))).2
+  · exact (latticeTurnOfSteps_spec _ _ (hunit (n - 1) (by omega)) (hunit 0 hn)
+      (hback (n - 1) 0 (by omega) hn)).2
+
 theorem latticeStepTurning_self (u : ℤ × ℤ) : latticeStepTurning u u = 0 := by
   unfold latticeStepTurning
   ring
@@ -134,40 +151,6 @@ theorem reversedParallelStaircaseStep_unit_negative (L : ℕ) (wh wv : ℤ) (s :
   · rw [map_neg, map_sub]
     omega
 
-/-- 共通の平行座標が各歩で減るので、二つの歩は逆向きにはならない。 -/
-theorem reversedParallelStaircaseStep_turn_spec (L : ℕ) (wh wv : ℤ) (s t : ℕ)
-    (hs : s < L * wh.natAbs + L * wv.natAbs)
-    (ht : t < L * wh.natAbs + L * wv.natAbs) :
-    let u := reversedParallelStaircaseStep L wh wv s
-    let v := reversedParallelStaircaseStep L wh wv t
-    turnedLatticeStep u (latticeTurnOfSteps u v) = v ∧
-      turnValue (latticeTurnOfSteps u v) = latticeStepTurning u v := by
-  have hu := reversedParallelStaircaseStep_unit_negative L wh wv s hs
-  have hv := reversedParallelStaircaseStep_unit_negative L wh wv t ht
-  apply latticeTurnOfSteps_spec _ _ hu.1 hv.1
-  intro hback
-  have hnegative := hv.2
-  rw [hback, map_neg] at hnegative
-  have := hu.2
-  omega
-
-/-- 本文の循環総回転数の各項を、整数の表の各項へ移す。 -/
-theorem reversedParallelStaircase_turnValue_sum_eq (L : ℕ) (wh wv : ℤ)
-    (hn : 0 < L * wh.natAbs + L * wv.natAbs) :
-    cyclicAdjacentSum (fun u v => turnValue (latticeTurnOfSteps u v))
-      (L * wh.natAbs + L * wv.natAbs) (reversedParallelStaircaseStep L wh wv) =
-    cyclicAdjacentSum latticeStepTurning (L * wh.natAbs + L * wv.natAbs)
-      (reversedParallelStaircaseStep L wh wv) := by
-  unfold cyclicAdjacentSum
-  congr 1
-  · apply Finset.sum_congr rfl
-    intro s hs
-    have hs' := Finset.mem_range.mp hs
-    exact (reversedParallelStaircaseStep_turn_spec L wh wv s (s + 1)
-      (by omega) (by omega)).2
-  · exact (reversedParallelStaircaseStep_turn_spec L wh wv
-      (L * wh.natAbs + L * wv.natAbs - 1) 0 (by omega) hn).2
-
 /-- 反転すると区間の順序と各歩の符号がともに反転する。 -/
 theorem reversedParallelStaircaseStep_eq (L : ℕ) (wh wv : ℤ) (s : ℕ)
     (hs : s < L * wh.natAbs + L * wv.natAbs) :
@@ -228,12 +211,19 @@ theorem reversedParallelStaircase_latticeTurning_zero (L : ℕ) (wh wv : ℤ)
   rw [reversedParallelStaircase_cyclicSum_eq L wh wv hn]
   split <;> exact twoBlock_latticeTurning_zero _ _ _ _
 
-/-- `claim_reversed_parallel_staircase_turning_zero`。有効な回転の型の整数値の循環和。 -/
+/-- `claim_reversed_parallel_staircase_turning_zero`。有効な回転の型の整数値の循環和。
+反転歩は単位歩で平行座標が負なので逆向きの対を持たず、回転表の照合で整数の表へ移る。 -/
 theorem reversedParallelStaircase_turning_zero (L : ℕ) (wh wv : ℤ)
     (hn : 0 < L * wh.natAbs + L * wv.natAbs) :
     cyclicAdjacentSum (fun u v => turnValue (latticeTurnOfSteps u v))
       (L * wh.natAbs + L * wv.natAbs) (reversedParallelStaircaseStep L wh wv) = 0 := by
-  rw [reversedParallelStaircase_turnValue_sum_eq L wh wv hn]
+  rw [cyclicTurnValue_sum_eq_latticeTurning _ _ hn
+    (fun s hs => (reversedParallelStaircaseStep_unit_negative L wh wv s hs).1)
+    (fun s t hs ht hback => by
+      have hnegative := (reversedParallelStaircaseStep_unit_negative L wh wv t ht).2
+      rw [hback, map_neg] at hnegative
+      have := (reversedParallelStaircaseStep_unit_negative L wh wv s hs).2
+      omega)]
   exact reversedParallelStaircase_latticeTurning_zero L wh wv hn
 
 end Ising2DLambda.KacWard

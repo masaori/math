@@ -11,7 +11,13 @@ theorem reversedParallelStaircase_turning_zero_from_necSuf (L : â„•) (wh wv : â„
     (hn : 0 < L * wh.natAbs + L * wv.natAbs) :
     cyclicAdjacentSum (fun u v => turnValue (latticeTurnOfSteps u v))
       (L * wh.natAbs + L * wv.natAbs) (reversedParallelStaircaseStep L wh wv) = 0 := by
-  rw [reversedParallelStaircase_turnValue_sum_eq L wh wv hn]
+  rw [cyclicTurnValue_sum_eq_latticeTurning _ _ hn
+    (fun s hs => (reversedParallelStaircaseStep_unit_negative L wh wv s hs).1)
+    (fun s t hs ht hback => by
+      have hnegative := (reversedParallelStaircaseStep_unit_negative L wh wv t ht).2
+      rw [hback, map_neg] at hnegative
+      have := (reversedParallelStaircaseStep_unit_negative L wh wv s hs).2
+      omega)]
   rw [reversedParallelStaircase_cyclicSum_eq L wh wv hn]
   split <;>
     exact twoBlock_cyclicAdjacentSum_zero_necSuf latticeStepTurning _ _ _ _
