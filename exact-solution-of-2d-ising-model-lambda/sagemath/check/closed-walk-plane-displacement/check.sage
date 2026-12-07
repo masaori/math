@@ -61,6 +61,19 @@ for L in range(1, 7):
     for r in range(L):
         expected = ZZ(r + 1) if r <= L - 2 else ZZ(0)
         assert ZZ((r + 1) % L) == expected
+        red = lambda a: ZZ(a % L)
+        bar_one = red(1)
+        representative = ZZ(r)
+        if r <= L - 2:
+            assert red(representative + 1) == red(red(representative) + red(1))
+            assert red(red(representative) + red(1)) == red(r + red(1))
+            assert red(r + red(1)) == red(r + bar_one)
+        else:
+            assert red(0) == red(L)
+            assert red(L) == red(representative + 1)
+            assert red(representative + 1) == red(red(representative) + red(1))
+            assert red(red(representative) + red(1)) == red(r + red(1))
+            assert red(r + red(1)) == red(r + bar_one)
         increment_total += 1
 print(f"PASS: representative increment for {increment_total} residues (L=1,...,6)")
 

@@ -4454,8 +4454,10 @@ a+2b&=(a+b)+b
 &&\bigl(\because\ r\text{ の定義}\bigr)\\
 &=\operatorname{red}(s(y))+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(1)
 &&\bigl(\because\ \text{剰余類の加法の定義: }\operatorname{red}(a)+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(b)=\operatorname{red}(a+b)\bigr)\\
+&=y+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(1)
+&&\bigl(\because\ \operatorname{red}(s(y))=y\ \text{（}\blkref{def_residue_maps}\text{）}\bigr)\\
 &=y+_{\mathbb{Z}/L\mathbb{Z}}\bar1
-&&\bigl(\because\ \operatorname{red}(s(y))=y\ \text{（}\blkref{def_residue_maps}\text{）と}\ \bar1=\operatorname{red}(1)\ \text{（}\blkref{def_residue_addition_notation}\text{）}\bigr)
+&&\bigl(\because\ \bar1=\operatorname{red}(1)\ \text{（}\blkref{def_residue_addition_notation}\text{）}\bigr)
 \end{aligned}`),
                           paragraph([
                             "なので二条件が成り立つ。",
@@ -4466,20 +4468,20 @@ a+2b&=(a+b)+b
                             " は ", math(String.raw`L\ge1`), " から従う。また",
                           ]),
                           displayMath(String.raw`\begin{aligned}
-y+_{\mathbb{Z}/L\mathbb{Z}}\bar1
-&=\operatorname{red}(s(y))+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(1)
-&&\bigl(\because\ \operatorname{red}(s(y))=y\ \text{（}\blkref{def_residue_maps}\text{）と}\ \bar1=\operatorname{red}(1)\ \text{（}\blkref{def_residue_addition_notation}\text{）}\bigr)\\
-&=\operatorname{red}(s(y)+1)
-&&\bigl(\because\ \text{剰余類の加法の定義}\bigr)\\
-&=\operatorname{red}(L)
-&&\bigl(\because\ s(y)=L-1\text{ と }\mathbb Z\text{ の加法}\bigr)\\
+\operatorname{red}(r)
 &=\operatorname{red}(0)
-&&\bigl(\because\ L-0=L\in L\mathbb Z\text{ なので }L\text{ と }0\text{ は同じ剰余類に属する}\bigr)
+&&\bigl(\because\ r=0\bigr)\\
+&=\operatorname{red}(L)
+&&\bigl(\because\ L-0=L\in L\mathbb Z\text{ なので }L\text{ と }0\text{ は同じ剰余類に属する}\bigr)\\
+&=\operatorname{red}(s(y)+1)
+&&\bigl(\because\ s(y)=L-1\text{ と }\mathbb Z\text{ の加法}\bigr)\\
+&=\operatorname{red}(s(y))+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(1)
+&&\bigl(\because\ \text{剰余類の加法の定義}\bigr)\\
+&=y+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(1)
+&&\bigl(\because\ \operatorname{red}(s(y))=y\ \text{（}\blkref{def_residue_maps}\text{）}\bigr)\\
+&=y+_{\mathbb{Z}/L\mathbb{Z}}\bar1
+&&\bigl(\because\ \bar1=\operatorname{red}(1)\ \text{（}\blkref{def_residue_addition_notation}\text{）}\bigr)
 \end{aligned}`),
-                          paragraph([
-                            "なので",
-                          ]),
-                          displayMath(String.raw`\operatorname{red}(r)=y+_{\mathbb{Z}/L\mathbb{Z}}\bar1\quad\bigl(\because\ r=0\text{ と直前の式}\bigr)`),
                           paragraph(["が成り立つ。どちらの場合も全過程は整数と剰余類の加法だけで閉じ、実数体も複素数体も現れない。"]),
                         ],
                       },
