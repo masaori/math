@@ -13636,8 +13636,10 @@ f
 \sum_{w\in s}\mathrm{mult}_{w}(f)
 &=\mathrm{mult}_{w_0}(f)+\sum_{w\in s\setminus\{w_0\}}\mathrm{mult}_{w}(f)
 &&\bigl(\because\ w_0\in s\bigr)\\
+&\le\mathrm{mult}_{w_0}(g)+1+\sum_{w\in s\setminus\{w_0\}}\mathrm{mult}_{w}(f)
+&&\bigl(\because\ \blkref{claim_qbar_root_multiplicity_le_quotient_succ}\bigr)\\
 &\le\mathrm{mult}_{w_0}(g)+1+\sum_{w\in s\setminus\{w_0\}}\mathrm{mult}_{w}(g)
-&&\bigl(\because\ \blkref{claim_qbar_root_multiplicity_le_quotient_succ}\ \text{と}\ \blkref{claim_qbar_other_root_multiplicity_le_quotient}\bigr)\\
+&&\bigl(\because\ \blkref{claim_qbar_other_root_multiplicity_le_quotient}\bigr)\\
 &=\sum_{w\in s}\mathrm{mult}_{w}(g)+1
 &&\bigl(\because\ w_0\in s\bigr)\\
 &\le n+1
