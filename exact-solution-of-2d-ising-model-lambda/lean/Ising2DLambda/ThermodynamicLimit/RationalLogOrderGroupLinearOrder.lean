@@ -1,10 +1,14 @@
 /-
-人手証明「有理係数の対数順序群の順序の推移律と比較可能性」（`claim_rational_log_order_group_linear_order`）の具体版。
+人手証明「有理係数の対数順序群の順序の推移律」（`claim_rational_log_order_group_order_transitive`）と
+「有理係数の対数順序群の順序の比較可能性」（`claim_rational_log_order_group_order_total`）の具体版。
 
-二つとも、`λ, μ, ν` の三つに共通の共通分母 `N`（`claim_rational_log_order_group_three_common_denominator` =
+推移律は、`λ, μ, ν` の三つに共通の共通分母 `N`（`claim_rational_log_order_group_three_common_denominator` =
 `commonDenominator_three_exists`）を取り、順序を「すべての両方の共通分母で」の形
 （`claim_rational_log_order_group_order_some_iff_all` = `rationalLogOrderLE_iff_forall`）で読んで
-`Λ` の順序の同じ名前の性質（`claim_log_order_group_linear_order`）へ落とす。
+`Λ` の順序の推移律（`claim_log_order_group_linear_order`）へ落とす。
+比較可能性は、二元に共通の共通分母 `N_λ N_μ`（`claim_common_common_denominator_exists` =
+`commonCommonDenominator_exists`。`N_λ, N_μ ≥ 1` は `claim_common_denominator_exists` = `denominatorProduct_pos`）を取り、
+その証人の `Λ` の順序の比較可能性へ落とす。
 住処は ℕ・ℤ・ℚ・Λ・Λ_ℚ のみで、ℝ / ℂ は現れない。
 -/
 import Ising2DLambda.ThermodynamicLimit.RationalLogOrderGroupOrder
@@ -52,12 +56,17 @@ theorem rationalLogOrderLE_trans {l m n : RationalLogOrderGroup}
   have e2 : logOrderLE mN nN := (rationalLogOrderLE_iff_forall m n).mp h2 N mN nN hN hm hn
   exact ⟨N, lN, nN, hN, hl, hn, logOrderLE_trans e1 e2⟩
 
-/-- 全順序性。 -/
+/-- 比較可能性。二元の共通の共通分母 `N_λ N_μ` の証人で `Λ` の比較可能性へ落とす。 -/
 theorem rationalLogOrderLE_total (l m : RationalLogOrderGroup) :
     rationalLogOrderLE l m ∨ rationalLogOrderLE m l := by
-  obtain ⟨N, lN, mN, _, hN, hl, hm, _⟩ := commonDenominator_three_exists l m m
-  rcases logOrderLE_total lN mN with h | h
-  · exact Or.inl ⟨N, lN, mN, hN, hl, hm, h⟩
-  · exact Or.inr ⟨N, mN, lN, hN, hm, hl, h⟩
+  obtain ⟨hl, hm⟩ := commonCommonDenominator_exists l m
+  have hN : 1 ≤ denominatorProduct l * denominatorProduct m :=
+    Nat.one_le_iff_ne_zero.mpr
+      (Nat.mul_ne_zero (Nat.one_le_iff_ne_zero.mp (denominatorProduct_pos l))
+        (Nat.one_le_iff_ne_zero.mp (denominatorProduct_pos m)))
+  rcases logOrderLE_total (((denominatorProduct m : ℤ)) • commonDenominatorWitness l)
+      (((denominatorProduct l : ℤ)) • commonDenominatorWitness m) with h | h
+  · exact Or.inl ⟨_, _, _, hN, hl, hm, h⟩
+  · exact Or.inr ⟨_, _, _, hN, hm, hl, h⟩
 
 end Ising2DLambda.ThermodynamicLimit

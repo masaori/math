@@ -3,7 +3,7 @@
 
 具体版が使うのは次だけである。元の住処 `X` について零 `[Zero X]`（`0 ≤ ε` を述べる名前としてだけ要る）と ℚ の作用 `[SMul ℚ X]` と、
 関係 `le` について
-(1) 推移律（`claim_rational_log_order_group_linear_order` の推移律の部分）、
+(1) 推移律（`claim_rational_log_order_group_order_transitive`）、
 (2) 非負係数の作用が `le` を保つこと（`claim_rational_log_order_group_nonneg_scalar_monotone`）、
 (3) 非負の元の作用は係数の大小で比べられること（`claim_rational_log_order_group_scalar_compare_nonneg`）、
 そして作用の結合則 `(r*s) • x = r • (s • x)` と単位 `1 • x = x`（仮定として受ける）。

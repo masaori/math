@@ -150,7 +150,7 @@ theorem openSquareDensityLowerSet_subset_periodicDensityLowerSet_of_le_one
     exact h
   -- 八段目: Ψ^op_L(q) + (2/L)·ι(log q) ≤ Ψ_L(q)（claim_periodic_open_boundary_comparison_density_le_one の左）
   have h8 := (rationalLogOrderLE_periodicOpenDensity_bounds_of_le_one L hq0 hq1).1
-  -- 推移律（claim_rational_log_order_group_linear_order）
+  -- 推移律（claim_rational_log_order_group_order_transitive）
   rw [heq]
   exact rationalLogOrderLE_trans h6 (rationalLogOrderLE_trans h7 h8)
 

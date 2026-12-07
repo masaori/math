@@ -1,4 +1,4 @@
-# 対象ラベル: claim_rational_log_order_group_linear_order
+# 対象ラベル: claim_rational_log_order_group_order_transitive
 # 帰属: ZZ / QQ と素因数分解だけを使う厳密計算。浮動小数点は使わない。
 
 from itertools import product
@@ -83,13 +83,6 @@ LE = [[rational_log_order_le(vectors[i], vectors[j]) for j in range(n)] for i in
 N_all = [denominator_product(lam) for lam in vectors]
 nu_all = [witness_of_denominator_product(lam) for lam in vectors]
 
-# 全順序性（二元）
-count_pairs = 0
-for i in range(n):
-    for j in range(n):
-        count_pairs += 1
-        assert LE[i][j] or LE[j][i]                       # 全順序性
-
 # 推移律（三元）と、N_λ N_μ N_ν が三元すべての共通分母であること（証人は claim_common_denominator_multiple のとおり）
 count_triples = 0
 count_trans = 0
@@ -118,5 +111,5 @@ for i in reps:
             assert log_order_le(wi, wj) == LE[i][j]
             count_three += 1
 
-print("PASS: rational-log-order-group-linear-order (%d vectors, %d pairs, %d triples with le, %d transitive cases, %d triple common denominators, primes %s)"
-      % (n, count_pairs, count_triples, count_trans, count_three, primes))
+print("PASS: rational-log-order-group-order-transitive (%d vectors, %d triples with le, %d transitive cases, %d triple common denominators, primes %s)"
+      % (n, count_triples, count_trans, count_three, primes))

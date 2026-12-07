@@ -18,7 +18,7 @@ theorem mem_rationalLogOrderSequenceLowerSet_of_le (l : ℕ → RationalLogOrder
   have h1 : rationalLogOrderLE (μ' + ε) (μ + ε) := rationalLogOrderLE_add_right hle ε
   -- μ + ε ≤ λ_L（証人の性質）
   have h2 : rationalLogOrderLE (μ + ε) (l L) := hN L hL
-  -- 推移律（claim_rational_log_order_group_linear_order）
+  -- 推移律（claim_rational_log_order_group_order_transitive）
   exact rationalLogOrderLE_trans h1 h2
 
 end Ising2DLambda.ThermodynamicLimit

@@ -59,7 +59,7 @@ theorem periodicDensityLowerSet_subset_openSquareDensityLowerSet_of_le_one
   -- 二段目: Ψ_L(q) ≤ Ψ^op_L(q)（claim_periodic_open_boundary_comparison_density_le_one の右）
   have h2 : rationalLogOrderLE (scaledFreeEntropy L q) (openScaledFreeEntropy L q) :=
     (rationalLogOrderLE_periodicOpenDensity_bounds_of_le_one L hq0 hq1).2
-  -- 推移律（claim_rational_log_order_group_linear_order）。列の値は Ψ^op_L(q)
+  -- 推移律（claim_rational_log_order_group_order_transitive）。列の値は Ψ^op_L(q)
   rw [openSquareDensitySequence_of_ne_zero]
   exact rationalLogOrderLE_trans h1 h2
 

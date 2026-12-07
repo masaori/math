@@ -18,7 +18,7 @@ export default defineNotes([
         "証明は ", math(String.raw`\mu\in A`),
         " の証人 ", math(String.raw`\varepsilon,N`),
         " を引き継ぐ。", ref("claim_rational_log_order_group_add_monotone"),
-        " と ", ref("claim_rational_log_order_group_linear_order"),
+        " と ", ref("claim_rational_log_order_group_order_transitive"),
         " により、", math(String.raw`N\le L`), " のとき次の鎖を得る。",
       ]),
       displayMath(String.raw`\mu'+\varepsilon\le_{\Lambda_{\mathbb Q}}\mu+\varepsilon\le_{\Lambda_{\mathbb Q}}\lambda_L.`),
@@ -298,11 +298,11 @@ Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{a,c}(q)\le Z^{\mathrm{op}}_{a,b+c}(q)\l
   },
   {
     id: "note_thermodynamic_limit_claim_rational_log_order_group_reflexive_antisymmetric_archived",
-    targets: ["claim_rational_log_order_group_linear_order"],
+    targets: ["claim_rational_log_order_group_order_transitive", "claim_rational_log_order_group_order_total"],
     title: { text: "参照用: 有理係数の対数順序群の順序の反射律と反対称律（本文から退避）" },
     body: [
       paragraph([
-        "旧主張は推移律・比較可能性に加えて反射律と反対称律を述べていた。どの証明も反射律と反対称律を引かないので、本文の主張を二つに縮めた。",
+        "旧主張は推移律・比較可能性に加えて反射律と反対称律を述べていた。どの証明も反射律と反対称律を引かないので、本文には推移律と比較可能性の二つの主張だけを残した。",
         "Lean の具体版・必要十分版・導出は lean/archive/thermodynamic-limit-unused-claims/ の RationalLogOrderGroupReflAntisymm で始まるファイルに保管した。",
         "任意の ", math(String.raw`\lambda,\mu\in\Lambda_{\mathbb{Q}}`), " について、",
         math(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\lambda`), "（反射律）、および ",

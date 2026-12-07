@@ -10,7 +10,7 @@ Archimedes 性（`claim_rational_log_order_group_archimedean`）で `Γ(q) ≤ n
 準備の第三: `(1/a)·Γ(q) ≤ ε`（`claim_rational_log_order_group_div_ge_multiplier_le`）。
 上端: `Ψ_L + (−Ψ_M) ≤ R_a`（差の上からの評価）`= (1/a)·Γ(q)`（核の等式を右から左）`≤ ε`。
 下端: `−ε ≤ −((1/a)·Γ(q))`（逆元の順序反転）`= −R_a`（核の等式）`≤ Ψ_L + (−Ψ_M)`（差の下からの評価）。
-推移律は `claim_rational_log_order_group_linear_order`。
+推移律は `claim_rational_log_order_group_order_transitive`。
 住処は ℕ・ℚ・Λ_ℚ のみで、ℝ / ℂ は現れない。
 
 人手証明の列は `L ≥ 1` の上の写像だが、`IsCauchyRationalLogOrder` は `ℕ → Λ_ℚ` を受けるので、

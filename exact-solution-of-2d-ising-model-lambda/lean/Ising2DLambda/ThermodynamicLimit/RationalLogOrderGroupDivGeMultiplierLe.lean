@@ -7,7 +7,7 @@
 `(1/a)·μ ≤ (1/a)·(n·ε)`（`claim_rational_log_order_group_nonneg_scalar_monotone`）
 `= ((1/a)·n)·ε`（有理数倍の結合則）`= (n/a)·ε`（ℚ の四則）
 `≤ 1·ε`（`claim_rational_log_order_group_scalar_compare_nonneg`）`= ε`（`1·λ = λ`）。
-推移律は `claim_rational_log_order_group_linear_order`。
+推移律は `claim_rational_log_order_group_order_transitive`。
 住処は ℕ・ℚ・Λ_ℚ のみで、ℝ / ℂ は現れない。
 -/
 import Ising2DLambda.ThermodynamicLimit.RationalLogOrderGroupNonnegScalarMonotone
@@ -38,7 +38,7 @@ theorem rationalLogOrderLE_inv_natSmul_le_of_le_natSmul {μ ε : RationalLogOrde
     rationalLogOrderLE_ratSmul_le_ratSmul_of_le h1 hε
   -- 第五段: 1·ε = ε
   rw [one_smul] at s2
-  -- 推移律（claim_rational_log_order_group_linear_order）
+  -- 推移律（claim_rational_log_order_group_order_transitive）
   exact rationalLogOrderLE_trans s1 s2
 
 end Ising2DLambda.ThermodynamicLimit

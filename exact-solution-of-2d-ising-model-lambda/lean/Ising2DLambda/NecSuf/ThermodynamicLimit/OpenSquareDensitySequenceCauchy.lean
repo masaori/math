@@ -3,7 +3,7 @@
 
 具体版が使うのは次だけである。元の住処 `X` について零 `[Zero X]`（`0 ≤ ε` を述べる名前としてだけ要る）、
 逆元 `[Neg X]`、ℚ の作用 `[SMul ℚ X]` と、関係 `le` について
-(1) 推移律（`claim_rational_log_order_group_linear_order` の推移律の部分）、
+(1) 推移律（`claim_rational_log_order_group_order_transitive`）、
 (2) 逆元の順序反転（`claim_rational_log_order_group_neg_reverses_order`）、
 そして列の差 `d L M`（具体版では `Ψ_L + (−Ψ_M)`）と核 `Γ` と基準辺 `a` ごとの評価 `R a` について
 (3) 核の等式 `(1/a) • Γ = R a`（`claim_open_square_density_difference_bound_is_core_over_base_side`）、
