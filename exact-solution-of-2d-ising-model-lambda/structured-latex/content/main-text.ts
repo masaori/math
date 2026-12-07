@@ -10811,23 +10811,24 @@ f
                               paragraph([
                                 "まず有限性を背理法で示す。", math(String.raw`\mu_n`), " が無限集合であると仮定する。",
                                 "無限集合から任意の有限個数の相異なる元を取れるので、",
-                                math(String.raw`\mu_n`), " の有限部分集合 ", math(String.raw`s`), " で",
+                                math(String.raw`\mu_n`), " の有限部分集合 ", math(String.raw`s`), " で ",
+                                math(String.raw`\lvert s\rvert=n+1`), " を満たすものを取る。",
                               ]),
-                              displayMath(String.raw`\lvert s\rvert=n+1\qquad\bigl(\because\ \text{無限集合から相異なる }n+1\text{ 元を取る}\bigr)`),
                               paragraph([
-                                "を満たすものがある。一方、", ref("claim_root_of_unity_subset_card_bound"),
-                                " をこの ", math(String.raw`s`), " に当てると ", math(String.raw`\lvert s\rvert\le n`),
-                                " である。したがって",
+                                ref("claim_root_of_unity_subset_card_bound"),
+                                " をこの ", math(String.raw`s`), " に当てると、",
                               ]),
                               displayMath(String.raw`\begin{aligned}
 n+1
 &=\lvert s\rvert
-&&\bigl(\because\ \lvert s\rvert=n+1\bigr)\\
+&&\bigl(\because\ \text{無限集合から相異なる }n+1\text{ 元を取った}\bigr)\\
 &\le n
-&&\bigl(\because\ \blkref{claim_root_of_unity_subset_card_bound}\bigr)
+&&\bigl(\because\ \blkref{claim_root_of_unity_subset_card_bound}\bigr)\\
+&<n+1
+&&\bigl(\because\ n\in\mathbb N\text{ の後続数は }n\text{ より大きい}\bigr)
 \end{aligned}`),
                               paragraph([
-                                "となるが、自然数について ", math(String.raw`n<n+1`), " なので矛盾する。ゆえに ",
+                                "となって矛盾する。ゆえに ",
                                 math(String.raw`\mu_n`), " は有限集合である。",
                               ]),
                               paragraph([
