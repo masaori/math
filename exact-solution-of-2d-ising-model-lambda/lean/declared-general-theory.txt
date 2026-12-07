@@ -1,0 +1,4 @@
+# 本文が一般論として定義せずに用いると明示したもの。scripts/lean-concrete-general-theory/check.sh（リポジトリ直下）が読む。
+# 「接頭辞<TAB>人手のラベル」はその接頭辞を具体版の全てに、三列目に宣言の名前を足した行はその宣言一つだけに許す。
+# 代数的数の全体の第三条件は、ℚ の代数閉包の構成から多項式の値（代数の準同型 Polynomial.aeval）を経て取り出すほかない。
+AlgHom	def_algebraic_numbers	Ising2DLambda.AlgebraicEigenvalue.qbar_rationalPolynomialRoot_exists

@@ -22,6 +22,7 @@
 -/
 import Ising2DLambda.CriticalExponent.PositiveRationalPositiveInRealClosed
 import Ising2DLambda.FisherZero.RealAlgebraicOrderTransitive
+import Ising2DLambda.AlgebraicEigenvalue.QbarRationalPolynomialRoot
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 namespace Ising2DLambda.CriticalExponent
@@ -284,13 +285,13 @@ theorem realAlgebraic_root_lt_rootBound (data : RealClosedSubfieldData)
   · exact absurd hroot (hne y (Or.inr h.symm))
   · exact absurd hroot (hne y (Or.inl h))
 
-/-- 実閉部分体の元を、有理数の多項式の値として読む（`aeval` を有限和へ展開する）。 -/
+/-- 実閉部分体の元を、有理数の多項式の値として読む（有理数の包含による代入 `eval₂` を有限和へ展開する）。 -/
 theorem realAlgebraic_polynomial_value (data : RealClosedSubfieldData)
     (p : Polynomial ℚ) (x : data.carrier) :
     ((∑ i ∈ range (p.natDegree + 1), (p.coeff i : data.carrier) * x ^ i : data.carrier) : Qbar)
-      = Polynomial.aeval (x : Qbar) p := by
-  rw [Polynomial.aeval_eq_sum_range]
-  simp [Algebra.smul_def]
+      = p.eval₂ (algebraMap ℚ Qbar) (x : Qbar) := by
+  rw [Polynomial.eval₂_eq_sum_range]
+  simp
 
 /-- `claim_real_algebraic_rational_bounds` の具体版。 -/
 theorem realAlgebraic_rational_bounds (data : RealClosedSubfieldData) (a : data.carrier) :
@@ -298,8 +299,7 @@ theorem realAlgebraic_rational_bounds (data : RealClosedSubfieldData) (a : data.
       realAlgebraicLt data (realClosedRat data (-B)) a ∧
       realAlgebraicLt data a (realClosedRat data B) := by
   -- 準備: 代数性から零でない p ∈ Q[X] で p(a) = 0。
-  obtain ⟨p, hp0, hpa⟩ : ∃ p : Polynomial ℚ, p ≠ 0 ∧ Polynomial.aeval (a : Qbar) p = 0 :=
-    Algebra.IsAlgebraic.isAlgebraic (R := ℚ) (a : Qbar)
+  obtain ⟨p, hp0, hpa⟩ := qbar_rationalPolynomialRoot_exists (a : Qbar)
   set d := p.natDegree with hdDef
   set c : ℕ → ℚ := fun i => p.coeff i with hcDef
   have hc : c d ≠ 0 := Polynomial.leadingCoeff_ne_zero.mpr hp0

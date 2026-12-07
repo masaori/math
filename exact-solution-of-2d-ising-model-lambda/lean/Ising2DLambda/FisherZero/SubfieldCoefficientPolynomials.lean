@@ -8,6 +8,7 @@
 住処: Qbar。R / C は現れない。
 -/
 import Ising2DLambda.AlgebraicEigenvalue.QbarPolyEvalIndeterminatePow
+import Ising2DLambda.AlgebraicEigenvalue.QbarRationalPolynomialRoot
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 namespace Ising2DLambda.FisherZero
@@ -45,7 +46,7 @@ def subfieldCoefficientPolynomials (F : Subfield Qbar) : Set QbarPoly :=
 theorem subfieldCoefficientVanishingPolynomial_exists (F : Subfield Qbar) (α : Qbar) :
     ∃ f : QbarPoly, f ∈ subfieldCoefficientPolynomials F ∧ f ≠ 0 ∧ qbarPolyEval α f = 0 := by
   -- 第三条件: 有理係数の零でない多項式 p で α が根であるもの
-  obtain ⟨p, hp0, hpα⟩ := Algebra.IsAlgebraic.isAlgebraic (R := ℚ) α
+  obtain ⟨p, hp0, hpα⟩ := qbar_rationalPolynomialRoot_exists α
   refine ⟨p.map (algebraMap ℚ Qbar), ?_, ?_, ?_⟩
   · -- 係数 ac_k(f) = ι(ac_k(p)) は有理数の像なので F の元
     intro k
@@ -54,7 +55,7 @@ theorem subfieldCoefficientVanishingPolynomial_exists (F : Subfield Qbar) (α : 
   · -- 有理数の包含は単射なので f ≠ 0
     exact (Polynomial.map_ne_zero_iff (algebraMap ℚ Qbar).injective).mpr hp0
   · -- aev_α(f) は p の α での値に等しく、零である
-    rw [qbarPolyEval_eq_eval, Polynomial.eval_map_algebraMap]
+    rw [qbarPolyEval_eq_eval, Polynomial.eval_map]
     exact hpα
 
 /-- `def_degree_over_subfield` の集合 `D_F(α)` が空でないこと（存在の主張と、係数の上界として

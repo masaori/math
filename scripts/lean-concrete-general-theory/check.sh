@@ -16,7 +16,9 @@
 #   - 本文が一般論として定義せずに用いると明示したもの。<プロジェクト>/lean/declared-general-theory.txt に
 #     「接頭辞<TAB>人手のラベル」を一行ずつ書く。ラベルのブロックの主張は「定義せずに用いる」と書いていなければならない
 #     （check-declared.ts が確かめる。本文を読むので、そのプロジェクトの structured-latex で pnpm install を済ませておく）。
-#     書いた接頭辞は、そのプロジェクトの具体版の全てで使ってよい。
+#     書いた接頭辞は、そのプロジェクトの具体版の全てで使ってよい。三列目に具体版の宣言の名前を書いた行
+#     （「接頭辞<TAB>人手のラベル<TAB>宣言の名前」）は、その接頭辞をその宣言一つだけに許す。本文が定義せずに用いる
+#     一般論を Lean で取り出す箇所が一つに限られ、接頭辞を丸ごと許すとほかの使用まで通ってしまうときに使う。
 #   - 既に在る違反。<プロジェクト>/lean/concrete-general-theory-ledger.txt に一行ずつ載せる（無ければ違反は零として扱う）。
 #     台帳に無い違反が現れたら落ちる。台帳にあるのに違反でなくなった行が残っていても落ちる。台帳の行は減らすだけにする。
 #
@@ -54,12 +56,16 @@ cat "$here/general-theory-prefixes.txt" > "$prefixes"
 
 status=0
 : > "$tmp/allowed.txt"
+: > "$tmp/allowed-decl.txt"
 if [ -f "$declared" ]; then
   if ! node "$here/check-declared.ts" "$declared" ../structured-latex/content "$prefixes"; then
     echo "NG: $lib の宣言した一般論の一覧（$1/$declared）に誤りがある" >&2
     status=1
   fi
-  { grep -v -e '^#' -e '^$' "$declared" || true; } | cut -f1 | LC_ALL=C sort -u > "$tmp/allowed.txt"
+  { grep -v -e '^#' -e '^$' "$declared" || true; } | awk -F'\t' 'NF < 3 || $3 == "" { print $1 }' \
+    | LC_ALL=C sort -u > "$tmp/allowed.txt"
+  { grep -v -e '^#' -e '^$' "$declared" || true; } | awk -F'\t' 'NF >= 3 && $3 != "" { print $1 "\t" $3 }' \
+    | LC_ALL=C sort -u > "$tmp/allowed-decl.txt"
 fi
 
 mkdir -p "$work"
@@ -68,20 +74,31 @@ sed -e "s/@LIB@/$lib/g" -e "s|@PREFIXES@|$prefixes|g" "$here/GeneralTheory.lean.
 lake env lean "$work/GeneralTheory.lean"
 [ -f "$dump" ] || { echo "NG: 使用の書き出しが作られなかった" >&2; exit 1; }
 
-# 宣言した接頭辞の行を除き、具体版の宣言と接頭辞の組ごとに一行にする。
-awk -F'\t' 'FILENAME == ARGV[1] { ok[$1] = 1; next } $1 == "GT" && !($3 in ok) { print "GT\t" $2 "\t" $3 }' \
-  "$tmp/allowed.txt" "$dump" | LC_ALL=C sort -u > "$tmp/now.txt"
+# 宣言した接頭辞の行と、宣言の単位で許した組を除き、具体版の宣言と接頭辞の組ごとに一行にする。
+awk -F'\t' 'FILENAME == ARGV[1] { ok[$1] = 1; next }
+  FILENAME == ARGV[2] { okd[$1 SUBSEP $2] = 1; next }
+  $1 == "GT" && !($3 in ok) && !(($3 SUBSEP $2) in okd) { print "GT\t" $2 "\t" $3 }' \
+  "$tmp/allowed.txt" "$tmp/allowed-decl.txt" "$dump" | LC_ALL=C sort -u > "$tmp/now.txt"
 if [ -f "$ledger" ]; then
   { grep -v -e '^#' -e '^$' "$ledger" || true; } | LC_ALL=C sort -u > "$tmp/ledger.txt"
 else
   : > "$tmp/ledger.txt"
 fi
 
+# 宣言の単位で許した組は、実際に使われていなければ落とす（許しを残したまま使用が消えるのを防ぐ）。
+awk -F'\t' '$1 == "GT" { print $3 "\t" $2 }' "$dump" | LC_ALL=C sort -u > "$tmp/used-decl.txt"
+unused_decl="$(LC_ALL=C comm -23 "$tmp/allowed-decl.txt" "$tmp/used-decl.txt")"
+if [ -n "$unused_decl" ]; then
+  echo "NG: $lib の $declared が宣言の単位で許した組のうち、使われていないものがある（その行を消す）:" >&2
+  printf '%s\n' "$unused_decl" >&2
+  status=1
+fi
+
 new="$(LC_ALL=C comm -23 "$tmp/now.txt" "$tmp/ledger.txt")"
 stale="$(LC_ALL=C comm -13 "$tmp/now.txt" "$tmp/ledger.txt")"
 
 echo "$lib: 一般論を使う具体版の宣言: $(cut -f2 "$tmp/now.txt" | LC_ALL=C sort -u | grep -c . || true)（宣言と接頭辞の組 $(grep -c . "$tmp/now.txt" || true)）"
-echo "$lib: 本文が定義せずに用いると明示した接頭辞: $(grep -c . "$tmp/allowed.txt" || true)"
+echo "$lib: 本文が定義せずに用いると明示した接頭辞: $(grep -c . "$tmp/allowed.txt" || true)（宣言の単位で許した組 $(grep -c . "$tmp/allowed-decl.txt" || true)）"
 
 if [ -n "$new" ]; then
   echo "NG: $lib の具体版に台帳に無い一般論の使用がある（人手の証明が定義・証明している主張を引くか、本文で明示して $declared に書く）:" >&2

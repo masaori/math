@@ -17,8 +17,7 @@ theorem realAlgebraic_rational_bounds_from_necSuf (data : RealClosedSubfieldData
     ∃ B : ℚ, 0 < B ∧
       realAlgebraicLt data (realClosedRat data (-B)) a ∧
       realAlgebraicLt data a (realClosedRat data B) := by
-  obtain ⟨p, hp0, hpa⟩ : ∃ p : Polynomial ℚ, p ≠ 0 ∧ Polynomial.aeval (a : Qbar) p = 0 :=
-    Algebra.IsAlgebraic.isAlgebraic (R := ℚ) (a : Qbar)
+  obtain ⟨p, hp0, hpa⟩ := qbar_rationalPolynomialRoot_exists (a : Qbar)
   have hc : p.coeff p.natDegree ≠ 0 := Polynomial.leadingCoeff_ne_zero.mpr hp0
   have hroot : ∑ i ∈ range (p.natDegree + 1), (p.coeff i : data.carrier) * a ^ i = 0 := by
     apply Subtype.ext

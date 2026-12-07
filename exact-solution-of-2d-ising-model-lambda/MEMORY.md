@@ -3,7 +3,8 @@
 ## 具体版の一般論の使用の検査（2026-11-21、代表の承認「論文の方で一般論として定義せずに用いることを明示するならば使って良い」。2026-12-05 に対象を広げた）
 
 - `lake build` の後にリポジトリ直下から `bash scripts/lean-concrete-general-theory/check.sh exact-solution-of-2d-ising-model-lambda/lean` を通す（runbook の検証コマンドにも在る）。共通の接頭辞に加え、`lean/general-theory-extra-prefixes.txt` の線型写像・線型同型・多重線型写像・代数の準同型と同型・部分代数と生成・抽象テンソル積を数える。
-- 既知の使用は `lean/concrete-general-theory-ledger.txt` に載せ、行は減らすだけにする。本文が「定義せずに用いる」と明示した一般論だけは `lean/declared-general-theory.txt` で許す。
+- 既知の使用は `lean/concrete-general-theory-ledger.txt` に載せ、行は減らすだけにする。本文が「定義せずに用いる」と明示した一般論だけは `lean/declared-general-theory.txt` で許す。三列目に宣言の名前を書いた行は、その接頭辞をその宣言一つだけに許す。
+- 一般論の台帳は 0 行。代数的数の全体の第三条件（各元が零でない有理係数多項式の根であること）は、具体版の補題 `qbar_rationalPolynomialRoot_exists`（値は有理数の包含による代入 `eval₂`）一つだけが代数閉包の構成から取り出し、本文の定義「代数的数の全体」が代数閉包の存在と一意性を定義せずに用いると書いて、その宣言だけに代数の準同型を許す。代数的数の列挙・部分体係数の多項式・実閉部分体の有理上下界はこの補題を引く。
 - 広げた接頭辞（`lean/general-theory-extra-prefixes.txt`）で数えた初回の台帳は 87 行（Fisher 零点 63、熱力学極限 10、自由エントロピー 5、Kac--Ward 5、臨界指数 2、代数的固有値 2）。ほぼ全てが多項式の評価 `Polynomial.aeval`・`MvPolynomial.aeval`（型が代数の準同型）を使うことによる。章ごとの【一般論】の行は、その章を受け持つ表の【繋がり】の行の後にある。
 - **未定義の記号の検査は 2026-12-05 に外した**（人の指示。姉妹の複素行列版で代表が承認した決定に揃えた）。本文は Lean の都合で変えない（runbook「本文を変えてよいとき」）。
 
