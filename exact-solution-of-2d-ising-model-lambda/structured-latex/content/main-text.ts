@@ -82033,19 +82033,29 @@ P_{k+1}(\gamma)_{\mathrm{row}}
 P_r(\gamma)&=\bigl(s(i_r)+La_r,\ s(j_r)+Lb_r\bigr)
 &&\bigl(\because\ \blkref{def_plane_lift},\ \blkref{claim_plane_lift_coordinates}\bigr)
 \end{aligned}`),
-                      paragraph(["と書ける。したがって第 1 成分について"]),
+                      paragraph(["と書ける。第 1 成分について"]),
                       displayMath(String.raw`\begin{aligned}
 s(i_j)-s(i_k)
 &=L(a_k-a_j)
-&&\bigl(\because\ P_j(\gamma)=P_k(\gamma)\text{ の第 1 成分と }\mathbb Z\text{ の四則}\bigr)
+&&\bigl(\because\ P_j(\gamma)=P_k(\gamma)\text{ の第 1 成分と }\mathbb Z\text{ の四則}\bigr)\\
+&=0
+&&\bigl(\because\ \blkref{def_residue_maps}\text{ より }-L<s(i_j)-s(i_k)<L\text{ であり、右辺は }L\text{ の整数倍}\bigr)
 \end{aligned}`),
                       paragraph([
-                        ref("def_residue_maps"), " により ", math(String.raw`0\le s(i_j),s(i_k)\le L-1`),
-                        " なので、左辺の絶対値は ", math(String.raw`L`), " より小さい。右辺は ",
-                        math(String.raw`L`), " の整数倍だから、両辺は ", math(String.raw`0`),
-                        " であり、", math(String.raw`s(i_j)=s(i_k)`), " となる。代表写像 ", math(String.raw`s`),
-                        " は剰余類ごとにただ一つの代表を取るので ", math(String.raw`i_j=i_k`), " である。第 2 成分にも同じ計算を適用して ",
-                        math(String.raw`j_j=j_k`), " を得る。従って ", math(String.raw`v_j=v_k`), " である。",
+                        "よって ",
+                        math(String.raw`s(i_j)=s(i_k)`), " であり、代表写像 ", math(String.raw`s`),
+                        " が剰余類ごとにただ一つの代表を取ることから ", math(String.raw`i_j=i_k`), " である。第 2 成分についても",
+                      ]),
+                      displayMath(String.raw`\begin{aligned}
+s(j_j)-s(j_k)
+&=L(b_k-b_j)
+&&\bigl(\because\ P_j(\gamma)=P_k(\gamma)\text{ の第 2 成分と }\mathbb Z\text{ の四則}\bigr)\\
+&=0
+&&\bigl(\because\ \blkref{def_residue_maps}\text{ より }-L<s(j_j)-s(j_k)<L\text{ であり、右辺は }L\text{ の整数倍}\bigr)
+\end{aligned}`),
+                      paragraph([
+                        "となる。代表写像 ", math(String.raw`s`), " の一意性から ",
+                        math(String.raw`j_j=j_k`), " である。従って ", math(String.raw`v_j=v_k`), " である。",
                       ]),
                       paragraph([
                         math(String.raw`v_0`), " は第 ", math(String.raw`m`), " 項の通過の頂点、",
