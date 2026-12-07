@@ -2939,41 +2939,21 @@ N&=(N_{\lambda}N_{\mu})N_{\nu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合
                                 " の一意性）。",
                               ]),
                               paragraph([
-                                "仮定を ",
-                                ref("claim_rational_log_order_group_order_some_iff_all"),
-                                " の言い換え「両方の共通分母であるすべての ",
+                                "二つの仮定を共通分母 ",
                                 math(String.raw`N`),
-                                " について ",
-                                math(String.raw`\lambda_N\le_{\Lambda}\mu_N`),
-                                "」でこの ",
-                                math(String.raw`N`),
-                                " において読むと ",
-                                math(String.raw`\lambda_N\le_{\Lambda}\mu_N`),
-                                " かつ ",
-                                math(String.raw`\mu_N\le_{\Lambda}\nu_N`),
-                                " であり、",
-                                ref("claim_log_order_group_linear_order"),
-                                " の推移律から ",
-                                math(String.raw`\lambda_N\le_{\Lambda}\nu_N`),
-                                "。",
-                                math(String.raw`N`),
-                                " は ",
-                                math(String.raw`\lambda`),
-                                " と ",
-                                math(String.raw`\nu`),
-                                " の両方の共通分母であるから、",
-                                ref("def_rational_log_order_group_order"),
-                                " により ",
-                                math(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\nu`),
-                                " である。",
+                                " で読むと、",
                               ]),
-                              paragraph([
-                                "使ったのは、三元に共通の共通分母の存在、順序の判定の言い換え（",
-                                ref("claim_rational_log_order_group_order_some_iff_all"),
-                                "）、",
-                                math(String.raw`\Lambda`),
-                                " の順序の推移律だけであり、実数体は現れない。",
-                              ]),
+                              displayMath(String.raw`\begin{aligned}
+\lambda_N
+&\le_{\Lambda}\mu_N
+&&\bigl(\because\ \text{第一の仮定と }\blkref{claim_rational_log_order_group_order_some_iff_all}\bigr)\\
+&\le_{\Lambda}\nu_N
+&&\bigl(\because\ \text{第二の仮定と }\blkref{claim_rational_log_order_group_order_some_iff_all}\bigr)
+\end{aligned}`),
+                              displayMath(String.raw`\lambda_N\le_{\Lambda}\nu_N
+\qquad\bigl(\because\ \blkref{claim_log_order_group_linear_order}\text{ の推移律}\bigr)`),
+                              displayMath(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\nu
+\qquad\bigl(\because\ N\text{ は }\lambda,\nu\text{ の共通分母、}\blkref{def_rational_log_order_group_order}\bigr)`),
                             ],
                           },
                       },
