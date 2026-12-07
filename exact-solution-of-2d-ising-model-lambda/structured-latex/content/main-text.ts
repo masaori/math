@@ -53715,13 +53715,7 @@ O(\tau_1)
 &=S^{[0]}(\tau)
 &&(\because\ \blkref{def_row_config_shift_iterate}\ \text{の}\ S^{[0]}=\mathrm{id}_{R_L})
 \end{aligned}`),
-                        paragraph([
-                          "なので ",
-                          math(String.raw`\varphi(\tau)\in O(\tau)`),
-                          " である（",
-                          ref("def_row_config_orbit"),
-                          "）。",
-                        ]),
+                        displayMath(String.raw`\varphi(\tau)\in O(\tau)\qquad(\because\ \blkref{def_row_config_orbit}\ \text{と}\ k=0)`),
                         paragraph([
                           math(String.raw`\varphi(\tau)=S(\tau)`),
                           " の場合。",
@@ -53735,13 +53729,7 @@ O(\tau_1)
 &=S^{[1]}(\tau)
 &&(\because\ \blkref{def_row_config_shift_iterate}\ \text{の}\ S^{[k+1]}=S\circ S^{[k]}\ \text{の}\ k=0\ \text{の場合})
 \end{aligned}`),
-                        paragraph([
-                          "なので ",
-                          math(String.raw`\varphi(\tau)\in O(\tau)`),
-                          " である（",
-                          ref("def_row_config_orbit"),
-                          "）。",
-                        ]),
+                        displayMath(String.raw`\varphi(\tau)\in O(\tau)\qquad(\because\ \blkref{def_row_config_orbit}\ \text{と}\ k=1)`),
                         paragraph([
                           "いずれの場合も ",
                           math(String.raw`\varphi(\tau)\in O(\tau)`),

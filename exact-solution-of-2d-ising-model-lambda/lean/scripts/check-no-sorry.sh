@@ -902,7 +902,6 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.rowShiftOrbitSet_partition_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.charMatrix_shiftMatrix_eq_zero
   Ising2DLambda.AlgebraicEigenvalue.charTerm_shiftMatrix_eq_zero
-  Ising2DLambda.AlgebraicEigenvalue.orbitPreserving_one
   Ising2DLambda.AlgebraicEigenvalue.orbitPreserving_of_fixed_or_shift
   Ising2DLambda.AlgebraicEigenvalue.image_orbit_eq_of_orbitPreserving
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.charMatrix_eq_zero_of_ne

@@ -39,8 +39,7 @@
 
 import os
 
-_dir = os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else '.'
-load(os.path.join(_dir, '..', '..', '_shared', 'defs.sage'))
+load(os.path.join(os.getcwd(), 'sagemath', '_shared', 'defs.sage'))
 
 
 # def_second_polynomial_ring: ZZ[x] を係数環とする、もう 1 つの不定元 t の多項式環。

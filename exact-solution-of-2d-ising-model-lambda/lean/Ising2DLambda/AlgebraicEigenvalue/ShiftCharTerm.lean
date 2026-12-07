@@ -67,10 +67,6 @@ def OrbitPreserving (φ : Equiv.Perm (RowConfig L)) : Prop :=
 
 variable {L}
 
-/-- 人手証明の「恒等置換は軌道を保つ」（定義の中で述べてあること）。 -/
-theorem orbitPreserving_one : OrbitPreserving L (1 : Equiv.Perm (RowConfig L)) :=
-  fun τ => self_mem_rowShiftOrbit τ
-
 /-- 人手証明の主張「各行配位をそれ自身かその像へ送る置換は軌道を保つ」。
 
 場合分けは人手証明どおり 2 つ（`S^[0] = id` と `S^[1] = S ∘ S^[0]`）。 -/
