@@ -21019,7 +21019,10 @@ d_{A\mathbin\triangle\{e\}}(w)\bmod 2
                         displayMath(String.raw`(A\mathbin\triangle\{e\})\cap(E\setminus F)=A\cap(E\setminus F)\quad(\because\ e\in F\text{ かつ }e\notin E\setminus F)`),
                         paragraph([
                           "この等式を有限列の長さについて帰納的に適用する。",
-                          "空列では ", math(String.raw`A_m=A_0`), " である。",
+                          "空列では ", math(String.raw`m=0`), " である。",
+                        ]),
+                        displayMath(String.raw`A_m\cap(E\setminus F)=A_0\cap(E\setminus F)\quad(\because\ m=0)`),
+                        paragraph([
                           "任意の ", math(String.raw`i\in\{1,\ldots,m\}`),
                           " 回目の切替えでは",
                         ]),
