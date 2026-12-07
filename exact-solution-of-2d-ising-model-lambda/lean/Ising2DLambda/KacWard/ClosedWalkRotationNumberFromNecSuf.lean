@@ -4,7 +4,7 @@ import Ising2DLambda.NecSuf.KacWard.ClosedWalkRotationNumber
 
 namespace Ising2DLambda.KacWard
 
-theorem closedWalkRotationNumber_from_necSuf {L m : ℕ}
+theorem closedWalkRotationNumber_from_necSuf {L m : ℕ} [NeZero L]
     (γ : Fin (m + 1) → OrientedEdge L)
     (hγ : closedNonbacktrackingWalk γ) :
     closedWalkRotationNumber γ hγ =

@@ -1,3 +1,4 @@
+/- 退避: 本文から参照用ノートへ移した主張の形式化で、どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/KacWard/TotalTurning.lean）。ビルドの対象ではない。 -/
 /-
 章「離散 Whitney 系: トーラス上の閉歩道の回転数」の「回転位相は一歩の回転数の冪である」
 （`claim_rotation_phase_as_turning_power`）と「回転位相の積は総回転数の冪である」
@@ -11,6 +12,13 @@ import Ising2DLambda.KacWard.Turn
 namespace Ising2DLambda.KacWard
 
 open Ising2DLambda.AlgebraicEigenvalue
+
+/-- 回転位相の表（`def_rotation_phase`）。直進 1・左回転 `z`・右回転 `z⁻¹`。
+本文は `z` に `ζ₈^4 = -1` を満たす代数的数を取る（退避の前は Turn.lean に置いていた）。 -/
+noncomputable def phaseOfTurn (z : Qbar) : Turn → Qbar
+  | .straight => 1
+  | .left => z
+  | .right => z⁻¹
 
 /-- 回転位相は一歩の回転数の整数冪である（代数的数の体に固定した具体版）。 -/
 theorem phaseOfTurn_eq_zpow (z : Qbar) (turn : Turn) :

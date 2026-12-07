@@ -124,15 +124,20 @@ theorem vertexSimpleWalk_stepTurning_eq_neg_boundary_turn_right
       γ hγ hh hv hdistinct hright j
     rw [vertexSimpleWalk_planeLift_succ_eq_finRotate_castSucc γ hγ hh hv j] at h
     exact h
+  have hsucc := closedNonbacktrackingWalk_finRotate_successor γ hγ j
   calc
     stepTurning (γ j) (γ (finRotate (m + 1) j)) =
-        directionPairTurning (directionNumber (γ j))
-          (directionNumber (γ (finRotate (m + 1) j))) :=
-      stepTurning_eq_directionPairTurning _ _
-        (closedNonbacktrackingWalk_finRotate_successor γ hγ j)
+        -stepTurning (reversal (γ (finRotate (m + 1) j))) (reversal (γ j)) := by
+      -- 逆向きに巡ると隣接二歩は (ι(f), ι(e)) に替わり、曲がりの符号が反転する
+      rw [stepTurning_reversed_pair _ _ hsucc, neg_neg]
+    _ = -directionPairTurning (directionNumber (reversal (γ (finRotate (m + 1) j))))
+          (directionNumber (reversal (γ j))) := by
+      rw [stepTurning_eq_directionPairTurning _ _
+        (reversal_mem_nonbacktrackingSuccessors_reversal _ _ hsucc)]
     _ = -directionPairTurning (directionNumber (γ (finRotate (m + 1) j)) + 2)
           (directionNumber (γ j) + 2) := by
-      rw [directionPairTurning_reversed, neg_neg]
+      -- 反転は方向番号を二つずらす
+      rw [directionNumber_reversal, directionNumber_reversal]
     _ = -directionPairTurning (cellBoundaryIncoming cells v.1 v.2)
           (directionNumber (γ j) + 2) := by rw [hin]
     _ = -directionPairTurning (cellBoundaryIncoming cells v.1 v.2)

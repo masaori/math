@@ -42,7 +42,7 @@ theorem vertexSimpleWalk_stepTurning_eq_boundary_turn_left_from_necSuf
     j
 
 /-- The right-hand abstract statement specializes to the actual walk with
-`c = 2` and the reversal law `directionPairTurning_reversed`. -/
+`c = 2` and the reversal law of the local-turn table, checked case by case. -/
 theorem vertexSimpleWalk_stepTurning_eq_neg_boundary_turn_right_from_necSuf
     {L m : ℕ} [NeZero L]
     (γ : Fin (m + 1) → OrientedEdge L)
@@ -68,7 +68,7 @@ theorem vertexSimpleWalk_stepTurning_eq_neg_boundary_turn_right_from_necSuf
     (fun i => stepTurning (γ i) (γ (finRotate (m + 1) i))) directionPairTurning
     (fun i => cellBoundaryIncoming cells (vertexAt i).1 (vertexAt i).2)
     (fun i => cellBoundaryOutgoing cells (vertexAt i).1 (vertexAt i).2)
-    directionPairTurning_reversed
+    (by intro a b; fin_cases a <;> fin_cases b <;> decide)
     (fun i => stepTurning_eq_directionPairTurning _ _
       (closedNonbacktrackingWalk_finRotate_successor γ hγ i))
     (fun i => vertexSimpleWalk_incoming_direction_eq_boundary_right

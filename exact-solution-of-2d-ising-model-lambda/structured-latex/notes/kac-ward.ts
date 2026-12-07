@@ -912,7 +912,7 @@ c(\gamma_A)
 \left(\prod_{k=1}^{r-1}\rho(\vec\gamma_k,\vec\gamma_{k+1})\right)\rho(\vec\gamma_r,\vec\gamma_1)
 &&\bigl(\because\ \varphi(\vec\gamma_k)=\vec\gamma_{k+1}\ (1\le k\le r-1)\text{ と }\varphi(\vec\gamma_r)=\vec\gamma_1\bigr)\\
 &=(-1)^{a\,h(\gamma)+b\,v(\gamma)}\cdot\zeta_8^{\,t_{\circ}(\gamma)}
-&&\bigl(\because\ \blkref{claim_closed_walk_rotation_phase}\bigr)
+&&\bigl(\because\ \text{参照用ノートの元の主張「閉歩道の回転位相積は循環総回転数の冪である」}\bigr)
 \end{aligned}`),
                       paragraph([
                         "全過程は有限集合上の有限積と代数的数の演算だけで閉じ、実数体も複素数体も現れない。",
@@ -4416,7 +4416,7 @@ E\setminus(C\mathbin\triangle H)=(E\setminus C)\mathbin\triangle H`),
 &&\bigl(\because\ \vec h\mapsto\iota(\varphi(\vec h))\text{ による有限積の添字の付け替え}\bigr)\\
 &=\prod_{\vec h\in C}\varepsilon_{a,b}(\iota(\vec h))\,
 \zeta_8^{\,\tau(\iota(\varphi(\vec h)),\iota(\vec h))}
-&&\bigl(\because\ \blkref{def_kac_ward_transition_matrices},\ \blkref{claim_rotation_phase_as_turning_power}\bigr)\\
+&&\bigl(\because\ \blkref{def_kac_ward_transition_matrices},\ \text{参照用ノートの元の主張「回転位相は一歩の回転数の冪である」}\bigr)\\
 &=\prod_{\vec h\in C}\varepsilon_{a,b}(\vec h)\,
 \zeta_8^{-\tau(\vec h,\varphi(\vec h))}
 &&\bigl(\because\ \text{上のねじれ符号の不変性と一歩回転数の反転}\bigr)\\
@@ -4426,7 +4426,7 @@ E\setminus(C\mathbin\triangle H)=(E\setminus C)\mathbin\triangle H`),
 &&\bigl(\because\ \varphi:C\to C\text{ によるねじれ符号の有限積の添字の付け替えと指数法則}\bigr)\\
 &=\zeta_8^{-2\sum_{\vec h\in C}\tau(\vec h,\varphi(\vec h))}
 \prod_{\vec h\in C}M^{a,b}_{\vec h,\varphi(\vec h)}
-&&\bigl(\because\ \blkref{def_kac_ward_transition_matrices},\ \blkref{claim_rotation_phase_as_turning_power}\bigr)
+&&\bigl(\because\ \blkref{def_kac_ward_transition_matrices},\ \text{参照用ノートの元の主張「回転位相は一歩の回転数の冪である」}\bigr)
 \end{aligned}`),
                       paragraph([
                         "最後に軌道全体の有限積を取る。",
@@ -4494,7 +4494,7 @@ E\setminus(C\mathbin\triangle H)=(E\setminus C)\mathbin\triangle H`),
 &=(-1)^{\lvert\mathcal C(\varphi)\rvert}
 \prod_{\vec g\in M(\varphi)}\varepsilon_{a,b}\bigl(\varphi(\vec g)\bigr)\,
 \zeta_8^{\,\tau(\vec g,\varphi(\vec g))}
-&&\bigl(\because\ \blkref{def_kac_ward_transition_matrices},\ \blkref{claim_rotation_phase_as_turning_power}\text{（}\vec g\in M(\varphi)\text{ なら }\varphi(\vec g)\in\operatorname{Next}(\vec g)\text{）}\bigr)\\
+&&\bigl(\because\ \blkref{def_kac_ward_transition_matrices},\ \text{参照用ノートの元の主張「回転位相は一歩の回転数の冪である」}\text{（}\vec g\in M(\varphi)\text{ なら }\varphi(\vec g)\in\operatorname{Next}(\vec g)\text{）}\bigr)\\
 &=(-1)^{\lvert\mathcal C(\varphi)\rvert}
 \left(\prod_{\vec g\in M(\varphi)}\varepsilon_{a,b}\bigl(\varphi(\vec g)\bigr)\right)
 \zeta_8^{\,\Theta(\varphi)}
@@ -9039,7 +9039,7 @@ w_{\mathrm v}(\gamma)
                         displayMath(String.raw`\begin{aligned}
 \left(\prod_{k=1}^{m-1}\rho(\vec e_k,\vec e_{k+1})\right)\rho(\vec e_m,\vec e_1)
 &=\zeta_8^{\,t_{\circ}(\gamma)}
-&&\bigl(\because\ \blkref{claim_closed_walk_rotation_phase}\bigr)\\
+&&\bigl(\because\ \text{参照用ノートの元の主張「閉歩道の回転位相積は循環総回転数の冪である」}\bigr)\\
 &=\zeta_8^{\,4\operatorname{rot}(\gamma)}
 &&\bigl(\because\ \blkref{def_closed_walk_rotation_number}\bigr)\\
 &=\left(\zeta_8^4\right)^{\operatorname{rot}(\gamma)}
@@ -9663,6 +9663,170 @@ M_{\mathcal D_0,\varnothing}(x)
 &=(1+q^2)^2-q(1-q^2)(\varpi+\varpi^{-1}+\varsigma+\varsigma^{-1})
 &&\bigl(\because\ \overline{\mathbb Q}\text{ の結合律}\bigr).
 \end{aligned}`),
+    ],
+  },
+  {
+    id: "note_kac_ward_rotation_phase_turning_power_archived",
+    targets: ["def_rotation_phase"],
+    title: { text: "不採用経路: 回転位相の積を総回転数の冪で書く三つの主張" },
+    body: [
+      paragraph(["本文のどの主定理の証明の閉包にも入らない（どの証明からも引かれない）ので、本文から移した。非零項の位相の計算は、回転位相の定義と一歩で方向番号が一歩の回転数だけ進むことから閉路ごとに直接行い、ここの三つの主張を引かない。元の三つの主張と証明を保存する。Lean は lean/archive/kac-ward-unused-claims/、SageMath の検算は sagemath/archive/ に保管する。"]),
+      paragraph(["元の主張「回転位相は一歩の回転数の冪である」:"]),
+                            paragraph([
+                              "任意の ", math(String.raw`\vec e\in\vec E_L`), " と ",
+                              math(String.raw`\vec f\in\operatorname{Next}(\vec e)`),
+                              " について、", math(String.raw`\overline{\mathbb Q}`), " の等式",
+                            ]),
+                            displayMath(String.raw`\rho(\vec e,\vec f)=\zeta_8^{\,\tau(\vec e,\vec f)}`),
+                            paragraph([
+                              "が成り立つ。左辺は ", ref("def_rotation_phase"),
+                              "、右辺の指数は整数 ", math(String.raw`\tau(\vec e,\vec f)\in\{0,1,-1\}`),
+                              "（", ref("def_step_turning"), "）であり、負の指数の冪は体 ",
+                              math(String.raw`\overline{\mathbb Q}`), " の逆元による（",
+                              math(String.raw`\zeta_8^4=-1`), " より ",
+                              math(String.raw`\zeta_8\ne0`), " なので逆元は存在する）。",
+                            ]),
+      paragraph(["元の証明:"]),
+                            paragraph([
+                              ref("def_rotation_phase"), " と ", ref("def_step_turning"),
+                              " の三つの場合は同じ場合分けなので、場合ごとに示す。直進（",
+                              math(String.raw`\operatorname{dir}(\vec f)=\operatorname{dir}(\vec e)`),
+                              "）の場合は",
+                            ]),
+                            displayMath(String.raw`\begin{aligned}
+\rho(\vec e,\vec f)
+&=1
+&&\bigl(\because\ \blkref{def_rotation_phase}\text{ の直進の場合}\bigr)\\
+&=\zeta_8^{\,0}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の零乗 }y^{0}=1\bigr)\\
+&=\zeta_8^{\,\tau(\vec e,\vec f)}
+&&\bigl(\because\ \blkref{def_step_turning}\text{ の直進の場合}\bigr)
+\end{aligned}`),
+                            paragraph([
+                              "である。左回転（",
+                              math(String.raw`\operatorname{dir}(\vec f)=\operatorname{dir}(\vec e)+1`),
+                              "）の場合は",
+                            ]),
+                            displayMath(String.raw`\begin{aligned}
+\rho(\vec e,\vec f)
+&=\zeta_8
+&&\bigl(\because\ \blkref{def_rotation_phase}\text{ の左回転の場合}\bigr)\\
+&=\zeta_8^{\,1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の一乗 }y^{1}=y\bigr)\\
+&=\zeta_8^{\,\tau(\vec e,\vec f)}
+&&\bigl(\because\ \blkref{def_step_turning}\text{ の左回転の場合}\bigr)
+\end{aligned}`),
+                            paragraph([
+                              "である。右回転（",
+                              math(String.raw`\operatorname{dir}(\vec f)=\operatorname{dir}(\vec e)-1`),
+                              "）の場合は",
+                            ]),
+                            displayMath(String.raw`\begin{aligned}
+\rho(\vec e,\vec f)
+&=\zeta_8^{-1}
+&&\bigl(\because\ \blkref{def_rotation_phase}\text{ の右回転の場合}\bigr)\\
+&=\zeta_8^{\,\tau(\vec e,\vec f)}
+&&\bigl(\because\ \blkref{def_step_turning}\text{ の右回転の場合}\bigr)
+\end{aligned}`),
+                            paragraph([
+                              "である。三つの場合が ", ref("def_rotation_phase"),
+                              " の後続辺を尽くすので主張を得る。全過程は場合分けと ",
+                              math(String.raw`\overline{\mathbb Q}`),
+                              " の冪だけで閉じ、実数体も複素数体も現れない。",
+                            ]),
+      paragraph(["元の主張「回転位相の積は総回転数の冪である」:"]),
+                        paragraph([
+                          "任意の非後退辺列 ",
+                          math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
+                          "（", ref("def_nonbacktracking_edge_sequence"),
+                          "）について、", math(String.raw`\overline{\mathbb Q}`), " の等式",
+                        ]),
+                        displayMath(String.raw`\prod_{k=1}^{m-1}\rho(\vec e_k,\vec e_{k+1})
+=\zeta_8^{\,t(\gamma)}`),
+                        paragraph([
+                          "が成り立つ。左辺は回転位相（", ref("def_rotation_phase"),
+                          "）の有限積（", math(String.raw`m=1`), " のときは空積 ",
+                          math(String.raw`1`), "）、右辺の指数は総回転数 ",
+                          math(String.raw`t(\gamma)\in\mathbb Z`), "（",
+                          ref("def_total_turning"), "）である。",
+                          "したがって回転位相の積は、辺列そのものではなく一つの整数 ",
+                          math(String.raw`t(\gamma)`), " だけで決まる。",
+                        ]),
+      paragraph(["元の証明:"]),
+                        paragraph([
+                          "辺の本数 ", math(String.raw`m`), " についての帰納法で示す。",
+                          "底 ", math(String.raw`m=1`), " の場合は",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\prod_{k=1}^{0}\rho(\vec e_k,\vec e_{k+1})
+&=1
+&&\bigl(\because\ \text{空積の約束}\bigr)\\
+&=\zeta_8^{\,0}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の零乗 }y^{0}=1\bigr)\\
+&=\zeta_8^{\,t(\gamma)}
+&&\bigl(\because\ \blkref{def_total_turning}\text{ の空和の約束}\bigr)
+\end{aligned}`),
+                        paragraph([
+                          "である。帰納段では ", math(String.raw`m\ge2`), " とし、短くした列 ",
+                          math(String.raw`\gamma':=(\vec e_1,\ldots,\vec e_{m-1})`),
+                          " について主張が成り立つと仮定する。",
+                          math(String.raw`\gamma`), " が非後退辺列なので ",
+                          math(String.raw`\gamma'`),
+                          " も非後退辺列である（非後退の条件を課す添字の範囲が狭まるだけである）。このとき",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\prod_{k=1}^{m-1}\rho(\vec e_k,\vec e_{k+1})
+&=\left(\prod_{k=1}^{m-2}\rho(\vec e_k,\vec e_{k+1})\right)\cdot\rho(\vec e_{m-1},\vec e_m)
+&&\bigl(\because\ \text{有限積から末尾の因子を分離}\bigr)\\
+&=\zeta_8^{\,t(\gamma')}\cdot\rho(\vec e_{m-1},\vec e_m)
+&&\bigl(\because\ \text{帰納法の仮定}\bigr)\\
+&=\zeta_8^{\,t(\gamma')}\cdot\zeta_8^{\,\tau(\vec e_{m-1},\vec e_m)}
+&&\bigl(\because\ \text{元の主張「回転位相は一歩の回転数の冪である」}\bigr)\\
+&=\zeta_8^{\,t(\gamma')+\tau(\vec e_{m-1},\vec e_m)}
+&&\bigl(\because\ \zeta_8\ne0\text{ と体 }\overline{\mathbb Q}\text{ の整数指数の指数法則 }y^{r}y^{s}=y^{r+s}\bigr)\\
+&=\zeta_8^{\,t(\gamma)}
+&&\bigl(\because\ \blkref{def_total_turning}\text{ の有限和から末尾の項を分離}\bigr)
+\end{aligned}`),
+                        paragraph([
+                          "となり、帰納段が閉じる。したがってすべての ",
+                          math(String.raw`m\ge1`),
+                          " について主張が成り立つ。全過程は整数の有限和と ",
+                          math(String.raw`\overline{\mathbb Q}`),
+                          " の冪だけで閉じ、実数体も複素数体も現れない。",
+                          "後続の閉歩道の回転位相の計算は、この等式を通じて整数 ",
+                          math(String.raw`t(\gamma)`), " の計算に帰着する。",
+                        ]),
+      paragraph(["元の主張「閉歩道の回転位相積は循環総回転数の冪である」:"]),
+                        paragraph([
+                          "任意の閉じた非後退辺列 ",
+                          math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
+                          "（", ref("def_closed_nonbacktracking_walk"), "）について、",
+                          math(String.raw`\overline{\mathbb Q}`), " の等式",
+                        ]),
+                        displayMath(String.raw`\left(\prod_{k=1}^{m-1}\rho(\vec e_k,\vec e_{k+1})\right)
+\rho(\vec e_m,\vec e_1)
+=\zeta_8^{\,t_{\circ}(\gamma)}`),
+                        paragraph([
+                          "が成り立つ。左辺は閉歩道を一周するすべての接続の回転位相を一度ずつ掛けた値であり、",
+                          "右辺の指数は整数 ", math(String.raw`t_{\circ}(\gamma)`),
+                          "（", ref("def_cyclic_total_turning"), "）である。",
+                        ]),
+      paragraph(["元の証明:"]),
+                        displayMath(String.raw`\begin{aligned}
+\left(\prod_{k=1}^{m-1}\rho(\vec e_k,\vec e_{k+1})\right)\rho(\vec e_m,\vec e_1)
+&=\zeta_8^{\,t(\gamma)}\rho(\vec e_m,\vec e_1)
+&&\bigl(\because\ \text{元の主張「回転位相の積は総回転数の冪である」}\bigr)\\
+&=\zeta_8^{\,t(\gamma)}\zeta_8^{\,\tau(\vec e_m,\vec e_1)}
+&&\bigl(\because\ \text{元の主張「回転位相は一歩の回転数の冪である」}\bigr)\\
+&=\zeta_8^{\,t(\gamma)+\tau(\vec e_m,\vec e_1)}
+&&\bigl(\because\ \zeta_8\ne0\text{ と }\overline{\mathbb Q}\text{ の整数指数の指数法則}\bigr)\\
+&=\zeta_8^{\,t_{\circ}(\gamma)}
+&&\bigl(\because\ \blkref{def_cyclic_total_turning}\bigr)
+\end{aligned}`),
+                        paragraph([
+                          "となる。全過程は整数の加法と代数的数の冪だけで閉じ、実数体も複素数体も現れない。",
+                          "この等式により、閉歩道の回転位相積と自己交差符号の比較は、循環総回転数の整数計算へ帰着する。",
+                        ]),
     ],
   },
 ]);

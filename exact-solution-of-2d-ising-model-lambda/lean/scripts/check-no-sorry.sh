@@ -1203,7 +1203,6 @@ targets=(
   Ising2DLambda.KacWard.windingParallelStaircase_step_increase
   Ising2DLambda.NecSuf.KacWard.orderedTwoPhaseStaircase_step_necSuf
   Ising2DLambda.KacWard.windingParallelStaircase_step_increase_from_necSuf
-  Ising2DLambda.KacWard.windingParallelStaircase_injOn
   Ising2DLambda.NecSuf.KacWard.translatedPath_coordinate_between_necSuf
   Ising2DLambda.NecSuf.KacWard.translatedPath_above_upper_avoids_family_necSuf
   Ising2DLambda.KacWard.windingParallelStaircase_transverse_width_bound
@@ -2040,15 +2039,6 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.offset_reverse_necSuf
   Ising2DLambda.KacWard.directionNumber_reversal
   Ising2DLambda.KacWard.directionNumber_reversal_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.phaseOfTurn_eq_zpow_necSuf
-  Ising2DLambda.KacWard.phaseOfTurn_eq_zpow
-  Ising2DLambda.KacWard.phaseOfTurn_eq_zpow_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.phase_prod_eq_zpow_sum_necSuf
-  Ising2DLambda.KacWard.walk_rotation_phase_total_turning
-  Ising2DLambda.KacWard.walk_rotation_phase_total_turning_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.phase_prod_mul_closing_eq_zpow_sum_add_necSuf
-  Ising2DLambda.KacWard.closed_walk_rotation_phase
-  Ising2DLambda.KacWard.closed_walk_rotation_phase_from_necSuf
   Ising2DLambda.NecSuf.KacWard.foldl_add_of_additive_necSuf
   Ising2DLambda.NecSuf.KacWard.closed_walk_additive_vanishes_necSuf
   Ising2DLambda.KacWard.walk_direction_difference
@@ -2162,7 +2152,6 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.twoPhaseStaircase_step_necSuf
   Ising2DLambda.NecSuf.KacWard.twoPhaseStaircase_injOn_necSuf
   Ising2DLambda.KacWard.windingTransverseStaircase_step_increase
-  Ising2DLambda.KacWard.windingTransverseStaircase_injOn
   Ising2DLambda.KacWard.windingTransverseStaircase_step_increase_from_necSuf
   Ising2DLambda.NecSuf.KacWard.iteratedStaircase_step_necSuf
   Ising2DLambda.NecSuf.KacWard.iteratedStaircase_coordinate_necSuf

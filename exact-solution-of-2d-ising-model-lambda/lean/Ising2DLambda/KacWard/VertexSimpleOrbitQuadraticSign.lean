@@ -71,9 +71,7 @@ theorem vertexSimpleOrbit_quadraticSign {L m : ℕ} [NeZero L]
     have hp0 : p = (0, 0) := by rw [hpb, hh, hv]; rfl
     have ht := hturn.1 hp0
     -- ζ_8^{t∘(γ)} = ζ_8^{4 rot(γ)} = (ζ_8^4)^{rot(γ)} = (-1)^{rot(γ)} = -1
-    have hfour : (4 : ℤ) ∣ cyclicTotalTurning γ hγ := by
-      rcases ht with ht | ht <;> rw [ht] <;> norm_num
-    have hrot := four_mul_closedWalkRotationNumber γ hγ hfour
+    have hrot := four_mul_closedWalkRotationNumber γ hγ
     have hrot1 : closedWalkRotationNumber γ hγ = 1 ∨ closedWalkRotationNumber γ hγ = -1 := by
       rcases ht with ht | ht <;> [left; right] <;> omega
     have hzt : z ^ cyclicTotalTurning γ hγ = -1 := by

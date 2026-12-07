@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Fintype.Basic
-import Ising2DLambda.NecSuf.KacWard.TotalTurning
+import Mathlib.Algebra.Field.Basic
 
 open scoped BigOperators
 

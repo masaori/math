@@ -1,11 +1,10 @@
 /-
 章「離散 Whitney 系: トーラス上の閉歩道の回転数」の、非後退な一歩の三つの場合
-（直進・左回転・右回転）と、その上の一歩の回転数（`def_step_turning`）・回転位相
-（`def_rotation_phase`）の値の表の具体版。
+（直進・左回転・右回転）と、その上の一歩の回転数（`def_step_turning`）の値の表の具体版。
 
 本文は、`f ∈ Next(e)` について `dir(f) - dir(e)` が `0`・`1`・`-1` のどれであるかで
-一歩の回転数と回転位相を三つの場合に分けて定める。ここではその三つの場合を `Turn` の
-三つの構成子に取り、各場合の値を本文の表のとおりに与える。値の住処は ℤ と Qbar であり、
+一歩の回転数を三つの場合に分けて定める。ここではその三つの場合を `Turn` の
+三つの構成子に取り、各場合の値を本文の表のとおりに与える。値の住処は ℤ であり、
 ℝ / ℂ は現れない。
 -/
 import Ising2DLambda.AlgebraicEigenvalue.RootOfUnity
@@ -26,12 +25,5 @@ def turnValue : Turn → ℤ
   | .straight => 0
   | .left => 1
   | .right => -1
-
-/-- 回転位相の表（`def_rotation_phase`）。直進 1・左回転 `z`・右回転 `z⁻¹`。
-本文は `z` に `ζ₈^4 = -1` を満たす代数的数を取る。 -/
-noncomputable def phaseOfTurn (z : Qbar) : Turn → Qbar
-  | .straight => 1
-  | .left => z
-  | .right => z⁻¹
 
 end Ising2DLambda.KacWard

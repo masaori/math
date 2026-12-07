@@ -1190,11 +1190,6 @@ import Ising2DLambda.KacWard.ReversalDirectionShift
 import Ising2DLambda.KacWard.Turn
 import Ising2DLambda.KacWard.DirectionSequence
 import Ising2DLambda.KacWard.DirectionSequenceFromNecSuf
-import Ising2DLambda.NecSuf.KacWard.ReversalRotationPhase
-import Ising2DLambda.NecSuf.KacWard.TotalTurning
-import Ising2DLambda.KacWard.TotalTurning
-import Ising2DLambda.NecSuf.KacWard.ClosedWalkRotationPhase
-import Ising2DLambda.KacWard.ClosedWalkRotationPhase
 import Ising2DLambda.NecSuf.KacWard.CyclicTurningVanishes
 import Ising2DLambda.KacWard.CyclicTurningVanishes
 import Ising2DLambda.NecSuf.KacWard.ReconnectionTurningDifference
@@ -2285,7 +2280,6 @@ import Ising2DLambda.KacWard.CellGridIncidentParityFromNecSuf
 import Ising2DLambda.KacWard.CellVertexGraphFromNecSuf
 import Ising2DLambda.KacWard.ClosedWalkIncidenceParityFromNecSuf
 import Ising2DLambda.KacWard.ClosedWalkRotationNumberFromNecSuf
-import Ising2DLambda.KacWard.ClosedWalkRotationPhaseFromNecSuf
 import Ising2DLambda.KacWard.ConnectedCellCornersFromNecSuf
 import Ising2DLambda.KacWard.CellVertexGraphConnectedFromNecSuf
 import Ising2DLambda.KacWard.ContactPairCountFromNecSuf
@@ -2328,9 +2322,7 @@ import Ising2DLambda.KacWard.ReferenceLongMatchingFromNecSuf
 import Ising2DLambda.KacWard.ReferenceLongMateFromNecSuf
 import Ising2DLambda.KacWard.RepresentativeIncrementFromNecSuf
 import Ising2DLambda.KacWard.ReversalDirectionShiftFromNecSuf
-import Ising2DLambda.KacWard.ReversalRotationPhaseFromNecSuf
 import Ising2DLambda.KacWard.RightRayVerticalCrossingCountFromNecSuf
-import Ising2DLambda.KacWard.TotalTurningFromNecSuf
 import Ising2DLambda.KacWard.ShortPairCoefficientNonzeroFromNecSuf
 import Ising2DLambda.KacWard.ShortPairRotationPhaseNonzeroFromNecSuf
 import Ising2DLambda.KacWard.SmoothedSplitClosedWalksFromNecSuf

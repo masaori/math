@@ -19,12 +19,6 @@ def windingParallelStaircase (L : ℕ) (wh wv : ℤ) : ℕ → ℤ × ℤ :=
     (L * wh.natAbs) (L * wv.natAbs)
     (0, Int.sign wh) (Int.sign wv, 0)
 
-/-- 実際の閉歩道の巻き付き数から作る正の平行階段。 -/
-def windingParallelStaircaseFromWalk {L m : ℕ}
-    (γ : Fin (m + 1) → OrientedEdge L) : ℕ → ℤ × ℤ :=
-  windingParallelStaircase L
-    (horizontalDirectedWindingNumber γ) (verticalDirectedWindingNumber γ)
-
 private lemma natAbs_pos_of_product_pos (L : ℕ) (w : ℤ)
     (h : 0 < L * w.natAbs) : 0 < w.natAbs := by
   by_contra hnot
@@ -176,20 +170,5 @@ theorem windingParallelStaircase_step_increase (L : ℕ) (wh wv : ℤ) (s : ℕ)
         exact horizontalStep_isUnit wh
           (Int.natAbs_ne_zero.mp (Nat.ne_of_gt (natAbs_pos_of_product_pos L wh hprod)))
   · exact hstep.2
-
-/-- 平行座標が各歩で真に増えるので、平行階段の頂点はすべて相異なる。 -/
-theorem windingParallelStaircase_injOn (L : ℕ) (wh wv : ℤ) :
-    Set.InjOn (windingParallelStaircase L wh wv)
-      (Set.Iic (L * wh.natAbs + L * wv.natAbs)) := by
-  have hstrict : StrictMonoOn
-      (fun s => windingParallelCoordinate wv wh (windingParallelStaircase L wh wv s))
-      (Set.Iic (L * wh.natAbs + L * wv.natAbs)) := by
-    apply strictMonoOn_of_lt_succ Set.ordConnected_Iic
-    intro s _ _ hsnext
-    exact (windingParallelStaircase_step_increase L wh wv s
-      (Nat.lt_of_succ_le hsnext)).2
-  intro s hs t ht heq
-  apply hstrict.injOn hs ht
-  exact congrArg (windingParallelCoordinate wv wh) heq
 
 end Ising2DLambda.KacWard

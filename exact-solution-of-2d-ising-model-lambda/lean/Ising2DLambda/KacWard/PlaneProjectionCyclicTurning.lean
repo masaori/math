@@ -30,12 +30,6 @@ def unitStepDirection (u : ℤ × ℤ) : ZMod 4 :=
 def directionPairTurning (a b : ZMod 4) : ℤ :=
   if b - a = 1 then 1 else if b - a = -1 then -1 else 0
 
-/-- Reversing both directions and their order changes the sign of a local turn. -/
-theorem directionPairTurning_reversed (a b : ZMod 4) :
-    directionPairTurning (b + 2) (a + 2) = -directionPairTurning a b := by
-  fin_cases a <;> fin_cases b <;>
-    decide
-
 theorem projectedUnitStep_direction (L : ℕ) [NeZero L] (p u : ℤ × ℤ) :
     directionNumber (projectedUnitStep L p u) = unitStepDirection u := by
   have horizontal (i j : ZMod L) : (edgeOfRow L false i j).val < L ^ 2 := by

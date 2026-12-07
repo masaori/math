@@ -1,3 +1,4 @@
+/- 退避: 本文から参照用ノートへ移した主張の形式化で、どの主定理の具体版の依存にも入らないので退避した（元は Ising2DLambda/KacWard/ReversalRotationPhaseFromNecSuf.lean）。ビルドの対象ではない。 -/
 /- 具体版の三つの回転の場合と回転位相を、必要十分版の同じ名前の定義へ送る対応（導出だけが使う）。 -/
 import Ising2DLambda.KacWard.Turn
 import Ising2DLambda.NecSuf.KacWard.ReversalRotationPhase

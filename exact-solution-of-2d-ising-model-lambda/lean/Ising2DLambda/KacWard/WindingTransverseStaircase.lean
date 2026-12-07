@@ -111,19 +111,4 @@ theorem windingTransverseStaircase_step_increase (wh wv : ℤ) (s : ℕ)
         rw [Int.sign_eq_one_iff_pos.mpr hpos]
   · exact hstep.2
 
-/-- 横断座標が各歩で真に増えるので、横断階段の頂点はすべて相異なる。 -/
-theorem windingTransverseStaircase_injOn (wh wv : ℤ) :
-    Set.InjOn (windingTransverseStaircase wh wv)
-      (Set.Iic (wh.natAbs + wv.natAbs)) := by
-  have hstrict : StrictMonoOn
-      (fun s => windingTransverseCoordinate wh wv (windingTransverseStaircase wh wv s))
-      (Set.Iic (wh.natAbs + wv.natAbs)) := by
-    apply strictMonoOn_of_lt_succ Set.ordConnected_Iic
-    intro s _ _ hsnext
-    exact (windingTransverseStaircase_step_increase wh wv s
-      (Nat.lt_of_succ_le hsnext)).2
-  intro s hs t ht heq
-  apply hstrict.injOn hs ht
-  exact congrArg (windingTransverseCoordinate wh wv) heq
-
 end Ising2DLambda.KacWard

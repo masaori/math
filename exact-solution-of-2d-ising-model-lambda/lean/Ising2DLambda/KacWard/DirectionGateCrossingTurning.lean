@@ -1,4 +1,4 @@
-import Ising2DLambda.KacWard.TotalTurning
+import Ising2DLambda.KacWard.Turn
 import Mathlib.Tactic
 
 namespace Ising2DLambda.KacWard

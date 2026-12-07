@@ -1,7 +1,7 @@
 # 非後退辺列の総回転数
 
-**対象ラベル**: `claim_rotation_phase_as_turning_power`, `claim_walk_rotation_phase_total_turning`
-- 実行: `sage sagemath/check/walk-rotation-phase-total-turning/check.sage`
+**退避した対象ラベル**: `claim_rotation_phase_as_turning_power`, `claim_walk_rotation_phase_total_turning`
+- 実行: `sage sagemath/archive/walk-rotation-phase-total-turning/check.sage`
 - 状態: PASS（2026-08-30）
 
 `L = 1,...,5` の全 660 非後退接続について `ρ(e,f) = ζ₈^τ(e,f)` を、

@@ -16,7 +16,7 @@
 一歩の更新（`claim_step_advances_direction`）は、この模型では更新関数
 `fun a n => a + φ n` の定義そのものにあたるため、独立した定理を持たない。
 -/
-import Ising2DLambda.NecSuf.KacWard.TotalTurning
+import Mathlib.Algebra.Field.Basic
 import Mathlib.Data.ZMod.Basic
 
 namespace Ising2DLambda.NecSuf.KacWard

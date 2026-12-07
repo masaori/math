@@ -34,21 +34,28 @@ theorem step_advances_direction {L : ℕ} [NeZero L]
   · simp [stepTurning, hf, directionResidueProjection, h, sub_eq_add_neg] <;> decide
   · exact (hreverse h).elim
 
+/-- 逆向きに巡った隣接二歩 `(ι(f), ι(e))` も隣接二歩である
+（`tgt(ι(f)) = src(f) = tgt(e) = src(ι(e))` と、反転の対合性による `ι(e) ≠ ι(ι(f))`）。 -/
+theorem reversal_mem_nonbacktrackingSuccessors_reversal {L : ℕ} (e f : OrientedEdge L)
+    (hf : f ∈ nonbacktrackingSuccessors e) :
+    reversal e ∈ nonbacktrackingSuccessors (reversal f) := by
+  apply Finset.mem_filter.mpr
+  have hs := (Finset.mem_filter.mp hf).2.1
+  refine ⟨Finset.mem_univ _, ?_, ?_⟩
+  · rw [orientedTarget_reversal]
+    have hr : orientedSource (reversal e) = orientedTarget e := by
+      rcases e with ⟨edge, false | true⟩ <;> rfl
+    exact hs.symm.trans hr.symm
+  · intro heq
+    apply (Finset.mem_filter.mp hf).2.2
+    simpa only [reversal_involutive] using heq.symm
+
 /-- Reversing the order and orientation of a nonbacktracking pair negates its turn. -/
 theorem stepTurning_reversed_pair {L : ℕ} [NeZero L] (e f : OrientedEdge L)
     (hf : f ∈ nonbacktrackingSuccessors e) :
     stepTurning (reversal f) (reversal e) = -stepTurning e f := by
-  have hrev : reversal e ∈ nonbacktrackingSuccessors (reversal f) := by
-    apply Finset.mem_filter.mpr
-    have hs := (Finset.mem_filter.mp hf).2.1
-    refine ⟨Finset.mem_univ _, ?_, ?_⟩
-    · rw [orientedTarget_reversal]
-      have hr : orientedSource (reversal e) = orientedTarget e := by
-        rcases e with ⟨edge, false | true⟩ <;> rfl
-      exact hs.symm.trans hr.symm
-    · intro heq
-      apply (Finset.mem_filter.mp hf).2.2
-      simpa only [reversal_involutive] using heq.symm
+  have hrev : reversal e ∈ nonbacktrackingSuccessors (reversal f) :=
+    reversal_mem_nonbacktrackingSuccessors_reversal e f hf
   have hreverse : directionNumber f ≠ directionNumber e + 2 := by
     intro h
     have hs : orientedSource f = orientedTarget e := (Finset.mem_filter.mp hf).2.1.symm
