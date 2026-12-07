@@ -13526,9 +13526,19 @@ g&=1\cdot g&&(\because\ \overline{\mathbb{Q}}[t]\ \text{の積の単位元})\\
                             proof: [
                               paragraph([
                                 "まず ", math(String.raw`g\ne0`), " である。実際 ", math(String.raw`g=0`),
-                                " ならば ", math(String.raw`f=(t-\widehat{w'})\cdot0=0`),
-                                "（", ref("def_qbar_polynomial_ring"), " の零元との積）となり、仮定 ",
-                                math(String.raw`f\ne0`), " に反する。したがって ", math(String.raw`f,g`),
+                                " と仮定すると、",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+f
+&=(t-\widehat{w'})\cdot g
+&&\bigl(\because\ \text{仮定}\bigr)\\
+&=(t-\widehat{w'})\cdot0
+&&\bigl(\because\ g=0\bigr)\\
+&=0
+&&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\text{ の零元との積}\bigr)
+\end{aligned}`),
+                              paragraph([
+                                "となり、仮定 ", math(String.raw`f\ne0`), " に反する。したがって ", math(String.raw`f,g`),
                                 " の ", math(String.raw`w`), " における重複度はいずれも定まる（",
                                 ref("def_qbar_root_multiplicity"), "）。",
                               ]),
