@@ -18,7 +18,7 @@
 # 依存ディレクトリと違いディレクトリごとの symlink にしないのも、同じ理由である。
 #
 # 写し元は、同じリポジトリの作業ツリー（git worktree list が挙げるもの）の、同じプロジェクトの lean/.lake/build
-# のうち、ライブラリの根のモジュール（Ising2DLambda.olean）が在るもの、つまり全体を一度作り終えたものである。
+# のうち、ライブラリの根のモジュール（Ising2DLambda.olean）が在り、lean/ に未コミットの変更が無いもの、つまり全体を一度作り終えたものである。
 # 根のモジュールは全てのモジュールを import するので、最後に作られる。作りかけの作業ツリーを選ぶと、
 # 足りない分を lake build が一から作ることになる。その中で根の .olean が最も新しいものを選ぶ。
 # 写し元が取り込んでいる最中にビルドしていると、.trace が成果物より古いまま残ることがある。
@@ -46,6 +46,9 @@ while IFS= read -r worktree; do
   candidate="$worktree/$relative"
   [ -f "$candidate/$root_olean" ] || continue
   [ "$(cd "$candidate" && pwd -P)" = "$here" ] && continue
+  # lean/ に未コミットの変更を持つ作業ツリーは写し元にしない。そうした作業ツリーから取り込んだ成果物が
+  # 取り込み先のソースと合わない（ソースに在る宣言が .olean に無い）のに、lake build が全て最新と答えた。
+  [ -z "$(git -C "$candidate" status --porcelain -- . 2>/dev/null)" ] || continue
   t="$(stat -c %Y "$candidate/$root_olean" 2>/dev/null)" || continue
   if [ "$t" -gt "$best_time" ]; then
     best="$candidate"
