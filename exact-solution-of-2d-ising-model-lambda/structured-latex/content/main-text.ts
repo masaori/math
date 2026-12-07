@@ -31145,7 +31145,6 @@ A&=-1
                     verification: ["sagemath/check/maximal-ordered-subfield-positive-is-square"],
                     lean: [
                       "Ising2DLambda.FisherZero.maximalOrderedSubfield_positive_isSquare",
-                      "Ising2DLambda.FisherZero.maximalOrderedSubfield_sqrtTwo_isSquare",
                       "Ising2DLambda.NecSuf.FisherZero.maximalOrderedSubfield_positive_isSquare",
                       "Ising2DLambda.FisherZero.maximalOrderedSubfield_positive_isSquare_from_necSuf",
                     ],

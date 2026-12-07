@@ -41,9 +41,9 @@ theorem realClosedSubfield_exists_from_necSuf
           ⟨hsQs, quadraticGenerator_mem_positiveCone s hs⟩
         exact ⟨R, C, hbase.cone_E, hmax, ((hbase.inter_eq s).2 hsP).1⟩)
       imaginaryUnit_exists_from_necSuf
-      (fun R C hC hmax a ha => maximalOrderedSubfield_positive_isSquare_from_necSuf R C hC hmax a ha)
+      (fun R C hC hmax a ha => maximalOrderedSubfield_positive_isSquare_generic_necSuf R C hC hmax a ha)
       (fun R C hC hmax z hz => by
-        have h := maximalOrderedSubfield_squareTrichotomy_from_necSuf R C hC hmax z hz
+        have h := maximalOrderedSubfield_squareTrichotomy_generic_necSuf R C hC hmax z hz
         exact h)
       (fun R C hC hmax n p hp hn hpn hpz =>
         maximalOrderedSubfield_oddDegreeRoot_from_necSuf R C hC hmax n p hp hn hpn hpz)

@@ -4,15 +4,18 @@ namespace Ising2DLambda.FisherZero
 
 open Ising2DLambda.AlgebraicEigenvalue
 
-/-- 正錐の三分法と正の元の平方根から、部分体の平方の三分法を得る。 -/
+/-- `claim_maximal_ordered_subfield_square_trichotomy` の具体版。
+`claim_enumerated_ordered_subfield_is_maximal` の極大な正錐付き部分体 `(R, C_R)` について、
+正錐の三分法と正の元の平方根から、部分体の平方の三分法を得る。`hC` は `C_R` が `R` の正錐であること。 -/
 theorem maximalOrderedSubfield_squareTrichotomy
-    (R : Subfield Qbar) (C : Set Qbar) (hC : IsSubfieldPositiveCone R C)
-    (hmax : ∀ (E : Subfield Qbar) (D : Set Qbar),
-      ExtendsPositiveCone R E C D → E = R)
-    (z : Qbar) (hz : z ∈ R) :
+    (s : Qbar) (hs : s * s = algebraMap ℚ Qbar 2)
+    (hC : IsSubfieldPositiveCone (enumeratedMaximalSubfield s hs) (enumeratedMaximalCone s hs))
+    (z : Qbar) (hz : z ∈ enumeratedMaximalSubfield s hs) :
     ExactlyOneOfThree (z = 0)
-      (∃ w : Qbar, w ∈ R ∧ w ≠ 0 ∧ z = w * w)
-      (∃ w : Qbar, w ∈ R ∧ w ≠ 0 ∧ -z = w * w) := by
+      (∃ w : Qbar, w ∈ enumeratedMaximalSubfield s hs ∧ w ≠ 0 ∧ z = w * w)
+      (∃ w : Qbar, w ∈ enumeratedMaximalSubfield s hs ∧ w ≠ 0 ∧ -z = w * w) := by
+  set R := enumeratedMaximalSubfield s hs
+  set C := enumeratedMaximalCone s hs
   have hsquareCone (w : Qbar) (hw : w ≠ 0) (hwR : w ∈ R) : w * w ∈ C := by
     rcases (hC.trichotomy w hwR).1 with hzero | hpositive | hnegative
     · exact False.elim (hw hzero)
@@ -25,10 +28,10 @@ theorem maximalOrderedSubfield_squareTrichotomy
   · rcases hcases with hzero | hpositive | hnegative
     · exact Or.inl hzero
     · obtain ⟨w, hwR, hw0, hsq⟩ :=
-        maximalOrderedSubfield_positive_isSquare R C hC hmax z hpositive
+        (maximalOrderedSubfield_positive_isSquare s hs).1 z hpositive
       exact Or.inr (Or.inl ⟨w, hwR, hw0, hsq.symm⟩)
     · obtain ⟨w, hwR, hw0, hsq⟩ :=
-        maximalOrderedSubfield_positive_isSquare R C hC hmax (-z) hnegative
+        (maximalOrderedSubfield_positive_isSquare s hs).1 (-z) hnegative
       exact Or.inr (Or.inr ⟨w, hwR, hw0, hsq.symm⟩)
   constructor
   · rintro ⟨hzero, w, hwR, hw0, hsq⟩

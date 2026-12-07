@@ -41,4 +41,15 @@ theorem enumeratedOrderedSubfield_isMaximal
     (increasingPositiveConeUnion_restrictsToStage F C hstep)
     hcapture E D hED
 
+/-- `claim_enumerated_ordered_subfield_is_maximal` が与える極大な正錐付き部分体 `R`。
+後続の主張が「その極大な正錐付き部分体 (R, C_R) を取る」と書く対象を、名前を付けて固定する。 -/
+noncomputable def enumeratedMaximalSubfield
+    (s : Qbar) (hs : s * s = algebraMap ℚ Qbar 2) : Subfield Qbar :=
+  Classical.choose (enumeratedOrderedSubfield_isMaximal s hs)
+
+/-- `enumeratedMaximalSubfield` の正錐 `C_R`。 -/
+noncomputable def enumeratedMaximalCone
+    (s : Qbar) (hs : s * s = algebraMap ℚ Qbar 2) : Set Qbar :=
+  Classical.choose (Classical.choose_spec (enumeratedOrderedSubfield_isMaximal s hs))
+
 end Ising2DLambda.FisherZero

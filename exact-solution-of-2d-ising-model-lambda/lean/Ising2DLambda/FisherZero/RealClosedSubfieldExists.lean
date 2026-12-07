@@ -3,7 +3,8 @@
 
   人手証明                                                          このファイル
   準備: 極大な正錐付き部分体 (R, C_R)（`claim_enumerated_ordered_subfield_is_maximal`）
-                                                                    `enumeratedOrderedSubfield_isMaximal`
+                                                                    `enumeratedMaximalSubfield`・`enumeratedMaximalCone`
+                                                                    と `enumeratedOrderedSubfield_isMaximal`
   準備: ω·ω = -1 を満たす ω（`claim_imaginary_unit_exists`）          `imaginaryUnit_exists`
   第一条件: R は部分体                                                `Subfield Qbar` の値
   第二条件: 平方の三分法（`claim_maximal_ordered_subfield_square_trichotomy`）
@@ -37,7 +38,10 @@ theorem realClosedSubfield_exists
     (s : Qbar) (hs : s * s = algebraMap ℚ Qbar 2) :
     Nonempty (RealClosedSubfieldSqrtTwoData s) := by
   -- 準備: 極大な正錐付き部分体 (R, C_R) と虚数単位 ω。
-  obtain ⟨R, C, hbase, hmax⟩ := enumeratedOrderedSubfield_isMaximal s hs
+  set R := enumeratedMaximalSubfield s hs
+  set C := enumeratedMaximalCone s hs
+  obtain ⟨hbase, hmax⟩ :=
+    Classical.choose_spec (Classical.choose_spec (enumeratedOrderedSubfield_isMaximal s hs))
   have hC : IsSubfieldPositiveCone R C := hbase.cone_E
   obtain ⟨omega, homega⟩ := imaginaryUnit_exists
   -- 第二条件: 平方の三分法を部分体の元の言葉へ移す。
@@ -46,7 +50,7 @@ theorem realClosedSubfield_exists
         (∃ w : R, w ≠ 0 ∧ z = w * w)
         (∃ w : R, w ≠ 0 ∧ -z = w * w) := by
     intro z
-    have h := maximalOrderedSubfield_squareTrichotomy R C hC hmax (z : Qbar) z.2
+    have h := maximalOrderedSubfield_squareTrichotomy s hs hC (z : Qbar) z.2
     have e1 : (z = 0) = ((z : Qbar) = 0) :=
       propext ⟨fun h => by rw [h]; rfl, fun h => Subtype.ext h⟩
     have e2 : (∃ w : R, w ≠ 0 ∧ z = w * w) =
@@ -71,7 +75,7 @@ theorem realClosedSubfield_exists
   -- 第四条件の存在の仮定: 正の元の平方根と奇数次の多項式の根。
   have hpositive : ∀ z : Qbar, z ∈ C → ∃ w : Qbar, w ∈ R ∧ w * w = z := by
     intro z hz
-    obtain ⟨w, hwR, _, hw⟩ := maximalOrderedSubfield_positive_isSquare R C hC hmax z hz
+    obtain ⟨w, hwR, _, hw⟩ := (maximalOrderedSubfield_positive_isSquare s hs).1 z hz
     exact ⟨w, hwR, hw⟩
   have hodd : ∀ (n : ℕ) (p : QbarPoly), p ∈ subfieldCoefficientPolynomials R → Odd n →
       p.coeff n ≠ 0 → (∀ k : ℕ, n < k → p.coeff k = 0) →
@@ -96,7 +100,7 @@ theorem realClosedSubfield_exists
   have hsP : s ∈ quadraticPositiveConeAmbient s :=
     ⟨hsQs, quadraticGenerator_mem_positiveCone s hs⟩
   have hsC : s ∈ C := ((hbase.inter_eq s).2 hsP).1
-  obtain ⟨b, hbR, hb0, hb⟩ := maximalOrderedSubfield_positive_isSquare R C hC hmax s hsC
+  obtain ⟨b, hbR, hb0, hb⟩ := (maximalOrderedSubfield_positive_isSquare s hs).1 s hsC
   exact ⟨{
     carrier := R
     omega := omega

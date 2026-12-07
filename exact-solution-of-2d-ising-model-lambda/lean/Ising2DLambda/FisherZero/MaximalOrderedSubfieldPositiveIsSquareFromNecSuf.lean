@@ -6,8 +6,8 @@ namespace Ising2DLambda.FisherZero
 
 open Ising2DLambda.AlgebraicEigenvalue
 
-/-- 必要十分版を代数的数の極大な正錐付き部分体へ特殊化する。 -/
-theorem maximalOrderedSubfield_positive_isSquare_from_necSuf
+/-- 必要十分版を代数的数の極大な正錐付き部分体へ特殊化する（部分体は任意）。 -/
+theorem maximalOrderedSubfield_positive_isSquare_generic_necSuf
     (R : Subfield Qbar) (C : Set Qbar) (hC : IsSubfieldPositiveCone R C)
     (hmax : ∀ (E : Subfield Qbar) (D : Set Qbar),
       ExtendsPositiveCone R E C D → E = R)
@@ -32,5 +32,24 @@ theorem maximalOrderedSubfield_positive_isSquare_from_necSuf
     (fun E : Subfield Qbar => (E : Set Qbar)) R C
     (fun x hx => positiveConeElement_hasQbarSquareRoot R C hC x hx)
     hext hmax' a ha
+
+/-- 具体版 `maximalOrderedSubfield_positive_isSquare` を、列挙で作った極大な組への必要十分版の特殊化として導く。 -/
+theorem maximalOrderedSubfield_positive_isSquare_from_necSuf
+    (s : Qbar) (hs : s * s = algebraMap ℚ Qbar 2) :
+    (∀ a : Qbar, a ∈ enumeratedMaximalCone s hs →
+      ∃ b : Qbar, b ∈ enumeratedMaximalSubfield s hs ∧ b ≠ 0 ∧ b * b = a) ∧
+    (∃ b : Qbar, b ∈ enumeratedMaximalSubfield s hs ∧ b ≠ 0 ∧ b * b = s) := by
+  obtain ⟨hbase, hmax⟩ :=
+    Classical.choose_spec (Classical.choose_spec (enumeratedOrderedSubfield_isMaximal s hs))
+  have hgeneral := maximalOrderedSubfield_positive_isSquare_generic_necSuf
+    (enumeratedMaximalSubfield s hs) (enumeratedMaximalCone s hs) hbase.cone_E hmax
+  refine ⟨hgeneral, ?_⟩
+  have hsQs : s ∈ quadraticFieldSet s := by
+    change ∃ a b : ℚ, s = algebraMap ℚ Qbar a + algebraMap ℚ Qbar b * s
+    refine ⟨0, 1, ?_⟩
+    simp
+  have hsP : s ∈ quadraticPositiveConeAmbient s :=
+    ⟨hsQs, quadraticGenerator_mem_positiveCone s hs⟩
+  exact hgeneral s ((hbase.inter_eq s).2 hsP).1
 
 end Ising2DLambda.FisherZero
