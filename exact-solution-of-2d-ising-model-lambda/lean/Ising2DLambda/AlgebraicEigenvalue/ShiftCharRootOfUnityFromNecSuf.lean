@@ -17,7 +17,7 @@
 -/
 import Ising2DLambda.AlgebraicEigenvalue.ShiftCharRootOfUnity
 import Ising2DLambda.NecSuf.AlgebraicEigenvalue.ShiftCharRootOfUnity
-import Ising2DLambda.AlgebraicEigenvalue.OrbitSumDividesPowL
+import Ising2DLambda.AlgebraicEigenvalue.OrbitSumTwoTerms
 
 namespace Ising2DLambda.AlgebraicEigenvalue
 
@@ -41,7 +41,11 @@ theorem rootOfUnity_of_charPoly_shiftMatrix_eval_eq_zero_from_necSuf
       (fun hd => rootOfUnity_of_dvd hd)
       (n := fun O => O.1.card) (N := L)
       (fun _ _ hzero => rootOfUnity_of_orbitFactor_eval_eq_zero hzero)
-      (fun O _ => orbitCard_dvd_L O)
+      (fun O _ => by
+        -- 軌道の元の個数は格子の一辺を割り切る（`O = O(τ₀)`、`|O(τ₀)| = e(τ₀)`、`e(τ₀) ∣ L`）。
+        obtain ⟨τ₀, hτ₀⟩ := mem_rowShiftOrbitSet.mp O.2
+        rw [← hτ₀, card_rowShiftOrbit]
+        exact rowShiftMinimalPeriod_dvd_L L τ₀)
       hprod
 
 end Ising2DLambda.AlgebraicEigenvalue

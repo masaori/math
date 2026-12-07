@@ -1149,16 +1149,6 @@ targets=(
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.sum_eq_add_of_outside_zero
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.sum_eq_single_of_outside_zero
   Ising2DLambda.AlgebraicEigenvalue.orbitSum_shiftMatrix_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.one_add_negUnitSecond
-  Ising2DLambda.AlgebraicEigenvalue.add_negUnitSecond_mul_eq_zero
-  Ising2DLambda.AlgebraicEigenvalue.powerSumTelescope
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.add_mul_self_eq_zero_of_one_add_eq_zero
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.pow_add_eq_mul_geom
-  Ising2DLambda.AlgebraicEigenvalue.powerSumTelescope_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.orbitCard_dvd_L
-  Ising2DLambda.AlgebraicEigenvalue.orbitSum_mul_geom_eq_pow_L
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.pow_add_dvd_pow_add_of_dvd
-  Ising2DLambda.AlgebraicEigenvalue.orbitSum_mul_geom_eq_pow_L_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.prod_congr_of_eq
   Ising2DLambda.AlgebraicEigenvalue.charPoly_shiftMatrix_eq_prod_orbit_factor
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.prod_congr_of_eq_necSuf
@@ -1257,18 +1247,10 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.powerSum_mul_invariant
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.sum_mul_invariant_necSuf
   Ising2DLambda.AlgebraicEigenvalue.powerSum_mul_invariant_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarGeometricTelescope
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.geometric_telescope_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarGeometricTelescope_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarNoZeroDivisors
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.no_zero_divisors_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarNoZeroDivisors_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.rootOfUnityGeometricSumZero
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.geometric_sum_zero_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.rootOfUnityGeometricSumZero_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarPowerDifferenceFactorization
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.power_difference_factorization_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.qbarPowerDifferenceFactorization_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarPolyPowerDifferenceFactorization
   Ising2DLambda.AlgebraicEigenvalue.qbarPolyPowerDifferenceFactorization_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarPolyIndeterminatePowerCoefficient
@@ -1344,9 +1326,6 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.rootFactorQuotientValueNeZero
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.eq_chain_ne_zero_necSuf
   Ising2DLambda.AlgebraicEigenvalue.rootFactorQuotientValueNeZero_from_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.firstRootOfUnitySet
-  Ising2DLambda.NecSuf.AlgebraicEigenvalue.singleton_of_mem_iff_eq_necSuf
-  Ising2DLambda.AlgebraicEigenvalue.firstRootOfUnitySet_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarPolyLinearFactorCancellation
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.poly_linear_factor_cancellation_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarPolyLinearFactorCancellation_from_necSuf

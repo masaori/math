@@ -45,17 +45,6 @@ abbrev SecondPoly := Polynomial (Polynomial ℤ)
 /-- 人手証明の `ι : ℤ[x] → ℤ[x][t]`（`t` について定数である元を与える写像）。 -/
 noncomputable def constSecond (a : Polynomial ℤ) : SecondPoly := Polynomial.C a
 
-@[simp] lemma coeff_constSecond_zero (a : Polynomial ℤ) :
-    (constSecond a).coeff 0 = a := by
-  simp [constSecond]
-
-@[simp] lemma coeff_constSecond_succ (a : Polynomial ℤ) (k : ℕ) :
-    (constSecond a).coeff (k + 1) = 0 := by
-  simp [constSecond]
-
-lemma constSecond_constPoly_zero : constSecond (constPoly 0) = 0 := by
-  simp [constSecond, constPoly_zero]
-
 lemma constSecond_constPoly_one : constSecond (constPoly 1) = 1 := by
   simp [constSecond, constPoly_one]
 

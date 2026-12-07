@@ -318,7 +318,7 @@ export default defineNotes([
         " の軌道ごとの因子がそれぞれ ",
         math(String.raw`t^{L}+\iota(-\kappa(1))`),
         " を割り切ること（",
-        ref("claim_orbit_sum_divides_pow_L"),
+        "参照用ノートの元の主張「軌道ごとの和は、格子の一辺を指数とする冪と単位元の逆元との和の因子である」",
         "）と、補助の主張「各 ",
         math(String.raw`O\in s`),
         " で ",

@@ -1,7 +1,7 @@
 /-
-主張「代数的数の冪の差は、もとの 2 元の差を因子に持つ」の必要十分版。
+主張「不定元と定数の冪の差は、その 2 元の差を因子に持つ」（`claim_qbar_poly_power_difference_factorization`）の必要十分版。
 
-証明手順は具体版（`Ising2DLambda.AlgebraicEigenvalue.QbarPowerDifferenceFactorization`）と同じである。
+証明手順は具体版（`Ising2DLambda.AlgebraicEigenvalue.QbarPolyPowerDifferenceFactorization`）と同じである。
 すなわち `n` についての帰納法で、出発点は `H_0 = 0`、一歩は分配則と結合則を当てて
 帰納法の仮定を入れ、`z^n * w` を相殺させる。
 
@@ -19,7 +19,7 @@
 `z ≠ w` であること。
 
 この版の眼目は、**要求されるのが環の可換性ではなく、この 2 元が可換であることだけ**である点である。
-具体版では体 `Qbar` の中で計算しているので可換性は無料で付いてくるが、
+具体版では可換環 `QbarPoly` の中で計算しているので可換性は無料で付いてくるが、
 証明が可換性を使っているのは 1 箇所（`w * z^n = z^n * w`）だけであり、
 そこは `Commute z w` から出る。
 

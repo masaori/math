@@ -9520,7 +9520,7 @@ M_{\mathcal D_0,\varnothing}(x)
                   paragraph([
                     math(String.raw`r=1`), " なら ",
                     math(String.raw`\sum_{j=0}^{L-1}r^j=L`), " である。",
-                    math(String.raw`r\ne1`), " なら ", ref("claim_root_of_unity_geometric_sum_zero"),
+                    math(String.raw`r\ne1`), " なら ", "参照用ノートの元の主張「1 でない 1 の冪根の、冪の有限和は零元である」",
                     " によりその和は零である。縦の ", math(String.raw`t`), " も同じである。",
                     "また、分母が零でないので ", math(String.raw`r=1\iff\varpi'=\varpi`),
                     " および ", math(String.raw`t=1\iff\varsigma'=\varsigma`),

@@ -21,15 +21,14 @@
   一歩の第 10 の等号（ŵ t^n = t^n ŵ）               `mul_comm`
   一歩の第 11 の等号（t^n ŵ が相殺する）             加法群の計算
 
-人手証明が `Qbar` の 2 元について書いた同じ鎖を、住む環を `QbarPoly` へ変えて
-もう一度書いたものである（人手証明を一般の環へ持ち上げない規則による。
-持ち上げるのは必要十分版だけで、そこでは 2 つは同じ 1 本の定理の別々の特殊化になる）。
+人手証明は住む環を `QbarPoly` に固定して書く（人手証明を一般の環へ持ち上げない規則による。
+持ち上げるのは必要十分版だけである）。
 mathlib の `sub_dvd_pow_sub_pow` 等の既製定理へは委ねない。
 
 住処: 人手証明のこのブロックは Qbar を宣言している。
 ここに ℝ / ℂ は現れない（係数は ℚ の代数閉包の元、指数は ℕ）。
 -/
-import Ising2DLambda.AlgebraicEigenvalue.QbarPowerDifferenceFactorization
+import Ising2DLambda.AlgebraicEigenvalue.RootOfUnity
 import Mathlib.Algebra.Polynomial.Basic
 
 namespace Ising2DLambda.AlgebraicEigenvalue
