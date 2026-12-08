@@ -18,6 +18,7 @@ $\le_{\Lambda_{\mathbb Q}}$ を計算し、全ての三元の組で推移律を�
 （`claim_rational_log_order_group_three_common_denominator`。証人は `claim_common_denominator_multiple` のとおり
 $N_\mu N_\nu\lambda_{N_\lambda}$ 等）と、この $N$ における証人の比較が上の判定と一致すること
 （`claim_rational_log_order_group_order_some_iff_all` の言い換え）を検査する。
+三元の積が正である不等式列では、各積の順序保存と乗法単位元の等号を別々に検査する。
 $\le_\Lambda$ は $\operatorname{rat}_\Lambda$ の値（正の有理数）の比較で計算する。
 比較可能性は `rational-log-order-group-order-total` が検査する。
 

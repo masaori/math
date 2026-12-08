@@ -102,6 +102,14 @@ for i in reps:
     for j in reps:
         for k in reps:
             N = N_all[i] * N_all[j] * N_all[k]
+            assert N_all[i] * N_all[j] >= ZZ(1) * N_all[j]
+            assert ZZ(1) * N_all[j] == N_all[j]
+            assert N_all[j] >= 1
+            assert N_all[j] * N_all[k] >= ZZ(1) * N_all[k]
+            assert ZZ(1) * N_all[k] == N_all[k]
+            assert N_all[k] >= 1
+            assert N == (N_all[i] * N_all[j]) * N_all[k]
+            assert (N_all[i] * N_all[j]) * N_all[k] >= ZZ(1) * N_all[k]
             assert N >= 1
             assert is_common_denominator(N, vectors[i], zsmul(N_all[j] * N_all[k], nu_all[i]))
             assert is_common_denominator(N, vectors[j], zsmul(N_all[i] * N_all[k], nu_all[j]))

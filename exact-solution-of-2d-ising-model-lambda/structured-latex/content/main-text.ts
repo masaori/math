@@ -2902,7 +2902,35 @@ N_{\mu}N_{\lambda}
                                 math(String.raw`N:=N_{\lambda}N_{\mu}N_{\nu}\in\mathbb{N}`),
                                 " と置く。",
                               ]),
-                              displayMath(String.raw`N\ge1\qquad(\because\ N_{\lambda},N_{\mu},N_{\nu}\ge1)`),
+                              displayMath(String.raw`\begin{aligned}
+N_{\lambda}N_{\mu}
+&\ge 1\cdot N_{\mu}
+&&\bigl(\because\ N_{\lambda}\ge1\text{ と }\mathbb N\text{ の積の順序保存}\bigr)\\
+&=N_{\mu}
+&&\bigl(\because\ \mathbb N\text{ の乗法単位元}\bigr)\\
+&\ge1
+&&\bigl(\because\ \blkref{claim_common_denominator_exists}\bigr)
+\end{aligned}`),
+                              displayMath(String.raw`\begin{aligned}
+N_{\mu}N_{\nu}
+&\ge 1\cdot N_{\nu}
+&&\bigl(\because\ N_{\mu}\ge1\text{ と }\mathbb N\text{ の積の順序保存}\bigr)\\
+&=N_{\nu}
+&&\bigl(\because\ \mathbb N\text{ の乗法単位元}\bigr)\\
+&\ge1
+&&\bigl(\because\ \blkref{claim_common_denominator_exists}\bigr)
+\end{aligned}`),
+                              displayMath(String.raw`\begin{aligned}
+N
+&=(N_{\lambda}N_{\mu})N_{\nu}
+&&\bigl(\because\ N\text{ の定義}\bigr)\\
+&\ge1\cdot N_{\nu}
+&&\bigl(\because\ N_{\lambda}N_{\mu}\ge1\text{ と }\mathbb N\text{ の積の順序保存}\bigr)\\
+&=N_{\nu}
+&&\bigl(\because\ \mathbb N\text{ の乗法単位元}\bigr)\\
+&\ge1
+&&\bigl(\because\ \blkref{claim_common_denominator_exists}\bigr)
+\end{aligned}`),
                               displayMath(String.raw`\begin{aligned}
 N&=N_{\lambda}(N_{\mu}N_{\nu})&&\bigl(\because\ \mathbb{N}\text{ の積の結合則}\bigr)\\
 &=(N_{\mu}N_{\nu})N_{\lambda}&&\bigl(\because\ \mathbb{N}\text{ の積の可換則}\bigr)
