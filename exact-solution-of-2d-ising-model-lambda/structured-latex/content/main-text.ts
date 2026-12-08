@@ -4642,10 +4642,25 @@ r&=s(y)+1
                           paragraph([
                             "となる。", math(String.raw`N:=n+1\in\mathbb{N}`), "、",
                             math(String.raw`h_N:=1/N\in\mathbb{Q}`), " と置く。",
-                            math(String.raw`N\ge1`), " なので ", math(String.raw`0<h_N`),
-                            " である。また ", math(String.raw`\varepsilon\le1`),
-                            " なので ", math(String.raw`h_N<\varepsilon\le1`), " である。したがって",
+                            "このとき",
                           ]),
+                          displayMath(String.raw`\begin{aligned}
+1&\le n+1
+&&\bigl(\because\ n\in\mathbb N\bigr)\\
+&=N
+&&\bigl(\because\ N\text{ の定義}\bigr),\\
+0&<h_N
+&&\bigl(\because\ h_N=1/N\text{ と }N\ge1\bigr),\\
+h_N&=\frac{1}{N}
+&&\bigl(\because\ h_N\text{ の定義}\bigr)\\
+&=\frac{1}{n+1}
+&&\bigl(\because\ N\text{ の定義}\bigr)\\
+&<\varepsilon
+&&\bigl(\because\ n\text{ の取り方}\bigr)\\
+&\le1
+&&\bigl(\because\ \varepsilon=\min\{\delta,1\}\bigr)
+\end{aligned}`),
+                          paragraph(["したがって"]),
                           displayMath(String.raw`\begin{aligned}
 h_N\cdot h_N
 &<h_N

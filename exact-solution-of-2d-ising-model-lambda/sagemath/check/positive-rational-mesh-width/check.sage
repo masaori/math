@@ -12,14 +12,26 @@ def main():
     for delta in deltas:
         epsilon = min(delta, QQ(1))
         N = floor(1 / epsilon) + 1
+        n = N - 1
         h = QQ(1) / N
         assert delta > 0
         assert epsilon > 0
+        assert QQ(1) / (n + 1) < epsilon
+        assert QQ(1) <= n + 1
+        assert n + 1 == N
         assert N >= 1
         assert h > 0
+        assert h == QQ(1) / N
+        assert QQ(1) / N == QQ(1) / (n + 1)
+        assert QQ(1) / (n + 1) < epsilon
+        assert epsilon <= 1
         assert h < epsilon
         assert h < 1
         assert h * h < h
+        assert h == QQ(1) / N
+        assert QQ(1) / N == QQ(1) / (n + 1)
+        assert QQ(1) / (n + 1) < epsilon
+        assert epsilon <= delta
         assert h * h < delta
     print("OK: %d 個の正の有理数ですべて通過" % len(deltas))
 
