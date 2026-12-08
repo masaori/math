@@ -24268,6 +24268,9 @@ j(a+a')+j(b+b')\cdot s
                                 math(String.raw`a,b,a',b'\in\mathbb Q`),
                                 " の和は有理数体で取り、代数的数体へ移す箇所を ",
                                 math(String.raw`j`), " で明記する。",
+                                "表示の組が一意であることは ",
+                                ref("claim_quadratic_representation_unique"),
+                                " による。",
                               ]),
                               displayMath(String.raw`\begin{aligned}
 \xi+\eta
@@ -24295,7 +24298,7 @@ j(a+a')+j(b+b')\cdot s
 &&\bigl(\because\ \blkref{claim_quadratic_addition_mem}\bigr)\\
 \mathrm{rep}_s(\xi+\eta)
 &=(a+a',b+b')
-&&\bigl(\because\ \blkref{def_quadratic_representation_map},\ \blkref{claim_quadratic_representation_unique}\text{ を上の表示へ適用}\bigr)
+&&\bigl(\because\ \blkref{def_quadratic_representation_map}\text{ を上の表示へ適用}\bigr)
 \end{aligned}`),
                               paragraph([
                                 "全過程は体 ",
