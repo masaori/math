@@ -120,7 +120,8 @@ for nu in vectors:
             count_claims += 1
             # 証明の鎖を段ごとに検査する
             c = s - r
-            assert c >= 0                                                        # Q の順序と減法
+            assert QQ(0) <= s - r                                                # 0 ≤ s-r
+            assert s - r == c                                                     # s-r = c
             assert rational_log_order_le(qsmul(c, nu), qsmul(c, zero))           # 非負有理数倍の順序保存（λ:=ν, μ:=0）
             assert qsmul(c, zero) == zero                                        # c·0 = 0
             assert rational_log_order_le(qsmul(c, nu), zero)                     # c·ν ≤ 0

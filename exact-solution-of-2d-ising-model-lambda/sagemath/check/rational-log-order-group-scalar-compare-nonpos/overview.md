@@ -15,7 +15,7 @@
 有理数 $r,s\in\{-2,-\tfrac12,0,1,\tfrac32,\tfrac74,3\}$、$r\le s$ のすべての組について
 $s\cdot\nu\le_{\Lambda_{\mathbb Q}}r\cdot\nu$ を検査する。
 さらに同じ組で証明の鎖を段ごとに検査する:
-$c:=s-r\ge0$、非負有理数倍の順序保存を $\lambda:=\nu$、$\mu:=0$ で読んだ $c\cdot\nu\le_{\Lambda_{\mathbb Q}}c\cdot0$、$c\cdot0=0$、$c\cdot\nu\le_{\Lambda_{\mathbb Q}}0$、
+$0\le s-r=c$、非負有理数倍の順序保存を $\lambda:=\nu$、$\mu:=0$ で読んだ $c\cdot\nu\le_{\Lambda_{\mathbb Q}}c\cdot0=0$、
 加法単調性を $\lambda:=c\cdot\nu$、$\mu:=0$、$\nu:=r\cdot\nu$ で読んだ $c\cdot\nu+r\cdot\nu\le_{\Lambda_{\mathbb Q}}0+r\cdot\nu$、
 鎖の等号 $s\cdot\nu=(c+r)\cdot\nu$（$c+r=s$）、$(c+r)\cdot\nu=c\cdot\nu+r\cdot\nu$、$0+r\cdot\nu=r\cdot\nu$。
 $\le_{\Lambda_{\mathbb Q}}$ は分母の積を共通分母にした決定手続き、$\le_\Lambda$ は $\operatorname{rat}_\Lambda$ の値（正の有理数）の比較で計算する。
