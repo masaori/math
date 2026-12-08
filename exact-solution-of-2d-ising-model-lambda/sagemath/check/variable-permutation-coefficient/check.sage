@@ -76,10 +76,11 @@ for n in range(1, 4):
                 check((comp(b, rinv) == a) == (b == comp(a, rho)), "iff n=%d rho=%s a=%s b=%s" % (n, rho, a, b))
         for P in sample_polys(R, n):
             A = [b for b in exps if mco(P, b) != 0]
-            lines = []
+            substituted = sum((d * prod((X[rho[k]]**(b if n == 1 else b[k]) for k in range(n)), R(1)) for b, d in P.dict().items()), R(0))
             line1 = sum((mco(P, b) * prod((X[rho[k]]**b[k] for k in range(n)), R(1)) for b in A), R(0))
             line2 = sum((mco(P, b) * mon(R, comp(b, rinv)) for b in A), R(0))
-            check(vs(R, rho, P) == line1, "line1 n=%d rho=%s" % (n, rho))
+            check(vs(R, rho, P) == substituted, "line1 permutation definition n=%d rho=%s" % (n, rho))
+            check(substituted == line1, "line2 substitution definition n=%d rho=%s" % (n, rho))
             check(line1 == line2, "line2 n=%d rho=%s" % (n, rho))
             for a in big_exps:
                 v0 = mco(vs(R, rho, P), a)

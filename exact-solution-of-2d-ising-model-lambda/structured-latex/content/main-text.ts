@@ -36485,7 +36485,7 @@ d&(e=b\text{ のとき})\\
 &=\prod_{j\in\mathbb{N}_{<n}}\bigl(X^{(n)}_{j}\bigr)^{b(\varrho^{-1}(j))}
 &&\bigl(\because\ \text{有限積の添字を全単射 }j=\varrho(k)\text{ で付け替える}\bigr)\\
 &=\mathrm{mon}_n\bigl(b\circ\varrho^{-1}\bigr)
-&&\bigl(\because\ \blkref{def_qbar_multivariate_monomial}\text{、}\blkref{def_qbar_variable_permutation}\text{ の指数の合成}\bigr)
+&&\bigl(\because\ \blkref{def_qbar_multivariate_monomial}\bigr)
 \end{aligned}`),
                           paragraph([
                             "また ",
@@ -36530,8 +36530,10 @@ d&(e=a\text{ のとき})\\
                           ]),
                           displayMath(String.raw`\begin{aligned}
 \mathrm{mco}_a\bigl(\mathrm{vs}_{\varrho}(P)\bigr)
+&=\mathrm{mco}_a\bigl(\mathrm{ms}_{\mathrm{xv}_{n,\varrho}}(P)\bigr)
+&&\bigl(\because\ \blkref{def_qbar_variable_permutation}\bigr)\\
 &=\mathrm{mco}_a\Bigl(\sum_{b\in A}\mathrm{mk}_n\bigl(\mathrm{mco}_b(P)\bigr)\cdot\prod_{k\in\mathbb{N}_{<n}}\mathrm{xv}_{n,\varrho}(k)^{b(k)}\Bigr)
-&&\bigl(\because\ \blkref{def_qbar_variable_permutation}\text{、}\blkref{def_qbar_multivariate_substitution}\bigr)\\
+&&\bigl(\because\ \blkref{def_qbar_multivariate_substitution}\bigr)\\
 &=\mathrm{mco}_a\Bigl(\sum_{b\in A}\mathrm{mk}_n\bigl(\mathrm{mco}_b(P)\bigr)\cdot\mathrm{mon}_n\bigl(b\circ\varrho^{-1}\bigr)\Bigr)
 &&\bigl(\because\ \text{上の一つ目の式}\bigr)\\
 &=\sum_{b\in A}\mathrm{mco}_a\Bigl(\mathrm{mk}_n\bigl(\mathrm{mco}_b(P)\bigr)\cdot\mathrm{mon}_n\bigl(b\circ\varrho^{-1}\bigr)\Bigr)
