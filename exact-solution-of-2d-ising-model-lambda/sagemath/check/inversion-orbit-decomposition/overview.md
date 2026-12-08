@@ -85,6 +85,7 @@ $\mathfrak{S}^{\mathcal{O}}_L$ は $\mathfrak{S}_L$ を全列挙して
 | 実行日 | 結果 |
 |---|---|
 | 2026-08-09 | すべて通過（$L=1,2,3$。中間段の分割・互いに素であること・空でないことの記録を含む） |
+| 2026-12-09 | 集合の等式と個数の二段の等式を個別に検査し、$L=1,2,3$ の全対象で通過 |
 
 ```
 sage sagemath/check/inversion-orbit-decomposition/check.sage

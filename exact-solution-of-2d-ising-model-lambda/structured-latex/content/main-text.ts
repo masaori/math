@@ -55183,12 +55183,15 @@ J_2&:=\bigl\{\,(\tau,\tau')\in J_\varphi(O,O') \;\bigm|\; \tau\in O'\ \text{か�
                           "」は同じ条件である。",
                         ]),
                         paragraph([
-                          "最後に両辺の元の個数を取り、右辺の個数が ",
-                          ref("def_orbit_inversion_count"),
-                          " により ",
-                          math(String.raw`\mathrm{inv}_{O}(\varphi\!\restriction_{O})`),
-                          " であることを使えば、主張の第 2 の等式が出る。",
+                          "最後に両辺の元の個数を取る。",
                         ]),
+                        displayMath(String.raw`\begin{aligned}
+\bigl|\,\bigl\{\,(\tau,\tau')\in\mathrm{Inv}(\varphi) \;\bigm|\; \tau\in O\ \text{かつ}\ \tau'\in O\,\bigr\}\,\bigr|
+&=\bigl|\,\bigl\{\,(\tau,\tau')\in F(O,O) \;\bigm|\; \bigl(\varphi\!\restriction_{O}\bigr)(\tau')\prec\bigl(\varphi\!\restriction_{O}\bigr)(\tau)\,\bigr\}\,\bigr|
+&&(\because\ \text{直前の集合の等式})\\
+&=\mathrm{inv}_{O}\bigl(\varphi\!\restriction_{O}\bigr)
+&&(\because\ \blkref{def_orbit_inversion_count})
+\end{aligned}`),
                         paragraph([
                           math(String.raw`\varphi`),
                           " が軌道を保つことは、",

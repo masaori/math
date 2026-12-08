@@ -31,10 +31,7 @@
 #   L = 1, 2, 3 に限る。L = 4 では 16! 通りで走らせられない。この打ち切りは overview.md にも書く。
 
 import itertools
-import os
-
-_dir = os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else '.'
-load(os.path.join(_dir, '..', '..', '_shared', 'defs.sage'))
+load('sagemath/_shared/defs.sage')
 
 
 def column_translation(L, y):
@@ -205,7 +202,8 @@ def check_inner_is_restriction_inversions(L, perms, orbits, pairs):
                 if less_keys(L, phi[key_2], phi[key_1])
             }
             assert left == right, (L, '軌道の中の転倒対が制限の転倒対と一致しない')
-            assert len(left) == orbit_inversion_count(L, phi, o), (
+            assert len(left) == len(right), (L, '集合の等式から得る個数が一致しない')
+            assert len(right) == orbit_inversion_count(L, phi, o), (
                 L, '個数が inv_O(phi|_O) と一致しない')
     print(f'OK: L={L} で軌道の中の転倒対の集合 = 制限の転倒対の集合、個数 = inv_O(phi|_O)'
           f'（置換 {len(perms)} 個 x 軌道 {len(orbits)} 個。個数ではなく集合の等号で確認）')
