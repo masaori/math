@@ -573,8 +573,12 @@ v_p(mn)&=0
 v_p(a)-v_p(b)
 &=v_p(a)-v_p(b)+v_p(b')-v_p(b')
 &&\bigl(\because\ \mathbb Z\text{ の加法逆元の法則}\bigr)\\
+&=v_p(a)+\bigl(-v_p(b)+v_p(b')\bigr)-v_p(b')
+&&\bigl(\because\ \mathbb Z\text{ の加法の結合性}\bigr)\\
+&=v_p(a)+\bigl(v_p(b')-v_p(b)\bigr)-v_p(b')
+&&\bigl(\because\ \mathbb Z\text{ の加法の可換性}\bigr)\\
 &=v_p(a)+v_p(b')-v_p(b)-v_p(b')
-&&\bigl(\because\ \mathbb Z\text{ の加法の可換性と結合性}\bigr)\\
+&&\bigl(\because\ \mathbb Z\text{ の加法の結合性}\bigr)\\
 &=v_p(ab')-v_p(b)-v_p(b')
 &&\bigl(\because\ \blkref{def_prime_exponent}\bigr)\\
 &=v_p(a'b)-v_p(b)-v_p(b')

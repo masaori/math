@@ -84,7 +84,24 @@ def check_well_defined():
                 # 仮定: a1/b1 = a2/b2、すなわち a1 b2 = a2 b1（本文 Step 1）。
                 assert a1 * b2 == a2 * b1, (a1, b1, a2, b2)
                 for p in primes:
-                    # 本文 Step 2-4 の結論。
+                    va = prime_exponent(p, a1)
+                    vb = prime_exponent(p, b1)
+                    vap = prime_exponent(p, a2)
+                    vbp = prime_exponent(p, b2)
+                    proof_chain = [
+                        va - vb,
+                        va - vb + vbp - vbp,
+                        va + (-vb + vbp) - vbp,
+                        va + (vbp - vb) - vbp,
+                        va + vbp - vb - vbp,
+                        prime_exponent(p, a1 * b2) - vb - vbp,
+                        prime_exponent(p, a2 * b1) - vb - vbp,
+                        vap + vb - vb - vbp,
+                        vap - vbp,
+                    ]
+                    for left, right in zip(proof_chain, proof_chain[1:]):
+                        assert left == right, (p, a1, b1, a2, b2, left, right)
+                    # 本文の結論。
                     assert rational_exponent(p, a1, b1) == rational_exponent(p, a2, b2), (
                         p, a1, b1, a2, b2)
         # 既約表示から作った w_p が、Sage の factor が返す指数と一致すること
