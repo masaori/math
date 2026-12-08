@@ -3305,43 +3305,35 @@ N\cdot(\mu+\nu)
                         ],
                         proof: [
                           paragraph([
-                            ref("claim_rational_log_order_group_add_monotone"),
-                            " で仮定 ",
+                            "仮定 ",
                             math(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\mu`),
-                            " の両辺に ",
-                            math(String.raw`\nu:=(-\lambda)+(-\mu)`),
-                            " を足すと ",
-                            math(String.raw`\lambda+\bigl((-\lambda)+(-\mu)\bigr)\le_{\Lambda_{\mathbb{Q}}}\mu+\bigl((-\lambda)+(-\mu)\bigr)`),
-                            " である。その左辺と右辺をそれぞれ整える。",
+                            " に ",
+                            ref("claim_rational_log_order_group_add_monotone"),
+                            " を適用し、加法の逆元と単位元を ",
+                            ref("def_rational_log_order_group"),
+                            " のとおりに読む。",
                           ]),
                           displayMath(String.raw`\begin{aligned}
-\lambda+\bigl((-\lambda)+(-\mu)\bigr)
-&=\bigl(\lambda+(-\lambda)\bigr)+(-\mu)
-&&(\because\ \blkref{def_rational_log_order_group}\text{ の加法の結合則})\\
+-\mu
 &=0+(-\mu)
-&&(\because\ \blkref{def_rational_log_order_group}\text{ の逆元 }\lambda+(-\lambda)=0)\\
-&=-\mu
-&&(\because\ \blkref{def_rational_log_order_group}\text{ の加法の単位元})
-\end{aligned}`),
-                          displayMath(String.raw`\begin{aligned}
-\mu+\bigl((-\lambda)+(-\mu)\bigr)
+&&(\because\ \blkref{def_rational_log_order_group}\text{ の加法の単位元})\\
+&=\bigl(\lambda+(-\lambda)\bigr)+(-\mu)
+&&(\because\ \blkref{def_rational_log_order_group}\text{ の加法の逆元})\\
+&=\lambda+\bigl((-\lambda)+(-\mu)\bigr)
+&&(\because\ \blkref{def_rational_log_order_group}\text{ の加法の結合則})\\
+&\le_{\Lambda_{\mathbb{Q}}}\mu+\bigl((-\lambda)+(-\mu)\bigr)
+&&(\because\ \lambda\le_{\Lambda_{\mathbb{Q}}}\mu\text{ と }\blkref{claim_rational_log_order_group_add_monotone})\\
 &=\mu+\bigl((-\mu)+(-\lambda)\bigr)
 &&(\because\ \blkref{def_rational_log_order_group}\text{ の加法の交換則})\\
 &=\bigl(\mu+(-\mu)\bigr)+(-\lambda)
 &&(\because\ \blkref{def_rational_log_order_group}\text{ の加法の結合則})\\
 &=0+(-\lambda)
-&&(\because\ \blkref{def_rational_log_order_group}\text{ の逆元 }\mu+(-\mu)=0)\\
+&&(\because\ \blkref{def_rational_log_order_group}\text{ の加法の逆元})\\
 &=-\lambda
 &&(\because\ \blkref{def_rational_log_order_group}\text{ の加法の単位元})
 \end{aligned}`),
                           paragraph([
-                            "左辺が ",
-                            math(String.raw`-\mu`),
-                            "、右辺が ",
-                            math(String.raw`-\lambda`),
-                            " に等しいので、上の不等式は ",
-                            math(String.raw`-\mu\le_{\Lambda_{\mathbb{Q}}}-\lambda`),
-                            " である。使ったのは、加法単調性、",
+                            "使ったのは、加法単調性と ",
                             math(String.raw`\Lambda_{\mathbb{Q}}`),
                             " の加法の結合則・交換則・逆元・単位元だけであり、順序の定義の中身にも有理数倍にも触れない。実数体は現れない。",
                           ]),

@@ -120,26 +120,27 @@ for i in range(n):
         count_le_pairs += 1
         # 主張: λ ≤ μ ⟹ −μ ≤ −λ（決定手続きで判定）
         assert rational_log_order_le(qneg(mu), qneg(lam))
-        # 証明: ν := (−λ)+(−μ) を加法単調性で両辺に足す
-        nu = qadd(qneg(lam), qneg(mu))
-        assert rational_log_order_le(qadd(lam, nu), qadd(mu, nu))
-        # 左辺の三段: λ+((−λ)+(−μ)) = (λ+(−λ))+(−μ) = 0+(−μ) = −μ
-        l0 = qadd(lam, qadd(qneg(lam), qneg(mu)))
-        l1 = qadd(qadd(lam, qneg(lam)), qneg(mu))
-        l2 = qadd(zero, qneg(mu))
-        l3 = qneg(mu)
+        # 本文の式鎖: -μ = 0+(-μ) = (λ+(-λ))+(-μ) = λ+((-λ)+(-μ))
+        # ≤ μ+((-λ)+(-μ)) = μ+((-μ)+(-λ)) = (μ+(-μ))+(-λ) = 0+(-λ) = -λ
+        chain = [
+            qneg(mu),
+            qadd(zero, qneg(mu)),
+            qadd(qadd(lam, qneg(lam)), qneg(mu)),
+            qadd(lam, qadd(qneg(lam), qneg(mu))),
+            qadd(mu, qadd(qneg(lam), qneg(mu))),
+            qadd(mu, qadd(qneg(mu), qneg(lam))),
+            qadd(qadd(mu, qneg(mu)), qneg(lam)),
+            qadd(zero, qneg(lam)),
+            qneg(lam),
+        ]
         assert qadd(lam, qneg(lam)) == zero
-        assert l0 == l1 == l2 == l3
-        # 右辺の四段: μ+((−λ)+(−μ)) = μ+((−μ)+(−λ)) = (μ+(−μ))+(−λ) = 0+(−λ) = −λ
-        r0 = qadd(mu, qadd(qneg(lam), qneg(mu)))
-        r1 = qadd(mu, qadd(qneg(mu), qneg(lam)))
-        r2 = qadd(qadd(mu, qneg(mu)), qneg(lam))
-        r3 = qadd(zero, qneg(lam))
-        r4 = qneg(lam)
         assert qadd(mu, qneg(mu)) == zero
-        assert r0 == r1 == r2 == r3 == r4
-        # 整えた両辺の比較が主張そのもの
-        assert rational_log_order_le(l3, r4)
+        for k in range(3):
+            assert chain[k] == chain[k + 1]
+        assert rational_log_order_le(chain[3], chain[4])
+        for k in range(4, 8):
+            assert chain[k] == chain[k + 1]
+        assert rational_log_order_le(chain[0], chain[8])
 
 print("PASS: rational-log-order-group-neg-reverses-order (%d vectors, %d pairs with le, %d pairs without le, primes %s)"
       % (n, count_le_pairs, count_not_le_pairs, primes))
