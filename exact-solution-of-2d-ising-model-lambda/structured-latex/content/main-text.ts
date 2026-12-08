@@ -14602,8 +14602,18 @@ N_{k,l}
                       paragraph(["各 ", math(String.raw`\sigma\in\operatorname{Perm}_b(\mathcal J)`), " に対し、符号付き項を ", math(String.raw`T(\sigma):=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\sigma))}\prod_{i\in\mathcal J}B_{i,\sigma(i)}\in\overline{\mathbb Q}[x]`), " と置く。", ref("claim_block_diagonal_zero_terms"), " によりブロックを保たない置換の項は消える。"]),
                       displayMath(String.raw`\begin{aligned}
 \det_x(B)
+&=\sum_{\sigma\in\operatorname{Perm}(\mathcal J)}
+  \widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\sigma))}\prod_{i\in\mathcal J}B_{i,\sigma(i)}
+&&\bigl(\because\ \blkref{def_qbar_polynomial_determinant}\bigr)\\
+&=\sum_{\sigma\in\operatorname{Perm}(\mathcal J)}T(\sigma)
+&&\bigl(\because\ T\text{ の定義}\bigr)\\
 &=\sum_{\sigma\in\operatorname{Perm}_b(\mathcal J)}T(\sigma)
+  +\sum_{\sigma\in\operatorname{Perm}(\mathcal J)\setminus\operatorname{Perm}_b(\mathcal J)}T(\sigma)
+&&\bigl(\because\ \text{有限和の分割}\bigr)\\
+&=\sum_{\sigma\in\operatorname{Perm}_b(\mathcal J)}T(\sigma)+0
 &&\bigl(\because\ \blkref{claim_block_diagonal_zero_terms}\bigr)\\
+&=\sum_{\sigma\in\operatorname{Perm}_b(\mathcal J)}T(\sigma)
+&&\bigl(\because\ \overline{\mathbb Q}[x]\text{ の加法の単位元}\bigr)\\
 &=\sum_{\boldsymbol\tau\in\prod_{k\in\mathcal K}\operatorname{Perm}(\mathcal J_k)}T(\operatorname{Glue}(\boldsymbol\tau))
 &&\bigl(\because\ \blkref{claim_block_preserving_permutation_bijection}\text{ の全単射による再添字付け}\bigr)\\
 &=\sum_{\boldsymbol\tau\in\prod_{k\in\mathcal K}\operatorname{Perm}(\mathcal J_k)}\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\operatorname{Glue}(\boldsymbol\tau)))}\prod_{i\in\mathcal J}B_{i,\operatorname{Glue}(\boldsymbol\tau)(i)}
