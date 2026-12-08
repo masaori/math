@@ -30,15 +30,26 @@ def main():
         e2 = AA(h)
         v2 = e2 + a2
         assert a2 > 0 and d2 >= 0 and e2 > 0 and v2 > 0
-        assert AA(h) - a2 == d2
+        assert AA(h) - a2 == (AA(q) - AA(p)) - a2
+        assert (AA(q) - AA(p)) - a2 == (AA(q) - AA(p)) - (AA(q) - xc)
+        assert (AA(q) - AA(p)) - (AA(q) - xc) == d2
         assert AA(h) + a2 == v2
         assert AA(h) * AA(h) - (AA(q) - xc) * (AA(q) - xc) == d2 * v2
 
         r2 = AA(delta) - AA(h) * AA(h)
         z2 = r2 + d2 * v2
         assert r2 > 0 and z2 > 0
-        assert AA(delta) - (xc - AA(q)) * (xc - AA(q)) == z2
+        assert AA(delta) - (xc - AA(q)) * (xc - AA(q)) == AA(delta) - (AA(q) - xc) * (AA(q) - xc)
+        assert AA(delta) - (AA(q) - xc) * (AA(q) - xc) == (AA(delta) - AA(h) * AA(h)) + (AA(h) * AA(h) - (AA(q) - xc) * (AA(q) - xc))
+        assert (AA(delta) - AA(h) * AA(h)) + (AA(h) * AA(h) - (AA(q) - xc) * (AA(q) - xc)) == z2
         assert (xc - AA(q)) * (xc - AA(q)) < AA(delta)
+
+    polynomial_ring = PolynomialRing(QQ, names=('d', 'v'))
+    d, v = polynomial_ring.gens()
+    assert (d * d) * (v * v) == d * (d * (v * v))
+    assert d * (d * (v * v)) == d * ((d * v) * v)
+    assert d * ((d * v) * v) == d * (v * (d * v))
+    assert d * (v * (d * v)) == (d * v) * (d * v)
 
     print("挟み込み区間から取る臨界点の有理近似: 各式変形を AA/QQ で厳密検査して通過", flush=True)
 

@@ -106387,8 +106387,10 @@ q-p
                     ]),
                     displayMath(String.raw`\begin{aligned}
 h-a\cdot a
+&=(q-p)-a\cdot a
+&&\bigl(\because\ h=q-p\bigr)\\
 &=(q-p)-(q-x_c)
-&&\bigl(\because\ h=q-p\ \text{と }q-x_c=a\cdot a\bigr)\\
+&&\bigl(\because\ q-x_c=a\cdot a\bigr)\\
 &=x_c-p
 &&\bigl(\because\ R\text{ の四則}\bigr)\\
 &=d\cdot d
@@ -106412,8 +106414,14 @@ h\cdot h-(q-x_c)\cdot(q-x_c)
 &&\bigl(\because\ R\text{ の分配則（平方差の因数分解）}\bigr)\\
 &=(d\cdot d)\cdot(v\cdot v)
 &&\bigl(\because\ \text{上の二つの平方表示}\bigr)\\
+&=d\cdot\bigl(d\cdot(v\cdot v)\bigr)
+&&\bigl(\because\ R\text{ の積の結合則}\bigr)\\
+&=d\cdot\bigl((d\cdot v)\cdot v\bigr)
+&&\bigl(\because\ R\text{ の積の結合則}\bigr)\\
+&=d\cdot\bigl(v\cdot(d\cdot v)\bigr)
+&&\bigl(\because\ R\text{ の積の可換則}\bigr)\\
 &=(d\cdot v)\cdot(d\cdot v)
-&&\bigl(\because\ R\text{ の積の可換則と結合則}\bigr)
+&&\bigl(\because\ R\text{ の積の結合則}\bigr)
 \end{aligned}`),
                     paragraph([
                       math(String.raw`h\cdot h<\delta`), " は ", math(String.raw`\mathbb{Q}`),
@@ -106430,8 +106438,10 @@ h\cdot h-(q-x_c)\cdot(q-x_c)
                     ]),
                     displayMath(String.raw`\begin{aligned}
 \delta-(x_c-q)\cdot(x_c-q)
+&=\delta-(q-x_c)\cdot(q-x_c)
+&&\bigl(\because\ R\text{ で負元の平方は元の平方に等しい}\bigr)\\
 &=(\delta-h\cdot h)+\bigl(h\cdot h-(q-x_c)\cdot(q-x_c)\bigr)
-&&\bigl(\because\ (x_c-q)^2=(q-x_c)^2\text{ と }R\text{ の四則}\bigr)\\
+&&\bigl(\because\ R\text{ の四則}\bigr)\\
 &=r\cdot r+(d\cdot v)\cdot(d\cdot v)
 &&\bigl(\because\ \text{上の二つの平方表示}\bigr)\\
 &=z\cdot z
