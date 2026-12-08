@@ -965,14 +965,28 @@ v_p(a)-v_p(b)
                                 math(String.raw`v_p`),
                                 " は ",
                                 ref("def_prime_exponent"),
-                                "）。",
+                                "）。移項に使う等式を先に示す。",
                               ]),
+                              displayMath(String.raw`\begin{aligned}
+v_p(a)
+&=v_p(a)+0
+&&\bigl(\because\ \mathbb Z\text{ の加法単位元}\bigr)\\
+&=v_p(a)+(-v_p(b)+v_p(b))
+&&\bigl(\because\ \mathbb Z\text{ の加法逆元}\bigr)\\
+&=(v_p(a)+(-v_p(b)))+v_p(b)
+&&\bigl(\because\ \mathbb Z\text{ の加法の結合則}\bigr)\\
+&=(v_p(a)-v_p(b))+v_p(b)
+&&\bigl(\because\ \mathbb Z\text{ の減法の定義}\bigr)\\
+&=w_p(q)+v_p(b)
+&&\bigl(\because\ \blkref{def_rational_log}\bigr)
+\end{aligned}`),
+                              paragraph(["この等式を使うと、"]),
                               displayMath(String.raw`\begin{aligned}
 v_p(ab')
 &=v_p(a)+v_p(b')
 &&\bigl(\because\ \blkref{def_prime_exponent}\text{ の指数の加法性}\bigr)\\
 &=\bigl(w_p(q)+v_p(b)\bigr)+v_p(b')
-&&\bigl(\because\ \blkref{def_rational_log}\text{ の }w_p(q)=v_p(a)-v_p(b)\text{ を移項}\bigr)\\
+&&\bigl(\because\ \text{上で示した }v_p(a)=w_p(q)+v_p(b)\bigr)\\
 &=\bigl(w_p(q')+v_p(b)\bigr)+v_p(b')
 &&\bigl(\because\ \log q=\log q'\text{ を素数 }p\text{ で読むと }w_p(q)=w_p(q')\quad\blkref{def_rational_log}\bigr)\\
 &=\bigl(v_p(a')-v_p(b')+v_p(b)\bigr)+v_p(b')

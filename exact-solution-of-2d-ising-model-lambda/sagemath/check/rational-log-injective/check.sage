@@ -26,6 +26,11 @@ for (a, b), (a2, b2) in product(reps, reps):
     for p in ps:
         wq = v(p, a) - v(p, b)
         wq2 = v(p, a2) - v(p, b2)
+        assert v(p, a) == v(p, a) + 0
+        assert v(p, a) + 0 == v(p, a) + (-v(p, b) + v(p, b))
+        assert v(p, a) + (-v(p, b) + v(p, b)) == (v(p, a) + (-v(p, b))) + v(p, b)
+        assert (v(p, a) + (-v(p, b))) + v(p, b) == (v(p, a) - v(p, b)) + v(p, b)
+        assert (v(p, a) - v(p, b)) + v(p, b) == wq + v(p, b)
         # 証明の一続きの計算の各行（仮定 log q = log q' を使う行は仮定が成り立つときだけ）
         assert v(p, a * b2) == v(p, a) + v(p, b2)
         assert v(p, a) + v(p, b2) == (wq + v(p, b)) + v(p, b2)
