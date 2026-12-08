@@ -37695,8 +37695,12 @@ d&(e=a\text{ のとき})\\
 \mathrm{vs}_{\varrho}(\mathrm{es}_{n,j})
 &=\mathrm{vs}_{\varrho}\Bigl(\sum_{S\subseteq\mathbb{N}_{<n}:\ |S|=j}\ \prod_{k\in S}X^{(n)}_k\Bigr)
 &&\bigl(\because\ \blkref{def_qbar_elementary_symmetric_polynomial}\bigr)\\
+&=\mathrm{ms}_{\mathrm{xv}_{n,\varrho}}\Bigl(\sum_{S\subseteq\mathbb{N}_{<n}:\ |S|=j}\ \prod_{k\in S}X^{(n)}_k\Bigr)
+&&\bigl(\because\ \blkref{def_qbar_variable_permutation}\bigr)\\
+&=\sum_{S\subseteq\mathbb{N}_{<n}:\ |S|=j}\ \prod_{k\in S}\mathrm{ms}_{\mathrm{xv}_{n,\varrho}}\bigl(X^{(n)}_k\bigr)
+&&\bigl(\because\ \blkref{def_qbar_multivariate_substitution}\text{ の代入は有限和と有限積を保つ}\bigr)\\
 &=\sum_{S\subseteq\mathbb{N}_{<n}:\ |S|=j}\ \prod_{k\in S}\mathrm{vs}_{\varrho}\bigl(X^{(n)}_k\bigr)
-&&\bigl(\because\ \blkref{def_qbar_variable_permutation}\text{ の }\mathrm{vs}_{\varrho}\text{ は }\blkref{def_qbar_multivariate_substitution}\text{ の代入で、有限和と有限積を保つ}\bigr)\\
+&&\bigl(\because\ \blkref{def_qbar_variable_permutation}\bigr)\\
 &=\sum_{S\subseteq\mathbb{N}_{<n}:\ |S|=j}\ \prod_{k\in S}X^{(n)}_{\varrho(k)}
 &&\bigl(\because\ \blkref{def_qbar_variable_permutation}\text{ の }\mathrm{vs}_{\varrho}(X^{(n)}_k)=X^{(n)}_{\varrho(k)}\bigr)\\
 &=\sum_{S\subseteq\mathbb{N}_{<n}:\ |S|=j}\ \prod_{i\in\varrho(S)}X^{(n)}_i

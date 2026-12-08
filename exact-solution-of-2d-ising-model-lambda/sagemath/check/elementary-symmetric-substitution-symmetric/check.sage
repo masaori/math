@@ -88,7 +88,7 @@ for (n, m, p) in [(1, 2, 1), (2, 2, 3), (3, 2, 2), (2, 3, 1)]:
         # Sage の代入（環準同型）とも一致すること。
         check(line5 == Rp(Q(*comp)) if n > 0 else True, "composition vs sage subs")
 
-# 基本対称式の対称性: 二つの準備と六つの等号。
+# 基本対称式の対称性: 二つの準備と八つの等号。
 for n in range(0, 5):
     R = ring(n)
     X = R.gens()
@@ -105,11 +105,18 @@ for n in range(0, 5):
             check(all(len(T) == j for T in images), "prep2 card")
             check(set(images) == set(subsets) and len(set(images)) == len(subsets), "prep2 bijective")
             check(all(frozenset(rinv[i] for i in img(S)) == S for S in subsets), "prep2 inverse")
-            l1 = vs(R, rho, sum((prod((X[k] for k in S), R(1)) for S in subsets), R(0)))
+            summation = sum((prod((X[k] for k in S), R(1)) for S in subsets), R(0))
+            xv = [X[rho[k]] for k in range(n)]
+            l1 = vs(R, rho, summation)
+            l1a = ms(xv, summation, R)
+            l1b = sum((prod((ms(xv, X[k], R) for k in S), R(1)) for S in subsets), R(0))
             l2 = sum((prod((vs(R, rho, X[k]) for k in S), R(1)) for S in subsets), R(0))
             l3 = sum((prod((X[rho[k]] for k in S), R(1)) for S in subsets), R(0))
             l4 = sum((prod((X[i] for i in img(S)), R(1)) for S in subsets), R(0))
             l5 = sum((prod((X[i] for i in T), R(1)) for T in subsets), R(0))
+            check(l1 == l1a, "es permutation definition n=%d j=%d" % (n, j))
+            check(l1a == l1b, "es substitution sum product n=%d j=%d" % (n, j))
+            check(l1b == l2, "es variable permutation factors n=%d j=%d" % (n, j))
             check(vs(R, rho, es(R, j)) == l1 == l2 == l3 == l4 == l5 == es(R, j), "es symmetric n=%d j=%d" % (n, j))
 
 # 基本対称式への代入の対称性: 準備の四つの等号と主張の四つの等号。
