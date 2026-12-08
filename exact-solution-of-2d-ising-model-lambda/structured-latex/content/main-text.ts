@@ -105985,12 +105985,28 @@ d_{1}(L)
 D
 &=\left(2\cdot(u\cdot u)+2\cdot(v\cdot v)\right)-(u+v)\cdot(u+v)
 &&(\because\ D\ \text{の定め方})\\
+&=\left(2\cdot(u\cdot u)+2\cdot(v\cdot v)\right)-\left((u+v)\cdot u+(u+v)\cdot v\right)
+&&(\because\ R\ \text{の分配則})\\
+&=\left(2\cdot(u\cdot u)+2\cdot(v\cdot v)\right)-\left((u\cdot u+v\cdot u)+(u\cdot v+v\cdot v)\right)
+&&(\because\ R\ \text{の分配則})\\
+&=\left(2\cdot(u\cdot u)+2\cdot(v\cdot v)\right)-\left((u\cdot u+u\cdot v)+(u\cdot v+v\cdot v)\right)
+&&(\because\ R\ \text{の積の可換則})\\
+&=\left(2\cdot(u\cdot u)+2\cdot(v\cdot v)\right)-\left(u\cdot u+(u\cdot v+u\cdot v)+v\cdot v\right)
+&&(\because\ R\ \text{の加法の結合則})\\
 &=\left(2\cdot(u\cdot u)+2\cdot(v\cdot v)\right)-\left(u\cdot u+2\cdot(u\cdot v)+v\cdot v\right)
-&&(\because\ R\ \text{の分配則と積の可換則（展開）})\\
+&&(\because\ 2:=1+1\text{ と }R\text{ の分配則})\\
+&=\left((u\cdot u+u\cdot u)+(v\cdot v+v\cdot v)\right)-\left(u\cdot u+2\cdot(u\cdot v)+v\cdot v\right)
+&&(\because\ 2:=1+1\text{ と }R\text{ の分配則})\\
 &=u\cdot u-2\cdot(u\cdot v)+v\cdot v
-&&(\because\ R\ \text{の加法（同じ項をまとめ、}2:=1+1\text{）})\\
+&&(\because\ R\ \text{の加法の結合則・可換則と加法逆元})\\
+&=u\cdot u-(u\cdot v+u\cdot v)+v\cdot v
+&&(\because\ 2:=1+1\text{ と }R\text{ の分配則})\\
+&=(u\cdot u-u\cdot v)-(u\cdot v-v\cdot v)
+&&(\because\ R\ \text{の加法の結合則と加法逆元})\\
+&=u\cdot(u-v)-v\cdot(u-v)
+&&(\because\ R\ \text{の分配則})\\
 &=(u-v)\cdot(u-v)
-&&(\because\ R\ \text{の分配則と積の可換則（因数分解）})
+&&(\because\ R\ \text{の分配則})
 \end{aligned}`),
                     paragraph([
                       "である。", math(String.raw`u=v`), " かどうかで場合に分ける。",
