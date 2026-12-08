@@ -25,8 +25,7 @@
 
 import os
 
-_dir = os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else '.'
-load(os.path.join(_dir, '..', '..', '_shared', 'defs.sage'))
+load(os.path.join(os.getcwd(), 'sagemath', '_shared', 'defs.sage'))
 
 
 def column_translation(L, y):
@@ -101,17 +100,35 @@ def check_shift_matrix_shape(L):
 
 
 def check_left_multiplication(L):
-    """2: (UA)_{tau,tau''} = A_{S(tau),tau''}。"""
+    """claim_shift_matrix_left の各等号を ZZ[x] で確かめる。"""
     U = shift_matrix(L)
     keys = row_matrix_keys(L)
     for name, A in test_matrices(L):
         product = row_matrix_product(L, U, A)
         for key in keys:
             shifted_key = row_config_key(L, row_shift(L, row_config_from_key(key)))
+            other_keys = [other for other in keys if other != shifted_key]
             for key_end in keys:
-                assert product[(key, key_end)] == A[(shifted_key, key_end)], \
-                    (L, name, key, key_end)
-    print(f'OK: L={L} で (UA)_{{tau,tau\'\'}} = A_{{S(tau),tau\'\'}}（行列 3 種、全成分）')
+                rest = lambda coefficient: sum(
+                    (coefficient(other) * A[(other, key_end)] for other in other_keys),
+                    const_poly(0),
+                )
+                stages = [
+                    product[(key, key_end)],
+                    sum((U[(key, other)] * A[(other, key_end)] for other in keys), const_poly(0)),
+                    U[(key, shifted_key)] * A[(shifted_key, key_end)] + rest(lambda other: U[(key, other)]),
+                    const_poly(1) * A[(shifted_key, key_end)] + rest(lambda other: U[(key, other)]),
+                    const_poly(1) * A[(shifted_key, key_end)] + rest(lambda other: const_poly(0)),
+                    PolynomialRingZx(1) * A[(shifted_key, key_end)] + rest(lambda other: const_poly(0)),
+                    A[(shifted_key, key_end)] + rest(lambda other: const_poly(0)),
+                    A[(shifted_key, key_end)] + rest(lambda other: PolynomialRingZx(0)),
+                    A[(shifted_key, key_end)] + sum((PolynomialRingZx(0) for _ in other_keys), const_poly(0)),
+                    A[(shifted_key, key_end)] + PolynomialRingZx(0),
+                    A[(shifted_key, key_end)],
+                ]
+                for step, (left, right) in enumerate(zip(stages, stages[1:])):
+                    assert left == right, (L, name, key, key_end, step, left, right)
+    print(f'OK: L={L} で claim_shift_matrix_left の全等号（行列 3 種、全成分）')
 
 
 def check_right_multiplication(L):

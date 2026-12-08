@@ -24,6 +24,7 @@ $U_{\tau,\tau'}=\kappa(1)\ (\tau'=S(\tau))$、$\kappa(0)$（それ以外）を�
    各行にちょうど 1 つだけ $\kappa(1)$ が現れること（$S$ が写像であることの帰結）。
    あわせて各列にもちょうど 1 つであること（$S$ が全単射であることの帰結）も見る。
 2. `claim_shift_matrix_left`。$(UA)_{\tau,\tau''}=A_{S(\tau),\tau''}$。
+   行列積の展開から結論まで、本文の連続する各等号も個別に照合する。
 3. `claim_shift_matrix_right`。$(AU)_{\tau,\tau''}=A_{\tau,S'(\tau'')}$。
 4. `theorem_shift_matrix_commutes`。$UT=TU$（全成分の一致）。
 
@@ -65,6 +66,7 @@ $L\le4$ については成分は**総当たり**である。$L$ の全体は無�
 | 実行日 | 結果 |
 |---|---|
 | 2026-08-08 | すべて通過（$L=1,2,3,4$。上の 1〜4 と「主張が空でないことの確認」） |
+| 2026-12-08 | `claim_shift_matrix_left` の各等号を $L=1,2,3,4$、行列 3 種の全成分で厳密計算し、すべて通過 |
 
 ```
 sage sagemath/check/shift-matrix/check.sage

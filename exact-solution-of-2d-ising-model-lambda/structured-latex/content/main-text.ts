@@ -50657,17 +50657,25 @@ T_{S(\tau),S(\tau')}
   +\sum_{\substack{\tau'\in R_L\\ \tau'\ne S(\tau)}}U_{\tau,\tau'}\,A_{\tau',\tau''}
 &&(\because\ R_L\ \text{を}\ \{S(\tau)\}\ \text{とその補集合へ分けた})\\
 &=\kappa(1)\cdot A_{S(\tau),\tau''}
+  +\sum_{\substack{\tau'\in R_L\\ \tau'\ne S(\tau)}}U_{\tau,\tau'}\,A_{\tau',\tau''}
+&&(\because\ \blkref{def_shift_matrix}\ \text{を}\ \tau'=S(\tau)\ \text{へ適用})\\
+&=\kappa(1)\cdot A_{S(\tau),\tau''}
   +\sum_{\substack{\tau'\in R_L\\ \tau'\ne S(\tau)}}\kappa(0)\cdot A_{\tau',\tau''}
-&&(\because\ \blkref{def_shift_matrix}\ \text{を 2 箇所へ適用})\\
-&=A_{S(\tau),\tau''}
+&&(\because\ \blkref{def_shift_matrix}\ \text{を}\ \tau'\ne S(\tau)\ \text{へ適用})\\
+&=1\cdot A_{S(\tau),\tau''}
   +\sum_{\substack{\tau'\in R_L\\ \tau'\ne S(\tau)}}\kappa(0)\cdot A_{\tau',\tau''}
 &&(\because\ \blkref{def_constant_polynomial}\ \text{の}\ \kappa(1)\ \text{は}\ \mathbb{Z}[x]\ \text{の単位元})\\
-&=A_{S(\tau),\tau''}+\sum_{\substack{\tau'\in R_L\\ \tau'\ne S(\tau)}}\kappa(0)
-&&(\because\ \blkref{def_constant_polynomial}\ \text{の}\ \kappa(0)\ \text{は零元で、零元と任意の元の積は零元})\\
-&=A_{S(\tau),\tau''}+\kappa(0)
+&=A_{S(\tau),\tau''}
+  +\sum_{\substack{\tau'\in R_L\\ \tau'\ne S(\tau)}}\kappa(0)\cdot A_{\tau',\tau''}
+&&(\because\ \mathbb{Z}[x]\ \text{の乗法単位元の性質})\\
+&=A_{S(\tau),\tau''}+\sum_{\substack{\tau'\in R_L\\ \tau'\ne S(\tau)}}0\cdot A_{\tau',\tau''}
+&&(\because\ \blkref{def_constant_polynomial}\ \text{の}\ \kappa(0)\ \text{は零元})\\
+&=A_{S(\tau),\tau''}+\sum_{\substack{\tau'\in R_L\\ \tau'\ne S(\tau)}}0
+&&(\because\ \mathbb{Z}[x]\ \text{の零元と任意の元の積は零元})\\
+&=A_{S(\tau),\tau''}+0
 &&(\because\ \text{零元の有限個の和は零元})\\
 &=A_{S(\tau),\tau''}
-&&(\because\ \blkref{def_constant_polynomial}\ \text{の}\ \kappa(0)\ \text{は零元})
+&&(\because\ \mathbb{Z}[x]\ \text{の加法単位元の性質})
 \end{aligned}`),
                         paragraph(["を得る。"]),
                         paragraph([
