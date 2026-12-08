@@ -35,4 +35,15 @@ assert witnesses == 2, witnesses
 assert all(ZZ(4) + c * ZZ(0) in TARGET for c in (1, 2, 3))
 assert all(ZZ(-4) + c * ZZ(0) in TARGET for c in (1, 2, 3))
 
+# b=0 を得た後の本文の四つの等号を整数 a の各値で検査する。
+for a in range(-40, 41):
+    a_z = ZZ(a)
+    b_z = ZZ(0)
+    row0 = a_z + b_z
+    row1 = (a_z + b_z) + b_z
+    row2 = a_z + 2 * b_z
+    row3 = (a_z + 2 * b_z) + b_z
+    row4 = a_z + 3 * b_z
+    assert row0 == row1 == row2 == row3 == row4, a_z
+
 print("PASS: pairs_checked =", pairs_checked, "witnesses =", witnesses)

@@ -4316,11 +4316,21 @@ a+2b&=(a+b)+b
                           " なので仮定に反する。従って ", math(String.raw`b=-8`), " も起こらない。",
                         ]),
                         paragraph([
-                          "以上により ", math(String.raw`b=0`), " である。このとき ",
-                          math(String.raw`a+2b=(a+b)+b=a+b`), " と ",
-                          math(String.raw`a+3b=(a+2b)+b=a+2b`),
-                          "（いずれも ", math(String.raw`\mathbb Z`),
-                          " の四則）から三項は一致する。全過程は整数の四則と有限集合の全列挙だけで閉じ、",
+                          "以上により ", math(String.raw`b=0`), " である。このとき",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+a+b
+&=(a+b)+b
+&&\bigl(\because\ b=0\bigr)\\
+&=a+2b
+&&\bigl(\because\ \mathbb Z\text{ の加法と整数倍の定義}\bigr)\\
+&=(a+2b)+b
+&&\bigl(\because\ b=0\bigr)\\
+&=a+3b
+&&\bigl(\because\ \mathbb Z\text{ の加法と整数倍の定義}\bigr)
+\end{aligned}`),
+                        paragraph([
+                          "なので三項は一致する。全過程は整数の四則と有限集合の全列挙だけで閉じ、",
                           "実数体も複素数体も現れない。この補題は、周期数 ",
                           math(String.raw`c=1,2,3`),
                           " の一側閉包の循環総回転数（正負 4）を比較して、一周期あたりの回転の寄与が零であることを取り出すために引く。",
