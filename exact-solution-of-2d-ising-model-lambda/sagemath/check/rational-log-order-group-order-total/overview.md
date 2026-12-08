@@ -15,9 +15,10 @@ $\lambda,\mu\in\Lambda_{\mathbb Q}$（零写像を含む）の全ての組につ
 
 - $N:=N_\lambda N_\mu\ge1$ が $\lambda$ と $\mu$ の両方の共通分母で、証人が $N_\mu\lambda_{N_\lambda}$ と
   $N_\lambda\mu_{N_\mu}$ であること（`claim_common_common_denominator_exists`）。
+- $N\ge N_\mu\ge1$ の各不等式と乗法単位元の等式。
 - その証人について $\lambda_N\le_\Lambda\mu_N$ または $\mu_N\le_\Lambda\lambda_N$（`claim_log_order_group_linear_order` の比較可能性）。
 - `def_rational_log_order_group_order` をこの $N$ で読んだ判定が両向きとも決定手続きと一致し、
-  $\lambda\le_{\Lambda_{\mathbb Q}}\mu$ または $\mu\le_{\Lambda_{\mathbb Q}}\lambda$ であること。
+  それぞれの場合に $\lambda\le_{\Lambda_{\mathbb Q}}\mu$ または $\mu\le_{\Lambda_{\mathbb Q}}\lambda$ であること。
 
 $\le_\Lambda$ は $\operatorname{rat}_\Lambda$ の値（正の有理数）の比較で計算する。
 

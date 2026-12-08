@@ -3058,9 +3058,18 @@ N&=(N_{\lambda}N_{\mu})N_{\nu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合
                                 math(String.raw`N_{\lambda},N_{\mu}\in\mathbb{N}`),
                                 " はどちらも ",
                                 math(String.raw`1`),
-                                " 以上なので ",
-                                math(String.raw`N:=N_{\lambda}N_{\mu}\ge1`),
-                                " であり、",
+                                " 以上である。",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+N:=N_{\lambda}N_{\mu}
+&\ge 1\cdot N_{\mu}
+&&\bigl(\because\ N_{\lambda}\ge1,\ N_{\mu}\ge1\text{ と整数の積の単調性}\bigr)\\
+&=N_{\mu}
+&&\bigl(\because\ 1\text{ は整数の乗法単位元}\bigr)\\
+&\ge1
+&&\bigl(\because\ N_{\mu}\ge1\bigr)
+\end{aligned}`),
+                              paragraph([
                                 ref("claim_common_common_denominator_exists"),
                                 " により ",
                                 math(String.raw`N`),
@@ -3080,15 +3089,17 @@ N&=(N_{\lambda}N_{\mu})N_{\nu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合
                                 math(String.raw`\lambda_N\le_{\Lambda}\mu_N`),
                                 " または ",
                                 math(String.raw`\mu_N\le_{\Lambda}\lambda_N`),
-                                " が成り立つ。前者なら ",
-                                ref("def_rational_log_order_group_order"),
-                                " を共通分母 ",
-                                math(String.raw`N`),
-                                " で読んで ",
-                                math(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\mu`),
-                                "、後者なら同じく ",
-                                math(String.raw`\mu\le_{\Lambda_{\mathbb{Q}}}\lambda`),
-                                " である。",
+                                " が成り立つ。前者の場合は",
+                              ]),
+                              displayMath(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\mu
+\qquad\bigl(\because\ N\text{ は両元の共通分母、}\lambda_N\le_{\Lambda}\mu_N\text{ と }\blkref{def_rational_log_order_group_order}\bigr)`),
+                              paragraph([
+                                "後者の場合は",
+                              ]),
+                              displayMath(String.raw`\mu\le_{\Lambda_{\mathbb{Q}}}\lambda
+\qquad\bigl(\because\ N\text{ は両元の共通分母、}\mu_N\le_{\Lambda}\lambda_N\text{ と }\blkref{def_rational_log_order_group_order}\bigr)`),
+                              paragraph([
+                                "したがって両元は比較可能である。",
                               ]),
                               paragraph([
                                 "使ったのは、二元に共通の共通分母の存在と ",

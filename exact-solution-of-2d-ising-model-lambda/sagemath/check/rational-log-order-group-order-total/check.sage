@@ -89,6 +89,8 @@ count_pairs = 0
 for i in range(n):
     for j in range(n):
         N = N_all[i] * N_all[j]
+        assert N >= N_all[j]
+        assert N_all[j] >= 1
         assert N >= 1
         wi = zsmul(N_all[j], nu_all[i])
         wj = zsmul(N_all[i], nu_all[j])
@@ -98,6 +100,10 @@ for i in range(n):
         # 定義を共通分母 N で読んだ判定が決定手続きと一致する
         assert log_order_le(wi, wj) == LE[i][j]
         assert log_order_le(wj, wi) == LE[j][i]
+        if log_order_le(wi, wj):
+            assert LE[i][j]
+        if log_order_le(wj, wi):
+            assert LE[j][i]
         assert LE[i][j] or LE[j][i]                       # 比較可能性
         count_pairs += 1
 
