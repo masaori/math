@@ -4159,8 +4159,10 @@ g_c(a_n)-g_c(a_1)
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \rho_{-k}(\rho_k(j))
+&=\rho_{-k}([j+k]_m)
+&&\bigl(\because\ \rho_k\text{ の定義}\bigr)\\
 &=\bigl[[j+k]_m-k\bigr]_m
-&&\bigl(\because\ \rho_k,\rho_{-k}\text{ の定義}\bigr)\\
+&&\bigl(\because\ \rho_{-k}\text{ の定義}\bigr)\\
 &=[j+k-k]_m
 &&\bigl(\because\ \text{合同な整数の余りの一意性}\bigr)\\
 &=[j]_m
@@ -4168,8 +4170,10 @@ g_c(a_n)-g_c(a_1)
 &=j
 &&\bigl(\because\ j\in I_m\text{ と余りの一意性}\bigr)\\
 \rho_k(\rho_{-k}(j))
+&=\rho_k([j-k]_m)
+&&\bigl(\because\ \rho_{-k}\text{ の定義}\bigr)\\
 &=\bigl[[j-k]_m+k\bigr]_m
-&&\bigl(\because\ \rho_{-k},\rho_k\text{ の定義}\bigr)\\
+&&\bigl(\because\ \rho_k\text{ の定義}\bigr)\\
 &=[j-k+k]_m
 &&\bigl(\because\ \text{合同な整数の余りの一意性}\bigr)\\
 &=[j]_m
@@ -4183,8 +4187,10 @@ g_c(a_n)-g_c(a_1)
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \rho_k(\rho_1(j))
+&=\rho_k([j+1]_m)
+&&\bigl(\because\ \rho_1\text{ の定義}\bigr)\\
 &=\bigl[[j+1]_m+k\bigr]_m
-&&\bigl(\because\ \rho_1,\rho_k\text{ の定義}\bigr)\\
+&&\bigl(\because\ \rho_k\text{ の定義}\bigr)\\
 &=[j+1+k]_m
 &&\bigl(\because\ \text{合同な整数の余りの一意性}\bigr)\\
 &=[j+(1+k)]_m
