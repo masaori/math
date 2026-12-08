@@ -585,8 +585,14 @@ v_p(a)-v_p(b)
 &&\bigl(\because\ ab'=a'b\bigr)\\
 &=v_p(a')+v_p(b)-v_p(b)-v_p(b')
 &&\bigl(\because\ \blkref{def_prime_exponent}\bigr)\\
+&=\bigl(\bigl(v_p(a')+v_p(b)\bigr)+\bigl(-v_p(b)\bigr)\bigr)-v_p(b')
+&&\bigl(\because\ \mathbb Z\text{ の減法の定義}\bigr)\\
+&=\bigl(v_p(a')+\bigl(v_p(b)+\bigl(-v_p(b)\bigr)\bigr)\bigr)-v_p(b')
+&&\bigl(\because\ \mathbb Z\text{ の加法の結合則}\bigr)\\
+&=\bigl(v_p(a')+0\bigr)-v_p(b')
+&&\bigl(\because\ \mathbb Z\text{ の加法逆元の法則}\bigr)\\
 &=v_p(a')-v_p(b')
-&&\bigl(\because\ \mathbb Z\text{ の加法逆元の法則}\bigr)
+&&\bigl(\because\ \mathbb Z\text{ の加法単位元の法則}\bigr)
 \end{aligned}`),
                               paragraph([
                                 "以上は整数の演算と素因数分解の一意性だけからなり、実数体も複素数体も現れない。",

@@ -97,6 +97,9 @@ def check_well_defined():
                         prime_exponent(p, a1 * b2) - vb - vbp,
                         prime_exponent(p, a2 * b1) - vb - vbp,
                         vap + vb - vb - vbp,
+                        ((vap + vb) + (-vb)) - vbp,
+                        (vap + (vb + (-vb))) - vbp,
+                        (vap + ZZ(0)) - vbp,
                         vap - vbp,
                     ]
                     for left, right in zip(proof_chain, proof_chain[1:]):
