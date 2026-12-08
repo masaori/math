@@ -42,6 +42,11 @@ def main():
         assert terms[0] == R(f[0]) * R.zero()
         assert terms[0] == R.zero()
         for k in range(1, n):
+            assert f[k] == (t^n)[k] + R(-1)[k]
+            assert (t^n)[k] == 0
+            assert f[k] == QQbar(0) + R(-1)[k]
+            assert R(-1)[k] == 0
+            assert f[k] == QQbar(0) + QQbar(0)
             assert f[k] == QQbar(0)
             assert terms[k] == R(QQbar(0)) * K(w, k)
             assert terms[k] == R.zero() * K(w, k)

@@ -11568,8 +11568,14 @@ n
                                 ref("def_qbar_constant_embedding"), " から",
                               ]),
                               displayMath(String.raw`\begin{aligned}
-\mathrm{ac}_k(f)&=0
-&&(\because\ f=t^{\,n}+\widehat{-1},\ 1\leq k<n,\ \blkref{claim_qbar_poly_indeterminate_power_coefficient},\ \blkref{def_qbar_constant_embedding})\\
+\mathrm{ac}_k(f)&=\mathrm{ac}_k(t^{\,n})+\mathrm{ac}_k(\widehat{-1})
+&&(\because\ f=t^{\,n}+\widehat{-1},\ \blkref{def_qbar_polynomial_ring}\text{ の和の係数})\\
+&=0+\mathrm{ac}_k(\widehat{-1})
+&&(\because\ 1\leq k<n\text{ と }\blkref{claim_qbar_poly_indeterminate_power_coefficient})\\
+&=0+0
+&&(\because\ k>0\text{ と }\blkref{def_qbar_constant_embedding})\\
+&=0
+&&(\because\ \overline{\mathbb{Q}}\text{ の加法の単位元})\\
 \widehat{\mathrm{ac}_k(f)}\,K_k(w)
 &=\widehat{0}\,K_k(w)
 &&(\because\ \mathrm{ac}_k(f)=0)\\
