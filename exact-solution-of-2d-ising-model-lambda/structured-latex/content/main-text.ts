@@ -13124,10 +13124,14 @@ k
 &&(\because\ g\ \text{の取り方})\\
 &=\mathrm{aev}_{w}\bigl((t-\widehat{w})^{m}\cdot(t-\widehat{w})\cdot g\bigr)
 &&(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の冪の約束})\\
+&=\mathrm{aev}_{w}\bigl((t-\widehat{w})^{m}\cdot(t-\widehat{w})\bigr)\cdot\mathrm{aev}_{w}(g)
+&&(\because\ \blkref{def_qbar_poly_evaluation}\ \text{の}\ \mathrm{aev}_{w}\ \text{が積を保つこと})\\
 &=\mathrm{aev}_{w}\bigl((t-\widehat{w})^{m}\bigr)\cdot\mathrm{aev}_{w}(t-\widehat{w})\cdot\mathrm{aev}_{w}(g)
-&&(\because\ \blkref{def_qbar_poly_evaluation}\ \text{の}\ \mathrm{aev}_{w}\ \text{が積を保つことを二回})\\
+&&(\because\ \blkref{def_qbar_poly_evaluation}\ \text{の}\ \mathrm{aev}_{w}\ \text{が積を保つこと})\\
 &=\mathrm{aev}_{w}\bigl((t-\widehat{w})^{m}\bigr)\cdot 0\cdot\mathrm{aev}_{w}(g)
 &&(\because\ \text{上の準備})\\
+&=0\cdot\mathrm{aev}_{w}(g)
+&&(\because\ \overline{\mathbb{Q}}\ \text{の零元との積})\\
 &=0
 &&(\because\ \overline{\mathbb{Q}}\ \text{の零元との積})
 \end{aligned}`),

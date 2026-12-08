@@ -6,8 +6,8 @@
 
 - 準備: $\mathrm{aev}_w(t-\widehat{w})=\mathrm{aev}_w(t)-\mathrm{aev}_w(\widehat{w})=w-w=0$。
 - $\mathrm{mult}_w(f)\ge1\Rightarrow\mathrm{aev}_w(f)=0$: 重複度 $k$ の整除の商 $g$ を取り、
-  $(t-\widehat w)^{k}=(t-\widehat w)^{m}(t-\widehat w)$（$m=k-1$）と代入が積を保つことによる鎖
-  $\mathrm{aev}_w(f)=\mathrm{aev}_w((t-\widehat w)^m)\cdot0\cdot\mathrm{aev}_w(g)=0$。
+  $(t-\widehat w)^{k}=(t-\widehat w)^{m}(t-\widehat w)$（$m=k-1$）と置く。
+  代入の積保存を二段に分け、零元との積も二段に分けて検算する。
 - $\mathrm{aev}_w(f)=0\Rightarrow\mathrm{mult}_w(f)\ge1$: 非零係数の番号の最大元 $n_f$ を上界にして
   $(t-\widehat w)^{1}\mid f$、よって $1\le\mathrm{mult}_w(f)$。
 - 同値そのもの: $\mathrm{mult}_w(f)\ge1\Leftrightarrow\mathrm{aev}_w(f)=0$。

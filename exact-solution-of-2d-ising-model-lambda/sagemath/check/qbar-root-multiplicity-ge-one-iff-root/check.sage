@@ -42,7 +42,7 @@ def main():
         assert lin(w) == QQbar(0)
     print("   通過")
 
-    print("2. mult ≥ 1 ⇒ aev_w(f) = 0（鎖 aev_w(f) = aev_w((t-w)^m·(t-w)·g) = ... · 0 · ... = 0）")
+    print("mult ≥ 1 ⇒ aev_w(f) = 0 の各等号")
     for w in ws:
         lin = t - R(w)
         for f in fs:
@@ -54,8 +54,11 @@ def main():
                 assert f == lin^k * g
                 assert lin^k == lin^m * lin
                 assert f(w) == (lin^m * lin * g)(w)
-                assert (lin^m * lin * g)(w) == (lin^m)(w) * lin(w) * g(w)
+                assert (lin^m * lin * g)(w) == (lin^m * lin)(w) * g(w)
+                assert (lin^m * lin)(w) * g(w) == (lin^m)(w) * lin(w) * g(w)
                 assert (lin^m)(w) * lin(w) * g(w) == (lin^m)(w) * QQbar(0) * g(w)
+                assert (lin^m)(w) * QQbar(0) * g(w) == QQbar(0) * g(w)
+                assert QQbar(0) * g(w) == QQbar(0)
                 assert f(w) == QQbar(0)
     print("   通過")
 
