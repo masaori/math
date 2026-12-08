@@ -34951,14 +34951,22 @@ e
                             math(String.raw`n-1`),
                             " として当てて ",
                             math(String.raw`\mathrm{ac}_{2m}\bigl(g(i)\cdot g(i)\bigr)=0`),
-                            " である。よって",
+                            " である。以下の係数の畳み込みでは ",
+                            math(String.raw`r,s\in\mathbb{N}`),
+                            " とする。よって",
                           ]),
                           displayMath(String.raw`\begin{aligned}
 \mathrm{ac}_{2m}(P)
+&=\mathrm{ac}_{2m}(1)+\sum_{i\in I}\mathrm{ac}_{2m}\bigl(\widehat{c(i)}\cdot(g(i)\cdot g(i))\bigr)
+&&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の和と有限和の係数}\bigr)\\
+&=\mathrm{ac}_{2m}(1)+\sum_{i\in I}\sum_{r+s=2m}\mathrm{ac}_{r}\bigl(\widehat{c(i)}\bigr)\cdot\mathrm{ac}_{s}\bigl(g(i)\cdot g(i)\bigr)
+&&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の積の係数}\bigr)\\
 &=\mathrm{ac}_{2m}(1)+\sum_{i\in I}c(i)\cdot\mathrm{ac}_{2m}\bigl(g(i)\cdot g(i)\bigr)
-&&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の和と積の係数、}\blkref{def_qbar_constant_embedding}\ \text{の係数}\bigr)\\
+&&\bigl(\because\ \blkref{def_qbar_constant_embedding}\ \text{の係数}\bigr)\\
+&=0+\sum_{i\in I}c(i)\cdot\mathrm{ac}_{2m}\bigl(g(i)\cdot g(i)\bigr)
+&&\bigl(\because\ 2m\ge1\ \text{と}\ \blkref{def_qbar_polynomial_ring}\ \text{の単位元の係数}\bigr)\\
 &=0+\sum_{i\in I}c(i)\cdot0
-&&\bigl(\because\ 2m\ge1\ \text{と単位元の約束、上の段を各項へ同時に当てる}\bigr)\\
+&&\bigl(\because\ \blkref{claim_qbar_poly_product_coeff_bound}\ \text{で示した各項の係数が零}\bigr)\\
 &=0
 &&\bigl(\because\ \overline{\mathbb{Q}}\ \text{の零元との積と零元の有限和}\bigr)
 \end{aligned}`),
