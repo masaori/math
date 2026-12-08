@@ -4528,10 +4528,23 @@ a+b
                           paragraph([
                             math(String.raw`s(y)\le L-2`), " の場合。",
                             math(String.raw`r:=s(y)+1`), " と置くと、",
-                            math(String.raw`0\le s(y)`), " より ", math(String.raw`1\le r`),
-                            "、", math(String.raw`s(y)\le L-2`), " より ", math(String.raw`r\le L-1`),
-                            " である（", math(String.raw`\mathbb Z`), " の順序と加法）。また",
+                            "代表の範囲と仮定から、",
                           ]),
+                          displayMath(String.raw`\begin{aligned}
+0&\le s(y)
+&&\bigl(\because\ 0\le s(y)\ \text{（}\blkref{def_residue_maps}\text{）}\bigr)\\
+&<s(y)+1
+&&\bigl(\because\ \mathbb Z\text{ の順序と加法}\bigr)\\
+&=r
+&&\bigl(\because\ r\text{ の定義}\bigr),\\
+r&=s(y)+1
+&&\bigl(\because\ r\text{ の定義}\bigr)\\
+&\le(L-2)+1
+&&\bigl(\because\ s(y)\le L-2\text{ と加法の単調性}\bigr)\\
+&=L-1
+&&\bigl(\because\ \mathbb Z\text{ の四則}\bigr)
+\end{aligned}`),
+                          paragraph(["が成り立つ。また"]),
                           displayMath(String.raw`\begin{aligned}
 \operatorname{red}(r)
 &=\operatorname{red}(s(y)+1)
@@ -4548,9 +4561,15 @@ a+b
                           ]),
                           paragraph([
                             math(String.raw`s(y)=L-1`), " の場合。",
-                            math(String.raw`r:=0`), " と置くと ", math(String.raw`0\le r\le L-1`),
-                            " は ", math(String.raw`L\ge1`), " から従う。また",
+                            math(String.raw`r:=0`), " と置くと、",
                           ]),
+                          displayMath(String.raw`\begin{aligned}
+0&=r
+&&\bigl(\because\ r\text{ の定義}\bigr)\\
+&\le L-1
+&&\bigl(\because\ L\ge1\text{ と }\mathbb Z\text{ の順序}\bigr)
+\end{aligned}`),
+                          paragraph(["が成り立つ。また"]),
                           displayMath(String.raw`\begin{aligned}
 \operatorname{red}(r)
 &=\operatorname{red}(0)

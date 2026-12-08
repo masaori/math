@@ -65,10 +65,20 @@ for L in range(1, 7):
         bar_one = red(1)
         representative = ZZ(r)
         if r <= L - 2:
+            candidate = representative + 1
+            assert 0 <= representative
+            assert representative < representative + 1
+            assert representative + 1 == candidate
+            assert candidate == representative + 1
+            assert representative + 1 <= (L - 2) + 1
+            assert (L - 2) + 1 == L - 1
             assert red(representative + 1) == red(red(representative) + red(1))
             assert red(red(representative) + red(1)) == red(r + red(1))
             assert red(r + red(1)) == red(r + bar_one)
         else:
+            candidate = ZZ(0)
+            assert 0 == candidate
+            assert candidate <= L - 1
             assert red(0) == red(L)
             assert red(L) == red(representative + 1)
             assert red(representative + 1) == red(red(representative) + red(1))
