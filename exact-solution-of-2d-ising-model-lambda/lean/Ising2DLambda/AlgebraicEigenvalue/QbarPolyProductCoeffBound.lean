@@ -2,7 +2,7 @@
 「係数上界つき多項式の積の係数は、上界の和より上の番号で零である」の具体版。
 人手証明との対応:
 - 第 1 段（積の係数）= `Polynomial.coeff_mul`（番号の組 (i, k - i) にわたる有限和）。
-- 第 2〜5 段（有限和を番号 p で分け、前半は Q の係数の仮定、後半は P の係数の仮定で
+- 残りの段（有限和を番号 p で分け、前半は Q の係数の仮定、後半は P の係数の仮定で
   各項を零にし、零元の有限和で閉じる）= `Finset.sum_eq_zero` と、各組についての
   「i > p か否か」の場合分け。本文が和を 2 つに分けて前半・後半で別の仮定を当てるのと
   同じ場合分けを、項ごとに行っている。i ≤ p の場合に k - i > q を出す算術も本文と同じ。
@@ -22,7 +22,7 @@ theorem qbarPolyProductCoeffBound (P Q : QbarPoly) (p q : ℕ)
   intro k hk
   -- 第 1 段: 積の係数は番号の組にわたる有限和である
   rw [Polynomial.coeff_mul]
-  -- 第 2〜5 段: 各項が零であることを、i > p か否かの場合分けで示す
+  -- 残りの段: 各項が零であることを、i > p か否かの場合分けで示す
   apply Finset.sum_eq_zero
   intro x hx
   have hxk : x.1 + x.2 = k := by simpa using hx
