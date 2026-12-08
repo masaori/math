@@ -106083,8 +106083,10 @@ D
                         ]),
                         displayMath(String.raw`\begin{aligned}
 s+1
+&=w\cdot w+1
+&&(\because\ \blkref{def_real_closed_subfield}\text{ の第 5 条件})\\
 &=w\cdot w+1\cdot1
-&&(\because\ \blkref{def_real_closed_subfield}\text{ の第 5 条件と }R\text{ の四則})\\
+&&(\because\ R\text{ の乗法単位元})\\
 &=v\cdot v
 &&(\because\ \blkref{claim_real_closed_sum_of_two_squares_is_square})
 \end{aligned}`),

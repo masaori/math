@@ -11,7 +11,8 @@ def main():
     assert s * s == AA(2)
     assert w != AA(0)
     assert s == w * w
-    assert s + 1 == w * w + AA(1) * AA(1)
+    assert s + 1 == w * w + AA(1)
+    assert w * w + AA(1) == w * w + AA(1) * AA(1)
     assert w * w + AA(1) * AA(1) == v * v
     assert v != AA(0)
 
