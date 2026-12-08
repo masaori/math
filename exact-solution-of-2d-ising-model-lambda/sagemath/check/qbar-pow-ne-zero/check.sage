@@ -11,12 +11,14 @@ def main():
         assert w**0 != 0
     print("   通過")
 
-    print("2. 帰納法の一歩: w^k*w = w^(k+1)、左因子が非零なら右因子は零にならない")
+    print("2. 帰納法の一歩: w^(k+1) = w^k*w != 0")
     for w in values:
         for k in range(0, 9):
             assert w**k != 0
-            assert w**k * w == w ** (k + 1)
-            assert w ** (k + 1) != 0
+            step1 = w ** (k + 1)
+            step2 = w**k * w
+            assert step1 == step2
+            assert step2 != 0
     print("   通過")
 
     print("3. 主張: 零でない代数的数の自然数冪は零でない")

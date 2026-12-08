@@ -11232,23 +11232,15 @@ w^{\,0}
                               paragraph([
                                 math(String.raw`k\in\mathbb{N}`), " について ",
                                 math(String.raw`w^{\,k}\ne0`), " を帰納法の仮定とする。",
-                                math(String.raw`w^{\,k+1}=0`), " と仮定すると、",
                               ]),
                               displayMath(String.raw`\begin{aligned}
-w^{\,k}\cdot w
-&=w^{\,k+1}
+w^{\,k+1}
+&=w^{\,k}\cdot w
 &&(\because\ \overline{\mathbb{Q}}\ \text{の元の冪の約束})\\
-&=0
-&&(\because\ \text{仮定}\ w^{\,k+1}=0)
+&\ne0
+&&(\because\ w^{\,k}\ne0,\ w\ne0\text{ と }\blkref{claim_qbar_no_zero_divisors}\text{ の対偶})
 \end{aligned}`),
-                              paragraph([
-                                "帰納法の仮定 ", math(String.raw`w^{\,k}\ne0`), " と上の等式へ、",
-                                ref("claim_qbar_no_zero_divisors"), " を ",
-                                math(String.raw`a=w^{\,k}`), "、", math(String.raw`b=w`),
-                                " として当てると ", math(String.raw`w=0`), " となり、仮定 ",
-                                math(String.raw`w\ne0`), " と矛盾する。したがって ",
-                                math(String.raw`w^{\,k+1}\ne0`), " である。",
-                              ]),
+                              paragraph([ref("claim_qbar_no_zero_divisors"), " を対偶で用いた。"]),
                               paragraph([
                                 "出発点と一歩により、すべての ", math(String.raw`n\in\mathbb{N}`),
                                 " について主張が成り立つ。この議論に実数体も複素数体も現れない。",
