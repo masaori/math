@@ -11540,15 +11540,34 @@ n
                             ],
                             proof: [
                               paragraph([
-                                math(String.raw`f=t^{\,n}+\widehat{-1}`), " の係数のうち、番号 ",
-                                math(String.raw`n`), " の係数は 1 である。また、番号 ",
-                                math(String.raw`k<n`), " の項について、", math(String.raw`k=0`),
-                                " ならば ", math(String.raw`K_0(w)=0`), "（",
-                                ref("def_qbar_poly_power_difference_quotient"), " の約束）であり、",
-                                math(String.raw`1\leq k<n`), " ならば ", math(String.raw`\mathrm{ac}_k(f)=0`),
-                                "（", ref("claim_qbar_poly_indeterminate_power_coefficient"), " と ",
-                                ref("def_qbar_constant_embedding"), "）である。したがって、有限和の番号 ",
-                                math(String.raw`n`),
+                                "まず、有限和の番号 ", math(String.raw`k<n`),
+                                " の項を調べる。", math(String.raw`k=0`), " では",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+\widehat{\mathrm{ac}_0(f)}\,K_0(w)
+&=\widehat{\mathrm{ac}_0(f)}\cdot0
+&&(\because\ \blkref{def_qbar_poly_power_difference_quotient}\ \text{により}\ K_0(w)=0)\\
+&=0
+&&(\because\ \overline{\mathbb{Q}}[t]\ \text{の零元との積})
+\end{aligned}`),
+                              paragraph([
+                                "次に ", math(String.raw`1\leq k<n`), " とする。",
+                                ref("claim_qbar_poly_indeterminate_power_coefficient"), " と ",
+                                ref("def_qbar_constant_embedding"), " から",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+\mathrm{ac}_k(f)&=0
+&&(\because\ f=t^{\,n}+\widehat{-1},\ 1\leq k<n,\ \blkref{claim_qbar_poly_indeterminate_power_coefficient},\ \blkref{def_qbar_constant_embedding})\\
+\widehat{\mathrm{ac}_k(f)}\,K_k(w)
+&=\widehat{0}\,K_k(w)
+&&(\because\ \mathrm{ac}_k(f)=0)\\
+&=0\cdot K_k(w)
+&&(\because\ \blkref{def_qbar_constant_embedding}\ \text{により}\ \widehat{0}=0)\\
+&=0
+&&(\because\ \overline{\mathbb{Q}}[t]\ \text{の零元との積})
+\end{aligned}`),
+                              paragraph([
+                                "よって番号 ", math(String.raw`n`),
                                 " 以外の項はすべて零である。",
                               ]),
                               displayMath(String.raw`\begin{aligned}

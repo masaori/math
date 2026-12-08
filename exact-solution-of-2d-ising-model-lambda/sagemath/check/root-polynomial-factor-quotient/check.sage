@@ -38,7 +38,14 @@ def main():
         assert R(f[n]) * K(w, n) == R(QQbar(1)) * K(w, n)
         assert R(QQbar(1)) * K(w, n) == R.one() * K(w, n)
         assert R.one() * K(w, n) == K(w, n)
-        assert all(terms[k] == 0 for k in range(n))
+        assert K(w, 0) == R.zero()
+        assert terms[0] == R(f[0]) * R.zero()
+        assert terms[0] == R.zero()
+        for k in range(1, n):
+            assert f[k] == QQbar(0)
+            assert terms[k] == R(QQbar(0)) * K(w, k)
+            assert terms[k] == R.zero() * K(w, k)
+            assert terms[k] == R.zero()
     print("   通過")
     print("すべて通過")
 
