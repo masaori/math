@@ -132,8 +132,10 @@ theorem fiberChoiceWeight_insertMap (g : (k : K) → P k → Polynomial Qbar) {S
     _ = g k₀ (fiberInsertMap k₀ b f k₀ (Finset.mem_insert_self k₀ S)) *
           ∏ k ∈ S.attach, g k.1 (fiberInsertMap k₀ b f k.1 (Finset.mem_insert_of_mem k.2)) :=
           hsplit
-    _ = g k₀ b * ∏ k ∈ S.attach, g k.1 (f k.1 k.2) := by
+    _ = g k₀ b * ∏ k ∈ S.attach,
+          g k.1 (fiberInsertMap k₀ b f k.1 (Finset.mem_insert_of_mem k.2)) := by
           rw [fiberInsertMap_apply_self]
+    _ = g k₀ b * ∏ k ∈ S.attach, g k.1 (f k.1 k.2) := by
           congr 1
           refine Finset.prod_congr rfl ?_
           intro k _

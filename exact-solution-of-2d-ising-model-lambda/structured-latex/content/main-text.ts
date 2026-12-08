@@ -14897,8 +14897,10 @@ W_{S^+}(\operatorname{ins}(b,f))
 &&\bigl(\because\ W_{S^+}\text{ の定義}\bigr)\\
 &=g(i_0,\operatorname{ins}(b,f)(i_0))\prod_{i\in S}g(i,\operatorname{ins}(b,f)(i))
 &&\bigl(\because\ i_0\notin S\text{、有限積の一因子を分離}\bigr)\\
+&=g(i_0,b)\prod_{i\in S}g(i,\operatorname{ins}(b,f)(i))
+&&\bigl(\because\ \operatorname{ins}\text{ の }i_0\text{ での値}\bigr)\\
 &=g(i_0,b)\prod_{i\in S}g(i,f(i))
-&&\bigl(\because\ \operatorname{ins}\text{ の定義}\bigr)\\
+&&\bigl(\because\ \operatorname{ins}\text{ の }S\text{ 上の値}\bigr)\\
 &=g(i_0,b)W_S(f)
 &&\bigl(\because\ W_S\text{ の定義}\bigr)
 \end{aligned}`),

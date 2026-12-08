@@ -21,7 +21,8 @@
 | `check_insert_split_old_restriction.sage` | 制限写像の評価 | PASS | 1404 等式 |
 | `check_weight_definition.sage` | 拡張した写像の重みの定義 | PASS | 1176 等式 |
 | `check_weight_factor.sage` | 追加点の因子の分離 | PASS | 1176 等式 |
-| `check_weight_insert_values.sage` | 挿入写像の各点での値 | PASS | 1176 等式 |
+| `check_weight_insert_values.sage` | 挿入写像の追加点での値 | PASS | 1176 等式 |
+| `check_weight_insert_old_values.sage` | 挿入写像の元の点での値 | PASS | 1176 等式 |
 | `check_weight_original.sage` | 元の写像の重み | PASS | 1176 等式 |
 | `check_induction_product_insert.sage` | 帰納段の有限積の分離 | PASS | 357 等式 |
 | `check_induction_hypothesis.sage` | 帰納法の仮定の代入 | PASS | 357 等式 |
@@ -45,4 +46,4 @@ for check_path in sorted(Path(".").glob("check_*.sage")):
 
 2026-10-10 実行: 全25本、計11580等式が PASS。初回の一括実行と個別実行は、Sage CLI の `__file__` が入力ファイルを指さず、共通定義の読込前に ERROR となった。一括ランナーでパスを明示し、個別実行では `sys.argv[0]` から入力の所在を得るようにした。検算の式・入力・判定は変えていない。
 
-2026-11-30 実行: 選択集合を添字ごとに違う形へ一般化した後、全25本、計17811等式が PASS。
+現在の本文の全26本は、追加点と元の点への代入を別々に検算する。
