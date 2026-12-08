@@ -15479,7 +15479,9 @@ I(\alpha(\tau))
 &=c^n\left(\sum_\sigma w_\sigma\prod_i A_{i,\sigma(i)}\right)
 &&\bigl(\because\ \text{分配則、}\blkref{def_qbar_polynomial_ring}\bigr)\\
 &=c^n\det_x(A)
-&&\bigl(\because\ \blkref{def_qbar_polynomial_determinant}\bigr)
+&&\bigl(\because\ \blkref{def_qbar_polynomial_determinant}\bigr)\\
+&=c^{|\mathcal J|}\det_x(A)
+&&\bigl(\because\ n=|\mathcal J|\text{ の定義}\bigr)
 \end{aligned}`),
                       paragraph(["すべての和・積は有限で、計算は ", math(String.raw`\overline{\mathbb Q}[x]`), " の中で閉じる。逆元は使わず、実数体・複素数体への脱出はない。"]),
                     ],
