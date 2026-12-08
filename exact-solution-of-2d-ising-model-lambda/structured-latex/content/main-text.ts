@@ -1367,8 +1367,10 @@ q
 &\le\operatorname{rat}_{\Lambda}(\nu)
 &&\bigl(\because\ \blkref{def_log_order_group_order}\text{ と第二の仮定}\bigr)
 \end{aligned}`),
+                              displayMath(String.raw`\operatorname{rat}_{\Lambda}(\lambda)\le\operatorname{rat}_{\Lambda}(\nu)
+\qquad\bigl(\because\ \mathbb Q\text{ の順序の推移律}\bigr)`),
                               displayMath(String.raw`\lambda\le_{\Lambda}\nu
-\qquad\bigl(\because\ \mathbb Q\text{ の順序の推移律と }\blkref{def_log_order_group_order}\bigr)`),
+\qquad\bigl(\because\ \blkref{def_log_order_group_order}\text{ と直前の有理数の不等式}\bigr)`),
                               paragraph(["反対称律。", math(String.raw`\lambda\le_{\Lambda}\mu`), " と ", math(String.raw`\mu\le_{\Lambda}\lambda`), " を仮定する。すると"]),
                               displayMath(String.raw`\begin{aligned}
 \operatorname{rat}_{\Lambda}(\lambda)

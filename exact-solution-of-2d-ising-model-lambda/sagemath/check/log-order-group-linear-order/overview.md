@@ -14,6 +14,7 @@
 $\lambda\le_\Lambda\mu:\iff\operatorname{rat}_\Lambda(\lambda)\le\operatorname{rat}_\Lambda(\mu)$
 を `QQ` の比較で判定し、反射律・全順序性を各対で、反対称律を両向きの対について
 （`QQ` の等号から $\log$ で $\Lambda$ の等号へ戻す一段を含めて）、推移律を各三つ組で検査する。
+推移律では二つの有理数の不等式、有理数上の推移律による結論、対数順序群の順序への変換を別々に検査する。
 
 ## 実行方法
 

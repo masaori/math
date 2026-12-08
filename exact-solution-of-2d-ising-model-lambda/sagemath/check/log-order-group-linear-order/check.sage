@@ -55,6 +55,12 @@ for lam in vectors:
             continue
         for nu in vectors:
             if le_lambda(mu, nu):
+                ql = rational_of_log(lam)
+                qm = rational_of_log(mu)
+                qn = rational_of_log(nu)
+                assert ql <= qm
+                assert qm <= qn
+                assert ql <= qn
                 assert le_lambda(lam, nu)
                 triple_count += 1
 
