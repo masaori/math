@@ -15,12 +15,12 @@ def main():
     print("1. 一次式 t - w の係数（ac_0 = -w、ac_1 = 1、i >= 2 で 0）を確かめる")
     for w in ws:
         lin = t - R(w)
-        assert_chain([lin[0], t[0] - R(w)[0], 0 - w, -w])
-        assert_chain([lin[1], t[1] - R(w)[1], 1 - 0, 1])
+        assert_chain([lin[0], t[0] - R(w)[0], 0 - R(w)[0], 0 - w, -w])
+        assert_chain([lin[1], t[1] - R(w)[1], 1 - R(w)[1], 1 - 0, 1])
         assert lin[0] == -w
         assert lin[1] == 1
         for i in range(2, 8):
-            assert_chain([lin[i], t[i] - R(w)[i], 0 - 0, 0])
+            assert_chain([lin[i], t[i] - R(w)[i], 0 - R(w)[i], 0 - 0, 0])
             assert lin[i] == 0
     print("   通過")
 

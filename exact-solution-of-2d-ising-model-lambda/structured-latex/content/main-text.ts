@@ -11696,8 +11696,10 @@ w^{\,n-1}&\neq0
 \mathrm{ac}_0(t-\widehat{w})
 &=\mathrm{ac}_0(t)-\mathrm{ac}_0(\widehat{w})
 &&(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の和の係数と加法の逆元})\\
+&=0-\mathrm{ac}_0(\widehat{w})
+&&(\because\ \blkref{def_qbar_polynomial_ring}\ \text{により}\ \mathrm{ac}_0(t)=0)\\
 &=0-w
-&&(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の}\ \mathrm{ac}_j(t)\ \text{と}\ \blkref{def_qbar_constant_embedding})\\
+&&(\because\ \blkref{def_qbar_constant_embedding}\ \text{により}\ \mathrm{ac}_0(\widehat{w})=w)\\
 &=-w
 &&(\because\ \overline{\mathbb{Q}}\ \text{の零元との差})
 \end{aligned}`),
@@ -11705,8 +11707,10 @@ w^{\,n-1}&\neq0
 \mathrm{ac}_1(t-\widehat{w})
 &=\mathrm{ac}_1(t)-\mathrm{ac}_1(\widehat{w})
 &&(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の和の係数と加法の逆元})\\
+&=1-\mathrm{ac}_1(\widehat{w})
+&&(\because\ \blkref{def_qbar_polynomial_ring}\ \text{により}\ \mathrm{ac}_1(t)=1)\\
 &=1-0
-&&(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の}\ \mathrm{ac}_1(t)=1\ \text{と}\ \blkref{def_qbar_constant_embedding})\\
+&&(\because\ \blkref{def_qbar_constant_embedding}\ \text{により}\ \mathrm{ac}_1(\widehat{w})=0)\\
 &=1
 &&(\because\ \overline{\mathbb{Q}}\ \text{の零元との差})
 \end{aligned}`),
@@ -11718,8 +11722,10 @@ w^{\,n-1}&\neq0
 \mathrm{ac}_i(t-\widehat{w})
 &=\mathrm{ac}_i(t)-\mathrm{ac}_i(\widehat{w})
 &&(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の和の係数と加法の逆元})\\
+&=0-\mathrm{ac}_i(\widehat{w})
+&&(\because\ i\ge2\ \text{より}\ i\ne1,\ \blkref{def_qbar_polynomial_ring}\ \text{より}\ \mathrm{ac}_i(t)=0)\\
 &=0-0
-&&(\because\ i\ne1\ \text{なので}\ \mathrm{ac}_i(t)=0\text{、}\ i\ge1\ \text{なので}\ \blkref{def_qbar_constant_embedding}\ \text{より}\ \mathrm{ac}_i(\widehat{w})=0)\\
+&&(\because\ i\ge2\ \text{より}\ i\ge1,\ \blkref{def_qbar_constant_embedding}\ \text{より}\ \mathrm{ac}_i(\widehat{w})=0)\\
 &=0
 &&(\because\ \overline{\mathbb{Q}}\ \text{の零元との差})
 \end{aligned}`),
