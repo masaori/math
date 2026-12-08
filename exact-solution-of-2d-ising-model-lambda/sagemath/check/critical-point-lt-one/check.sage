@@ -11,7 +11,8 @@ def main():
     assert s * s == AA(2)
     assert w != AA(0)
     assert s == w * w
-    assert s + 1 == w * w + AA(1) * AA(1)
+    assert s + 1 == w * w + AA(1)
+    assert w * w + AA(1) == w * w + AA(1) * AA(1)
     assert w * w + AA(1) * AA(1) == v * v
     assert v != AA(0)
 
@@ -32,6 +33,10 @@ def main():
         (2 * s + 2 - 2 - s) * (vinv * vinv),
         s * (vinv * vinv),
         (w * w) * (vinv * vinv),
+        w * (w * (vinv * vinv)),
+        w * ((w * vinv) * vinv),
+        w * ((vinv * w) * vinv),
+        w * (vinv * (w * vinv)),
         (w * vinv) * (w * vinv),
         u * u,
     ]

@@ -106180,8 +106180,10 @@ x_c
                         ]),
                         displayMath(String.raw`\begin{aligned}
 s+1
+&=w\cdot w+1
+&&(\because\ \blkref{def_real_closed_subfield}\text{ の第 5 条件})\\
 &=w\cdot w+1\cdot1
-&&(\because\ \blkref{def_real_closed_subfield}\text{ の第 5 条件と }R\text{ の四則})\\
+&&(\because\ R\text{ の乗法単位元})\\
 &=v\cdot v
 &&(\because\ \blkref{claim_real_closed_sum_of_two_squares_is_square})
 \end{aligned}`),
@@ -106221,8 +106223,16 @@ s+1
 &&(\because\ R\text{ の加法})\\
 &=(w\cdot w)\cdot(v^{-1}\cdot v^{-1})
 &&(\because\ \blkref{def_real_closed_subfield}\text{ の第 5 条件})\\
+&=w\cdot\bigl(w\cdot(v^{-1}\cdot v^{-1})\bigr)
+&&(\because\ R\text{ の積の結合則})\\
+&=w\cdot\bigl((w\cdot v^{-1})\cdot v^{-1}\bigr)
+&&(\because\ R\text{ の積の結合則})\\
+&=w\cdot\bigl((v^{-1}\cdot w)\cdot v^{-1}\bigr)
+&&(\because\ R\text{ の積の可換則})\\
+&=w\cdot\bigl(v^{-1}\cdot(w\cdot v^{-1})\bigr)
+&&(\because\ R\text{ の積の結合則})\\
 &=(w\cdot v^{-1})\cdot(w\cdot v^{-1})
-&&(\because\ R\text{ の積の可換則と結合則})\\
+&&(\because\ R\text{ の積の結合則})\\
 &=u\cdot u
 &&(\because\ u\text{ の定義})
 \end{aligned}`),
