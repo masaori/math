@@ -14357,8 +14357,12 @@ n
 &&\bigl(\because\ \text{有限和の分割}\bigr)\\
 &=\sum_{\sigma\in\operatorname{Perm}_b(\mathcal J)}
 \widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\sigma))}
+\prod_{i\in\mathcal J}B_{i,\sigma(i)}+0
+&&\bigl(\because\ \text{保たない置換の各項は上の等式により零}\bigr)\\
+&=\sum_{\sigma\in\operatorname{Perm}_b(\mathcal J)}
+\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\sigma))}
 \prod_{i\in\mathcal J}B_{i,\sigma(i)}
-&&\bigl(\because\ \text{保たない置換の項は上の等式により零}\bigr)
+&&\bigl(\because\ \overline{\mathbb Q}[x]\text{ の加法の単位元}\bigr)
 \end{aligned}`),
                       paragraph(["空の添字集合でも保たない置換が存在しないので同じ等式が成り立つ。"]),
                     ],

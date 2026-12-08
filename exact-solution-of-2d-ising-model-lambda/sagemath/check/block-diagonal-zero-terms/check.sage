@@ -30,6 +30,7 @@ for n in range(5):
         assert B.det() == full
         assert full == preserving + excluded
         assert excluded == R.zero()
+        assert full == preserving + R.zero()
         assert full == preserving
 
 print(f"PASS: {cases} permutation terms")
