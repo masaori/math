@@ -18,8 +18,9 @@
 #   （本文の他の検証と範囲を揃えた）。
 
 import os
+import sys
 
-_dir = os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else '.'
+_dir = os.path.dirname(os.path.abspath(sys.argv[0]))
 load(os.path.join(_dir, '..', '..', '_shared', 'defs.sage'))
 
 

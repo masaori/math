@@ -60791,9 +60791,17 @@ S^{[1]}(\tau)
                         paragraph([
                           "第一の向き。",
                           math(String.raw`S(\tau)=\tau`),
-                          " を仮定する。準備の第二より ",
-                          math(String.raw`S^{[1]}(\tau)=S(\tau)=\tau`),
-                          " であるから、",
+                          " を仮定する。",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+S^{[1]}(\tau)
+&=S(\tau)
+&&(\because\ \text{準備の第二})\\
+&=\tau
+&&(\because\ \text{第一の向きの仮定})
+\end{aligned}`),
+                        paragraph([
+                          "したがって ",
                           math(String.raw`e(\tau)`),
                           " は ",
                           math(String.raw`1`),
@@ -60817,37 +60825,75 @@ S^{[1]}(\tau)
                           math(String.raw`0`),
                           " になる）、",
                           math(String.raw`e(\tau)\ge2`),
-                          " とすると ",
-                          math(String.raw`e(\tau)\,q\ge2`),
-                          " となって ",
-                          math(String.raw`1=e(\tau)\,q`),
-                          " に反する。よって ",
+                          " とすると、",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+1
+&=e(\tau)\,q
+&&(\because\ 1=e(\tau)\,q)\\
+&\ge 2q
+&&(\because\ e(\tau)\ge2,\ q\ge1)\\
+&\ge2
+&&(\because\ q\ge1)
+\end{aligned}`),
+                        paragraph([
+                          "となり、自然数の大小に反する。", math(String.raw`e(\tau)\ge1`),
+                          " なので ",
                           math(String.raw`e(\tau)=1`),
-                          " であり、準備の第一より ",
-                          math(String.raw`\lvert O\rvert=e(\tau)=1`),
-                          " である。",
+                          " であり、",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\lvert O\rvert
+&=e(\tau)
+&&(\because\ \text{準備の第一})\\
+&=1
+&&(\because\ \text{上で示した}\ e(\tau)=1)
+\end{aligned}`),
+                        paragraph([
+                          "である。",
                         ]),
                         paragraph([
                           "第二の向き。",
                           math(String.raw`\lvert O\rvert=1`),
-                          " を仮定する。準備の第一より ",
-                          math(String.raw`e(\tau)=\lvert O\rvert=1`),
-                          " であり、",
-                          math(String.raw`1=1\cdot1`),
-                          " なので ",
+                          " を仮定する。",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+e(\tau)
+&=\lvert O\rvert
+&&(\because\ \text{準備の第一})\\
+&=1
+&&(\because\ \text{第二の向きの仮定})
+\end{aligned}`),
+                        paragraph([
+                          "上の等式から ",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+1
+&=1\cdot1
+&&(\because\ \text{自然数の積の単位元})\\
+&=e(\tau)\cdot1
+&&(\because\ e(\tau)=1)
+\end{aligned}`),
+                        paragraph([
+                          "となるので ",
                           math(String.raw`e(\tau)`),
                           " は ",
                           math(String.raw`1`),
                           " を割り切る。よって ",
                           math(String.raw`S^{[1]}(\tau)=\tau`),
-                          " であり（",
+                          " である（",
                           math(String.raw`\because`),
                           " ",
                           ref("claim_row_config_shift_period_divides"),
-                          " を右辺から左辺へ用いる）、準備の第二より ",
-                          math(String.raw`S(\tau)=S^{[1]}(\tau)=\tau`),
-                          " である。",
+                          " を右辺から左辺へ用いる）。したがって",
                         ]),
+                        displayMath(String.raw`\begin{aligned}
+S(\tau)
+&=S^{[1]}(\tau)
+&&(\because\ \text{準備の第二})\\
+&=\tau
+&&(\because\ \blkref{claim_row_config_shift_period_divides}\ \text{を右辺から左辺へ用いる})
+\end{aligned}`),
                         paragraph([
                           "以上で使ったのは有限集合 ",
                           math(String.raw`R_L`),
