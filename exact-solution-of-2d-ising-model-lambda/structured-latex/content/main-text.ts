@@ -49508,8 +49508,10 @@ w_T\bigl(\Theta(\mathrm{rows}(\sigma))\bigr)
 &&(\because\ \text{道に沿った成分の積の定義})\\
 &=\prod_{i=0}^{L-1}T_{\bigl(\mathrm{rows}(\sigma)\bigr)(\operatorname{red}(i)),\,\bigl(\mathrm{rows}(\sigma)\bigr)(\operatorname{red}(i+1))}
 &&(\because\ \Theta\ \text{の定義})\\
+&=\prod_{i=0}^{L-1}T_{\bigl(\mathrm{rows}(\sigma)\bigr)(\operatorname{red}(i)),\,\bigl(\mathrm{rows}(\sigma)\bigr)(\operatorname{red}(i)+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(1))}
+&&(\because\ \operatorname{red}(i+1)=\operatorname{red}(i)+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(1))\\
 &=\prod_{i=0}^{L-1}T_{\bigl(\mathrm{rows}(\sigma)\bigr)(\operatorname{red}(i)),\,\bigl(\mathrm{rows}(\sigma)\bigr)(\operatorname{red}(i)+_{\mathbb{Z}/L\mathbb{Z}}\bar1)}
-&&(\because\ \operatorname{red}(i+1)=\operatorname{red}(i)+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(1)\ \text{と}\ \bar1=\operatorname{red}(1))\\
+&&(\because\ \bar1=\operatorname{red}(1))\\
 &=\prod_{y\in\mathbb{Z}/L\mathbb{Z}}T_{\bigl(\mathrm{rows}(\sigma)\bigr)(y),\,\bigl(\mathrm{rows}(\sigma)\bigr)(y+_{\mathbb{Z}/L\mathbb{Z}}\bar1)}
 &&(\because\ \operatorname{red}\ \text{の}\ \{0,1,\dots,L-1\}\ \text{への制限が}\ \mathbb{Z}/L\mathbb{Z}\ \text{への全単射})\\
 &=\prod_{y\in\mathbb{Z}/L\mathbb{Z}}T_{\rho_y(\sigma),\,\rho_{y+_{\mathbb{Z}/L\mathbb{Z}}\bar1}(\sigma)}

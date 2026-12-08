@@ -125,7 +125,7 @@ lemma walkWeight_walkOfFamily_rowsOf (σ : Config L) :
       = Polynomial.X ^ brokenBondCount L σ := by
   -- `Fin L` と `ZMod L` の間の添字の対応。人手証明の第 4 の等号
   -- 「`π` の `{0,...,L-1}` への制限が `ℤ/Lℤ` への全単射」にあたる。
-  -- 続く `hstep` が第 3 の等号「`π(i+1) = π(i) +_{ℤ/Lℤ} 1̄`」にあたる。
+  -- 続く `hstep` が射影の加法と `1̄ = π(1)` の等号にあたる。
   let e : Fin L ≃ ZMod L :=
     { toFun := fun i => (i.val : ZMod L)
       invFun := fun a => ⟨a.val, ZMod.val_lt a⟩
@@ -138,7 +138,8 @@ lemma walkWeight_walkOfFamily_rowsOf (σ : Config L) :
     intro i
     show transferMatrix L (rowsOf L σ (((i.castSucc : Fin (L + 1)) : ℕ) : ZMod L))
         (rowsOf L σ (((i.succ : Fin (L + 1)) : ℕ) : ZMod L)) = _
-    rw [Fin.val_castSucc, Fin.val_succ, Nat.cast_add, Nat.cast_one]
+    rw [Fin.val_castSucc, Fin.val_succ, Nat.cast_add]
+    rw [Nat.cast_one]
     rfl
   calc walkWeight L (transferMatrix L) (walkOfFamily L (rowsOf L σ))
       = ∏ i : Fin L, transferMatrix L (rowsOf L σ (e i)) (rowsOf L σ (e i + 1)) :=

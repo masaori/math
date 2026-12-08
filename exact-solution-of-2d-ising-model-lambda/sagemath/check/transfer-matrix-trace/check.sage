@@ -19,8 +19,7 @@
 
 import os
 
-_dir = os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else '.'
-load(os.path.join(_dir, '..', '..', '_shared', 'defs.sage'))
+load(os.path.join(os.getcwd(), 'sagemath', '_shared', 'defs.sage'))
 
 
 def check_theta_lands_in_closed_walks(L):
@@ -74,6 +73,12 @@ def check_walk_weight_of_family(L):
     数えた破れボンド数から作っており、作り方が独立である。
     """
     T = transfer_matrix(L)
+    for i in range(L):
+        red_i = i % L
+        red_next = (i + 1) % L
+        red_one = 1 % L
+        assert red_next == (red_i + red_one) % L, (L, i)
+        assert (red_i + red_one) % L == (red_i + 1) % L, (L, i)
     for sigma in configurations(L):
         p = walk_of_family(L, rows_map(L, sigma))
         assert walk_weight(L, T, p) == x ** ZZ(broken_bond_count(L, sigma)), (L, sigma)
