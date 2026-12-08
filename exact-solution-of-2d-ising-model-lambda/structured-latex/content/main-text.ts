@@ -19426,7 +19426,9 @@ p(\tau(j))&=\upsilon(\tau(\tau(j)))&&\bigl(\because\ \blkref{def_matching_pair_s
                     proof: [
                       paragraph([ref("claim_even_orbit_coloring"), " の一歩ごとの色反転を ", ref("claim_alternating_neighbor_matchings"), " に適用すると、", math(String.raw`\tau,\upsilon`), " は不動点のない対合である。任意の ", math(String.raw`i\in\mathcal J`), " を固定し、", math(String.raw`S:=\operatorname{Orb}_\sigma(i)`), "、", math(String.raw`m:=m_\sigma(i)`), "、", math(String.raw`D:=C_{\tau,\upsilon}`), " と略す。", ref("claim_matching_pair_reverse_orbit"), " と有限集合の最小元の一意性により"]),
                       displayMath(String.raw`\begin{aligned}
-m_{\tau,\upsilon}(i)&=m_\sigma(i)&&\bigl(\because\ \blkref{claim_matching_pair_reverse_orbit},\ \blkref{def_matching_pair_component_minimum},\ \blkref{def_even_orbit_minimum}\bigr)\\
+m_{\tau,\upsilon}(i)&=\min_{\preceq}\mathcal B_{\tau,\upsilon}(i)&&\bigl(\because\ \blkref{def_matching_pair_component_minimum}\bigr)\\
+&=\min_{\preceq}\operatorname{Orb}_\sigma(i)&&\bigl(\because\ \blkref{claim_matching_pair_reverse_orbit}\bigr)\\
+&=m_\sigma(i)&&\bigl(\because\ \blkref{def_even_orbit_minimum}\bigr)\\
 &=m&&\bigl(\because\ m\text{ の略記}\bigr)
 \end{aligned}`),
                       paragraph([ref("claim_finite_permutation_orbit_basepoint"), " を最小元に適用すると ", math(String.raw`\operatorname{Orb}_\sigma(m)=S`), " なので、前行を始点 ", math(String.raw`m`), " にも適用できる。ゆえに"]),
