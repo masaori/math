@@ -39,6 +39,7 @@ $Z_L(1)$ は分配多項式への代入から作り、比較相手の $2^{L^2}$ 
 | `check_associate_first_exponent.sage` | 前方の加法を結合する | PASS | 恒等式成立 |
 | `check_restore_first_difference.sage` | 最初の負元の加法を減法に戻す | PASS | 恒等式成立 |
 | `check_group_differences.sage` | 二つの差の和に結合する | PASS | 恒等式成立 |
+| `check_log_coordinates.sage` | 指数和を対数の素数成分の和へ移す | PASS | 正の有理点 5 個の全対と関係する素数で厳密一致 |
 
 
 ### 計算の厳密性
@@ -53,6 +54,7 @@ $Z_L(1)$ は分配多項式への代入から作り、比較相手の $2^{L^2}$ 
 sage sagemath/check/free-entropy-additivity/check.sage
 sage sagemath/check/free-entropy-additivity/check_zero_power_rational_representation.sage
 sage sagemath/check/free-entropy-additivity/check_zero_power_exponent_definition.sage
+sage sagemath/check/free-entropy-additivity/check_log_coordinates.sage
 ```
 
 ## 実行ステータスと結果
@@ -62,6 +64,7 @@ sage sagemath/check/free-entropy-additivity/check_zero_power_exponent_definition
 | 実行 | 2026-10-30 実行（SageMath、`__file__` を検証ファイルへ設定して実行） |
 | 結果 | 全アサーション成立（有理点 10 個の全対、$k=0,\dots,7$、$L=1,2,3$） |
 | 零乗の二等号 | PASS（$p<31$ の素数 10 個について厳密計算） |
+| 対数の素数成分の等号 | PASS（正の有理点 5 個の全対、100 未満と因子の素数） |
 
 $\Phi_L(1)$ の出力:
 

@@ -773,6 +773,13 @@ v_p(a)-v_p(b)
                                 math(String.raw`p`),
                                 " を固定すると",
                               ]),
+                              paragraph([
+                                "有理数 ",
+                                math(String.raw`q_1q_2`),
+                                " の表示に依存せず指数を定められることは ",
+                                ref("claim_rational_exponent_well_defined"),
+                                " による。",
+                              ]),
                               displayMath(String.raw`\begin{aligned}
 \bigl(\log(q_1q_2)\bigr)(p)
 &=w_p(q_1q_2)
@@ -780,7 +787,7 @@ v_p(a)-v_p(b)
 &=w_p\Bigl(\frac{a_1a_2}{b_1b_2}\Bigr)
 &&\bigl(\because\ \text{有理数の積の定義}\bigr)\\
 &=v_p(a_1a_2)-v_p(b_1b_2)
-&&\bigl(\because\ \blkref{def_rational_log}\text{ と }\blkref{claim_rational_exponent_well_defined}\bigr)\\
+&&\bigl(\because\ \blkref{def_rational_log}\bigr)\\
 &=\bigl(v_p(a_1)+v_p(a_2)\bigr)-\bigl(v_p(b_1)+v_p(b_2)\bigr)
 &&\bigl(\because\ \blkref{def_prime_exponent}\bigr)\\
 &=\bigl(v_p(a_1)+v_p(a_2)\bigr)-v_p(b_1)-v_p(b_2)
@@ -798,6 +805,8 @@ v_p(a)-v_p(b)
 &=\bigl(v_p(a_1)-v_p(b_1)\bigr)+\bigl(v_p(a_2)-v_p(b_2)\bigr)
 &&\bigl(\because\ \mathbb{Z}\text{ の加法の結合則}\bigr)\\
 &=w_p(q_1)+w_p(q_2)
+&&\bigl(\because\ \blkref{def_rational_log}\bigr)\\
+&=\bigl(\log q_1\bigr)(p)+\bigl(\log q_2\bigr)(p)
 &&\bigl(\because\ \blkref{def_rational_log}\bigr)\\
 &=\bigl(\log q_1+\log q_2\bigr)(p)
 &&\bigl(\because\ \blkref{def_log_order_group}\text{ の }\Lambda\text{ の加法は素数ごとの }\mathbb{Z}\text{ の加法}\bigr)
