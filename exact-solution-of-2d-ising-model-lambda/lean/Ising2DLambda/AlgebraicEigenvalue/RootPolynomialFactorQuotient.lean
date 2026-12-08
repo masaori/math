@@ -49,9 +49,12 @@ theorem rootPolynomialFactorQuotientEq (w : Qbar) (n : ℕ) (hn : 1 ≤ n) :
               · intro k hk hkn
                 exact rootFactorQuotient_term_zero w n k hkn
               · simp
-    _ = qbarPolyPowDiffSum w n := by
+    _ = qbarConst 1 * qbarPolyPowDiffSum w n := by
           have hn0 : n ≠ 0 := Nat.ne_of_gt (lt_of_lt_of_le Nat.zero_lt_one hn)
           rw [rootPolynomial_coeff_top n hn0]
+    _ = (1 : QbarPoly) * qbarPolyPowDiffSum w n := by
           simp [qbarConst]
+    _ = qbarPolyPowDiffSum w n := by
+          simp
 
 end Ising2DLambda.AlgebraicEigenvalue
