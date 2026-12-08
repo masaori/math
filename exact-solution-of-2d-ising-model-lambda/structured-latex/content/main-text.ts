@@ -11453,12 +11453,12 @@ w^{\,n-1}&\neq0
 &=\mathrm{aev}_{w}\bigl(K_n(w)\bigr)
 &&(\because\ g=K_n(w)\ \text{（}\blkref{claim_root_polynomial_factor_quotient}\text{）})\\
 &=\sum_{i:\ i<n}w^{\,n-1}
-&&(\because\ \blkref{claim_qbar_pow_diff_quotient_root_value})
+&&(\because\ \blkref{claim_qbar_pow_diff_quotient_root_value})\\
+&\neq0
+&&(\because\ n\geq1,\ w^{\,n-1}\neq0,\ \blkref{claim_qbar_repeated_sum_ne_zero})
 \end{aligned}`),
                               paragraph([
-                                "終点は、準備で零でないことを示した有限和である。ゆえに ",
-                                math(String.raw`\mathrm{aev}_{w}(g)\neq0`),
-                                " である。この議論に実数体も複素数体も現れない。",
+                                "この議論に実数体も複素数体も現れない。",
                               ]),
                             ],
                           },
