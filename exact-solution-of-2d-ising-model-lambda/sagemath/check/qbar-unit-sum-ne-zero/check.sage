@@ -10,6 +10,9 @@ def main():
     print("1. 前段の等式と非零性への鎖を n = 1..12 で確かめる")
     for n in range(1, 13):
         s = unit_sum(n)
+        assert QQ(n) >= QQ(1)
+        assert QQ(1) > QQ(0)
+        assert QQ(n) > QQ(0)
         assert s == QQbar(n)
         assert QQ(n) != QQ(0)
         assert QQbar(n) != QQbar(0)

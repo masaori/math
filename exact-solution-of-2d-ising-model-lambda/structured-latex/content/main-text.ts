@@ -11429,6 +11429,12 @@ w^{\,k+1}
                             proof: [
                               paragraph(["背理法で示す。", math(String.raw`\sum_{i:\ i<n}1=0`), " と仮定する。"]),
                               displayMath(String.raw`\begin{aligned}
+n&\geq1
+&&(\because\ \text{仮定})\\
+&>0
+&&(\because\ 1>0\ \text{は有理数の順序})
+\end{aligned}`),
+                              displayMath(String.raw`\begin{aligned}
 n
 &=\sum_{i:\ i<n}1
 &&(\because\ \blkref{claim_qbar_unit_sum_eq_rational})\\
@@ -11439,11 +11445,9 @@ n
                                 "この等式は ", math(String.raw`\overline{\mathbb{Q}}`), " の中の等式である。",
                                 math(String.raw`\mathbb{Q}`), " は ", math(String.raw`\overline{\mathbb{Q}}`),
                                 " の部分体なので、部分体の相等はもとの体の相等の制限である（",
-                                ref("def_algebraic_numbers"), " の第 1 条件）。したがって有理数として ",
-                                math(String.raw`n=0`), " であり、部分集合の鎖 ",
-                                math(String.raw`\mathbb{N}\subset\mathbb{Q}`),
-                                " により自然数としても ", math(String.raw`n=0`), " である。これは ",
-                                math(String.raw`n\geq1`), " に反する。ゆえに仮定は偽である。",
+                                ref("def_algebraic_numbers"), " の第 1 条件）。ゆえに ",
+                                math(String.raw`n=0`), " は有理数の中でも成り立つ。これは準備で得た ",
+                                math(String.raw`n>0`), " に反する。ゆえに仮定は偽である。",
                                 "この議論に実数体も複素数体も現れない。",
                               ]),
                             ],
