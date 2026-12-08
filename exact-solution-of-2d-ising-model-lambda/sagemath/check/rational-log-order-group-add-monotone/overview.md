@@ -18,7 +18,7 @@ $\lambda+\nu\le_{\Lambda_{\mathbb Q}}\mu+\nu$ を検査する。
 さらに $\nu$ を 5 本に 1 本取った組で、証明の鎖を段ごとに検査する:
 $N:=N_\lambda N_\mu N_\nu$ が三元すべての共通分母であること（証人は `claim_common_denominator_multiple` のとおり）、
 $N\cdot(\lambda+\nu)=N\cdot\lambda+N\cdot\nu=\iota(\lambda_N)+N\cdot\nu=\iota(\lambda_N)+\iota(\nu_N)=\iota(\lambda_N+\nu_N)$
-の四段、$N$ が $\lambda+\nu$・$\mu+\nu$ の共通分母で証人が $\lambda_N+\nu_N$・$\mu_N+\nu_N$ であること、
+の四段と、$\lambda$ を $\mu$ に替えた四段を各等号で検査する。$N$ が $\lambda+\nu$・$\mu+\nu$ の共通分母で証人が $\lambda_N+\nu_N$・$\mu_N+\nu_N$ であること、
 $\lambda_N\le_\Lambda\mu_N$ と `claim_log_order_group_add_monotone` の $\lambda_N+\nu_N\le_\Lambda\mu_N+\nu_N$、
 そしてこの $N$ における証人の比較が決定手続きの結果と一致すること。
 $\le_\Lambda$ は $\operatorname{rat}_\Lambda$ の値（正の有理数）の比較で計算する。

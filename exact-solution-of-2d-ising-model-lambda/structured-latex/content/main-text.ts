@@ -3122,11 +3122,23 @@ N\cdot(\lambda+\nu)
 &&(\because\ \blkref{claim_rational_log_order_group_embedding}\text{ の加法性})
 \end{aligned}`),
                               paragraph([
-                                "である。",
-                                math(String.raw`\lambda`),
-                                " を ",
+                                "同じ計算を ",
                                 math(String.raw`\mu`),
-                                " に置き換えて同じ四段を読めば、",
+                                " について行う。",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+N\cdot(\mu+\nu)
+&=N\cdot\mu+N\cdot\nu
+&&(\because\ \blkref{def_rational_log_order_group}\text{ の有理数倍の分配則})\\
+&=\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\mu_N)+N\cdot\nu
+&&(\because\ N\text{ は }\mu\text{ の共通分母、}\blkref{def_common_denominator})\\
+&=\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\mu_N)+\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\nu_N)
+&&(\because\ N\text{ は }\nu\text{ の共通分母、}\blkref{def_common_denominator})\\
+&=\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\mu_N+\nu_N)
+&&(\because\ \blkref{claim_rational_log_order_group_embedding}\text{ の加法性})
+\end{aligned}`),
+                              paragraph([
+                                "したがって ",
                                 math(String.raw`N`),
                                 " は ",
                                 math(String.raw`\mu+\nu`),

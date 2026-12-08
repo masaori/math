@@ -135,6 +135,12 @@ for i in range(n):
             s3 = qadd(iota(lam_N), iota(nu_N))
             s4 = iota(zadd(lam_N, nu_N))
             assert s0 == s1 == s2 == s3 == s4
+            t0 = qsmul(N, qadd(mu, nu))
+            t1 = qadd(qsmul(N, mu), qsmul(N, nu))
+            t2 = qadd(iota(mu_N), qsmul(N, nu))
+            t3 = qadd(iota(mu_N), iota(nu_N))
+            t4 = iota(zadd(mu_N, nu_N))
+            assert t0 == t1 == t2 == t3 == t4
             assert is_common_denominator(N, qadd(lam, nu), zadd(lam_N, nu_N))
             assert is_common_denominator(N, qadd(mu, nu), zadd(mu_N, nu_N))
             # 仮定を N で読む: λ_N ≤_Λ μ_N。Λ の加法単調性: λ_N+ν_N ≤_Λ μ_N+ν_N
