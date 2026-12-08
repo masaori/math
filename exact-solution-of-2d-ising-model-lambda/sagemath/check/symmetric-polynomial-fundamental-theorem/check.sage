@@ -60,11 +60,14 @@ def es(m, j):
     X = R.gens()
     return sum((prod((X[k] for k in S), R(1)) for S in itertools.combinations(range(m), j)), R(0))
 
-def se(Q, m):
+def ms(Q, ys, m):
     R = ring(m)
     if m == 0:
         return R(Q)
-    return R(Q(*[es(m, j + 1) for j in range(m)]))
+    return R(Q(*ys))
+
+def se(Q, m):
+    return ms(Q, [es(m, j + 1) for j in range(m)], m)
 
 def vs(P, m, perm):
     R = ring(m)
@@ -162,8 +165,10 @@ def fund(P, m, F, depth=0):
     Q = Q1 + X[n] * Q2
     check(in_field(Q, m, F), "Q in F")
     vals = [P, seQ1 + R, seQ1 + e_top * S, seQ1 + e_top * se(Q2, m), seQ1 + es(m, n + 1) * se(Q2, m),
+            seQ1 + ms(X[n], [es(m, j + 1) for j in range(m)], m) * se(Q2, m),
             seQ1 + se(X[n], m) * se(Q2, m), se(Q1 + X[n] * Q2, m)]
-    check(all(vals[i] == vals[i + 1] for i in range(len(vals) - 1)), "P = se(Q) chain")
+    for i in range(len(vals) - 1):
+        check(vals[i] == vals[i + 1], "P = se(Q) chain: equality %d" % (i + 1))
     XQ2 = X[n] * Q2
     chain = [wdeg(Q, m), max(wdeg(Q1, m), wdeg(XQ2, m)), max(d, wdeg(XQ2, m)), max(d, m + wdeg(Q2, m)),
              max(d, m + tdeg(S, m)), max(d, tdeg(R, m)), d]

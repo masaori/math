@@ -40680,8 +40680,10 @@ P
 &&\bigl(\because\ Q_2\text{ の取り方}\bigr)\\
 &=\mathrm{se}_{n+1}(Q_1)+\mathrm{ee}_{n+1}(n)\cdot\mathrm{se}_{n+1}(Q_2)
 &&\bigl(\because\ \blkref{def_elementary_symmetric_substitution}\text{ の }\mathrm{ee}_{n+1}(n)=\mathrm{es}_{n+1,n+1}\bigr)\\
+&=\mathrm{se}_{n+1}(Q_1)+\mathrm{ms}_{\mathrm{ee}_{n+1}}\bigl(X^{(n+1)}_n\bigr)\cdot\mathrm{se}_{n+1}(Q_2)
+&&\bigl(\because\ \blkref{def_qbar_multivariate_substitution}\text{ の }\mathrm{ms}_y(X^{(n+1)}_n)=y(n)\bigr)\\
 &=\mathrm{se}_{n+1}(Q_1)+\mathrm{se}_{n+1}\bigl(X^{(n+1)}_n\bigr)\cdot\mathrm{se}_{n+1}(Q_2)
-&&\bigl(\because\ \blkref{def_elementary_symmetric_substitution}\text{ と }\blkref{def_qbar_multivariate_substitution}\text{ の }\mathrm{ms}_y(X^{(n+1)}_n)=y(n)\bigr)\\
+&&\bigl(\because\ \blkref{def_elementary_symmetric_substitution}\text{ の }\mathrm{se}_{n+1}=\mathrm{ms}_{\mathrm{ee}_{n+1}}\bigr)\\
 &=\mathrm{se}_{n+1}\bigl(Q_1+X^{(n+1)}_n\cdot Q_2\bigr)
 &&\bigl(\because\ \blkref{def_qbar_multivariate_substitution}\text{ により和と積を保つ}\bigr)\\
 &=\mathrm{se}_{n+1}(Q)
