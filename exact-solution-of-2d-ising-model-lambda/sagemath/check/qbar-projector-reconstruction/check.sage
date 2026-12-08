@@ -37,9 +37,38 @@ def check_reconstruction():
             root_sum = sum((z ** (L - k) for z in roots), QQbar(0))
             assert root_sum == (QQbar(L) if k == 0 else QQbar(0))
 
-        reconstructed = sum((QQbar(1) / QQbar(L) * projector(L, A, z, v)
-                             for z in roots), vector(QQbar, [0] * dimension))
-        assert reconstructed == v
+        actions = [matrix_vector_mul(matrix_power(A, k), v) for k in range(L)]
+        projected = [projector(L, A, z, v) for z in roots]
+        reconstructed = sum((QQbar(1) / QQbar(L) * p for p in projected),
+                            vector(QQbar, [0] * dimension))
+        for tau in range(dimension):
+            stages = [
+                reconstructed[tau],
+                sum(((QQbar(1) / QQbar(L) * p)[tau]
+                     for p in projected), QQbar(0)),
+                sum((QQbar(1) / QQbar(L) * p[tau]
+                     for p in projected), QQbar(0)),
+                QQbar(1) / QQbar(L) * sum((p[tau] for p in projected), QQbar(0)),
+                QQbar(1) / QQbar(L) * sum((sum((z ** (L - k) * actions[k]
+                                                    for k in range(L)),
+                                                   vector(QQbar, [0] * dimension))[tau]
+                                          for z in roots), QQbar(0)),
+                QQbar(1) / QQbar(L) * sum((sum(((z ** (L - k) * actions[k])[tau]
+                                                    for k in range(L)), QQbar(0))
+                                          for z in roots), QQbar(0)),
+                QQbar(1) / QQbar(L) * sum((sum((z ** (L - k) * actions[k][tau]
+                                                    for k in range(L)), QQbar(0))
+                                          for z in roots), QQbar(0)),
+                QQbar(1) / QQbar(L) * sum((sum((z ** (L - k) * actions[k][tau]
+                                                    for z in roots), QQbar(0))
+                                          for k in range(L)), QQbar(0)),
+                QQbar(1) / QQbar(L) * sum((sum((z ** (L - k) for z in roots), QQbar(0))
+                                          * actions[k][tau] for k in range(L)), QQbar(0)),
+                QQbar(1) / QQbar(L) * QQbar(L) * actions[0][tau],
+                actions[0][tau],
+                v[tau],
+            ]
+            assert all(left == right for left, right in zip(stages, stages[1:]))
         count += 1
     print("claim_qbar_projector_reconstruction: %d つの L ですべて通過" % count)
 

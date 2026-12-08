@@ -14234,14 +14234,24 @@ n
                           ]),
                           displayMath(String.raw`\begin{aligned}
 \Bigl(\bigoplus_{z\in\mu_L}\frac{1}{L}\odot P_{A,z}(v)\Bigr)(\tau)
+&=\sum_{z\in\mu_L}\Bigl(\frac{1}{L}\odot P_{A,z}(v)\Bigr)(\tau)
+&&(\because\ \blkref{def_qbar_vector_sum})\\
 &=\sum_{z\in\mu_L}\frac{1}{L}\,\bigl(P_{A,z}(v)\bigr)(\tau)
-&&(\because\ \blkref{def_qbar_vector_sum},\ \blkref{def_qbar_vector_smul})\\
+&&(\because\ \blkref{def_qbar_vector_smul})\\
+&=\frac{1}{L}\sum_{z\in\mu_L}\bigl(P_{A,z}(v)\bigr)(\tau)
+&&(\because\ \text{有限和の分配則})\\
+&=\frac{1}{L}\sum_{z\in\mu_L}\Bigl(\bigoplus_{k=0}^{L-1}z^{L-k}\odot(A^k\cdot v)\Bigr)(\tau)
+&&(\because\ \blkref{def_qbar_projector})\\
+&=\frac{1}{L}\sum_{z\in\mu_L}\sum_{k=0}^{L-1}\Bigl(z^{L-k}\odot(A^k\cdot v)\Bigr)(\tau)
+&&(\because\ \blkref{def_qbar_vector_sum})\\
 &=\frac{1}{L}\sum_{z\in\mu_L}\sum_{k=0}^{L-1}z^{L-k}\,\bigl(A^k\cdot v\bigr)(\tau)
-&&(\because\ \blkref{def_qbar_projector},\ \blkref{def_qbar_vector_sum},\ \blkref{def_qbar_vector_smul})\\
+&&(\because\ \blkref{def_qbar_vector_smul})\\
+&=\frac{1}{L}\sum_{k=0}^{L-1}\sum_{z\in\mu_L}z^{L-k}\,\bigl(A^k\cdot v\bigr)(\tau)
+&&(\because\ \text{有限和の順序の入れ替え})\\
 &=\frac{1}{L}\sum_{k=0}^{L-1}\Bigl(\sum_{z\in\mu_L}z^{L-k}\Bigr)\bigl(A^k\cdot v\bigr)(\tau)
-&&(\because\ \text{有限和の順序の入れ替えと分配則})\\
+&&(\because\ \text{有限和の分配則})\\
 &=\frac{1}{L}\,L\,\bigl(A^0\cdot v\bigr)(\tau)
-&&(\because\ \blkref{claim_root_of_unity_power_sum_value},\ \text{上の場合分け})\\
+&&(\because\ \text{上で示した冪根和の値})\\
 &=\bigl(A^0\cdot v\bigr)(\tau)
 &&(\because\ L\ne0)\\
 &=\bigl(I_L^{\overline{\mathbb{Q}}}\cdot v\bigr)(\tau)
