@@ -18,15 +18,19 @@ check(not QQ(8).is_square(), 'no rational root')
 check(len(p.roots(QQ)) == 0, 'p has no rational root')
 
 # B − (r²+2r−1)² の五行（r, c1, c2 を不定元とする多項式恒等式）
-P = PolynomialRing(QQ, names=('r', 'c1', 'c2')); r, c1, c2 = P.gens()
+P = PolynomialRing(QQ, names=('r', 'c1', 'c2', 'C1', 'C2')); r, c1, c2, C1, C2 = P.gens()
 B = (1+r**2)**2 - 2*r*(1-r**2)*(c1+c2)
+Bangle = (1+r**2)**2 - 2*r*(1-r**2)*(C1+C2)
 low = (r**2 + 2*r - 1)**2
+L0 = (1+r**2)**2 - 2*r*(1-r**2)*(C1+C2) - (r**2+2*r-1)**2
 L1 = (1+r**2)**2 - 2*r*(1-r**2)*(c1+c2) - (r**2+2*r-1)**2
 L2 = ((1+r**2)-(r**2+2*r-1))*((1+r**2)+(r**2+2*r-1)) - 2*r*(1-r**2)*(c1+c2)
 L3 = (2-2*r)*(2*r**2+2*r) - 2*r*(1-r**2)*(c1+c2)
 L4 = 4*r*(1-r**2) - 2*r*(1-r**2)*(c1+c2)
 L5 = 2*r*(1-r**2)*((1-c1)+(1-c2))
-check(B - low == L1, 'line1'); check(L1 == L2, 'line2'); check(L2 == L3, 'line3')
+check(Bangle - low == L0, 'B definition')
+check(L0.subs({C1: c1, C2: c2}) == L1, 'cos abbreviations')
+check(L1 == L2, 'line2'); check(L2 == L3, 'line3')
 check(L3 == L4, 'line4'); check(L4 == L5, 'line5')
 check(1 - r**2 == (1-r)*(1+r), '1-r^2')
 check(B == (B - low) + low, 'B split')

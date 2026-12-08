@@ -102227,8 +102227,10 @@ r^2+2r-1
                   ]),
                   displayMath(String.raw`\begin{aligned}
 B_q(\theta_1,\theta_2)-(r^2+2r-1)^2
+&=(1+r^2)^2-2r(1-r^2)(\cos\theta_1+\cos\theta_2)-(r^2+2r-1)^2
+&&\bigl(\because\ B_q\text{ の定義}\bigr)\\
 &=(1+r^2)^2-2r(1-r^2)(c_1+c_2)-(r^2+2r-1)^2
-&&\bigl(\because\ B_q\text{ の定義と }c_1,c_2\text{ の定義}\bigr)\\
+&&\bigl(\because\ c_1,c_2\text{ の定義}\bigr)\\
 &=\bigl((1+r^2)-(r^2+2r-1)\bigr)\bigl((1+r^2)+(r^2+2r-1)\bigr)-2r(1-r^2)(c_1+c_2)
 &&\bigl(\because\ \mathbb R\text{ の平方の差 }u^2-v^2=(u-v)(u+v)\text{、加法の交換律}\bigr)\\
 &=(2-2r)(2r^2+2r)-2r(1-r^2)(c_1+c_2)
