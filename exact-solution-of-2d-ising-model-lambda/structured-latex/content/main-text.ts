@@ -63221,11 +63221,12 @@ Z_L(1)
 \qquad(\because\ C(v)\Longleftrightarrow C((0,0))\text{ かつ }C((0,0)))`),
                         paragraph(["なので ", math(String.raw`\tau=\sigma`), " である。"]),
                         paragraph([math(String.raw`C((0,0))`), " が成り立たない場合、任意の ", math(String.raw`v\in V_L`), " について"]),
+                        displayMath(String.raw`\tau(v)\ne\sigma(v)
+\qquad(\because\ C(v)\Longleftrightarrow C((0,0))\text{ かつ }\neg C((0,0)))`),
                         displayMath(String.raw`\begin{aligned}
 \tau(v)
-&\ne\sigma(v) &&(\because\ C(v)\Longleftrightarrow C((0,0)))\\
-&\Longleftrightarrow \tau(v)=-\sigma(v) &&(\because\ \tau(v),\sigma(v)\in\{+1,-1\})\\
-&\Longleftrightarrow \tau(v)=\bigl(\nu_L(\sigma)\bigr)(v) &&(\because\ \blkref{def_global_spin_reversal})
+&=-\sigma(v) &&(\because\ \tau(v)\ne\sigma(v),\ \tau(v),\sigma(v)\in\{+1,-1\})\\
+&=\bigl(\nu_L(\sigma)\bigr)(v) &&(\because\ \blkref{def_global_spin_reversal})
 \end{aligned}`),
                         paragraph(["なので ", math(String.raw`\tau=\nu_L(\sigma)`), " である。現れるのは有限集合、整数、有限の道、自然数についての帰納法だけであり、実数体も複素数体も現れない。"]),
                       ],

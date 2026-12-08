@@ -3,8 +3,7 @@
 
 import os
 
-_dir = os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else '.'
-load(os.path.join(_dir, '../../_shared/defs.sage'))
+load(os.path.join(os.getcwd(), 'sagemath/_shared/defs.sage'))
 
 
 def broken_signature(L, sigma):
@@ -25,6 +24,8 @@ for L in range(1, 4):
     for fiber in fibers.values():
         assert len(fiber) == 2
         sigma, tau = fiber
+        assert all(tau[v] != sigma[v] for v in sigma)
+        assert all(tau[v] == -sigma[v] for v in sigma)
         assert tau == reverse_configuration(sigma)
         assert broken_signature(L, sigma) == broken_signature(L, tau)
 
