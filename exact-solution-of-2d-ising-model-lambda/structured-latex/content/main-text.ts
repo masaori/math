@@ -2109,8 +2109,10 @@ N\lambda\le_{\Lambda}N\mu
 &&\bigl(\because\ \blkref{def_rational_log_order_group}\text{ の有理数倍の定義}\bigr)\\
 &=n\,\bigl(\nu(p)/1\bigr)
 &&\bigl(\because\ \blkref{def_rational_log_order_group}\text{ の }\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}\text{ の定義}\bigr)\\
+&=(n/1)\,\bigl(\nu(p)/1\bigr)
+&&\bigl(\because\ n\in\mathbb{Z}\text{ を分母 }1\text{ の有理数として読む}\bigr)\\
 &=(n\cdot\nu(p))/1
-&&\bigl(\because\ \text{分母 }1\text{ の有理数の積は整数の積}\bigr)\\
+&&\bigl(\because\ \mathbb{Q}\text{ の乗法の定義}\bigr)\\
 &=(n\nu)(p)/1
 &&\bigl(\because\ \blkref{def_log_order_group}\text{ の整数倍の定義}\bigr)\\
 &=\bigl(\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(n\nu)\bigr)(p)
