@@ -11494,15 +11494,12 @@ n
 &=0
 &&(\because\ \text{仮定})
 \end{aligned}`),
+                              displayMath(String.raw`\sum_{i:\ i<n}1\neq0
+\quad(\because\ n\geq1,\ \blkref{claim_qbar_unit_sum_ne_zero})`),
+                              displayMath(String.raw`a=0
+\quad(\because\ \bigl(\sum_{i:\ i<n}1\bigr)\cdot a=0,\ \sum_{i:\ i<n}1\neq0,\ \blkref{claim_qbar_no_zero_divisors})`),
                               paragraph([
-                                "また ", math(String.raw`n\geq1`), " であるから、",
-                                ref("claim_qbar_unit_sum_ne_zero"), " より ",
-                                math(String.raw`\sum_{i:\ i<n}1\neq0`), " である。そこで ",
-                                ref("claim_qbar_no_zero_divisors"), " を、積が零元である 2 つの元 ",
-                                math(String.raw`\sum_{i:\ i<n}1`), "（零元でない方）と ",
-                                math(String.raw`a`), "（他方）へ適用すると ",
-                                math(String.raw`a=0`), " を得る。これは仮定 ",
-                                math(String.raw`a\ne0`), " に反する。ゆえに仮定 ",
+                                "これは仮定 ", math(String.raw`a\ne0`), " に反する。ゆえに仮定 ",
                                 math(String.raw`\sum_{i:\ i<n}a=0`), " は偽である。",
                                 "この議論に実数体も複素数体も現れない。",
                               ]),

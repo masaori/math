@@ -30,6 +30,7 @@ def main():
             u = unit_sum(n)
             assert s == u * a
             assert u != QQbar(0)
+            assert u * a != QQbar(0)
             assert s != QQbar(0)
     print("   通過")
 
