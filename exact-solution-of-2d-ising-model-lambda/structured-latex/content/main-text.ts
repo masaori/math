@@ -19366,7 +19366,7 @@ p(\tau(j))&=\upsilon(\tau(\tau(j)))&&\bigl(\because\ \blkref{def_matching_pair_s
                       paragraph(["任意の ", math(String.raw`i\in\mathcal J`), " を固定し、", math(String.raw`S:=\operatorname{Orb}_\sigma(i)\subseteq\mathcal J`), "、", math(String.raw`B:=\mathcal B_{\tau,\upsilon}(i)\subseteq\mathcal J`), "、", math(String.raw`p:=\upsilon\circ\tau\in\operatorname{Perm}(\mathcal J)`), " と略す。", ref("claim_even_orbit_coloring"), " の一歩ごとの色反転と ", ref("claim_alternating_neighbor_matchings"), " により ", math(String.raw`\tau,\upsilon`), " は不動点のない対合である。", ref("def_finite_permutation_orbit"), " より ", math(String.raw`i\in S`), " であり、", ref("claim_invariant_subset_reversal_orbit"), " の証明冒頭により逆置換の軌道も ", math(String.raw`S`), " に等しい。", ref("claim_finite_permutation_orbit_invariant"), " を両方の置換へ適用すると ", math(String.raw`S`), " は ", math(String.raw`\sigma`), " と ", math(String.raw`\sigma^{-1}`), " で閉じている。"]),
                       paragraph(["任意の ", math(String.raw`j\in S`), " について、", math(String.raw`j\in C_\sigma`), " なら ", math(String.raw`\tau(j)=\sigma(j)`), "、", math(String.raw`\upsilon(j)=\sigma^{-1}(j)`), " である。", math(String.raw`j\notin C_\sigma`), " なら両者の役割が入れ替わる。これは ", ref("def_alternating_neighbor_pairs"), " による。したがって両場合で"]),
                       displayMath(String.raw`\tau(j)\in S,\qquad\upsilon(j)\in S
-\qquad\bigl(\because\ \blkref{def_alternating_neighbor_pairs},\ \blkref{claim_finite_permutation_orbit_invariant}\bigr)`),
+\qquad\bigl(\because\ S\text{ の }\sigma,\sigma^{-1}\text{ による閉性}\bigr)`),
                       displayMath(String.raw`\begin{aligned}
 p(j)&=\upsilon(\tau(j))&&\bigl(\because\ \blkref{def_matching_pair_step}\bigr)\\
 &\in S&&\bigl(\because\ S\text{ の }\tau,\upsilon\text{ による閉性}\bigr)\\
@@ -19374,8 +19374,12 @@ p^{-1}(j)&=\tau(\upsilon(j))&&\bigl(\because\ \blkref{def_matching_pair_step}\te
 &\in S&&\bigl(\because\ S\text{ の }\tau,\upsilon\text{ による閉性}\bigr)
 \end{aligned}`),
                       paragraph([math(String.raw`i,\tau(i)\in S`), " なので、二つの始点からの ", math(String.raw`p`), " の順逆の反復はすべて ", math(String.raw`S`), " に属する。ゆえに"]),
-                      displayMath(String.raw`B\subseteq S
-\qquad\bigl(\because\ \blkref{def_matching_pair_component},\ \blkref{def_finite_permutation_orbit}\bigr)`),
+                      displayMath(String.raw`\begin{aligned}
+B&=\operatorname{Orb}_p(i)\cup\operatorname{Orb}_p(\tau(i))
+&&\bigl(\because\ \blkref{def_matching_pair_component}\bigr)\\
+&\subseteq S
+&&\bigl(\because\ \blkref{def_finite_permutation_orbit}\text{ の二方向の反復と }S\text{ の }p,p^{-1}\text{ による閉性}\bigr)
+\end{aligned}`),
                       paragraph(["逆の包含を示す。", math(String.raw`i\in B`), " は ", ref("def_matching_pair_component"), " の第一軌道の零回から従う。任意の ", math(String.raw`j\in B`), " を取る。", ref("claim_matching_pair_component_basepoint"), " によって ", math(String.raw`\mathcal B_{\tau,\upsilon}(j)=B`), " である。第二軌道の零回を取れば ", math(String.raw`\tau(j)\in B`), " となる。また、", ref("claim_finite_permutation_orbit_invariant"), " を二つの軌道へ適用すると ", math(String.raw`p(\tau(j))\in B`), " である。"]),
                       displayMath(String.raw`\begin{aligned}
 p(\tau(j))&=\upsilon(\tau(\tau(j)))&&\bigl(\because\ \blkref{def_matching_pair_step}\bigr)\\
