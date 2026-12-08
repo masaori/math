@@ -1559,8 +1559,10 @@ N\lambda\le_{\Lambda}N\mu`),
 \operatorname{rat}_{\Lambda}(0\lambda)
 &=\prod_{p\in\operatorname{supp}(0\lambda)}p^{(0\lambda)(p)}
 &&\bigl(\because\ \blkref{def_rational_of_log}\bigr)\\
+&=\prod_{p\in\varnothing}p^{(0\lambda)(p)}
+&&\bigl(\because\ 0\lambda\text{ の台が空であること}\bigr)\\
 &=\prod_{p\in\varnothing}p^0
-&&\bigl(\because\ 0\lambda\text{ は零写像で台が空であること}\bigr)\\
+&&\bigl(\because\ 0\lambda\text{ は零写像であること}\bigr)\\
 &=1
 &&\bigl(\because\ \mathbb Q\text{ の空積の定義}\bigr)\\
 &=\bigl(\operatorname{rat}_{\Lambda}(\lambda)\bigr)^0
@@ -1576,7 +1578,7 @@ N\lambda\le_{\Lambda}N\mu`),
                               displayMath(String.raw`\begin{aligned}
 \operatorname{rat}_{\Lambda}((N+1)\lambda)
 &=\operatorname{rat}_{\Lambda}(N\lambda+1\lambda)
-&&\bigl(\because\ \blkref{def_log_order_group}\text{ の整数倍の定義と }\mathbb{Z}\text{ の分配則}\bigr)\\
+&&\bigl(\because\ \blkref{def_log_order_group}\text{ の整数倍の分配則}\bigr)\\
 &=\operatorname{rat}_{\Lambda}(N\lambda+\lambda)
 &&\bigl(\because\ \blkref{def_log_order_group}\text{ の一倍の定義}\bigr)\\
 &=\operatorname{rat}_{\Lambda}(N\lambda)\operatorname{rat}_{\Lambda}(\lambda)

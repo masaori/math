@@ -13,6 +13,8 @@
 素数 $2,3,5$ の各係数を $-2,-1,0,1,2$ から選ぶ有限台指数ベクトル $\lambda$ と
 $N\in\{0,1,2,3,4\}$ について、補助等式
 $\operatorname{rat}_{\Lambda}(N\lambda)=(\operatorname{rat}_{\Lambda}(\lambda))^{N}$ を検査する。
+零倍の台を空集合へ置く段と、零写像の値を零へ置く段を別々に検査する。
+帰納段階では整数倍の分配則と一倍の定義を別々に検査する。
 さらにすべての対 $\lambda,\mu$ と $N\in\{1,2,3,4\}$ について
 $\lambda\le_{\Lambda}\mu\iff N\lambda\le_{\Lambda}N\mu$ を `QQ` の厳密比較で検査する。
 

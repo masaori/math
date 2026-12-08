@@ -8,6 +8,11 @@ def smul_lambda(n, lam):
     return {p: n * z for p, z in lam.items() if n * z != 0}
 
 
+def add_lambda(lam, mu):
+    return {p: lam.get(p, 0) + mu.get(p, 0) for p in set(lam) | set(mu)
+            if lam.get(p, 0) + mu.get(p, 0) != 0}
+
+
 def rational_of_log(lam):
     return prod(QQ(p) ** z for p, z in lam.items())
 
@@ -24,11 +29,20 @@ vectors = [
 ]
 multiples = [ZZ(n) for n in range(0, 5)]
 
+# 零倍の台の置換と、零写像の値への置換を別々に検査する。
+for lam in vectors:
+    zero_multiple = smul_lambda(ZZ(0), lam)
+    assert set(zero_multiple) == set()
+    assert prod(QQ(p) ** zero_multiple[p] for p in zero_multiple) == prod(QQ(p) ** zero_multiple.get(p, 0) for p in [])
+    assert prod(QQ(p) ** zero_multiple.get(p, 0) for p in []) == prod(QQ(p) ** ZZ(0) for p in [])
+
 # 補助等式 rat_Λ(Nλ) = rat_Λ(λ)^N（N = 0 も含む）
 pow_count = 0
 for lam in vectors:
     for n in multiples:
         assert rational_of_log(smul_lambda(n, lam)) == rational_of_log(lam) ** n
+        assert smul_lambda(n + 1, lam) == add_lambda(smul_lambda(n, lam), smul_lambda(1, lam))
+        assert add_lambda(smul_lambda(n, lam), smul_lambda(1, lam)) == add_lambda(smul_lambda(n, lam), lam)
         pow_count += 1
 
 # 主張: N ≥ 1 のとき λ ≤ μ ⟺ Nλ ≤ Nμ
