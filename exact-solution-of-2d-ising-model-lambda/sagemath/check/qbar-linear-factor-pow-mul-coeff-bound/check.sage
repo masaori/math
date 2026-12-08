@@ -37,13 +37,18 @@ def main():
                 # 帰納法の仮定: k > m + j で ac_k(P) = 0
                 for k in range(m + j + 1, m + j + 5):
                     assert P[k] == 0
-                # 冪の等式 (t-w)^{j+1} C = (t-w)^j (t-w) C = (t-w) (t-w)^j C
+                # 冪の等式、積の可換則、積の結合則をそれぞれ確かめる。
                 Q = lin^(j + 1) * C
-                assert Q == lin^j * lin * C
-                assert lin^j * lin * C == lin * (lin^j * C)
+                step_power = (lin^j * lin) * C
+                assert Q == step_power
+                step_comm = (lin * lin^j) * C
+                assert step_power == step_comm
+                step_assoc = lin * (lin^j * C)
+                assert step_comm == step_assoc
                 # 結論: k > m + (j+1) で ac_k = 0
                 for k in range(m + j + 2, m + j + 6):
-                    assert (lin * P)[k] == 0
+                    assert Q[k] == step_assoc[k]
+                    assert step_assoc[k] == 0
                     assert Q[k] == 0
     print("   通過")
 

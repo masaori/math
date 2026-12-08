@@ -12753,10 +12753,12 @@ f
                               ]),
                               displayMath(String.raw`\begin{aligned}
 (t-\widehat{w})^{j+1}C
-&=(t-\widehat{w})^{j}(t-\widehat{w})C
+&=\bigl((t-\widehat{w})^{j}(t-\widehat{w})\bigr)C
 &&(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の冪の約束}\ (t-\widehat{w})^{j+1}=(t-\widehat{w})^{j}(t-\widehat{w}))\\
-&=(t-\widehat{w})(t-\widehat{w})^{j}C
-&&(\because\ \overline{\mathbb{Q}}[t]\ \text{の積の可換則と結合則})
+&=\bigl((t-\widehat{w})(t-\widehat{w})^{j}\bigr)C
+&&(\because\ \overline{\mathbb{Q}}[t]\ \text{の積の可換則})\\
+&=(t-\widehat{w})\bigl((t-\widehat{w})^{j}C\bigr)
+&&(\because\ \overline{\mathbb{Q}}[t]\ \text{の積の結合則})
 \end{aligned}`),
                               paragraph([
                                 "を得る。", ref("claim_qbar_poly_linear_factor_coeff_bound"), " を ",
@@ -12766,7 +12768,7 @@ f
                               ]),
                               displayMath(String.raw`\begin{aligned}
 \mathrm{ac}_k\bigl((t-\widehat{w})^{j+1}C\bigr)
-&=\mathrm{ac}_k\bigl((t-\widehat{w})\,(t-\widehat{w})^{j}C\bigr)
+&=\mathrm{ac}_k\bigl((t-\widehat{w})\bigl((t-\widehat{w})^{j}C\bigr)\bigr)
 &&(\because\ \text{上で得た冪の等式})\\
 &=0
 &&(\because\ \blkref{claim_qbar_poly_linear_factor_coeff_bound}\ \text{と帰納法の仮定})
