@@ -11188,7 +11188,9 @@ w^{\,k}\cdot w
                               displayMath(String.raw`\begin{aligned}
 \sum_{i:\ i<0}1
 &=0
-&&(\because\ \text{空の有限和は}\ \overline{\mathbb{Q}}\ \text{の加法の単位元}\ 0)
+&&(\because\ \text{空の有限和は}\ \overline{\mathbb{Q}}\ \text{の加法の単位元}\ 0)\\
+&=n
+&&(\because\ n=0\text{ であり、}\mathbb N\subset\mathbb Q\subset\overline{\mathbb Q}\text{ では零元が一致する})
 \end{aligned}`),
                               paragraph([
                                 "この ", math(String.raw`0`), " は部分体 ", math(String.raw`\mathbb{Q}`),
