@@ -13,4 +13,4 @@ $f=(t-\widehat w)g$ であることを厳密計算で確かめる。
 sage sagemath/check/root-polynomial-factor-quotient/check.sage
 ```
 
-**2026-08-12 実行: すべて通過。**
+**2026-12-08 実行: すべて通過。**
