@@ -33485,7 +33485,7 @@ y\cdot z&=\mathrm{aev}_{\alpha}(g)\cdot\mathrm{aev}_{\alpha}(h)&&\bigl(\because\
                         ],
                         proof: [
                           paragraph([
-                            "冪。",
+                            "まず、",
                             math(String.raw`k\in\mathbb{N}`),
                             " についての帰納法で ",
                             math(String.raw`y^{k}\in\mathrm{Val}_F(\alpha)`),
@@ -33493,38 +33493,36 @@ y\cdot z&=\mathrm{aev}_{\alpha}(g)\cdot\mathrm{aev}_{\alpha}(h)&&\bigl(\because\
                             ref("def_root_of_unity_set"),
                             " の約束）。",
                           ]),
-                          displayMath(String.raw`\begin{aligned}
-y^{0}=1&\in\mathrm{Val}_F(\alpha)&&\bigl(\because\ 1\in F\ \text{と}\ \blkref{claim_subfield_polynomial_values_contains_subfield}\bigr),\\
-y^{k+1}=y^{k}\cdot y&\in\mathrm{Val}_F(\alpha)&&\bigl(\because\ y^{k}\in\mathrm{Val}_F(\alpha)\ \text{（帰納法の仮定）、}y\in\mathrm{Val}_F(\alpha)\ \text{と}\ \blkref{claim_subfield_polynomial_values_ring_closed}\bigr).
-\end{aligned}`),
+                          displayMath(String.raw`y^{0}=1\qquad\bigl(\because\ \overline{\mathbb Q}\text{ の単位元の零乗}\bigr)`),
+                          displayMath(String.raw`1\in\mathrm{Val}_F(\alpha)\qquad\bigl(\because\ 1\in F\text{ と }\blkref{claim_subfield_polynomial_values_contains_subfield}\bigr)`),
+                          displayMath(String.raw`y^{k+1}=y^{k}\cdot y\qquad\bigl(\because\ \overline{\mathbb Q}\text{ の冪の定義}\bigr)`),
+                          displayMath(String.raw`y^{k}\cdot y\in\mathrm{Val}_F(\alpha)\qquad\bigl(\because\ \text{帰納法の仮定、}y\in\mathrm{Val}_F(\alpha)\text{ と }\blkref{claim_subfield_polynomial_values_ring_closed}\bigr)`),
                           paragraph([
-                            "各項。",
+                            "次に各項について、",
                             math(String.raw`\mathrm{ac}_k(h)\ne0`),
                             " となる各 ",
                             math(String.raw`k`),
                             " について",
                           ]),
-                          displayMath(String.raw`\begin{aligned}
-\mathrm{ac}_k(h)&\in\mathrm{Val}_F(\alpha)&&\bigl(\because\ \mathrm{ac}_k(h)\in F\ \text{（}\blkref{def_subfield_coefficient_polynomials}\text{）と}\ \blkref{claim_subfield_polynomial_values_contains_subfield}\bigr),\\
-\mathrm{ac}_k(h)\cdot y^{k}&\in\mathrm{Val}_F(\alpha)&&\bigl(\because\ \text{冪の段と}\ \blkref{claim_subfield_polynomial_values_ring_closed}\bigr).
-\end{aligned}`),
+                          displayMath(String.raw`\mathrm{ac}_k(h)\in F\qquad\bigl(\because\ h\in F[t]\text{ と }\blkref{def_subfield_coefficient_polynomials}\bigr)`),
+                          displayMath(String.raw`\mathrm{ac}_k(h)\in\mathrm{Val}_F(\alpha)\qquad\bigl(\because\ \blkref{claim_subfield_polynomial_values_contains_subfield}\bigr)`),
+                          displayMath(String.raw`\mathrm{ac}_k(h)\cdot y^{k}\in\mathrm{Val}_F(\alpha)\qquad\bigl(\because\ \text{冪の段と }\blkref{claim_subfield_polynomial_values_ring_closed}\bigr)`),
                           paragraph([
-                            "和。",
+                            "最後に有限和について、",
                             math(String.raw`\mathrm{aev}_{y}(h)=\sum_{k:\ \mathrm{ac}_k(h)\ne0}\mathrm{ac}_k(h)\cdot y^{k}`),
                             "（",
                             ref("def_qbar_poly_evaluation"),
                             "）は有限個の項の和である。項の個数についての帰納法で、和が ",
                             math(String.raw`\mathrm{Val}_F(\alpha)`),
                             " に属することを示す。",
-                          ]),
-                          displayMath(String.raw`\begin{aligned}
-\text{空の和}=0&\in\mathrm{Val}_F(\alpha)&&\bigl(\because\ 0\in F\ \text{と}\ \blkref{claim_subfield_polynomial_values_contains_subfield}\bigr),\\
-s+\mathrm{ac}_k(h)\cdot y^{k}&\in\mathrm{Val}_F(\alpha)&&\bigl(\because\ s\in\mathrm{Val}_F(\alpha)\ \text{（帰納法の仮定）、各項の段と}\ \blkref{claim_subfield_polynomial_values_ring_closed}\bigr).
-\end{aligned}`),
-                          paragraph([
-                            "ここで ",
                             math(String.raw`s\in\overline{\mathbb{Q}}`),
-                            " は、項を一つ減らした部分和である。よって ",
+                            " は、項を一つ減らした部分和とする。",
+                          ]),
+                          displayMath(String.raw`\text{空の和}=0\qquad\bigl(\because\ \overline{\mathbb Q}\text{ の空和の定義}\bigr)`),
+                          displayMath(String.raw`0\in\mathrm{Val}_F(\alpha)\qquad\bigl(\because\ 0\in F\text{ と }\blkref{claim_subfield_polynomial_values_contains_subfield}\bigr)`),
+                          displayMath(String.raw`s+\mathrm{ac}_k(h)\cdot y^{k}\in\mathrm{Val}_F(\alpha)\qquad\bigl(\because\ \text{帰納法の仮定、各項の段と }\blkref{claim_subfield_polynomial_values_ring_closed}\bigr)`),
+                          paragraph([
+                            "よって ",
                             math(String.raw`\mathrm{aev}_{y}(h)\in\mathrm{Val}_F(\alpha)`),
                             " である。全過程は ",
                             math(String.raw`\overline{\mathbb{Q}}`),
