@@ -1429,9 +1429,11 @@ q
 \log\bigl(\operatorname{rat}_{\Lambda}(\lambda+\nu)\bigr)
 &=\lambda+\nu
 &&\bigl(\because\ \blkref{claim_rational_log_surjective}\bigr)\\
+&=\log\bigl(\operatorname{rat}_{\Lambda}(\lambda)\bigr)+\nu
+&&\bigl(\because\ \blkref{claim_rational_log_surjective}\text{ を }\lambda\text{ へ適用}\bigr)\\
 &=\log\bigl(\operatorname{rat}_{\Lambda}(\lambda)\bigr)
   +\log\bigl(\operatorname{rat}_{\Lambda}(\nu)\bigr)
-&&\bigl(\because\ \blkref{claim_rational_log_surjective}\text{ を二回}\bigr)\\
+&&\bigl(\because\ \blkref{claim_rational_log_surjective}\text{ を }\nu\text{ へ適用}\bigr)\\
 &=\log\bigl(
   \operatorname{rat}_{\Lambda}(\lambda)
   \operatorname{rat}_{\Lambda}(\nu)
