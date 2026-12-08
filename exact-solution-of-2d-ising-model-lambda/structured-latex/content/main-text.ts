@@ -37771,7 +37771,11 @@ d&(e=a\text{ のとき})\\
                             ref("def_qbar_variable_permutation"),
                             "）を任意に取る。準備として、任意の ",
                             math(String.raw`j\in\mathbb{N}_{<n}`),
-                            " について",
+                            " について、",
+                            ref("claim_qbar_elementary_symmetric_is_symmetric"),
+                            " により ",
+                            math(String.raw`\mathrm{es}_{n,j+1}`),
+                            " は対称である。したがって",
                           ]),
                           displayMath(String.raw`\begin{aligned}
 (\mathrm{ms}_{\mathrm{xv}_{n,\varrho}}\circ\mathrm{ee}_n)(j)
@@ -37782,7 +37786,7 @@ d&(e=a\text{ のとき})\\
 &=\mathrm{vs}_{\varrho}\bigl(\mathrm{es}_{n,j+1}\bigr)
 &&\bigl(\because\ \blkref{def_qbar_variable_permutation}\text{ の }\mathrm{vs}_{\varrho}\bigr)\\
 &=\mathrm{es}_{n,j+1}
-&&\bigl(\because\ \blkref{claim_qbar_elementary_symmetric_is_symmetric}\text{ と }\blkref{def_qbar_symmetric_polynomial}\bigr)\\
+&&\bigl(\because\ \blkref{def_qbar_symmetric_polynomial}\text{ と上で示した対称性}\bigr)\\
 &=\mathrm{ee}_n(j)
 &&\bigl(\because\ \blkref{def_elementary_symmetric_substitution}\bigr)
 \end{aligned}`),
