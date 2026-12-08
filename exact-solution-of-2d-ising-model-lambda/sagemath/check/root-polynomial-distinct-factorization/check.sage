@@ -22,11 +22,13 @@ def main():
         for k in range(n + 1, n + 4):
             assert g[k] == f[k]
             assert f[k] == (t^n)[k] + R(-1)[k]
-            assert (t^n)[k] + R(-1)[k] == 0 + 0
+            assert (t^n)[k] + R(-1)[k] == 0 + R(-1)[k]
+            assert 0 + R(-1)[k] == 0 + 0
             assert 0 + 0 == 0
         assert g[n] == f[n]
         assert f[n] == (t^n)[n] + R(-1)[n]
-        assert (t^n)[n] + R(-1)[n] == 1 + 0
+        assert (t^n)[n] + R(-1)[n] == 1 + R(-1)[n]
+        assert 1 + R(-1)[n] == 1 + 0
         assert 1 + 0 == 1
         chosen = []
         for j in range(n + 1):
@@ -56,9 +58,22 @@ def main():
             assert product * g == product * (t - new_root) * quotient
             assert product * (t - new_root) * quotient == linear_factor_product(chosen + [new_root]) * quotient
             assert f(new_root) == (product * (t - new_root) * quotient)(new_root)
-            assert (product * (t - new_root) * quotient)(new_root) == 0
+            assert (product * (t - new_root) * quotient)(new_root) == (product * (t - new_root))(new_root) * quotient(new_root)
+            assert (product * (t - new_root))(new_root) * quotient(new_root) == product(new_root) * (t - new_root)(new_root) * quotient(new_root)
+            assert product(new_root) * (t - new_root)(new_root) * quotient(new_root) == product(new_root) * (t(new_root) - R(new_root)(new_root)) * quotient(new_root)
+            assert product(new_root) * (t(new_root) - R(new_root)(new_root)) * quotient(new_root) == product(new_root) * (new_root - R(new_root)(new_root)) * quotient(new_root)
+            assert product(new_root) * (new_root - R(new_root)(new_root)) * quotient(new_root) == product(new_root) * (new_root - new_root) * quotient(new_root)
+            assert product(new_root) * (new_root - new_root) * quotient(new_root) == product(new_root) * 0 * quotient(new_root)
+            assert product(new_root) * 0 * quotient(new_root) == 0
             assert 0 == f(new_root)
-            assert f(new_root) == new_root^n + (-1)
+            assert f(new_root) == (t^n)(new_root) + R(-1)(new_root)
+            assert (t^n)(new_root) + R(-1)(new_root) == new_root^n + R(-1)(new_root)
+            assert new_root^n + R(-1)(new_root) == new_root^n + (-1)
+            assert new_root^n == new_root^n + 0
+            assert new_root^n + 0 == new_root^n + ((-1) + 1)
+            assert new_root^n + ((-1) + 1) == (new_root^n + (-1)) + 1
+            assert (new_root^n + (-1)) + 1 == 0 + 1
+            assert 0 + 1 == 1
             assert new_root^n == 1
             assert new_root not in chosen
 

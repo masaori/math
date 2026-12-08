@@ -12322,8 +12322,10 @@ F_{m+1}
 &&(\because\ g=f)\\
 &=\mathrm{ac}_k(t^{\,n})+\mathrm{ac}_k(\widehat{-1})
 &&(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の和の係数})\\
+&=0+\mathrm{ac}_k(\widehat{-1})
+&&(\because\ k>n\ \text{より}\ k\ne n\text{、}\ \blkref{claim_qbar_poly_indeterminate_power_coefficient})\\
 &=0+0
-&&(\because\ k>n\ \text{より}\ k\ne n\ \text{かつ}\ k\ge1\text{、}\ \blkref{claim_qbar_poly_indeterminate_power_coefficient}\ \text{と}\ \blkref{def_qbar_constant_embedding})\\
+&&(\because\ k>n\ \text{より}\ k\ge1\text{、}\ \blkref{def_qbar_constant_embedding})\\
 &=0
 &&(\because\ \text{零元との和})
 \end{aligned}`),
@@ -12334,8 +12336,10 @@ F_{m+1}
 &&(\because\ g=f)\\
 &=\mathrm{ac}_{n}(t^{\,n})+\mathrm{ac}_{n}(\widehat{-1})
 &&(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の和の係数})\\
+&=1+\mathrm{ac}_{n}(\widehat{-1})
+&&(\because\ \blkref{claim_qbar_poly_indeterminate_power_coefficient})\\
 &=1+0
-&&(\because\ \blkref{claim_qbar_poly_indeterminate_power_coefficient}\ \text{と}\ n\ge1\ \text{に対する}\ \blkref{def_qbar_constant_embedding})\\
+&&(\because\ n\ge1\ \text{に対する}\ \blkref{def_qbar_constant_embedding})\\
 &=1
 &&(\because\ \text{零元との和})
 \end{aligned}`),
@@ -12405,8 +12409,26 @@ f
 \mathrm{aev}_{w(j)}(f)
 &=\mathrm{aev}_{w(j)}\left(\left(\prod_{i=0}^{j-1}(t-\widehat{w(i)})\right)(t-\widehat{w(j)})q\right)
 &&(\because\ \text{上の分解})\\
+&=\mathrm{aev}_{w(j)}\left(\left(\prod_{i=0}^{j-1}(t-\widehat{w(i)})\right)(t-\widehat{w(j)})\right)
+\cdot\mathrm{aev}_{w(j)}(q)
+&&(\because\ \blkref{def_qbar_poly_evaluation}\ \text{は積を保つ})\\
+&=\mathrm{aev}_{w(j)}\left(\prod_{i=0}^{j-1}(t-\widehat{w(i)})\right)
+\cdot\mathrm{aev}_{w(j)}(t-\widehat{w(j)})\cdot\mathrm{aev}_{w(j)}(q)
+&&(\because\ \blkref{def_qbar_poly_evaluation}\ \text{は積を保つ})\\
+&=\mathrm{aev}_{w(j)}\left(\prod_{i=0}^{j-1}(t-\widehat{w(i)})\right)
+\cdot\bigl(\mathrm{aev}_{w(j)}(t)-\mathrm{aev}_{w(j)}(\widehat{w(j)})\bigr)\cdot\mathrm{aev}_{w(j)}(q)
+&&(\because\ \blkref{def_qbar_poly_evaluation}\ \text{は差を保つ})\\
+&=\mathrm{aev}_{w(j)}\left(\prod_{i=0}^{j-1}(t-\widehat{w(i)})\right)
+\cdot\bigl(w(j)-\mathrm{aev}_{w(j)}(\widehat{w(j)})\bigr)\cdot\mathrm{aev}_{w(j)}(q)
+&&(\because\ \blkref{def_qbar_poly_evaluation}\ \text{による不定元の値})\\
+&=\mathrm{aev}_{w(j)}\left(\prod_{i=0}^{j-1}(t-\widehat{w(i)})\right)
+\cdot\bigl(w(j)-w(j)\bigr)\cdot\mathrm{aev}_{w(j)}(q)
+&&(\because\ \blkref{def_qbar_poly_evaluation}\ \text{による定数の値})\\
+&=\mathrm{aev}_{w(j)}\left(\prod_{i=0}^{j-1}(t-\widehat{w(i)})\right)
+\cdot0\cdot\mathrm{aev}_{w(j)}(q)
+&&(\because\ \text{加法の逆元との和})\\
 &=0
-&&(\because\ \blkref{def_qbar_poly_evaluation}\ \text{は積を保ち、}\ \mathrm{aev}_{w(j)}(t-\widehat{w(j)})=w(j)-w(j)=0)
+&&(\because\ \overline{\mathbb{Q}}\ \text{の零元との積})
 \end{aligned}`),
                           paragraph([
                             "他方、", math(String.raw`f=t^{\,n}+\widehat{-1}`), " なので、",
@@ -12415,12 +12437,28 @@ f
 0
 &=\mathrm{aev}_{w(j)}(f)
 &&(\because\ \text{上の計算})\\
+&=\mathrm{aev}_{w(j)}(t^{\,n})+\mathrm{aev}_{w(j)}(\widehat{-1})
+&&(\because\ \blkref{def_qbar_poly_evaluation}\ \text{は和を保つ})\\
+&=w(j)^{\,n}+\mathrm{aev}_{w(j)}(\widehat{-1})
+&&(\because\ \blkref{claim_qbar_evaluation_indeterminate_pow})\\
 &=w(j)^{\,n}+(-1)
-&&(\because\ \blkref{claim_qbar_evaluation_indeterminate_pow}\ \text{と}\ \blkref{def_qbar_poly_evaluation})
+&&(\because\ \blkref{def_qbar_poly_evaluation}\ \text{による定数の値})
+\end{aligned}`),
+                          displayMath(String.raw`\begin{aligned}
+w(j)^{\,n}
+&=w(j)^{\,n}+0
+&&(\because\ \text{零元との和})\\
+&=w(j)^{\,n}+((-1)+1)
+&&(\because\ \text{加法の逆元})\\
+&=(w(j)^{\,n}+(-1))+1
+&&(\because\ \text{加法の結合則})\\
+&=0+1
+&&(\because\ \text{上の等式})\\
+&=1
+&&(\because\ \text{零元との和})
 \end{aligned}`),
                           paragraph([
-                            "である。加法の逆元を移せば ", math(String.raw`w(j)^{\,n}=1`),
-                            "、したがって ", math(String.raw`w(j)\in\mu_n`), " である（",
+                            "となり、", math(String.raw`w(j)\in\mu_n`), " である（",
                             ref("def_root_of_unity_set"), "）。",
                           ]),
                           paragraph([
