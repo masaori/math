@@ -41291,10 +41291,54 @@ N+1
                             " について",
                           ]),
                           displayMath(String.raw`\begin{aligned}
-\mathrm{ac}_{k+1}\bigl(C\cdot(t-\widehat{v})\bigr)&=\mathrm{ac}_{k}(C)-v\cdot\mathrm{ac}_{k+1}(C)
-&&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の積の係数と}\ \blkref{def_qbar_constant_embedding}\ \text{の係数}\bigr)\\
-\mathrm{ac}_{0}\bigl(C\cdot(t-\widehat{v})\bigr)&=-v\cdot\mathrm{ac}_{0}(C)
-&&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の積の係数と}\ \blkref{def_qbar_constant_embedding}\ \text{の係数}\bigr)
+\mathrm{ac}_{0}(t-\widehat v)
+&=\mathrm{ac}_{0}(t)-\mathrm{ac}_{0}(\widehat v)
+&&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\text{ の和の係数}\bigr)\\
+&=0-\mathrm{ac}_{0}(\widehat v)
+&&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\text{ の不定元の係数}\bigr)\\
+&=0-v
+&&\bigl(\because\ \blkref{def_qbar_constant_embedding}\bigr)\\
+&=-v
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の加法の単位元}\bigr)\\
+\mathrm{ac}_{1}(t-\widehat v)
+&=\mathrm{ac}_{1}(t)-\mathrm{ac}_{1}(\widehat v)
+&&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\text{ の和の係数}\bigr)\\
+&=1-\mathrm{ac}_{1}(\widehat v)
+&&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\text{ の不定元の係数}\bigr)\\
+&=1-0
+&&\bigl(\because\ \blkref{def_qbar_constant_embedding}\bigr)\\
+&=1
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の加法の単位元}\bigr)\\
+\mathrm{ac}_{m}(t-\widehat v)
+&=\mathrm{ac}_{m}(t)-\mathrm{ac}_{m}(\widehat v)
+&&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\text{ の和の係数}\bigr)\\
+&=0-\mathrm{ac}_{m}(\widehat v)
+&&\bigl(\because\ m\ge2\text{ と }\blkref{def_qbar_polynomial_ring}\text{ の不定元の係数}\bigr)\\
+&=0-0
+&&\bigl(\because\ m\ge2\text{ と }\blkref{def_qbar_constant_embedding}\bigr)\\
+&=0
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の加法の単位元}\bigr)
+\end{aligned}\qquad(m\in\mathbb N,\ m\ge2)`),
+                          displayMath(String.raw`\begin{aligned}
+\mathrm{ac}_{k+1}\bigl(C\cdot(t-\widehat v)\bigr)
+&=\sum_{i=0}^{k+1}\mathrm{ac}_{i}(C)\mathrm{ac}_{k+1-i}(t-\widehat v)
+&&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\text{ の積の係数}\bigr)\\
+&=\mathrm{ac}_{k}(C)\mathrm{ac}_{1}(t-\widehat v)
+  +\mathrm{ac}_{k+1}(C)\mathrm{ac}_{0}(t-\widehat v)
+&&\bigl(\because\ \text{準備した }m\ge2\text{ の係数は零}\bigr)\\
+&=\mathrm{ac}_{k}(C)+\mathrm{ac}_{k+1}(C)\mathrm{ac}_{0}(t-\widehat v)
+&&\bigl(\because\ \text{準備した }\mathrm{ac}_{1}(t-\widehat v)=1\bigr)\\
+&=\mathrm{ac}_{k}(C)+\mathrm{ac}_{k+1}(C)(-v)
+&&\bigl(\because\ \text{準備した }\mathrm{ac}_{0}(t-\widehat v)=-v\bigr)\\
+&=\mathrm{ac}_{k}(C)-v\cdot\mathrm{ac}_{k+1}(C)
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の交換則と加法逆元}\bigr)\\
+\mathrm{ac}_{0}\bigl(C\cdot(t-\widehat v)\bigr)
+&=\mathrm{ac}_{0}(C)\mathrm{ac}_{0}(t-\widehat v)
+&&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\text{ の積の係数}\bigr)\\
+&=\mathrm{ac}_{0}(C)(-v)
+&&\bigl(\because\ \text{準備した }\mathrm{ac}_{0}(t-\widehat v)=-v\bigr)\\
+&=-v\cdot\mathrm{ac}_{0}(C)
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の積の交換則}\bigr)
 \end{aligned}`),
                           paragraph([
                             "である（以下、一つ目を番号が一以上の係数の式、二つ目を番号零の係数の式と呼ぶ）。また有限積から最後の因子を分けて ",

@@ -102,9 +102,32 @@ for w in itertools.islice(itertools.product(pool, repeat=6), 200):
     # 準備: 番号が一以上の係数の式と番号零の係数の式
     for C in [T(1), t^2 - z*t + 3, (K(1)/2)*t^3 + z^4]:
         v = w[0]
+        q = t - T(v)
+        for m in range(0, 5):
+            coefficient_by_addition = ac(t, m) - ac(T(v), m)
+            check(ac(q, m) == coefficient_by_addition, "linear factor add m=%d" % m)
+            if m == 0:
+                check(coefficient_by_addition == -ac(T(v), 0), "linear factor variable zero")
+                check(-ac(T(v), 0) == -v, "linear factor constant zero")
+            elif m == 1:
+                check(coefficient_by_addition == 1-ac(T(v), 1), "linear factor variable one")
+                check(1-ac(T(v), 1) == 1, "linear factor constant one")
+            else:
+                check(coefficient_by_addition == -ac(T(v), m), "linear factor variable high")
+                check(-ac(T(v), m) == 0, "linear factor constant high")
         for k in range(0, 5):
-            check(ac(C * (t - v), k + 1) == ac(C, k) - v * ac(C, k + 1), "coeff succ")
-        check(ac(C * (t - v), 0) == -v * ac(C, 0), "coeff zero")
+            convolution = sum((ac(C, i)*ac(q, k+1-i) for i in range(k+2)), K(0))
+            supported = ac(C, k)*ac(q, 1) + ac(C, k+1)*ac(q, 0)
+            unit = ac(C, k) + ac(C, k+1)*ac(q, 0)
+            constant = ac(C, k) + ac(C, k+1)*(-v)
+            check(ac(C*q, k+1) == convolution, "coeff succ product")
+            check(convolution == supported, "coeff succ support")
+            check(supported == unit, "coeff succ unit")
+            check(unit == constant, "coeff succ constant")
+            check(constant == ac(C, k) - v*ac(C, k+1), "coeff succ final")
+        check(ac(C*q, 0) == ac(C, 0)*ac(q, 0), "coeff zero product")
+        check(ac(C, 0)*ac(q, 0) == ac(C, 0)*(-v), "coeff zero constant")
+        check(ac(C, 0)*(-v) == -v*ac(C, 0), "coeff zero commute")
     Pi = [prod((t - w[i] for i in range(n)), T(1)) for n in range(0, 6)]
     for n in range(0, 6):
         for j in range(0, n + 1):
