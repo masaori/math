@@ -1,5 +1,5 @@
 # 対象ラベル: claim_finite_permutation_iterate_injective
-# 帰納法の仮定で共通の反復を取り消す。有限写像と整数だけによる厳密計算。
+# 逆置換を左の始点へ適用する。
 from pathlib import Path
 import sys
 
@@ -11,7 +11,7 @@ if '_fpi_perms' not in globals():
 
 def _fpi_rows():
     for f, n, i, j in _fpi_inputs(True, True):
-        assert _fpi_iter(f, n, f[i]) == _fpi_iter(f, n, f[j])
-        yield f[i], f[j]
+        inverse = {image: point for point, image in f.items()}
+        yield i, inverse[f[i]]
 
-_fpi_check('successor_cancel_iteration', _fpi_rows(), 45351, False)
+_fpi_check('successor_inverse_left', _fpi_rows(), 45351, False)

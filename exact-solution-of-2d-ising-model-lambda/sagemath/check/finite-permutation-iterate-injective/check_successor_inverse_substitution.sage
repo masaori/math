@@ -1,5 +1,5 @@
 # 対象ラベル: claim_finite_permutation_iterate_injective
-# 置換の単射性で始点を取り出す。有限写像と整数だけによる厳密計算。
+# 帰納法の仮定による像の等式を逆置換へ代入する。
 from pathlib import Path
 import sys
 
@@ -11,7 +11,9 @@ if '_fpi_perms' not in globals():
 
 def _fpi_rows():
     for f, n, i, j in _fpi_inputs(True, True):
+        assert _fpi_iter(f, n, f[i]) == _fpi_iter(f, n, f[j])
         assert f[i] == f[j]
-        yield i, j
+        inverse = {image: point for point, image in f.items()}
+        yield inverse[f[i]], inverse[f[j]]
 
-_fpi_check('successor_cancel_permutation', _fpi_rows(), 45351, False)
+_fpi_check('successor_inverse_substitution', _fpi_rows(), 45351, False)

@@ -2,7 +2,7 @@ import Ising2DLambda.AlgebraicEigenvalue.InvariantSubsetReversalIterate
 
 namespace Ising2DLambda.AlgebraicEigenvalue
 
-/-- claim_finite_permutation_iterate_injective の八等号。二点を全称化して帰納する。 -/
+/-- claim_finite_permutation_iterate_injective の九行。二点を全称化して帰納する。 -/
 theorem finitePermutationIterate_injective {J : Type*} [Fintype J]
     (σ : Equiv.Perm J) (n : ℕ) :
     Function.Injective (finiteMapIterate σ n) := by
@@ -20,8 +20,9 @@ theorem finitePermutationIterate_injective {J : Type*} [Fintype J]
         finiteMapIterate σ n (σ i) = finiteMapIterate σ (n + 1) i := rfl
         _ = finiteMapIterate σ (n + 1) j := hij
         _ = finiteMapIterate σ n (σ j) := rfl
-    have himage : σ i = σ j := ih hiter
     calc
-      i = j := σ.injective himage
+      i = σ.symm (σ i) := (σ.symm_apply_apply i).symm
+      _ = σ.symm (σ j) := congrArg σ.symm (ih hiter)
+      _ = j := σ.symm_apply_apply j
 
 end Ising2DLambda.AlgebraicEigenvalue

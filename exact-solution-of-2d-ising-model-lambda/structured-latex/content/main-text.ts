@@ -16380,10 +16380,12 @@ i\notin C&\ \Longrightarrow\ \rho^{[n]}(i)=\sigma^{[n]}(i).
   &=\sigma^{[n+1]}(j)&&\bigl(\because\ \text{二つの反復値が等しいという仮定}\bigr)\\
   &=\sigma^{[n]}\bigl(\sigma(j)\bigr)&&\bigl(\because\ \blkref{def_finite_map_iteration}\text{ の再帰}\bigr)
 \end{aligned}`),
-                      paragraph([math(String.raw`\sigma(i),\sigma(j)\in\mathcal J`), " なので、この二点に帰納法の仮定を適用できる。"]),
+                      paragraph([math(String.raw`\sigma(i),\sigma(j)\in\mathcal J`), " なので、この二点に帰納法の仮定を適用できる。全単射 ", math(String.raw`\sigma`), " の逆写像 ", math(String.raw`\sigma^{-1}:\mathcal J\to\mathcal J`), " を使うと、"]),
                       displayMath(String.raw`\begin{aligned}
-  \sigma(i)&=\sigma(j)&&\bigl(\because\ \text{直前の等式と帰納法の仮定}\bigr)\\
-  i&=j&&\bigl(\because\ \text{全単射 }\sigma\text{ の単射性}\bigr)
+  i
+  &=\sigma^{-1}(\sigma(i))&&\bigl(\because\ \sigma^{-1}\circ\sigma=\mathrm{id}_{\mathcal J}\bigr)\\
+  &=\sigma^{-1}(\sigma(j))&&\bigl(\because\ \text{直前の等式と帰納法の仮定}\bigr)\\
+  &=j&&\bigl(\because\ \sigma^{-1}\circ\sigma=\mathrm{id}_{\mathcal J}\bigr)
 \end{aligned}`),
                       paragraph(["これで帰納法が閉じる。", math(String.raw`\mathcal J=\varnothing`), " の場合は二点を取れず、含意は全称命題として成り立つ。有限集合上の写像と自然数回の反復だけを用い、実数体・複素数体への脱出はない。"]),
                     ],
