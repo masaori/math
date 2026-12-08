@@ -70,8 +70,11 @@ def main():
                 # 5 段目: 零元との積は零
                 step5 = QQbar(0) + QQbar(0) + sum(QQbar(0) for i in range(2, k + 1))
                 assert step4 == step5
-                # 6 段目: 零元の有限和と零元との和
-                assert step5 == QQbar(0)
+                # 6 段目: 零元の有限和
+                step6 = QQbar(0) + QQbar(0) + QQbar(0)
+                assert step5 == step6
+                # 7 段目: 零元との和
+                assert step6 == QQbar(0)
                 # 結論
                 assert P[k] == 0
     print("   通過")

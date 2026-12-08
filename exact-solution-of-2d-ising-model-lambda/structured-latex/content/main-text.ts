@@ -11706,8 +11706,10 @@ w^{\,n-1}&\neq0
 &&(\because\ \text{準備で計算した一次式の係数を各項へ同時に当てる})\\
 &=0+0+\sum_{i=2}^{k}0
 &&(\because\ \overline{\mathbb{Q}}\ \text{の零元との積は零、各箇所へ同時に当てる})\\
+&=0+0+0
+&&(\because\ \overline{\mathbb{Q}}\ \text{の零元の有限和})\\
 &=0
-&&(\because\ \overline{\mathbb{Q}}\ \text{の零元の有限和と零元との和})
+&&(\because\ \overline{\mathbb{Q}}\ \text{の零元との和})
 \end{aligned}`),
                               paragraph([
                                 "これで主張が示された。この議論に実数体も複素数体も現れない。",
