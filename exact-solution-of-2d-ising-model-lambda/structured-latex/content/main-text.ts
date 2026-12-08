@@ -11365,24 +11365,21 @@ w^{\,k+1}
                               ]),
                             ],
                             proof: [
-                              paragraph([math(String.raw`n`), " についての帰納法で示す。"]),
+                              paragraph([
+                                math(String.raw`n`), " についての帰納法で示す。",
+                                "以下の ", math(String.raw`0,1,n`), " は、部分集合の鎖 ",
+                                math(String.raw`\mathbb N\subset\mathbb Q\subset\overline{\mathbb Q}`),
+                                " の同じ元を指す。部分体の加法は体の加法の制限であり（",
+                                ref("def_algebraic_numbers"), " の第 1 条件）、自然数の和は有理数の和に一致する。",
+                              ]),
                               paragraph(["出発点（", math(String.raw`n=0`), "）。"]),
                               displayMath(String.raw`\begin{aligned}
 \sum_{i:\ i<0}1
 &=0
 &&(\because\ \text{空の有限和は}\ \overline{\mathbb{Q}}\ \text{の加法の単位元}\ 0)\\
 &=n
-&&(\because\ n=0\text{ であり、}\mathbb N\subset\mathbb Q\subset\overline{\mathbb Q}\text{ では零元が一致する})
+&&(\because\ n=0\text{ であり、部分集合の鎖で零元が一致する})
 \end{aligned}`),
-                              paragraph([
-                                "この ", math(String.raw`0`), " は部分体 ", math(String.raw`\mathbb{Q}`),
-                                " の零元に一致し（", ref("def_algebraic_numbers"),
-                                " の第 1 条件。部分体の零元はもとの体の零元である）、自然数 ",
-                                math(String.raw`0`), " は部分集合の鎖 ",
-                                math(String.raw`\mathbb{N}\subset\mathbb{Q}`),
-                                " によりその元そのものである。したがって右辺の ",
-                                math(String.raw`n=0`), " に一致する。",
-                              ]),
                               paragraph([
                                 "一歩（", math(String.raw`n`), " から ", math(String.raw`n+1`),
                                 " へ）。",
@@ -11396,18 +11393,6 @@ w^{\,k+1}
 &=n+1
 &&(\because\ \text{帰納法の仮定})
 \end{aligned}`),
-                              paragraph([
-                                "最後の行の和は体 ", math(String.raw`\overline{\mathbb{Q}}`),
-                                " の加法だが、", math(String.raw`n`), " と ", math(String.raw`1`),
-                                " はいずれも部分体 ", math(String.raw`\mathbb{Q}`),
-                                " の元なので、その値は ", math(String.raw`\mathbb{Q}`),
-                                " の加法の値に一致し（", ref("def_algebraic_numbers"),
-                                " の第 1 条件。部分体の加法はもとの体の加法の制限である）、",
-                                "さらに自然数どうしの和は有理数としての和に一致する（部分集合の鎖 ",
-                                math(String.raw`\mathbb{N}\subset\mathbb{Q}`),
-                                " の上で和が一致するという初等的事実）。すなわち最後の行の値は自然数 ",
-                                math(String.raw`n+1`), " である。",
-                              ]),
                               paragraph([
                                 "出発点と一歩により、すべての ", math(String.raw`n\in\mathbb{N}`),
                                 " について主張が成り立つ。この議論に実数体も複素数体も現れない。",
