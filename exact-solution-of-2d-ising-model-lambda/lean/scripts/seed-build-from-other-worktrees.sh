@@ -17,7 +17,7 @@
 # .trace・.hash・.setup.json は lake がその場で上書きするので、hard link にせず実体を写す。
 # 依存ディレクトリと違いディレクトリごとの symlink にしないのも、同じ理由である。
 #
-# 写し元は、同じリポジトリの作業ツリー（git worktree list が挙げるもの）の、同じプロジェクトの lean/.lake/build
+# 写し元は、作業ツリーの外の置き場（save-build-cache.sh が残す）と、同じリポジトリの作業ツリー（git worktree list が挙げるもの）の、同じプロジェクトの lean/.lake/build
 # のうち、ライブラリの根のモジュール（Ising2DLambda.olean）が在り、lean/ に未コミットの変更が無いもの、つまり全体を一度作り終えたものである。
 # 根のモジュールは全てのモジュールを import するので、最後に作られる。作りかけの作業ツリーを選ぶと、
 # 足りない分を lake build が一から作ることになる。その中で根の .olean が最も新しいものを選ぶ。
@@ -55,6 +55,17 @@ while IFS= read -r worktree; do
     best_time="$t"
   fi
 done < <(git worktree list --porcelain | sed -n 's/^worktree //p')
+
+# 作業ツリーの外の置き場（save-build-cache.sh が、全体のビルドと五つの検査が通った成果物を残す）も候補にする。
+# 作業ツリーは回が終わると消え、ほかの作業ツリーがビルドの途中なら、写し元が一つも無くなる。
+cache="${ISING2D_LAMBDA_BUILD_CACHE:-$HOME/.cache/masaori-math/ising2d-lambda-lake-build}"
+if [ -f "$cache/$root_olean" ]; then
+  t="$(stat -c %Y "$cache/$root_olean" 2>/dev/null)" || t=0
+  if [ "$t" -gt "$best_time" ]; then
+    best="$cache"
+    best_time="$t"
+  fi
+fi
 
 if [ -z "$best" ]; then
   echo "OK: 写し元が無い（lake build が一から作る）"

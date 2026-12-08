@@ -82,3 +82,5 @@ if [ "${#failed[@]}" -gt 0 ]; then
   exit 1
 fi
 echo "OK: 五つの検査が全て通った（ログ: $logs/）"
+# 通った成果物を作業ツリーの外へ残し、次の回の seed-build-from-other-worktrees.sh が取り込めるようにする。
+bash "$lean_dir/scripts/save-build-cache.sh" || echo "注意: 成果物を残せなかった（検査の結果は変わらない）" >&2

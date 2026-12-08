@@ -430,6 +430,7 @@ Lean の依存（mathlib を含む `lean/.lake/packages`）は `scripts/use-shar
 
 **ビルド済みの成果物は `scripts/seed-build-from-other-worktrees.sh` で、同じリポジトリの別の作業ツリー（`git worktree list` が挙げるもの）から写す**（2026-11-23 の研究管理）。
 新しい作業ツリーでは、`lake build` がこのプロジェクトの約 2,400 ファイルを一から作る。
+作業ツリーは終わると消え、ほかの作業ツリーがビルドの途中なら写し元が無くなるので、`scripts/check-after-build.sh` は五つの検査が全て通った成果物を `scripts/save-build-cache.sh` で作業ツリーの外の置き場（`~/.cache/masaori-math/ising2d-lambda-lake-build`）へ hard link で残し、seed はその置き場も写し元の候補にする（lean/ に未コミットの変更がある作業ツリーの成果物は残さない）。
 同じマシンで複数のビルドが走ると一回の検証が一時間を超え、rebase のたびに検証をやり直した回が打ち切られた。
 lake は入力のハッシュが一致する成果物だけを使うので、写した成果物が別のコミットのものでも、変わったモジュールと下流だけが作り直される
 （実測: 写した後の `lake build` は約 60 モジュールだけを作り直した）。

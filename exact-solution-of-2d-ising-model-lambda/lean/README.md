@@ -42,7 +42,7 @@
 # 非対話シェルの PATH には入っていないので通しておく。
 cd lean
 bash scripts/use-shared-dependencies.sh   # 依存を用意する。**lake build の前に毎回打つ**
-bash scripts/seed-build-from-other-worktrees.sh   # .lake/build が無ければ、別の作業ツリーのビルド済みの成果物を hard link で取り込む
+bash scripts/seed-build-from-other-worktrees.sh   # .lake/build が無ければ、別の作業ツリーか作業ツリーの外の置き場のビルド済みの成果物を hard link で取り込む
 lake build
 bash scripts/check-after-build.sh   # 次の五つを同時に起動し、全ての終わりを待つ（作り直しの要るモジュールがあれば始めない。止めるときは本体の番号へ kill を送る。一つだけ打ち直すときは、そのスクリプトを単独で打つ）
 bash scripts/check-no-sorry.sh
