@@ -23,6 +23,18 @@ def cases():
                 terms.append((whole, parts))
             family_sum = sum((whole for whole, _ in terms), R.zero())
             factored_sum = sum((parts for _, parts in terms), R.zero())
+            def fiber_term(k, images):
+                fiber = fibers[k]
+                fiber_matrix = matrix(R, len(fiber), len(fiber),
+                    lambda i, j: B[fiber[i], fiber[j]])
+                return R(sign(range(len(fiber)), images)) * prod(
+                    (fiber_matrix[i, images[i]] for i in range(len(fiber))), R.one())
+            fiber_matrix_sum = sum((prod((fiber_term(k, images) for k, images in enumerate(family)), R.one())
+                for family in product(*(permutations(range(len(fiber))) for fiber in fibers))), R.zero())
+            def t(k, images):
+                return fiber_term(k, images)
+            term_definition_sum = sum((prod((t(k, images) for k, images in enumerate(family)), R.one())
+                for family in product(*(permutations(range(len(fiber))) for fiber in fibers))), R.zero())
             fiber_sums = []
             fiber_dets = []
             for fiber in fibers:
@@ -32,4 +44,5 @@ def cases():
                 fiber_dets.append(matrix(R, len(fiber), len(fiber),
                     lambda i, j: B[fiber[i], fiber[j]]).det())
             yield (B.det(), family_sum, factored_sum,
-                prod(fiber_sums, R.one()), prod(fiber_dets, R.one()))
+                prod(fiber_sums, R.one()), prod(fiber_dets, R.one()),
+                fiber_matrix_sum, term_definition_sum)

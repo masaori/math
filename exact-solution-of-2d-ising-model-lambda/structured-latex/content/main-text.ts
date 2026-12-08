@@ -14726,8 +14726,20 @@ N_{k,l}
   \prod_{i\in\mathcal J}B_{i,\operatorname{Glue}(\boldsymbol\tau)(i)}
 &&(\because\ \blkref{claim_block_diagonal_determinant_fiber_reindex},\ \operatorname{Glue}\text{ は }\blkref{claim_block_preserving_permutation_bijection}\text{ の逆写像})\\
 &=\sum_{\boldsymbol\tau\in\prod_k\operatorname{Perm}(\mathcal J_k)}
+  \prod_{k\in\mathcal K}\left(
+    \widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\tau_k))}
+    \prod_{i\in\mathcal J_k}B_{\nu_k(i),\nu_k(\tau_k(i))}
+  \right)
+&&(\because\ \blkref{claim_block_diagonal_term_factorization})\\
+&=\sum_{\boldsymbol\tau\in\prod_k\operatorname{Perm}(\mathcal J_k)}
+  \prod_{k\in\mathcal K}\left(
+    \widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\tau_k))}
+    \prod_{i\in\mathcal J_k}B^{(k)}_{i,\tau_k(i)}
+  \right)
+&&(\because\ B^{(k)}\text{ の定義})\\
+&=\sum_{\boldsymbol\tau\in\prod_k\operatorname{Perm}(\mathcal J_k)}
   \prod_{k\in\mathcal K}t_k(\tau_k)
-&&(\because\ \blkref{claim_block_diagonal_term_factorization},\ t_k\text{ の定義})\\
+&&(\because\ t_k\text{ の定義})\\
 &=\prod_{k\in\mathcal K}\left(\sum_{\tau\in\operatorname{Perm}(\mathcal J_k)}t_k(\tau)\right)
 &&(\because\ \blkref{claim_polynomial_product_of_sums}\text{、選択集合 }\operatorname{Perm}(\mathcal J_k))\\
 &=\prod_{k\in\mathcal K}\det_x(B^{(k)})
