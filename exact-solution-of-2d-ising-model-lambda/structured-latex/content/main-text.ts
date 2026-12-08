@@ -36201,8 +36201,10 @@ A_1&:=\bigl\{\,a\in\mathrm{Ex}_{n+1}\ \bigm|\ \mathrm{mco}_a(P)\ne0\text{ かつ
 &&\bigl(\because\ \text{有限積の分離}\bigr)\\
 &=0^{a(n)}\cdot\prod_{k\in\mathbb{N}_{<n}}z_n(k)^{a(k)}
 &&\bigl(\because\ \blkref{def_last_variable_zero_substitution}\bigr)\\
+&=0\cdot\prod_{k\in\mathbb{N}_{<n}}z_n(k)^{a(k)}
+&&\bigl(\because\ a(n)\ge1\text{ なので零元の正の冪は零元}\bigr)\\
 &=0
-&&\bigl(\because\ a(n)\ge1\text{、零元との積は零元}\bigr)
+&&\bigl(\because\ \text{零元との積は零元}\bigr)
 \end{aligned}`),
                           paragraph([
                             "であり、任意の ",
@@ -36211,10 +36213,18 @@ A_1&:=\bigl\{\,a\in\mathrm{Ex}_{n+1}\ \bigm|\ \mathrm{mco}_a(P)\ne0\text{ かつ
                           ]),
                           displayMath(String.raw`\begin{aligned}
 \prod_{k\in\mathbb{N}_{<n+1}}z_n(k)^{a(k)}
+&=z_n(n)^{a(n)}\cdot\prod_{k\in\mathbb{N}_{<n}}z_n(k)^{a(k)}
+&&\bigl(\because\ \text{有限積の分離}\bigr)\\
+&=z_n(n)^{0}\cdot\prod_{k\in\mathbb{N}_{<n}}z_n(k)^{a(k)}
+&&\bigl(\because\ a(n)=0\bigr)\\
 &=z_n(n)^{0}\cdot\prod_{k\in\mathbb{N}_{<n}}\bigl(X^{(n)}_k\bigr)^{a(k)}
-&&\bigl(\because\ \text{有限積の分離、}a(n)=0\text{、}\blkref{def_last_variable_zero_substitution}\bigr)\\
+&&\bigl(\because\ \blkref{def_last_variable_zero_substitution}\text{ を各因子へ同時に当てる}\bigr)\\
+&=1\cdot\prod_{k\in\mathbb{N}_{<n}}\bigl(X^{(n)}_k\bigr)^{a(k)}
+&&\bigl(\because\ \text{零乗は単位元}\bigr)\\
+&=\prod_{k\in\mathbb{N}_{<n}}\bigl(X^{(n)}_k\bigr)^{a(k)}
+&&\bigl(\because\ \text{単位元との積}\bigr)\\
 &=\mathrm{mon}_n\bigl(a|_{<n}\bigr)
-&&\bigl(\because\ \text{零乗は単位元、}\blkref{def_qbar_multivariate_monomial}\text{、}\blkref{def_exponent_zero_extension}\bigr)
+&&\bigl(\because\ \blkref{def_qbar_multivariate_monomial}\bigr)
 \end{aligned}`),
                           paragraph([
                             "である。また ",
@@ -36233,20 +36243,34 @@ A_1&:=\bigl\{\,a\in\mathrm{Ex}_{n+1}\ \bigm|\ \mathrm{mco}_a(P)\ne0\text{ かつ
 \end{cases}
 &&\bigl(\because\ \blkref{claim_qbar_monomial_multiplication_coefficient}\bigr)\\
 &=\begin{cases}
+d&(e\le b\text{ かつ }b-e=0\text{ のとき})\\
+0&(\text{それ以外のとき})
+\end{cases}
+&&\bigl(\because\ \blkref{def_qbar_multivariate_polynomial_ring}\text{ の定数埋込みの係数}\bigr)\\
+&=\begin{cases}
 d&(e=b\text{ のとき})\\
 0&(e\ne b\text{ のとき})
 \end{cases}
-&&\bigl(\because\ \mathrm{mk}_n(d)\text{ の係数は零写像で }d\text{、他で }0\text{（}\blkref{def_qbar_multivariate_polynomial_ring}\text{）、}e\le b\text{ のもとで }b-e=0\iff e=b\bigr)
+&&\bigl(\because\ e\le b\text{ のもとで }b-e=0\iff e=b\bigr)
 \end{aligned}`),
                           paragraph([
                             "である。これらを使うと",
                           ]),
                           displayMath(String.raw`\begin{aligned}
 \mathrm{mco}_b\bigl(\mathrm{lz}_n(P)\bigr)
+&=\mathrm{mco}_b\bigl(\mathrm{ms}_{z_n}(P)\bigr)
+&&\bigl(\because\ \blkref{def_last_variable_zero_substitution}\bigr)\\
 &=\mathrm{mco}_b\Bigl(\sum_{a\in A_0\cup A_1}\mathrm{mk}_n\bigl(\mathrm{mco}_a(P)\bigr)\cdot\prod_{k\in\mathbb{N}_{<n+1}}z_n(k)^{a(k)}\Bigr)
-&&\bigl(\because\ \blkref{def_last_variable_zero_substitution}\text{、}\blkref{def_qbar_multivariate_substitution}\bigr)\\
+&&\bigl(\because\ \blkref{def_qbar_multivariate_substitution}\bigr)\\
+&=\mathrm{mco}_b\Bigl(\sum_{a\in A_0}\mathrm{mk}_n\bigl(\mathrm{mco}_a(P)\bigr)\cdot\prod_{k\in\mathbb{N}_{<n+1}}z_n(k)^{a(k)}
++\sum_{a\in A_1}\mathrm{mk}_n\bigl(\mathrm{mco}_a(P)\bigr)\cdot\prod_{k\in\mathbb{N}_{<n+1}}z_n(k)^{a(k)}\Bigr)
+&&\bigl(\because\ A_0,A_1\text{ は交わらない有限集合}\bigr)\\
+&=\mathrm{mco}_b\Bigl(\sum_{a\in A_0}\mathrm{mk}_n\bigl(\mathrm{mco}_a(P)\bigr)\cdot\prod_{k\in\mathbb{N}_{<n+1}}z_n(k)^{a(k)}+0\Bigr)
+&&\bigl(\because\ A_1\text{ の各項の積は上で示した零元}\bigr)\\
+&=\mathrm{mco}_b\Bigl(\sum_{a\in A_0}\mathrm{mk}_n\bigl(\mathrm{mco}_a(P)\bigr)\cdot\prod_{k\in\mathbb{N}_{<n+1}}z_n(k)^{a(k)}\Bigr)
+&&\bigl(\because\ \text{零元との和}\bigr)\\
 &=\mathrm{mco}_b\Bigl(\sum_{a\in A_0}\mathrm{mk}_n\bigl(\mathrm{mco}_a(P)\bigr)\cdot\mathrm{mon}_n\bigl(a|_{<n}\bigr)\Bigr)
-&&\bigl(\because\ A_1\text{ と }A_0\text{ の元についての上の二つの式}\bigr)\\
+&&\bigl(\because\ A_0\text{ の各項の積について上で示した式}\bigr)\\
 &=\sum_{a\in A_0}\mathrm{mco}_b\Bigl(\mathrm{mk}_n\bigl(\mathrm{mco}_a(P)\bigr)\cdot\mathrm{mon}_n\bigl(a|_{<n}\bigr)\Bigr)
 &&\bigl(\because\ \blkref{def_qbar_multivariate_polynomial_ring}\text{ の和の係数}\bigr)\\
 &=\sum_{a\in A_0:\ a|_{<n}=b}\mathrm{mco}_a(P)
