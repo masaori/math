@@ -2004,17 +2004,18 @@ N\lambda\le_{\Lambda}N\mu
                               paragraph([
                                 "分母 ",
                                 math(String.raw`1`),
-                                " の有理数 ",
-                                math(String.raw`a/1,b/1`),
-                                "（",
-                                math(String.raw`a,b\in\mathbb{Z}`),
-                                "）が等しいのは ",
-                                math(String.raw`a\cdot1=b\cdot1`),
-                                " すなわち ",
-                                math(String.raw`a=b`),
-                                " のときに限るので、",
-                                math(String.raw`\lambda(p)=\mu(p)`),
-                                " である。",
+                                " の有理数の等号から、整数の等号を次のように得る。",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+\lambda(p)
+&=\lambda(p)\cdot1
+&&(\because\ \mathbb{Z}\text{ の乗法単位元})\\
+&=\mu(p)\cdot1
+&&(\because\ \lambda(p)/1=\mu(p)/1\text{ の分母を払う})\\
+&=\mu(p)
+&&(\because\ \mathbb{Z}\text{ の乗法単位元})
+\end{aligned}`),
+                              paragraph([
                                 math(String.raw`p`),
                                 " は任意だったので ",
                                 math(String.raw`\lambda=\mu`),

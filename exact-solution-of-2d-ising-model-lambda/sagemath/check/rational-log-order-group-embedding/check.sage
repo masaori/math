@@ -10,7 +10,7 @@
 import os
 from itertools import product
 
-_dir = os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else '.'
+_dir = os.path.join(os.getcwd(), 'sagemath', 'check', 'rational-log-order-group-embedding')
 load(os.path.join(_dir, '..', '..', '_shared', 'defs.sage'))
 
 PRIMES = [2, 3, 5, 7, 11]
@@ -69,6 +69,15 @@ for l, m in product(samples, repeat=2):
     count += 1
     # 単射性: 像が等しければ元が等しい（対偶: 元が異なれば像が異なる）
     if iota(l) == iota(m):
+        for p in PRIMES:
+            l_value = l.get(p, ZZ(0))
+            m_value = m.get(p, ZZ(0))
+            assert QQ(l_value) / QQ(1) == QQ(m_value) / QQ(1)
+            row1 = l_value
+            row2 = l_value * ZZ(1)
+            row3 = m_value * ZZ(1)
+            row4 = m_value
+            assert row1 == row2 == row3 == row4
         assert l == m, (l, m)
     else:
         assert l != m
