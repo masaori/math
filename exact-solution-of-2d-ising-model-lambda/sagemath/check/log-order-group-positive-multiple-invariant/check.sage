@@ -55,5 +55,22 @@ for lam in vectors:
             assert le_lambda(lam, mu) == le_lambda(smul_lambda(n, lam), smul_lambda(n, mu))
             iff_count += 1
 
-print("PASS: log-order-group-positive-multiple-invariant (%d vectors, %d power identities, %d equivalences)"
-      % (len(vectors), pow_count, iff_count))
+# 正の有理数の冪の狭義単調性を、本文の帰納段階の各不等式で検査する。
+positive_rationals = [QQ(1) / 4, QQ(1) / 2, QQ(1), QQ(2), QQ(3), QQ(5)]
+power_step_count = 0
+for a in positive_rationals:
+    for b in positive_rationals:
+        if not a < b:
+            continue
+        assert a ** 1 < b ** 1
+        for k in range(1, 5):
+            assert a ** k < b ** k
+            assert a ** (k + 1) == a ** k * a
+            assert a ** k * a < b ** k * a
+            assert b ** k * a < b ** k * b
+            assert b ** k * b == b ** (k + 1)
+            assert (a ** k <= b ** k) == (a <= b)
+            power_step_count += 1
+
+print("PASS: log-order-group-positive-multiple-invariant (%d vectors, %d power identities, %d equivalences, %d power induction steps)"
+      % (len(vectors), pow_count, iff_count, power_step_count))

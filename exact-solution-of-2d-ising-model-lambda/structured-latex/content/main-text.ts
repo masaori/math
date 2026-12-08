@@ -1661,21 +1661,40 @@ N\lambda\le_{\Lambda}N\mu
 &&\bigl(\because\ \blkref{def_log_order_group_order}\bigr)
 \end{aligned}`),
                               paragraph([
-                                "である。三段目の根拠は、",
+                                "である。三段目で使った狭義単調性を示す。",
                                 math(String.raw`0<a<b`),
-                                " なら ",
-                                math(String.raw`\mathbb{Q}`),
-                                " の乗法単調性を ",
-                                math(String.raw`N`),
-                                " 回使って ",
-                                math(String.raw`a^{N}<b^{N}`),
-                                " となること（狭義単調増加）と、狭義単調増加な写像は順序を反映すること（",
-                                math(String.raw`a^{N}\le b^{N}`),
-                                " かつ ",
-                                math(String.raw`b<a`),
-                                " なら ",
-                                math(String.raw`b^{N}<a^{N}`),
-                                " で矛盾）から従う。ここで使った比較はすべて有理数の比較である。",
+                                " とし、",
+                                math(String.raw`k\ge1`),
+                                " について ",
+                                math(String.raw`a^k<b^k`),
+                                " を帰納法で示す。",
+                                math(String.raw`k=1`),
+                                " は仮定そのものである。帰納法の仮定に加え、",
+                                math(String.raw`0<a<b`), " から ",
+                                math(String.raw`a^k,b^k>0`),
+                                " に注意して",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+a^{k+1}
+&=a^k a
+&&\bigl(\because\ \mathbb Q\text{ の冪の定義}\bigr)\\
+&<b^k a
+&&\bigl(\because\ a^k<b^k,\ a>0\text{ と乗法の狭義単調性}\bigr)\\
+&<b^k b
+&&\bigl(\because\ a<b,\ b^k>0\text{ と乗法の狭義単調性}\bigr)\\
+&=b^{k+1}
+&&\bigl(\because\ \mathbb Q\text{ の冪の定義}\bigr)
+\end{aligned}`),
+                              paragraph([
+                                "となる。ゆえに ", math(String.raw`N\ge1`),
+                                " で ", math(String.raw`0<a<b`), " なら ",
+                                math(String.raw`a^N<b^N`), " である。",
+                                "逆に ", math(String.raw`a^N\le b^N`),
+                                " として ", math(String.raw`b<a`),
+                                " なら、上の結果を ", math(String.raw`b,a`),
+                                " へ適用して ", math(String.raw`b^N<a^N`),
+                                " となり矛盾する。",
+                                "したがって冪は順序を保ちかつ反映する。比較はすべて有理数の比較である。",
                               ]),
                             ],
                           },
