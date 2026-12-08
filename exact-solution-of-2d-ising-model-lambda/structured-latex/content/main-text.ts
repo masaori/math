@@ -10384,8 +10384,11 @@ f
 &=f-\widehat{\mathrm{aev}_{w}(f)}
 &&(\because\ \mathrm{aev}_{w}(f)=0\ \text{と}\ \blkref{def_qbar_constant_embedding}\ \text{の}\ \widehat{0}=0)\\
 &=\sum_{k=0}^{n}\widehat{\mathrm{ac}_k(f)}\,t^{\,k}
+-\widehat{\mathrm{aev}_{w}(f)}
+&&(\because\ \blkref{claim_qbar_poly_monomial_decomposition})\\
+&=\sum_{k=0}^{n}\widehat{\mathrm{ac}_k(f)}\,t^{\,k}
 -\widehat{\sum_{k=0}^{n}\mathrm{ac}_k(f)\,w^{\,k}}
-&&(\because\ \blkref{claim_qbar_poly_monomial_decomposition}\ \text{と}\ \blkref{claim_qbar_evaluation_coefficient_sum})\\
+&&(\because\ \blkref{claim_qbar_evaluation_coefficient_sum})\\
 &=\sum_{k=0}^{n}\widehat{\mathrm{ac}_k(f)}\,t^{\,k}
 -\sum_{k=0}^{n}\widehat{\mathrm{ac}_k(f)\,w^{\,k}}
 &&(\because\ \blkref{def_qbar_constant_embedding}\ \text{より定数として送る写像は和を保つ、有限和へ繰り返し当てる})\\
