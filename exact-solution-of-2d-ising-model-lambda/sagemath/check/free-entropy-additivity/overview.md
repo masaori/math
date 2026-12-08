@@ -18,6 +18,7 @@
    別途素数ごとに確かめる。
 2. 同じ有理点と $k=0,\dots,7$ について $\log(q^k)=k\log q$ を確かめる。
    $k=0$ の場合（$\log1$ が $\Lambda$ の単位元であること）も単独で見る。
+   $w_p(1)=w_p(1/1)=v_p(1)-v_p(1)$ の二つの等号を素数ごとに検算する。
 3. $L=1,2,3$ について $Z_L(1)$ が多重度の総和かつ $2^{L^2}$ に等しいこと（本文の第 2–第 4 の等号）と、
    $\Phi_L(1)=L^2\ell_2$（本文の第 1・第 5–第 8 の等号）を確かめる。
    $\log2=\ell_2$（第 6–第 8 の等号）も単独で見る。
@@ -34,6 +35,8 @@ $Z_L(1)$ は分配多項式への代入から作り、比較相手の $2^{L^2}$ 
 
 ```sh
 sage sagemath/check/free-entropy-additivity/check.sage
+sage sagemath/check/free-entropy-additivity/check_zero_power_rational_representation.sage
+sage sagemath/check/free-entropy-additivity/check_zero_power_exponent_definition.sage
 ```
 
 ## 実行ステータスと結果
@@ -42,6 +45,7 @@ sage sagemath/check/free-entropy-additivity/check.sage
 | --- | --- |
 | 実行 | 2026-10-30 実行（SageMath、`__file__` を検証ファイルへ設定して実行） |
 | 結果 | 全アサーション成立（有理点 10 個の全対、$k=0,\dots,7$、$L=1,2,3$） |
+| 零乗の二等号 | PASS（$p<31$ の素数 10 個について厳密計算） |
 
 $\Phi_L(1)$ の出力:
 

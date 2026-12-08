@@ -852,8 +852,10 @@ v_p(a)-v_p(b)
 &&\bigl(\because\ q^{0}=1\bigr)\\
 &=w_p(1)
 &&\bigl(\because\ \blkref{def_rational_log}\bigr)\\
+&=w_p(1/1)
+&&\bigl(\because\ 1=1/1\text{ は有理数の除法による}\bigr)\\
 &=v_p(1)-v_p(1)
-&&\bigl(\because\ 1=1/1\text{ と }\blkref{def_rational_log}\text{ の指数の定義}\bigr)\\
+&&\bigl(\because\ \blkref{def_rational_log}\text{ の指数の定義}\bigr)\\
 &=0
 &&\bigl(\because\ \mathbb{Z}\text{ の減法}\bigr)\\
 &=\bigl(0\cdot\log q\bigr)(p)
