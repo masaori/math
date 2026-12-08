@@ -2321,6 +2321,8 @@ N\lambda\le_{\Lambda}N\mu
 &&(\because\ p\notin S_{\lambda}\text{ の定義})\\
 &=0
 &&(\because\ \mathbb{Q}\text{ の }0\text{ との積})\\
+&=0/1
+&&(\because\ \mathbb{Q}\text{ の零元の分母 }1\text{ の表示})\\
 &=\nu(p)/1
 &&(\because\ \nu\text{ の定義、}p\notin S_{\lambda})\\
 &=\bigl(\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\nu)\bigr)(p)

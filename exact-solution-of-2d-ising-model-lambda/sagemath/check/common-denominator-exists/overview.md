@@ -16,6 +16,7 @@ $N_\lambda$ が $1$ 以上であること、各 $p\in S_\lambda$ で $\operatorn
 割ること、主張の場合分けで定めた $\nu$ が有限台の整数値で台が $S_\lambda$ に含まれること、証明の鎖の各段
 $N_\lambda\lambda(p)=(N_\lambda/d)(d\,\lambda(p))=(N_\lambda/d)\,a=\nu(p)$ と、
 $N_\lambda\cdot\lambda=\iota(\nu)$（各素数での値の等号）を検査する。
+$p\notin S_\lambda$ では、$N_\lambda\cdot0=0=0/1=\nu(p)/1$ の各等号も検査する。
 
 ## 実行方法
 

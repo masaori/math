@@ -54,6 +54,11 @@ for lam in vectors:
     # 証人は Λ の元（有限台の整数値）で、台は S_λ に含まれる
     assert all(z in ZZ and z != 0 for z in nu.values())
     assert set(nu.keys()) <= set(lam.keys())
+    for p in primes:
+        if p not in lam:
+            assert QQ(N) * QQ(0) == QQ(0)
+            assert QQ(0) == QQ(ZZ(0)) / QQ(1)
+            assert QQ(ZZ(0)) / QQ(1) == QQ(nu.get(p, ZZ(0))) / QQ(1)
     # def_common_denominator: N·λ = ι(ν)（各素数での値の等号）
     assert qsmul(N, lam) == iota(nu)
     # 一意性の裏取り: N·λ の各値が整数であること（別の証人は存在しない）
