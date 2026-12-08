@@ -14416,7 +14416,31 @@ b(i)&=b(\sigma(i))&&\bigl(\because\ \sigma\in\operatorname{Perm}_b(\mathcal J)\b
 &=k&&\bigl(\because\ j\in\mathcal J_k\bigr)
 \end{aligned}`),
                       paragraph(["だから制限は全射である。"]),
-                      paragraph(["任意の組 ", math(String.raw`(\tau_k)_{k\in\mathcal K}\in\prod_{k\in\mathcal K}\operatorname{Perm}(\mathcal J_k)`), " から、各 ", math(String.raw`j\in\mathcal J`), " に対して ", math(String.raw`\tau(j):=\tau_{b(j)}(j)`), " を定める。逆写像は ", math(String.raw`j\mapsto\tau_{b(j)}^{-1}(j)`), " である。各置換とその逆は同じファイバー上で作用するので、両合成は各 ", math(String.raw`j`), " を固定する。よって ", math(String.raw`\tau\in\operatorname{Perm}_b(\mathcal J)`), " である。"]),
+                      paragraph(["任意の組 ", math(String.raw`(\tau_k)_{k\in\mathcal K}\in\prod_{k\in\mathcal K}\operatorname{Perm}(\mathcal J_k)`), " から、各 ", math(String.raw`j\in\mathcal J`), " に対して ", math(String.raw`\tau(j):=\tau_{b(j)}(j)`), " と ", math(String.raw`g(j):=\tau_{b(j)}^{-1}(j)`), " を定める。各置換とその逆は同じファイバー上で作用する。したがって ", math(String.raw`b(\tau(j))=b(j)`), " と ", math(String.raw`b(g(j))=b(j)`), " である。"]),
+                      paragraph(["任意の ", math(String.raw`j\in\mathcal J`), " について、"]),
+                      displayMath(String.raw`\begin{aligned}
+g(\tau(j))
+&=\tau_{b(\tau(j))}^{-1}(\tau(j))
+&&\bigl(\because\ g\text{ の定義}\bigr)\\
+&=\tau_{b(\tau(j))}^{-1}(\tau_{b(j)}(j))
+&&\bigl(\because\ \tau\text{ の定義}\bigr)\\
+&=\tau_{b(j)}^{-1}(\tau_{b(j)}(j))
+&&\bigl(\because\ b(\tau(j))=b(j)\bigr)\\
+&=j
+&&\bigl(\because\ \tau_{b(j)}^{-1}\text{ は }\tau_{b(j)}\text{ の逆写像}\bigr)
+\end{aligned}`),
+                      displayMath(String.raw`\begin{aligned}
+\tau(g(j))
+&=\tau_{b(g(j))}(g(j))
+&&\bigl(\because\ \tau\text{ の定義}\bigr)\\
+&=\tau_{b(g(j))}(\tau_{b(j)}^{-1}(j))
+&&\bigl(\because\ g\text{ の定義}\bigr)\\
+&=\tau_{b(j)}(\tau_{b(j)}^{-1}(j))
+&&\bigl(\because\ b(g(j))=b(j)\bigr)\\
+&=j
+&&\bigl(\because\ \tau_{b(j)}^{-1}\text{ は }\tau_{b(j)}\text{ の逆写像}\bigr)
+\end{aligned}`),
+                      paragraph(["両合成は各 ", math(String.raw`j`), " を固定するので ", math(String.raw`g`), " は ", math(String.raw`\tau`), " の逆写像であり、", math(String.raw`\tau\in\operatorname{Perm}_b(\mathcal J)`), " である。"]),
                       paragraph(["この ", math(String.raw`\tau`), " を ", math(String.raw`\operatorname{Glue}((\tau_k)_k)`), " と書く。任意の ", math(String.raw`k\in\mathcal K`), " と ", math(String.raw`j\in\mathcal J_k`), " について"]),
                       displayMath(String.raw`\begin{aligned}
 (\operatorname{Res}(\operatorname{Glue}((\tau_h)_h)))_k(j)
