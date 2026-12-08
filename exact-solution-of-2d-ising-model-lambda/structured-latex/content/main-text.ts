@@ -12848,10 +12848,12 @@ f
                               ]),
                               displayMath(String.raw`\begin{aligned}
 (t-\widehat{w})^{j+1}C
-&=(t-\widehat{w})^{j}(t-\widehat{w})C
+&=\bigl((t-\widehat{w})^{j}(t-\widehat{w})\bigr)C
 &&(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の冪の約束}\ (t-\widehat{w})^{j+1}=(t-\widehat{w})^{j}(t-\widehat{w}))\\
-&=(t-\widehat{w})(t-\widehat{w})^{j}C
-&&(\because\ \overline{\mathbb{Q}}[t]\ \text{の積の可換則と結合則})
+&=\bigl((t-\widehat{w})(t-\widehat{w})^{j}\bigr)C
+&&(\because\ \overline{\mathbb{Q}}[t]\ \text{の積の可換則})\\
+&=(t-\widehat{w})\bigl((t-\widehat{w})^{j}C\bigr)
+&&(\because\ \overline{\mathbb{Q}}[t]\ \text{の積の結合則})
 \end{aligned}`),
                               paragraph([
                                 "を得る。以上を使って",
@@ -12860,7 +12862,7 @@ f
 \mathrm{ac}_{m+(j+1)}\bigl((t-\widehat{w})^{j+1}C\bigr)
 &=\mathrm{ac}_{(m+j)+1}\bigl((t-\widehat{w})^{j+1}C\bigr)
 &&(\because\ \mathbb{N}\ \text{の加法の結合則}\ m+(j+1)=(m+j)+1)\\
-&=\mathrm{ac}_{(m+j)+1}\bigl((t-\widehat{w})\,(t-\widehat{w})^{j}C\bigr)
+&=\mathrm{ac}_{(m+j)+1}\bigl((t-\widehat{w})\bigl((t-\widehat{w})^{j}C\bigr)\bigr)
 &&(\because\ \text{上で得た冪の等式})\\
 &=\mathrm{ac}_{m+j}\bigl((t-\widehat{w})^{j}C\bigr)
 &&(\because\ \blkref{claim_qbar_poly_linear_factor_leading_coeff}\ \text{を}\ C\ \text{の位置に}\ (t-\widehat{w})^{j}C\text{、係数の上界}\ m+j\ \text{へ当てる})\\

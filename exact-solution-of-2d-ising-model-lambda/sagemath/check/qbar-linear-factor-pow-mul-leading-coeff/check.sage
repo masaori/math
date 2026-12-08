@@ -41,8 +41,9 @@ def main():
                         assert P[k] == 0
                     # 冪の等式
                     Q = lin^(j + 1) * C
-                    assert Q == lin^j * lin * C
-                    assert lin^j * lin * C == lin * (lin^j * C)
+                    assert Q == (lin^j * lin) * C
+                    assert (lin^j * lin) * C == (lin * lin^j) * C
+                    assert (lin * lin^j) * C == lin * (lin^j * C)
                     # 鎖の 4 段
                     assert Q[m + (j + 1)] == Q[(m + j) + 1]
                     assert Q[(m + j) + 1] == (lin * P)[(m + j) + 1]

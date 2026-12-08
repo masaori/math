@@ -6,7 +6,8 @@
 
 - 出発点 $j=0$（$\mathrm{ac}_{m+0}((t-\widehat{w})^{0}C)=\mathrm{ac}_{m+0}(1\cdot C)=\mathrm{ac}_{m+0}(C)=\mathrm{ac}_m(C)$ の 3 段）。
 - 一歩（$(t-\widehat{w})^{j}C$ が上界 $m+j$ を持つこと、冪の等式
-  $(t-\widehat{w})^{j+1}C=(t-\widehat{w})(t-\widehat{w})^{j}C$、
+  $(t-\widehat{w})^{j+1}C=((t-\widehat{w})^{j}(t-\widehat{w}))C$
+  から可換則と結合則を別々に使って $(t-\widehat{w})((t-\widehat{w})^{j}C)$ へ移すこと、
   $\mathrm{ac}_{m+(j+1)}((t-\widehat{w})^{j+1}C)=\dots=\mathrm{ac}_m(C)$ の 4 段）。$j$ は $0$ から $5$ まで。
 
 $w$ は $0,\pm1,\tfrac23,\zeta_3,\sqrt2$、$C$ は零多項式・定数・3 次・4 次（$\zeta_5$ 係数）・
