@@ -13,8 +13,8 @@
 主張 $q\in\mathbb{Q}_{>0}\Rightarrow q\notin\mathcal{F}_L$
 （`claim_positive_rational_not_fisher_zero`）について、証明の各段を一段ずつ確かめる。
 
-- 式変形の第 1〜2 行: 係数表示による和 $\sum_m\Omega_L(m)\,q^m$ を `QQbar` の演算で
-  計算したものが、`QQ` での代入値 $Z_L(q)$ と同じ元であること
+- 式変形の第 1〜3 行: $Z_L$ を係数表示へ置き換え、代数的数で評価した和
+  $\sum_m\Omega_L(m)\,q^m$ が `QQ` での代入値 $Z_L(q)$ と同じ元であること
   （$\mathbb{Q}$ が $\overline{\mathbb{Q}}$ の部分体であることの検査）
 - 第 3 行: $Z_L(q)\in\mathbb{Q}_{>0}$、したがって `QQbar` の零元と等しくないこと
 - 零点条件: $q\in\mathcal F_L$ と評価値が零であることの同値

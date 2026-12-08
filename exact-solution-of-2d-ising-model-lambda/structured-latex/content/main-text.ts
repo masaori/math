@@ -67378,8 +67378,10 @@ const chapter_zero_pinching = defineSection({
                     ]),
                     displayMath(String.raw`\begin{aligned}
 \mathrm{Ev}^{F}_{q}(Z_L)
+&=\mathrm{Ev}^{F}_{q}\left(\sum_{m=0}^{2L^2}\Omega_L(m)\,x^{m}\right)
+&&\bigl(\because\ \blkref{claim_coefficient_representation}\bigr)\\
 &=\sum_{m=0}^{2L^2}\Omega_L(m)\,q^{m}
-&&\bigl(\because\ \blkref{def_qbar_polynomial_evaluation}\text{、係数は }\blkref{claim_coefficient_representation}\bigr)\\
+&&\bigl(\because\ \blkref{def_qbar_polynomial_evaluation}\bigr)\\
 &=Z_L(q)
 &&\bigl(\because\ \mathbb{Q}\ \text{は}\ \overline{\mathbb{Q}}\ \text{の部分体なので（}\blkref{def_algebraic_numbers}\text{ の第 1 条件）、}\\
 &&&\quad\text{右辺の有限和・積・冪は }\mathbb{Q}\text{ の演算の値と同じ元であり、}\\
