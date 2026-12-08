@@ -17,10 +17,7 @@
 # 厳密計算のみ（ZZ / ZZ[x]）。浮動小数点は使わない。
 # 本文がこの章で R へ脱出していないので、検証側にも脱出を持ち込まない。
 
-import os
-
-_dir = os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else '.'
-load(os.path.join(_dir, '..', '..', '_shared', 'defs.sage'))
+load('sagemath/_shared/defs.sage')
 
 
 def distinct_entry_matrix(L):

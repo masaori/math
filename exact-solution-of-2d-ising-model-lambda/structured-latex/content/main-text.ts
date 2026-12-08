@@ -49382,8 +49382,10 @@ w_A(q)
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \bigl(A^{k+1}\bigr)_{\tau,\tau'''}
+&=\bigl(A^{k}A\bigr)_{\tau,\tau'''}
+&&(\because\ \blkref{def_matrix_over_row_configs}\text{ の冪の定義})\\
 &=\sum_{\tau''\in R_L}\bigl(A^{k}\bigr)_{\tau,\tau''}\,A_{\tau'',\tau'''}
-&&(\because\ \text{行列の冪の定義 }A^{k+1}=A^{k}A\text{ と行列の積の定義})\\
+&&(\because\ \blkref{def_matrix_product}\text{ の行列積の定義})\\
 &=\sum_{\tau''\in R_L}\Bigl(\sum_{p\in W_{L,k}(\tau,\tau'')}w_A(p)\Bigr)A_{\tau'',\tau'''}
 &&(\because\ \text{帰納法の仮定を各 }\tau''\in R_L\text{ について使った})\\
 &=\sum_{\tau''\in R_L}\ \sum_{p\in W_{L,k}(\tau,\tau'')}w_A(p)\,A_{\tau'',\tau'''}
