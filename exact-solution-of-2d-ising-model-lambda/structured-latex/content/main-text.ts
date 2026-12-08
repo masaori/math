@@ -3663,13 +3663,18 @@ r\cdot\nu\le_{\Lambda_{\mathbb{Q}}}s\cdot\nu`),
                               paragraph([
                                 "準備として ",
                                 math(String.raw`c:=s-r\in\mathbb{Q}`),
-                                " と置く。",
+                                " と置く。仮定 ",
                                 math(String.raw`r\le s`),
-                                " から ",
-                                math(String.raw`0\le c`),
-                                "（",
-                                math(String.raw`\mathbb{Q}`),
-                                " の順序と減法）である。",
+                                " から次の準備の不等式を得る。",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+0
+&\le s-r
+&&(\because\ r\le s\text{、}\mathbb{Q}\text{ の順序と減法})\\
+&=c
+&&(\because\ c:=s-r)
+\end{aligned}`),
+                              paragraph([
                                 ref("claim_rational_log_order_group_nonneg_scalar_monotone"),
                                 " を ",
                                 math(String.raw`c`),
@@ -3680,18 +3685,17 @@ r\cdot\nu\le_{\Lambda_{\mathbb{Q}}}s\cdot\nu`),
                                 " で読み、仮定 ",
                                 math(String.raw`0\le_{\Lambda_{\mathbb{Q}}}\nu`),
                                 " から ",
-                                math(String.raw`c\cdot0\le_{\Lambda_{\mathbb{Q}}}c\cdot\nu`),
-                                " を得る。",
-                                math(String.raw`c\cdot0=0`),
-                                "（",
-                                ref("def_rational_log_order_group"),
-                                " の有理数倍。各素数で ",
-                                math(String.raw`c\cdot0=0`),
-                                " は ",
-                                math(String.raw`\mathbb{Q}`),
-                                " の積）なので ",
-                                math(String.raw`0\le_{\Lambda_{\mathbb{Q}}}c\cdot\nu`),
-                                " である。次に ",
+                                "次の準備の不等式を得る。",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+0
+&=c\cdot0
+&&(\because\ \blkref{def_rational_log_order_group}\text{ の有理数倍。各素数で }c\cdot0=0\text{ は }\mathbb{Q}\text{ の積})\\
+&\le_{\Lambda_{\mathbb{Q}}}c\cdot\nu
+&&(\because\ \blkref{claim_rational_log_order_group_nonneg_scalar_monotone}\text{ を }0\le_{\Lambda_{\mathbb{Q}}}\nu\text{ に適用})
+\end{aligned}`),
+                              paragraph([
+                                "次に ",
                                 ref("claim_rational_log_order_group_add_monotone"),
                                 " を ",
                                 math(String.raw`\lambda:=0`),
