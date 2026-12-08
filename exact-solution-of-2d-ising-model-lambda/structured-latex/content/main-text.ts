@@ -30344,8 +30344,10 @@ B&:=\sum_{i\in I}2c(i)u(i)v(i).
 &&\bigl(\because\ \text{有限和の加法}\bigr)\\
 &=A+\sum_{i\in I}(2c(i)u(i)v(i))b
 &&\bigl(\because\ A\text{ の定義}\bigr)\\
+&=A+\Bigl(\sum_{i\in I}2c(i)u(i)v(i)\Bigr)b
+&&\bigl(\because\ \text{有限和の分配律}\bigr)\\
 &=A+Bb
-&&\bigl(\because\ B\text{ の定義と有限和の分配律}\bigr)
+&&\bigl(\because\ B\text{ の定義}\bigr)
 \end{aligned}`),
                       paragraph([
                         "共役側も同じく各項を展開する。",
@@ -30362,8 +30364,10 @@ B&:=\sum_{i\in I}2c(i)u(i)v(i).
 &&\bigl(\because\ \text{有限和の減法}\bigr)\\
 &=A-\sum_{i\in I}(2c(i)u(i)v(i))b
 &&\bigl(\because\ A\text{ の定義}\bigr)\\
+&=A-\Bigl(\sum_{i\in I}2c(i)u(i)v(i)\Bigr)b
+&&\bigl(\because\ \text{有限和の分配律}\bigr)\\
 &=A-Bb
-&&\bigl(\because\ B\text{ の定義と有限和の分配律}\bigr)
+&&\bigl(\because\ B\text{ の定義}\bigr)
 \end{aligned}`),
                       paragraph([
                         math(String.raw`-1,0\in F`), " かつ ", math(String.raw`-1=(-1)+0b`),
