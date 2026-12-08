@@ -11551,10 +11551,18 @@ w^{\,n-1}&\neq0
 &=(-w)\cdot\mathrm{ac}_{m+1}(C)+1\cdot\mathrm{ac}_{m}(C)
 +\sum_{i=2}^{m+1}0\cdot\mathrm{ac}_{m+1-i}(C)
 &&(\because\ \text{準備で計算した一次式の係数を各項へ同時に当てる})\\
+&=(-w)\cdot\mathrm{ac}_{m+1}(C)+\mathrm{ac}_{m}(C)
++\sum_{i=2}^{m+1}0\cdot\mathrm{ac}_{m+1-i}(C)
+&&(\because\ \overline{\mathbb{Q}}\ \text{の積の単位元})\\
+&=(-w)\cdot\mathrm{ac}_{m+1}(C)+\mathrm{ac}_{m}(C)
++\sum_{i=2}^{m+1}0
+&&(\because\ \overline{\mathbb{Q}}\ \text{の零元との積})\\
 &=(-w)\cdot\mathrm{ac}_{m+1}(C)+\mathrm{ac}_{m}(C)+0
-&&(\because\ \overline{\mathbb{Q}}\ \text{の積の単位元・零元の積と、零元の有限和})\\
+&&(\because\ \overline{\mathbb{Q}}\ \text{の零元の有限和})\\
+&=(-w)\cdot\mathrm{ac}_{m+1}(C)+\mathrm{ac}_{m}(C)
+&&(\because\ \overline{\mathbb{Q}}\ \text{の加法の単位元})\\
 &=\mathrm{ac}_{m}(C)+(-w)\cdot\mathrm{ac}_{m+1}(C)
-&&(\because\ \overline{\mathbb{Q}}\ \text{の和の可換則と零元との和})
+&&(\because\ \overline{\mathbb{Q}}\ \text{の和の可換則})
 \end{aligned}`),
                               paragraph([
                                 "本体は ", math(String.raw`j\in\mathbb{N}`), " についての帰納法である。示す言明は、",

@@ -44,7 +44,12 @@ def main():
                     + sum(lin[i] * C[m + 1 - i] for i in range(2, m + 2)),
                     (-w) * C[m + 1] + 1 * C[m]
                     + sum(QQbar(0) * C[m + 1 - i] for i in range(2, m + 2)),
+                    (-w) * C[m + 1] + C[m]
+                    + sum(QQbar(0) * C[m + 1 - i] for i in range(2, m + 2)),
+                    (-w) * C[m + 1] + C[m]
+                    + sum(QQbar(0) for i in range(2, m + 2)),
                     (-w) * C[m + 1] + C[m] + 0,
+                    (-w) * C[m + 1] + C[m],
                     C[m] + (-w) * C[m + 1],
                 ])
                 assert P[m + 1] == C[m] + (-w) * C[m + 1]
