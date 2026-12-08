@@ -1171,8 +1171,10 @@ q
                               paragraph(["を得る。したがって"]),
                               displayMath(String.raw`\begin{aligned}
 \log(p^z)
+&=\log\bigl(p^{-(n+1)}\bigr)
+&&\bigl(\because\ z=-(n+1)\bigr)\\
 &=\log\bigl((p^{n+1})^{-1}\bigr)
-&&\bigl(\because\ z=-(n+1)\text{ と整数冪の定義}\bigr)\\
+&&\bigl(\because\ \mathbb Q_{>0}\text{ の整数冪の定義}\bigr)\\
 &=-\log(p^{n+1})
 &&\bigl(\because\ \text{直前の等式を }\Lambda\text{ の加法群で移項}\bigr)\\
 &=-(n+1)\log p

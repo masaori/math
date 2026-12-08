@@ -34,6 +34,12 @@ for values in product(coefficients, repeat=len(primes)):
     # 素数一個の整数冪の各段。
     for p, z in lam.items():
         assert log_lambda(QQ(p)) == {p: ZZ(1)}
+        if z < 0:
+            n = -z - 1
+            assert QQ(p) ** z == QQ(p) ** (-(n + 1))
+            assert QQ(p) ** (-(n + 1)) == (QQ(p) ** (n + 1)) ** (-1)
+            assert log_lambda(QQ(p) ** z) == log_lambda(QQ(p) ** (-(n + 1)))
+            assert log_lambda(QQ(p) ** (-(n + 1))) == log_lambda((QQ(p) ** (n + 1)) ** (-1))
         assert log_lambda(QQ(p) ** z) == {p: z}
     # 有限積への加法性の反復と、主張 log(rat_Lambda(lambda)) = lambda。
     running_q = QQ(1)
