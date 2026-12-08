@@ -63529,12 +63529,18 @@ Z_L(1)
 \end{aligned}`),
                     paragraph([
                       "従って ", math(String.raw`\nu_L(\sigma)\ne\sigma`), " である。",
-                      math(String.raw`\tau\in\Sigma_L(B)`), " を任意に取る。",
+                      math(String.raw`\tau\in\Sigma_L`), " を任意に取る。",
                     ]),
                     displayMath(String.raw`\begin{aligned}
 \tau\in\Sigma_L(B)
+&\Longrightarrow \tau=\sigma\ \text{ または }\ \tau=\nu_L(\sigma)
+&&\bigl(\because\ \blkref{claim_same_broken_edges_equal_or_global_reversal}\bigr)\\
+\tau\in\Sigma_L(B)
+&\Longleftarrow \tau=\sigma\ \text{ または }\ \tau=\nu_L(\sigma)
+&&\bigl(\because\ \mathcal B_L(\sigma)=B\text{ と上で示した }\mathcal B_L(\nu_L(\sigma))=B\bigr)\\
+\tau\in\Sigma_L(B)
 &\Longleftrightarrow \tau=\sigma\ \text{ または }\ \tau=\nu_L(\sigma)
-&&\bigl(\because\ \blkref{claim_same_broken_edges_equal_or_global_reversal},\ \blkref{claim_global_spin_reversal_preserves_broken_edge}\bigr)\\
+&&\bigl(\because\ \text{両方向の含意}\bigr)\\
 \Sigma_L(B)
 &=\left\{\sigma,\nu_L(\sigma)\right\}
 &&\bigl(\because\ \Sigma_L(B)\text{ の定義と上の同値}\bigr)\\
@@ -63549,8 +63555,12 @@ Z_L
 &&(\because\ \blkref{def_partition_polynomial})\\
 &=\sum_{B\in\mathfrak{B}_L}\ \sum_{\tau\in\Sigma_L(B)}x^{\,b(\tau)}
 &&(\because\ \mathcal{B}_L\ \text{の値ごとに有限和を分ける})\\
+&=\sum_{B\in\mathfrak{B}_L}\ \sum_{\tau\in\Sigma_L(B)}x^{\,\left|\{e\in E_L\mid\tau(\partial_0(e))\ne\tau(\partial_1(e))\}\right|}
+&&\bigl(\because\ \blkref{def_broken_bond_count}\bigr)\\
+&=\sum_{B\in\mathfrak{B}_L}\ \sum_{\tau\in\Sigma_L(B)}x^{\,|\mathcal B_L(\tau)|}
+&&\bigl(\because\ \blkref{def_broken_edge_set}\bigr)\\
 &=\sum_{B\in\mathfrak{B}_L}\ \sum_{\tau\in\Sigma_L(B)}x^{\,|B|}
-&&\bigl(\because\ \blkref{def_broken_bond_count},\ \blkref{def_broken_edge_set},\ \mathcal B_L(\tau)=B\bigr)\\
+&&\bigl(\because\ \tau\in\Sigma_L(B)\text{ なら }\mathcal B_L(\tau)=B\bigr)\\
 &=\sum_{B\in\mathfrak{B}_L}2x^{\,|B|}
 &&(\because\ |\Sigma_L(B)|=2)\\
 &=2\sum_{B\in\mathfrak{B}_L}x^{\,|B|}
