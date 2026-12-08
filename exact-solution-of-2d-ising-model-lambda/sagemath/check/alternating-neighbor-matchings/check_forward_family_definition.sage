@@ -14,6 +14,7 @@ if '_anm_cases' not in globals():
 
 _checked = 0
 for case in _anm_cases:
-    assert _anm_neighbor_pairs(case.J, case.sigma, case.inverse, case.C) == _anm_involution_pairs(case.J, case.tau), (case,)
+    abbreviated = frozenset(frozenset((i, case.tau[i])) for i in case.J)
+    assert abbreviated == _anm_involution_pairs(case.J, case.tau), (case,)
     _checked += 1
 _anm_record('forward_family_definition', _checked, 747, 'equalities')

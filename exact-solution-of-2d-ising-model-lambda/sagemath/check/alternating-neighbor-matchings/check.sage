@@ -1,5 +1,5 @@
 # 対象ラベル: def_alternating_neighbor_pairs, claim_alternating_neighbor_matchings
-# 本文の25行を順番に実行し、入力と境界例の網羅を独立に確認する。
+# 本文の29行を順番に実行し、入力と境界例の網羅を独立に確認する。
 from pathlib import Path
 import sys
 
@@ -28,9 +28,13 @@ _anm_files = (
     'check_involution_outside_right_inverse.sage',
     'check_forward_involution.sage',
     'check_backward_involution.sage',
+    'check_forward_family_expansion.sage',
+    'check_forward_family_abbreviation.sage',
     'check_forward_family_definition.sage',
     'check_forward_orbit_matching.sage',
     'check_forward_neighbor_matching.sage',
+    'check_backward_family_expansion.sage',
+    'check_backward_family_abbreviation.sage',
     'check_backward_family_definition.sage',
     'check_backward_orbit_matching.sage',
     'check_backward_neighbor_matching.sage',
@@ -40,10 +44,10 @@ assert {path.name for path in _anm_directory.glob('check_*.sage')} == set(_anm_f
 for _anm_filename in _anm_files:
     __file__ = str(_anm_directory / _anm_filename)
     load(__file__)
-assert len(_anm_results) == 25
-assert sum(count for count, kind in _anm_results.values()) == 50923
+assert len(_anm_results) == 29
+assert sum(count for count, kind in _anm_results.values()) == 53911
 _anm_totals = {kind: sum(count for count, actual_kind in _anm_results.values()
                          if actual_kind == kind)
                for kind in ('iff', 'equalities', 'judgments')}
-assert _anm_totals == {'iff': 22100, 'equalities': 14754, 'judgments': 14069}
-print('RESULT: PASS (25 lines; 50923 checks; %s)' % _anm_totals)
+assert _anm_totals == {'iff': 22100, 'equalities': 17742, 'judgments': 14069}
+print('RESULT: PASS (29 lines; 53911 checks; %s)' % _anm_totals)

@@ -18196,15 +18196,29 @@ w_A(\sigma)+w_A(\tau)
                       displayMath(String.raw`\eta\in\mathcal I(\mathcal J)
 \qquad\bigl(\because\ \text{上の論法を逆置換へ適用}\bigr)`),
                       paragraph(["あとは対合から完全マッチングを作る既証の対応へ接続する。第一の族について、"]),
-                      displayMath(String.raw`\mathcal E_{\sigma,C}=\mathcal D_\tau
-\qquad\bigl(\because\ \blkref{def_alternating_neighbor_pairs},\ \blkref{def_fixed_point_free_involution}\text{ の族の定義}\bigr)`),
+                      displayMath(String.raw`\begin{aligned}
+\mathcal E_{\sigma,C}
+&=\bigl\{\{i,\tau_{\sigma,C}(i)\}\mid i\in\mathcal J\bigr\}
+&&\bigl(\because\ \blkref{def_alternating_neighbor_pairs}\bigr)\\
+&=\bigl\{\{i,\tau(i)\}\mid i\in\mathcal J\bigr\}
+&&\bigl(\because\ \tau=\tau_{\sigma,C}\bigr)\\
+&=\mathcal D_\tau
+&&\bigl(\because\ \blkref{def_fixed_point_free_involution}\bigr)
+\end{aligned}`),
                       displayMath(String.raw`\mathcal D_\tau\in\mathcal M(\mathcal J)
 \qquad\bigl(\because\ \blkref{claim_perfect_matching_involution}\text{ と }\tau\in\mathcal I(\mathcal J)\bigr)`),
                       displayMath(String.raw`\mathcal E_{\sigma,C}\in\mathcal M(\mathcal J)
 \qquad\bigl(\because\ \text{上の族の等号を所属へ代入}\bigr)`),
                       paragraph(["第二の族についても、"]),
-                      displayMath(String.raw`\mathcal E_{\sigma^{-1},C}=\mathcal D_\eta
-\qquad\bigl(\because\ \blkref{def_alternating_neighbor_pairs},\ \blkref{def_fixed_point_free_involution}\text{ の族の定義}\bigr)`),
+                      displayMath(String.raw`\begin{aligned}
+\mathcal E_{\sigma^{-1},C}
+&=\bigl\{\{i,\tau_{\sigma^{-1},C}(i)\}\mid i\in\mathcal J\bigr\}
+&&\bigl(\because\ \blkref{def_alternating_neighbor_pairs}\bigr)\\
+&=\bigl\{\{i,\eta(i)\}\mid i\in\mathcal J\bigr\}
+&&\bigl(\because\ \eta=\tau_{\sigma^{-1},C}\bigr)\\
+&=\mathcal D_\eta
+&&\bigl(\because\ \blkref{def_fixed_point_free_involution}\bigr)
+\end{aligned}`),
                       displayMath(String.raw`\mathcal D_\eta\in\mathcal M(\mathcal J)
 \qquad\bigl(\because\ \blkref{claim_perfect_matching_involution}\text{ と }\eta\in\mathcal I(\mathcal J)\bigr)`),
                       displayMath(String.raw`\mathcal E_{\sigma^{-1},C}\in\mathcal M(\mathcal J)
