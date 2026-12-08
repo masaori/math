@@ -11953,12 +11953,15 @@ w^{\,n-1}&\neq0
                                 "以下の係数はすべて ", ref("def_qbar_polynomial_ring"), " の係数であり、値の計算はすべて ",
                                 math(String.raw`\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）の中で行う。",
                                 "一次因子との積の番号 ", math(String.raw`m+1`),
-                                " の係数を積の係数公式で開く。",
+                                " の係数を積の係数公式で開く。一次因子の一次係数は 1 であり、二次以上の係数は零である（",
+                                ref("def_qbar_polynomial_ring"), "）。",
                               ]),
                               displayMath(String.raw`\begin{aligned}
 \mathrm{ac}_{m+1}\bigl((t-\widehat{w})C\bigr)
+&=\mathrm{ac}_{m}(C)+\mathrm{ac}_0(t-\widehat{w})\cdot\mathrm{ac}_{m+1}(C)
+&&(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の積の係数})\\
 &=\mathrm{ac}_{m}(C)+(-w)\cdot\mathrm{ac}_{m+1}(C)
-&&(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の積の係数と}\ \blkref{def_qbar_constant_embedding}\ \text{の係数})\\
+&&(\because\ \blkref{def_qbar_constant_embedding}\ \text{の定数係数})\\
 &=\mathrm{ac}_{m}(C)+(-w)\cdot0
 &&(\because\ m+1>m\ \text{と本主張の係数の仮定})\\
 &=\mathrm{ac}_{m}(C)+0
