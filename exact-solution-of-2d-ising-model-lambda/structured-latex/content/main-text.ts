@@ -11836,8 +11836,11 @@ w^{\,n-1}&\neq0
 +\sum_{i=p+1}^{k}0\cdot\mathrm{ac}_{k-i}(Q)
 &&(\because\ i\ge p+1\ \text{より}\ i>p\text{、本主張の}\ P\ \text{の係数の仮定を各項へ同時に当てる})\\
 &=\sum_{i=0}^{p}0
++\sum_{i=p+1}^{k}0\cdot\mathrm{ac}_{k-i}(Q)
+&&(\because\ \overline{\mathbb{Q}}\ \text{の零元との積は零、前半の各項へ同時に当てる})\\
+&=\sum_{i=0}^{p}0
 +\sum_{i=p+1}^{k}0
-&&(\because\ \overline{\mathbb{Q}}\ \text{の零元との積は零、各項へ同時に当てる})\\
+&&(\because\ \overline{\mathbb{Q}}\ \text{の零元との積は零、後半の各項へ同時に当てる})\\
 &=0+0
 &&(\because\ \overline{\mathbb{Q}}\ \text{の零元の有限和})\\
 &=0

@@ -56,16 +56,21 @@ def main():
                     QQbar(0) * Q[k - i] for i in range(p + 1, k + 1)
                 )
                 assert step3 == step4
-                # 5 段目: 零元との積は零
+                # 5 段目: 前半の零元との積は零
                 step5 = sum(QQbar(0) for i in range(0, p + 1)) + sum(
-                    QQbar(0) for i in range(p + 1, k + 1)
+                    QQbar(0) * Q[k - i] for i in range(p + 1, k + 1)
                 )
                 assert step4 == step5
-                # 6 段目: 零元の有限和
-                step6 = QQbar(0) + QQbar(0)
+                # 6 段目: 後半の零元との積は零
+                step6 = sum(QQbar(0) for i in range(0, p + 1)) + sum(
+                    QQbar(0) for i in range(p + 1, k + 1)
+                )
                 assert step5 == step6
-                # 7 段目: 零元との和
-                assert step6 == QQbar(0)
+                # 7 段目: 零元の有限和
+                step7 = QQbar(0) + QQbar(0)
+                assert step6 == step7
+                # 8 段目: 零元との和
+                assert step7 == QQbar(0)
     print("   通過")
 
     print("すべて通過")
