@@ -122,7 +122,10 @@ for i in range(n):
             count_claims += 1
             # 証明の鎖: u := num(c) ∈ N、v := den(c) ≥ 1、v·c = u
             u, v = ZZ(c.numerator()), ZZ(c.denominator())
-            assert v >= 1 and v * c == u and u >= 0
+            assert v >= 1
+            assert QQ(0) <= v * c
+            assert v * c == u
+            assert u >= 0
             # 仮定を読む: 両方の共通分母 N := N_λ N_μ、証人 λ_N, μ_N、λ_N ≤_Λ μ_N
             N = N_all[i] * N_all[j]
             lam_N = zsmul(N_all[j], nu_all[i])
@@ -157,7 +160,11 @@ for i in range(n):
             if u >= 1:
                 assert log_order_le(zsmul(u, lam_N), zsmul(u, mu_N)) == log_order_le(lam_N, mu_N)
             else:
-                assert zsmul(u, lam_N) == {} and zsmul(u, mu_N) == {}
+                zero = {}
+                assert zsmul(u, lam_N) == zsmul(0, lam_N)
+                assert zsmul(0, lam_N) == zero
+                assert zero == zsmul(0, mu_N)
+                assert zsmul(0, mu_N) == zsmul(u, mu_N)
             assert log_order_le(zsmul(u, lam_N), zsmul(u, mu_N))
             # 定義: この vN の証人の比較が c·λ ≤ c·μ を与え、決定手続きと一致する
             assert log_order_le(zsmul(u, lam_N), zsmul(u, mu_N)) == rational_log_order_le(qsmul(c, lam), qsmul(c, mu))

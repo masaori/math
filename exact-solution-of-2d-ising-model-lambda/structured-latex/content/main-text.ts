@@ -3459,11 +3459,15 @@ c\cdot\lambda\le_{\Lambda_{\mathbb{Q}}}c\cdot\mu`),
                                 math(String.raw`0\le c`),
                                 " と ",
                                 math(String.raw`0<v`),
-                                " から ",
-                                math(String.raw`0\le vc=u`),
-                                "（",
-                                math(String.raw`\mathbb{Q}`),
-                                " の順序は正の数を掛けても保たれる）であり、",
+                                " から",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+0
+&\le vc &&(\because\ \mathbb{Q}\text{ の順序は正の数を掛けても保たれる})\\
+&=u &&(\because\ v\cdot c=u\text{（既約分数表示）})
+\end{aligned}`),
+                              paragraph([
+                                "であり、",
                                 math(String.raw`u\in\mathbb{Z}`),
                                 " なので ",
                                 math(String.raw`u\in\mathbb{N}`),
@@ -3562,12 +3566,18 @@ c\cdot\lambda\le_{\Lambda_{\mathbb{Q}}}c\cdot\mu`),
                                 " を得る。",
                                 math(String.raw`u=0`),
                                 " のとき、",
-                                math(String.raw`u\lambda_N=0=u\mu_N`),
-                                "（",
                                 ref("def_log_order_group"),
-                                " の整数倍。",
-                                math(String.raw`0`),
-                                " 倍は零写像）であり、",
+                                " の整数倍について",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+u\lambda_N
+&=0\lambda_N &&(\because\ u=0)\\
+&=0 &&(\because\ \blkref{def_log_order_group}\text{ の零倍})\\
+&=0\mu_N &&(\because\ \blkref{def_log_order_group}\text{ の零倍})\\
+&=u\mu_N &&(\because\ u=0)
+\end{aligned}`),
+                              paragraph([
+                                "であり、",
                                 ref("claim_log_order_group_linear_order"),
                                 " の反射律から ",
                                 math(String.raw`0\le_{\Lambda}0`),
