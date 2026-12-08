@@ -19151,11 +19151,13 @@ e_{n+1}\in C&\Longleftrightarrow e_n\notin C
                       paragraph([ref("claim_matching_pair_permutation"), " より ", math(String.raw`\eta=\sigma^{-1}`), " である。", math(String.raw`j\in C`), " なら ", ref("claim_matching_pair_second_coloring_alternates"), " により ", math(String.raw`\eta(j)=\upsilon(j)\notin C`), "、", math(String.raw`j\notin C`), " なら ", ref("claim_matching_pair_coloring_alternates"), " により ", math(String.raw`\eta(j)=\tau(j)\in C`), " だから、逆向きの二歩も計算できる。"]),
                       displayMath(String.raw`\begin{aligned}
 j\in C\quad\Longrightarrow\quad\eta^{[2]}(j)
-&=\eta(\upsilon(j))&&\bigl(\because\ \blkref{def_finite_map_iteration},\ \blkref{def_matching_pair_predecessor}\bigr)\\
+&=\eta(\eta(j))&&\bigl(\because\ \blkref{def_finite_map_iteration}\bigr)\\
+&=\eta(\upsilon(j))&&\bigl(\because\ \blkref{def_matching_pair_predecessor},\ j\in C\bigr)\\
 &=\tau(\upsilon(j))&&\bigl(\because\ \upsilon(j)\notin C,\ \blkref{def_matching_pair_predecessor}\bigr)\\
 &=p^{-1}(j)&&\bigl(\because\ \blkref{def_matching_pair_step}\text{ の逆置換}\bigr)\\
 j\notin C\quad\Longrightarrow\quad\eta^{[2]}(j)
-&=\eta(\tau(j))&&\bigl(\because\ \blkref{def_finite_map_iteration},\ \blkref{def_matching_pair_predecessor}\bigr)\\
+&=\eta(\eta(j))&&\bigl(\because\ \blkref{def_finite_map_iteration}\bigr)\\
+&=\eta(\tau(j))&&\bigl(\because\ \blkref{def_matching_pair_predecessor},\ j\notin C\bigr)\\
 &=\upsilon(\tau(j))&&\bigl(\because\ \tau(j)\in C,\ \blkref{def_matching_pair_predecessor}\bigr)\\
 &=p(j)&&\bigl(\because\ \blkref{def_matching_pair_step}\bigr)
 \end{aligned}`),

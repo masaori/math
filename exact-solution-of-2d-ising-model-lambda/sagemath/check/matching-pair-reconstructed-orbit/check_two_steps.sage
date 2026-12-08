@@ -7,5 +7,7 @@ for tau, upsilon, p, q, i, C in DATA:
     eta_i = predecessor(tau, upsilon, C, i)
     eta2_i = predecessor(tau, upsilon, C, eta_i)
     assert (eta_i in C) == (i not in C)
+    assert eta_i == (upsilon[i] if i in C else tau[i])
+    assert eta2_i == predecessor(tau, upsilon, C, upsilon[i] if i in C else tau[i])
     assert eta2_i == (q[i] if i in C else p[i])
 print('PASS two steps', len(DATA))
