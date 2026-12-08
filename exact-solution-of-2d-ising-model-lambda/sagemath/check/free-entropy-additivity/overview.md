@@ -25,6 +25,22 @@
 
 $Z_L(1)$ は分配多項式への代入から作り、比較相手の $2^{L^2}$ と多重度の総和は独立に作っている。
 
+### 対数の加法性の整数式鎖
+
+**対象ラベル**: `claim_log_additive`。
+本文の指数の加法から有理数の指数の和への式鎖を、整数係数多項式の恒等式として各等号で検査する。
+
+| 検査ファイル | 対応する等号 | 状態 | 結果 |
+| --- | --- | --- | --- |
+| `check_split_denominator.sage` | 分母の和の減法を分ける | PASS | 恒等式成立 |
+| `check_negate_first_subtrahend.sage` | 最初の減法を負元の加法にする | PASS | 恒等式成立 |
+| `check_associate_second_exponent.sage` | 後方の加法を結合する | PASS | 恒等式成立 |
+| `check_commute_second_exponent.sage` | 中央の二項を交換する | PASS | 恒等式成立 |
+| `check_associate_first_exponent.sage` | 前方の加法を結合する | PASS | 恒等式成立 |
+| `check_restore_first_difference.sage` | 最初の負元の加法を減法に戻す | PASS | 恒等式成立 |
+| `check_group_differences.sage` | 二つの差の和に結合する | PASS | 恒等式成立 |
+
+
 ### 計算の厳密性
 
 すべて `ZZ` / `QQ` / `ZZ['x']` の厳密計算で行う。素因数分解は Sage の `factor` を使う。
