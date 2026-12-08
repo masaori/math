@@ -11390,9 +11390,11 @@ g
 &=\widehat{\mathrm{ac}_n(f)}\,K_n(w)
 &&(\because\ \text{番号}\ n\ \text{以外の項はすべて零})\\
 &=\widehat{1}\,K_n(w)
-&&(\because\ \blkref{claim_qbar_poly_indeterminate_power_coefficient}\ \text{と}\ \blkref{def_qbar_constant_embedding})\\
+&&(\because\ \blkref{claim_qbar_poly_indeterminate_power_coefficient}\ \text{により}\ \mathrm{ac}_n(f)=1)\\
+&=1\cdot K_n(w)
+&&(\because\ \blkref{def_qbar_constant_embedding}\ \text{により}\ \widehat{1}=1)\\
 &=K_n(w)
-&&(\because\ \widehat{1}\ \text{は}\ \overline{\mathbb{Q}}[t]\ \text{の積の単位元})
+&&(\because\ 1\ \text{は}\ \overline{\mathbb{Q}}[t]\ \text{の積の単位元})
 \end{aligned}`),
                               paragraph([
                                 "終点が求める等式である。この議論に実数体も複素数体も現れない。",

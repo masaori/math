@@ -34,7 +34,10 @@ def main():
         f = t^n - 1
         w = QQbar.zeta(n)
         terms = [R(f[k]) * K(w, k) for k in range(n + 1)]
-        assert terms[n] == K(w, n)
+        assert f[n] == QQbar(1)
+        assert R(f[n]) * K(w, n) == R(QQbar(1)) * K(w, n)
+        assert R(QQbar(1)) * K(w, n) == R.one() * K(w, n)
+        assert R.one() * K(w, n) == K(w, n)
         assert all(terms[k] == 0 for k in range(n))
     print("   通過")
     print("すべて通過")
