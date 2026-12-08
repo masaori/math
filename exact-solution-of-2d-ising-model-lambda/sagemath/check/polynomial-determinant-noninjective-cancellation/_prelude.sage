@@ -208,6 +208,9 @@ def _nic_build_rows():
                                 add(name, lhs, rhs)
                     add("whole_sum_definition", _nic_sum(coefficient[sigma] *
                         _nic_prod(B[f[i], sigma[i]] for i in J) for sigma in perms),
+                        _nic_sum(coefficient[sigma] * P[sigma] for sigma in perms))
+                    add("whole_sum_weight_definition",
+                        _nic_sum(coefficient[sigma] * P[sigma] for sigma in perms),
                         _nic_sum(w[sigma] for sigma in perms))
                     add("whole_sum_cancellation", _nic_sum(w[sigma] for sigma in perms), _nic_ring.zero())
     return rows, stats

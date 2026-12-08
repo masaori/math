@@ -15236,7 +15236,8 @@ w_\varphi+w_{\Theta(\varphi)}&=w_\varphi+(-w_\varphi)&&\bigl(\because\ \text{直
                       ]),
                       displayMath(String.raw`\begin{aligned}
 \sum_\varphi c_\varphi\prod_i B_{f(i),\varphi(i)}
-&=\sum_\varphi w_\varphi&&\bigl(\because\ P,w\text{ の定義}\bigr)\\
+&=\sum_\varphi c_\varphi P_\varphi&&\bigl(\because\ P\text{ の定義}\bigr)\\
+&=\sum_\varphi w_\varphi&&\bigl(\because\ w\text{ の定義}\bigr)\\
 &=0&&\bigl(\because\ \text{上の有限集合の帰納法}\bigr)
 \end{aligned}`),
                       paragraph([

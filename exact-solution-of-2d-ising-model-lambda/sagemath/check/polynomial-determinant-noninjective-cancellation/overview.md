@@ -2,7 +2,7 @@
 
 **対象ラベル**: `claim_polynomial_determinant_noninjective_cancellation`
 
-対象は `structured-latex/content/main-text.ts` の「非単射の添字写像に対応する置換和は零」の証明である。本文の45等号と1不等号を各一ファイルに対応させ、帰納法で使う集合の条件は別のファイルで検査する。`check.sage` はこれら全47ファイルを実行する。
+対象は `structured-latex/content/main-text.ts` の「非単射の添字写像に対応する置換和は零」の証明である。本文の46等号と1不等号を各一ファイルに対応させ、帰納法で使う集合の条件は別のファイルで検査する。`check.sage` はこれら全48ファイルを実行する。
 
 係数は円分体 $\mathbb Q(\zeta_8)$、多項式は $\mathbb Q(\zeta_8)[x]$ として厳密に計算する。整数から円分体への包含と定数多項式への包含を別々に実装し、多項式・整数・添字・置換・真偽値を型別に検査する。実数・複素数への数値評価、浮動小数点、許容誤差は使わない。
 
@@ -74,11 +74,12 @@
 | `check_sum_cancel_pair.sage` | 対の和を零にする：`(w[phi]+w[Theta(phi)])+Sum(w[rho] for rho in R) = 0+Sum(w[rho] for rho in R)` | 多項式の等号 | PASS | 3912 |
 | `check_sum_induction_hypothesis.sage` | 残集合の帰納仮定：`0+Sum(w[rho] for rho in R) = 0+0` | 多項式の等号 | PASS | 3912 |
 | `check_sum_zero_addition.sage` | 零の加法：`0+0 = 0` | 多項式の等号 | PASS | 3912 |
-| `check_whole_sum_definition.sage` | 全置換和の重み表示：`Sum(c[phi]*Prod(B[f(i),phi(i)] for i in J) for phi in Perm(J)) = Sum(w[phi] for phi in Perm(J))` | 多項式の等号 | PASS | 174 |
+| `check_whole_sum_definition.sage` | 全置換和の積の定義：`Sum(c[phi]*Prod(B[f(i),phi(i)] for i in J) for phi in Perm(J)) = Sum(c[phi]*P[phi] for phi in Perm(J))` | 多項式の等号 | PASS | 174 |
+| `check_whole_sum_weight_definition.sage` | 全置換和の重みの定義：`Sum(c[phi]*P[phi] for phi in Perm(J)) = Sum(w[phi] for phi in Perm(J))` | 多項式の等号 | PASS | 174 |
 | `check_whole_sum_cancellation.sage` | 全置換集合への帰納法の帰結：`Sum(w[phi] for phi in Perm(J)) = 0` | 多項式の等号 | PASS | 174 |
 | `check_structure.sage` | 安定性・除去・非零検算の補助条件：`各条件を真偽値として検査する（等式へ変換しない）` | 真偽値 | PASS | 14984 |
 
-2026-10-10 実行：全47ファイルと統合実行が PASS。等号47,828件、不等号332件、構造条件14,984件、合計63,144件を確認した。有限検算であり、一般の有限集合についての証明ではない。
+全48ファイルと統合実行が PASS。等号48,002件、不等号332件、構造条件14,984件、合計63,318件を確認した。有限検算であり、一般の有限集合についての証明ではない。
 
 ## 実行方法
 
