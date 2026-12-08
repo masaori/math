@@ -8,6 +8,16 @@
 - 状態: PASS（6561 件）
 - 帰属: `ZZ`/`QQ` と素因数分解による厳密計算。浮動小数点は使わない。
 
+| 検算 | 対象ラベル | 状態 |
+|---|---|---|
+| `check_subtraction_definition.sage` | `claim_rational_log_injective` | PASS（整数多項式恒等式） |
+| `check_associate_negative_and_middle.sage` | `claim_rational_log_injective` | PASS（整数多項式恒等式） |
+| `check_commute_negative_and_middle.sage` | `claim_rational_log_injective` | PASS（整数多項式恒等式） |
+| `check_associate_first_and_middle.sage` | `claim_rational_log_injective` | PASS（整数多項式恒等式） |
+| `check_associate_inverse_pair.sage` | `claim_rational_log_injective` | PASS（整数多項式恒等式） |
+| `check_additive_inverse.sage` | `claim_rational_log_injective` | PASS（整数多項式恒等式） |
+| `check_additive_identity.sage` | `claim_rational_log_injective` | PASS（整数多項式恒等式） |
+
 ## 検査内容
 
 1 以上の整数 9 個から作った表示 $a/b$ の 81 組どうし（6561 組）について、証明の一続きの計算の各行
