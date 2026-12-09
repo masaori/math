@@ -5,7 +5,7 @@
 # 検査すること（claim_open_square_free_entropy_density_upper_bound の証明の中身）:
 #   準備の第一: Z^op_{L,L}(q) ∈ QQ_{>0}（ZZ[x] の開境界分配多項式への代入と配位和の一致も見る）、
 #               Z^op_{L,L}(q) ≤ 2^{L²}(1+q)^{2L²}。
-#   準備の第二: log 2 = ℓ_2（各素数での四段の鎖）。
+#   準備の第二: log 2 = ℓ_2（各素数での五段の鎖）。
 #   準備の第三: n·ι(ν) = ι(nν)（n = L², 2L²、ν = ℓ_2, log(1+q)）。
 #   Λ の鎖: log Z^op_{L,L}(q) ≤_Λ log(2^{L²}(1+q)^{2L²}) = log 2^{L²} + log (1+q)^{2L²}
 #            = L² log 2 + 2L² log(1+q) = L² ℓ_2 + 2L² log(1+q)（≤_Λ は rat_Λ を通した QQ の比較）。
@@ -18,7 +18,7 @@
 
 import os
 
-_dir = os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else '.'
+_dir = os.path.abspath('sagemath/check/open-square-free-entropy-density-upper-bound')
 load(os.path.join(_dir, '../../_shared/defs.sage'))
 
 from itertools import product
@@ -153,8 +153,9 @@ for p in [ZZ(2), ZZ(3), ZZ(5), ZZ(7), ZZ(11), ZZ(353)]:
     step1 = log2.get(p, ZZ(0))                 # (log 2)(p) = w_p(2)
     step2 = v_p(p, 2) - v_p(p, 1)              # = v_p(2) - v_p(1)
     step3 = v_p(p, 2)                          # v_p(1) = 0
-    step4 = ell_2.get(p, ZZ(0))                # = ℓ_2(p)
-    assert step1 == step2 == step3 == step4
+    step4 = ZZ(1) if p == 2 else ZZ(0)         # v_p(2) の場合分け
+    step5 = ell_2.get(p, ZZ(0))                # 生成元 ℓ_2(p) の定義
+    assert step1 == step2 == step3 == step4 == step5
     count += 1
 
 for L in L_RANGE:
