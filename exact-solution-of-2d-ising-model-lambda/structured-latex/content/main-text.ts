@@ -39682,7 +39682,11 @@ d&(e=a\text{ のとき})\\
                           paragraph([
                             "である。よって写像として ",
                             math(String.raw`\mathrm{ms}_{\mathrm{xv}_{n,\varrho}}\circ z_n=\mathrm{ms}_{z_n}\circ\mathrm{xv}_{n+1,\mathrm{pe}_n(\varrho)}`),
-                            " である。これを使うと",
+                            " である。",
+                            ref("claim_last_fixed_permutation_extension_is_bijection"),
+                            " により ",
+                            math(String.raw`\mathrm{pe}_n(\varrho)\in\mathfrak{P}_{n+1}`),
+                            " なので、右辺の変数の置換は定まる。これらを使うと",
                           ]),
                           displayMath(String.raw`\begin{aligned}
 \mathrm{vs}_{\varrho}\bigl(\mathrm{lz}_n(P)\bigr)
@@ -39697,7 +39701,7 @@ d&(e=a\text{ のとき})\\
 &=\mathrm{ms}_{z_n}\bigl(\mathrm{ms}_{\mathrm{xv}_{n+1,\mathrm{pe}_n(\varrho)}}(P)\bigr)
 &&\bigl(\because\ \blkref{claim_qbar_multivariate_substitution_composition}\text{ を右辺から左辺へ}\bigr)\\
 &=\mathrm{ms}_{z_n}\bigl(\mathrm{vs}_{\mathrm{pe}_n(\varrho)}(P)\bigr)
-&&\bigl(\because\ \blkref{claim_last_fixed_permutation_extension_is_bijection}\text{ と }\blkref{def_qbar_variable_permutation}\text{ の }\mathrm{vs}_{\mathrm{pe}_n(\varrho)}\bigr)\\
+&&\bigl(\because\ \blkref{def_qbar_variable_permutation}\text{ の }\mathrm{vs}_{\mathrm{pe}_n(\varrho)}\bigr)\\
 &=\mathrm{lz}_n\bigl(\mathrm{vs}_{\mathrm{pe}_n(\varrho)}(P)\bigr)
 &&\bigl(\because\ \blkref{def_last_variable_zero_substitution}\text{ の }\mathrm{lz}_n\bigr)
 \end{aligned}`),
