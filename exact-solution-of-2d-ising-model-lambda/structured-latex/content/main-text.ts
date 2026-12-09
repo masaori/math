@@ -41686,8 +41686,10 @@ N+1
 &&\bigl(\because\ \blkref{def_pair_shift_values}\bigr)\\
 &=\mathrm{vs}_\varrho\bigl(X^{(d)}_{i}\bigr)+\mathrm{vs}_\varrho\bigl(X^{(d)}_{j}\bigr)+\mathrm{vs}_\varrho\bigl(\mathrm{mk}_d(c)\bigr)\cdot\mathrm{vs}_\varrho\bigl(X^{(d)}_{i}\bigr)\cdot\mathrm{vs}_\varrho\bigl(X^{(d)}_{j}\bigr)
 &&\bigl(\because\ \blkref{def_qbar_variable_permutation}\text{ の }\mathrm{vs}_\varrho\text{ は }\blkref{def_qbar_multivariate_substitution}\text{ の代入で、和と積を保つ}\bigr)\\
+&=X^{(d)}_{\varrho(i)}+X^{(d)}_{\varrho(j)}+\mathrm{vs}_\varrho\bigl(\mathrm{mk}_d(c)\bigr)\cdot X^{(d)}_{\varrho(i)}\cdot X^{(d)}_{\varrho(j)}
+&&\bigl(\because\ \blkref{def_qbar_variable_permutation}\text{ の }\mathrm{vs}_\varrho(X^{(d)}_k)=X^{(d)}_{\varrho(k)}\bigr)\\
 &=X^{(d)}_{\varrho(i)}+X^{(d)}_{\varrho(j)}+\mathrm{mk}_d(c)\cdot X^{(d)}_{\varrho(i)}\cdot X^{(d)}_{\varrho(j)}
-&&\bigl(\because\ \blkref{def_qbar_variable_permutation}\text{ の }\mathrm{vs}_\varrho(X^{(d)}_k)=X^{(d)}_{\varrho(k)}\text{ と }\blkref{def_qbar_multivariate_substitution}\text{ の }\mathrm{ms}_y(\mathrm{mk}_d(c))=\mathrm{mk}_d(c)\bigr)\\
+&&\bigl(\because\ \blkref{def_qbar_multivariate_substitution}\text{ の }\mathrm{ms}_y(\mathrm{mk}_d(c))=\mathrm{mk}_d(c)\bigr)\\
 &=X^{(d)}_{i'}+X^{(d)}_{j'}+\mathrm{mk}_d(c)\cdot X^{(d)}_{i'}\cdot X^{(d)}_{j'}
 &&\bigl(\because\ (i',j')\text{ は }(\varrho(i),\varrho(j))\text{ か }(\varrho(j),\varrho(i))\text{、後者なら }\blkref{def_qbar_multivariate_polynomial_ring}\text{ の和と積の可換律}\bigr)\\
 &=\mathrm{ps}\bigl(\mathrm{ip}_\varrho(r)\bigr)

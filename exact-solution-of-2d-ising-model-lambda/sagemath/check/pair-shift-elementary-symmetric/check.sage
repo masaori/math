@@ -97,10 +97,15 @@ for d in range(0, 5):
                         ip_, jp_ = pp(rho, (i, j))
                         l1 = vs(ps[r])
                         l2 = vs(Xd[i]) + vs(Xd[j]) + vs(Rd(c)) * vs(Xd[i]) * vs(Xd[j])
+                        l2a = Xd[rho[i]] + Xd[rho[j]] + vs(Rd(c)) * Xd[rho[i]] * Xd[rho[j]]
                         l3 = Xd[rho[i]] + Xd[rho[j]] + Rd(c) * Xd[rho[i]] * Xd[rho[j]]
                         l4 = Xd[ip_] + Xd[jp_] + Rd(c) * Xd[ip_] * Xd[jp_]
                         l5 = ps[ip[r]]
-                        check(l1 == l2 == l3 == l4 == l5, "prep3 chain")
+                        check(l1 == l2, "prep3 substitution preserves sums and products")
+                        check(l2 == l2a, "prep3 variable permutation sends each variable")
+                        check(l2a == l3, "prep3 substitution preserves the constant")
+                        check(l3 == l4, "prep3 ordered pair is symmetric")
+                        check(l4 == l5, "prep3 pair shift definition")
                     # 第四の準備: ms_ps(X^{(N)}_{ip(r)}) = ps(ip(r))
                     for r in range(N):
                         check(ms(XN[ip[r]], N, ps, Rd) == ps[ip[r]], "prep4")
