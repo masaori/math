@@ -2,7 +2,7 @@
 
 ## 対象
 
-**対象ラベル**: `claim_rational_exponent_well_defined`, `claim_value_at_rational_is_positive`
+**対象ラベル**: `def_prime_exponent`, `claim_rational_exponent_well_defined`, `claim_value_at_rational_is_positive`
 （structured-latex 側の安定識別子）
 
 - 本文: `structured-latex/content/main-text.ts` の章「有限系の自由エントロピー」の主張
@@ -25,6 +25,14 @@
 4. $\Phi_L(q)=\log Z_L(q)$ の指数ベクトルから $Z_L(q)$ を復元できることを確かめる
    （`def_finite_free_entropy`）。
 5. 本文の具体例 $\Phi_2(1/2)=\ell_{353}-7\ell_2$ を確かめる（$353$ が素数であることも見る）。
+6. 整数 $m,n=1,\dots,40$ について、整数自身と指数の台の有限積の一致、および台を合併集合 $S$ まで広げた有限積の一致を別々に確かめる。
+
+### 素数指数の台の有限積
+
+| 検査ファイル | 対応する等号 | 状態 | 結果 |
+| --- | --- | --- | --- |
+| `check_prime_support_product.sage` | $t=\prod_{p:v_p(t)\ne0}p^{v_p(t)}$ | PASS | $1\le t\le40$ で一致 |
+| `check_extend_product_to_union_support.sage` | $\prod_{p:v_p(t)\ne0}p^{v_p(t)}=\prod_{p\in S}p^{v_p(t)}$ | PASS | $1\le m,n\le40$ の全対で両方の $t$ が一致 |
 
 ### 計算の厳密性
 
@@ -37,6 +45,8 @@
 
 ```sh
 sage sagemath/check/free-entropy-definition/check.sage
+sage sagemath/check/free-entropy-definition/check_prime_support_product.sage
+sage sagemath/check/free-entropy-definition/check_extend_product_to_union_support.sage
 ```
 
 ## 実行ステータスと結果

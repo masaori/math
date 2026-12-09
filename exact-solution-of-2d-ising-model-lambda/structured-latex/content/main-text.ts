@@ -347,21 +347,25 @@ const chapter_tools = defineSection({
                               paragraph([
                                 "を取る（有限集合 2 つの合併なので有限である）。",
                                 math(String.raw`S`),
-                                " の外の素数では ",
+                                " に属する素数のうち、",
                                 math(String.raw`m`),
-                                " も ",
+                                " または ",
                                 math(String.raw`n`),
-                                " も指数が ",
+                                " の指数が ",
                                 math(String.raw`0`),
-                                " なので、上の有限積の因子を ",
+                                " のものは、その整数の積に因子を加えても値が変わらない。したがって上の有限積の添字を ",
                                 math(String.raw`S`),
-                                " まで増やしても値は変わらず",
+                                " まで増やすと、",
                               ]),
                               displayMath(String.raw`\begin{aligned}
-m&=\prod_{p\in S}p^{\,v_p(m)}
-&&\bigl(\because\ \blkref{def_prime_exponent}\text{ と }S\text{ の外の指数が零であること}\bigr)\\
-n&=\prod_{p\in S}p^{\,v_p(n)}
-&&\bigl(\because\ \blkref{def_prime_exponent}\text{ と }S\text{ の外の指数が零であること}\bigr)
+m&=\prod_{p:\ v_p(m)\ne0}p^{\,v_p(m)}
+&&\bigl(\because\ \blkref{def_prime_exponent}\bigr)\\
+&=\prod_{p\in S}p^{\,v_p(m)}
+&&\bigl(\because\ p\in S\text{ かつ }v_p(m)=0\text{ の因子は }p^0=1\bigr)\\
+n&=\prod_{p:\ v_p(n)\ne0}p^{\,v_p(n)}
+&&\bigl(\because\ \blkref{def_prime_exponent}\bigr)\\
+&=\prod_{p\in S}p^{\,v_p(n)}
+&&\bigl(\because\ p\in S\text{ かつ }v_p(n)=0\text{ の因子は }p^0=1\bigr)
 \end{aligned}`),
                               paragraph([
                                 "である。両辺どうしを掛け、同じ素数の冪をまとめると",
