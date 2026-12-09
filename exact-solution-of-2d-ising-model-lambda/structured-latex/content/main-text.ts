@@ -773,13 +773,6 @@ v_p(a)-v_p(b)
                                 math(String.raw`p`),
                                 " を固定すると",
                               ]),
-                              paragraph([
-                                "有理数 ",
-                                math(String.raw`q_1q_2`),
-                                " の表示に依存せず指数を定められることは ",
-                                ref("claim_rational_exponent_well_defined"),
-                                " による。",
-                              ]),
                               displayMath(String.raw`\begin{aligned}
 \bigl(\log(q_1q_2)\bigr)(p)
 &=w_p(q_1q_2)
@@ -787,7 +780,7 @@ v_p(a)-v_p(b)
 &=w_p\Bigl(\frac{a_1a_2}{b_1b_2}\Bigr)
 &&\bigl(\because\ \text{有理数の積の定義}\bigr)\\
 &=v_p(a_1a_2)-v_p(b_1b_2)
-&&\bigl(\because\ \blkref{def_rational_log}\bigr)\\
+&&\bigl(\because\ \blkref{def_rational_log}\text{ と }\blkref{claim_rational_exponent_well_defined}\bigr)\\
 &=\bigl(v_p(a_1)+v_p(a_2)\bigr)-\bigl(v_p(b_1)+v_p(b_2)\bigr)
 &&\bigl(\because\ \blkref{def_prime_exponent}\bigr)\\
 &=\bigl(v_p(a_1)+v_p(a_2)\bigr)-v_p(b_1)-v_p(b_2)
@@ -23365,12 +23358,12 @@ b
                               paragraph([
                                 "と計算できる。", ref("claim_quadratic_negation_mem"), " により ",
                                 math(String.raw`-\xi\in Q_s`), " なので、その表示写像を適用できる。",
-                                "直前の鎖が示す有理係数の組は、", ref("claim_quadratic_representation_unique"), " により唯一の表示である。したがって、",
+                                "直前の鎖が示す有理係数の組に一意性を適用して、",
                               ]),
                               displayMath(String.raw`\begin{aligned}
 \mathrm{rep}_s(-\xi)
 &=(-a,-b)
-&&\bigl(\because\ \text{直前の表示と}\blkref{def_quadratic_representation_map}\bigr)
+&&\bigl(\because\ \text{直前の表示、}\blkref{def_quadratic_representation_map},\ \blkref{claim_quadratic_representation_unique}\bigr)
 \end{aligned}`),
                               paragraph([
                                 "全過程は有理数と代数的数の四則で閉じ、実数体も複素数体も現れない。",
