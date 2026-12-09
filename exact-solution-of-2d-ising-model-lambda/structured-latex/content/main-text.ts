@@ -20026,8 +20026,10 @@ x&=\tau(\tau(x))&&\bigl(\because\ \blkref{def_fixed_point_free_involution}\bigr)
                       paragraph(["各 ", math(String.raw`c\in C`), " について、", math(String.raw`c\prec\tau(c)`), " なら ", math(String.raw`q_\tau(c)=(c,\tau(c))`), " で、第一色側を先にした列は ", math(String.raw`[c,\tau(c)]`), " となる。逆に ", math(String.raw`\tau(c)\prec c`), " なら ", math(String.raw`q_\tau(c)=(\tau(c),c)`), " で、", math(String.raw`\tau(c)\notin C`), " より向きを戻した列は再び ", math(String.raw`[c,\tau(c)]`), " である。列の各対に同じ操作を施して連結すると"]),
                       displayMath(String.raw`\begin{aligned}
 B_C(\mathcal L_\tau(w))
+&=B_C([q_\tau(c_1),\ldots,q_\tau(c_m)])
+&&\bigl(\because\ \mathcal L_\tau(w)\text{ の定義}\bigr)\\
 &=\mathop{\mathbin{+\!+}}_{r=1}^{m}B_C(q_\tau(c_r))
-&&\bigl(\because\ B_C\text{ と }\mathcal L_\tau(w)\text{ の定義}\bigr)\\
+&&\bigl(\because\ B_C\text{ の定義}\bigr)\\
 &=\mathop{\mathbin{+\!+}}_{r=1}^{m}[c_r,\tau(c_r)]
 &&\bigl(\because\ \text{各対の向きの二場合}\bigr)\\
 &=W_\tau(w)
