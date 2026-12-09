@@ -102066,10 +102066,14 @@ j&=\frac{L}{2\pi i}\cdot\frac{2\pi i(j+c/2)}{L}-\frac c2&&\bigl(\because\ \mathb
                   paragraph(["横方向のモードの複素実現は次のとおりである。"]),
                   displayMath(String.raw`\begin{aligned}
 \rho_{\overline{\mathbb Q}\to\mathbb C}(\varpi)
+&=\mathrm{pr}_1\bigl(\rho_{\overline{\mathbb Q}\to\mathbb C}(\varpi),\rho_{\overline{\mathbb Q}\to\mathbb C}(\varsigma)\bigr)
+&&\bigl(\because\ \mathrm{pr}_1\text{ の定義}\bigr)\\
 &=\mathrm{pr}_1\bigl(\Theta_{L,a,b}(\varpi,\varsigma)\bigr)
-&&\bigl(\because\ \text{主張文の写像 }\Theta_{L,a,b}\text{ の定義と }\mathrm{pr}_1\text{ の定義}\bigr)\\
-&=\exp\!\left(\frac{2\pi i(k+a/2)}{L}\right)
+&&\bigl(\because\ \text{主張文の写像 }\Theta_{L,a,b}\text{ の定義}\bigr)\\
+&=\mathrm{pr}_1\!\left(\exp\!\left(\frac{2\pi i(k+a/2)}{L}\right),\exp\!\left(\frac{2\pi i(l+b/2)}{L}\right)\right)
 &&\bigl(\because\ \Theta_{L,a,b}(\varpi,\varsigma)\text{ の仮定}\bigr)\\
+&=\exp\!\left(\frac{2\pi i(k+a/2)}{L}\right)
+&&\bigl(\because\ \mathrm{pr}_1\text{ の定義}\bigr)\\
 &=\exp(i\theta_1)
 &&\bigl(\because\ \theta_1\text{ の定義}\bigr),\\[4pt]
 \rho_{\overline{\mathbb Q}\to\mathbb C}(\varpi^{-1})

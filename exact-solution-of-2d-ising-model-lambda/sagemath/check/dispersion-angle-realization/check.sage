@@ -93,6 +93,13 @@ for L in range(1, 9):
                 for l in range(L):
                     varsigma = root**(2*l+b)
                     theta2 = 2*pi*(l+QQ(b)/2)/L
+                    realization_pair = (rho_C(varpi), rho_C(varsigma))
+                    theta_pair = (CF(e1), CF((2*pi*I*(l+QQ(b)/2)/L).exp()))
+                    check(rho_C(varpi) == realization_pair[0], 'horizontal realization: first projection')
+                    check(realization_pair[0] == rho_C(varpi), 'horizontal realization: Theta definition')
+                    check(close(realization_pair[0], theta_pair[0]) and
+                          close(realization_pair[1], theta_pair[1]), 'horizontal realization: Theta hypothesis')
+                    check(theta_pair[0] == CF(e1), 'horizontal realization: angle projection')
                     gamma, delta = decompose(varsigma)
                     check(varsigma**(-1) == QQbar(gamma) - QQbar(delta)*omega, 'conj vertical')
                     check(varsigma + varsigma**(-1) == QQbar(2*gamma) + QQbar(0)*omega, 'sum vertical')
