@@ -44,7 +44,11 @@ for (a, b), (a2, b2) in product(reps, reps):
     assert prod([p ** v(p, a * b2) for p in ps]) == a * b2
     if lam == lam2:
         assert a * b2 == a2 * b
-        assert QQ(a) / b == QQ(a * b2) / (b * b2) == QQ(a2 * b) / (b * b2) == QQ(a2) / b2
+        assert QQ(a) / b == (QQ(a) / b) * (QQ(b2) / b2)
+        assert (QQ(a) / b) * (QQ(b2) / b2) == QQ(a * b2) / (b * b2)
+        assert QQ(a * b2) / (b * b2) == QQ(a2 * b) / (b * b2)
+        assert QQ(a2 * b) / (b * b2) == (QQ(a2) / b2) * (QQ(b) / b)
+        assert (QQ(a2) / b2) * (QQ(b) / b) == QQ(a2) / b2
         assert q == q2
     # 単射性そのもの（対偶: q ≠ q' なら log q ≠ log q'）
     assert (lam == lam2) == (q == q2)

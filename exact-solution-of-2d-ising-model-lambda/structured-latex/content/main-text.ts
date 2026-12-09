@@ -1041,12 +1041,16 @@ ab'
 q
 &=\frac{a}{b}
 &&\bigl(\because\ q\text{ の表示}\bigr)\\
+&=\frac{a}{b}\cdot\frac{b'}{b'}
+&&\bigl(\because\ b'\ge1\text{ なので }b'\ne0\text{、}\mathbb{Q}\text{ の乗法単位元}\bigr)\\
 &=\frac{ab'}{bb'}
-&&\bigl(\because\ b'\ge1\text{ なので }b'\ne0\text{ であり、}\mathbb{Q}\text{ の約分の逆}\bigr)\\
+&&\bigl(\because\ \mathbb{Q}\text{ の分数の乗法}\bigr)\\
 &=\frac{a'b}{bb'}
 &&\bigl(\because\ ab'=a'b\bigr)\\
+&=\frac{a'}{b'}\cdot\frac{b}{b}
+&&\bigl(\because\ \mathbb{Q}\text{ の分数の乗法}\bigr)\\
 &=\frac{a'}{b'}
-&&\bigl(\because\ b\ge1\text{ なので }b\ne0\text{ であり、}\mathbb{Q}\text{ の約分}\bigr)\\
+&&\bigl(\because\ b\ge1\text{ なので }b\ne0\text{、}\mathbb{Q}\text{ の乗法単位元}\bigr)\\
 &=q'
 &&\bigl(\because\ q'\text{ の表示}\bigr)
 \end{aligned}`),
