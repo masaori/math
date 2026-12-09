@@ -70422,8 +70422,12 @@ b^{\mathrm{op}}_{a,b}(\tau_{+})
 &&(\because\ \text{加えた和は正の有理数の有限和なので }0\le\text{（準備、}\mathbb{Q}\text{ の順序は加法と両立する）})\\
 &=\sum_{\sigma\in\Sigma^{\mathrm{op}}_{a,b}}q^{\,b^{\mathrm{op}}_{a,b}(\sigma)}
 &&(\because\ \tau_{+}\in\Sigma^{\mathrm{op}}_{a,b}\text{（}\blkref{def_open_rectangle_constant_plus_configuration}\text{）なので分離した 1 項を有限和へ戻せる})\\
+&=\sum_{\sigma\in\Sigma^{\mathrm{op}}_{a,b}}\bigl(x^{\,b^{\mathrm{op}}_{a,b}(\sigma)}\bigr)(q)
+&&(\because\ \text{多項式の代入は自然数冪を保つ})\\
+&=\Bigl(\sum_{\sigma\in\Sigma^{\mathrm{op}}_{a,b}}x^{\,b^{\mathrm{op}}_{a,b}(\sigma)}\Bigr)(q)
+&&(\because\ \text{多項式の代入は有限和を保つ})\\
 &=Z^{\mathrm{op}}_{a,b}(q)
-&&(\because\ \text{代入は環準同型であり、和を値の和へ、単項式を冪へ移す、}\blkref{def_open_rectangle_partition_value_at_positive_rational})
+&&(\because\ \blkref{def_open_rectangle_partition_value_at_positive_rational})
 \end{aligned}`),
                         paragraph([
                           "以上は有理数の四則と順序、および有限和だけからなり、実数体も実対数も現れない。",

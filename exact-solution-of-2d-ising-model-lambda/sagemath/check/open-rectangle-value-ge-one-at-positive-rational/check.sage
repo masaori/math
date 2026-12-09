@@ -92,7 +92,7 @@ def check_preparation_terms_positive():
 def check_chain_and_lower_bound():
     # 式変形の各行の検査（厳密）:
     # 1 = q^0、q^0 = q^{b^op(τ_+)}、q^{b^op(τ_+)} ≤ q^{b^op(τ_+)} + Σ_{σ≠τ_+} q^{b^op(σ)}（残りの和は 0 以上）、
-    # 1 項分離の等式（Σ_σ q^{b^op(σ)} へ戻す）、Σ_σ q^{b^op(σ)} = Z^op_{a,b}(q)（ZZ[x] への代入と一致）、そして 1 ≤ Z^op_{a,b}(q)。
+    # 1 項分離の等式、単項式の評価、有限和の評価、分配多項式の値の定義、そして 1 ≤ Z^op_{a,b}(q)。
     total = 0
     for a, b in SHAPES:
         tau_plus = open_constant_plus_configuration(a, b)
@@ -108,13 +108,19 @@ def check_chain_and_lower_bound():
             full = sum((q ** open_broken_bond_count(a, b, s)
                         for s in open_configurations(a, b)), QQ(0))
             assert term_plus + rest == full, (a, b, q)                                 # 1 項を有限和へ戻す
+            monomial_values = sum(((x ** open_broken_bond_count(a, b, s))(x=q)
+                                   for s in open_configurations(a, b)), QQ(0))
+            assert full == monomial_values, (a, b, q)                                  # 各単項式の代入は冪を保つ
+            polynomial_sum_value = sum((x ** open_broken_bond_count(a, b, s)
+                                        for s in open_configurations(a, b)), R.zero())(x=q)
+            assert monomial_values == polynomial_sum_value, (a, b, q)                  # 代入は有限和を保つ
             value = Zop(x=q)
             assert value in QQ and value > 0, (a, b, q)
-            assert full == value, (a, b, q)                                            # Σ_σ q^{b^op(σ)} = Z^op_{a,b}(q)
+            assert polynomial_sum_value == value, (a, b, q)                            # 分配多項式の値の定義
             assert 1 <= value, (a, b, q)                                               # 主張 1 ≤ Z^op_{a,b}(q)
             if q == 1:
                 assert value == 2 ** (a * b), (a, b, q)                                # 整合検査: Z^op_{a,b}(1) = 2^{ab}
-            total += 7
+            total += 9
     print(f"式変形の各行と 1 ≤ Z^op_{{a,b}}(q)（厳密）: {total} 件 OK")
     return total
 

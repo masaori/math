@@ -9,8 +9,7 @@
 - `def_open_rectangle_constant_plus_configuration`（$\tau_{+}\in\Sigma^{\mathrm{op}}_{a,b}$）
 - `claim_open_rectangle_constant_plus_breaks_no_bond`（$b^{\mathrm{op}}_{a,b}(\tau_{+})=0$）
 
-- 実行日: 2026-08-16
-- 状態: PASS（11472 検査）
+- 状態: PASS（11670 検査）
 - 帰属: `ZZ`/`QQ` の厳密計算だけを使う。浮動小数点は使わない（主張は $\mathbb Q$ で閉じており、実数体は現れない）。
 
 ## 検査内容
@@ -20,8 +19,8 @@
 $b^{\mathrm{op}}_{a,b}(\tau_{+})=0$ であること、準備「各配位で $0<q^{b^{\mathrm{op}}_{a,b}(\sigma)}$、
 $b^{\mathrm{op}}_{a,b}(\sigma)=0$ なら $q^0=1$」、および本文の式変形の各行
 （$1=q^0$、$q^0=q^{b^{\mathrm{op}}_{a,b}(\tau_{+})}$、残りの和が $0$ 以上で $\le$ が成り立つこと、
-分離した 1 項を有限和へ戻す等式、$\sum_\sigma q^{b^{\mathrm{op}}_{a,b}(\sigma)}$ が $\mathbb Z[x]$ の
-開境界分配多項式への代入 $Z^{\mathrm{op}}_{a,b}(q)$ と一致すること）と結論 $1\le Z^{\mathrm{op}}_{a,b}(q)$ を検査する。
+分離した 1 項を有限和へ戻す等式、単項式への代入が自然数冪を保つ等式、代入が有限和を保つ等式、
+開境界分配多項式への代入 $Z^{\mathrm{op}}_{a,b}(q)$ の定義）と結論 $1\le Z^{\mathrm{op}}_{a,b}(q)$ を検査する。
 整合検査として $q=1$ で $Z^{\mathrm{op}}_{a,b}(1)=2^{ab}$ を確かめる。
 
 ## 検査できないこと（黙って広げない）
