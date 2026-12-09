@@ -60,6 +60,9 @@ for L in range(1, 4):
                                 single = twist(f, L, a, b) * phase(direction, d) * vector(f)
                                 assert full_sum == single
                                 assert single == phase(direction, d) * twist(f, L, a, b) * vector(f)
+                                assert (phase(direction, d) * twist(f, L, a, b) * vector(f)
+                                        == phase(direction, d) * twist(f, L, a, b)
+                                        * varpi**target(f, L)[1] * varsigma**target(f, L)[0])
                                 assert twist(f, L, a, b) * vector(f) == weight(d, varpi, varsigma) * base
                                 assert single == small * base
                             assert full_sum == small * base

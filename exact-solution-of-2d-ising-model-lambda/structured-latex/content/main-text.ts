@@ -97543,8 +97543,11 @@ G^{a,b,\kappa}_{\vec g,\vec f}
   \psi^{\varpi,\varsigma,\delta_0}(\vec f)
 &&\bigl(\because\ \blkref{claim_successor_direction_selection},\ \blkref{def_endpoint_mode_vector}\bigr)\\
 &=\rho(\vec e,\vec f)\varepsilon_{a,b}(\vec f)
+  \psi^{\varpi,\varsigma,\delta_0}(\vec f)
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の乗法の交換律}\bigr)\\
+&=\rho(\vec e,\vec f)\varepsilon_{a,b}(\vec f)
   \varpi^{s(j_{\vec f})}\varsigma^{s(i_{\vec f})}
-&&\bigl(\because\ \blkref{def_endpoint_mode_vector},\ \overline{\mathbb Q}\text{ の交換律}\bigr)\\
+&&\bigl(\because\ \blkref{def_endpoint_mode_vector}\bigr)\\
 &=\rho(\vec e,\vec f)\varpi^{u_2(\delta_0)}\varsigma^{u_1(\delta_0)}
   \varpi^{s(j)}\varsigma^{s(i)}
 &&\bigl(\because\ \blkref{claim_all_direction_seam_mode_phase}\bigr)\\
