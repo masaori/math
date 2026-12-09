@@ -97741,8 +97741,10 @@ G^{a,b,\kappa}_{\vec g,\vec f}
                   paragraph(["よって有限多項式行列の積について"]),
                   displayMath(String.raw`\begin{aligned}
 D^{a,b}_L(x)
+&=\det_x\bigl(K^{a,b}(x)\bigr)
+&&\bigl(\because\ \blkref{def_kac_ward_determinants}\bigr)\\
 &=\det_x(\widehat F T\widehat G)
-&&\bigl(\because\ \blkref{def_kac_ward_determinants},\ \blkref{claim_polynomial_fourier_similarity}\bigr)\\
+&&\bigl(\because\ \blkref{claim_polynomial_fourier_similarity}\bigr)\\
 &=\det_x(\widehat F T)\det_x(\widehat G)
 &&\bigl(\because\ \blkref{claim_polynomial_determinant_mul}\bigr)\\
 &=\bigl(\det_x(\widehat F)\det_x(T)\bigr)\det_x(\widehat G)
