@@ -44968,16 +44968,14 @@ d
                             math(String.raw`\mathrm{cjp}_{\omega}(g)`),
                             " が定まる。(一) ",
                             math(String.raw`0,1\in F`),
-                            " である。以下で用いる 0 と 1 の表示の一意性は ",
-                            ref("claim_imaginary_unit_extension_unique_representation"),
-                            " による。",
+                            " なので",
                           ]),
                           displayMath(String.raw`\begin{aligned}
 \mathrm{cj}_{\omega}(0)
 &=\mathrm{cj}_{\omega}(0+0\cdot\omega)
 &&\bigl(\because\ \overline{\mathbb{Q}}\text{ の四則}\bigr)\\
 &=0-0\cdot\omega
-&&\bigl(\because\ \blkref{def_imaginary_unit_extension_conjugate}\bigr)\\
+&&\bigl(\because\ 0\in F\text{ と }\blkref{def_imaginary_unit_extension_conjugate}\text{（表示の取り方に依らないことは }\blkref{claim_imaginary_unit_extension_unique_representation}\text{）}\bigr)\\
 &=0
 &&\bigl(\because\ \overline{\mathbb{Q}}\text{ の四則}\bigr)
 \end{aligned}`),
@@ -44986,7 +44984,7 @@ d
 &=\mathrm{cj}_{\omega}(1+0\cdot\omega)
 &&\bigl(\because\ \overline{\mathbb{Q}}\text{ の四則}\bigr)\\
 &=1-0\cdot\omega
-&&\bigl(\because\ \blkref{def_imaginary_unit_extension_conjugate}\bigr)\\
+&&\bigl(\because\ 1\in F\text{、}0\in F\text{ と }\blkref{def_imaginary_unit_extension_conjugate}\text{（表示の取り方に依らないことは }\blkref{claim_imaginary_unit_extension_unique_representation}\text{）}\bigr)\\
 &=1
 &&\bigl(\because\ \overline{\mathbb{Q}}\text{ の四則}\bigr)
 \end{aligned}`),
