@@ -33,6 +33,8 @@ $\mathfrak{B}_{O_0}\times\mathfrak{A}(s)$ と 1 対 1 に対応することで�
 3. `claim_orbit_family_insert_bijection` の第 1 の等式
    $\mathrm{spl}(\mathrm{ins}(\psi,\alpha))=(\psi,\alpha)$。
 4. 同じく第 2 の等式 $\mathrm{ins}(\mathrm{spl}(\beta))=\beta$。
+   $O=O_0$ では $\mathrm{spl}$ の展開と $\mathrm{ins}$ の評価を別々に確かめる。
+   $O\in s$ では $\mathrm{spl}$ の展開、$\mathrm{ins}$ の評価、制限の評価を別々に確かめる。
 5. **仮定 $O_0\notin s$ が空回りしていないことの確認。** $O_0\in s$ と取ると
    $\mathrm{ins}$ の場合分けが 2 つの値を与えうること（$\psi\ne\alpha(O_0)$ となる組が実在すること）
    を実際に見つける。仮定を外すと定義そのものが壊れることを示すためである。

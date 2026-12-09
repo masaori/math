@@ -30,7 +30,7 @@
 import itertools
 import os
 
-_dir = os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else '.'
+_dir = os.path.abspath('sagemath/check/orbit-family-insert')
 load(os.path.join(_dir, '..', '..', '_shared', 'defs.sage'))
 
 
@@ -179,7 +179,14 @@ def check_insert_split(L):
                 assert is_bijection_on(O_0, psi2), (L, s, O_0)
                 for o in s:
                     assert is_bijection_on(o, alpha2[o]), (L, s, O_0, o)
-                assert insert_family(O_0, psi2, alpha2, s) == beta, (L, s, O_0)
+                expanded = insert_family(O_0, beta[O_0], {o: beta[o] for o in s}, s)
+                assert insert_family(O_0, psi2, alpha2, s)[O_0] == expanded[O_0], (L, s, O_0, 'spl at O_0')
+                assert expanded[O_0] == beta[O_0], (L, s, O_0, 'ins at O_0')
+                for o in s:
+                    assert insert_family(O_0, psi2, alpha2, s)[o] == expanded[o], (L, s, O_0, o, 'spl on s')
+                    assert expanded[o] == alpha2[o], (L, s, O_0, o, 'ins on s')
+                    assert alpha2[o] == beta[o], (L, s, O_0, o, 'restriction')
+                assert expanded == beta, (L, s, O_0)
     print(f'L={L}: ins と spl は互いに逆である（往復を確かめた組は {pairs} 個）')
 
 

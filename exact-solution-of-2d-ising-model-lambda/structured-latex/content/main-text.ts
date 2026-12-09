@@ -57557,8 +57557,10 @@ J_2&:=\bigl\{\,(\tau,\tau')\in J_\varphi(O,O') \;\bigm|\; \tau\in O'\ \text{か�
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \bigl(\mathrm{ins}(\mathrm{spl}(\beta))\bigr)(O_0)
+&=\bigl(\mathrm{ins}(\beta(O_0),\beta\!\restriction_s)\bigr)(O_0)
+&&(\because\ \text{主張の}\ \mathrm{spl}\ \text{の定義})\\
 &=\beta(O_0)
-&&(\because\ \text{主張の}\ \mathrm{ins}\ \text{と}\ \mathrm{spl}\ \text{の定義})
+&&(\because\ \text{主張の}\ \mathrm{ins}\ \text{の定義})
 \end{aligned}`),
                         paragraph([
                           math(String.raw`O\ne O_0`),
@@ -57570,8 +57572,10 @@ J_2&:=\bigl\{\,(\tau,\tau')\in J_\varphi(O,O') \;\bigm|\; \tau\in O'\ \text{か�
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \bigl(\mathrm{ins}(\mathrm{spl}(\beta))\bigr)(O)
+&=\bigl(\mathrm{ins}(\beta(O_0),\beta\!\restriction_s)\bigr)(O)
+&&(\because\ \text{主張の}\ \mathrm{spl}\ \text{の定義})\\
 &=\bigl(\beta\!\restriction_{s}\bigr)(O)
-&&(\because\ \text{主張の}\ \mathrm{ins}\ \text{と}\ \mathrm{spl}\ \text{の定義と}\ O\ne O_0)\\
+&&(\because\ \text{主張の}\ \mathrm{ins}\ \text{の定義と}\ O\ne O_0)\\
 &=\beta(O)
 &&(\because\ \text{取り出しの定義})
 \end{aligned}`),
