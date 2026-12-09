@@ -98,6 +98,10 @@ for trial in range(40):
     cs = [coef_pairs[ZZ.random_element(0, len(coef_pairs))] for _ in range(deg + 1)]
     g = sum((QQbar(u) + QQbar(v) * I) * t^i for i, (u, v) in enumerate(cs))
     gc = sum(cj(u, v) * t^i for i, (u, v) in enumerate(cs))
+    for i, (u, v) in enumerate(cs):
+        check(gc[i] == cj_table[g[i]], "共役多項式の係数は係数の共役")
+        check(g[i] == QQbar(u) + QQbar(v) * I, "係数の表示")
+        check(cj_table[g[i]] == QQbar(u) - QQbar(v) * I, "共役の表示")
     prod = g * gc
     for k in range(prod.degree() + 1 if prod != 0 else 1):
         c = prod[k]

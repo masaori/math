@@ -42870,16 +42870,20 @@ a-b\cdot\omega
                             " を ",
                             math(String.raw`\mathrm{ac}_i(g)=a_i+b_i\cdot\omega`),
                             " となるように取る。",
-                            ref("def_imaginary_unit_extension_conjugate_polynomial"),
-                            " と ",
-                            ref("def_imaginary_unit_extension_conjugate"),
-                            "（値が表示 ",
-                            math(String.raw`a_i+b_i\cdot\omega`),
-                            " の取り方に依らないことは ",
+                            "共役の値が表示の取り方に依らないことは ",
                             ref("claim_imaginary_unit_extension_unique_representation"),
-                            "）により ",
-                            math(String.raw`\mathrm{ac}_i\bigl(\mathrm{cjp}_{\omega}(g)\bigr)=\mathrm{cj}_{\omega}(a_i+b_i\cdot\omega)=a_i-b_i\cdot\omega`),
-                            " である。",
+                            " による。係数ごとに",
+                          ]),
+                          displayMath(String.raw`\begin{aligned}
+\mathrm{ac}_i\bigl(\mathrm{cjp}_{\omega}(g)\bigr)
+&=\mathrm{cj}_{\omega}\bigl(\mathrm{ac}_i(g)\bigr)
+&&\bigl(\because\ \blkref{def_imaginary_unit_extension_conjugate_polynomial}\bigr)\\
+&=\mathrm{cj}_{\omega}(a_i+b_i\cdot\omega)
+&&\bigl(\because\ a_i,b_i\text{ の取り方}\bigr)\\
+&=a_i-b_i\cdot\omega
+&&\bigl(\because\ \blkref{def_imaginary_unit_extension_conjugate}\bigr)
+\end{aligned}`),
+                          paragraph([
                             math(String.raw`k\in\mathbb{N}`),
                             " を任意に取り、",
                             math(String.raw`\Sigma_0:=\sum_{i=0}^{k}\bigl(a_i\cdot a_{k-i}+b_i\cdot b_{k-i}\bigr)`),
@@ -42892,7 +42896,7 @@ a-b\cdot\omega
 &=\sum_{i=0}^{k}\mathrm{ac}_i(g)\cdot\mathrm{ac}_{k-i}\bigl(\mathrm{cjp}_{\omega}(g)\bigr)
 &&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\text{ の積の係数}\bigr)\\
 &=\sum_{i=0}^{k}(a_i+b_i\cdot\omega)\cdot(a_{k-i}-b_{k-i}\cdot\omega)
-&&\bigl(\because\ a_i,b_i\text{ の取り方、}\blkref{def_imaginary_unit_extension_conjugate_polynomial}\text{、}\blkref{def_imaginary_unit_extension_conjugate}\bigr)\\
+&&\bigl(\because\ a_i,b_i\text{ の取り方と直前の係数の等式}\bigr)\\
 &=\sum_{i=0}^{k}\bigl(a_i\cdot a_{k-i}-a_i\cdot b_{k-i}\cdot\omega+b_i\cdot\omega\cdot a_{k-i}-b_i\cdot\omega\cdot b_{k-i}\cdot\omega\bigr)
 &&\bigl(\because\ \overline{\mathbb{Q}}\text{ の分配法則}\bigr)\\
 &=\sum_{i=0}^{k}\bigl(a_i\cdot a_{k-i}-a_i\cdot b_{k-i}\cdot\omega+b_i\cdot a_{k-i}\cdot\omega-b_i\cdot b_{k-i}\cdot(\omega\cdot\omega)\bigr)
