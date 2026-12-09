@@ -54808,11 +54808,21 @@ O(\tau)
                         ]),
                         displayMath(String.raw`\begin{aligned}
 F(O,O')\setminus F_\varphi(O,O')
+&=\bigl\{\,(\tau,\tau')\in F(O,O') \;\bigm|\; \neg\bigl(\varphi(\tau)\prec\varphi(\tau')\bigr)\,\bigr\}
+&&\bigl(\because\ \blkref{def_cross_orbit_ordered_pairs_image}\bigr)\\
+&=\bigl\{\,(\tau,\tau')\in O\times O' \;\bigm|\; \tau\prec\tau'\ \text{かつ}\ \neg\bigl(\varphi(\tau)\prec\varphi(\tau')\bigr)\,\bigr\}
+&&\bigl(\because\ \blkref{def_cross_orbit_ordered_pairs}\bigr)\\
 &=\bigl\{\,(\tau,\tau')\in O\times O' \;\bigm|\; \tau\prec\tau'\ \text{かつ}\ \varphi(\tau')\prec\varphi(\tau)\,\bigr\}
-&&\bigl(\because\ \blkref{def_cross_orbit_ordered_pairs},\ \blkref{def_cross_orbit_ordered_pairs_image}\text{ と三分律}\bigr),\\
+&&\bigl(\because\ \blkref{claim_row_config_order_linear}\text{ の三分律と }\varphi(\tau)\ne\varphi(\tau')\bigr)
+\end{aligned}`),
+                        displayMath(String.raw`\begin{aligned}
 F_\varphi(O,O')\setminus F(O,O')
+&=\bigl\{\,(\tau,\tau')\in F_\varphi(O,O') \;\bigm|\; \neg(\tau\prec\tau')\,\bigr\}
+&&\bigl(\because\ \blkref{def_cross_orbit_ordered_pairs}\bigr)\\
+&=\bigl\{\,(\tau,\tau')\in O\times O' \;\bigm|\; \varphi(\tau)\prec\varphi(\tau')\ \text{かつ}\ \neg(\tau\prec\tau')\,\bigr\}
+&&\bigl(\because\ \blkref{def_cross_orbit_ordered_pairs_image}\bigr)\\
 &=\bigl\{\,(\tau,\tau')\in O\times O' \;\bigm|\; \tau'\prec\tau\ \text{かつ}\ \varphi(\tau)\prec\varphi(\tau')\,\bigr\}
-&&\bigl(\because\ \blkref{def_cross_orbit_ordered_pairs},\ \blkref{def_cross_orbit_ordered_pairs_image}\text{ と三分律}\bigr)
+&&\bigl(\because\ \blkref{claim_row_config_order_linear}\text{ の三分律と }\tau\ne\tau'\bigr)
 \end{aligned}`),
                         paragraph([
                           "である。",

@@ -35,6 +35,7 @@
    $F_\varphi$ の像がちょうど $F$ であること）も確かめる。
 3. `claim_cross_orbit_inversions_even`。$O\ne O'$ のとき
    $|J_\varphi(O,O')|=2\,|F(O,O')\setminus F_\varphi(O,O')|$ であり、とくに偶数であること。
+   二つの集合差は、それぞれ定義による条件の展開と三分律による否定の置換を別々に確かめる。
    人手証明の中間段（$J_\varphi=J_1\sqcup J_2$、$J_1=F\setminus F_\varphi$、
    $\mathrm{sw}$ が $J_2$ を $F_\varphi\setminus F$ の上へ写すこと、
    $|F\setminus F_\varphi|=|F_\varphi\setminus F|$）も**別々に**確かめる。
@@ -82,9 +83,9 @@ $\mathfrak{S}^{\mathcal{O}}_L$ は $\mathfrak{S}_L$ を全列挙して
 
 ## 実行結果
 
-| 実行日 | 結果 |
+| 検査範囲 | 結果 |
 |---|---|
-| 2026-08-09 | すべて通過（$L=1,2,3$。および「主張が空でないことの確認」と $O=O'$ の裏取り） |
+| $L=1,2,3$ | すべて通過。集合差の六つの式変形、主張が空でない例、$O=O'$ の裏取りを含む。 |
 
 ```
 sage sagemath/check/cross-orbit-inversions/check.sage

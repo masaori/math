@@ -31,8 +31,9 @@
 
 import itertools
 import os
+import sys
 
-_dir = os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else '.'
+_dir = os.path.dirname(os.path.abspath(sys.argv[0]))
 load(os.path.join(_dir, '..', '..', '_shared', 'defs.sage'))
 
 
@@ -190,6 +191,34 @@ def check_inversions_even(L, perms, orbits, pairs):
                 f = cross_ordered_pairs(L, o_1, o_2)
                 f_phi = cross_ordered_pairs_image(L, phi, o_1, o_2)
                 j = cross_inversions(L, phi, o_1, o_2, pairs)
+                first_difference_by_image = {
+                    (a, b) for (a, b) in f if not less_keys(L, phi[a], phi[b])
+                }
+                first_difference_by_definitions = {
+                    (a, b) for a in o_1 for b in o_2
+                    if less_keys(L, a, b) and not less_keys(L, phi[a], phi[b])
+                }
+                first_difference_by_trichotomy = {
+                    (a, b) for a in o_1 for b in o_2
+                    if less_keys(L, a, b) and less_keys(L, phi[b], phi[a])
+                }
+                assert f - f_phi == first_difference_by_image
+                assert first_difference_by_image == first_difference_by_definitions
+                assert first_difference_by_definitions == first_difference_by_trichotomy
+                second_difference_by_order = {
+                    (a, b) for (a, b) in f_phi if not less_keys(L, a, b)
+                }
+                second_difference_by_definitions = {
+                    (a, b) for a in o_1 for b in o_2
+                    if less_keys(L, phi[a], phi[b]) and not less_keys(L, a, b)
+                }
+                second_difference_by_trichotomy = {
+                    (a, b) for a in o_1 for b in o_2
+                    if less_keys(L, b, a) and less_keys(L, phi[a], phi[b])
+                }
+                assert f_phi - f == second_difference_by_order
+                assert second_difference_by_order == second_difference_by_definitions
+                assert second_difference_by_definitions == second_difference_by_trichotomy
                 # 人手証明の J_1 と J_2。
                 j_1 = {(a, b) for (a, b) in j if a in o_1 and b in o_2}
                 j_2 = {(a, b) for (a, b) in j if a in o_2 and b in o_1}
