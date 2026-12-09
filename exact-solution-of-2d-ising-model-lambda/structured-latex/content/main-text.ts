@@ -10383,8 +10383,12 @@ a & (j=k)\\
                               ]),
                               displayMath(String.raw`\begin{aligned}
 f
+&=f-0
+&&(\because\ \overline{\mathbb Q}[t]\ \text{の加法単位元})\\
+&=f-\widehat{0}
+&&(\because\ \blkref{def_qbar_constant_embedding}\ \text{の}\ \widehat{0}=0)\\
 &=f-\widehat{\mathrm{aev}_{w}(f)}
-&&(\because\ \mathrm{aev}_{w}(f)=0\ \text{と}\ \blkref{def_qbar_constant_embedding}\ \text{の}\ \widehat{0}=0)\\
+&&(\because\ \mathrm{aev}_{w}(f)=0)\\
 &=\sum_{k=0}^{n}\widehat{\mathrm{ac}_k(f)}\,t^{\,k}
 -\widehat{\mathrm{aev}_{w}(f)}
 &&(\because\ \blkref{claim_qbar_poly_monomial_decomposition})\\

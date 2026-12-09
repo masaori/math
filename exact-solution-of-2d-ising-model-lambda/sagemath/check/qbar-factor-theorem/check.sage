@@ -35,6 +35,8 @@ def main():
         n = max(0, f.degree())
         assert aev(w, f) == 0
         g = sum((R(f[k]) * K(w, k) for k in range(n + 1)), R.zero())
+        line_zero = f - R.zero()
+        line_embedded_zero = f - R(QQbar(0))
         line1 = f - R(aev(w, f))
         line2 = sum((R(f[k]) * t^k for k in range(n + 1)), R.zero()) \
             - R(aev(w, f))
@@ -50,7 +52,7 @@ def main():
         line5 = sum((R(f[k]) * (t - R(w)) * K(w, k)
                      for k in range(n + 1)), R.zero())
         line6 = (t - R(w)) * g
-        assert f == line1 == line2 == line2a == line3 == line3a == line3b == line4 == line5 == line6
+        assert f == line_zero == line_embedded_zero == line1 == line2 == line2a == line3 == line3a == line3b == line4 == line5 == line6
     print("   通過（根を持つ多項式 %d 個）" % len(ROOTED))
     print("2. 因数定理の等式")
     for f, w in ROOTED:
