@@ -77,7 +77,7 @@ def _sk_rows(group):
             ell,q=c['ell'][i,j],c['q'][i,j]
             delta,beta=c['delta'][i,j],c['beta'][i,j]
             if group=='weight':
-                rows=(w,z**2*((z**(2*k)*z**r)*(z**(-t)*z**(-2*l))),
+                rows=(w,z**2*(c['vs'][i]*c['us'][j]),z**2*((z**(2*k)*z**r)*(z**(-t)*z**(-2*l))),
                     z**2*(z**(2*k+r)*(z**(-t)*z**(-2*l))),z**2*(z**(2*k+r)*z**(-t-2*l)),
                     z**2*z**((2*k+r)+(-t-2*l)),z**(2+((2*k+r)+(-t-2*l))),z**(2+r-t+2*k-2*l))
             elif group=='sign':

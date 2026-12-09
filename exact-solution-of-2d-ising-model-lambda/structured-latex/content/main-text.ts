@@ -91850,8 +91850,10 @@ K^{\mathrm{as}}_{\vec e,\vec f}
                         " と書く。まず任意の二辺を固定し、", math(String.raw`r:=r_{\vec e},\ t:=r_{\vec f},\ k:=k_{\vec e},\ l:=k_{\vec f}`), " と略記する。"]),
                       displayMath(String.raw`\begin{aligned}
 w_{\vec e,\vec f}
+&=z^2(v_{\vec e}u_{\vec f})
+&&(\because\ \blkref{def_gauged_terminal_matrix})\\
 &=z^2\bigl((z^{2k}z^r)(z^{-t}z^{-2l})\bigr)
-&&(\because\ \blkref{def_gauged_terminal_matrix},\ \blkref{def_diagonal_gauge})\\
+&&(\because\ \blkref{def_diagonal_gauge})\\
 &=z^2\bigl(z^{2k+r}(z^{-t}z^{-2l})\bigr)
 &&(\because\ \text{整数冪の加法則})\\
 &=z^2\bigl(z^{2k+r}z^{-t-2l}\bigr)

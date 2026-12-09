@@ -5,4 +5,4 @@ if '_sk_cases' not in globals():
     if not os.path.isfile(os.path.join(_sk_dir, '_prelude.sage')):
         _sk_dir=os.path.dirname(os.path.abspath(sys.argv[0]))
     load(os.path.join(_sk_dir, '_prelude.sage'))
-_sk_check('weight', 5, 'weight_integer_arithmetic')
+_sk_check('weight', 6, 'weight_integer_arithmetic')
