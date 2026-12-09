@@ -17,6 +17,12 @@ def matchings(vertices):
 tested = 0
 for size in (2, 4, 6):
     vertices = tuple(range(size))
+    for vertex in vertices:
+        e, d = divmod(vertex, 2)
+        reversal = vertex + 1 if d == 0 else vertex - 1
+        assert reversal // 2 == (2 * e + (1 - d)) // 2
+        assert (2 * e + (1 - d)) // 2 == e
+        assert e == vertex // 2
     reference = frozenset(frozenset((i, i + 1)) for i in range(0, size, 2))
     supports = set(range(size // 2))
     for matching in matchings(vertices):
