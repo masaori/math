@@ -16,6 +16,12 @@
 - **検証が失敗したら本文を直す。** 検証を主張に合わせて緩めない。失敗の記録は消さず
   `overview.md` に残す（実際、辺の定義の穴はこの層が検出した）。
 - 共通定義は `_shared/defs.sage` に置き、**本文の定義ラベルと 1 対 1 で対応させる**。
+- **保存した証明書や assert が番号で指す並び（連立の行・列）は、Python の版に依らずに決める。**
+  `frozenset` の `<` は包含の半順序なので、`frozenset` を含む値を鍵を付けずに `sorted` すると、並びが
+  `sorted` の実装で決まり、Python 3.12 と 3.13 以降で違う。番号はそのとき別の行を指し、検査が落ちる。
+  新しく並べるときは全順序の鍵を付ける（辺の集合なら、昇順のタプルにして比べる）。既に番号で指されている
+  並びは、並びそのものを記録して使う（一辺二の鍵の並びは
+  `archive/parity-identity-incident-pair-vertex-locality/side-two-fiber-key-order.json`）。
 - **下流の検算から再利用されるディレクトリは、`construction.sage`（再利用する厳密構成）と
   `check.sage`（観測の出力と assertion）に分ける。下流は `construction.sage` だけを読む。**
   以前は `check.sage` が上流の `check.sage` を読んでいたため、弧署名の検算を一本走らせるだけで

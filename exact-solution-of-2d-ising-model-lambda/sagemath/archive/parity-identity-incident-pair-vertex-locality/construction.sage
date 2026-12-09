@@ -7,6 +7,9 @@ assertion を再実行しない（全先行検算は check.sage に残してあ�
 
 load("sagemath/archive/parity-identity-active-pair-orbit-cut-decomposition/construction.sage")
 
+import json
+from pathlib import Path
+
 
 def vertex_slot_states(side, vertex, moved):
     row, column = vertex
@@ -76,10 +79,28 @@ def incident_pair_assignment(side, moved):
     return assigned, disjoint_sum % 2
 
 
+def recorded_side_two_fiber_key_position():
+    # 一辺二の鍵の並びは、下流の保存した証明書と、障害の行番号を定数で確かめる
+    # 先行検算が番号で指す。その並びは Python 3.12 で鍵を付けずに sorted(all_fibers)
+    # した並びだが、frozenset の < は包含の半順序なので、鍵を付けない sorted の並びは
+    # sorted の実装で決まり、Python 3.13 以降では違う。番号の指す先を版に依らず
+    # 保つため、その並びを記録したファイルの位置で並べる。
+    path = Path("sagemath/archive/parity-identity-incident-pair-vertex-locality/side-two-fiber-key-order.json")
+    recorded = [
+        (frozenset(tuple(edge) for edge in doubled), frozenset(tuple(edge) for edge in single))
+        for doubled, single in json.loads(path.read_text())
+    ]
+    position = {key: index for index, key in enumerate(recorded)}
+    assert len(position) == len(recorded)
+    assert set(position) == set(all_fibers)
+    return position
+
+
 def collect_keys(side):
     if side == 2:
         keys = []
-        for doubled, single in sorted(all_fibers):
+        position = recorded_side_two_fiber_key_position()
+        for doubled, single in sorted(all_fibers, key=position.__getitem__):
             selectors = [
                 selected for selected in base_edge_subsets
                 if selected.issubset(single)

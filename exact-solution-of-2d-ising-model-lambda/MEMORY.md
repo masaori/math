@@ -26,6 +26,7 @@
 - **裏で動かしたビルドや検査は、プロセスの番号で止める。** `pkill -f`・`killall`・`ps | grep` で拾った番号への `kill` は、同じ名前を引数に持つ別の作業のプロセスまで止める（2026-12-06 に 6 つ止めた）。`check-after-build.sh` は本体の番号へ `kill` を送れば五つの検査も止まり、作り直しの要るモジュールがあれば検査を始めない（runbook「検証コマンド」）。
 - **PDF は Linux では CJK フォントを指定して組む**: `ISING_LAMBDA_PDF_CJK_MAIN_FONT="Noto Serif CJK JP"` `ISING_LAMBDA_PDF_CJK_SANS_FONT="Noto Sans CJK JP"`。フォントの不在を本文の欠陥と誤診しない（runbook「PDF を毎 tick 更新する」）。 `npm run check` も同じ組版入力を書き出すので、PDF 生成と同時に実行しない。
 - **SageMath の検算は `__file__` を渡して `load` する。** `sage <ファイル>` の起動では、SageMath の版（10.9 で確かめた）によって `__file__` が SageMath 本体を指し、`__file__` から準備のファイルの位置を作る検算が落ちる（2026-12-09。runbook「検証コマンド」と `sagemath/README.md`「実行」）。
+- **保存した証明書や assert が番号で指す行は、Python の版に依らずに並べる。** `frozenset` を含む値を鍵を付けずに `sorted` すると、並びが Python 3.12 と 3.13 以降で違い、番号が別の行を指す（2026-12-09 に退避先の弧の向きの同時判定 14 本が Python 3.14 で落ちた）。新しい並びには全順序の鍵を付け、既に番号で指されている並びは記録して使う（`sagemath/README.md`「規約」）。
 - **ほかのディレクトリの検算からは `construction.sage` だけを読む。** 上流の `check.sage`・`_prelude.sage`・行ごとの `check_*.sage` を読むと、先行検算の assertion が全て再実行される。上流を読む検算を書いた・直した回は `bash scripts/verify-upstream-load-and-roadmap.sh` を通す。上流のパスは `load` する式の中に文字列で書く（書き方は `sagemath/README.md`「規約」）。
 - **回の記録はリポジトリに置かない。** 台帳・MEMORY・runbook には、行の状態と研究のいまの状態だけを書き換えて置く（runbook「回の記録はリポジトリに置かない」）。
 - **本文で $u$ は方向単位ベクトルの名前。** Fourier 分解のモード変数には $u,w$ を使わず $\varpi,\varsigma$ を使う（1 記号 1 意味）。
