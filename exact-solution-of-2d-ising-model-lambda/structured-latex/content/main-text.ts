@@ -92597,8 +92597,12 @@ p(\vec f)&=p(\kappa(\vec e))\in P&&\bigl(\because\ \vec f=\kappa(\vec e)\text{ �
                       paragraph([ref("def_rotation_phase"), " の ", math(String.raw`z:=\zeta_8\in\overline{\mathbb Q}`), " は ", math(String.raw`z^4=-1`), " を満たす。", math(String.raw`z=0`), " なら左辺は零になり矛盾するので ", math(String.raw`z\ne0`), " である。", ref("def_diagonal_gauge"), " の整数指数を ", math(String.raw`p_{\vec e},q_{\vec e},p_{\vec f},q_{\vec f}\in\mathbb Z`), " と置く。"]),
                       displayMath(String.raw`\begin{aligned}
 w_{\vec e,\vec f}
+&=z^2(v_{\vec e}u_{\vec f})
+&&\bigl(\because\ \blkref{def_gauged_terminal_matrix}\bigr)\\
+&=z^2\bigl((z^{-q_{\vec e}}z^{-p_{\vec e}})u_{\vec f}\bigr)
+&&\bigl(\because\ \blkref{def_diagonal_gauge}\text{ の }v_{\vec e}\bigr)\\
 &=z^2\bigl((z^{-q_{\vec e}}z^{-p_{\vec e}})(z^{p_{\vec f}}z^{q_{\vec f}})\bigr)
-&&\bigl(\because\ \blkref{def_gauged_terminal_matrix},\ \blkref{def_diagonal_gauge}\bigr).
+&&\bigl(\because\ \blkref{def_diagonal_gauge}\text{ の }u_{\vec f}\bigr).
 \end{aligned}`),
                       displayMath(String.raw`\begin{aligned}
 z^2&\ne0&&\bigl(\because\ z\ne0\text{ と非零元の自然数冪}\bigr),\\
