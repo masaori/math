@@ -6,7 +6,7 @@
 #   準備の第一: Z_L(q), Z^op_{L,L}(q) ∈ QQ_{>0}、下端の値 q^{2L} Z^op_{L,L}(q) が QQ_{>0} の元であること。
 #   準備の第二 二段: log(q^{2L} Z^op) = log q^{2L} + log Z^op   （claim_log_additive）
 #                                    = 2L log q + log Z^op      （claim_log_power を k := 2L で）
-#   本体: 2L log q + log Z^op = log(下端の値) ≤_Λ Φ_L(q) = log Z_L(q) ≤_Λ log Z^op_{L,L}(q)。
+#   本体: 2L log q + log Z^op = log(下端の値) ≤_Λ log Z_L(q) = Φ_L(q) = log Z_L(q) ≤_Λ log Z^op_{L,L}(q)。
 #   ≤_Λ は rat_Λ を通した QQ の比較（def_log_order_group_order）であり、
 #   claim_rational_log_order_iff の移送（claim_periodic_open_boundary_comparison_rational の QQ の比較と一致すること）も見る。
 
@@ -111,9 +111,10 @@ def check_periodic_open_log(L, q):
     # 本体
     assert log_order_le(prepared_lower, Phi_L)
     assert lower_value <= Z_L                        # 順序の移送（claim_periodic_open_boundary_comparison_rational の下側）
-    assert log_order_le(Phi_L, log_Zop)
+    assert Phi_L == log_lambda(Z_L)                  # def_finite_free_entropy を開く
+    assert log_order_le(log_lambda(Z_L), log_Zop)
     assert Z_L <= Z_op                               # 順序の移送（同・上側）
-    checks += 4
+    checks += 5
     return checks
 
 

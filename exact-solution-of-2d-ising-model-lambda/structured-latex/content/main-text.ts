@@ -69954,11 +69954,13 @@ q^{2L}\sum_{\tau\in\Sigma^{\mathrm{op}}_{L,L}}q^{\,b^{\mathrm{op}}_{L,L}(\tau)}
 &&(\because\ \blkref{claim_rational_log_order_iff}\text{ で }\blkref{claim_periodic_open_boundary_comparison_rational}\text{ の }0<q\le1\text{ の場合の下からの評価を移す})\\
 &=\Phi_L(q)
 &&(\because\ \blkref{def_finite_free_entropy})\\
+&=\log Z_L(q)
+&&(\because\ \blkref{def_finite_free_entropy})\\
 &\le_{\Lambda}\log Z^{\mathrm{op}}_{L,L}(q)
-&&(\because\ \blkref{claim_rational_log_order_iff}\text{ で }\blkref{claim_periodic_open_boundary_comparison_rational}\text{ の }0<q\le1\text{ の場合の上からの評価を移し、}\Phi_L(q)=\log Z_L(q)\text{ は }\blkref{def_finite_free_entropy})
+&&(\because\ \blkref{claim_rational_log_order_iff}\text{ で }\blkref{claim_periodic_open_boundary_comparison_rational}\text{ の }0<q\le1\text{ の場合の上からの評価を移す})
 \end{aligned}`),
                         paragraph([
-                          "この鎖の第三行までが主張の左の不等式、第三行から第四行までが主張の右の不等式である。",
+                          "この鎖で自由エントロピーに至るまでが主張の左の不等式、そこから最後までが右の不等式である。",
                           "使ったのは、周期境界と開境界の値の比較（正の有理点）、対数が順序を保ちかつ反映すること、対数の加法性と冪の法則だけであり、比較はすべて有理数の比較である。実数体も実対数も現れない。",
                         ]),
                       ],
