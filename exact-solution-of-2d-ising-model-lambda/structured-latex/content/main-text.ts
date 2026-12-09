@@ -76718,14 +76718,28 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                               "まず ", math(String.raw`\operatorname{dir}(\vec f)\ne\operatorname{dir}(\vec e)+2`),
                               " を背理法で示す。",
                               math(String.raw`\operatorname{dir}(\vec f)=\operatorname{dir}(\vec e)+2`),
-                              " と仮定すると、始点と方向番号はそれぞれ",
+                              " と仮定する。", math(String.raw`\vec e=(e,d)`),
+                              "（", math(String.raw`e\in E_L`), "、", math(String.raw`d\in\{0,1\}`),
+                              "）と書くと、始点と方向番号はそれぞれ",
                             ]),
                             displayMath(String.raw`\begin{aligned}
 \operatorname{src}(\vec f)
 &=\operatorname{tgt}(\vec e)
 &&\bigl(\because\ \vec f\in\operatorname{Next}(\vec e)\text{ と }\blkref{def_nonbacktracking_successors}\bigr)\\
+&=\begin{cases}
+  \partial_1(e)&d=0,\\
+  \partial_0(e)&d=1
+\end{cases}
+&&\bigl(\because\ \blkref{def_oriented_edge_endpoints}\bigr)\\
+&=\begin{cases}
+  \operatorname{src}(e,1)&d=0,\\
+  \operatorname{src}(e,0)&d=1
+\end{cases}
+&&\bigl(\because\ \blkref{def_oriented_edge_endpoints}\bigr)\\
+&=\operatorname{src}(e,1-d)
+&&\bigl(\because\ d\in\{0,1\}\text{ の二つの場合}\bigr)\\
 &=\operatorname{src}(\iota(\vec e))
-&&\bigl(\because\ \blkref{def_edge_reversal}\text{ と }\blkref{def_oriented_edge_endpoints}\text{ の向き }d=0,1\text{ の場合}\bigr)
+&&\bigl(\because\ \blkref{def_edge_reversal}\bigr)
 \end{aligned}`),
                             displayMath(String.raw`\begin{aligned}
 \operatorname{dir}(\vec f)

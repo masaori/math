@@ -43,6 +43,16 @@ step_total = 0
 for L in range(1, 6):
     oriented = edges(L)
     for edge in oriented:
+        kind, i, j, direction = edge
+        boundary0 = (i, j)
+        boundary1 = (i, (j + 1) % L) if kind == "h" else ((i + 1) % L, j)
+        source_cases = boundary1 if direction == 0 else boundary0
+        reversed_source_cases = (endpoints(L, (kind, i, j, 1))[0]
+                                 if direction == 0 else endpoints(L, (kind, i, j, 0))[0])
+        assert endpoints(L, edge)[1] == source_cases
+        assert source_cases == reversed_source_cases
+        assert reversed_source_cases == endpoints(L, (kind, i, j, 1 - direction))[0]
+        assert endpoints(L, (kind, i, j, 1 - direction))[0] == endpoints(L, reversal(edge))[0]
         for successor in successors(L, oriented, edge):
             lhs = Z4(direction_number(successor))
             rhs = Z4(direction_number(edge)) + Z4(step_turning(edge, successor))
