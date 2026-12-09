@@ -45,7 +45,7 @@ sage sagemath/check/dual-broken-edges-winding-zero/check.sage
 |---|---|---|
 | `check_winding_definition.sage` | 巻き付き偶奇の定義を境界辺の指示子の和へ開く | PASS（1,060方向） |
 | `check_dual_preimage_indicator.sage` | 双対像への所属を唯一の原像への所属へ移す | PASS（3,140辺・1,060和） |
-| `check_dual_inverse_coordinates.sage` | 逆写像に境界辺の座標を代入する | PASS（3,140辺・1,060和） |
+| `check_dual_inverse_coordinates.sage` | 双対辺写像の像に境界辺の座標を代入し、逆写像を簡約する各段 | PASS（3,140辺・1,060和） |
 | `check_primal_cyclic_reindex.sage` | 一つ戻す巡回置換で破れ辺の和を再添字付けする | PASS（1,060方向） |
 | `check_edge_encoding_substitution.sage` | 原格子の破れ指示子に二値符号化を代入する | PASS（3,140辺・1,060和） |
 | `check_endpoint_substitution.sage` | 辺の端点を行・列の座標に代入する | PASS（3,140辺・1,060和） |

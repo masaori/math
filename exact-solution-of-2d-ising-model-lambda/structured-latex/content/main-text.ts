@@ -64471,8 +64471,10 @@ s_0,s_1,s_2,s_3\in\{+1,-1\}\subset\mathbb Z
 &&\bigl(\because\ \blkref{def_torus_winding_parities}\bigr)\\
 &=\left(\sum_i q_\sigma\bigl(\delta_L^{-1}(n_{\mathrm h}(i,\operatorname{red}(-1)))\bigr)\right)\bmod2
 &&\bigl(\because\ A_\sigma=\delta_L(\mathcal B_L(\sigma)),\ \blkref{claim_dual_edge_map_bijective}\bigr)\\
-&=\left(\sum_i q_\sigma(n_{\mathrm v}(i-\bar1,\operatorname{red}(-1)))\right)\bmod2
+&=\left(\sum_i q_\sigma\bigl(\delta_L^{-1}(\delta_L(n_{\mathrm v}(i-\bar1,\operatorname{red}(-1))))\bigr)\right)\bmod2
 &&\bigl(\because\ \blkref{def_dual_edge_map},\ \blkref{claim_edge_row_partition}\bigr)\\
+&=\left(\sum_i q_\sigma(n_{\mathrm v}(i-\bar1,\operatorname{red}(-1)))\right)\bmod2
+&&\bigl(\because\ \blkref{claim_dual_edge_map_bijective}\bigr)\\
 &=\left(\sum_i q_\sigma(n_{\mathrm v}(i,\operatorname{red}(-1)))\right)\bmod2
 &&\bigl(\because\ i\mapsto i-\bar1\ \text{は全単射}\bigr)\\
 &=\left(\sum_i\left[\bigl(c(\sigma(\partial_0(n_{\mathrm v}(i,\operatorname{red}(-1)))))+c(\sigma(\partial_1(n_{\mathrm v}(i,\operatorname{red}(-1)))))\bigr)\bmod2\right]\right)\bmod2
@@ -64499,8 +64501,10 @@ s_0,s_1,s_2,s_3\in\{+1,-1\}\subset\mathbb Z
 &&\bigl(\because\ \blkref{def_torus_winding_parities}\bigr)\\
 &=\left(\sum_j q_\sigma\bigl(\delta_L^{-1}(n_{\mathrm v}(\operatorname{red}(-1),j))\bigr)\right)\bmod2
 &&\bigl(\because\ A_\sigma=\delta_L(\mathcal B_L(\sigma)),\ \blkref{claim_dual_edge_map_bijective}\bigr)\\
-&=\left(\sum_j q_\sigma(n_{\mathrm h}(\operatorname{red}(-1),j-\bar1))\right)\bmod2
+&=\left(\sum_j q_\sigma\bigl(\delta_L^{-1}(\delta_L(n_{\mathrm h}(\operatorname{red}(-1),j-\bar1)))\bigr)\right)\bmod2
 &&\bigl(\because\ \blkref{def_dual_edge_map},\ \blkref{claim_edge_row_partition}\bigr)\\
+&=\left(\sum_j q_\sigma(n_{\mathrm h}(\operatorname{red}(-1),j-\bar1))\right)\bmod2
+&&\bigl(\because\ \blkref{claim_dual_edge_map_bijective}\bigr)\\
 &=\left(\sum_j q_\sigma(n_{\mathrm h}(\operatorname{red}(-1),j))\right)\bmod2
 &&\bigl(\because\ j\mapsto j-\bar1\ \text{は全単射}\bigr)\\
 &=\left(\sum_j\left[\bigl(c(\sigma(\partial_0(n_{\mathrm h}(\operatorname{red}(-1),j))))+c(\sigma(\partial_1(n_{\mathrm h}(\operatorname{red}(-1),j))))\bigr)\bmod2\right]\right)\bmod2
