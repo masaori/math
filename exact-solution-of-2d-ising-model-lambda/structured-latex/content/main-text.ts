@@ -11895,8 +11895,10 @@ w^{\,n-1}&\neq0
 \mathrm{ac}_i(t-\widehat{w})
 &=\mathrm{ac}_i(t)-\mathrm{ac}_i(\widehat{w})
 &&(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の和の係数と加法の逆元})\\
+&=0-\mathrm{ac}_i(\widehat{w})
+&&(\because\ i\ge2\ \text{より}\ i\ne1\text{、}\ \blkref{def_qbar_polynomial_ring}\ \text{の不定元の係数})\\
 &=0-0
-&&(\because\ i\ne1\ \text{なので}\ \mathrm{ac}_i(t)=0\text{、}\ i\ge1\ \text{なので}\ \blkref{def_qbar_constant_embedding}\ \text{より}\ \mathrm{ac}_i(\widehat{w})=0)\\
+&&(\because\ i\ge2\ \text{より}\ i\ge1\text{、}\ \blkref{def_qbar_constant_embedding}\ \text{の定数の係数})\\
 &=0
 &&(\because\ \overline{\mathbb{Q}}\ \text{の零元との差})
 \end{aligned}`),

@@ -14,7 +14,7 @@ def main():
         (t - 1) * (t - QQbar.zeta(3)),
     ]
 
-    print("1. 準備: i >= 2 で ac_i(t - w) = 0 を確かめる（鎖の 3 段）")
+    print("1. 準備: i >= 2 で ac_i(t - w) = 0 を確かめる（鎖の 4 段）")
     for w in ws:
         lin = t - R(w)
         wc = R(w)
@@ -22,13 +22,16 @@ def main():
             # 1 段目: 和の係数と加法の逆元
             step1 = R(t)[i] - wc[i]
             assert lin[i] == step1
-            # 2 段目: ac_i(t) = 0（i != 1）と ac_i(w の定数) = 0（i >= 1）
+            # 2 段目: ac_i(t) = 0（i != 1）
             assert R(t)[i] == 0
-            assert wc[i] == 0
-            step2 = QQbar(0) - QQbar(0)
+            step2 = QQbar(0) - wc[i]
             assert step1 == step2
-            # 3 段目: 零元との差
-            assert step2 == QQbar(0)
+            # 3 段目: ac_i(w の定数) = 0（i >= 1）
+            assert wc[i] == 0
+            step3 = QQbar(0) - QQbar(0)
+            assert step2 == step3
+            # 4 段目: 零元との差
+            assert step3 == QQbar(0)
     print("   通過")
 
     print("2. 本体の鎖: k > m + 1 で ac_k((t-w)C) = 0 を段ごとに確かめる")
