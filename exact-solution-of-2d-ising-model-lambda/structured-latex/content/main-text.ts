@@ -50675,8 +50675,11 @@ b_{\mathrm h}(\tau)
 &=\left|\bigl\{z\in\mathbb Z/L\mathbb Z\mid
   \tau(z)\ne\tau(z+_{\mathbb Z/L\mathbb Z}\bar1)\bigr\}\right|
 &&\bigl(\because\ \blkref{def_intra_row_broken_count}\bigr)\\
+&=\left|\bigl\{z\in\mathbb Z/L\mathbb Z\mid
+  \tau(z)\ne\tau\bigl(\gamma(z)\bigr)\bigr\}\right|
+&&\bigl(\because\ \blkref{def_column_translation}\bigr)\\
 &=|X|
-&&\bigl(\because\ \blkref{def_column_translation}\text{ と }X\text{ の定義}\bigr)
+&&\bigl(\because\ X\text{ の定義}\bigr)
 \end{aligned}`),
                         paragraph([
                           "また ",

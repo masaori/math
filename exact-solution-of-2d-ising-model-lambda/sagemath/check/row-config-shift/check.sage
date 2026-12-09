@@ -102,9 +102,13 @@ def check_row_shift_bijective(L):
 def check_intra_row_invariant(L):
     """5: b_h(S(tau)) = b_h(tau)。あわせて集合が X の gamma による逆像であること。"""
     for tau in row_configurations(L):
+        from_broken_count = set(
+            z for z in range(L) if tau[z] != tau[(z + 1) % L]
+        )
         broken_set = set(
             z for z in range(L) if tau[z] != tau[column_translation(L, z)]
         )
+        assert from_broken_count == broken_set, (L, tau)
         shifted = row_shift(L, tau)
         shifted_broken_set = set(
             y for y in range(L) if shifted[y] != shifted[column_translation(L, y)]
