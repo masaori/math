@@ -47174,8 +47174,12 @@ s-r&=2/n&&(\because\ r,s\text{ の定義と }\mathbb Q\text{ の四則})\\
                           " と置く。",
                         ]),
                         displayMath(String.raw`\begin{aligned}
-N&=(\alpha+\beta\omega)(\alpha-\beta\omega)
-&&\bigl(\because\ N\text{ と }\operatorname{conj}_R\text{ の定義}\bigr)\\
+N&=\zeta\operatorname{conj}_R(\zeta)
+&&\bigl(\because\ N\text{ の定義}\bigr)\\
+&=(\alpha+\beta\omega)\operatorname{conj}_R(\zeta)
+&&\bigl(\because\ \zeta=\alpha+\beta\omega\bigr)\\
+&=(\alpha+\beta\omega)(\alpha-\beta\omega)
+&&\bigl(\because\ \operatorname{conj}_R\text{ の定義}\bigr)\\
 &=\alpha^2+\beta^2
 &&\bigl(\because\ \omega^2=-1\text{ と分配律}\bigr)\\
 N^n&=(\zeta\operatorname{conj}_R(\zeta))^n

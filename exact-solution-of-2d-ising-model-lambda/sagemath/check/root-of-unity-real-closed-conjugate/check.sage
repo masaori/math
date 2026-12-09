@@ -21,8 +21,12 @@ assert S(a - b*w)*S(c - d*w) == conj(z)*conj(t); count += 1
 # R の固定と対合
 assert conj(S(a)) == S(a); count += 1
 assert conj(conj(z)) == S(a + b*w) == z; count += 1
-# N の二行
-assert z*conj(z) == S(a + b*w)*S(a - b*w) == S(a^2 + b^2); count += 1
+# N の定義、ζ の表示、共役の定義、展開
+norm_z = z*conj(z)
+assert norm_z == z*conj(z); count += 1
+assert z*conj(z) == S(a + b*w)*conj(z); count += 1
+assert S(a + b*w)*conj(z) == S(a + b*w)*S(a - b*w); count += 1
+assert S(a + b*w)*S(a - b*w) == S(a^2 + b^2); count += 1
 # 否定の対照: 符号を取り違えた共役は乗法を保たない
 bad = lambda x: S(-x.lift()[0] + x.lift()[1]*w)
 assert bad(z*t) != bad(z)*bad(t); count += 1
