@@ -4,7 +4,7 @@
 
 **対象ラベル**: `claim_periodic_open_boundary_comparison_rational`
 
-- 実行日: 2026-12-06
+- 実行日: 2026-12-09
 - 結果: すべて通過（一辺 $L\in\{1,2,3\}$ × 正の有理点 5 点、15 組）
 - 帰属: 配位・辺・破れボンド数・境界横断辺の本数は有限集合と $\mathbb{N}$、評価点と
   分配多項式の値は $\mathbb{Q}_{>0}$ で厳密に計算した。浮動小数点・`RR`・`CC` は使わない
@@ -20,6 +20,7 @@ $L\in\{1,2,3\}$、$q\in\{1/10,1/3,1/2,2/3,1\}$ の全組について、次を検
   $q$ の代入であり、配位ごとの和と一致し、正である（`claim_value_at_rational_is_positive`・
   `def_open_rectangle_partition_value_at_positive_rational`・
   `claim_open_rectangle_value_at_rational_is_positive` との整合）。
+- $Z_L(q)$ を分配多項式の配位和の評価として書く段と、評価を有限和の各項へ移す段を別々に検査する。
 - 本文の鎖 $Z_L(q)=\sum_\tau q^{b^{\mathrm{op}}_{L,L}(\tau)}q^{s^{\mathrm{bd}}_L(\tau)}$、境界因子の順序
   $q^{2L}\le q^{s^{\mathrm{bd}}}\le1$、および主張の上下評価（$0<q\le1$）。
 

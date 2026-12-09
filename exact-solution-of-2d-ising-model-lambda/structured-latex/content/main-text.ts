@@ -69849,8 +69849,10 @@ b(r_L(\tau))
                         paragraph(["を得る。したがって、"]),
                         displayMath(String.raw`\begin{aligned}
 Z_L(q)
+&=\left.\left(\sum_{\sigma\in\Sigma_L}x^{\,b(\sigma)}\right)\right|_{x=q}
+&&\bigl(\because\ \blkref{def_partition_polynomial}\bigr)\\
 &=\sum_{\sigma\in\Sigma_L}q^{\,b(\sigma)}
-&&\bigl(\because\ \blkref{def_partition_polynomial}\text{ への代入と、代入が環準同型として和と積を保つこと}\bigr)\\
+&&\bigl(\because\ \text{代入が環準同型として和と積を保つこと}\bigr)\\
 &=\sum_{\tau\in\Sigma^{\mathrm{op}}_{L,L}}
 q^{\,b(r_L(\tau))}
 &&\bigl(\because\ \text{全単射}\ r_L\ \text{に沿う和の並べ替え}\bigr)\\

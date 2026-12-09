@@ -65,6 +65,9 @@ for L in range(1, 4):
     Z_periodic = partition_polynomial(configs, periodic)
     Z_open = partition_polynomial(configs, internal)
     assert Z_periodic.parent() is R and Z_open.parent() is R
+    periodic_sum_polynomial = sum(
+        (x ** broken_count(periodic, sigma) for sigma in configs), R.zero())
+    assert Z_periodic == periodic_sum_polynomial
 
     for q in test_points:
         assert q.parent() is QQ and q > 0
@@ -73,7 +76,8 @@ for L in range(1, 4):
         assert open_value.parent() is QQ and periodic_value.parent() is QQ
         # 値は Z[x] への代入であり、配位ごとの和と一致し、正である
         assert open_value == partition_value_by_sum(configs, internal, q)
-        assert periodic_value == partition_value_by_sum(configs, periodic, q)
+        assert periodic_value == periodic_sum_polynomial(q)
+        assert periodic_sum_polynomial(q) == partition_value_by_sum(configs, periodic, q)
         assert open_value > 0 and periodic_value > 0
         # 本文の鎖: Z_L(q) = Σ_τ q^{b^op(τ)} q^{s^bd(τ)}
         assert periodic_value == sum(
