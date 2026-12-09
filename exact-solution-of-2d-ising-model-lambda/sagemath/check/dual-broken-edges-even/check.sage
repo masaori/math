@@ -5,6 +5,8 @@ _dual_even_dir = 'sagemath/check/dual-broken-edges-even'
 for _check_name in (
     "check_edge_sign.sage",
     "check_incidence_definition.sage",
+    "check_endpoint_indicator.sage",
+    "check_edge_row_reindex.sage",
     "check_endpoint_incidence.sage",
     "check_dual_preimages.sage",
     "check_boundary_order.sage",

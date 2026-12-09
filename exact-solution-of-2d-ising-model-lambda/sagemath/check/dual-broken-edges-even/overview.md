@@ -13,7 +13,9 @@
 |---|---|---|---|
 | `check_edge_sign.sage` | 破れ指示子の冪と辺の両端のスピン積 | PASS | 9,348 配位・辺の組 |
 | `check_incidence_definition.sage` | 端点数の定義を二つの端点を数える和へ開く | PASS | 4,674 配位・頂点の組 |
-| `check_endpoint_incidence.sage` | 端点条件の和を四つの双対辺指示子へ書き換える | PASS | 4,674 配位・頂点の組 |
+| `check_endpoint_indicator.sage` | 辺集合の指示子で端点条件つきの和を表す | PASS | 4,674 配位・頂点の組 |
+| `check_edge_row_reindex.sage` | 辺の行ごとの分割で横辺と縦辺の和へ移す | PASS | 4,674 配位・頂点の組 |
+| `check_endpoint_incidence.sage` | 端点写像の定義で四つの双対辺指示子へ移す | PASS | 4,674 配位・頂点の組 |
 | `check_dual_preimages.sage` | 四つの双対辺指示子を各辺の唯一の原像へ書き換える | PASS | 4,674 配位・頂点の組 |
 | `check_boundary_order.sage` | 原像の指示子の加法の順を入れ替える | PASS | 4,674 配位・頂点の組 |
 | `check_degree_substitution.sage` | 端点数の等式を符号の指数へ代入する | PASS | 4,674 配位・頂点の組 |

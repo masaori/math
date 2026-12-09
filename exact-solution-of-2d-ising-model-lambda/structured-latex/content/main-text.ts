@@ -64287,13 +64287,24 @@ b'&=\varepsilon_{L,\mathrm{v}}(A)
 d_{A_\sigma}(i,j)
 &=\sum_{\substack{e\in A_\sigma,\ a\in\{0,1\}\\ \partial_a(e)=(i,j)}}1
 &&(\because\ \blkref{def_edge_subset_incidence_count})\\
+&=\sum_{\substack{e\in E_L,\ a\in\{0,1\}\\ \partial_a(e)=(i,j)}}a_\sigma(e)
+&&(\because\ a_\sigma(e)\text{ の定義})\\
+&=\begin{aligned}[t]
+&\sum_{(u,v)\in V_L}
+  \sum_{\substack{a\in\{0,1\}\\\partial_a(n_{\mathrm h}(u,v))=(i,j)}}
+  a_\sigma(n_{\mathrm h}(u,v))\\
+&+\sum_{(u,v)\in V_L}
+  \sum_{\substack{a\in\{0,1\}\\\partial_a(n_{\mathrm v}(u,v))=(i,j)}}
+  a_\sigma(n_{\mathrm v}(u,v))
+\end{aligned}
+&&(\because\ \blkref{claim_edge_row_partition})\\
 &=\begin{aligned}[t]
 &a_\sigma\bigl(n_{\mathrm h}(i,j)\bigr)
  +a_\sigma\bigl(n_{\mathrm h}(i,j-\bar1)\bigr)\\
 &\quad+a_\sigma\bigl(n_{\mathrm v}(i,j)\bigr)
  +a_\sigma\bigl(n_{\mathrm v}(i-\bar1,j)\bigr)
 \end{aligned}
-&&(\because\ \blkref{claim_edge_row_partition},\ \blkref{def_boundary_maps})\\
+&&(\because\ \blkref{def_boundary_maps})\\
 &=\begin{aligned}[t]
 &q_\sigma\bigl(n_{\mathrm v}(i-\bar1,j)\bigr)
  +q_\sigma\bigl(n_{\mathrm v}(i-\bar1,j-\bar1)\bigr)\\
