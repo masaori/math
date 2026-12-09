@@ -105582,8 +105582,10 @@ const chapter_fisher_zero_density = defineSection({
                     ]),
                     displayMath(String.raw`\begin{aligned}
 \mathrm{ac}_k\bigl(\operatorname{Lift}^{F}(Z_L)\bigr)
+&=\mathrm{ac}_k\bigl(\operatorname{Lift}^{F}(\sum_{m=0}^{2L^{2}}\Omega_L(m)\,x^{\,m})\bigr)
+&&\bigl(\because\ \blkref{claim_coefficient_representation}\bigr)\\
 &=\begin{cases}\Omega_L(k)&(k\le2L^{2})\\ 0&(2L^{2}<k)\end{cases}
-&&\bigl(\because\ \blkref{claim_coefficient_representation}\text{ と }\blkref{def_integer_polynomial_qbar_lift}\bigr)
+&&\bigl(\because\ \blkref{def_integer_polynomial_qbar_lift}\bigr)
 \end{aligned}`),
                     paragraph([
                       "である（", math(String.raw`\Omega_L(k)\in\mathbb{N}`), " は ", ref("def_multiplicity"), "。",

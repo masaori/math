@@ -9,8 +9,7 @@
 
 import os
 
-_dir = os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else '.'
-load(os.path.join(_dir, '../../_shared/defs.sage'))
+load(os.path.join(os.getcwd(), 'sagemath/_shared/defs.sage'))
 
 Rt.<t> = PolynomialRing(QQbar)
 
@@ -30,10 +29,15 @@ def main():
         lift = lift_F(Z)
         omega = multiplicity_vector(L)
         top = 2 * L * L
+        coefficient_sum = sum((ZZ(omega[m]) * x ** m for m in range(top + 1)), PolynomialRingZx.zero())
+        assert Z == coefficient_sum, (L, 'coefficient representation')
+        lifted_coefficient_sum = lift_F(coefficient_sum)
         for k in range(0, top + 1):
-            assert lift[k] == QQbar(omega[k]), (L, k)
+            assert lift[k] == lifted_coefficient_sum[k], (L, k, 'coefficient representation')
+            assert lifted_coefficient_sum[k] == QQbar(omega[k]), (L, k, 'lift definition')
         for k in range(top + 1, top + 5):
-            assert lift[k] == QQbar(0), (L, k)
+            assert lift[k] == lifted_coefficient_sum[k], (L, k, 'coefficient representation')
+            assert lifted_coefficient_sum[k] == QQbar(0), (L, k, 'lift definition')
     print("   通過")
 
     print("2. Ẑ_L^F != 0（係数の総和が 2^{L^2} で、零元なら総和が 0 になり矛盾する）")
