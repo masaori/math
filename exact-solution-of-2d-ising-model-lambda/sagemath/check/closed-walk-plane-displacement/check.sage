@@ -80,7 +80,8 @@ for L in range(1, 7):
             assert 0 == candidate
             assert candidate <= L - 1
             assert red(0) == red(L)
-            assert red(L) == red(representative + 1)
+            assert red(L) == red((L - 1) + 1)
+            assert red((L - 1) + 1) == red(representative + 1)
             assert red(representative + 1) == red(red(representative) + red(1))
             assert red(red(representative) + red(1)) == red(r + red(1))
             assert red(r + red(1)) == red(r + bar_one)

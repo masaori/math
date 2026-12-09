@@ -4638,8 +4638,10 @@ r&=s(y)+1
 &&\bigl(\because\ r=0\bigr)\\
 &=\operatorname{red}(L)
 &&\bigl(\because\ L-0=L\in L\mathbb Z\text{ なので }L\text{ と }0\text{ は同じ剰余類に属する}\bigr)\\
+&=\operatorname{red}((L-1)+1)
+&&\bigl(\because\ L=(L-1)+1\text{ は }\mathbb Z\text{ の四則}\bigr)\\
 &=\operatorname{red}(s(y)+1)
-&&\bigl(\because\ s(y)=L-1\text{ と }\mathbb Z\text{ の加法}\bigr)\\
+&&\bigl(\because\ s(y)=L-1\bigr)\\
 &=\operatorname{red}(s(y))+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(1)
 &&\bigl(\because\ \text{剰余類の加法の定義}\bigr)\\
 &=y+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(1)
