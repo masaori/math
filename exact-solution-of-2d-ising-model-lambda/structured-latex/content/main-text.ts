@@ -99434,8 +99434,12 @@ q^2+2q-1>0&\Longrightarrow Q_L^{0,0}(q)<0\ \text{かつ}\ Q_L^{a,b}(q)>0\quad((a
                   ]),
                   displayMath(String.raw`\begin{aligned}
 (1,1)\in\mathcal U_a\times\mathcal W_b
+&\Longleftrightarrow 1\in\mathcal U_a\ \text{かつ}\ 1\in\mathcal W_b
+&&\bigl(\because\ \text{直積集合の定義}\bigr)\\
+&\Longleftrightarrow 1^L=(-1)^a\ \text{かつ}\ 1\in\mathcal W_b
+&&\bigl(\because\ \blkref{def_horizontal_twisted_modes}\bigr)\\
 &\Longleftrightarrow 1^L=(-1)^a\ \text{かつ}\ 1^L=(-1)^b
-&&\bigl(\because\ \blkref{def_horizontal_twisted_modes},\ \blkref{def_vertical_twisted_modes}\bigr)\\
+&&\bigl(\because\ \blkref{def_vertical_twisted_modes}\bigr)\\
 &\Longleftrightarrow 1=(-1)^a\ \text{かつ}\ 1=(-1)^b
 &&\bigl(\because\ 1^L=1\bigr)\\
 &\Longleftrightarrow (a,b)=(0,0)
