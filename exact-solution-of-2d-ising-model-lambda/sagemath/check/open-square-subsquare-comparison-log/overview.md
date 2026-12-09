@@ -17,6 +17,9 @@
   （$\mathbb{Z}[x]$ の開境界分配多項式への代入と配位和の一致も見る）、両端の値 $q^{a+L}Z^{\mathrm{op}}_{a,a}(q)$、
   $2^{n}(1+q)^{2n}Z^{\mathrm{op}}_{a,a}(q)$ が $\mathbb{Q}_{>0}$ の元であること。
 - **準備の第二**: $\log2=\ell_2$（有限台辞書 $\{2\mapsto1\}$）。
+  $v_p(2)$ を $p=2$ と $p\ne2$ に分ける等号と、生成元 $\ell_2(p)$ への等号を
+  `check_log_two_prime_coordinates.sage` と `check_log_two_generator_coordinates.sage` で
+  別々に検査する（50 未満の素数 15 個、各 1 等号、PASS）。
 - **準備の第三（前半）** 二段: `claim_log_additive`・`claim_log_power`（$k:=a+L$）を $\Lambda$ の有限台辞書の等号で。
   **後半** 四段: `claim_log_additive`・`claim_log_additive`・`claim_log_power`（$k:=n$ と $k:=2n$ を二項へ同時適用）・準備の第二。
 - **本体**: $(a+L)\log q+\log Z^{\mathrm{op}}_{a,a}(q)=\log(\text{下端の値})\le_\Lambda\log Z^{\mathrm{op}}_{L,L}(q)\le_\Lambda\log(\text{上端の値})=n\ell_2+2n\log(1+q)+\log Z^{\mathrm{op}}_{a,a}(q)$。

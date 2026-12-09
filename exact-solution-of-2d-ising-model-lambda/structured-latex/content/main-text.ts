@@ -71084,8 +71084,10 @@ Z^{\mathrm{op}}_{L,L}(q)
 &&(\because\ \blkref{def_rational_log}\text{ を表示 }2=2/1\text{ へ適用})\\
 &=v_p(2)
 &&(\because\ v_p(1)=0\text{（}\blkref{def_prime_exponent}\text{）})\\
+&=\begin{cases}1,&p=2,\\0,&p\ne2\end{cases}
+&&(\because\ 2\text{ は素数、}\blkref{def_prime_exponent})\\
 &=\ell_2(p)
-&&(\because\ 2\text{ は素数なので }v_2(2)=1\text{、}p\ne2\Rightarrow v_p(2)=0\text{（}\blkref{def_prime_exponent}\text{）、および }\blkref{def_log_order_group}\text{ の生成元の定義})
+&&(\because\ \blkref{def_log_order_group}\text{ の生成元の定義})
 \end{aligned}`),
                         paragraph([
                           "であり、両辺は ",
