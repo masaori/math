@@ -20,7 +20,7 @@ witness 候補辺 (u,v)（点別固定部分群が一致）を軌道で運ぶと
 計算は有限集合・有限写像と Q(zeta_8) の等号だけで行う。
 """
 
-load("sagemath/check/even-subgraph-orbit-translation-stabilizer/check.sage")
+load("sagemath/check/even-subgraph-orbit-translation-stabilizer/construction.sage")
 
 all_shifts = [(a, b) for a in range(L) for b in range(L)]
 zero_shift = (0, 0)

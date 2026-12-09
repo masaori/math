@@ -1,4 +1,4 @@
-load(os.path.join(directory, 'defs.sage'))
+load(os.path.join(directory, 'construction.sage'))
 for L in (1, 2, 3, 4):
     for r in range(L):
         for s in range(L):

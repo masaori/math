@@ -1,6 +1,9 @@
 from pathlib import Path
 _dir = Path(__file__).resolve().parent
-load(str(_dir / '_prelude.sage'))
+load(str(_dir / 'construction.sage'))
+# 構成が作る表の件数。
+assert len(CASES) == 236
+assert len(ROWS) == 1388
 for tau, upsilon, p, q in CASES:
     for i in range(len(tau)):
         left = orbit(p,i)

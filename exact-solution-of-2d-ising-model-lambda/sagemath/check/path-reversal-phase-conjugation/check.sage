@@ -7,7 +7,7 @@ W(T(phi)) = zeta8^(-2 Theta(phi)) W(phi)
 を Q(zeta8) で検査する。浮動小数点は使わない。
 """
 
-load("sagemath/check/path-reversal-fiber-preserving-involution/check.sage")
+load("sagemath/check/path-reversal-fiber-preserving-involution/construction.sage")
 
 
 def seam_sign(a, b, edge):

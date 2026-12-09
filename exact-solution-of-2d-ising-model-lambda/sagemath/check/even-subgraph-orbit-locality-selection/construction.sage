@@ -1,0 +1,96 @@
+"""共変な全候補集合の切断・接合位置（局在頂点数）による選択規則の候補を検査する。
+
+対象: 参照用ノート「不採用経路: 選択集合への偶部分グラフの対称差作用」,
+      claim_selection_sum_character_evaluation。
+
+一辺 L=2 の単一の偶部分グラフでは覆えない 16 ファイバーの、全ての位相反転候補を
+保持した共変な候補辺集合について、次を数える。
+(1) 各候補辺の逆向き辺（終点を始点、始点を終点とする候補辺）が集合に含まれるか、
+    含まれるときの局在頂点数・軌道変化の対応。
+(2) 各候補元の候補のうち一頂点変更（局在頂点数 1）の本数の分布。
+(3) 一頂点変更の候補がちょうど一本の候補元だけにその候補を選ばせる規則が、
+    候補辺の両端で一致する（選んだ先も一意で、選び返す）か。
+局在頂点数と軌道変化は平行移動で不変なので、この規則は候補が一意に定まる限り
+平行移動と可換である。計算は有限集合・有限写像と Q(zeta_8) の等号だけで行う。
+"""
+
+load("sagemath/check/even-subgraph-orbit-all-phase-edges/construction.sage")
+
+
+edge_info = {}
+for fiber_key in uncovered:
+    for source_key, target_key in all_phase_edges_by_fiber[fiber_key]:
+        phi = permutation_from_key(source_key)
+        psi = permutation_from_key(target_key)
+        transported = transported_permutation(phi, psi)
+        changed = tuple(sorted(
+            edge for edge in transported if transported[edge] != phi[edge]
+        ))
+        changed_vertices = set()
+        for edge in changed:
+            changed_vertices.add(endpoints(L, edge)[1])
+        source_orbits = moved_orbits(phi)
+        source_orbit_index = {
+            edge: index
+            for index, orbit in enumerate(source_orbits)
+            for edge in orbit
+        }
+        first = changed[0]
+        if all(source_orbit_index[edge] == source_orbit_index[first] for edge in changed):
+            kind = "split"
+        else:
+            kind = "merge"
+        edge_info[(fiber_key, source_key, target_key)] = (len(changed_vertices), kind)
+
+locality_distribution = {}
+kind_distribution = {}
+for locality, kind in edge_info.values():
+    locality_distribution[locality] = locality_distribution.get(locality, 0) + 1
+    kind_distribution[kind] = kind_distribution.get(kind, 0) + 1
+
+
+reverse_present_count = 0
+reverse_pair_distribution = {}
+for (fiber_key, source_key, target_key), (locality, kind) in edge_info.items():
+    reverse = (fiber_key, target_key, source_key)
+    if reverse in edge_info:
+        reverse_present_count += 1
+        reverse_locality, reverse_kind = edge_info[reverse]
+        pair = (locality, kind, reverse_locality, reverse_kind)
+        reverse_pair_distribution[pair] = reverse_pair_distribution.get(pair, 0) + 1
+
+candidates_by_source = {}
+one_vertex_by_source = {}
+for (fiber_key, source_key, target_key), (locality, kind) in edge_info.items():
+    source = (fiber_key, source_key)
+    candidates_by_source.setdefault(source, []).append(target_key)
+    if locality == 1:
+        one_vertex_by_source.setdefault(source, []).append(target_key)
+
+
+one_vertex_count_distribution = {}
+for source in candidates_by_source:
+    count = len(one_vertex_by_source.get(source, []))
+    one_vertex_count_distribution[count] = (
+        one_vertex_count_distribution.get(count, 0) + 1
+    )
+
+unique_one_vertex_selection = {
+    source: targets[0]
+    for source, targets in one_vertex_by_source.items()
+    if len(targets) == 1
+}
+mutual_selection_count = 0
+target_not_a_source_count = 0
+target_without_unique_selection_count = 0
+target_selects_other_count = 0
+for (fiber_key, source_key), target_key in unique_one_vertex_selection.items():
+    target = (fiber_key, target_key)
+    if target not in candidates_by_source:
+        target_not_a_source_count += 1
+    elif target not in unique_one_vertex_selection:
+        target_without_unique_selection_count += 1
+    elif unique_one_vertex_selection[target] == source_key:
+        mutual_selection_count += 1
+    else:
+        target_selects_other_count += 1

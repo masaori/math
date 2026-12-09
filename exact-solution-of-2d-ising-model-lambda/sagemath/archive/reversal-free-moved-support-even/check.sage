@@ -9,7 +9,7 @@ E_supp(φ) = { e | (e,0) ∈ M(φ) または (e,1) ∈ M(φ) } のすべての�
 すべて有限集合の数え上げであり、浮動小数点は使わない。
 """
 
-load("sagemath/check/torus-kac-ward-even-subgraph-square/check.sage")
+load("sagemath/check/torus-kac-ward-even-subgraph-square/construction.sage")
 
 
 def successors(L, oriented, edge):

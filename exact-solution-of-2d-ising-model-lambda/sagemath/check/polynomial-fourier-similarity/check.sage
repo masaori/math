@@ -1,5 +1,5 @@
 # 対象ラベル: claim_polynomial_fourier_similarity
-load('sagemath/check/transition-fourier-intertwining/check.sage')
+load('sagemath/check/transition-fourier-intertwining/construction.sage')
 
 R = PolynomialRing(QQbar, 'x')
 x = R.gen()

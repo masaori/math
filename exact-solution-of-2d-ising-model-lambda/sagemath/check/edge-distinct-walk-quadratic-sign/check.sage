@@ -1,5 +1,5 @@
 """辺の重複がない閉歩道の位相と二次符号を円分体で厳密検算する。"""
-load("sagemath/check/crossing-free-contact-elimination-phase/check.sage")
+load("sagemath/check/crossing-free-contact-elimination-phase/construction.sage")
 
 
 def seam(walk):

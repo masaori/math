@@ -14,13 +14,13 @@ from itertools import combinations
 from pathlib import Path
 
 load(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-cyclic-absolute-boundary-direction-quadratic-formula/"
     "check.sage"
 )
 
 SOURCE = Path(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-cyclic-absolute-boundary-direction-quadratic-formula/"
     "certificate.json"
 )
@@ -120,7 +120,7 @@ certificate = {
 }
 
 certificate_path = Path(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-cyclic-quadratic-obstruction-structure/"
     "certificate.json"
 )

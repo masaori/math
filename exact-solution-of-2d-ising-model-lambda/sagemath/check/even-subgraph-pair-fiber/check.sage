@@ -6,7 +6,7 @@
 C⊆E で D∪C が偶部分グラフであるものを作り、本文の写像と逆写像を検査する。
 """
 
-load("sagemath/check/torus-kac-ward-even-subgraph-square/check.sage")
+load("sagemath/check/torus-kac-ward-even-subgraph-square/construction.sage")
 
 
 def base_endpoints(L, base):

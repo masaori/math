@@ -4,7 +4,7 @@
 # M_L(q)/2 <= Z_L(q) から M^abs_L(q)/4 <= Z_L(q)。どちらの場合も M^abs_L(q)/4 <= Z_L(q) <= 2 M^abs_L(q)、
 # Z_L(q) > 0 と上界から M^abs_L(q) > 0。
 from itertools import product as cartesian_product
-load(os.path.join(directory, '../signed-even-subgraph-orbit-product/_prelude.sage'))
+load(os.path.join(directory, '../signed-even-subgraph-orbit-product/construction.sage'))
 
 def partition_value(length, q):
     sites = [(i, j) for i in range(length) for j in range(length)]

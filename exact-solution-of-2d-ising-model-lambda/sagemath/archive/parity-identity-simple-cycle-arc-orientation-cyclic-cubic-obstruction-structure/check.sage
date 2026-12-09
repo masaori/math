@@ -12,13 +12,13 @@ from collections import Counter
 from pathlib import Path
 
 load(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-cyclic-absolute-boundary-direction-quadratic-formula/"
     "check.sage"
 )
 
 SOURCE = Path(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-cyclic-cubic-formula-decision/"
     "certificate.json"
 )
@@ -134,7 +134,7 @@ certificate = {
 }
 
 certificate_path = Path(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-cyclic-cubic-obstruction-structure/"
     "certificate.json"
 )

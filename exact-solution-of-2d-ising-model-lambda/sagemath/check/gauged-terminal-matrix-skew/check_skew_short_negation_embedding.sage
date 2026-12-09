@@ -2,7 +2,7 @@
 import os, sys
 if '_sk_cases' not in globals():
     _sk_dir=os.path.dirname(os.path.abspath(__file__))
-    if not os.path.isfile(os.path.join(_sk_dir, '_prelude.sage')):
+    if not os.path.isfile(os.path.join(_sk_dir, 'construction.sage')):
         _sk_dir=os.path.dirname(os.path.abspath(sys.argv[0]))
-    load(os.path.join(_sk_dir, '_prelude.sage'))
+    load(os.path.join(_sk_dir, 'construction.sage'))
 _sk_check('skew', 4, 'skew_short_negation_embedding')

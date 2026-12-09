@@ -1,6 +1,6 @@
 # 帰属: 整数、円分体 Q(zeta_8)、その一変数多項式環。浮動小数点は使わない。
 from itertools import permutations
-load('sagemath/check/terminal-matrix-entries/_prelude.sage')
+load('sagemath/check/terminal-matrix-entries/construction.sage')
 
 def terminal_integer_constant(n):
     return terminal_ring(terminal_field(ZZ(n)))

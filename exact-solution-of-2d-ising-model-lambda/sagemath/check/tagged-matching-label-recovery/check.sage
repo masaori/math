@@ -1,6 +1,6 @@
 # 対象ラベル: claim_tagged_matching_label_recovery
 # 長短の標識を独立に列挙し、補辺から復元した標識と比較する。
-load("sagemath/check/tagged-matching-matching-recovery/_prelude.sage")
+load("sagemath/check/tagged-matching-matching-recovery/construction.sage")
 
 checked = 0
 for edge_count in (1, 2, 3):

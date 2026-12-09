@@ -9,7 +9,7 @@
 検査する。浮動小数点は使わない。
 """
 
-load("sagemath/check/standard-contact-obstruction-doubled-edge/check.sage")
+load("sagemath/archive/standard-contact-obstruction-doubled-edge/construction.sage")
 
 
 # 始点と終点の相異（L>=2 の端点相異の主張の直接検査）。

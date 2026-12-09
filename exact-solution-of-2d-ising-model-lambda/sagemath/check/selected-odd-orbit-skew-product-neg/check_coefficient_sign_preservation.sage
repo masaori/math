@@ -3,7 +3,7 @@
 # 式ペア: \widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\tau))}=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\sigma))}
 # 帰属: 有限集合・ZZ・Q(zeta_8)[x]。浮動小数点は使わない。
 from pathlib import Path
-load(str(Path(__file__).with_name("_prelude.sage")))
+load(str(Path(__file__).with_name("construction.sage")))
 
 count = 0
 for r in sop_rows:

@@ -11,37 +11,17 @@
 浮動小数点は使わない。
 """
 
-load("sagemath/archive/kac-ward-fiber-signed-selection-equality/check.sage")
+# 観測の出力と assertion。再利用する構成は construction.sage にあり、下流はそちらだけを読む。
+load("sagemath/archive/kac-ward-fiber-phase-part-decomposition/construction.sage")
 
-
-def phase_part_sum(part, a, b):
-    return sum((contributions[permutation_key(phi)][(a, b)] for phi in part), K8(0))
-
-
-def selection_sum(doubled, single, a, b):
-    selectors = [
-        selected for selected in base_edge_subsets
-        if selected.issubset(single)
-        and is_even_edge_subset(doubled.union(selected))
-    ]
-    return sum(
-        (
-            signed_even_subgraph_weight(a, b, doubled.union(selected))
-            * signed_even_subgraph_weight(
-                a, b, doubled.union(single.difference(selected)))
-            for selected in selectors
-        ),
-        ZZ(0),
-    )
-
-
-decomposition_equalities = 0
-turning_pair_equalities = 0
-non_integer_parts = 0
+# 構成側でも回している文をここでもう一度回すので、累算器を初期化し直す。
+combos = 0
 contact_free_matches = 0
+decomposition_equalities = 0
+non_integer_parts = 0
 nonzero_residual_sums = 0
 nonzero_turning_sums = 0
-combos = 0
+turning_pair_equalities = 0
 for (doubled, single), fiber in all_fibers.items():
     parts = {"contact_free": [], "phase_reversing": [], -4: [], 4: [], "remainder": []}
     for phi in fiber:
@@ -83,6 +63,7 @@ for (doubled, single), fiber in all_fibers.items():
                 nonzero_turning_sums += 1
 
 assert combos == 2436
+
 print("PASS: L=%d の全 %d ファイバー×四スピン構造 %d 組で、"
       "簡約四部分の和= U の等式 %d 件と回転差二部分の相等 %d 件を検査"
       "（整数に落ちない部分和 %d 個、接触の無い部分だけで U に一致 %d 組、"

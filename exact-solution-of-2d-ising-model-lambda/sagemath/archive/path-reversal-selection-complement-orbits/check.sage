@@ -7,65 +7,10 @@
 浮動小数点は使わない。
 """
 
-load("sagemath/archive/fiber-phase-integer-decomposition/check.sage")
+# 観測の出力と assertion。再利用する構成は construction.sage にあり、下流はそちらだけを読む。
+load("sagemath/archive/path-reversal-selection-complement-orbits/construction.sage")
 
-
-def reverse_edge(edge):
-    kind, i, j, direction = edge
-    return (kind, i, j, 1 - direction)
-
-
-def path_reversal(phi):
-    inverse = {image: edge for edge, image in phi.items()}
-    return {edge: reverse_edge(inverse[reverse_edge(edge)]) for edge in oriented}
-
-
-selection_base_edges = [(kind, i, j) for kind in ("h", "v") for i in range(L) for j in range(L)]
-selection_subsets = [frozenset(subset) for subset in Subsets(set(selection_base_edges))]
-
-
-def selection_edge_endpoints(edge):
-    kind, i, j = edge
-    return ((i, j), (i, (j + 1) % L) if kind == "h" else ((i + 1) % L, j))
-
-
-def is_even_selection_subset(subset):
-    degree = {}
-    for edge in subset:
-        for vertex in selection_edge_endpoints(edge):
-            degree[vertex] = degree.get(vertex, 0) + 1
-    return all(value % 2 == 0 for value in degree.values())
-
-
-def selection_winding_parities(subset):
-    return (
-        sum(ZZ(kind == "h" and j == L - 1) for kind, i, j in subset) % 2,
-        sum(ZZ(kind == "v" and i == L - 1) for kind, i, j in subset) % 2,
-    )
-
-
-def selection_exponent(a, b, doubled, single, selected):
-    first_h, first_v = selection_winding_parities(doubled.union(selected))
-    second_h, second_v = selection_winding_parities(doubled.union(single.difference(selected)))
-    return ZZ((1 + a) * first_h + (1 + b) * first_v + first_h * first_v
-              + (1 + a) * second_h + (1 + b) * second_v + second_h * second_v)
-
-
-def involution_orbits(elements, involution):
-    remaining = set(elements)
-    orbits = []
-    while remaining:
-        element = next(iter(remaining))
-        orbit = frozenset((element, involution(element)))
-        assert orbit.issubset(remaining)
-        assert 1 <= len(orbit) <= 2
-        orbits.append(orbit)
-        remaining.difference_update(orbit)
-    assert set().union(*orbits) == set(elements) if orbits else not elements
-    assert sum(len(orbit) for orbit in orbits) == len(elements)
-    return orbits
-
-
+# 構成側でも回している文をここでもう一度回すので、累算器を初期化し直す。
 permutation_checks = 0
 selection_checks = 0
 for (doubled, single), fiber in all_fibers.items():

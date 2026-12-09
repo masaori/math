@@ -1,17 +1,9 @@
 """Exact finite checks for claim_finite_cell_set_boundary_winding_zero."""
 
-from itertools import combinations
+# 観測の出力と assertion。再利用する構成は construction.sage にあり、下流はそちらだけを読む。
+load("sagemath/check/finite-cell-set-boundary-winding-zero/construction.sage")
 
-
-def boundary_edges(L, i, j):
-    return [
-        (0, i, j, 1),
-        (1, i, (j + 1) % L, 1),
-        (0, (i + 1) % L, j, -1),
-        (1, i, j, -1),
-    ]
-
-
+# 構成側でも回している文をここでもう一度回すので、累算器を初期化し直す。
 checked = 0
 for L in (1, 2, 3):
     cells = [(i, j) for i in range(L) for j in range(L)]

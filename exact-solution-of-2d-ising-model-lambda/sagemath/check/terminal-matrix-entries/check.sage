@@ -1,5 +1,5 @@
 # 対象ラベル: claim_terminal_matrix_entries / def_terminal_matrix
-load('sagemath/check/terminal-matrix-entries/_prelude.sage')
+load('sagemath/check/terminal-matrix-entries/construction.sage')
 
 count = 0
 overlaps = 0

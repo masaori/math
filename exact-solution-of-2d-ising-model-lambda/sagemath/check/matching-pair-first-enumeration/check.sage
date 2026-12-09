@@ -4,8 +4,8 @@ from itertools import permutations
 from pathlib import Path
 
 root = next(d for d in (Path.cwd(), *Path.cwd().parents)
-            if (d / 'exact-solution-of-2d-ising-model-lambda/sagemath/check/matching-pair-bijection/_prelude.sage').is_file())
-load(str(root / 'exact-solution-of-2d-ising-model-lambda/sagemath/check/matching-pair-bijection/_prelude.sage'))
+            if (d / 'exact-solution-of-2d-ising-model-lambda/sagemath/check/matching-pair-bijection/construction.sage').is_file())
+load(str(root / 'exact-solution-of-2d-ising-model-lambda/sagemath/check/matching-pair-bijection/construction.sage'))
 
 checked = 0
 for tau, upsilon, p, q in CASES:

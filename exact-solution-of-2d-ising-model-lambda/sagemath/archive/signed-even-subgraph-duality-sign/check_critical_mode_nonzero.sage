@@ -1,5 +1,5 @@
 # 対象ラベル: claim_signed_even_subgraph_duality_sign
-load(os.path.join(directory, '../signed-even-subgraph-orbit-product/_prelude.sage'))
+load(os.path.join(directory, '../../check/signed-even-subgraph-orbit-product/construction.sage'))
 
 xc = QQbar(2).sqrt() - 1
 assert xc^2 + 2*xc - 1 == 0

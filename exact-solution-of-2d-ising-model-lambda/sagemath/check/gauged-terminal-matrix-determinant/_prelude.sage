@@ -1,7 +1,7 @@
 # 対象ラベル: claim_gauged_terminal_matrix_determinant
 # 帰属: Q(zeta_8)[x]。各行の両辺を独立に計算した行列式から作る。
 from itertools import permutations
-load('sagemath/check/gauged-terminal-matrix-skew/_prelude.sage')
+load('sagemath/check/gauged-terminal-matrix-skew/construction.sage')
 _gdet_rows = {key: [] for key in ('identity_entry', 'identity_product', 'identity_zero',
     'identity_weight', 'identity', 'root', 'scalar', 'inverse', 'determinant')}
 for root_power in (1,3,5,7):

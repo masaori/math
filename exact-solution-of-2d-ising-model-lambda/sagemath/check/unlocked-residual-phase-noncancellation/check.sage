@@ -17,7 +17,7 @@
 浮動小数点は使わない。
 """
 
-load("sagemath/check/non-phase-reversing-standard-smoothing-involution/check.sage")
+load("sagemath/check/non-phase-reversing-standard-smoothing-involution/construction.sage")
 
 
 def switchable_pairs_of(phi):

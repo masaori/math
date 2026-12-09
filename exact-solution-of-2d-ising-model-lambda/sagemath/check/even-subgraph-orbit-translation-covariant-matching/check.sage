@@ -10,7 +10,7 @@
 全ての平行移動と可換であることを有限集合の等号だけで検査する。
 """
 
-load("sagemath/check/even-subgraph-orbit-collision-forest-context/check.sage")
+load("sagemath/check/even-subgraph-orbit-collision-forest-context/construction.sage")
 
 
 def perfect_matching_pairs(fiber_key):

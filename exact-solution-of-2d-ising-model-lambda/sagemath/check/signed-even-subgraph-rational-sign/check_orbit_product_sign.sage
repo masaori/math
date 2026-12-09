@@ -1,5 +1,5 @@
 # 対象ラベル: claim_signed_even_subgraph_rational_sign
-load(os.path.join(directory, '../signed-even-subgraph-orbit-product/_prelude.sage'))
+load(os.path.join(directory, '../signed-even-subgraph-orbit-product/construction.sage'))
 
 for length in range(1, 4):
     for a, b in ((0, 0), (0, 1), (1, 0), (1, 1)):

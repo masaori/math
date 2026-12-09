@@ -13,7 +13,7 @@ from collections import Counter
 from pathlib import Path
 
 load(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-relative-endpoint-boolean-formula/"
     "check.sage"
 )
@@ -133,7 +133,7 @@ certificate = {
     ),
 }
 certificate_path = Path(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-cyclic-letter-count-minimal-coefficient-decision/"
     "certificate.json"
 )

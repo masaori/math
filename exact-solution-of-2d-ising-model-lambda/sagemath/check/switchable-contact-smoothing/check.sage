@@ -8,7 +8,7 @@
 浮動小数点は使わない。
 """
 
-load("sagemath/archive/kac-ward-nonbacktracking-sum/check.sage")
+load("sagemath/archive/kac-ward-nonbacktracking-sum/construction.sage")
 
 
 def moved_edges(phi):

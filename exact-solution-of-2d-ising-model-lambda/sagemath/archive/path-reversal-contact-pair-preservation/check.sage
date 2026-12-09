@@ -11,18 +11,10 @@
 を有限集合の等号だけで検査する。浮動小数点は使わない。
 """
 
-load("sagemath/check/standard-contact-smoothing-involution/check.sage")
+# 観測の出力と assertion。再利用する構成は construction.sage にあり、下流はそちらだけを読む。
+load("sagemath/archive/path-reversal-contact-pair-preservation/construction.sage")
 
-
-def path_reversal(phi):
-    inverse = {image: edge for edge, image in phi.items()}
-    return {edge: reversal(inverse[reversal(edge)]) for edge in oriented}
-
-
-def psi_map(phi, pair):
-    return frozenset(reversal(phi[edge]) for edge in pair)
-
-
+# 構成側でも回している文をここでもう一度回すので、累算器を初期化し直す。
 checked = 0
 checked_pairs = 0
 switchable_preserved = 0
@@ -63,8 +55,11 @@ for phi in nonbacktracking_permutations:
     checked += 1
 
 assert checked == len(nonbacktracking_permutations)
+
 assert checked > 0
+
 assert checked_pairs > 0
+
 print("PASS: L=%d 非後退置換 %d 個・接触対 %d 件の全数で、経路反転による接触対の"
       "全単射・恒等合成・個数保存・切り替え可能性の保存を検査（切り替え可能 %d 件）"
       % (L, checked, checked_pairs, switchable_preserved))

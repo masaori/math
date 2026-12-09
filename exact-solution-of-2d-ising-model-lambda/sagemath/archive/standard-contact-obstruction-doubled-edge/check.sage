@@ -9,9 +9,10 @@ D(phi) に属することを検査する。あわせて、標準接触対が切�
 浮動小数点は使わない。
 """
 
-load("sagemath/check/contact-pair-switchability-criterion/check.sage")
+# 観測の出力と assertion。再利用する構成は construction.sage にあり、下流はそちらだけを読む。
+load("sagemath/archive/standard-contact-obstruction-doubled-edge/construction.sage")
 
-
+# 構成側でも回している文をここでもう一度回すので、累算器を初期化し直す。
 checked_obstructions = 0
 covered_standard_failures = 0
 for phi in nonbacktracking_permutations:
@@ -39,7 +40,9 @@ for phi in nonbacktracking_permutations:
         covered_standard_failures += 1
 
 assert checked_obstructions > 0
+
 assert covered_standard_failures == 18755
+
 print("PASS: L=%d で標準接触対の反転像の障害 %d 件が反転対の辺を与え、"
       "切り替え不能な置換 %d 個を全て覆うことを検査"
       % (L, checked_obstructions, covered_standard_failures))

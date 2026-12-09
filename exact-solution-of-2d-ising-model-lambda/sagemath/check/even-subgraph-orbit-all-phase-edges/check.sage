@@ -10,10 +10,9 @@
 計算は有限集合・有限写像と Q(zeta_8) の等号だけで行う。
 """
 
-load("sagemath/check/even-subgraph-orbit-translation-stabilizer/check.sage")
+# 観測の出力と assertion。再利用する構成は construction.sage にあり、下流はそちらだけを読む。
+load("sagemath/check/even-subgraph-orbit-all-phase-edges/construction.sage")
 
-
-all_phase_edges_by_fiber = {fiber_key: set() for fiber_key in uncovered}
 for fiber_key in uncovered:
     doubled, single = fiber_key
     translations = sorted(
@@ -38,7 +37,7 @@ for fiber_key in uncovered:
                         (source_key, permutation_key(candidate))
                     )
 
-
+# 構成側でも回している文をここでもう一度回すので、累算器を初期化し直す。
 covariant_pair_count = 0
 for fiber_key in uncovered:
     for a, b in nontrivial_translations:
@@ -53,14 +52,13 @@ for fiber_key in uncovered:
         assert translated_edges == all_phase_edges_by_fiber[translated_fiber_key]
         covariant_pair_count += 1
 
-
-edge_count = 0
-sources = set()
 candidate_count_by_source = {}
 changed_count_distribution = {}
+edge_count = 0
 local_shape_distribution = {}
-split_count = 0
 merge_count = 0
+sources = set()
+split_count = 0
 for fiber_key in uncovered:
     for source_key, target_key in all_phase_edges_by_fiber[fiber_key]:
         edge_count += 1
@@ -97,31 +95,41 @@ for fiber_key in uncovered:
         else:
             merge_count += 1
 
-out_degree_distribution = {}
-for source in sources:
-    degree = candidate_count_by_source[source]
-    out_degree_distribution[degree] = out_degree_distribution.get(degree, 0) + 1
-
 print(f"uncovered fibers: {len(uncovered)}")
+
 print(f"covariant all-candidate phase-edge sets: {covariant_pair_count} / 48")
+
 print(f"sources with a phase-flipping candidate: {len(sources)}")
+
 print(f"all distinct phase-flipping candidate edges: {edge_count}")
+
 print(f"candidate out-degree distribution: {out_degree_distribution}")
+
 print(f"changed successor count distribution: {changed_count_distribution}")
+
 print(f"local shape distribution: {local_shape_distribution}")
+
 print(f"splits (one orbit into two): {split_count}")
+
 print(f"merges (two orbits into one): {merge_count}")
 
 assert covariant_pair_count == 48
+
 assert len(sources) == 2624
+
 assert edge_count == 6400
+
 assert out_degree_distribution == {1: 640, 2: 768, 3: 640, 4: 576}
+
 assert changed_count_distribution == {2: 2816, 4: 3584}
+
 assert local_shape_distribution == {
     (2, 1, (2,)): 2816,
     (4, 2, (2, 2)): 3584,
 }
+
 assert split_count == 5376
+
 assert merge_count == 1024
 
 print("PASS: even-subgraph-orbit-all-phase-edges")

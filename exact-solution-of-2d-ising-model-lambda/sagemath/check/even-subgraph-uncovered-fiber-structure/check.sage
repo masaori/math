@@ -8,7 +8,7 @@
 保つ辺へ順に制限する。各制限後にも完全マッチングがあるかを有限集合の等号だけで調べる。
 """
 
-load("sagemath/check/even-subgraph-fiberwise-uniform-matching/check.sage")
+load("sagemath/check/even-subgraph-fiberwise-uniform-matching/construction.sage")
 
 
 def orbit_index_map(phi):

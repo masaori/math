@@ -10,7 +10,7 @@
 一致することと、順向き・逆向きの持ち上げ一周期分の循環回転数が相殺することを検査する。
 """
 
-load("sagemath/check/first-hit-connecting-staircase/check.sage")
+load("sagemath/archive/first-hit-connecting-staircase/check.sage")
 
 
 def periodic_lift_point(index, base_points, period):

@@ -19,12 +19,14 @@
 計算は有限集合と有限写像の等号だけで行う。
 """
 
-load("sagemath/check/even-subgraph-orbit-swap-rule/check.sage")
+# 観測の出力と assertion。再利用する構成は construction.sage にあり、下流はそちらだけを読む。
+load("sagemath/check/even-subgraph-orbit-candidate-discrimination/construction.sage")
 
-records_by_source = {}
-vertex_type_distribution = {}
+# 構成側でも回している文をここでもう一度回すので、累算器を初期化し直す。
 cross_foreign_same_membership = 0
+records_by_source = {}
 two_vertex_count = 0
+vertex_type_distribution = {}
 for fiber_key in uncovered:
     for source_key, target_key in sorted(phase_edges_by_fiber[fiber_key]):
         phi = permutation_from_key(source_key)
@@ -78,8 +80,8 @@ for fiber_key in uncovered:
             if vertex_type[0] == vertex_type[1]:
                 cross_foreign_same_membership += 1
 
-pair_signature_distribution = {}
 identical_pair_count = 0
+pair_signature_distribution = {}
 for source, records in records_by_source.items():
     if len(records) == 1:
         continue
@@ -92,18 +94,24 @@ for source, records in records_by_source.items():
         identical_pair_count += 1
 
 assert two_vertex_count == 1792
+
 assert len(records_by_source) == 2624
+
 assert sum(
     1 for records in records_by_source.values() if len(records) == 2
 ) == 1984
+
 assert vertex_type_distribution == {
     ("D", "E", "E", "E"): 896,
     ("E", "D", "D", "E"): 896,
     ("E", "E", "E", "D"): 896,
     ("E", "E", "E", "E"): 896,
 }
+
 assert cross_foreign_same_membership == 1792
+
 assert identical_pair_count == 1056
+
 assert pair_signature_distribution == {
     ((1, ("split", 2, 2)), (1, ("split", 2, 2))): 320,
     ((1, ("split", 2, 2)), (1, ("split", 2, 4))): 128,
@@ -128,12 +136,19 @@ assert pair_signature_distribution == {
 }
 
 print(f"two-vertex candidates: {two_vertex_count}")
+
 print("vertex type distribution (cross, foreign, exported, imported):")
+
 for vertex_type in sorted(vertex_type_distribution):
     print(f"  {vertex_type}: {vertex_type_distribution[vertex_type]}")
+
 print(f"cross/foreign same membership vertices: {cross_foreign_same_membership}")
+
 print(f"two-candidate sources: 1984, identical-signature pairs: {identical_pair_count}")
+
 print("pair signature distribution:")
+
 for pair in sorted(pair_signature_distribution):
     print(f"  {pair}: {pair_signature_distribution[pair]}")
+
 print("PASS: even-subgraph-orbit-candidate-discrimination")

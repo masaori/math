@@ -1,7 +1,7 @@
 # 対象ラベル: claim_signed_even_subgraph_rational_sign
 # 本文の式鎖 0 <_R (q^2+2q-1)^2 <=_R Δ(q;ϖ,ς) = Δ_O(q) を、各軌道の全ての元について厳密に確かめる。
 # QQbar の値の実部・虚部の比較は代数的数の厳密な比較であり、浮動小数点は使わない。
-load(os.path.join(directory, '../signed-even-subgraph-orbit-product/_prelude.sage'))
+load(os.path.join(directory, '../signed-even-subgraph-orbit-product/construction.sage'))
 
 for length in range(1, 4):
     for a, b in ((0, 0), (0, 1), (1, 0), (1, 1)):

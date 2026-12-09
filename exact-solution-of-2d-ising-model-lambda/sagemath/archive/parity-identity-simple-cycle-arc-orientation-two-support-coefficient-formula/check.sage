@@ -48,7 +48,7 @@ def decode_arc_cyclic_encoding(orbit_key, selector):
     )
 
 certificate_path = Path(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-length-four-cyclic-relation-arc-lifts/"
     "certificate.json")
 lifts = json.loads(certificate_path.read_text())["lifts"]

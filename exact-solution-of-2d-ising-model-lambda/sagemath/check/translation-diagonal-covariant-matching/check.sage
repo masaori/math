@@ -23,7 +23,7 @@
 この構成で覆われる。
 """
 
-load("sagemath/check/even-subgraph-orbit-translation-stabilizer/check.sage")
+load("sagemath/check/even-subgraph-orbit-translation-stabilizer/construction.sage")
 
 diagonal_shift = (1, 1)
 

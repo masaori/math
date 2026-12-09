@@ -6,7 +6,7 @@ def_moved_orbit_family / claim_moved_orbit_partition。
 残りを固定する。
 """
 
-load("sagemath/check/torus-kac-ward-even-subgraph-square/check.sage")
+load("sagemath/check/torus-kac-ward-even-subgraph-square/construction.sage")
 
 
 L = 2

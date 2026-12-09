@@ -1,5 +1,5 @@
 """辺の重複がない閉歩道の横断消去を有限トーラスで厳密検算する。"""
-load("sagemath/check/edge-distinct-smoothing-crossing-parity/check.sage")
+load("sagemath/check/edge-distinct-smoothing-crossing-parity/construction.sage")
 
 
 def turn(e, f):

@@ -1,9 +1,9 @@
 # 対象ラベル: claim_gauged_terminal_matrix_skew
 import os, glob, sys
 _sk_here=os.path.dirname(os.path.abspath(__file__))
-if not os.path.isfile(os.path.join(_sk_here, '_prelude.sage')):
+if not os.path.isfile(os.path.join(_sk_here, 'construction.sage')):
     _sk_here=os.path.dirname(os.path.abspath(sys.argv[0]))
-load(os.path.join(_sk_here,'_prelude.sage'))
+load(os.path.join(_sk_here,'construction.sage'))
 for filename in sorted(glob.glob(os.path.join(_sk_here,'check_*.sage'))):
     load(filename)
 for root_power in (1,3,5,7):

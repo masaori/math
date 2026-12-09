@@ -1,7 +1,7 @@
 # 対象ラベル: claim_matching_pair_reverse_color
 from pathlib import Path
-_root = next(d for d in (Path.cwd(), *Path.cwd().parents) if (d / 'exact-solution-of-2d-ising-model-lambda/sagemath/check/matching-pair-reverse-orbit/_prelude.sage').is_file())
-load(str(_root / 'exact-solution-of-2d-ising-model-lambda/sagemath/check/matching-pair-reverse-orbit/_prelude.sage'))
+_root = next(d for d in (Path.cwd(), *Path.cwd().parents) if (d / 'exact-solution-of-2d-ising-model-lambda/sagemath/check/matching-pair-reverse-orbit/construction.sage').is_file())
+load(str(_root / 'exact-solution-of-2d-ising-model-lambda/sagemath/check/matching-pair-reverse-orbit/construction.sage'))
 
 def first_colors(row):
     sigma, sigma_inv, tau, upsilon, p, p_inv, i, S, B = row

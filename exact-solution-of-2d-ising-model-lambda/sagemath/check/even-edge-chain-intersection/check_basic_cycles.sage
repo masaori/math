@@ -1,4 +1,4 @@
-load(os.path.join(directory, 'defs.sage'))
+load(os.path.join(directory, 'construction.sage'))
 for L in (1, 2, 3, 4):
     Rh, Rv = horizontal(L), vertical(L)
     assert intersect(L, Rh, Rh) == 0

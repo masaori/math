@@ -9,33 +9,13 @@
 |P|=|C|）も全数で検査する。
 """
 
-load("sagemath/check/torus-kac-ward-even-subgraph-square/check.sage")
+# 観測の出力と assertion。再利用する構成は construction.sage にあり、下流はそちらだけを読む。
+load("sagemath/check/even-subgraph-pair-stratified-count/construction.sage")
 
-
-def base_endpoints(L, base):
-    kind, i, j = base
-    return ((i, j), (i, (j + 1) % L)) if kind == "h" else ((i, j), ((i + 1) % L, j))
-
-
-def is_even(L, subset):
-    vertices = [(i, j) for i in range(L) for j in range(L)]
-    return all(sum(1 for edge in subset for endpoint in base_endpoints(L, edge)
-                   if endpoint == vertex) % 2 == 0 for vertex in vertices)
-
-
-L = 2
-bases = base_edges(L)
-subsets = [{bases[index] for index in range(len(bases)) if (mask >> index) & 1}
-           for mask in range(2 ** len(bases))]
-even_sets = [subset for subset in subsets if is_even(L, subset)]
-
-R = PolynomialRing(ZZ, "x")
-x = R.gen()
-
-# 左辺: 偶部分グラフ順序対の母関数。
+# 構成側でも回している文をここでもう一度回すので、累算器を初期化し直す。
+fiber_index_of_pair = {}
 lhs = R(0)
 pair_total = 0
-fiber_index_of_pair = {}
 for A in even_sets:
     for B in even_sets:
         D = A & B
@@ -49,10 +29,9 @@ for A in even_sets:
         lhs += x ** (len(A) + len(B))
         pair_total += 1
 
-# 右辺: 添字 (D,E) ごとの選択集合の個数による層別。
-rhs = R(0)
-index_count = 0
 fiber_union = 0
+index_count = 0
+rhs = R(0)
 for D in subsets:
     for E in even_sets:
         if D & E:
@@ -75,6 +54,9 @@ assert fiber_union == pair_total
 assert lhs == rhs
 
 print("PASS: even pairs =", pair_total)
+
 print("PASS: disjoint indices (D,E) =", index_count)
+
 print("PASS: generating polynomial =", lhs)
+
 print("PASS: stratified count identity (L = 2)")

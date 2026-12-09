@@ -1,5 +1,5 @@
 from pathlib import Path
-load(str(Path(__file__).resolve().parent.parent / "invariant-subset-reversal" / "_prelude.sage"))
+load(str(Path(__file__).resolve().parent.parent / "invariant-subset-reversal" / "construction.sage"))
 
 def repeat_value(f, k, i):
     value = i

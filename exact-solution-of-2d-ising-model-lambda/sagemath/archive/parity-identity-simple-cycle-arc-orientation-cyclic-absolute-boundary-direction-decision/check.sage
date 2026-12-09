@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 load(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-cyclic-boundary-framed-triple-count-decision/"
     "check.sage"
 )
@@ -130,7 +130,7 @@ else:
     )
 
 certificate_path = Path(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-cyclic-absolute-boundary-direction-decision/"
     "certificate.json"
 )

@@ -4,8 +4,8 @@ from pathlib import Path
 from itertools import permutations
 
 root = next(d for d in (Path.cwd(), *Path.cwd().parents)
-            if (d / 'exact-solution-of-2d-ising-model-lambda/sagemath/check/matching-pair-bijection/_prelude.sage').is_file())
-load(str(root / 'exact-solution-of-2d-ising-model-lambda/sagemath/check/matching-pair-bijection/_prelude.sage'))
+            if (d / 'exact-solution-of-2d-ising-model-lambda/sagemath/check/matching-pair-bijection/construction.sage').is_file())
+load(str(root / 'exact-solution-of-2d-ising-model-lambda/sagemath/check/matching-pair-bijection/construction.sage'))
 
 def sign_of_word(word):
     assert set(word) == set(range(len(word))) and len(set(word)) == len(word)

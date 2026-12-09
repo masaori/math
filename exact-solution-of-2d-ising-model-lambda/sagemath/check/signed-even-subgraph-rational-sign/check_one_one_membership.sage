@@ -1,6 +1,6 @@
 # 対象ラベル: claim_signed_even_subgraph_rational_sign
 # 本文の (1,1) の所属の三行と、{(1,1)} の形の一元軌道の個数を辺長一から四で厳密に確かめる。
-load(os.path.join(directory, '../signed-even-subgraph-orbit-product/_prelude.sage'))
+load(os.path.join(directory, '../signed-even-subgraph-orbit-product/construction.sage'))
 
 one = QQbar(1)
 # (-1)^1 = -1 ≠ 1（ℚ の四則）

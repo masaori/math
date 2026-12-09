@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 
 load(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-length-one-quadratic-solution/"
     "construction.sage"
 )
@@ -34,7 +34,7 @@ _, all_types, _, _ = build_orient_d_congruence_system(compressor)
 arc_types = tuple(arc_type for arc_type in all_types if arc_type[0] == "arc")
 
 support_path = Path(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-length-four-cyclic-relation-arc-lifts/"
     "certificate.json"
 )
@@ -94,7 +94,7 @@ certificate = {
     "summaries": summaries,
 }
 certificate_path = Path(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-cyclic-word-only-coefficient-obstruction/"
     "certificate.json"
 )

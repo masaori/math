@@ -8,7 +8,7 @@ B_L の位相寄与の総和が零であり、ファイバー全体の和が残�
 ことを Q(zeta_8) の等号だけで検査する。浮動小数点は使わない。
 """
 
-load("sagemath/check/non-phase-reversing-standard-smoothing-involution/check.sage")
+load("sagemath/check/non-phase-reversing-standard-smoothing-involution/construction.sage")
 
 
 fibers = {}

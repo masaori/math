@@ -5,7 +5,7 @@
 定義どおりの置換項と、軌道ごとの -x^|C| 倍の重みの積を Q(ζ8)[x] で比較する。
 """
 
-load("sagemath/check/torus-kac-ward-even-subgraph-square/check.sage")
+load("sagemath/check/torus-kac-ward-even-subgraph-square/construction.sage")
 
 
 def permutation_sign(sigma):

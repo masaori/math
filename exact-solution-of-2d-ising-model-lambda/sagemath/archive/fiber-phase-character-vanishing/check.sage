@@ -19,38 +19,18 @@ S_Y（全対切り替え不能）が個別に消えるかを数える。確か�
 計算は ZZ と Q(zeta8) の等号だけで行い、浮動小数点は使わない。
 """
 
-load("sagemath/archive/path-reversal-selection-complement-orbits/check.sage")
+# 観測の出力と assertion。再利用する構成は construction.sage にあり、下流はそちらだけを読む。
+load("sagemath/archive/fiber-phase-character-vanishing/construction.sage")
 
-
-def winding_pairing(first, second):
-    first_h, first_v = selection_winding_parities(first)
-    second_h, second_v = selection_winding_parities(second)
-    return ZZ((first_h * second_v + first_v * second_h) % 2)
-
-
-def switchable_pairs(phi):
-    return {
-        pair for pair in contact_pairs(phi)
-        if is_switchable_contact_pair(phi, *tuple(pair))
-    }
-
-
-def invariant_class(phi):
-    if not contact_pairs(phi):
-        return "contact-free"
-    if switchable_pairs(phi):
-        return "has-switchable"
-    return "all-unswitchable"
-
-
+# 構成側でも回している文をここでもう一度回すので、累算器を初期化し直す。
 checked = 0
+first_witness = {}
 kind_counts = {"empty": 0, "nontrivial": 0, "trivial": 0}
 part_nonzero = {
     (kind, part): 0
     for kind in ("empty", "nontrivial", "trivial")
     for part in ("contact-free", "has-switchable", "all-unswitchable")
 }
-first_witness = {}
 trivial_z_mismatch = 0
 for (doubled, single), fiber in sorted(all_fibers.items()):
     selectors = {
@@ -107,11 +87,16 @@ for (doubled, single), fiber in sorted(all_fibers.items()):
             checked += 1
 
 assert checked == 4 * len(all_fibers)
+
 print(f"PASS: fiber-phase-character-vanishing (pairs={checked})")
+
 print(f"kind counts: {kind_counts}")
+
 for key in sorted(part_nonzero):
     print(f"nonzero {key}: {part_nonzero[key]}")
+
 print(f"trivial-character pairs with S_Z != U: {trivial_z_mismatch}")
+
 for key in sorted(first_witness):
     doubled, single, a, b, value = first_witness[key]
     print(f"first witness {key}: D={sorted(doubled)}, E={sorted(single)}, "

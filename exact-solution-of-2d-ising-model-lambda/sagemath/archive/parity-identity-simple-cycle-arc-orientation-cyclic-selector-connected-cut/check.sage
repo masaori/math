@@ -13,7 +13,7 @@ load("sagemath/archive/parity-identity-simple-cycle-arc-orientation-cyclic-selec
 
 
 lift_path = Path(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-length-four-cyclic-relation-arc-lifts/"
     "certificate.json")
 lifts = json.loads(lift_path.read_text())["lifts"]
@@ -139,7 +139,7 @@ certificate = {
         "+ opposite-direction pairs of internal connecting edges over F2"),
 }
 certificate_path = Path(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-cyclic-selector-connected-cut/"
     "certificate.json")
 certificate_path.write_text(

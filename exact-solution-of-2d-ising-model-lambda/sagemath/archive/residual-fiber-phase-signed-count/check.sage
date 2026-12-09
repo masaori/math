@@ -9,7 +9,7 @@
 を Q(zeta8) と ZZ の厳密演算で検査する。浮動小数点は使わない。
 """
 
-load("sagemath/check/non-phase-reversing-standard-smoothing-involution/check.sage")
+load("sagemath/check/non-phase-reversing-standard-smoothing-involution/construction.sage")
 
 # (1) 全非後退置換×四スピン構造で位相寄与が {-1, 1} に属する
 sign_checked = 0

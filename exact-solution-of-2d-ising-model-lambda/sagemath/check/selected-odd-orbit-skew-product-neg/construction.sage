@@ -130,10 +130,6 @@ if 'sop_rows' not in globals():
                         Q_tau=sop_product(A, outside, tau),
                         all_sigma=sop_product(A, range(n), sigma),
                         all_tau=sop_product(A, range(n), tau)))
-    assert sop_permutation_count == 874
-    assert sop_ordered_permutation_count == 1746
-    assert len(sop_rows) == 172
-    assert len(sop_matrix_rows) == 516
     sop_results = {}
 
 

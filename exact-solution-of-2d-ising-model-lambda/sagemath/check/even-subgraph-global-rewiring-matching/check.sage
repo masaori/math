@@ -9,7 +9,7 @@
 符号反転対合へまとめられる。有限集合と Q(zeta_8) の等号だけを使う。
 """
 
-load("sagemath/check/even-subgraph-vertex-rewiring/check.sage")
+load("sagemath/check/even-subgraph-vertex-rewiring/construction.sage")
 
 
 def has_perfect_phase_matching(fiber, edges):

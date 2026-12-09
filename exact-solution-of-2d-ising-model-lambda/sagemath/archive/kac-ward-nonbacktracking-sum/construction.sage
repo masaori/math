@@ -64,3 +64,7 @@ def moved_orbits(phi):
         assert current == edge
         orbits.append(walk)
     return orbits
+
+
+# 置換ごとの動く軌道。下流の検算が添字で引く。
+orbits_of = [moved_orbits(phi) for phi in nonbacktracking_permutations]

@@ -1,6 +1,6 @@
 from pathlib import Path
 sfn_file = __file__
-__file__ = str(Path(__file__).resolve().parent.parent / "selected-odd-orbit-reversal" / "_prelude.sage")
+__file__ = str(Path(__file__).resolve().parent.parent / "selected-odd-orbit-reversal" / "construction.sage")
 load(__file__)
 __file__ = sfn_file
 

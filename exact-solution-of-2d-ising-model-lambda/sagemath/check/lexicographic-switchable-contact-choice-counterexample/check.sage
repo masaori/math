@@ -8,7 +8,7 @@
 有限集合の比較だけで検査する。浮動小数点は使わない。
 """
 
-load("sagemath/check/contact-smoothing-same-pair-involution/check.sage")
+load("sagemath/check/contact-smoothing-same-pair-involution/construction.sage")
 
 
 def ordered_pair(edge, other):

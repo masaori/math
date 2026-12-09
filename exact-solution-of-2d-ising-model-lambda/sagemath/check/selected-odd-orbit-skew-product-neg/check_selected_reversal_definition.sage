@@ -3,7 +3,7 @@
 # 式ペア: \tau=\rho_C(\sigma)
 # 帰属: 有限集合上の置換。浮動小数点は使わない。
 from pathlib import Path
-load(str(Path(__file__).with_name("_prelude.sage")))
+load(str(Path(__file__).with_name("construction.sage")))
 
 count = 0
 for r in sop_rows:

@@ -1,4 +1,4 @@
-load(os.path.join(directory, 'defs.sage'))
+load(os.path.join(directory, 'construction.sage'))
 for L in (1, 2, 3):
     generators = [horizontal(L), vertical(L)] + [square(L, i, j) for i in range(L) for j in range(L)]
     chains = {frozenset()}

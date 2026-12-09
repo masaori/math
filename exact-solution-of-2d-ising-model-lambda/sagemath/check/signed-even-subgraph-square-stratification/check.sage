@@ -6,7 +6,7 @@
 書き換え、ZZ[x] で一致を検査する。浮動小数点は使わない。
 """
 
-load("sagemath/check/even-subgraph-pair-stratified-count/check.sage")
+load("sagemath/check/even-subgraph-pair-stratified-count/construction.sage")
 
 
 def winding_parities(L, subset):

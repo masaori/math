@@ -1,6 +1,6 @@
 # 対象ラベル: claim_same_direction_dual_inner_orthogonality
 # 二つの根の有限等比和による場合分け。
-load('sagemath/check/same-direction-dual-inner-orthogonality/_prelude.sage')
+load('sagemath/archive/same-direction-dual-inner-orthogonality/_prelude.sage')
 for L, delta, varpi, varsigma, vp, sp in cases():
     r, t = vp / varpi, sp / varsigma
     assert r**L == 1 and t**L == 1

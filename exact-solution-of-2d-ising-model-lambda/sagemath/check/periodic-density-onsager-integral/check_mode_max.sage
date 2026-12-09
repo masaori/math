@@ -1,7 +1,7 @@
 # 対象ラベル: theorem_periodic_density_onsager_integral
 # 四つのモード和の最大値を L^{-2} log_R M^abs_L(q) と同定する段を、辺長 1〜3 の実際の Q^{a,b}_L(q) で検算する。
 # Q^{a,b}_L は claim_signed_even_subgraph_orbit_product の軌道ごとの明示積として計算する。
-load(os.path.join(directory, '../signed-even-subgraph-orbit-product/_prelude.sage'))
+load(os.path.join(directory, '../signed-even-subgraph-orbit-product/construction.sage'))
 
 RR150 = RealField(150)
 for length in range(1, 4):

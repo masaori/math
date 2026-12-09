@@ -12,7 +12,7 @@
 sage sagemath/check/gauged-terminal-matrix-skew/check.sage
 ```
 
-`check.sage` は全行別ファイルを読み、最後に行列全体を比較する。`_prelude.sage` は定義からの検算例と各計算鎖を用意する。
+`check.sage` は全行別ファイルを読み、最後に行列全体を比較する。`construction.sage` は定義からの検算例と各計算鎖を用意する（下流の検算はこれだけを読む）。
 
 | ファイル | 本文の計算 | 結果 |
 |---|---|---|

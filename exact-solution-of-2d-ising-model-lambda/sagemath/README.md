@@ -24,10 +24,21 @@
   同じ連鎖の読み込みが 2 分 44 秒である。
   - `construction.sage` に **関数の外の `assert` と `print` を置かない**。関数の中の `assert`
     （well-defined 性の番人）はそのまま残す。
-  - `check.sage` は自分の `construction.sage` を読み、**上流の `check.sage` は読まない**。
+  - `check.sage` は自分の `construction.sage` を（直接か、同じディレクトリのファイルを経て）読む。
+    **ほかのディレクトリからは `construction.sage` だけを読み**、`check.sage`・`_prelude.sage`・
+    行ごとの `check_*.sage` など構成以外のファイルは読まない。構成が同じディレクトリのファイルを
+    読むなら、そのファイルにも関数の外の `assert` と `print` を置かない。
   - 構成へ移した文にもとから `assert` が付いていた場合は、その文を原文のまま `check.sage` へも
-    置いて回す。**assertion を減らさない**（先行検算は `check.sage` に全数残す）。
-  - この規約が守られているかは `bash scripts/verify-upstream-load-and-roadmap.sh` が機械検査する。
+    置いて回す。**assertion を減らさない**（先行検算は `check.sage` に全数残す）。このとき構成でも
+    足し込む累算器は `check.sage` で初期化し直す。
+  - 上流のパスは、`load` する式の中に文字列で書く（`sagemath/check/<名前>/construction.sage`、
+    `os.path.join(..., '..', '<名前>', 'construction.sage')`、`Path(...).parent.parent / '<名前>' / 'construction.sage'`）。
+    上の階層を辿ったパスを変数に入れて別の式で使うことと、f 文字列で組み立てることはしない。
+    検査は実行せずに字句から読み込み先を決めるので、決められない書き方は違反として落ちる。
+  - `_shared/` の共通定義にも関数の外の `assert` と `print` を置かない。
+  - この規約が守られているかは `bash scripts/verify-upstream-load-and-roadmap.sh` が、`check/` の全ての
+    検算と、そこから読まれる `archive/` の構成について機械検査する（検査器そのものの回帰試験は
+    `bash scripts/test-verify-upstream-load-and-roadmap.sh`）。
 
 ## 構成
 

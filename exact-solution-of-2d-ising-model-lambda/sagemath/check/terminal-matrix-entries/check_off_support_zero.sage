@@ -1,6 +1,6 @@
 # 対象ラベル: claim_terminal_matrix_entries
 if 'terminal_cases' not in globals():
-    load('sagemath/check/terminal-matrix-entries/_prelude.sage')
+    load('sagemath/check/terminal-matrix-entries/construction.sage')
 
 count = 0
 for L, spin, oriented, rev, J, I, M, K, T, sums in terminal_cases:

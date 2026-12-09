@@ -1,5 +1,5 @@
 # 対象ラベル: claim_signed_even_subgraph_rational_sign
-load(os.path.join(directory, '../signed-even-subgraph-orbit-product/_prelude.sage'))
+load(os.path.join(directory, '../signed-even-subgraph-orbit-product/construction.sage'))
 
 for q in (QQ(1)/10, QQ(1)/3, QQ(1)/2, QQ(3)/4, QQ(9)/10):
     assert 0 < q < 1

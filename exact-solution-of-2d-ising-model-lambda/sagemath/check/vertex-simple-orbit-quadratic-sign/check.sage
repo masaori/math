@@ -6,7 +6,7 @@
 を円分体 Q(zeta8) で比較する。浮動小数点は使わない。
 """
 
-load("sagemath/check/vertex-simple-cycle-turning/check.sage")
+load("sagemath/check/vertex-simple-cycle-turning/construction.sage")
 
 K8.<zeta8> = CyclotomicField(8)
 

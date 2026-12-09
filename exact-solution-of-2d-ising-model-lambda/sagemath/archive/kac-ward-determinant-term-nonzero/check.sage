@@ -1,6 +1,6 @@
 """Kac--Ward 行列式の置換項の非零条件を有限標本で厳密検査する。"""
 
-load("sagemath/check/torus-kac-ward-even-subgraph-square/check.sage")
+load("sagemath/check/torus-kac-ward-even-subgraph-square/construction.sage")
 
 for L in (2,):
     oriented = edges(L)

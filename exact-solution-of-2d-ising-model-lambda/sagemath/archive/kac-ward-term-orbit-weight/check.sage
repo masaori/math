@@ -7,7 +7,7 @@ sgn(φ)·(固定辺の K の積)·(軌道ごとの (-x)^{|C|}·成分積) を Q(
 計算して一致を確かめる。
 """
 
-load("sagemath/check/torus-kac-ward-even-subgraph-square/check.sage")
+load("sagemath/check/torus-kac-ward-even-subgraph-square/construction.sage")
 
 
 def permutation_sign(sigma):

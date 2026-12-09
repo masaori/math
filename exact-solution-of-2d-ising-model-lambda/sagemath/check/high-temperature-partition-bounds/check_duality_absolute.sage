@@ -4,7 +4,7 @@
 # (1+q)^{2N}/2^N M_L(t) = M^abs_L(q) を得て、両側評価 M^abs_L(q)/4 <= Z_L(q) <= 2 M^abs_L(q) に着く段を、
 # 辺長 1〜3 の実際の Q^{a,b}_L（軌道ごとの明示積）と、配位の総当たりで数えた Z_L(q) で検算する。
 from itertools import product as cartesian_product
-load(os.path.join(directory, '../signed-even-subgraph-orbit-product/_prelude.sage'))
+load(os.path.join(directory, '../signed-even-subgraph-orbit-product/construction.sage'))
 
 def partition_value(length, q):
     # 周期境界の正方格子で、破れたボンドの本数 m に q^m を割り当てて総和を取る

@@ -4,7 +4,7 @@
 
 - 本文: `structured-latex/content/main-text.ts`、ブロック `tools_claim_odd_orbit_signed_sum_zero` の証明29計算・判定行。
 - 帰属: 有限置換集合、整数 `ZZ`、円分体 `CyclotomicField(8)` 上の多項式環。浮動小数点・実数体への脱出はない。
-- 先行ブロックの反転・符号・反対称行列の構成は `../selected-odd-orbit-skew-product-neg/_prelude.sage` を使用する。
+- 先行ブロックの反転・符号・反対称行列の構成は `../selected-odd-orbit-skew-product-neg/construction.sage` を使用する。
 
 ## 検算する標本
 

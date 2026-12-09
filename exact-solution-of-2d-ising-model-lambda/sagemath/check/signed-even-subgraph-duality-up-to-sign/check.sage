@@ -2,7 +2,7 @@ import os
 import sys
 
 directory = os.path.dirname(os.path.abspath(sys.argv[0]))
-load(os.path.join(directory, '../signed-even-subgraph-orbit-product/_prelude.sage'))
+load(os.path.join(directory, '../signed-even-subgraph-orbit-product/construction.sage'))
 
 formal_ring = PolynomialRing(ZZ, names=('u', 't'))
 u, t = formal_ring.gens()

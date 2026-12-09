@@ -1,7 +1,7 @@
 # 対象ラベル: claim_selected_odd_orbit_skew_product_neg
 # 定義を独立な計算と照合し、本文の両結論と標本の非退化性を検査する。
 from pathlib import Path
-load(str(Path(__file__).with_name("_prelude.sage")))
+load(str(Path(__file__).with_name("construction.sage")))
 
 assert sop_target_counts == {0: 0, 1: 0, 2: 0, 3: 4, 4: 0, 5: 88, 6: 80}
 for r in sop_rows:

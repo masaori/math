@@ -1,6 +1,7 @@
 # 対象ラベル: claim_transition_fourier_intertwining
 # M F = F B を辺長一から三の全てのスピン構造で QQbar の厳密等号として検証する。
-load('sagemath/check/transition-on-endpoint-mode-vector/check.sage')
+# 観測の出力と assertion。再利用する構成は construction.sage にあり、下流はそちらだけを読む。
+load("sagemath/check/transition-fourier-intertwining/construction.sage")
 
 for L in range(1, 4):
     edges = [(i, j, d) for i in range(L) for j in range(L) for d in range(4)]
@@ -40,4 +41,5 @@ for L in range(1, 4):
                     assert rhs == F[i, selected[0]] * B[selected[0], j]
                     assert rhs == base * small
                     assert lhs == rhs
+
 print('PASS: M F = F B for all L=1..3 and spin structures')

@@ -1,5 +1,5 @@
 from pathlib import Path
-load(str(Path(__file__).with_name("_prelude.sage")))
+load(str(Path(__file__).with_name("construction.sage")))
 
 domain_count = outside_count = 0
 domain_by_size = {n: 0 for n in range(7)}

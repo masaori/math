@@ -36,6 +36,4 @@ def cases():
 CASES = list(cases())
 ROWS = [(tau, upsilon, p, q, i) for tau, upsilon, p, q in CASES
         for i in range(len(tau))]
-assert len(CASES) == 236
-assert len(ROWS) == 1388
 MAX_EXPONENT = 12

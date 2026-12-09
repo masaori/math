@@ -1,6 +1,6 @@
 # 対象ラベル: def_invariant_subset_reversal, claim_invariant_subset_reversal
 from pathlib import Path
-load(str(Path(__file__).resolve().parent / "_prelude.sage"))
+load(str(Path(__file__).resolve().parent / "construction.sage"))
 permutation_count=0
 for n in range(7):
     python_perms=set(permutations(range(n)))

@@ -3,7 +3,7 @@
 # 式ペア: \prod_{i\in C}A_{i,\tau(i)}=\prod_{i\in C}A_{i,\sigma^{-1}(i)}
 # 帰属: 有限集合・ZZ・Q(zeta_8)[x]。浮動小数点は使わない。
 from pathlib import Path
-load(str(Path(__file__).with_name("_prelude.sage")))
+load(str(Path(__file__).with_name("construction.sage")))
 
 count = 0
 for r in sop_matrix_rows:

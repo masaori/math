@@ -14,7 +14,7 @@ from collections import Counter
 from pathlib import Path
 
 load(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-cyclic-adjacent-relative-frame-decision/"
     "check.sage"
 )
@@ -165,7 +165,7 @@ else:
     )
 
 certificate_path = Path(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-cyclic-boundary-framed-letter-count-decision/"
     "certificate.json"
 )

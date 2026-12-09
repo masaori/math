@@ -10,7 +10,7 @@ r 個の項が向き付き辺として相異なること）も同じ列挙で確
 すべて有限集合の数え上げであり、浮動小数点は使わない。
 """
 
-load("sagemath/check/torus-kac-ward-even-subgraph-square/check.sage")
+load("sagemath/check/torus-kac-ward-even-subgraph-square/construction.sage")
 
 
 def successors(L, oriented, edge):

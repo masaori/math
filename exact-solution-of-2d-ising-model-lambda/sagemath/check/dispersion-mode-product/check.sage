@@ -4,8 +4,8 @@ import os
 import sys
 
 base = os.path.dirname(os.path.abspath(sys.argv[0]))
-load(os.path.join(base, '..', 'fourier-similarity-determinant', 'check.sage'))
-load(os.path.join(base, '..', 'fourier-mode-block-entries', 'check.sage'))
+load(os.path.join(base, '..', 'fourier-similarity-determinant', 'construction.sage'))
+load(os.path.join(base, '..', 'fourier-mode-block-entries', 'construction.sage'))
 
 for L in range(1, 3):
     edges = [(i, j, d) for i in range(L) for j in range(L) for d in range(4)]

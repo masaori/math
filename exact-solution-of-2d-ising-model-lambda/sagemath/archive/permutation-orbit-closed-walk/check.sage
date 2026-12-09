@@ -6,7 +6,7 @@ def_permutation_orbit_sequence / claim_moved_orbit_closed_nonbacktracking。
 （前 tick の kac-ward-determinant-term-nonzero と同じ標本）。
 """
 
-load("sagemath/check/torus-kac-ward-even-subgraph-square/check.sage")
+load("sagemath/check/torus-kac-ward-even-subgraph-square/construction.sage")
 
 
 def in_next(L, edge, successor):

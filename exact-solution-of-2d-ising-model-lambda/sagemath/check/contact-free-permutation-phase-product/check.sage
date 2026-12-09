@@ -12,35 +12,12 @@
 浮動小数点は使わない。
 """
 
-load("sagemath/archive/kac-ward-nonbacktracking-sum/check.sage")
+# 観測の出力と assertion。再利用する構成は construction.sage にあり、下流はそちらだけを読む。
+load("sagemath/check/contact-free-permutation-phase-product/construction.sage")
 
-
-def permutation_contact_pair_count(phi):
-    """def_permutation_contact_pair_count。M(φ) の二元部分集合で終点が一致する個数。"""
-    moved = [edge for edge in oriented if phi[edge] != edge]
-    count = 0
-    for i in range(len(moved)):
-        for j in range(i + 1, len(moved)):
-            if endpoints(L, moved[i])[1] == endpoints(L, moved[j])[1]:
-                count += 1
-    return count
-
-
-def quadratic_sign(a, b, h_parity, v_parity):
-    """def_torus_quadratic_sign。χ_{a,b}(h,v) = (-1)^{hv+(1-a)h+(1-b)v}。"""
-    exponent = h_parity * v_parity + (1 - a) * h_parity + (1 - b) * v_parity
-    return K8(ZZ(-1) ** exponent)
-
-
-def walk_parities(walk):
-    """軌道列の二つの切断線偶奇 (h, v)。def_edge_sequence_seam_parities。"""
-    h_parity = sum(seam_parities(L, edge)[0] for edge in walk) % 2
-    v_parity = sum(seam_parities(L, edge)[1] for edge in walk) % 2
-    return h_parity, v_parity
-
-
-contact_free = 0
+# 構成側でも回している文をここでもう一度回すので、累算器を初期化し直す。
 checked = 0
+contact_free = 0
 for index, phi in enumerate(nonbacktracking_permutations):
     if permutation_contact_pair_count(phi) != 0:
         continue
@@ -75,6 +52,8 @@ for index, phi in enumerate(nonbacktracking_permutations):
             checked += 1
 
 assert contact_free > 0
+
 assert checked == 4 * contact_free
+
 print("PASS: L=%d 非後退置換 %d 個中、接触の無い置換 %d 個、検査 %d 件"
       % (L, len(nonbacktracking_permutations), contact_free, checked))

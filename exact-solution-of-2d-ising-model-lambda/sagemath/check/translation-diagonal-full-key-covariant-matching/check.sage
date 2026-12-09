@@ -13,7 +13,7 @@
 浮動小数点は使わない。
 """
 
-load("sagemath/check/translation-diagonal-full-key-hall-structure/check.sage")
+load("sagemath/check/translation-diagonal-full-key-hall-structure/construction.sage")
 
 
 def diagonal_translate_permutation(side, phi, times):

@@ -8,7 +8,7 @@
 計算は有限集合と有限写像の等号だけで行う。
 """
 
-load("sagemath/check/even-subgraph-fiberwise-uniform-matching/check.sage")
+load("sagemath/check/even-subgraph-fiberwise-uniform-matching/construction.sage")
 
 
 def translate_base_edge(shift, edge):

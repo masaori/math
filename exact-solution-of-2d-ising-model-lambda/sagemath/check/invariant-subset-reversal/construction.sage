@@ -16,7 +16,6 @@ if "isr_cases" not in globals():
                 rinv = tuple(r.index(i) for i in range(n))
                 rr = tuple(rinv[i] if i in C else r[i] for i in range(n))
                 isr_cases.append((sigma,C,inv,f,g,r,rinv,rr))
-    assert len(isr_cases) == 5913
 
 def isr_report(name, count, expected):
     assert count == expected, (name, count, expected)

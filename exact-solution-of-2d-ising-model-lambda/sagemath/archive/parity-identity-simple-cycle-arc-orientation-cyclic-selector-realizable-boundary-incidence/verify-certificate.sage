@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 certificate_path = Path(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-cyclic-selector-realizable-boundary-incidence/"
     "certificate.json")
 certificate = json.loads(certificate_path.read_text())

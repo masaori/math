@@ -1,7 +1,7 @@
 # 対象ラベル: claim_matching_pair_permutation
 from pathlib import Path
 _perm_dir = next(d / 'exact-solution-of-2d-ising-model-lambda/sagemath/check/matching-pair-permutation' for d in (Path.cwd(), *Path.cwd().parents) if (d / 'exact-solution-of-2d-ising-model-lambda/sagemath/check/matching-pair-permutation').is_dir())
-load(str(_perm_dir / '_prelude.sage'))
+load(str(_perm_dir / 'construction.sage'))
 for file in sorted(_perm_dir.glob('check_*.sage')):
     load(str(file))
 shared_pairs = 0

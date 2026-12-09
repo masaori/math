@@ -1,7 +1,7 @@
 # 対象ラベル: claim_signed_even_subgraph_rational_sign
 # 積の符号の合成の段: 正の元の積の三行、P(q) = (1,1) の因子 · P'、
 # -P^{0,0}(q) = (q^2+2q-1)·P'、有理数の符号の反映（-r の平方の証人が r <_R 0 を与えること）。
-load(os.path.join(directory, '../signed-even-subgraph-orbit-product/_prelude.sage'))
+load(os.path.join(directory, '../signed-even-subgraph-orbit-product/construction.sage'))
 
 S.<u, v, s, t> = PolynomialRing(QQ)
 # u·v − 0 = (u−0)(v−0) = (s·s)(t·t) = (s·t)(s·t)（u−0 = s·s、v−0 = t·t を代入）

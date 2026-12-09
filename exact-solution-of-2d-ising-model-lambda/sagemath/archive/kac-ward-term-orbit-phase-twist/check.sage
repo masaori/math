@@ -7,7 +7,7 @@
 Π_C ( -x^|C| · (-1)^{a h(γ_C)+b v(γ_C)} ζ8^{t∘(γ_C)} ) を Q(ζ8)[x] で比較する。
 """
 
-load("sagemath/check/torus-kac-ward-even-subgraph-square/check.sage")
+load("sagemath/check/torus-kac-ward-even-subgraph-square/construction.sage")
 
 
 def successors(L, oriented, edge):

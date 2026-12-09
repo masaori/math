@@ -7,7 +7,7 @@
 四つのスピン構造ごとに Q(zeta8) と ZZ の厳密演算で検査する。浮動小数点は使わない。
 """
 
-load("sagemath/check/contact-free-permutation-phase-product/check.sage")
+load("sagemath/check/contact-free-permutation-phase-product/construction.sage")
 
 
 def doubled_and_single_sets(phi):

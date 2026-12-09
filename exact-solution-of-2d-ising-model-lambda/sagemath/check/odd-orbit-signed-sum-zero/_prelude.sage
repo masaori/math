@@ -34,7 +34,7 @@ def oss_sum(row, S):
 
 if 'oss_groups' not in globals():
     oss_dir = Path(__file__).resolve().parent
-    load(str(oss_dir.parent / 'selected-odd-orbit-skew-product-neg' / '_prelude.sage'))
+    load(str(oss_dir.parent / 'selected-odd-orbit-skew-product-neg' / 'construction.sage'))
     oss_groups, oss_terms, oss_stages, oss_remaining = [], [], [], []
     oss_permutations, oss_ordered_permutations = 0, 0
     oss_targets = {n: 0 for n in range(7)}

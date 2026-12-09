@@ -1,6 +1,6 @@
 from pathlib import Path
 from functools import lru_cache
-load(str(Path(__file__).resolve().parent.parent / "invariant-subset-reversal" / "_prelude.sage"))
+load(str(Path(__file__).resolve().parent.parent / "invariant-subset-reversal" / "construction.sage"))
 
 isro_permutations = tuple(sorted({case[0] for case in isr_cases}))
 

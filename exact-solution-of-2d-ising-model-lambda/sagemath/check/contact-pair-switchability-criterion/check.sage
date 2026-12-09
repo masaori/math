@@ -11,14 +11,15 @@ ct_min(phi) が切り替え可能でない置換について、どの不等式�
 数える（次のセクションの分類の一次データ）。浮動小数点は使わない。
 """
 
-load("sagemath/check/standard-contact-smoothing-involution/check.sage")
+# 観測の出力と assertion。再利用する構成は construction.sage にあり、下流はそちらだけを読む。
+load("sagemath/check/contact-pair-switchability-criterion/construction.sage")
 
-
+# 構成側でも回している文をここでもう一度回すので、累算器を初期化し直す。
 checked_pairs = 0
-switchable_pairs = 0
-standard_not_switchable = 0
-reversal_only = 0
 identity_violation = 0
+reversal_only = 0
+standard_not_switchable = 0
+switchable_pairs = 0
 for phi in nonbacktracking_permutations:
     pairs = contact_pairs(phi)
     if not pairs:
@@ -60,7 +61,9 @@ for phi in nonbacktracking_permutations:
             reversal_only += 1
 
 assert checked_pairs > 0
+
 assert switchable_pairs > 0
+
 print("PASS: L=%d 接触対 %d 件で四不等式判定と三条件の一致を検査"
       "（切り替え可能 %d 件。標準対が切り替え不能な置換 %d 個の内訳: "
       "反転像のみ %d、像が他方自身 %d）"

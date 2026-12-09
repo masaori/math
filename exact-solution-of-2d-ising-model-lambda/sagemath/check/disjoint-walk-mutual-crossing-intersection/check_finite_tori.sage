@@ -1,6 +1,6 @@
 # 対象ラベル: claim_disjoint_walk_mutual_crossing_intersection
 # 辺長一から三で、辺を共有しない偶辺鎖の局所横断数と交差形式を検査する。
-load('sagemath/check/even-edge-chain-intersection/defs.sage')
+load('sagemath/check/even-edge-chain-intersection/construction.sage')
 
 for L in (1, 2, 3):
     generators = [horizontal(L), vertical(L)] + [square(L, i, j) for i in range(L) for j in range(L)]

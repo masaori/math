@@ -1,0 +1,127 @@
+"""衝突森の各成分に接する残りの候補辺の配置を検査する。
+
+対象: 参照用ノート「不採用経路: 選択集合への偶部分グラフの対称差作用」,
+      claim_selection_sum_character_evaluation。
+
+一辺 L=2 の共変な全候補集合で、一意な一頂点候補の選択辺 1,280 本が作る森
+（長さ 4 の道 32 個と、中心から四本の長さ 2 の腕が出る木 144 個）について、
+次を数える。
+(1) 各中心（入次数 2 または 4 の頂点）が候補元か、候補元なら一頂点候補と
+    候補全体を何本持つか。
+(2) 森の頂点に接する残りの候補辺（全 6,400 本の無向対から選択辺 1,280 本を
+    除いたもの）が、同じ成分の中に留まるか、別の成分へ渡るか、森の外の頂点へ
+    出るかの内訳（局在頂点数別）。
+(3) 各成分に対する内部の残候補・外へ出る残候補の本数の分布。
+計算は有限集合・有限写像と Q(zeta_8) の等号だけで行う。
+"""
+
+load("sagemath/check/even-subgraph-orbit-locality-collision/construction.sage")
+
+
+components = []
+unseen_vertices = set(selected_vertices)
+while unseen_vertices:
+    start = next(iter(unseen_vertices))
+    component = set()
+    frontier = [start]
+    while frontier:
+        vertex = frontier.pop()
+        if vertex in component:
+            continue
+        component.add(vertex)
+        frontier.extend(undirected_adjacency[vertex] - component)
+    unseen_vertices -= component
+    components.append(frozenset(component))
+
+component_of = {}
+for index, component in enumerate(components):
+    for vertex in component:
+        component_of[vertex] = index
+
+
+centers = [vertex for vertex in selected_vertices if in_degree[vertex] >= 2]
+center_profile_distribution = {}
+for center in centers:
+    is_source = center in candidates_by_source
+    one_vertex_count = len(one_vertex_by_source.get(center, []))
+    candidate_count = len(candidates_by_source.get(center, []))
+    profile = (in_degree[center], is_source, one_vertex_count, candidate_count)
+    center_profile_distribution[profile] = (
+        center_profile_distribution.get(profile, 0) + 1
+    )
+
+undirected_candidate_pairs = {}
+for (fiber_key, source_key, target_key), (locality, kind) in edge_info.items():
+    pair = frozenset({(fiber_key, source_key), (fiber_key, target_key)})
+    undirected_candidate_pairs[pair] = (locality, kind)
+
+
+forest_pairs = {
+    frozenset({source, target}) for source, target in selected_edges.items()
+}
+
+remaining_pair_placement_distribution = {}
+internal_remaining_by_component = {index: 0 for index in range(len(components))}
+outgoing_remaining_by_component = {index: 0 for index in range(len(components))}
+for pair, (locality, kind) in undirected_candidate_pairs.items():
+    if pair in forest_pairs:
+        continue
+    vertices = tuple(pair)
+    touched_components = {
+        component_of[vertex] for vertex in vertices if vertex in component_of
+    }
+    if len(touched_components) == 0:
+        placement = "outside"
+    elif len(touched_components) == 2:
+        placement = "between components"
+        for index in touched_components:
+            outgoing_remaining_by_component[index] += 1
+    elif all(vertex in component_of for vertex in vertices):
+        placement = "inside one component"
+        internal_remaining_by_component[next(iter(touched_components))] += 1
+    else:
+        placement = "component to exterior"
+        outgoing_remaining_by_component[next(iter(touched_components))] += 1
+    key = (locality, kind, placement)
+    remaining_pair_placement_distribution[key] = (
+        remaining_pair_placement_distribution.get(key, 0) + 1
+    )
+
+internal_count_distribution = {}
+outgoing_count_distribution = {}
+per_component_profile_distribution = {}
+for index, component in enumerate(components):
+    internal = internal_remaining_by_component[index]
+    outgoing = outgoing_remaining_by_component[index]
+    internal_count_distribution[internal] = (
+        internal_count_distribution.get(internal, 0) + 1
+    )
+    outgoing_count_distribution[outgoing] = (
+        outgoing_count_distribution.get(outgoing, 0) + 1
+    )
+    profile = (len(component), internal, outgoing)
+    per_component_profile_distribution[profile] = (
+        per_component_profile_distribution.get(profile, 0) + 1
+    )
+
+center_internal_incident_distribution = {}
+center_external_incident_distribution = {}
+for center in centers:
+    internal_incident = 0
+    external_incident = 0
+    for pair, (locality, kind) in undirected_candidate_pairs.items():
+        if pair in forest_pairs or center not in pair:
+            continue
+        other = next(iter(pair - {center}))
+        if other in component_of and component_of[other] == component_of[center]:
+            internal_incident += 1
+        else:
+            external_incident += 1
+    profile = (in_degree[center], internal_incident, external_incident)
+    center_internal_incident_distribution[profile] = (
+        center_internal_incident_distribution.get(profile, 0) + 1
+    )
+    external_key = (in_degree[center], external_incident)
+    center_external_incident_distribution[external_key] = (
+        center_external_incident_distribution.get(external_key, 0) + 1
+    )

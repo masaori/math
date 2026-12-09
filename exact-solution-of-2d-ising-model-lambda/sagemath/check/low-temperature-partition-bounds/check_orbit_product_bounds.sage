@@ -1,6 +1,6 @@
 # 対象ラベル: claim_low_temperature_partition_bounds
 # 軌道積の具体値で、符号と四項和の両側評価を厳密に検算する。
-load(os.path.join(directory, '../signed-even-subgraph-orbit-product/_prelude.sage'))
+load(os.path.join(directory, '../signed-even-subgraph-orbit-product/construction.sage'))
 
 for length in range(1, 4):
     for q in (QQ(1)/10, QQ(1)/3):

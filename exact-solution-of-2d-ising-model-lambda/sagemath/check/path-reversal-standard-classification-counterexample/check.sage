@@ -9,7 +9,7 @@ def_standard_turning_difference_subsets、参照用ノート「不採用経路: 
 実際に移る置換があることを有限集合と整数の等号だけで確認する。
 """
 
-load("sagemath/archive/path-reversal-contact-pair-preservation/check.sage")
+load("sagemath/archive/path-reversal-contact-pair-preservation/construction.sage")
 
 
 def standard_pair_delta(phi):

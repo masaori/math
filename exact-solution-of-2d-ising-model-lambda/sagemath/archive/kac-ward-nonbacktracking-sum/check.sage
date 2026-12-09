@@ -24,7 +24,6 @@ def orbit_phase_twist_product(a, b, walks):
     return product
 
 
-orbits_of = [moved_orbits(phi) for phi in nonbacktracking_permutations]
 checked = 0
 for a in (0, 1):
     for b in (0, 1):

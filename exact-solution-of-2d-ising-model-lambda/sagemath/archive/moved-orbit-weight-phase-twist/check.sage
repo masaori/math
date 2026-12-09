@@ -6,7 +6,7 @@
 Π_{e∈C} M^{a,b}_{e,φ(e)} = (-1)^{a h(γ)+b v(γ)} ζ8^{t∘(γ)} を Q(ζ8) で比較する。
 """
 
-load("sagemath/check/torus-kac-ward-even-subgraph-square/check.sage")
+load("sagemath/check/torus-kac-ward-even-subgraph-square/construction.sage")
 
 
 def successors(L, oriented, edge):

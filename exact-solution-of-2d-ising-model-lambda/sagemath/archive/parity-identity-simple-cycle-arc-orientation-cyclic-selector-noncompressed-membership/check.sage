@@ -13,7 +13,7 @@ load("sagemath/archive/parity-identity-simple-cycle-arc-orientation-cyclic-selec
 
 
 lift_path = Path(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-length-four-cyclic-relation-arc-lifts/"
     "certificate.json")
 lifts = json.loads(lift_path.read_text())["lifts"]
@@ -79,7 +79,7 @@ certificate = {
         len(values) != 1 for values in requirements.values())),
 }
 certificate_path = Path(
-    "sagemath/check/"
+    "sagemath/archive/"
     "parity-identity-simple-cycle-arc-orientation-cyclic-selector-noncompressed-membership/"
     "certificate.json")
 certificate_path.write_text(

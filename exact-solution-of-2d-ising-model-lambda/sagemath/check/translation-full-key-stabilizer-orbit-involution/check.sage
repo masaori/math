@@ -30,7 +30,7 @@ F_3（80 置換）の一括交換対合・epsilon 反転・各 F と正確な層
 整数と有限集合の等号だけを使い、浮動小数点は使わない。
 """
 
-load("sagemath/check/translation-full-key-local-pairing-involution/check.sage")
+load("sagemath/check/translation-full-key-local-pairing-involution/construction.sage")
 
 
 def permutation_key(phi):

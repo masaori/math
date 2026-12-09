@@ -7,8 +7,10 @@
 Q(zeta8) と ZZ の厳密演算で検査する。浮動小数点は使わない。
 """
 
-load("sagemath/archive/kac-ward-fiber-phase-part-decomposition/check.sage")
+# 観測の出力と assertion。再利用する構成は construction.sage にあり、下流はそちらだけを読む。
+load("sagemath/archive/fiber-phase-integer-decomposition/construction.sage")
 
+# 構成側でも回している文をここでもう一度回すので、累算器を初期化し直す。
 checked = 0
 for (doubled, single), fiber in all_fibers.items():
     parts = {"contact_free": [], "phase_reversing": [], -4: [], 4: [], "remainder": []}
@@ -53,6 +55,7 @@ for (doubled, single), fiber in all_fibers.items():
             checked += 1
 
 assert checked == 4 * len(all_fibers)
+
 print("PASS: L=%d の全 %d ファイバー×四スピン構造 %d 組で、"
       "ファイバー位相和の三つの整数の符号付き数え上げへの分解を検査"
       % (L, len(all_fibers), checked))
