@@ -80513,8 +80513,21 @@ B_\gamma(\operatorname{red}(L-1))
 \end{aligned}`),
                       paragraph(["行の加算は ", ref("def_residue_addition_notation"),
                         " に従う。", ref("def_residue_maps"), " より"]),
-                      displayMath(String.raw`\operatorname{red}(L-1)+_{\mathbb Z/L\mathbb Z}\bar1=\operatorname{red}(0)
-\quad\bigl(\because\ \blkref{def_residue_maps}\text{ と }\blkref{def_residue_addition_notation}\bigr)`),
+                      displayMath(String.raw`\begin{aligned}
+\operatorname{red}(L-1)+_{\mathbb Z/L\mathbb Z}\bar1
+&=\operatorname{red}(L-1)+_{\mathbb Z/L\mathbb Z}\operatorname{red}(1)
+&&\bigl(\because\ \blkref{def_residue_addition_notation}\bigr)\\
+&=\operatorname{red}((L-1)+1)
+&&\bigl(\because\ \text{剰余類の加法の定義}\bigr)\\
+&=\operatorname{red}(L)
+&&\bigl(\because\ \mathbb Z\text{ の四則}\bigr)\\
+&=L+L\mathbb Z
+&&\bigl(\because\ \blkref{def_residue_maps}\bigr)\\
+&=0+L\mathbb Z
+&&\bigl(\because\ L\in L\mathbb Z\bigr)\\
+&=\operatorname{red}(0)
+&&\bigl(\because\ \blkref{def_residue_maps}\bigr)
+\end{aligned}`),
                       paragraph([ref("claim_closed_walk_vertical_row_parity_invariant"), " より"]),
                       displayMath(String.raw`\begin{aligned}
 B_\gamma(\operatorname{red}(0))
@@ -80531,8 +80544,10 @@ B_\gamma(\operatorname{red}(0))
                         " により、", math(String.raw`B_\gamma(\operatorname{red}(n))=0`), " ならば"]),
                       displayMath(String.raw`\begin{aligned}
 B_\gamma(\operatorname{red}(n+1))
+&=B_\gamma(\operatorname{red}(n)+_{\mathbb Z/L\mathbb Z}\operatorname{red}(1))
+&&\bigl(\because\ \text{剰余類の加法の定義}\bigr)\\
 &=B_\gamma(\operatorname{red}(n)+_{\mathbb Z/L\mathbb Z}\bar1)
-&&\bigl(\because\ \blkref{def_residue_maps}\text{ と }\blkref{def_residue_addition_notation}\bigr)\\
+&&\bigl(\because\ \blkref{def_residue_addition_notation}\bigr)\\
 &=B_\gamma(\operatorname{red}(n))
 &&\bigl(\because\ \blkref{claim_closed_walk_vertical_row_parity_invariant}\bigr)\\
 &=0

@@ -14,6 +14,16 @@ def base_edge(row, col, direction, size):
 
 checked = 0
 for size in (1, 2, 3):
+    def red(value):
+        return value % size
+
+    one = red(1)
+    assert (red(size - 1) + one) % size == red((size - 1) + 1)
+    assert red((size - 1) + 1) == red(size)
+    assert red(size) == red(0)
+    for n in range(size):
+        assert red(n + 1) == (red(n) + red(1)) % size
+        assert (red(n) + red(1)) % size == (red(n) + one) % size
     for length in range(1, 7):
         for directions in product(range(4), repeat=length):
             row = col = 0
