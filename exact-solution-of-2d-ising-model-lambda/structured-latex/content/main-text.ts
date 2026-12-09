@@ -23362,12 +23362,20 @@ b
                               paragraph([
                                 "と計算できる。", ref("claim_quadratic_negation_mem"), " により ",
                                 math(String.raw`-\xi\in Q_s`), " なので、その表示写像を適用できる。",
-                                "直前の鎖が示す有理係数の組に一意性を適用して、",
+                                math(String.raw`(c,d):=\mathrm{rep}_s(-\xi)\in\mathbb Q\times\mathbb Q`),
+                                " と置く。表示写像の仕様から、",
                               ]),
+                              displayMath(String.raw`-\xi
+=\iota_{\mathbb Q}(c)+\iota_{\mathbb Q}(d)\cdot s
+\qquad\bigl(\because\ \blkref{def_quadratic_representation_map}\bigr)`),
+                              paragraph(["である。直前の鎖が示す表示と比較して、"]),
                               displayMath(String.raw`\begin{aligned}
+(c,d)
+&=(-a,-b)
+&&\bigl(\because\ \text{直前の表示と }-\xi\text{ の表示に }\blkref{claim_quadratic_representation_unique}\text{ を適用}\bigr)\\
 \mathrm{rep}_s(-\xi)
 &=(-a,-b)
-&&\bigl(\because\ \text{直前の表示、}\blkref{def_quadratic_representation_map},\ \blkref{claim_quadratic_representation_unique}\bigr)
+&&\bigl(\because\ (c,d)=\mathrm{rep}_s(-\xi)\text{ の定義}\bigr)
 \end{aligned}`),
                               paragraph([
                                 "全過程は有理数と代数的数の四則で閉じ、実数体も複素数体も現れない。",
