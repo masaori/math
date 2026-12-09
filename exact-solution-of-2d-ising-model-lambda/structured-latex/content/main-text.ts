@@ -96763,10 +96763,17 @@ y^L
                   paragraph([
                     "反転写像 ", math(String.raw`\iota`), " は ", ref("claim_reversal_is_involution"),
                     " により全単射である。", ref("def_oriented_edge_endpoints"), " の二つの向きの場合から、任意の ",
-                    math(String.raw`\vec e\in\vec E_L`), " について次を得る。",
+                    math(String.raw`\vec e=(e,d)\in\vec E_L`), " について次を得る。",
                   ]),
-                  displayMath(String.raw`\operatorname{tgt}(\iota(\vec e))
-=\operatorname{src}(\vec e)\quad(\because\ \blkref{def_edge_reversal},\ \blkref{def_oriented_edge_endpoints})`),
+                  displayMath(String.raw`\begin{aligned}
+\operatorname{tgt}(\iota(\vec e))
+&=\operatorname{tgt}(e,1-d)
+&&\bigl(\because\ \blkref{def_edge_reversal}\bigr)\\
+&=\operatorname{src}(e,d)
+&&\bigl(\because\ d\in\{0,1\}\text{ の二つの場合と }\blkref{def_oriented_edge_endpoints}\bigr)\\
+&=\operatorname{src}(\vec e)
+&&\bigl(\because\ \vec e=(e,d)\bigr)
+\end{aligned}`),
                   paragraph([ref("claim_reversal_direction_shift"), " により方向番号は次を満たす。"]),
                   displayMath(String.raw`\operatorname{dir}(\iota(\vec e))
 =\operatorname{dir}(\vec e)+2\quad(\because\ \blkref{claim_reversal_direction_shift})`),
