@@ -6,7 +6,7 @@
 |---|---|---|
 | `check_product_square_distribution.sage` | 有限積の平方と定数項 | PASS（2026-10-29、2026-11-15 再実行） |
 | `check_fixed_mode_substitution.sage` | 一元軌道の平方を分散因子へ置換 | PASS（2026-10-29、2026-11-15 再実行） |
-| `check_orbit_multiplicity.sage` | 軌道の元数に応じた冪を軌道内積へ置換 | PASS（2026-10-29、2026-11-15 再実行） |
+| `check_orbit_multiplicity.sage` | 軌道の元数による積のまとめ直しと、逆元不変性による軌道内積への置換を各段で検算 | PASS |
 | `check_partition_reindex.sage` | 軌道分割によるモード積への再添字付け | PASS（2026-10-29、2026-11-15 再実行） |
 | `check_constant_term_and_identification.sage` | 定数項の式鎖（有限積の定数項・`F_O` と `Δ_O` の定数項）と、辺長一・二で `P_L^{a,b}` が偶部分グラフから作った `Q_L^{a,b}`（定数項一で `Q·Q = D`）と係数ごとに一致すること | PASS（2026-11-15） |
 

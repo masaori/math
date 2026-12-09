@@ -99151,8 +99151,10 @@ z=z^{-1}
 &&\bigl(\because\ \overline{\mathbb Q}[x]\text{ の可換性と冪の法則}\bigr)\\
 &=\prod_{|O|=1}\Delta_O\cdot\prod_{|O|=2}\Delta_O^2\cdot\prod_{|O|=4}\Delta_O^4
 &&\bigl(\because\ \blkref{claim_dispersion_special_mode_squares}\bigr)\\
+&=\prod_{O\in\mathfrak M_L^{a,b}}\Delta_O^{|O|}
+&&\bigl(\because\ \blkref{claim_mode_inversion_orbit_cardinality}\bigr)\\
 &=\prod_{O\in\mathfrak M_L^{a,b}}\prod_{m\in O}\Delta(x;m)
-&&\bigl(\because\ \blkref{claim_mode_inversion_orbit_cardinality}\text{ と }\blkref{claim_dispersion_inversion_invariant}\bigr)\\
+&&\bigl(\because\ \blkref{claim_dispersion_inversion_invariant}\bigr)\\
 &=\prod_{m\in\mathcal K}\Delta(x;m)
 &&\bigl(\because\ \mathfrak M_L^{a,b}\text{ は }\mathcal K\text{ の分割}\bigr)\\
 &=D_L^{a,b}(x)
