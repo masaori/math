@@ -37,6 +37,11 @@ def broken_count(a, b, sigma):
     return sum(ZZ(sigma[u] != sigma[v]) for u, v in map(endpoints, open_edges(a, b)))
 
 
+def broken_edges(a, b, sigma):
+    return [edge for edge in open_edges(a, b)
+            if sigma[endpoints(edge)[0]] != sigma[endpoints(edge)[1]]]
+
+
 R = PolynomialRing(ZZ, 'x')
 x = R.gen()
 
@@ -88,6 +93,12 @@ def check_first_direction(a, b, c, q):
             rho = glue_first(a, b, c, sigma, tau)
             seam = seam_first(a, b, sigma, tau)
             assert 0 <= seam <= b
+            assert broken_count(a + c, b, rho) == len(broken_edges(a + c, b, rho))
+            assert len(broken_edges(a + c, b, rho)) == (
+                len(broken_edges(a, b, sigma)) + len(broken_edges(c, b, tau)) + seam
+            )
+            assert len(broken_edges(a, b, sigma)) == broken_count(a, b, sigma)
+            assert len(broken_edges(c, b, tau)) == broken_count(c, b, tau)
             assert broken_count(a + c, b, rho) == (
                 broken_count(a, b, sigma) + broken_count(c, b, tau) + seam
             )
@@ -116,6 +127,12 @@ def check_second_direction(a, b, c, q):
             rho = glue_second(a, b, c, sigma, tau)
             seam = seam_second(a, b, sigma, tau)
             assert 0 <= seam <= a
+            assert broken_count(a, b + c, rho) == len(broken_edges(a, b + c, rho))
+            assert len(broken_edges(a, b + c, rho)) == (
+                len(broken_edges(a, b, sigma)) + len(broken_edges(a, c, tau)) + seam
+            )
+            assert len(broken_edges(a, b, sigma)) == broken_count(a, b, sigma)
+            assert len(broken_edges(a, c, tau)) == broken_count(a, c, tau)
             assert broken_count(a, b + c, rho) == (
                 broken_count(a, b, sigma) + broken_count(a, c, tau) + seam
             )

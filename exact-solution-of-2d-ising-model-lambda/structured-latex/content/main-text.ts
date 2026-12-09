@@ -69274,11 +69274,19 @@ Z^{\mathrm{op}}_{a,b}(q)
                           ref("def_open_rectangle_edges"),
                           "）。したがって破れボンド集合もこの三つへ互いに交わらず分かれ、",
                         ]),
-                        displayMath(String.raw`b^{\mathrm{op}}_{a+c,b}(\rho_{\sigma,\tau})
-=b^{\mathrm{op}}_{a,b}(\sigma)
+                        displayMath(String.raw`\begin{aligned}
+b^{\mathrm{op}}_{a+c,b}(\rho_{\sigma,\tau})
+&=\bigl|B^{\mathrm{op}}_{a+c,b}(\rho_{\sigma,\tau})\bigr|
+&&\bigl(\because\ \blkref{def_open_rectangle_broken_bond_count}\bigr)\\
+&=\bigl|B^{\mathrm{op}}_{a,b}(\sigma)\bigr|
++\bigl|B^{\mathrm{op}}_{c,b}(\tau)\bigr|
++s^{\leftrightarrow}_{a,c;b}(\sigma,\tau)
+&&\bigl(\because\ \blkref{def_open_rectangle_edges}\text{ と直前の辺集合の分割}\bigr)\\
+&=b^{\mathrm{op}}_{a,b}(\sigma)
 +b^{\mathrm{op}}_{c,b}(\tau)
 +s^{\leftrightarrow}_{a,c;b}(\sigma,\tau)
-\qquad\bigl(\because\ \blkref{def_open_rectangle_edges}\text{ と }\blkref{def_open_rectangle_broken_bond_count}\bigr)`),
+&&\bigl(\because\ \blkref{def_open_rectangle_broken_bond_count}\bigr)
+\end{aligned}`),
                         paragraph([
                           "よって全単射とこの分解から、",
                         ]),
