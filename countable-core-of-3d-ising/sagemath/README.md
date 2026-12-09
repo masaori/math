@@ -30,6 +30,10 @@ sagemath/
 ## 実行
 
 ```sh
-sage sagemath/check/<対象名>/check.sage
+f=$PWD/sagemath/check/<対象名>/check.sage; sage -c "__file__='$f'; load('$f')"
 node sagemath/tools/verify-check-linkage.ts
 ```
+
+`sage <ファイル>` で起動すると、SageMath の版によって `__file__` が SageMath 本体のファイルを指し、
+`__file__` から読み込み先を作る検算が準備のファイルを見つけられずに落ちる。上のように `__file__` を渡して `load` する。
+各 `overview.md` の実行の節に `sage <ファイル>` と書いてあっても、この形で起動する。

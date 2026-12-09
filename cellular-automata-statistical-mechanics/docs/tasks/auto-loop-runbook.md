@@ -130,7 +130,7 @@ README が指す `structured-latex/research-roadmap.ts` である。
 ```sh
 (cd cellular-automata-statistical-mechanics/structured-latex && pnpm run check)
 (cd cellular-automata-statistical-mechanics/structured-latex && pnpm run build:pdf)
-sage cellular-automata-statistical-mechanics/sagemath/check/<対象名>/check.sage
+f=$PWD/cellular-automata-statistical-mechanics/sagemath/check/<対象名>/check.sage; sage -c "__file__='$f'; load('$f')"
 node cellular-automata-statistical-mechanics/sagemath/tools/verify-check-linkage.ts
 node cellular-automata-statistical-mechanics/sagemath/tools/verify-tooling-tests.ts
 bash cellular-automata-statistical-mechanics/scripts/verify-roadmap-artifact.sh

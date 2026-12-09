@@ -140,7 +140,7 @@ Galois 群の超八面体上限は**すべて確定済み**であり、測る前
 ```sh
 (cd structured-latex && npm run check)       # 生成物の鮮度 → 型検査 → 実行時検証 → ノート非混入
 (cd structured-latex && npm run build:pdf)   # PDF まで組めること（組めない文字・未解決参照を検出）
-sage sagemath/check/<対象名>/check.sage       # その回で触れた検証
+f=$PWD/sagemath/check/<対象名>/check.sage; sage -c "__file__='$f'; load('$f')"   # その回で触れた検証
 node sagemath/tools/verify-check-linkage.ts  # 検証 ↔ 証明の対応
 (cd lean && lake build)                      # Lean が通ること
 (cd lean && bash scripts/check-no-sorry.sh)  # 入口からの import・sorry 非依存・登録漏れ

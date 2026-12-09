@@ -1,5 +1,6 @@
 #!/usr/bin/env python
-# SageMath 検算の全数掃引。sage -python から起動する。
+# SageMath 検算の全数掃引。SageMath の Python（`sage -python`、それが無い版では SageMath を入れた環境の
+# `python`）から起動する。ワーカーは driver と同じ Python で起動する。
 #
 # 目的: 1 本ごとに sage プロセスを起こすと起動時間（約 24 秒）が支配的になるため、
 # ワーカー 1 プロセスの中で各検算を隔離名前空間へ load する。分割を静的に決めると
@@ -711,7 +712,7 @@ def driver_main(args):
         open(result_path, 'w').close()
         log_path = os.path.join(outdir, 'worker-{}.log'.format(w))
         cmd = [
-            'sage', '-python', self_path, 'worker',
+            sys.executable, self_path, 'worker',
             '--list', list_path, '--counter', counter_path,
             '--result', result_path, '--worker', str(w),
             '--timeout', str(args.timeout),

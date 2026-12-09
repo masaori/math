@@ -404,7 +404,7 @@ Lean だけが未了なら `done` にせず `記述と SageMath まで` と書�
 ```sh
 (cd structured-latex && npm run check)          # 生成物の鮮度 → 型検査 → 実行時検証 → 負テスト
 (cd structured-latex && npm run build:pdf)      # PDF まで組めること（組めない文字・未解決参照を検出）
-sage sagemath/check/<対象名>/check.sage          # その tick で触れた検証
+f=$PWD/sagemath/check/<対象名>/check.sage; sage -c "__file__='$f'; load('$f')"   # その tick で触れた検証
 node sagemath/tools/verify-check-linkage.ts     # 検証 ↔ 証明 の対応
 (cd lean && bash scripts/use-shared-dependencies.sh && bash scripts/seed-build-from-other-worktrees.sh && lake build)   # lean/ に中身がある場合
 (cd lean && bash scripts/check-after-build.sh)   # lake build の後。次の五つを同時に起動し、全ての終わりを待つ

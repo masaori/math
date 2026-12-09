@@ -39,6 +39,15 @@
   作らない）。これは [`../tools/verify-check-linkage.ts`](../tools/verify-check-linkage.ts) が
   検査しており、外れたものは「検査されないまま読み飛ばされる」として失敗する。
 
+## 1 本だけ回すとき
+
+```sh
+f=$PWD/sagemath/check/<対象名>/<ファイル>.sage; sage -c "__file__='$f'; load('$f')"
+```
+
+`sage <ファイル>` で起動すると、SageMath の版によって `__file__` が SageMath 本体のファイルを指し、
+`__file__` から読み込み先を作る検算（`_common.sage` を読むものなど）が落ちる。上のように `__file__` を渡して `load` する。
+
 ## 全数掃引の回し方
 
 `sagemath/check/` 配下の `.sage` を 1 本ずつ別の `sage` プロセスで起動すると、起動そのものが
@@ -49,6 +58,9 @@
 ```sh
 sage -python sagemath/tools/sweep_all_checks.py driver --jobs 12 --timeout 600 --outdir /tmp/ca-sage-sweep
 ```
+
+`sage -python` を受け付けない SageMath（`sage` が `-python` を知らない版）では、SageMath を入れた環境の
+`python` で同じ引数を渡して起動する。ワーカーは driver と同じ Python で起動する。
 
 結果は `--outdir` の `result-<ワーカー番号>.jsonl` に 1 本 1 行で残る（`file` / `status` / `seconds`）。
 `status` は `PASS` / `FAIL` / `TIMEOUT` のいずれかで、`--timeout` を超えた検算は握り潰さず

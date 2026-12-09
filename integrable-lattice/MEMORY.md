@@ -153,4 +153,5 @@
 - 構造化テキストの入力言語はリポジトリ直下のシステム（`structured-latex/`）を使い、このプロジェクト固有の `habitat`・`realEscape`・`verification`・`lean` を型と実行時検査で強制する。
   生成器は PDF にも住処と ℝ 脱出を印字する。Typst は `_old/typst/` へ退避済み。
 - `npm run check` の 47 段の検査（被覆・残り段数・閉じる前提・本文の規約・参照の腐り・日英の対応など）。
+- `lean/scripts/check-no-sorry.sh` の依存公理の確認は、一時ファイルを `mktemp` の X 付きの雛形で作る（2026-12-09。X の無い `-t` の雛形は GNU の mktemp で落ち、Linux では依存公理の確認まで届かなかった）。
 - このプロジェクトの 7 スキル（`skills/integrable-lattice-*`）は構造化テキストを前提にし、番号・記号での管理をやめてある（gap-map のセルキーだけ例外。上の「決めていないこと」）。

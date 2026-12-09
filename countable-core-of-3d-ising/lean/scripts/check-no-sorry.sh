@@ -802,7 +802,9 @@ if [ "${#targets[@]}" -eq 0 ]; then
   exit "$status"
 fi
 
-check_file="$(mktemp -t ising3dcut-no-sorry).lean"
+# 雛形の末尾の X は GNU の mktemp が要る（X の無い雛形は落ちる）。lean に渡すファイルは .lean で終える。
+check_dir="$(mktemp -d "${TMPDIR:-/tmp}/ising3dcut-no-sorry.XXXXXX")"
+check_file="$check_dir/check.lean"
 {
   echo "import Ising3DCut"
   for t in "${targets[@]}"; do
@@ -813,10 +815,10 @@ check_file="$(mktemp -t ising3dcut-no-sorry).lean"
 output="$(lake env lean "$check_file" 2>&1)" || {
   echo "NG: 依存公理の確認に失敗した" >&2
   printf '%s\n' "$output" >&2
-  rm -f "$check_file"
+  rm -rf "$check_dir"
   exit 1
 }
-rm -f "$check_file"
+rm -rf "$check_dir"
 
 printf '%s\n' "$output"
 if printf '%s\n' "$output" | grep -q 'sorryAx'; then

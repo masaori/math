@@ -1075,7 +1075,8 @@ targets=(
 
 # 一時ファイルは固定名にしない。固定名だと別 worktree で同時に走った別セッションと
 # 中身を奪い合う（cycle 28 に実際に /tmp のファイル名衝突が起きた）。
-axiom_check_file="$(mktemp -t integrable_lattice_axiom_check).lean"
+# 雛形の末尾の X は GNU の mktemp が要る（X の無い雛形は落ちる）。lean は標準入力から読むので拡張子は要らない。
+axiom_check_file="$(mktemp "${TMPDIR:-/tmp}/integrable_lattice_axiom_check.XXXXXX")"
 trap 'rm -f "$axiom_check_file"' EXIT
 
 {
