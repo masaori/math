@@ -137,9 +137,18 @@ for w in itertools.islice(itertools.product(pool, repeat=6), 200):
         check(Pi[n + 1] == Pi[n] * (t - w[n]), "last factor")
         # j = 0
         check(ac(Pi[n], n + 1) == 0, "coeff bound")
-        chain = [ac(Pi[n + 1], n + 1), ac(Pi[n], n) - w[n] * ac(Pi[n], n + 1), ac(Pi[n], n) - w[n] * 0, ac(Pi[n], n),
-                 ev(n, 0, w), K(1), ev(n + 1, 0, w)]
-        check(all(x == chain[0] for x in chain), "j=0 chain n=%d" % n)
+        es_n0, R_n = es_poly(n, 0)
+        es_succ0, R_succ = es_poly(n + 1, 0)
+        check(es_n0 == R_n(1), "es n,0 unit n=%d" % n)
+        check(es_succ0 == R_succ(1), "es n+1,0 unit n=%d" % n)
+        chain = [ac(Pi[n + 1], n + 1), ac(Pi[n], n) - w[n] * ac(Pi[n], n + 1),
+                 ac(Pi[n], n) - w[n] * 0, ac(Pi[n], n),
+                 (-1)^0 * ev(n, 0, w), (-1)^0 * mev(R_n(1), R_n, w, n),
+                 (-1)^0 * K(1),
+                 (-1)^0 * mev(R_succ(1), R_succ, w, n + 1),
+                 (-1)^0 * ev(n + 1, 0, w)]
+        for i in range(len(chain) - 1):
+            check(chain[i] == chain[i + 1], "j=0 step %d n=%d" % (i, n))
         # 1 ≤ j ≤ n
         for i in range(0, n):
             c0 = ac(Pi[n + 1], (n + 1) - (i + 1))
@@ -153,10 +162,14 @@ for w in itertools.islice(itertools.product(pool, repeat=6), 200):
         d1 = -w[n] * ac(Pi[n], 0)
         d2 = -w[n] * (-1)^n * ev(n, n, w)
         d3 = (-1)^(n + 1) * (0 + w[n] * ev(n, n, w))
-        d4 = (-1)^(n + 1) * (ev(n, n + 1, w) + w[n] * ev(n, n, w))
-        d5 = (-1)^(n + 1) * ev(n + 1, n + 1, w)
+        zero_poly, R_zero = es_poly(n, n + 1)
+        d4 = (-1)^(n + 1) * (mev(R_zero(0), R_zero, w, n) + w[n] * ev(n, n, w))
+        d5 = (-1)^(n + 1) * (ev(n, n + 1, w) + w[n] * ev(n, n, w))
+        d6 = (-1)^(n + 1) * ev(n + 1, n + 1, w)
+        check(zero_poly == R_zero(0), "es_{n,n+1} polynomial zero")
         check(ev(n, n + 1, w) == 0, "es_{n,n+1} = 0")
-        check(d0 == d1 == d2 == d3 == d4 == d5, "top chain n=%d" % n)
+        for i, (lhs, rhs) in enumerate(zip([d0, d1, d2, d3, d4, d5], [d1, d2, d3, d4, d5, d6])):
+            check(lhs == rhs, "top step %d n=%d" % (i, n))
 
 # 対照: 符号 (-1)^j を落とすと一般には一致しない
 w = [K(1), K(2), K(3)]

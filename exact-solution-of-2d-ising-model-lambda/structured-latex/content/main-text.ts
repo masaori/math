@@ -41409,10 +41409,14 @@ N+1
 &&\bigl(\because\ \overline{\mathbb{Q}}\ \text{の零元との積と差}\bigr)\\
 &=(-1)^{0}\cdot\mathrm{mev}_{n,w_{<n}}\bigl(\mathrm{es}_{n,0}\bigr)
 &&\bigl(\because\ \text{帰納法の仮定を}\ j=0\ \text{へ当てる}\bigr)\\
-&=1
-&&\bigl(\because\ \blkref{def_qbar_elementary_symmetric_polynomial}\ \text{より}\ \mathrm{es}_{n,0}=1\text{、}\blkref{def_qbar_multivariate_point_value}\ \text{の値は単位元を}\ 1\ \text{へ送る}\bigr)\\
+&=(-1)^{0}\cdot\mathrm{mev}_{n,w_{<n}}(1)
+&&\bigl(\because\ \blkref{def_qbar_elementary_symmetric_polynomial}\ \text{より}\ \mathrm{es}_{n,0}=1\bigr)\\
+&=(-1)^{0}\cdot1
+&&\bigl(\because\ \blkref{def_qbar_multivariate_point_value}\ \text{の値は単位元を}\ 1\ \text{へ送る}\bigr)\\
+&=(-1)^{0}\cdot\mathrm{mev}_{n+1,w_{<n+1}}(1)
+&&\bigl(\because\ \blkref{def_qbar_multivariate_point_value}\ \text{の値は単位元を}\ 1\ \text{へ送る}\bigr)\\
 &=(-1)^{0}\cdot\mathrm{mev}_{n+1,w_{<n+1}}\bigl(\mathrm{es}_{n+1,0}\bigr)
-&&\bigl(\because\ \text{同じ二つの理由を}\ n+1\ \text{変数で}\bigr)
+&&\bigl(\because\ \blkref{def_qbar_elementary_symmetric_polynomial}\ \text{より}\ \mathrm{es}_{n+1,0}=1\bigr)
 \end{aligned}`),
                           paragraph([
                             "である。",
@@ -41461,8 +41465,10 @@ N+1
 &&\bigl(\because\ n-n=0\ \text{と、帰納法の仮定を}\ j=n\ \text{へ当てる}\bigr)\\
 &=(-1)^{n+1}\cdot\Bigl(0+w(n)\cdot\mathrm{mev}_{n,w_{<n}}\bigl(\mathrm{es}_{n,n}\bigr)\Bigr)
 &&\bigl(\because\ -(-1)^{n}=(-1)^{n+1}\ \text{と}\ \overline{\mathbb{Q}}\ \text{の四則}\bigr)\\
+&=(-1)^{n+1}\cdot\Bigl(\mathrm{mev}_{n,w_{<n}}(0)+w(n)\cdot\mathrm{mev}_{n,w_{<n}}\bigl(\mathrm{es}_{n,n}\bigr)\Bigr)
+&&\bigl(\because\ \blkref{def_qbar_multivariate_point_value}\ \text{の値は零元を}\ 0\ \text{へ送る}\bigr)\\
 &=(-1)^{n+1}\cdot\Bigl(\mathrm{mev}_{n,w_{<n}}\bigl(\mathrm{es}_{n,n+1}\bigr)+w(n)\cdot\mathrm{mev}_{n,w_{<n}}\bigl(\mathrm{es}_{n,n}\bigr)\Bigr)
-&&\bigl(\because\ n+1>n\ \text{なので}\ \blkref{def_qbar_elementary_symmetric_polynomial}\ \text{より}\ \mathrm{es}_{n,n+1}=0\text{、}\blkref{def_qbar_multivariate_point_value}\ \text{の値は零元を}\ 0\ \text{へ送る}\bigr)\\
+&&\bigl(\because\ n+1>n\ \text{なので}\ \blkref{def_qbar_elementary_symmetric_polynomial}\ \text{より}\ \mathrm{es}_{n,n+1}=0\bigr)\\
 &=(-1)^{n+1}\cdot\mathrm{mev}_{n+1,w_{<n+1}}\bigl(\mathrm{es}_{n+1,n+1}\bigr)
 &&\bigl(\because\ \blkref{claim_point_value_elementary_symmetric_last_split}\ \text{を}\ \alpha=w_{<n+1},\ j=n\ \text{へ当てる}\bigr)
 \end{aligned}`),
