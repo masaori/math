@@ -14944,12 +14944,13 @@ N_{k,l}
                     proof: [
                       paragraph(["各 ", math(String.raw`k\in\mathcal K`), "、", math(String.raw`\tau\in\operatorname{Perm}(\mathcal J_k)`), " に対して ", math(String.raw`t_k(\tau):=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\tau))}\prod_{i\in\mathcal J_k}B^{(k)}_{i,\tau(i)}`), " と置く。全ての和と積は有限である。"]),
                       paragraph(["和の積の分配には ", ref("claim_polynomial_product_of_sums"), " を、", math(String.raw`\mathcal A:=\mathcal K`), "、選択集合 ", math(String.raw`\mathcal B_k:=\operatorname{Perm}(\mathcal J_k)`), "、", math(String.raw`g(k,\tau):=t_k(\tau)`), " として使う。このとき ", math(String.raw`\mathfrak F(\mathcal K)`), " は置換の組の全体 ", math(String.raw`\prod_k\operatorname{Perm}(\mathcal J_k)`), " である。空のファイバーにも空置換が一つある。"]),
+                      paragraph(["この式変形で使う ", math(String.raw`\operatorname{Glue}`), " は ", ref("claim_block_preserving_permutation_bijection"), " の逆写像である。"]),
                       displayMath(String.raw`\begin{aligned}
 \det_x(B)
 &=\sum_{\boldsymbol\tau\in\prod_k\operatorname{Perm}(\mathcal J_k)}
   \widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\operatorname{Glue}(\boldsymbol\tau)))}
   \prod_{i\in\mathcal J}B_{i,\operatorname{Glue}(\boldsymbol\tau)(i)}
-&&(\because\ \blkref{claim_block_diagonal_determinant_fiber_reindex},\ \operatorname{Glue}\text{ は }\blkref{claim_block_preserving_permutation_bijection}\text{ の逆写像})\\
+&&(\because\ \blkref{claim_block_diagonal_determinant_fiber_reindex})\\
 &=\sum_{\boldsymbol\tau\in\prod_k\operatorname{Perm}(\mathcal J_k)}
   \prod_{k\in\mathcal K}\left(
     \widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\tau_k))}
