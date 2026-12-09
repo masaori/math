@@ -55,14 +55,23 @@ for f0 in samples:
         alpha += [rt] * mult
     check(len(alpha) == d and prod(t - a for a in alpha) == f, "f = ∏_{r<d}(t - α(r))")
     check(len(alpha) == 2^k * m, "番号の数は 2^k·m")
-    # 出発点の段: 奇数個の因子の積で ac_{m'}(Π) = (-1)^0·es_0 = 1、上の係数は零、根は因子の根
+    # 出発点の段: 奇数個の因子の積の最高次係数と根を確かめる
     for mprime in [1, 3, 5, 7]:
         if mprime > d:
             continue
         beta = alpha[:mprime]
         Pi = prod(t - b for b in beta)
-        check(Pi[mprime] == Pi[mprime - 0] and Pi[mprime - 0] == (-1)^0 * 1 and (-1)^0 * 1 == 1,
-              "ac_{m'}(Π) の三行の式鎖")
+        M = PolynomialRing(Lf, mprime, 'v')
+        es0 = M.one()
+        value_es0 = es0.subs({M.gen(r): beta[r] for r in range(mprime)})
+        value_one = M.one().subs({M.gen(r): beta[r] for r in range(mprime)})
+        check(Pi[mprime] == Pi[mprime - 0], "ac_{m'}(Π) = ac_{m'-0}(Π)")
+        check(Pi[mprime - 0] == (-1)^0 * value_es0, "係数と基本対称式の値")
+        check(es0 == M.one() and (-1)^0 * value_es0 == (-1)^0 * value_one,
+              "es_{m',0} = 1 の代入")
+        check(value_one == Lf.one() and (-1)^0 * value_one == (-1)^0 * Lf.one(),
+              "多変数代入は単位元を保存")
+        check((-1)^0 * Lf.one() == Lf.one(), "(-1)^0 = 1")
         check(all(Pi[kk] == 0 for kk in range(mprime + 1, mprime + 4)), "k > m' で ac_k(Π) = 0")
         for z, _ in Pi.roots():
             idx = [r for r in range(mprime) if beta[r] == z]

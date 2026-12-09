@@ -44701,8 +44701,12 @@ d
 &&\bigl(\because\ m'-0=m'\bigr)\\
 &=(-1)^{0}\cdot\mathrm{mev}_{m',\beta_{<m'}}\bigl(\mathrm{es}_{m',0}\bigr)
 &&\bigl(\because\ \blkref{claim_linear_factor_product_coefficient_elementary_symmetric}\text{ を }w=\beta,\ n=m',\ j=0\text{ へ当てる}\bigr)\\
+&=(-1)^{0}\cdot\mathrm{mev}_{m',\beta_{<m'}}(1)
+&&\bigl(\because\ \blkref{def_qbar_elementary_symmetric_polynomial}\text{ より }\mathrm{es}_{m',0}=1\bigr)\\
+&=(-1)^{0}\cdot1
+&&\bigl(\because\ \blkref{def_qbar_multivariate_point_value}\text{ の値は単位元を }1\text{ へ送る}\bigr)\\
 &=1
-&&\bigl(\because\ \blkref{def_qbar_elementary_symmetric_polynomial}\text{ より }\mathrm{es}_{m',0}=1\text{、}\blkref{def_qbar_multivariate_point_value}\text{ の値は単位元を }1\text{ へ送る}\bigr)
+&&\bigl(\because\ (-1)^0=1\bigr)
 \end{aligned}`),
                           paragraph([
                             "なので ",
