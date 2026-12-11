@@ -19726,7 +19726,7 @@ A_{i,m(i)}&=A_{q_m(i)_1,q_m(i)_2}
                       "Ising2DLambda.AlgebraicEigenvalue.matchingPairWordMap_from_necSuf",
                     ],
                     statement: [
-                      paragraph([ref("claim_matching_pair_entry_product"), " の線型順序を持つ有限集合 ", math(String.raw`\mathcal J`), "、二つの相手写像 ", math(String.raw`\tau,\upsilon:\mathcal J\to\mathcal J`), "、第一色 ", math(String.raw`C\subseteq\mathcal J`), "、置換 ", math(String.raw`\sigma\in\operatorname{Perm}(\mathcal J)`), " を取る。", math(String.raw`w=[c_1,\ldots,c_m]`), " は ", math(String.raw`C`), " の元を重複なくすべて並べた有限列、", math(String.raw`m=|C|\in\mathbb N`), " とする。次の二つは ", math(String.raw`\mathcal J`), " の元の有限列である。"]),
+                      paragraph([ref("claim_matching_pair_entry_product"), " の線型順序を持つ有限集合 ", math(String.raw`\mathcal J`), "、二つの相手写像 ", math(String.raw`\tau,\upsilon:\mathcal J\to\mathcal J`), "、第一色 ", math(String.raw`C\subseteq\mathcal J`), " を取る。", ref("def_matching_pair_successor"), " の後続写像を ", math(String.raw`\sigma:=\sigma_{\tau,\upsilon}\in\operatorname{Perm}(\mathcal J)`), " と置く（", ref("claim_matching_pair_permutation"), "）。", math(String.raw`w=[c_1,\ldots,c_m]`), " は ", math(String.raw`C`), " の元を重複なくすべて並べた有限列、", math(String.raw`m=|C|\in\mathbb N`), " とする。次の二つは ", math(String.raw`\mathcal J`), " の元の有限列である。"]),
                       displayMath(String.raw`\begin{aligned}
 W_{\tau}(w)&:=[c_1,\tau(c_1),\ldots,c_m,\tau(c_m)],\\
 W_{\upsilon}(w)&:=[\tau(c_1),\upsilon(\tau(c_1)),\ldots,\tau(c_m),\upsilon(\tau(c_m))].
