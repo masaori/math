@@ -87,8 +87,10 @@ theorem latticeInternalTurning_repeat_difference {n : ℕ} (u : Fin n → ℤ ×
     (hn : 0 < n) (hc : 0 < c) :
     internalAdjacentSum latticeStepTurning ((c + 1) * n) (repeatedLatticeWord u) -
         internalAdjacentSum latticeStepTurning (c * n) (repeatedLatticeWord u) =
-      internalAdjacentSum latticeStepTurning n (extendLatticeWord u) +
-        latticeStepTurning (extendLatticeWord u (n - 1)) (extendLatticeWord u 0) := by
+      cyclicAdjacentSum latticeStepTurning n (extendLatticeWord u) := by
+  -- 本文の循環隣接和 C の定義（内部和と閉じる接合の和）を開く。
+  change _ = internalAdjacentSum latticeStepTurning n (extendLatticeWord u) +
+    latticeStepTurning (extendLatticeWord u (n - 1)) (extendLatticeWord u 0)
   rw [latticeInternalTurning_repeat_succ u c hn hc]
   calc
     _ = latticeStepTurning (extendLatticeWord u (n - 1)) (extendLatticeWord u 0) +

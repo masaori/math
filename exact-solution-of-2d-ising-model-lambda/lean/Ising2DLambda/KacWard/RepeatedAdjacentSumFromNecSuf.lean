@@ -10,8 +10,7 @@ theorem latticeInternalTurning_repeat_difference_from_necSuf
     {n : ℕ} (u : Fin n → ℤ × ℤ) (c : ℕ) (hn : 0 < n) (hc : 0 < c) :
     internalAdjacentSum latticeStepTurning ((c + 1) * n) (repeatedLatticeWord u) -
         internalAdjacentSum latticeStepTurning (c * n) (repeatedLatticeWord u) =
-      internalAdjacentSum latticeStepTurning n (extendLatticeWord u) +
-        latticeStepTurning (extendLatticeWord u (n - 1)) (extendLatticeWord u 0) := by
+      cyclicAdjacentSum latticeStepTurning n (extendLatticeWord u) := by
   exact internalAdjacentSum_repeat_difference_necSuf latticeStepTurning
     (extendLatticeWord u) n c hn hc
 

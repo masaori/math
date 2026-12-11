@@ -21,14 +21,10 @@ theorem fourPartRepeated_cyclicTurning_difference
         (joinDirectionSequence U (extendLatticeWord v) (k * m)) R (k * m + b))
       (extendLatticeWord x) (k * m + b + k * n)
     let N := fun k => k * m + b + k * n + d
-    (internalAdjacentSum latticeStepTurning (N (c + 1)) (z (c + 1)) +
-        latticeStepTurning (z (c + 1) (N (c + 1) - 1)) (z (c + 1) 0)) -
-      (internalAdjacentSum latticeStepTurning (N c) (z c) +
-        latticeStepTurning (z c (N c - 1)) (z c 0)) =
-      (internalAdjacentSum latticeStepTurning m (extendLatticeWord u) +
-        latticeStepTurning (extendLatticeWord u (m - 1)) (extendLatticeWord u 0)) +
-      (internalAdjacentSum latticeStepTurning n (extendLatticeWord r) +
-        latticeStepTurning (extendLatticeWord r (n - 1)) (extendLatticeWord r 0)) := by
+    cyclicAdjacentSum latticeStepTurning (N (c + 1)) (z (c + 1)) -
+        cyclicAdjacentSum latticeStepTurning (N c) (z c) =
+      cyclicAdjacentSum latticeStepTurning m (extendLatticeWord u) +
+        cyclicAdjacentSum latticeStepTurning n (extendLatticeWord r) := by
   dsimp only
   let U := repeatedLatticeWord u
   let V := extendLatticeWord v
@@ -97,6 +93,7 @@ theorem fourPartRepeated_cyclicTurning_difference
       repeatedLatticeWord_last r k hn hk
     have hfour := fourPart_latticeCyclicTurning (k * m) b (k * n) d Uk v Rk x hkm hb hkn hd
     dsimp only at hfour
+    change internalAdjacentSum latticeStepTurning _ _ + latticeStepTurning _ _ = _ at hfour
     calc
       _ = internalAdjacentSum latticeStepTurning (k * m) U +
             latticeStepTurning (U (k * m - 1)) (V 0) +
@@ -117,15 +114,12 @@ theorem fourPartRepeated_cyclicTurning_difference
           internalAdjacentSum latticeStepTurning (c * n) R) := by
       rw [hparts (c + 1) (by omega), hparts c hc]
       omega
-    _ = (internalAdjacentSum latticeStepTurning m (extendLatticeWord u) +
-          latticeStepTurning (extendLatticeWord u (m - 1)) (extendLatticeWord u 0)) +
+    _ = cyclicAdjacentSum latticeStepTurning m (extendLatticeWord u) +
         (internalAdjacentSum latticeStepTurning ((c + 1) * n) R -
           internalAdjacentSum latticeStepTurning (c * n) R) := by
       rw [latticeInternalTurning_repeat_difference u c hm hc]
-    _ = (internalAdjacentSum latticeStepTurning m (extendLatticeWord u) +
-          latticeStepTurning (extendLatticeWord u (m - 1)) (extendLatticeWord u 0)) +
-        (internalAdjacentSum latticeStepTurning n (extendLatticeWord r) +
-          latticeStepTurning (extendLatticeWord r (n - 1)) (extendLatticeWord r 0)) := by
+    _ = cyclicAdjacentSum latticeStepTurning m (extendLatticeWord u) +
+        cyclicAdjacentSum latticeStepTurning n (extendLatticeWord r) := by
       rw [latticeInternalTurning_repeat_difference r c hn hc]
 
 end Ising2DLambda.KacWard

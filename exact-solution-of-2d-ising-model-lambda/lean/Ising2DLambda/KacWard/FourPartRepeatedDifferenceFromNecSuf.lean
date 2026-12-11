@@ -18,14 +18,10 @@ theorem fourPartRepeated_cyclicTurning_difference_from_necSuf
         (joinDirectionSequence U (extendLatticeWord v) (k * m)) R (k * m + b))
       (extendLatticeWord x) (k * m + b + k * n)
     let N := fun k => k * m + b + k * n + d
-    (internalAdjacentSum latticeStepTurning (N (c + 1)) (z (c + 1)) +
-        latticeStepTurning (z (c + 1) (N (c + 1) - 1)) (z (c + 1) 0)) -
-      (internalAdjacentSum latticeStepTurning (N c) (z c) +
-        latticeStepTurning (z c (N c - 1)) (z c 0)) =
-      (internalAdjacentSum latticeStepTurning m (extendLatticeWord u) +
-        latticeStepTurning (extendLatticeWord u (m - 1)) (extendLatticeWord u 0)) +
-      (internalAdjacentSum latticeStepTurning n (extendLatticeWord r) +
-        latticeStepTurning (extendLatticeWord r (n - 1)) (extendLatticeWord r 0)) := by
+    cyclicAdjacentSum latticeStepTurning (N (c + 1)) (z (c + 1)) -
+        cyclicAdjacentSum latticeStepTurning (N c) (z c) =
+      cyclicAdjacentSum latticeStepTurning m (extendLatticeWord u) +
+        cyclicAdjacentSum latticeStepTurning n (extendLatticeWord r) := by
   exact fourPartRepeated_cyclicAdjacentSum_difference_necSuf latticeStepTurning
     (extendLatticeWord u) (extendLatticeWord v) (extendLatticeWord r) (extendLatticeWord x)
     m b n d c hm hb hn hd hc

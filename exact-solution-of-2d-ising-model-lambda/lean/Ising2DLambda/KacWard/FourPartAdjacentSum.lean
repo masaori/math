@@ -63,8 +63,7 @@ theorem fourPart_latticeCyclicTurning (a b c d : ℕ)
     let uv := joinDirectionSequence (extendLatticeWord u) (extendLatticeWord v) a
     let uvw := joinDirectionSequence uv (extendLatticeWord w) (a + b)
     let z := joinDirectionSequence uvw (extendLatticeWord x) (a + b + c)
-    internalAdjacentSum latticeStepTurning (a + b + c + d) z +
-        latticeStepTurning (z (a + b + c + d - 1)) (z 0) =
+    cyclicAdjacentSum latticeStepTurning (a + b + c + d) z =
       internalAdjacentSum latticeStepTurning a (extendLatticeWord u) +
         latticeStepTurning ((extendLatticeWord u) (a - 1)) ((extendLatticeWord v) 0) +
       internalAdjacentSum latticeStepTurning b (extendLatticeWord v) +
@@ -74,6 +73,8 @@ theorem fourPart_latticeCyclicTurning (a b c d : ℕ)
       internalAdjacentSum latticeStepTurning d (extendLatticeWord x) +
         latticeStepTurning ((extendLatticeWord x) (d - 1)) ((extendLatticeWord u) 0) := by
   dsimp only
+  -- 本文の循環隣接和 C の定義（内部和と閉じる接合の和）を開く。
+  change internalAdjacentSum latticeStepTurning (a + b + c + d) _ + latticeStepTurning _ _ = _
   have huv : joinDirectionSequence (extendLatticeWord u) (extendLatticeWord v) a (a + b - 1) = (extendLatticeWord v) (b - 1) := by
     simp [joinDirectionSequence, show ¬a + b - 1 < a by omega,
       show a + b - 1 - a = b - 1 by omega]

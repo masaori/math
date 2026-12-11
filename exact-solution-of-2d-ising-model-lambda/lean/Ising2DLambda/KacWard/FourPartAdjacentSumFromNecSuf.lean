@@ -22,8 +22,7 @@ theorem fourPart_latticeCyclicTurning_from_necSuf
     let uv := joinDirectionSequence (extendLatticeWord u) (extendLatticeWord v) a
     let uvw := joinDirectionSequence uv (extendLatticeWord w) (a + b)
     let z := joinDirectionSequence uvw (extendLatticeWord x) (a + b + c)
-    internalAdjacentSum latticeStepTurning (a + b + c + d) z +
-        latticeStepTurning (z (a + b + c + d - 1)) (z 0) =
+    cyclicAdjacentSum latticeStepTurning (a + b + c + d) z =
       internalAdjacentSum latticeStepTurning a (extendLatticeWord u) +
         latticeStepTurning ((extendLatticeWord u) (a - 1)) ((extendLatticeWord v) 0) +
       internalAdjacentSum latticeStepTurning b (extendLatticeWord v) +
