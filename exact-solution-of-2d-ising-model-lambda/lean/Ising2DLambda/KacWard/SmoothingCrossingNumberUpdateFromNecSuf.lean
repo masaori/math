@@ -55,19 +55,13 @@ theorem smoothing_crossing_number_update_from_necSuf {m : ℕ} {V : Type}
   have hafter : vertexCount visit' (vertex a) = (axisZero - 1) * (axisOne - 1) := by
     simpa [vertexCount, axisZero, axisOne] using
       (smoothing_vertex_crossing_number_update vertex visit visit' a b hcross hother ha hb)
-  have hlocal : vertexCount visit (vertex a) + 1 =
-      vertexCount visit' (vertex a) + axisZero + axisOne := by
-    rw [hbefore, hafter, hzero, hone]
-    simp only [Nat.add_sub_cancel, Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]
-    omega
   have hvertexOther : ∀ w, w ≠ vertex a → vertexCount visit' w = vertexCount visit w := by
     intro w hw
     simpa [vertexCount] using
       (smoothing_other_vertex_crossing_invariance vertex visit visit' a b hcross hother ha hb w
         (Ne.symm hw))
-  change crossingCount visit + 1 = crossingCount visit' + axisZero + axisOne
-  rw [hdecomp, hdecomp']
-  exact single_fiber_update_sum_necSuf (vertexCount visit) (vertexCount visit') (vertex a)
-    axisZero axisOne hlocal hvertexOther
+  exact single_fiber_update_sum_necSuf (crossingCount visit) (crossingCount visit')
+    (vertexCount visit) (vertexCount visit') (vertex a) axisZero axisOne
+    hdecomp hdecomp' hbefore hafter (by omega) (by omega) hvertexOther
 
 end Ising2DLambda.KacWard
