@@ -44,9 +44,6 @@ theorem rootedTree_has_nonrootLeaf {V : Type*} [Fintype V] [Nontrivial V]
     exact hxy (hxr.trans hyr.symm)
   · exact ⟨x, p.snd, hxr, p.adj_snd hnotnil, hstart⟩
 
-end Ising2DLambda.NecSuf.Tools
-
-namespace Ising2DLambda.NecSuf.Tools
 
 /-! Necessary-and-sufficient version of `claim_rooted_tree_nonroot_leaf` with the steps of the
 concrete proof: the two ends of a longest path are leaves (by uniqueness of paths in an acyclic

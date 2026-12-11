@@ -48,9 +48,6 @@ theorem nonemptyTreeEdgeSubset_has_leaf {V : Type*} [Fintype V]
       simp at hlong
     exact hH.eq_snd_of_adj_start hp hadj husupp
 
-end Ising2DLambda.NecSuf.Tools
-
-namespace Ising2DLambda.NecSuf.Tools
 
 /-! Necessary-and-sufficient version of `claim_nonempty_tree_edge_subset_has_leaf` with the
 steps of the concrete proof (a longest path through edges of `A`).  The concrete proof uses,
