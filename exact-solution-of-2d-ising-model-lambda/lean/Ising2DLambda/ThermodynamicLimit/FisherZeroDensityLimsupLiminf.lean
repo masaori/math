@@ -1,5 +1,3 @@
-/- 退避: 本文から参照用ノート「格子点数あたりの Fisher 零点数とその上極限・下極限」へ移した定義の具体版
-（元は Ising2DLambda/ThermodynamicLimit/FisherZeroDensityLimsupLiminf.lean）。ビルドの対象ではない。 -/
 /-
 章「熱力学極限」の「格子点数あたりの Fisher 零点数の列の上極限と下極限（実数体への脱出: 完備性）」
 （`def_fisher_zero_density_limsup_liminf`）の具体版。定義ブロックなので必要十分版は置かない。
@@ -16,7 +14,7 @@
 
 住処: ℝ（完備性。`sSup`・`sInf` は上限・下限）。極限の存在（ν̄ = ν_）は主張しない。
 -/
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Ising2DLambda.ThermodynamicLimit.FisherZeroDensityInRationalDisc
 
 namespace Ising2DLambda.ThermodynamicLimit
@@ -40,20 +38,20 @@ theorem fisherZeroDensitySequence_of_ne_zero (L : ℕ) [hL : NeZero L] :
 
 /-- `0 ≤ ν_L(c,r)`（`def_fisher_zero_density_in_rational_disc`）。 -/
 theorem fisherZeroDensitySequence_nonneg (L : ℕ) : 0 ≤ fisherZeroDensitySequence data c r L := by
-  unfold fisherZeroDensitySequence
   by_cases h : L = 0
-  · simp [h]
+  · subst h
+    simp [fisherZeroDensitySequence]
   · haveI : NeZero L := ⟨h⟩
-    rw [dif_neg h]
+    rw [fisherZeroDensitySequence_of_ne_zero data c r L]
     exact fisherZeroDensityInRationalDisc_nonneg L data c r
 
 /-- `ν_L(c,r) ≤ 2`（`claim_fisher_zero_density_in_rational_disc_le_two`）。 -/
 theorem fisherZeroDensitySequence_le_two (L : ℕ) : fisherZeroDensitySequence data c r L ≤ 2 := by
-  unfold fisherZeroDensitySequence
   by_cases h : L = 0
-  · simp [h]
+  · subst h
+    simp [fisherZeroDensitySequence]
   · haveI : NeZero L := ⟨h⟩
-    rw [dif_neg h]
+    rw [fisherZeroDensitySequence_of_ne_zero data c r L]
     exact fisherZeroDensityInRationalDisc_le_two L data c r
 
 /-- 尾部の像 `T_N(c,r) := { ι_{ℚ→ℝ}(ν_L(c,r)) | N ≤ L } ⊂ ℝ`。 -/

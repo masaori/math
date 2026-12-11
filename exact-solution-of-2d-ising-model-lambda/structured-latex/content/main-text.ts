@@ -107381,13 +107381,302 @@ const chapter_fisher_zero_density = defineSection({
                       " の順序の比較（",
                       ref("def_rational_disc"),
                       " の所属の判定）を 1 回ずつ行って数えた自然数であり、実数体も複素数体も現れない。",
-                      "後の零点密度の挟み込み（",
-                      ref("claim_fisher_zero_mult_count_le_edge_bound"),
-                      "）は、この個数を格子点数 ",
+                      "後の零点密度は、この個数を格子点数 ",
                       math(String.raw`L^{2}`),
-                      " の ",
+                      " で割って作る。",
+                    ]),
+                  ],
+                },
+            },
+          },
+          {
+            role: "supporting",
+            element: {
+              kind: "elementGroup",
+              id: "group_of_thermodynamic_limit_def_fisher_zero_density_limsup_liminf",
+              beforeFocus: [
+                {
+                  role: "prerequisiteDefinition",
+                  element:
+                    {
+                      id: "thermodynamic_limit_def_fisher_zero_density_in_rational_disc",
+                      kind: "definition",
+                      title: { text: "有理円板内の格子点数あたりの Fisher 零点数" },
+                      labels: ["def_fisher_zero_density_in_rational_disc"],
+                      habitat: "Q",
+                      lean: [
+                        "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityInRationalDisc",
+                        "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityInRationalDisc_nonneg",
+                      ],
+                      statement: [
+                        paragraph([
+                          math(String.raw`L\ge1`),
+                          "、",
+                          math(String.raw`c=(c_1,c_2)\in\mathbb{Q}\times\mathbb{Q}`),
+                          "、",
+                          math(String.raw`r\in\mathbb{Q}_{>0}`),
+                          " とする。円板 ",
+                          math(String.raw`D(c,r)`),
+                          " に入る有限格子の Fisher 零点の個数 ",
+                          math(String.raw`N_{L}(c,r)\in\mathbb{N}`),
+                          "（",
+                          ref("def_fisher_zero_count_in_rational_disc"),
+                          "）を、格子点数 ",
+                          math(String.raw`L^{2}\in\mathbb{N}`),
+                          "（",
+                          ref("def_lattice"),
+                          " の頂点の個数）で割った有理数を",
+                        ]),
+                        displayMath(String.raw`\nu_{L}(c,r):=\frac{N_{L}(c,r)}{L^{2}}\ \in\ \mathbb{Q}`),
+                        paragraph([
+                          "で定め、有理円板 ",
+                          math(String.raw`D(c,r)`),
+                          " 内の格子点数あたりの Fisher 零点数と呼ぶ。分母は ",
+                          math(String.raw`L\ge1`),
+                          " から ",
+                          math(String.raw`L^{2}\ge1`),
+                          " なので ",
+                          math(String.raw`0`),
+                          " でなく、商は ",
+                          math(String.raw`\mathbb{Q}`),
+                          " の元として定まる。分子は自然数、分母は正の自然数なので ",
+                          math(String.raw`0\le\nu_{L}(c,r)`),
+                          " である。この量は自然数の商であり、実数体も複素数体も現れない。",
+                          "実数体が要るのは、この後で ",
+                          math(String.raw`L`),
+                          " を動かした列 ",
+                          math(String.raw`(\nu_{L}(c,r))_{L\ge1}\subset\mathbb{Q}`),
+                          " の上極限・下極限を取るときであり、そこで初めて脱出を宣言する。",
+                        ]),
+                      ],
+                    },
+                },
+                {
+                  role: "supportingClaim",
+                  element:
+                    {
+                      id: "thermodynamic_limit_claim_fisher_zero_density_in_rational_disc_le_two",
+                      kind: "claim",
+                      title: { text: "有理円板内の格子点数あたりの Fisher 零点数は $2$ を超えない" },
+                      labels: ["claim_fisher_zero_density_in_rational_disc_le_two"],
+                      habitat: "Q",
+                      lean: [
+                        "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityInRationalDisc_le_two",
+                        "Ising2DLambda.NecSuf.ThermodynamicLimit.div_le_two_of_le_of_le_two_mul_necSuf",
+                        "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityInRationalDisc_le_two_from_necSuf",
+                      ],
+                      verification: ["sagemath/check/fisher-zero-density-in-rational-disc-le-two"],
+                      statement: [
+                        paragraph([
+                          math(String.raw`L\ge1`),
+                          "、",
+                          math(String.raw`c\in\mathbb{Q}\times\mathbb{Q}`),
+                          "、",
+                          math(String.raw`r\in\mathbb{Q}_{>0}`),
+                          " とする。有理円板内の格子点数あたりの Fisher 零点数 ",
+                          math(String.raw`\nu_{L}(c,r)\in\mathbb{Q}`),
+                          "（",
+                          ref("def_fisher_zero_density_in_rational_disc"),
+                          "）について",
+                        ]),
+                        displayMath(String.raw`\nu_{L}(c,r)\le2`),
+                        paragraph([
+                          "が成り立つ。上界 ",
+                          math(String.raw`2`),
+                          " は ",
+                          math(String.raw`L`),
+                          "、",
+                          math(String.raw`c`),
+                          "、",
+                          math(String.raw`r`),
+                          " のいずれにもよらない。したがって、",
+                          math(String.raw`c`),
+                          " と ",
+                          math(String.raw`r`),
+                          " を固定して ",
+                          math(String.raw`L`),
+                          " を動かした列 ",
+                          math(String.raw`(\nu_{L}(c,r))_{L\ge1}\subset\mathbb{Q}`),
+                          " は ",
+                          math(String.raw`0`),
+                          " 以上 ",
+                          math(String.raw`2`),
+                          " 以下に収まる（下からの ",
+                          math(String.raw`0`),
+                          " は ",
+                          ref("def_fisher_zero_density_in_rational_disc"),
+                          "）。後の実数体への脱出（上極限・下極限）はこの有界性を引く。",
+                        ]),
+                      ],
+                      proof: [
+                        paragraph([
+                          math(String.raw`L\ge1`),
+                          " から ",
+                          math(String.raw`L^{2}\ge1`),
+                          " なので、",
+                          math(String.raw`\mathbb{Q}`),
+                          " において ",
+                          math(String.raw`0<L^{2}`),
+                          " である。求める不等式は次の一続きの鎖から従う。",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\nu_{L}(c,r)
+&=\frac{N_{L}(c,r)}{L^{2}}
+&&(\because\ \blkref{def_fisher_zero_density_in_rational_disc})\\
+&\le\frac{\lvert\mathcal{F}_{L}\rvert}{L^{2}}
+&&(\because\ N_{L}(c,r)\le\lvert\mathcal{F}_{L}\rvert\ (\blkref{def_fisher_zero_count_in_rational_disc})\text{ を正の分母 }L^{2}\text{ で割る})\\
+&\le\frac{2L^{2}}{L^{2}}
+&&(\because\ \lvert\mathcal{F}_{L}\rvert\le2L^{2}\ (\blkref{claim_fisher_zero_set_finite_card_bound})\text{ を正の分母 }L^{2}\text{ で割る})\\
+&=2
+&&(\because\ L^{2}\ne0\text{ による約分、}\mathbb{Q}\text{ の四則})
+\end{aligned}`),
+                        paragraph([
+                          "この議論は自然数と有理数の大小だけで閉じており、実数体も複素数体も現れない。",
+                        ]),
+                      ],
+                    },
+                },
+              ],
+              focus:
+                {
+                  id: "thermodynamic_limit_def_fisher_zero_density_limsup_liminf",
+                  kind: "definition",
+                  title: { text: "格子点数あたりの Fisher 零点数の列の上極限と下極限（実数体への脱出: 完備性）" },
+                  labels: ["def_fisher_zero_density_limsup_liminf"],
+                  habitat: "R",
+                  realEscape:
+                    "完備性。可算側の列 (ν_L(c,r))_{L≥1} ⊂ ℚ を包含写像 ι_{ℚ→ℝ} で実数体へ送り、その尾部（L ≥ N の項の全体）の上限と下限、さらにそれらの列の下限と上限を取るところで実数体の完備性（空でなく上（下）に有界な部分集合は上限（下限）を持つ）を使う。列の各項が可算側で 0 以上 2 以下であること（def_fisher_zero_density_in_rational_disc・claim_fisher_zero_density_in_rational_disc_le_two）だけを引き、極限の存在は主張しない。",
+                  lean: [
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensitySequence",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensitySequence_of_ne_zero",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensitySequence_nonneg",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensitySequence_le_two",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityTail",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityTail_nonempty",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityTail_bddAbove",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityTail_bddBelow",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityTailSup_nonneg",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityTailInf_le_two",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityTailSupSet",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityTailSupSet_nonempty",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityTailSupSet_bddBelow",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityTailInfSet",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityTailInfSet_nonempty",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityTailInfSet_bddAbove",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityLimsup",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityLiminf",
+                  ],
+                  statement: [
+                    paragraph([
+                      math(String.raw`c\in\mathbb{Q}\times\mathbb{Q}`),
+                      "、",
+                      math(String.raw`r\in\mathbb{Q}_{>0}`),
+                      " を固定する。各 ",
+                      math(String.raw`L\ge1`),
+                      " の有理円板内の格子点数あたりの Fisher 零点数 ",
+                      math(String.raw`\nu_{L}(c,r)\in\mathbb{Q}`),
+                      "（",
+                      ref("def_fisher_zero_density_in_rational_disc"),
+                      "）を、",
+                      ref("def_real_logarithm"),
+                      " の包含写像 ",
+                      math(String.raw`\iota_{\mathbb{Q}\to\mathbb{R}}`),
+                      " で実数体へ送る。ここで実数体を呼び出す。理由は完備性である（このブロックの脱出理由に書いた）。各 ",
+                      math(String.raw`N\ge1`),
+                      " に対し、列の尾部の像を",
+                    ]),
+                    displayMath(String.raw`T_{N}(c,r):=\{\iota_{\mathbb{Q}\to\mathbb{R}}(\nu_{L}(c,r))\in\mathbb{R}\mid L\in\mathbb{N},\ N\le L\}\ \subset\ \mathbb{R}`),
+                    paragraph([
+                      "と書く。この集合は次の三つを満たす。",
+                    ]),
+                    list([
+                      [
+                        "空でない: ",
+                        math(String.raw`L:=N`),
+                        " が条件 ",
+                        math(String.raw`N\le L`),
+                        " を満たすので ",
+                        math(String.raw`\iota_{\mathbb{Q}\to\mathbb{R}}(\nu_{N}(c,r))\in T_{N}(c,r)`),
+                        " である。",
+                      ],
+                      [
+                        "上に有界: 任意の ",
+                        math(String.raw`L\ge N`),
+                        " について、含意の鎖",
+                      ],
+                    ]),
+                    displayMath(String.raw`\begin{aligned}
+&\nu_{L}(c,r)\le2
+&&(\because\ \blkref{claim_fisher_zero_density_in_rational_disc_le_two})\\
+\Longrightarrow\ &\iota_{\mathbb{Q}\to\mathbb{R}}(\nu_{L}(c,r))\le\iota_{\mathbb{Q}\to\mathbb{R}}(2)=2
+&&(\because\ \iota_{\mathbb{Q}\to\mathbb{R}}\text{ は順序を保つ }(\blkref{def_real_logarithm}))
+\end{aligned}`),
+                    paragraph([
+                      "が成り立つので、実数 ",
                       math(String.raw`2`),
-                      " 倍と比べる。",
+                      " が一つの上界である。",
+                    ]),
+                    list([
+                      [
+                        "下に有界: 同じく任意の ",
+                        math(String.raw`L\ge N`),
+                        " について、",
+                        math(String.raw`0\le\nu_{L}(c,r)`),
+                        "（",
+                        ref("def_fisher_zero_density_in_rational_disc"),
+                        "）と順序保存から ",
+                        math(String.raw`0=\iota_{\mathbb{Q}\to\mathbb{R}}(0)\le\iota_{\mathbb{Q}\to\mathbb{R}}(\nu_{L}(c,r))`),
+                        " なので、実数 ",
+                        math(String.raw`0`),
+                        " が一つの下界である。",
+                      ],
+                    ]),
+                    paragraph([
+                      "実数体は完備である（",
+                      ref("def_periodic_free_energy_density_le_one"),
+                      " で使ったのと同じ性質。空でなく上に有界な部分集合は上限をもち、空でなく下に有界な部分集合は下限をもつ）。したがって各 ",
+                      math(String.raw`N\ge1`),
+                      " に対し",
+                    ]),
+                    displayMath(String.raw`s_{N}(c,r):=\sup T_{N}(c,r)\in\mathbb{R},\qquad i_{N}(c,r):=\inf T_{N}(c,r)\in\mathbb{R}`),
+                    paragraph([
+                      "が定まる。上限は元 ",
+                      math(String.raw`\iota_{\mathbb{Q}\to\mathbb{R}}(\nu_{N}(c,r))\in T_{N}(c,r)`),
+                      " 以上なので ",
+                      math(String.raw`0\le s_{N}(c,r)`),
+                      "、下限は同じ元以下なので ",
+                      math(String.raw`i_{N}(c,r)\le2`),
+                      " である。ゆえに集合 ",
+                      math(String.raw`\{s_{N}(c,r)\mid N\ge1\}\subset\mathbb{R}`),
+                      " は空でなく（",
+                      math(String.raw`N=1`),
+                      " の元をもつ）下に有界（下界 ",
+                      math(String.raw`0`),
+                      "）、集合 ",
+                      math(String.raw`\{i_{N}(c,r)\mid N\ge1\}\subset\mathbb{R}`),
+                      " は空でなく上に有界（上界 ",
+                      math(String.raw`2`),
+                      "）である。再び完備性により、",
+                    ]),
+                    displayMath(String.raw`\overline{\nu}(c,r):=\inf\{s_{N}(c,r)\mid N\ge1\}\in\mathbb{R},\qquad \underline{\nu}(c,r):=\sup\{i_{N}(c,r)\mid N\ge1\}\in\mathbb{R}`),
+                    paragraph([
+                      "が定まる。",
+                      math(String.raw`\overline{\nu}(c,r)`),
+                      " を列 ",
+                      math(String.raw`(\nu_{L}(c,r))_{L\ge1}`),
+                      " の上極限、",
+                      math(String.raw`\underline{\nu}(c,r)`),
+                      " をその下極限と呼ぶ。",
+                      "この定義に使ったのは、列の各項が可算側で ",
+                      math(String.raw`0`),
+                      " 以上 ",
+                      math(String.raw`2`),
+                      " 以下であること、包含写像の順序保存、実数体の完備性だけである。",
+                      "列 ",
+                      math(String.raw`(\iota_{\mathbb{Q}\to\mathbb{R}}(\nu_{L}(c,r)))_{L\ge1}`),
+                      " が実数体で収束すること、すなわち ",
+                      math(String.raw`\overline{\nu}(c,r)=\underline{\nu}(c,r)`),
+                      " は、ここでは主張しない。",
                     ]),
                   ],
                 },
@@ -107548,6 +107837,8 @@ N_{L}(c,r)
                   verification: ["sagemath/check/fisher-zero-mult-count-squeeze"],
                   lean: [
                     "Ising2DLambda.ThermodynamicLimit.fisherZeroMultCount_le_edge_bound",
+                    "Ising2DLambda.NecSuf.ThermodynamicLimit.card_le_multiplicity_sum_le_bound_necSuf",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroMultCount_le_edge_bound_from_necSuf",
                   ],
                   statement: [
                     paragraph([
@@ -107601,6 +107892,123 @@ N_{L}(c,r)
                       "これで主張を得た。議論は代数的数係数多項式と自然数の有限和の中で閉じ、",
                       "実数体も複素数体も現れない。",
                     ]),
+                  ],
+                },
+            },
+          },
+        ],
+      },
+    },
+    {
+      role: "subsection",
+      element: {
+        kind: "section",
+        id: "fisher_zero_density_heading_density_upper_bound",
+        labels: [],
+        title: { text: "零点密度の上界" },
+        children: [
+          {
+            role: "primary",
+            element: {
+              kind: "elementGroup",
+              id: "group_of_fisher_zero_density_claim_liminf_limsup_bounds",
+              focus:
+                {
+                  id: "fisher_zero_density_claim_liminf_limsup_bounds",
+                  kind: "claim",
+                  standing: "mainTheorem",
+                  title: { text: "格子点数あたりの Fisher 零点数の下極限と上極限は $0$ 以上 $2$ 以下である（零点密度の上界）" },
+                  labels: ["claim_fisher_zero_density_liminf_limsup_bounds"],
+                  habitat: "R",
+                  realEscape:
+                    "連続極限（L→∞ の上極限・下極限）。扱う量は def_fisher_zero_density_limsup_liminf が実数体の完備性で定めた上極限・下極限であり、ここで新たに使う実数体の性質は、上限・下限の特徴づけ（空でなく上に有界な集合の上限は、その集合の全ての元以上で、全ての上界以下。下限はその逆）と順序の推移律だけである。列の収束は主張しない。",
+                  verification: ["sagemath/check/fisher-zero-density-liminf-limsup-bounds"],
+                  lean: [
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityLiminf_limsup_bounds",
+                    "Ising2DLambda.NecSuf.ThermodynamicLimit.boundedSequence_liminf_limsup_bounds_necSuf",
+                    "Ising2DLambda.ThermodynamicLimit.fisherZeroDensityLiminf_limsup_bounds_from_necSuf",
+                  ],
+                  statement: [
+                    paragraph([
+                      math(String.raw`c\in\mathbb{Q}\times\mathbb{Q}`), "、", math(String.raw`r\in\mathbb{Q}_{>0}`),
+                      " を固定する。格子点数あたりの Fisher 零点数の列 ",
+                      math(String.raw`(\nu_{L}(c,r))_{L\ge1}\subset\mathbb{Q}`),
+                      " の下極限 ", math(String.raw`\underline{\nu}(c,r)\in\mathbb{R}`), " と上極限 ",
+                      math(String.raw`\overline{\nu}(c,r)\in\mathbb{R}`), "（", ref("def_fisher_zero_density_limsup_liminf"),
+                      "）について",
+                    ]),
+                    displayMath(String.raw`0\le\underline{\nu}(c,r)\le\overline{\nu}(c,r)\le2`),
+                    paragraph([
+                      "が成り立つ。すなわち、有理円板 ", math(String.raw`D(c,r)`),
+                      " に入る有限格子の Fisher 零点を格子点数あたりで数えた量は、", math(String.raw`L`),
+                      " を大きくしたときの上極限が ", math(String.raw`2`),
+                      " を超えず、下極限は上極限を超えない。列が実数体で収束すること（",
+                      math(String.raw`\underline{\nu}(c,r)=\overline{\nu}(c,r)`), "）は主張しない。",
+                    ]),
+                  ],
+                  proof: [
+                    paragraph([
+                      "記号は ", ref("def_fisher_zero_density_limsup_liminf"),
+                      " のものを使う。尾部の像を ", math(String.raw`T_{N}(c,r)\subset\mathbb{R}`),
+                      "、その上限と下限を ", math(String.raw`s_{N}(c,r)`), " と ", math(String.raw`i_{N}(c,r)`),
+                      " と書く（", math(String.raw`N\ge1`), "）。準備として次の四つを置く。",
+                    ]),
+                    paragraph([
+                      "尾部の下限と別の尾部の上限の比較: 任意の ", math(String.raw`N,M\ge1`), " に対し ",
+                      math(String.raw`K:=\max(N,M)\in\mathbb{N}`), " と置くと、", math(String.raw`N\le K`), " かつ ",
+                      math(String.raw`M\le K`), " なので ",
+                      math(String.raw`\iota_{\mathbb{Q}\to\mathbb{R}}(\nu_{K}(c,r))\in T_{N}(c,r)\cap T_{M}(c,r)`),
+                      " である。したがって",
+                    ]),
+                    displayMath(String.raw`\begin{aligned}
+i_{N}(c,r)
+&\le\iota_{\mathbb{Q}\to\mathbb{R}}(\nu_{K}(c,r))
+&&(\because\ \text{下限は }T_{N}(c,r)\text{ の元以下}\ (\blkref{def_fisher_zero_density_limsup_liminf}))\\
+&\le s_{M}(c,r)
+&&(\because\ \text{上限は }T_{M}(c,r)\text{ の元以上}\ (\blkref{def_fisher_zero_density_limsup_liminf}))
+\end{aligned}`),
+                    paragraph([
+                      "尾部の下限の下界: 任意の ", math(String.raw`L\ge1`), " について ",
+                      math(String.raw`0\le\nu_{L}(c,r)`), "（", ref("def_fisher_zero_density_in_rational_disc"),
+                      "）と包含写像 ", math(String.raw`\iota_{\mathbb{Q}\to\mathbb{R}}`),
+                      " の順序保存から、", math(String.raw`0`), " は ", math(String.raw`T_{1}(c,r)`),
+                      " の下界である（", ref("def_fisher_zero_density_limsup_liminf"),
+                      " の「下に有界」）。下限は下界以上なので ", math(String.raw`0\le i_{1}(c,r)`), " である。",
+                    ]),
+                    paragraph([
+                      "尾部の上限の上界: 任意の ", math(String.raw`L\ge1`), " について ",
+                      math(String.raw`\nu_{L}(c,r)\le2`), "（", ref("claim_fisher_zero_density_in_rational_disc_le_two"),
+                      "）と包含写像 ", math(String.raw`\iota_{\mathbb{Q}\to\mathbb{R}}`),
+                      " の順序保存から、", math(String.raw`2`), " は ", math(String.raw`T_{1}(c,r)`),
+                      " の上界である（", ref("def_fisher_zero_density_limsup_liminf"),
+                      " の「上に有界」）。上限は上界以下なので ", math(String.raw`s_{1}(c,r)\le2`), " である。",
+                    ]),
+                    paragraph([
+                      "下極限と上極限の比較: 任意の ", math(String.raw`M\ge1`),
+                      " について、尾部の下限と別の尾部の上限の比較により ", math(String.raw`s_{M}(c,r)`),
+                      " は集合 ", math(String.raw`\{i_{N}(c,r)\mid N\ge1\}`),
+                      " の上界であり、上限は上界以下なので ",
+                      math(String.raw`\underline{\nu}(c,r)\le s_{M}(c,r)`),
+                      " である。ゆえに ", math(String.raw`\underline{\nu}(c,r)`), " は集合 ",
+                      math(String.raw`\{s_{M}(c,r)\mid M\ge1\}`),
+                      " の下界であり、下限は下界以上なので ",
+                      math(String.raw`\underline{\nu}(c,r)\le\overline{\nu}(c,r)`), " である（",
+                      ref("def_fisher_zero_density_limsup_liminf"), "）。",
+                    ]),
+                    paragraph(["主張は、左端から始める次の一続きで得る。"]),
+                    displayMath(String.raw`\begin{aligned}
+0
+&\le i_{1}(c,r)
+&&(\because\ \text{上の準備の尾部の下限の下界})\\
+&\le\underline{\nu}(c,r)
+&&(\because\ i_{1}(c,r)\in\{i_{N}(c,r)\mid N\ge1\}\text{ で、上限は元以上}\ (\blkref{def_fisher_zero_density_limsup_liminf}))\\
+&\le\overline{\nu}(c,r)
+&&(\because\ \text{上の準備の下極限と上極限の比較})\\
+&\le s_{1}(c,r)
+&&(\because\ s_{1}(c,r)\in\{s_{N}(c,r)\mid N\ge1\}\text{ で、下限は元以下}\ (\blkref{def_fisher_zero_density_limsup_liminf}))\\
+&\le2
+&&(\because\ \text{上の準備の尾部の上限の上界})
+\end{aligned}`),
                   ],
                 },
             },

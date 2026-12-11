@@ -45,44 +45,6 @@ export default defineNotes([
     ],
   },
   {
-    id: "note_thermodynamic_limit_def_fisher_zero_count_in_rational_disc_density_limsup_liminf_archived",
-    targets: ["def_fisher_zero_count_in_rational_disc", "claim_fisher_zero_mult_count_le_edge_bound"],
-    title: { text: "参照用: 格子点数あたりの Fisher 零点数とその上極限・下極限（本文から退避）" },
-    body: [
-      paragraph([
-        "旧定義「有理円板内の格子点数あたりの Fisher 零点数」、旧主張「有理円板内の格子点数あたりの Fisher 零点数は 2 を超えない」、",
-        "旧定義「格子点数あたりの Fisher 零点数の列の上極限と下極限（実数体への脱出: 完備性）」。",
-        "どの主定理の証明も引かないので本文に置かない。",
-        "零点密度の章の主定理は、", ref("claim_fisher_zero_mult_count_le_edge_bound"),
-        " の個数の挟み込みを自然数の不等式のまま述べており、格子点数で割った有理数も、その列の上極限・下極限も使わない。",
-        "Lean の具体版・必要十分版・導出は lean/archive/thermodynamic-limit-unused-claims/、SageMath の検算は sagemath/archive/fisher-zero-density-in-rational-disc-le-two/ に保管した。",
-      ]),
-      paragraph([
-        math(String.raw`L\ge1`), "、", math(String.raw`c\in\mathbb{Q}\times\mathbb{Q}`), "、",
-        math(String.raw`r\in\mathbb{Q}_{>0}`), " に対し、", ref("def_fisher_zero_count_in_rational_disc"),
-        " の個数を格子点数で割った有理数を",
-      ]),
-      displayMath(String.raw`\nu_{L}(c,r):=\frac{N_{L}(c,r)}{L^{2}}\ \in\ \mathbb{Q}`),
-      paragraph([
-        "と置いていた。", math(String.raw`0\le\nu_{L}(c,r)`), " は自然数の商であることから、",
-        math(String.raw`\nu_{L}(c,r)\le2`), " は ", math(String.raw`N_{L}(c,r)\le\lvert\mathcal{F}_{L}\rvert\le2L^{2}`),
-        " を正の分母 ", math(String.raw`L^{2}`), " で割ることから従う。",
-      ]),
-      paragraph([
-        "上極限・下極限は、列を包含写像 ", math(String.raw`\iota_{\mathbb{Q}\to\mathbb{R}}`),
-        " で実数体へ送り、尾部 ",
-        math(String.raw`T_{N}(c,r):=\{\iota_{\mathbb{Q}\to\mathbb{R}}(\nu_{L}(c,r))\mid N\le L\}`),
-        " の上限 ", math(String.raw`s_{N}`), "・下限 ", math(String.raw`i_{N}`),
-        " を取り（空でなく ", math(String.raw`0`), " と ", math(String.raw`2`), " で上下に有界）、",
-      ]),
-      displayMath(String.raw`\overline{\nu}(c,r):=\inf\{s_{N}(c,r)\mid N\ge1\},\qquad \underline{\nu}(c,r):=\sup\{i_{N}(c,r)\mid N\ge1\}`),
-      paragraph([
-        "と定めていた。実数体への脱出の理由は完備性で、極限の存在 ",
-        math(String.raw`\overline{\nu}(c,r)=\underline{\nu}(c,r)`), " は主張していなかった。",
-      ]),
-    ],
-  },
-  {
     id: "note_thermodynamic_limit_def_finite_free_entropy_density_periodic_bounds_archived",
     targets: ["def_finite_free_entropy_density", "claim_open_square_free_entropy_density_nonnegative", "claim_open_square_free_entropy_density_upper_bound"],
     title: { text: "参照用: 周期境界の有限系の自由エントロピー密度の非負性と上界（本文から退避）" },

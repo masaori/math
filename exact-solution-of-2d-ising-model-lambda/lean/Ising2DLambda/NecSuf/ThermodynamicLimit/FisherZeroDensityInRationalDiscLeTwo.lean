@@ -1,5 +1,3 @@
-/- 退避: 本文から参照用ノート「格子点数あたりの Fisher 零点数とその上極限・下極限」へ移した主張の必要十分版
-（元は Ising2DLambda/NecSuf/ThermodynamicLimit/FisherZeroDensityInRationalDiscLeTwo.lean）。ビルドの対象ではない。 -/
 /-
 「有理円板内の格子点数あたりの Fisher 零点数は 2 を超えない」
 （`claim_fisher_zero_density_in_rational_disc_le_two`）の必要十分版。

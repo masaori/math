@@ -1,5 +1,3 @@
-/- 退避: 本文から参照用ノート「格子点数あたりの Fisher 零点数とその上極限・下極限」へ移した定義と主張の具体版
-（元は Ising2DLambda/ThermodynamicLimit/FisherZeroDensityInRationalDisc.lean）。ビルドの対象ではない。 -/
 /-
 章「熱力学極限」の「有理円板内の格子点数あたりの Fisher 零点数」（`def_fisher_zero_density_in_rational_disc`）と
 「有理円板内の格子点数あたりの Fisher 零点数は 2 を超えない」（`claim_fisher_zero_density_in_rational_disc_le_two`）の具体版。
@@ -43,7 +41,7 @@ theorem fisherZeroDensityInRationalDisc_le_two
   have hL2 : (0 : ℚ) < (L : ℚ) ^ 2 := lattice_size_sq_pos_rat L
   -- N_L ≤ |F_L|（`def_fisher_zero_count_in_rational_disc`）
   have hN : (fisherZeroCountInRationalDisc L data c r : ℚ) ≤ ((FisherZeroSet L).ncard : ℚ) := by
-    exact_mod_cast fisherZeroCountInRationalDisc_le_ncard L data c r
+    exact_mod_cast Set.ncard_le_ncard Set.inter_subset_left (fisherZeroSet_finite_ncard_le L).1
   -- |F_L| ≤ 2 L^2（`claim_fisher_zero_set_finite_card_bound`）
   have hF : ((FisherZeroSet L).ncard : ℚ) ≤ 2 * (L : ℚ) ^ 2 := by
     exact_mod_cast (fisherZeroSet_finite_ncard_le L).2

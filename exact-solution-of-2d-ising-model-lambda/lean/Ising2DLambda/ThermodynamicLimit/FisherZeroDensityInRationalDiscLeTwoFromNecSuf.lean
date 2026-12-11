@@ -1,5 +1,3 @@
-/- 退避: 本文から参照用ノート「格子点数あたりの Fisher 零点数とその上極限・下極限」へ移した主張の導出
-（元は Ising2DLambda/ThermodynamicLimit/FisherZeroDensityInRationalDiscLeTwoFromNecSuf.lean）。ビルドの対象ではない。 -/
 /-
 「有理円板内の格子点数あたりの Fisher 零点数は 2 を超えない」の具体版が、
 必要十分版 `div_le_two_of_le_of_le_two_mul_necSuf` の特殊化として得られることの導出。
@@ -18,7 +16,7 @@ theorem fisherZeroDensityInRationalDisc_le_two_from_necSuf (L : ℕ) [NeZero L]
   NecSuf.ThermodynamicLimit.div_le_two_of_le_of_le_two_mul_necSuf
     (fisherZeroCountInRationalDisc L data c r : ℚ) ((FisherZeroSet L).ncard : ℚ) ((L : ℚ) ^ 2)
     (lattice_size_sq_pos_rat L)
-    (by exact_mod_cast fisherZeroCountInRationalDisc_le_ncard L data c r)
+    (by exact_mod_cast Set.ncard_le_ncard Set.inter_subset_left (fisherZeroSet_finite_ncard_le L).1)
     (by exact_mod_cast (fisherZeroSet_finite_ncard_le L).2)
 
 end Ising2DLambda.ThermodynamicLimit
