@@ -62,34 +62,37 @@ theorem FiniteSimpleGraphEdgeData.toSimpleGraph_le_iff {n : ℕ}
   · intro h u v huv
     exact h huv
 
-/-- The paper's path condition on a list of `m + 1` vertices. -/
-def VertexSimplePathSequence {n : ℕ} (G : FiniteSimpleGraph n)
+/-- The paper's path condition on a list of `m + 1` vertices: consecutive vertices
+form an edge of `G` and no vertex is repeated. -/
+def VertexSimplePathSequence {n : ℕ} (G : FiniteSimpleGraphEdgeData n)
     (m : ℕ) (vertices : List (Fin n)) : Prop :=
-  vertices.length = m + 1 ∧ vertices.IsChain G.Adj ∧ vertices.Nodup
+  vertices.length = m + 1 ∧ vertices.IsChain (fun a b => s(a, b) ∈ G.edges) ∧
+    vertices.Nodup
 
 /-- A walk satisfies the vertex-list definition exactly when it is a simple path. -/
-theorem vertexSimplePathSequence_iff_isPath {n : ℕ} (G : FiniteSimpleGraph n)
-    {u v : Fin n} (p : G.Walk u v) :
+theorem vertexSimplePathSequence_iff_isPath {n : ℕ} (G : FiniteSimpleGraphEdgeData n)
+    {u v : Fin n} (p : G.toSimpleGraph.Walk u v) :
     VertexSimplePathSequence G p.length p.support ↔ p.IsPath := by
-  simp only [VertexSimplePathSequence, p.length_support, p.isChain_adj_support,
-    true_and, p.isPath_def]
+  rw [p.isPath_def]
+  exact ⟨fun h => h.2.2, fun h => ⟨p.length_support, p.isChain_adj_support, h⟩⟩
 
 /-- A nonempty vertex walk with no repeated vertices; a singleton is allowed. -/
 abbrev FiniteSimplePath {n : ℕ} (G : FiniteSimpleGraph n) (u v : Fin n) :=
   {p : G.Walk u v // p.IsPath}
 
-/-- The paper's cycle condition on a list of `m + 1` vertices. -/
-def VertexSimpleCycleSequence {n : ℕ} (G : FiniteSimpleGraph n)
+/-- The paper's cycle condition on a list of `m + 1` vertices: `m ≥ 3`, the first and
+last vertices agree, consecutive vertices form an edge, and the first `m` are distinct. -/
+def VertexSimpleCycleSequence {n : ℕ} (G : FiniteSimpleGraphEdgeData n)
     (m : ℕ) (vertices : List (Fin n)) : Prop :=
-  3 ≤ m ∧ vertices.length = m + 1 ∧ vertices.IsChain G.Adj ∧
+  3 ≤ m ∧ vertices.length = m + 1 ∧ vertices.IsChain (fun a b => s(a, b) ∈ G.edges) ∧
     vertices.dropLast.Nodup ∧ vertices.head? = vertices.reverse.head?
 
 /-- A closed walk satisfies the vertex-list definition exactly when it is a cycle. -/
-theorem vertexSimpleCycleSequence_iff_isCycle {n : ℕ} (G : FiniteSimpleGraph n)
-    {u : Fin n} (p : G.Walk u u) :
+theorem vertexSimpleCycleSequence_iff_isCycle {n : ℕ} (G : FiniteSimpleGraphEdgeData n)
+    {u : Fin n} (p : G.toSimpleGraph.Walk u u) :
     VertexSimpleCycleSequence G p.length p.support ↔ p.IsCycle := by
-  simp only [VertexSimpleCycleSequence, p.length_support, p.isChain_adj_support,
-    true_and]
+  have hchain : p.support.IsChain (fun a b => s(a, b) ∈ G.edges) := p.isChain_adj_support
+  simp only [VertexSimpleCycleSequence, p.length_support, true_and, hchain]
   have hclosed : p.support.head? = p.support.reverse.head? := by
     rw [List.head?_reverse]
     simp [List.head?_eq_some_head, List.getLast?_eq_getLast_of_ne_nil,
@@ -116,25 +119,60 @@ theorem vertexSimpleCycleSequence_iff_isCycle {n : ℕ} (G : FiniteSimpleGraph n
 def FiniteGraphConnected {n : ℕ} (G : FiniteSimpleGraph n) : Prop :=
   Nonempty (Fin n) ∧ ∀ u v : Fin n, Nonempty (FiniteSimplePath G u v)
 
-/-- Connectedness on the paper's finite edge set, using its vertex-sequence path condition. -/
+/-- The paper's connectedness: the vertex set is nonempty and any two vertices `u, v`
+are the first and last vertex of a vertex list satisfying the path condition. -/
 def FiniteGraphConnectedEdgeData {n : ℕ} (G : FiniteSimpleGraphEdgeData n) : Prop :=
-  Nonempty (Fin n) ∧ ∀ u v : Fin n,
-    ∃ p : G.toSimpleGraph.Walk u v,
-      VertexSimplePathSequence G.toSimpleGraph p.length p.support
+  Nonempty (Fin n) ∧ ∀ u v : Fin n, ∃ (m : ℕ) (vertices : List (Fin n)),
+    VertexSimplePathSequence G m vertices ∧ vertices.head? = some u ∧
+      vertices.getLast? = some v
 
 theorem finiteGraphConnectedEdgeData_iff {n : ℕ} (G : FiniteSimpleGraphEdgeData n) :
     FiniteGraphConnectedEdgeData G ↔ FiniteGraphConnected G.toSimpleGraph := by
+  -- A vertex list whose consecutive vertices form edges is the support of a walk.
+  have toWalk : ∀ (vertices : List (Fin n)) (a b : Fin n),
+      vertices.IsChain (fun x y => s(x, y) ∈ G.edges) → vertices.head? = some a →
+        vertices.getLast? = some b →
+          ∃ p : G.toSimpleGraph.Walk a b, p.support = vertices := by
+    intro vertices
+    induction vertices with
+    | nil => intro a b _ ha; simp at ha
+    | cons x rest ih =>
+      intro a b hchain ha hb
+      simp only [List.head?_cons, Option.some.injEq] at ha
+      subst ha
+      cases rest with
+      | nil =>
+        simp only [List.getLast?_singleton, Option.some.injEq] at hb
+        subst hb
+        exact ⟨SimpleGraph.Walk.nil, rfl⟩
+      | cons y rest' =>
+        rw [List.isChain_cons_cons] at hchain
+        have hb' : (y :: rest').getLast? = some b := by
+          simpa [List.getLast?_cons_cons] using hb
+        obtain ⟨q, hq⟩ := ih y b hchain.2 rfl hb'
+        exact ⟨SimpleGraph.Walk.cons hchain.1 q, by simp [hq]⟩
   constructor
   · rintro ⟨hne, hpaths⟩
     refine ⟨hne, ?_⟩
     intro u v
-    obtain ⟨p, hp⟩ := hpaths u v
-    exact ⟨⟨p, (vertexSimplePathSequence_iff_isPath G.toSimpleGraph p).mp hp⟩⟩
+    obtain ⟨m, vertices, hpath, hu, hv⟩ := hpaths u v
+    obtain ⟨p, hp⟩ := toWalk vertices u v hpath.2.1 hu hv
+    have hlen : p.length = m := by
+      have h := p.length_support
+      rw [hp, hpath.1] at h
+      omega
+    have hseq : VertexSimplePathSequence G p.length p.support := by
+      rw [hp, hlen]
+      exact hpath
+    exact ⟨⟨p, (vertexSimplePathSequence_iff_isPath G p).mp hseq⟩⟩
   · rintro ⟨hne, hpaths⟩
     refine ⟨hne, ?_⟩
     intro u v
     obtain ⟨⟨p, hp⟩⟩ := hpaths u v
-    exact ⟨p, (vertexSimplePathSequence_iff_isPath G.toSimpleGraph p).mpr hp⟩
+    refine ⟨p.length, p.support, (vertexSimplePathSequence_iff_isPath G p).mpr hp, ?_, ?_⟩
+    · rw [← p.cons_tail_support]
+      rfl
+    · rw [List.getLast?_eq_getLast_of_ne_nil (by simp), p.getLast_support]
 
 /-- A closed walk with distinct vertices except for its common start and end. -/
 abbrev FiniteSimpleCycle {n : ℕ} (G : FiniteSimpleGraph n) (u : Fin n) :=

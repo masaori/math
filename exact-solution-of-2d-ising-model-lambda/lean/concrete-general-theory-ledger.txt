@@ -21,7 +21,6 @@ GT	Ising2DLambda.KacWard.cellVertexStep_graphAdj	SimpleGraph
 GT	Ising2DLambda.KacWard.edgeConnectedCellSet_actualVertexGraphConnected	SimpleGraph
 GT	Ising2DLambda.KacWard.instFintypeElemSym2SubtypeGridVertexMemFinsetCellVerticesEdgeSetCellVertexGraph	SimpleGraph
 GT	Ising2DLambda.RealEscape.shiftedAngleRiemannSum_tendsto	UniformContinuousOn
-GT	Ising2DLambda.Tools.FiniteGraphConnectedEdgeData	SimpleGraph
 GT	Ising2DLambda.Tools.FiniteInducedSubgraph	SimpleGraph
 GT	Ising2DLambda.Tools.FiniteSimpleCycle	SimpleGraph
 GT	Ising2DLambda.Tools.FiniteSimpleGraph	SimpleGraph
@@ -33,10 +32,7 @@ GT	Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.toSimpleGraph_le_iff	SimpleGrap
 GT	Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph	SimpleGraph
 GT	Ising2DLambda.Tools.FiniteSimplePath	SimpleGraph
 GT	Ising2DLambda.Tools.FiniteSpanningTree	SimpleGraph
-GT	Ising2DLambda.Tools.FiniteTreeEdgeData	SimpleGraph
 GT	Ising2DLambda.Tools.IsEvenEdgeSubsetOf	SimpleGraph
-GT	Ising2DLambda.Tools.VertexSimpleCycleSequence	SimpleGraph
-GT	Ising2DLambda.Tools.VertexSimplePathSequence	SimpleGraph
 GT	Ising2DLambda.Tools.evenEdgeSubset_root_of_other_even	SimpleGraph
 GT	Ising2DLambda.Tools.evenEdgeSubset_treeComplement_injective	SimpleGraph
 GT	Ising2DLambda.Tools.evenEdge_treeComplementBijection	SimpleGraph
