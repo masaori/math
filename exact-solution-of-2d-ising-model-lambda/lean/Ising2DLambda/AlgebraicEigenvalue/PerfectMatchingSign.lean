@@ -176,8 +176,27 @@ theorem matchingWordPermutation_swap (u : List J) (a b : J) (v : List J)
     (h : IsCompleteWord (u ++ a :: b :: v)) :
     matchingWordPermutation (u ++ b :: a :: v) (completeWord_swap u a b v h) =
       finiteTranspositionPerm a b * matchingWordPermutation (u ++ a :: b :: v) h := by
-  simpa only [matchingWord_swap_eq_map u a b v h] using
-    matchingWordPermutation_map (u ++ a :: b :: v) h (finiteTranspositionPerm a b)
+  ext x
+  obtain ⟨k, hk⟩ := List.mem_iff_get.mp (matchingBaseWord_complete.2 x)
+  rw [← hk]
+  change matchingWordPermutation (u ++ b :: a :: v) (completeWord_swap u a b v h)
+      ((matchingBaseWord J).get k) =
+    finiteTranspositionPerm a b
+      (matchingWordPermutation (u ++ a :: b :: v) h ((matchingBaseWord J).get k))
+  calc
+    matchingWordPermutation (u ++ b :: a :: v) (completeWord_swap u a b v h)
+        ((matchingBaseWord J).get k)
+        = (u ++ b :: a :: v).get
+            (finCongr (completeWord_length _ (completeWord_swap u a b v h)) k) :=
+          matchingWordPermutation_apply_get _ _ k
+    _ = finiteTranspositionPerm a b
+          ((u ++ a :: b :: v).get (finCongr (completeWord_length _ h) k)) := by
+            simp only [List.get_eq_getElem, finCongr, ← matchingWord_swap_eq_map u a b v h,
+              List.getElem_map]
+            rfl
+    _ = finiteTranspositionPerm a b
+          (matchingWordPermutation (u ++ a :: b :: v) h ((matchingBaseWord J).get k)) := by
+            rw [matchingWordPermutation_apply_get]
 
 /-- 隣接交換の符号反転。本文の六等号を同順に記す。 -/
 theorem matchingWordSign_swap (u : List J) (a b : J) (v : List J)
