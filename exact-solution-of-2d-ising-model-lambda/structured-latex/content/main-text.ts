@@ -54605,10 +54605,12 @@ O(\tau)
                     paragraph([
                       "である。これを使うと",
                     ]),
+                    displayMath(String.raw`\mathrm{gl}(\alpha)\in\mathfrak{S}^{\mathcal O}_L
+\qquad(\because\ \blkref{claim_orbit_gluing_orbit_preserving})`),
                     displayMath(String.raw`\begin{aligned}
 \bigl(\mathrm{gl}(\alpha)\!\restriction_{O}\bigr)(\tau)
 &=\bigl(\mathrm{gl}(\alpha)\bigr)(\tau)
-&&(\because\ \mathrm{gl}(\alpha)\in\mathfrak{S}^{\mathcal{O}}_L\ (\blkref{claim_orbit_gluing_orbit_preserving})\ \text{に}\ \blkref{def_orbit_restriction}\ \text{を当てる})\\
+&&(\because\ \mathrm{gl}(\alpha)\in\mathfrak{S}^{\mathcal O}_L\ \text{と}\ \blkref{def_orbit_restriction})\\
 &=\bigl(\alpha(O(\tau))\bigr)(\tau)
 &&(\because\ \blkref{def_orbit_gluing})\\
 &=\bigl(\alpha(O)\bigr)(\tau)
