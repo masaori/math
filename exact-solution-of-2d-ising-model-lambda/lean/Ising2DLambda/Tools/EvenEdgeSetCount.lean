@@ -9,7 +9,7 @@ namespace Ising2DLambda.Tools
 /-- A connected finite graph has one even edge subset for each choice of its non-tree edges. -/
 theorem finiteConnectedGraph_evenEdgeSet_count {n : ℕ} (G : FiniteSimpleGraph n)
     [DecidableRel G.Adj] (hG : FiniteGraphConnected G) :
-    Nat.card {A : Finset (Sym2 (Fin n)) // IsEvenEdgeSubsetOf n G A} =
+    Nat.card {A : Finset (Sym2 (Fin n)) // IsEvenEdgeSubsetOfData n (FiniteSimpleGraphEdgeData.ofSimpleGraph G) A} =
       2 ^ (G.edgeFinset.card + 1 - n) := by
   classical
   obtain ⟨T, hT⟩ := finiteGraphConnected_has_spanningTree G hG
@@ -52,7 +52,7 @@ theorem finiteConnectedGraph_evenEdgeSet_count_edges {n : ℕ}
   have hcount := finiteConnectedGraph_evenEdgeSet_count G.toSimpleGraph
     ((finiteGraphConnectedEdgeData_iff G).mp hG)
   rw [G.edgeFinset_toSimpleGraph] at hcount
-  simpa only [IsEvenEdgeSubsetOfData, IsEvenEdgeSubsetOf,
+  simpa only [IsEvenEdgeSubsetOfData, FiniteSimpleGraphEdgeData.ofSimpleGraph,
     G.edgeFinset_toSimpleGraph] using hcount
 
 end Ising2DLambda.Tools

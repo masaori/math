@@ -7,7 +7,7 @@ namespace Ising2DLambda.Tools
 theorem finiteConnectedGraph_evenEdgeSet_count_from_necSuf {n : ℕ}
     (G : FiniteSimpleGraph n) [DecidableRel G.Adj]
     (hG : FiniteGraphConnected G) :
-    Nat.card {A : Finset (Sym2 (Fin n)) // IsEvenEdgeSubsetOf n G A} =
+    Nat.card {A : Finset (Sym2 (Fin n)) // IsEvenEdgeSubsetOfData n (FiniteSimpleGraphEdgeData.ofSimpleGraph G) A} =
       2 ^ (G.edgeFinset.card + 1 - n) := by
   classical
   obtain ⟨T, hT⟩ := finiteGraphConnected_has_spanningTree G hG
@@ -21,7 +21,7 @@ theorem finiteConnectedGraph_evenEdgeSet_count_from_necSuf {n : ℕ}
     intro u p hp
     exact hT.1.2 u ⟨p, hp⟩
   let root : Fin n := Classical.choice hG.1
-  simpa only [IsEvenEdgeSubsetOf, IsEvenEdgeSet, edgeParity,
+  simpa only [IsEvenEdgeSubsetOfData, FiniteSimpleGraphEdgeData.ofSimpleGraph, IsEvenEdgeSet, edgeParity,
     Ising2DLambda.NecSuf.Tools.IsEvenIncidence,
     Ising2DLambda.NecSuf.Tools.incidenceParity, Fintype.card_fin] using
     (Ising2DLambda.NecSuf.Tools.evenEdgeSet_count G T hT.2 hTree root)

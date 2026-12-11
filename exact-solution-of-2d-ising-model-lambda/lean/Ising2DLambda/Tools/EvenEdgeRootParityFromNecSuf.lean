@@ -4,9 +4,9 @@ import Ising2DLambda.NecSuf.Tools.EvenEdgeRootParity
 namespace Ising2DLambda.Tools
 
 theorem evenEdgeSubset_root_of_other_even_from_necSuf
-    (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+    (n : ℕ) (G : FiniteSimpleGraphEdgeData n)
     (A : Finset (Sym2 (Fin n))) (root : Fin n)
-    (hA : A ⊆ G.edgeFinset)
+    (hA : A ⊆ G.edges)
     (hother : ∀ v ≠ root, edgeParity n A v = 0) :
     edgeParity n A root = 0 := by
   classical

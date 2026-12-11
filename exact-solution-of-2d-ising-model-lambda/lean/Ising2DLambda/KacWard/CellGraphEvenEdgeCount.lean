@@ -104,7 +104,8 @@ theorem cellVertexGraph_evenEdgeSubset_count
   have hPredicate (A : Finset (Sym2 (cellVertices cells))) :
       (A ⊆ G.edgeFinset ∧
         ∀ v : cellVertices cells, Even (A.filter (fun edge => v ∈ edge)).card) ↔
-        Ising2DLambda.Tools.IsEvenEdgeSubsetOf n H (subsetEquiv A) := by
+        Ising2DLambda.Tools.IsEvenEdgeSubsetOfData n
+          (Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ofSimpleGraph H) (subsetEquiv A) := by
     constructor
     · intro h
       constructor
@@ -127,7 +128,8 @@ theorem cellVertexGraph_evenEdgeSubset_count
   have hHdConnected : Ising2DLambda.Tools.FiniteGraphConnectedEdgeData Hd :=
     (Ising2DLambda.Tools.finiteGraphConnectedEdgeData_iff Hd).mpr (hHd ▸ hH)
   have hcount : Nat.card {A : Finset (Sym2 (Fin n)) //
-      Ising2DLambda.Tools.IsEvenEdgeSubsetOf n H A} = 2 ^ (H.edgeFinset.card + 1 - n) :=
+      Ising2DLambda.Tools.IsEvenEdgeSubsetOfData n
+          (Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ofSimpleGraph H) A} = 2 ^ (H.edgeFinset.card + 1 - n) :=
     Ising2DLambda.Tools.finiteConnectedGraph_evenEdgeSet_count_edges Hd hHdConnected
   calc
     Nat.card {B : Finset (cellVertexGraph cells).edgeFinset //
@@ -137,7 +139,8 @@ theorem cellVertexGraph_evenEdgeSubset_count
           ∀ v : cellVertices cells, Even (A.filter (fun edge => v ∈ edge)).card} :=
         cellGraphEdgeSubset_even_card cells
     _ = Nat.card {A : Finset (Sym2 (Fin n)) //
-          Ising2DLambda.Tools.IsEvenEdgeSubsetOf n H A} := hcard
+          Ising2DLambda.Tools.IsEvenEdgeSubsetOfData n
+          (Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ofSimpleGraph H) A} := hcard
     _ = 2 ^ (H.edgeFinset.card + 1 - n) := hcount
     _ = 2 ^ ((cellVertexGraph cells).edgeFinset.card + 1 -
           (cellVertices cells).card) := by

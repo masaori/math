@@ -32,8 +32,6 @@ GT	Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.toSimpleGraph_le_iff	SimpleGrap
 GT	Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph	SimpleGraph
 GT	Ising2DLambda.Tools.FiniteSimplePath	SimpleGraph
 GT	Ising2DLambda.Tools.FiniteSpanningTree	SimpleGraph
-GT	Ising2DLambda.Tools.IsEvenEdgeSubsetOf	SimpleGraph
-GT	Ising2DLambda.Tools.evenEdgeSubset_root_of_other_even	SimpleGraph
 GT	Ising2DLambda.Tools.evenEdgeSubset_treeComplement_injective	SimpleGraph
 GT	Ising2DLambda.Tools.evenEdge_treeComplementBijection	SimpleGraph
 GT	Ising2DLambda.Tools.evenEdge_treeExtension	SimpleGraph
@@ -63,7 +61,6 @@ GT	Ising2DLambda.Tools.inducedTree_removeLeaf	SimpleGraph
 GT	Ising2DLambda.Tools.nonemptyTreeEdgeSubset_has_leaf	SimpleGraph
 GT	Ising2DLambda.Tools.rootedLeafEdge_unselected	SimpleGraph
 GT	Ising2DLambda.Tools.rootedTree_has_nonrootLeaf	SimpleGraph
-GT	Ising2DLambda.Tools.simpleGraph_edge_incidence_even	SimpleGraph
 GT	Ising2DLambda.Tools.tree_induce_remove_leaf	SimpleGraph
 GT	Ising2DLambda.Tools.vertexSimpleCycleSequence_iff_isCycle	SimpleGraph
 GT	Ising2DLambda.Tools.vertexSimplePathSequence_iff_isPath	SimpleGraph

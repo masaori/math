@@ -11,7 +11,7 @@ theorem evenEdge_treeExtension (n : ℕ) (G T : SimpleGraph (Fin n))
     (C : Finset (Sym2 (Fin n)))
     (hC : C ⊆ G.edgeFinset \ T.edgeFinset) :
     ∃! A : Finset (Sym2 (Fin n)),
-      IsEvenEdgeSubsetOf n G A ∧
+      IsEvenEdgeSubsetOfData n (FiniteSimpleGraphEdgeData.ofSimpleGraph G) A ∧
         A ∩ (G.edgeFinset \ T.edgeFinset) = C := by
   classical
   have hInduced : FiniteTreeEdgeData
@@ -27,8 +27,9 @@ theorem evenEdge_treeExtension (n : ℕ) (G T : SimpleGraph (Fin n))
   obtain ⟨A, hAE, houtside, hother⟩ :=
     evenEdge_treeLeafInduction n G T hTG hInduced root C hC
   -- Recounting endpoints supplies parity at the remaining root.
-  have hroot := evenEdgeSubset_root_of_other_even n G A root hAE hother
-  have hEven : IsEvenEdgeSubsetOf n G A := by
+  have hroot := evenEdgeSubset_root_of_other_even n
+    (FiniteSimpleGraphEdgeData.ofSimpleGraph G) A root hAE hother
+  have hEven : IsEvenEdgeSubsetOfData n (FiniteSimpleGraphEdgeData.ofSimpleGraph G) A := by
     refine ⟨hAE, ?_⟩
     intro w
     by_cases hw : w = root

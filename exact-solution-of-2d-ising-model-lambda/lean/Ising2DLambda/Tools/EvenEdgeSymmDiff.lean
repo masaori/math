@@ -13,10 +13,6 @@ def edgeParity (n : ℕ) (A : Finset (Sym2 (Fin n))) (v : Fin n) : ZMod 2 :=
 def IsEvenEdgeSet (n : ℕ) (A : Finset (Sym2 (Fin n))) : Prop :=
   ∀ v : Fin n, edgeParity n A v = 0
 
-def IsEvenEdgeSubsetOf (n : ℕ) (G : SimpleGraph (Fin n))
-    [DecidableRel G.Adj] (A : Finset (Sym2 (Fin n))) : Prop :=
-  A ⊆ G.edgeFinset ∧ IsEvenEdgeSet n A
-
 def IsEvenEdgeSubsetOfData (n : ℕ) (G : FiniteSimpleGraphEdgeData n)
     (A : Finset (Sym2 (Fin n))) : Prop :=
   A ⊆ G.edges ∧ IsEvenEdgeSet n A

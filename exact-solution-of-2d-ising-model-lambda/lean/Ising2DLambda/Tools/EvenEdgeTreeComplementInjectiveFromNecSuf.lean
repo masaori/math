@@ -7,7 +7,7 @@ theorem evenEdgeSubset_treeComplement_injective_from_necSuf (n : ℕ)
     (G T : SimpleGraph (Fin n)) [DecidableRel G.Adj] [DecidableRel T.Adj]
     (hT : T.IsTree) (_hTG : T ≤ G)
     (A B : Finset (Sym2 (Fin n)))
-    (hA : IsEvenEdgeSubsetOf n G A) (hB : IsEvenEdgeSubsetOf n G B)
+    (hA : IsEvenEdgeSubsetOfData n (FiniteSimpleGraphEdgeData.ofSimpleGraph G) A) (hB : IsEvenEdgeSubsetOfData n (FiniteSimpleGraphEdgeData.ofSimpleGraph G) B)
     (hsame : A ∩ (G.edgeFinset \ T.edgeFinset) =
       B ∩ (G.edgeFinset \ T.edgeFinset)) : A = B := by
   classical
