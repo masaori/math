@@ -1,6 +1,7 @@
 /-
 「周期境界の自由エネルギー密度は分散因子の積分に等しい」（`theorem_periodic_density_onsager_integral`）のうち、
-対数順序群の鎖と実数列 `w_L := L^{-2} log_ℝ ι(M^abs_L(q))` の極限 `I` から `f^per(q) = I` を得る段の具体版。
+対数順序群の鎖と実数列 `w_L := L^{-2} log_ℝ ι(M^abs_L(q))` の極限 `I` から `ρ(Ψ_L(q)) → I` を得る段
+（`claim_periodic_density_sequence_real_limit_onsager_integral` の証明の後半）と、`ρ(Ψ_L(q)) → I` から `f^per(q) = I` を得る段の具体版。
 
   人手証明                                                         このファイル
   鎖 `log M − 2ℓ₂ ≤_Λ Φ_L(q) ≤_Λ log M + ℓ₂` を `L^{-2}` 倍した埋め込みへ移す
@@ -18,7 +19,7 @@
   挟み込み: `w_L → I` と `L^{-2} log_ℝ 2 → 0` から `ρ(Ψ_L(q)) → I`  `tendsto_realizeRational_periodicDensitySequence`
   `f^per(q) = sup ρ(A^per(q)) = I`
     （`def_periodic_free_energy_density_le_one`、`def_periodic_density_lower_set`、
-      `claim_sequence_lower_set_sup_eq_real_limit`）                `periodicFreeEnergyDensity_eq_of_logOrderChain`
+      `claim_sequence_lower_set_sup_eq_real_limit`）                `periodicFreeEnergyDensity_eq_of_tendsto`
 
 人手証明の残り（`w_L` を四つのモード和の最大値 `v_L` と同定し、`claim_shifted_mode_riemann_sums` で `v_L → I_q` を得ること、
 鎖を `claim_partition_log_order_bounds` から取ること）は、この段の仮定 `hchain`・`hlim` として受け、合成の段で与える。
@@ -189,20 +190,16 @@ theorem tendsto_realizeRational_periodicDensitySequence (q : ℚ) (I : ℝ)
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' hlower hupper
     (hb.mono fun _ h => h.1) (hb.mono fun _ h => h.2)
 
-/-- この段の主張: 鎖と `w_L → I` から `f^per(q) = I`。 -/
-theorem periodicFreeEnergyDensity_eq_of_logOrderChain (q : ℚ) (I : ℝ)
-    (hM : ∀ (L : ℕ) [NeZero L], 0 < signedEvenSubgraphAbsMax L q)
-    (hchain : ∀ (L : ℕ) [NeZero L],
-      logOrderLE (logRat (signedEvenSubgraphAbsMax L q) - 2 • logRat 2) (freeEntropy L q) ∧
-        logOrderLE (freeEntropy L q) (logRat (signedEvenSubgraphAbsMax L q) + logRat 2))
-    (hlim : Tendsto (scaledLogAbsMax q) atTop (𝓝 I)) :
+/-- `f^per(q) = sup ρ(A^per(q)) = I`（`def_periodic_free_energy_density_le_one`、`def_periodic_density_lower_set`、
+`claim_sequence_lower_set_sup_eq_real_limit`）: `ρ(Ψ_L(q)) → I` なら `f^per(q) = I`。 -/
+theorem periodicFreeEnergyDensity_eq_of_tendsto (q : ℚ) (I : ℝ)
+    (hlim : Tendsto (fun L => realizeRational (periodicDensitySequence q L)) atTop (𝓝 I)) :
     periodicFreeEnergyDensity q = I := by
   -- f^per(q) = sup ρ(A^per(q))（def_periodic_free_energy_density_le_one）、
   -- A^per(q) = A((Ψ_L(q))_L)（def_periodic_density_lower_set）
   rw [periodicFreeEnergyDensity_eq_sSup]
   show sSup (realizeRational '' rationalLogOrderSequenceLowerSet (periodicDensitySequence q)) = I
   -- claim_sequence_lower_set_sup_eq_real_limit
-  exact (sequence_lowerSet_sup_eq_realLimit _ I
-    (tendsto_realizeRational_periodicDensitySequence q I hM hchain hlim)).2.2
+  exact (sequence_lowerSet_sup_eq_realLimit _ I hlim).2.2
 
 end Ising2DLambda.RealEscape

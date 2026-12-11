@@ -29,10 +29,10 @@ namespace Ising2DLambda.NecSuf.RealEscape
 
 open Filter Topology
 
-/-- 必要十分版: 鎖と `e_L · rlog(M_L) → I`、`e_L → 0` から `F x = I`。 -/
-theorem sup_eq_of_logOrderChain_necSuf {G H : Type*} [AddCommGroup G]
+/-- 必要十分版: 鎖と `e_L · rlog(M_L) → I`、`e_L → 0` から `ρ(x_L) → I`（挟み込みまで）。 -/
+theorem tendsto_of_logOrderChain_necSuf {G H : Type*} [AddCommGroup G]
     (leG : G → G → Prop) (leH : H → H → Prop) (lg : ℚ → G) (rat : G → ℚ) (rlog : ℚ → ℝ)
-    (emb : ℕ → G → H) (ρ : H → ℝ) (e : ℕ → ℝ) (F : (ℕ → H) → ℝ)
+    (emb : ℕ → G → H) (ρ : H → ℝ) (e : ℕ → ℝ)
     (hmul : ∀ {a b : ℚ}, 0 < a → 0 < b → lg (a * b) = lg a + lg b)
     (hrat : ∀ {a : ℚ}, 0 < a → rat (lg a) = a)
     (hrlog : ∀ {a b : ℚ}, 0 < a → 0 < b → rlog (a * b) = rlog a + rlog b)
@@ -40,13 +40,12 @@ theorem sup_eq_of_logOrderChain_necSuf {G H : Type*} [AddCommGroup G]
     (hρ : ∀ {x y : H}, leH x y → ρ x ≤ ρ y)
     (hρemb : ∀ L : ℕ, 1 ≤ L → ∀ l : G, ρ (emb L l) = e L * rlog (rat l))
     (he : Tendsto e atTop (𝓝 0))
-    (hsup : ∀ (l : ℕ → H) (J : ℝ), Tendsto (fun L => ρ (l L)) atTop (𝓝 J) → F l = J)
     (M : ℕ → ℚ) (Φ : ℕ → G) (x : ℕ → H) (I : ℝ)
     (hM : ∀ L : ℕ, 1 ≤ L → 0 < M L)
     (hchain : ∀ L : ℕ, 1 ≤ L → leG (lg (M L) - 2 • lg 2) (Φ L) ∧ leG (Φ L) (lg (M L) + lg 2))
     (hx : ∀ L : ℕ, 1 ≤ L → x L = emb L (Φ L))
     (hlim : Tendsto (fun L => e L * rlog (M L)) atTop (𝓝 I)) :
-    F x = I := by
+    Tendsto (fun L => ρ (x L)) atTop (𝓝 I) := by
   have h2 : (0 : ℚ) < 2 := by norm_num
   -- rlog 4 = 2·rlog 2（積の法則を 2·2 に一度）
   have hr4 : rlog 4 = 2 * rlog 2 := by
@@ -98,7 +97,28 @@ theorem sup_eq_of_logOrderChain_necSuf {G H : Type*} [AddCommGroup G]
   have hupper : Tendsto (fun L => e L * rlog (M L) + e L * rlog 2) atTop (𝓝 I) := by
     simpa using hlim.add he2
   have hev := eventually_atTop.2 ⟨1, hb⟩
-  exact hsup x I (tendsto_of_tendsto_of_tendsto_of_le_of_le' hlower hupper
-    (hev.mono fun _ h => h.1) (hev.mono fun _ h => h.2))
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le' hlower hupper
+    (hev.mono fun _ h => h.1) (hev.mono fun _ h => h.2)
+
+/-- 必要十分版: 鎖と `e_L · rlog(M_L) → I`、`e_L → 0` から `F x = I`（`ρ(x_L) → I` に上限の性質 `hsup` を当てる）。 -/
+theorem sup_eq_of_logOrderChain_necSuf {G H : Type*} [AddCommGroup G]
+    (leG : G → G → Prop) (leH : H → H → Prop) (lg : ℚ → G) (rat : G → ℚ) (rlog : ℚ → ℝ)
+    (emb : ℕ → G → H) (ρ : H → ℝ) (e : ℕ → ℝ) (F : (ℕ → H) → ℝ)
+    (hmul : ∀ {a b : ℚ}, 0 < a → 0 < b → lg (a * b) = lg a + lg b)
+    (hrat : ∀ {a : ℚ}, 0 < a → rat (lg a) = a)
+    (hrlog : ∀ {a b : ℚ}, 0 < a → 0 < b → rlog (a * b) = rlog a + rlog b)
+    (hemb : ∀ L : ℕ, 1 ≤ L → ∀ {x y : G}, leG x y → leH (emb L x) (emb L y))
+    (hρ : ∀ {x y : H}, leH x y → ρ x ≤ ρ y)
+    (hρemb : ∀ L : ℕ, 1 ≤ L → ∀ l : G, ρ (emb L l) = e L * rlog (rat l))
+    (he : Tendsto e atTop (𝓝 0))
+    (hsup : ∀ (l : ℕ → H) (J : ℝ), Tendsto (fun L => ρ (l L)) atTop (𝓝 J) → F l = J)
+    (M : ℕ → ℚ) (Φ : ℕ → G) (x : ℕ → H) (I : ℝ)
+    (hM : ∀ L : ℕ, 1 ≤ L → 0 < M L)
+    (hchain : ∀ L : ℕ, 1 ≤ L → leG (lg (M L) - 2 • lg 2) (Φ L) ∧ leG (Φ L) (lg (M L) + lg 2))
+    (hx : ∀ L : ℕ, 1 ≤ L → x L = emb L (Φ L))
+    (hlim : Tendsto (fun L => e L * rlog (M L)) atTop (𝓝 I)) :
+    F x = I :=
+  hsup x I (tendsto_of_logOrderChain_necSuf leG leH lg rat rlog emb ρ e hmul hrat hrlog hemb hρ hρemb
+    he M Φ x I hM hchain hx hlim)
 
 end Ising2DLambda.NecSuf.RealEscape

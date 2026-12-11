@@ -1,5 +1,6 @@
 /-
 「半格子ずれた四つのモード和は同じ積分へ収束する」（`claim_shifted_mode_riemann_sums`）、
+「周期境界の有限系の密度の実現像は分散因子の積分へ収束する」（`claim_periodic_density_sequence_real_limit_onsager_integral`）、
 「周期境界の自由エネルギー密度は分散因子の積分に等しい」（`theorem_periodic_density_onsager_integral`）、
 「分散因子の積分の Onsager 表示への書換え」（`claim_onsager_hyperbolic_integral_form`）の具体版。
 
@@ -61,14 +62,24 @@ theorem shiftedModeRiemannSums_tendsto (data : RealClosedSubfieldData) (z : Qbar
   modeLogDensity_tendsto_of_realLogSum data q hq0 hq1 s
     (fun L => realLogSum_of_dispersionProduct data z hz4 q hq0 hq1 s L)
 
+/-- `claim_periodic_density_sequence_real_limit_onsager_integral` の具体版: `ρ(Ψ_L(q)) → I_q`。 -/
+theorem tendsto_periodicDensitySequence_dispersionIntegral
+    (data : RealClosedSubfieldData) (z : Qbar) (hz4 : z ^ 4 = -1)
+    (q : ℚ) (hq0 : 0 < q) (hq1 : q < 1) :
+    Tendsto (fun L => realizeRational (periodicDensitySequence q L)) atTop
+      (𝓝 (dispersionIntegral q hq0 hq1)) :=
+  tendsto_periodicDensitySequence_dispersionIntegral_of_modeLimits data z hz4 q hq0 hq1
+    -- 四つの列 u_{L,a,b} は I_q に収束する: claim_shifted_mode_riemann_sums
+    (fun s => shiftedModeRiemannSums_tendsto data z hz4 q hq0 hq1 s)
+
 /-- `theorem_periodic_density_onsager_integral` の具体版: `f^per(q) = I_q`。 -/
 theorem periodicFreeEnergyDensity_eq_dispersionIntegral
     (data : RealClosedSubfieldData) (z : Qbar) (hz4 : z ^ 4 = -1)
     (q : ℚ) (hq0 : 0 < q) (hq1 : q < 1) :
     periodicFreeEnergyDensity q = dispersionIntegral q hq0 hq1 :=
-  periodicFreeEnergyDensity_eq_dispersionIntegral_of_modeLimits data z hz4 q hq0 hq1
-    -- 四つの列 u_{L,a,b} は I_q に収束する: claim_shifted_mode_riemann_sums
-    (fun s => shiftedModeRiemannSums_tendsto data z hz4 q hq0 hq1 s)
+  periodicFreeEnergyDensity_eq_of_tendsto q _
+    -- 実数列 ρ(Ψ_L(q)) は I_q に収束する: claim_periodic_density_sequence_real_limit_onsager_integral
+    (tendsto_periodicDensitySequence_dispersionIntegral data z hz4 q hq0 hq1)
 
 /-- `claim_onsager_hyperbolic_integral_form` の具体版。 -/
 theorem periodicFreeEnergyDensity_onsagerForm

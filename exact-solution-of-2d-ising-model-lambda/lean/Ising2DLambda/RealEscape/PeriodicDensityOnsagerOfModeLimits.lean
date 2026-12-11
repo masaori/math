@@ -8,7 +8,10 @@
                                                                     `dispersionIntegral`
   `theorem_periodic_density_onsager_integral` の証明の鎖は `claim_partition_log_order_bounds` から取る
                                                                     `partitionLogOrderBounds`
-  四つの `u_{L,a,b} → I_q`（`claim_shifted_mode_riemann_sums`）から `f^per(q) = I_q`
+  四つの `u_{L,a,b} → I_q`（`claim_shifted_mode_riemann_sums`）から `ρ(Ψ_L(q)) → I_q`
+  （`claim_periodic_density_sequence_real_limit_onsager_integral`）
+                                                                    `tendsto_periodicDensitySequence_dispersionIntegral_of_modeLimits`
+  `f^per(q) = sup ρ(A^per(q)) = I_q`                                `periodicFreeEnergyDensity_eq_of_tendsto`
                                                                     `periodicFreeEnergyDensity_eq_dispersionIntegral_of_modeLimits`
 
 人手証明の残り（四つの列 `u_{L,a,b}` が `I_q` に収束すること＝`claim_shifted_mode_riemann_sums`）は、
@@ -19,7 +22,6 @@
 import Ising2DLambda.RealEscape.PeriodicDensityModeMaxLimit
 import Ising2DLambda.RealEscape.OnsagerHyperbolicIntegralRewrite
 import Ising2DLambda.KacWard.PartitionLogOrderBounds
-import Ising2DLambda.RealEscape.OpenSquareLimitPeriodicDensity
 
 namespace Ising2DLambda.RealEscape
 
@@ -33,23 +35,30 @@ noncomputable def dispersionIntegral (q : ℚ) (hq0 : 0 < q) (hq1 : q < 1) : ℝ
     (∫ θ₁ in (0 : ℝ)..2 * Real.pi, ∫ θ₂ in (0 : ℝ)..2 * Real.pi,
       dispersionAngleLog q hq0 hq1 (θ₁, θ₂))
 
-/-- `theorem_periodic_density_onsager_integral` の合成: 鎖を `claim_partition_log_order_bounds` から取り、
-四つの `u_{L,a,b} → I_q` から `f^per(q) = I_q`。 -/
+/-- `claim_periodic_density_sequence_real_limit_onsager_integral` の合成の段: 鎖を
+`claim_partition_log_order_bounds` から取り、四つの `u_{L,a,b} → I_q` から `ρ(Ψ_L(q)) → I_q`
+（`v_L → I_q`、両側評価、挟み込み）。 -/
+theorem tendsto_periodicDensitySequence_dispersionIntegral_of_modeLimits
+    (data : RealClosedSubfieldData) (z : Qbar) (hz4 : z ^ 4 = -1)
+    (q : ℚ) (hq0 : 0 < q) (hq1 : q < 1)
+    (hmode : ∀ s : SpinStructure,
+      Tendsto (modeLogDensity data q s) atTop (𝓝 (dispersionIntegral q hq0 hq1))) :
+    Tendsto (fun L => realizeRational (periodicDensitySequence q L)) atTop
+      (𝓝 (dispersionIntegral q hq0 hq1)) :=
+  tendsto_realizeRational_periodicDensitySequence q (dispersionIntegral q hq0 hq1)
+    (fun _ _ => signedEvenSubgraphAbsMax_pos data z hz4 q hq0 hq1)
+    (fun L _ => partitionLogOrderBounds (L := L) data z hz4 q hq0 hq1)
+    (tendsto_scaledLogAbsMax_of_modeLimits data z hz4 q hq0 hq1 _ hmode)
+
+/-- `theorem_periodic_density_onsager_integral` の合成: `claim_periodic_density_sequence_real_limit_onsager_integral`
+の `ρ(Ψ_L(q)) → I_q` から `f^per(q) = I_q`。 -/
 theorem periodicFreeEnergyDensity_eq_dispersionIntegral_of_modeLimits
     (data : RealClosedSubfieldData) (z : Qbar) (hz4 : z ^ 4 = -1)
     (q : ℚ) (hq0 : 0 < q) (hq1 : q < 1)
     (hmode : ∀ s : SpinStructure,
       Tendsto (modeLogDensity data q s) atTop (𝓝 (dispersionIntegral q hq0 hq1))) :
-    periodicFreeEnergyDensity q = dispersionIntegral q hq0 hq1 := by
-  -- 鎖（claim_partition_log_order_bounds）と四つの u_{L,a,b} → I_q から
-  -- f^per(q) = sup ρ(A^per(q)) = I_q（claim_sequence_lower_set_sup_eq_real_limit）
-  have hI : periodicFreeEnergyDensity q = dispersionIntegral q hq0 hq1 :=
-    periodicFreeEnergyDensity_eq_of_modeLimits data z hz4 q hq0 hq1 (dispersionIntegral q hq0 hq1)
-      (fun L _ => partitionLogOrderBounds (L := L) data z hz4 q hq0 hq1) hmode
-  -- 最後の段落: claim_open_square_real_limit_eq_periodic_density の J_q も同じ f^per(q) に等しいので J_q = I_q
-  obtain ⟨J, _, hJ⟩ :=
-    openSquare_realLimit_eq_periodicFreeEnergyDensity_of_le_one hq0 (le_of_lt hq1)
-  have _hJI : J = dispersionIntegral q hq0 hq1 := hJ.symm.trans hI
-  exact hI
+    periodicFreeEnergyDensity q = dispersionIntegral q hq0 hq1 :=
+  periodicFreeEnergyDensity_eq_of_tendsto q _
+    (tendsto_periodicDensitySequence_dispersionIntegral_of_modeLimits data z hz4 q hq0 hq1 hmode)
 
 end Ising2DLambda.RealEscape

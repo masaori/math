@@ -1,7 +1,7 @@
 /-
 「周期境界の自由エネルギー密度は分散因子の積分に等しい」（`theorem_periodic_density_onsager_integral`）のうち、
 四つのモード和 `u_{L,a,b}` の最大値 `v_L` を `w_L := L^{-2} log_ℝ ι(M^abs_L(q))` と同定し、
-四つの列の共通極限から `w_L → I` と `f^per(q) = I` を得る段の具体版。
+四つの列の共通極限から `w_L → I` を得る段の具体版。
 
   人手証明                                                         このファイル
   `u_{L,a,b} := L^{-2} log_ℝ |ρ_{R→ℝ}(Q^{a,b}_L(q))|`              `modeLogDensity`
@@ -17,7 +17,6 @@
                                                                     `modeLogMax_eq_scaledLogAbsMax`
   有限集合上の最大値は各成分の共通極限へ収束する                       `tendsto_modeLogMax`
   `w_L = v_L → I`                                                   `tendsto_scaledLogAbsMax_of_modeLimits`
-  前の段（鎖と `w_L → I` から `f^per(q) = I`）を当てる                `periodicFreeEnergyDensity_eq_of_modeLimits`
 
 人手証明の残り（四つの列 `u_{L,a,b}` が `I_q` に収束すること＝`claim_shifted_mode_riemann_sums`、
 鎖を `claim_partition_log_order_bounds` から取ること）は、この段の仮定 `hmode`・`hchain` として受け、合成の段で与える。
@@ -135,17 +134,5 @@ theorem tendsto_scaledLogAbsMax_of_modeLimits (data : RealClosedSubfieldData) (z
   refine eventually_atTop.2 ⟨1, fun L hL => ?_⟩
   haveI : NeZero L := ⟨by omega⟩
   exact modeLogMax_eq_scaledLogAbsMax data z hz4 q hq0 hq1
-
-/-- この段の主張: 鎖と四つの `u_{L,a,b} → I` から `f^per(q) = I`。 -/
-theorem periodicFreeEnergyDensity_eq_of_modeLimits (data : RealClosedSubfieldData) (z : Qbar)
-    (hz4 : z ^ 4 = -1) (q : ℚ) (hq0 : 0 < q) (hq1 : q < 1) (I : ℝ)
-    (hchain : ∀ (L : ℕ) [NeZero L],
-      logOrderLE (logRat (signedEvenSubgraphAbsMax L q) - 2 • logRat 2) (freeEntropy L q) ∧
-        logOrderLE (freeEntropy L q) (logRat (signedEvenSubgraphAbsMax L q) + logRat 2))
-    (hmode : ∀ s : SpinStructure, Tendsto (modeLogDensity data q s) atTop (𝓝 I)) :
-    periodicFreeEnergyDensity q = I :=
-  periodicFreeEnergyDensity_eq_of_logOrderChain q I
-    (fun _ _ => signedEvenSubgraphAbsMax_pos data z hz4 q hq0 hq1) hchain
-    (tendsto_scaledLogAbsMax_of_modeLimits data z hz4 q hq0 hq1 I hmode)
 
 end Ising2DLambda.RealEscape

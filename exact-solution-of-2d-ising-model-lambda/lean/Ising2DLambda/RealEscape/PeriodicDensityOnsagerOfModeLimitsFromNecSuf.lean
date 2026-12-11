@@ -4,7 +4,8 @@ import Ising2DLambda.KacWard.LowTemperaturePartitionBounds
 import Ising2DLambda.NecSuf.RealEscape.PeriodicDensityOnsagerOfModeLimits
 
 /-!
-具体版 `periodicFreeEnergyDensity_eq_dispersionIntegral_of_modeLimits`（周期境界の密度の合成の段）と、
+具体版 `tendsto_periodicDensitySequence_dispersionIntegral_of_modeLimits`（周期境界の有限系の密度の収束の合成の段）、
+`periodicFreeEnergyDensity_eq_dispersionIntegral_of_modeLimits`（周期境界の密度の合成の段）と、
 `periodicFreeEnergyDensity_onsagerForm`（`ShiftedModeRiemannSums.lean`）の Onsager 表示を
 四つのモード和の極限だけを仮定に残した形で、必要十分版から得る導出版。
 
@@ -69,6 +70,78 @@ theorem tendsto_inv_sq_nat : Tendsto (fun L : ℕ => 1 / ((L : ℝ) ^ 2)) atTop 
   have h := h0.pow 2
   rw [zero_pow two_ne_zero] at h
   exact h.congr fun L => by rw [one_div_pow]
+
+theorem tendsto_periodicDensitySequence_dispersionIntegral_of_modeLimits_from_necSuf
+    (data : RealClosedSubfieldData) (z : Qbar) (hz4 : z ^ 4 = -1)
+    (q : ℚ) (hq0 : 0 < q) (hq1 : q < 1)
+    (hmode : ∀ s : SpinStructure,
+      Tendsto (modeLogDensity data q s) atTop (𝓝 (dispersionIntegral q hq0 hq1))) :
+    Tendsto (fun L => realizeRational (periodicDensitySequence q L)) atTop
+      (𝓝 (dispersionIntegral q hq0 hq1)) := by
+  refine Ising2DLambda.NecSuf.RealEscape.tendsto_of_signedBounds_modeLimits_necSuf
+    spinStructure_univ_nonempty noRationalSquareTwo
+    logOrderLE rationalLogOrderLE logRat rationalOfLog (fun a => Real.log ((a : ℚ) : ℝ))
+    (fun L l => if L = 0 then 0 else ((1 : ℚ) / ((L : ℚ) ^ 2)) • toRational l) realizeRational
+    (fun L : ℕ => 1 / ((L : ℝ) ^ 2))
+    (fun ha hb h => (logRat_le_iff ha hb).1 h) (fun ha hb => logRat_mul ha hb)
+    (fun h n => logOrderLE_add_right h n) (fun ha => rationalOfLog_logRat ha)
+    (fun ha hb => by
+      rw [Rat.cast_mul]
+      exact Real.log_mul (ne_of_gt (Rat.cast_pos.mpr ha)) (ne_of_gt (Rat.cast_pos.mpr hb)))
+    (fun ha hab => Real.log_le_log (Rat.cast_pos.mpr ha) (Rat.cast_le.mpr hab))
+    (fun L hL x y h => by
+      haveI : NeZero L := ⟨by omega⟩
+      simp only [if_neg (NeZero.ne L)]
+      exact (rationalLogOrderLE_scaled_toRational_iff L x y).2 h)
+    (fun h => realizeRational_le_of_rationalLogOrderLE _ _ h)
+    (fun L hL l => by
+      haveI : NeZero L := ⟨by omega⟩
+      simp only [if_neg (NeZero.ne L)]
+      exact realizeRational_scaled_toRational L l)
+    tendsto_inv_sq_nat (fun L _ => by positivity)
+    q (partitionValueSequence q) (signedModeValue q) (freeEntropySequence q)
+    (periodicDensitySequence q) _ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ (signedModeValue_tendsto data q _ hmode)
+  · -- Z_L(q) > 0
+    intro L hL
+    haveI : NeZero L := ⟨by omega⟩
+    rw [partitionValueSequence_of_ne_zero]
+    exact partitionValue_pos L hq0
+  · -- Φ_L(q) = log Z_L(q)
+    intro L hL
+    haveI : NeZero L := ⟨by omega⟩
+    rw [freeEntropySequence_of_ne_zero, partitionValueSequence_of_ne_zero]
+    exact freeEntropy_eq_logRat_partitionValue L q
+  · -- Q^{s}_L(q) ≠ 0
+    intro L hL s
+    haveI : NeZero L := ⟨by omega⟩
+    rw [signedModeValue_of_ne_zero]
+    exact signedEvenSubgraphValue_ne_zero data z hz4 q hq0 hq1 s
+  · -- 低温側: 四つの値は正
+    intro L hL hc s
+    haveI : NeZero L := ⟨by omega⟩
+    rw [signedModeValue_of_ne_zero]
+    exact (signedEvenSubgraphPolynomial_rational_sign data z hz4 s q hq0 hq1).1 hc
+  · -- 低温側の下界
+    intro L hL hc
+    haveI : NeZero L := ⟨by omega⟩
+    rw [signedModeValue_of_ne_zero, partitionValueSequence_of_ne_zero]
+    exact (lowTemperaturePartitionBounds (L := L) data z hz4 q hq0 hq1 hc).1
+  · -- 低温側の上界
+    intro L hL hc
+    haveI : NeZero L := ⟨by omega⟩
+    rw [signedModeValue_of_ne_zero, partitionValueSequence_of_ne_zero]
+    exact (lowTemperaturePartitionBounds (L := L) data z hz4 q hq0 hq1 hc).2
+  · -- 高温側
+    intro L hL hc
+    haveI : NeZero L := ⟨by omega⟩
+    rw [signedModeValue_of_ne_zero, partitionValueSequence_of_ne_zero]
+    exact highTemperaturePartitionBounds (L := L) data z hz4 q hq0 hq1 hc
+  · -- x_L = emb_L(Φ_L)
+    intro L hL
+    haveI : NeZero L := ⟨by omega⟩
+    simp only [if_neg (NeZero.ne L), freeEntropySequence_of_ne_zero]
+    rw [periodicDensitySequence_of_ne_zero]
+    rfl
 
 theorem periodicFreeEnergyDensity_eq_dispersionIntegral_of_modeLimits_from_necSuf
     (data : RealClosedSubfieldData) (z : Qbar) (hz4 : z ^ 4 = -1)

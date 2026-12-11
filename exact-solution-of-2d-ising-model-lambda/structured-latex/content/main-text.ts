@@ -104849,38 +104849,38 @@ f^{\mathrm{per}}(q)
             role: "primary",
             element: {
               kind: "elementGroup",
-              id: "group_of_real_escape_theorem_periodic_density_onsager_integral",
+              id: "group_of_real_escape_claim_periodic_density_sequence_real_limit_onsager_integral",
               focus: {
-                id: "real_escape_theorem_periodic_density_onsager_integral",
-                kind: "theorem",
-                title: { text: "周期境界の自由エネルギー密度は分散因子の積分に等しい" },
-                labels: ["theorem_periodic_density_onsager_integral"],
-                standing: "mainTheorem",
+                id: "real_escape_claim_periodic_density_sequence_real_limit_onsager_integral",
+                kind: "claim",
+                title: { text: "周期境界の有限系の密度の実現像は分散因子の積分へ収束する" },
+                labels: ["claim_periodic_density_sequence_real_limit_onsager_integral"],
                 habitat: "R",
-                realEscape: "連続極限と積分。可算側の有限体積の両側評価を実現し、四つのモード和の共通実数極限を下組の上限と同定する。",
-                verification: ["sagemath/check/periodic-density-onsager-integral"],
+                realEscape: "連続極限と積分。可算側の有限体積の両側評価を実数へ実現し、四つのモード和の共通実数極限で挟む。",
+                verification: ["sagemath/check/periodic-density-sequence-real-limit-onsager-integral"],
                 lean: [
-                  "Ising2DLambda.RealEscape.periodicFreeEnergyDensity_eq_dispersionIntegral",
-                  "Ising2DLambda.RealEscape.periodicFreeEnergyDensity_eq_dispersionIntegral_withoutRealClosedData",
-                  "Ising2DLambda.RealEscape.periodicFreeEnergyDensity_eq_dispersionIntegral_of_modeLimits",
-                  "Ising2DLambda.NecSuf.RealEscape.sup_eq_of_signedBounds_modeLimits_necSuf",
-                  "Ising2DLambda.RealEscape.periodicFreeEnergyDensity_eq_dispersionIntegral_from_necSuf",
+                  "Ising2DLambda.RealEscape.tendsto_periodicDensitySequence_dispersionIntegral",
+                  "Ising2DLambda.RealEscape.tendsto_periodicDensitySequence_dispersionIntegral_withoutRealClosedData",
+                  "Ising2DLambda.RealEscape.tendsto_periodicDensitySequence_dispersionIntegral_of_modeLimits",
+                  "Ising2DLambda.NecSuf.RealEscape.tendsto_of_signedBounds_modeLimits_necSuf",
+                  "Ising2DLambda.RealEscape.tendsto_periodicDensitySequence_dispersionIntegral_from_necSuf",
                 ],
                 statement: [
                   paragraph([
-                    "有理数 ", math(String.raw`q\in\mathbb Q`), "（", math(String.raw`0<q<1`), "）を取る。",
-                    ref("def_periodic_free_energy_density_le_one"), " の実数 ",
-                    math(String.raw`f^{\mathrm{per}}(q)\in\mathbb R`), " は、",
+                    "有理数 ", math(String.raw`q\in\mathbb Q`), "（", math(String.raw`0<q<1`), "）を取り、",
                     ref("def_real_logarithm"), " の包含写像で ",
-                    math(String.raw`r:=\iota_{\mathbb Q\to\mathbb R}(q)\in\mathbb R`),
-                    " と置くとき、次を満たす。",
+                    math(String.raw`r:=\iota_{\mathbb Q\to\mathbb R}(q)\in\mathbb R`), " と置き、",
                   ]),
-                  displayMath(String.raw`f^{\mathrm{per}}(q)=\frac{1}{8\pi^2}\int_0^{2\pi}\!\int_0^{2\pi}\log_{\mathbb R}\!\left[(1+r^2)^2-2r(1-r^2)(\cos\theta_1+\cos\theta_2)\right]d\theta_2\,d\theta_1`),
+                  displayMath(String.raw`I_q:=\frac{1}{8\pi^2}\int_0^{2\pi}\!\int_0^{2\pi}\log_{\mathbb R}\!\left[(1+r^2)^2-2r(1-r^2)(\cos\theta_1+\cos\theta_2)\right]d\theta_2\,d\theta_1\in\mathbb R`),
                   paragraph([
-                    "被対数は ", ref("claim_dispersion_angle_log_continuous"), " の ",
+                    "と置く。被対数は ", ref("claim_dispersion_angle_log_continuous"), " の ",
                     math(String.raw`B_q(\theta_1,\theta_2)`), " であり、角 ",
                     math(String.raw`\theta_1,\theta_2\in[0,2\pi]`), " で正である。",
                     "積分は ", ref("def_real_interval_integral"), " の区間積分である。",
+                    ref("def_finite_free_entropy_density"), " の ", math(String.raw`\Psi_L(q)\in\Lambda_{\mathbb Q}`), " と ",
+                    ref("def_rational_log_order_group_realization"), " の実現写像 ", math(String.raw`\rho_{\mathbb R}`),
+                    " について、実数列 ", math(String.raw`(\rho_{\mathbb R}(\Psi_L(q)))_{L\ge1}`), " は ",
+                    ref("def_real_sequence_limit"), " の意味で ", math(String.raw`I_q`), " に収束する。",
                   ]),
                 ],
                 proof: [
@@ -104894,7 +104894,7 @@ f^{\mathrm{per}}(q)
                     " により存在するものを固定した元である。",
                   ]),
                   paragraph([
-                    "右辺を ", math(String.raw`I_q\in\mathbb R`), " と置く。辺長 ",
+                    "辺長 ",
                     math(String.raw`L\in\mathbb N_{\ge1}`), " と ", ref("def_spin_structures"),
                     " の ", math(String.raw`(a,b)\in\mathcal S`), " について、",
                     ref("claim_partition_log_order_bounds"), " の ",
@@ -104953,7 +104953,56 @@ v_L
                     "となる。実数列 ", math(String.raw`v_L\to I_q`), " と ",
                     math(String.raw`L^{-2}\log_{\mathbb R}2\to0`),
                     " から、", ref("def_real_sequence_limit"), " の和と実数倍と挟み込みにより ", math(String.raw`\rho_{\mathbb R}(\Psi_L(q))\to I_q`),
-                    " である。", ref("def_periodic_free_energy_density_le_one"), " の上限が定まること（像 ",
+                    " である。",
+                  ]),
+                ],
+              },
+            },
+          },
+          {
+            role: "primary",
+            element: {
+              kind: "elementGroup",
+              id: "group_of_real_escape_theorem_periodic_density_onsager_integral",
+              focus: {
+                id: "real_escape_theorem_periodic_density_onsager_integral",
+                kind: "theorem",
+                title: { text: "周期境界の自由エネルギー密度は分散因子の積分に等しい" },
+                labels: ["theorem_periodic_density_onsager_integral"],
+                standing: "mainTheorem",
+                habitat: "R",
+                realEscape: "連続極限と積分。可算側の有限体積の両側評価を実現し、四つのモード和の共通実数極限を下組の上限と同定する。",
+                verification: ["sagemath/check/periodic-density-onsager-integral"],
+                lean: [
+                  "Ising2DLambda.RealEscape.periodicFreeEnergyDensity_eq_dispersionIntegral",
+                  "Ising2DLambda.RealEscape.periodicFreeEnergyDensity_eq_dispersionIntegral_withoutRealClosedData",
+                  "Ising2DLambda.RealEscape.periodicFreeEnergyDensity_eq_dispersionIntegral_of_modeLimits",
+                  "Ising2DLambda.NecSuf.RealEscape.sup_eq_of_signedBounds_modeLimits_necSuf",
+                  "Ising2DLambda.RealEscape.periodicFreeEnergyDensity_eq_dispersionIntegral_from_necSuf",
+                ],
+                statement: [
+                  paragraph([
+                    "有理数 ", math(String.raw`q\in\mathbb Q`), "（", math(String.raw`0<q<1`), "）を取る。",
+                    ref("def_periodic_free_energy_density_le_one"), " の実数 ",
+                    math(String.raw`f^{\mathrm{per}}(q)\in\mathbb R`), " は、",
+                    ref("def_real_logarithm"), " の包含写像で ",
+                    math(String.raw`r:=\iota_{\mathbb Q\to\mathbb R}(q)\in\mathbb R`),
+                    " と置くとき、次を満たす。",
+                  ]),
+                  displayMath(String.raw`f^{\mathrm{per}}(q)=\frac{1}{8\pi^2}\int_0^{2\pi}\!\int_0^{2\pi}\log_{\mathbb R}\!\left[(1+r^2)^2-2r(1-r^2)(\cos\theta_1+\cos\theta_2)\right]d\theta_2\,d\theta_1`),
+                  paragraph([
+                    "被対数は ", ref("claim_dispersion_angle_log_continuous"), " の ",
+                    math(String.raw`B_q(\theta_1,\theta_2)`), " であり、角 ",
+                    math(String.raw`\theta_1,\theta_2\in[0,2\pi]`), " で正である。",
+                    "積分は ", ref("def_real_interval_integral"), " の区間積分である。",
+                  ]),
+                ],
+                proof: [
+                  paragraph([
+                    "右辺を ", math(String.raw`I_q\in\mathbb R`), " と置く。",
+                    ref("claim_periodic_density_sequence_real_limit_onsager_integral"), " により、実数列 ",
+                    math(String.raw`\rho_{\mathbb R}(\Psi_L(q))`), " は ", math(String.raw`I_q`), " に収束する。",
+                    ref("def_periodic_free_energy_density_le_one"), " の上限が定まること（像 ",
                     math(String.raw`\rho_{\mathbb R}(A^{\mathrm{per}}(q))`),
                     " が空でなく上に有界であること）は、",
                     math(String.raw`q<1`), " なので ", ref("claim_periodic_density_lower_set_eq_open_square_le_one"),
@@ -104971,12 +105020,66 @@ f^{\mathrm{per}}(q)
 &=I_q
 &&\bigl(\because\ \blkref{claim_sequence_lower_set_sup_eq_real_limit}\text{ と }\blkref{def_periodic_density_lower_set}\bigr)
 \end{aligned}`),
+                ],
+              },
+            },
+          },
+          {
+            role: "primary",
+            element: {
+              kind: "elementGroup",
+              id: "group_of_real_escape_theorem_open_square_density_real_limit_onsager_integral",
+              focus: {
+                id: "real_escape_theorem_open_square_density_real_limit_onsager_integral",
+                kind: "theorem",
+                title: { text: "開境界正方形の密度の熱力学極限は分散因子の積分に等しい" },
+                labels: ["theorem_open_square_density_real_limit_onsager_integral"],
+                standing: "mainTheorem",
+                habitat: "R",
+                realEscape: "連続極限と積分。可算な開境界密度の Cauchy 列を実数へ実現して極限を取り、周期境界密度を介して分散因子の積分と同定する。",
+                verification: ["sagemath/check/open-square-density-real-limit-onsager-integral"],
+                lean: [
+                  "Ising2DLambda.RealEscape.tendsto_openSquareDensitySequence_dispersionIntegral",
+                  "Ising2DLambda.RealEscape.tendsto_openSquareDensitySequence_dispersionIntegral_withoutRealClosedData",
+                  "Ising2DLambda.NecSuf.RealEscape.tendsto_of_limit_eq_sup_signedBounds_modeLimits_necSuf",
+                  "Ising2DLambda.RealEscape.tendsto_openSquareDensitySequence_dispersionIntegral_from_necSuf",
+                ],
+                statement: [
                   paragraph([
-                    ref("claim_open_square_real_limit_eq_periodic_density"),
-                    " の開境界正方形の実数極限を ", math(String.raw`J_q\in\mathbb R`),
-                    " と書くと、同じ ", math(String.raw`f^{\mathrm{per}}(q)`),
-                    " に等しい。上の等式と合わせて ", math(String.raw`J_q=I_q`),
-                    " であり、可算側の Cauchy 性から得た極限が積分の値に接続した。",
+                    "有理数 ", math(String.raw`q\in\mathbb Q`), "（", math(String.raw`0<q<1`), "）を取り、",
+                    ref("def_real_logarithm"), " の包含写像で ",
+                    math(String.raw`r:=\iota_{\mathbb Q\to\mathbb R}(q)\in\mathbb R`), " と置き、",
+                  ]),
+                  displayMath(String.raw`I_q:=\frac{1}{8\pi^2}\int_0^{2\pi}\!\int_0^{2\pi}\log_{\mathbb R}\!\left[(1+r^2)^2-2r(1-r^2)(\cos\theta_1+\cos\theta_2)\right]d\theta_2\,d\theta_1\in\mathbb R`),
+                  paragraph([
+                    "と置く。被対数は ", ref("claim_dispersion_angle_log_continuous"), " の ",
+                    math(String.raw`B_q(\theta_1,\theta_2)`), " であり、角 ",
+                    math(String.raw`\theta_1,\theta_2\in[0,2\pi]`), " で正である。",
+                    "積分は ", ref("def_real_interval_integral"), " の区間積分である。",
+                    ref("def_open_square_free_entropy_density"), " の ", math(String.raw`\Psi^{\mathrm{op}}_L(q)\in\Lambda_{\mathbb Q}`), " と ",
+                    ref("def_rational_log_order_group_realization"), " の実現写像 ", math(String.raw`\rho_{\mathbb R}`),
+                    " について、実数列 ", math(String.raw`(\rho_{\mathbb R}(\Psi^{\mathrm{op}}_L(q)))_{L\ge1}`), " は ",
+                    ref("def_real_sequence_limit"), " の意味で ", math(String.raw`I_q`), " に収束する。",
+                  ]),
+                ],
+                proof: [
+                  paragraph([
+                    math(String.raw`q<1`), " なので ", math(String.raw`q\le1`), " であり、",
+                    ref("claim_open_square_real_limit_eq_periodic_density"), " により、実数列 ",
+                    math(String.raw`\rho_{\mathbb R}(\Psi^{\mathrm{op}}_L(q))`), " が収束する先 ",
+                    math(String.raw`J_q\in\mathbb R`), " で ", math(String.raw`f^{\mathrm{per}}(q)=J_q`),
+                    " を満たすものがある。",
+                  ]),
+                  displayMath(String.raw`\begin{aligned}
+J_q
+&=f^{\mathrm{per}}(q)
+&&\bigl(\because\ \blkref{claim_open_square_real_limit_eq_periodic_density}\bigr)\\
+&=I_q
+&&\bigl(\because\ \blkref{theorem_periodic_density_onsager_integral}\bigr)
+\end{aligned}`),
+                  paragraph([
+                    "したがって実数列 ", math(String.raw`\rho_{\mathbb R}(\Psi^{\mathrm{op}}_L(q))`),
+                    " の収束先 ", math(String.raw`J_q`), " は ", math(String.raw`I_q`), " である。",
                   ]),
                 ],
               },
