@@ -21426,7 +21426,7 @@ F\cup\{e\}&\subseteq E\cup\{e\}&&(\because\ F\subseteq E)\\
                         paragraph([
                           "このとき各 ", math(String.raw`i\in\{0,1,\ldots,m\}`), " について、",
                           math(String.raw`F_i\subseteq E`), " であり、", math(String.raw`(V,F_i)`),
-                          " に閉路は無い。頂点対は辺でないものや重複を含んでもよい。",
+                          " に閉路（", ref("def_finite_graph_cycle"), "）は無い。頂点対は辺でないものや重複を含んでもよい。",
                         ]),
                       ],
                       proof: [
@@ -21554,9 +21554,9 @@ F_i&=F_{i-1}\cup\{e\}\quad\bigl(\because\ \text{辺選択の規則}\bigr)\\
                         displayMath(String.raw`F_m\subseteq E\qquad\bigl(\because\ \blkref{claim_forest_edge_scan_invariant}\bigr)`),
                         paragraph([
                           ref("claim_forest_edge_scan_invariant"), " より ", math(String.raw`(V,F_m)`),
-                          " に閉路は無い。",
+                          " に閉路（", ref("def_finite_graph_cycle"), "）は無い。",
                           ref("claim_forest_edge_scan_all_edges_reachable"), " より、",
-                          "元の各辺の両端は ", math(String.raw`(V,F_m)`), " の路で結ばれる。",
+                          "元の各辺の両端は ", math(String.raw`(V,F_m)`), " の路（", ref("def_vertex_simple_path"), "）で結ばれる。",
                         ]),
                         paragraph([
                           "任意の頂点 ", math(String.raw`u,v\in V`), " を取る。",
@@ -21605,7 +21605,7 @@ F_i&=F_{i-1}\cup\{e\}\quad\bigl(\because\ \text{辺選択の規則}\bigr)\\
                       ],
                       proof: [
                         paragraph([
-                          "連結性から基点 ", math(String.raw`o\in V`), " を取る。閉路が無いので、",
+                          "連結性（", ref("def_finite_graph_connected"), "）から基点 ", math(String.raw`o\in V`), " を取る。閉路（", ref("def_finite_graph_cycle"), "）が無いので、",
                           "各頂点 ", math(String.raw`v\in V\setminus\{o\}`), " から基点への ",
                           ref("def_vertex_simple_path"), " の路は一意である。",
                           "存在は連結性から、相異なる二路があれば両者の分岐点から再合流点までが閉路になる。",
@@ -21695,7 +21695,7 @@ F_i&=F_{i-1}\cup\{e\}\quad\bigl(\because\ \text{辺選択の規則}\bigr)\\
                           "従って ", math(String.raw`u`), " は路に現れる。",
                           "もし ", math(String.raw`u\ne w`), " なら、路の ", math(String.raw`v`),
                           " から ", math(String.raw`u`), " までの部分と辺 ", math(String.raw`\{v,u\}`),
-                          " が閉路を作り、木が閉路を持たないことに反する。",
+                          " が閉路を作り、木（", ref("def_finite_tree"), "）が閉路を持たないことに反する。",
                         ]),
                         displayMath(String.raw`u=w\quad\bigl(\because\ u\text{ は路上にあり、}u\ne w\text{ なら閉路になる}\ \blkref{def_finite_graph_cycle}\bigr)`),
                         paragraph([
@@ -21738,7 +21738,7 @@ F_i&=F_{i-1}\cup\{e\}\quad\bigl(\because\ \text{辺選択の規則}\bigr)\\
                       statement: [
                         paragraph([
                           "有限頂点集合 ", math(String.raw`V`), " と、相異なる二頂点からなる辺の有限集合 ",
-                          math(String.raw`E`), " を取る。辺集合 ", math(String.raw`A,B\subset E`),
+                          math(String.raw`E`), "（", ref("def_finite_simple_graph"), "）", " を取る。辺集合 ", math(String.raw`A,B\subset E`),
                           " について、どの頂点にも接する辺の本数がそれぞれ偶数なら、対称差 ",
                           math(String.raw`A\mathbin\triangle B`), " についても各頂点に接する辺の本数は偶数である。",
                         ]),
@@ -21805,7 +21805,7 @@ A\mathbin\triangle B&\subset A\cup B&&\bigl(\because\ \text{対称差の定義}\
                       verification: ["sagemath/check/even-edge-tree-complement-injective"],
                       statement: [
                         paragraph([
-                          "有限連結グラフ ", math(String.raw`G=(V,E)`), " の全域木の辺集合を ",
+                          "有限連結グラフ ", math(String.raw`G=(V,E)`), "（", ref("def_finite_simple_graph"), "）", " の全域木", "（", ref("def_finite_tree"), "）", " の辺集合を ",
                           math(String.raw`F\subset E`), " とする。全頂点で接続辺数が偶数の辺集合 ",
                           math(String.raw`A,B\subset E`), " が ",
                           math(String.raw`A\cap(E\setminus F)=B\cap(E\setminus F)`),
@@ -21876,7 +21876,7 @@ A
                       statement: [
                         paragraph([
                           "有限頂点集合 ", math(String.raw`V`), " と、相異なる二頂点からなる辺の有限集合 ",
-                          math(String.raw`E`), " を取り、", math(String.raw`o\in V`), " を固定する。",
+                          math(String.raw`E`), "（", ref("def_finite_simple_graph"), "）", " を取り、", math(String.raw`o\in V`), " を固定する。",
                           "辺集合 ", math(String.raw`A\subset E`), " について、根 ", math(String.raw`o`),
                           " 以外の各頂点に接する ", math(String.raw`A`),
                           " の辺の本数が偶数なら、根に接する本数も偶数である。",
@@ -21998,7 +21998,7 @@ d_{A_1}(v)\bmod 2
                       statement: [
                         paragraph([
                           "二頂点以上の有限頂点集合 ", math(String.raw`V`),
-                          " 上の木 ", math(String.raw`T=(V,F)`),
+                          " 上の木 ", math(String.raw`T=(V,F)`), "（", ref("def_finite_simple_graph"), "、", ref("def_finite_tree"), "）",
                           " と根 ", math(String.raw`o\in V`),
                           " を取る。根と異なる葉 ", math(String.raw`v\in V\setminus\{o\}`),
                           " が存在する。",
@@ -22006,10 +22006,10 @@ d_{A_1}(v)\bmod 2
                       ],
                       proof: [
                         paragraph([
-                          "木の単純路のうち長さが最大のものを ",
+                          "木の単純路（", ref("def_vertex_simple_path"), "）のうち長さが最大のものを ",
                           math(String.raw`p`), " とし、その両端を ",
                           math(String.raw`x,y\in V`), " とする。",
-                          "木は連結で ", math(String.raw`|V|\ge2`),
+                          "木は連結（", ref("def_finite_graph_connected"), "）で ", math(String.raw`|V|\ge2`),
                           " なので、", math(String.raw`p`), " の長さは正であり、",
                           math(String.raw`x\ne y`), " である。",
                         ]),
@@ -22047,7 +22047,7 @@ d_{A_1}(v)\bmod 2
                       statement: [
                         paragraph([
                           "有限頂点集合 ", math(String.raw`V`), " の木 ",
-                          math(String.raw`T=(V,F)`), " と根 ", math(String.raw`o\in V`),
+                          math(String.raw`T=(V,F)`), "（", ref("def_finite_simple_graph"), "、", ref("def_finite_tree"), "）", " と根 ", math(String.raw`o\in V`),
                           " を取る。根と異なる葉 ", math(String.raw`v\in V\setminus\{o\}`),
                           " を除くと、", math(String.raw`V\setminus\{v\}`),
                           " 上の ", ref("def_finite_induced_subgraph"), " は根を含む木である。",
@@ -22060,13 +22060,13 @@ d_{A_1}(v)\bmod 2
                           math(String.raw`x,y\in V\setminus\{v\}`),
                           " を取る。木 ", math(String.raw`T`),
                           " の ", math(String.raw`x`), " から ", math(String.raw`y`),
-                          " への単純路が ", math(String.raw`v`),
+                          " への単純路（", ref("def_vertex_simple_path"), "）が ", math(String.raw`v`),
                           " を内部頂点として通るなら、", math(String.raw`v`),
                           " にはその路の相異なる前後二頂点が隣接する。",
                           "これは葉に隣接する頂点が一つだけであることに反する。",
                           "従ってこの路は ", math(String.raw`V\setminus\{v\}`),
-                          " の中にあり、誘導部分グラフは連結である。",
-                          "誘導部分グラフの閉路は元の木の閉路にもなるので存在しない。",
+                          " の中にあり、誘導部分グラフは連結（", ref("def_finite_graph_connected"), "）である。",
+                          "誘導部分グラフの閉路（", ref("def_finite_graph_cycle"), "）は元の木の閉路にもなるので存在しない。",
                           "従って根を含む木である。",
                         ]),
                       ],
@@ -22206,10 +22206,10 @@ A_i\cap(E\setminus F)
                           statement: [
                             paragraph([
                               "有限頂点集合 ", math(String.raw`V`), " 上の木 ",
-                              math(String.raw`T=(V,F)`), " と未処理頂点集合 ",
+                              math(String.raw`T=(V,F)`), "（", ref("def_finite_simple_graph"), "、", ref("def_finite_tree"), "）", " と未処理頂点集合 ",
                               math(String.raw`U\subseteq V`), " を取る。",
                               math(String.raw`|U|\ge2`), " とし、",
-                              math(String.raw`U`), " 上の誘導部分グラフが木で、根 ",
+                              math(String.raw`U`), " 上の誘導部分グラフ", "（", ref("def_finite_induced_subgraph"), "）", "が木で、根 ",
                               math(String.raw`o\in U`), " を含むとする。",
                               "この誘導部分木には根と異なる葉 ",
                               math(String.raw`v\in U\setminus\{o\}`), " がある。",
@@ -22241,7 +22241,7 @@ A_i\cap(E\setminus F)
                           verification: ["sagemath/check/unprocessed-tree-edge-unselected"],
                           statement: [
                             paragraph([
-                              "有限グラフ ", math(String.raw`G=(V,E)`), " の全域木 ",
+                              "有限グラフ ", math(String.raw`G=(V,E)`), "（", ref("def_finite_simple_graph"), "）", " の全域木 ",
                               math(String.raw`T=(V,F)`), " と未処理頂点集合 ",
                               math(String.raw`U\subseteq V`), "、選択辺集合 ",
                               math(String.raw`A\subseteq E`), " を取る。",
@@ -22404,8 +22404,8 @@ A_i\cap(E\setminus F)
                           verification: ["sagemath/check/induced-tree-leaf-step"],
                           statement: [
                             paragraph([
-                              "有限連結グラフ ", math(String.raw`G=(V,E)`), " と全域木 ",
-                              math(String.raw`T=(V,F)`), "、未処理頂点集合 ",
+                              "有限連結グラフ ", math(String.raw`G=(V,E)`), "（", ref("def_finite_simple_graph"), "）", " と全域木 ",
+                              math(String.raw`T=(V,F)`), "（", ref("def_finite_tree"), "）", "、未処理頂点集合 ",
                               math(String.raw`U\subseteq V`), "、根 ", math(String.raw`o\in U`),
                               " を取る。", math(String.raw`U`),
                               " は二頂点以上を持ち、", ref("def_finite_induced_subgraph"),
@@ -22464,7 +22464,7 @@ A_i\cap(E\setminus F)
                           statement: [
                             paragraph([
                               "有限頂点集合 ", math(String.raw`V`), " 上の木 ",
-                              math(String.raw`T=(V,F)`), " と未処理頂点集合 ",
+                              math(String.raw`T=(V,F)`), "（", ref("def_finite_simple_graph"), "、", ref("def_finite_tree"), "）", " と未処理頂点集合 ",
                               math(String.raw`U\subseteq V`), "、根 ", math(String.raw`o\in U`),
                               " を取る。", ref("def_finite_induced_subgraph"), " の ",
                               math(String.raw`T[U]`), " は木とする。根と異なる葉 ",
@@ -22512,8 +22512,8 @@ A_i\cap(E\setminus F)
                         paragraph([
                           "空でない有限頂点集合 ", math(String.raw`V`),
                           " と、相異なる二頂点からなる辺の有限集合 ", math(String.raw`E`),
-                          " を持つ連結グラフ ", math(String.raw`G=(V,E)`),
-                          " の全域木の辺集合を ", math(String.raw`F\subseteq E`),
+                          " を持つ連結グラフ ", math(String.raw`G=(V,E)`), "（", ref("def_finite_simple_graph"), "、", ref("def_finite_graph_connected"), "）",
+                          " の全域木", "（", ref("def_finite_tree"), "）", " の辺集合を ", math(String.raw`F\subseteq E`),
                           " とし、根 ", math(String.raw`o\in V`), " を固定する。任意の ",
                           math(String.raw`C\subseteq E\setminus F`), " に対し、",
                           math(String.raw`A\cap(E\setminus F)=C`), " を満たし、",
@@ -22526,7 +22526,7 @@ A_i\cap(E\setminus F)
                           "未処理の頂点集合を ", math(String.raw`U:=V`),
                           "、選択済みの辺集合を ", math(String.raw`A:=C`), " とする。",
                           "操作中は、", math(String.raw`U`),
-                          " 上の誘導部分木 ", math(String.raw`T[U]`),
+                          " 上の誘導部分木 ", math(String.raw`T[U]`), "（", ref("def_finite_induced_subgraph"), "）",
                           " が根を含む木であり、",
                           "選択済みの木の辺は未処理の二頂点を結ばず、",
                           "処理済みの頂点に接する ", math(String.raw`A`),
@@ -22601,8 +22601,8 @@ A\cap(E\setminus F)
                         paragraph([
                           "空でない有限頂点集合 ", math(String.raw`V`),
                           " と相異なる二頂点からなる辺の有限集合 ", math(String.raw`E`),
-                          " を持つ連結グラフ ", math(String.raw`G=(V,E)`),
-                          " の全域木の辺集合を ", math(String.raw`F\subseteq E`),
+                          " を持つ連結グラフ ", math(String.raw`G=(V,E)`), "（", ref("def_finite_simple_graph"), "）",
+                          " の全域木", "（", ref("def_finite_tree"), "）", " の辺集合を ", math(String.raw`F\subseteq E`),
                           " とする。任意の ", math(String.raw`C\subseteq E\setminus F`),
                           " に対し、全頂点で接続辺数が偶数であり、",
                           math(String.raw`A\cap(E\setminus F)=C`),
@@ -22663,8 +22663,8 @@ A\cap(E\setminus F)
                         paragraph([
                           "空でない有限頂点集合 ", math(String.raw`V`),
                           " と相異なる二頂点からなる辺の有限集合 ", math(String.raw`E`),
-                          " を持つ連結グラフ ", math(String.raw`G=(V,E)`),
-                          " の全域木の辺集合を ", math(String.raw`F\subseteq E`),
+                          " を持つ連結グラフ ", math(String.raw`G=(V,E)`), "（", ref("def_finite_simple_graph"), "）",
+                          " の全域木", "（", ref("def_finite_tree"), "）", " の辺集合を ", math(String.raw`F\subseteq E`),
                           " とする。全頂点で接続辺数が偶数である辺集合 ",
                           math(String.raw`A\subseteq E`), " に ",
                           math(String.raw`\rho(A):=A\cap(E\setminus F)`),
@@ -22730,7 +22730,7 @@ A\cap(E\setminus F)
                         paragraph([
                           ref("def_finite_simple_graph"), " の空でない有限頂点集合 ",
                           math(String.raw`V`), " と辺集合 ", math(String.raw`E`),
-                          " を持つ連結グラフ ", math(String.raw`G=(V,E)`), " を取る。",
+                          " を持つ連結グラフ ", math(String.raw`G=(V,E)`), "（", ref("def_finite_graph_connected"), "）", " を取る。",
                           "全頂点で接続辺数が偶数である辺集合の全体を ",
                           math(String.raw`\mathcal E(G):=\{A\subseteq E:\forall v\in V,\ |\{e\in A:v\in e\}|\equiv0\pmod2\}`),
                           " とする。このとき ",
@@ -22740,7 +22740,7 @@ A\cap(E\setminus F)
                       proof: [
                         paragraph([
                           ref("claim_finite_connected_graph_has_spanning_tree"),
-                          " より全域木の辺集合 ", math(String.raw`F\subseteq E`),
+                          " より全域木", "（", ref("def_finite_spanning_tree"), "、", ref("def_finite_tree"), "）", " の辺集合 ", math(String.raw`F\subseteq E`),
                           " を取る。", ref("claim_finite_tree_edge_count"),
                           " より、以下の指数の等式が成り立つ。",
                         ]),
@@ -33784,7 +33784,9 @@ n&\le n-1&&\bigl(\because\ n=\min D_F(\alpha)\ \text{（}\blkref{def_degree_over
                             math(String.raw`\alpha`),
                             "、",
                             math(String.raw`n:=\deg_F(\alpha)`),
-                            "、",
+                            "（",
+                            ref("def_degree_over_subfield"),
+                            "）、",
                             math(String.raw`p\in F[t]`),
                             " を ",
                             ref("claim_minimal_vanishing_polynomial_leading_coefficient_nonzero"),
@@ -33810,7 +33812,9 @@ n&\le n-1&&\bigl(\because\ n=\min D_F(\alpha)\ \text{（}\blkref{def_degree_over
                             math(String.raw`f=u\cdot p`),
                             "（積は ",
                             math(String.raw`\overline{\mathbb{Q}}[t]`),
-                            " のもの）を満たすものが存在する。",
+                            "（",
+                            ref("def_qbar_polynomial_ring"),
+                            "）のもの）を満たすものが存在する。",
                           ]),
                         ],
                         proof: [
@@ -33999,7 +34003,7 @@ f&=u\cdot p+r&&\bigl(\because\ u,r\ \text{の取り方}\bigr)\\
                           ]),
                           displayMath(String.raw`\begin{aligned}
 y&=\mathrm{aev}_{\alpha}(f)&&\bigl(\because\ f\ \text{の取り方}\bigr)\\
-&=\mathrm{aev}_{\alpha}\bigl(u\cdot p+r\bigr)&&\bigl(\because\ f=u\cdot p+r\bigr)\\
+&=\mathrm{aev}_{\alpha}\bigl(u\cdot p+r\bigr)&&\bigl(\because\ f=u\cdot p+r\text{（和と積は }\blkref{def_qbar_polynomial_ring}\text{ のもの）}\bigr)\\
 &=\mathrm{aev}_{\alpha}(u)\cdot\mathrm{aev}_{\alpha}(p)+\mathrm{aev}_{\alpha}(r)&&\bigl(\because\ \blkref{def_qbar_poly_evaluation}\ \text{の和と積の保存}\bigr)\\
 &=\mathrm{aev}_{\alpha}(u)\cdot0+\mathrm{aev}_{\alpha}(r)&&\bigl(\because\ \mathrm{aev}_{\alpha}(p)=0\bigr)\\
 &=\mathrm{aev}_{\alpha}(r)&&\bigl(\because\ \overline{\mathbb{Q}}\ \text{の四則}\bigr)\\
@@ -38923,7 +38927,13 @@ d&(e=a\text{ のとき})\\
                             ref("claim_qbar_elementary_symmetric_is_symmetric"),
                             " により ",
                             math(String.raw`\mathrm{es}_{n,j+1}`),
-                            " は対称である。したがって",
+                            "（",
+                            ref("def_qbar_elementary_symmetric_polynomial"),
+                            "）は対称である。以下の ",
+                            math(String.raw`\mathrm{ms}`),
+                            " は ",
+                            ref("def_qbar_multivariate_substitution"),
+                            " の代入である。したがって",
                           ]),
                           displayMath(String.raw`\begin{aligned}
 (\mathrm{ms}_{\mathrm{xv}_{n,\varrho}}\circ\mathrm{ee}_n)(j)
@@ -70532,7 +70542,7 @@ m&=b(\sigma_{\mathrm{flip}})
                         paragraph([
                           math(String.raw`\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）", " の任意の元 ", math(String.raw`\xi`),
                           " について、", math(String.raw`\mathrm{dsq}_{c}(\xi)=0`), "（",
-                          ref("def_distance_squared_to_critical_point"), "）と ", math(String.raw`\xi=x_c`),
+                          ref("def_distance_squared_to_critical_point"), "）と ", math(String.raw`\xi=x_c`), "（", ref("def_critical_point"), "）",
                           " は同値である。右の等式は ", math(String.raw`\overline{\mathbb{Q}}`),
                           " の中の等式であり、", math(String.raw`x_c\in R`), " は ",
                           ref("claim_critical_point_mem_real_closed"), " による。",
@@ -87454,7 +87464,7 @@ e
                           ]),
                           paragraph([
                             "辺の端点は ", ref("claim_cell_edge_endpoints_belong_to_cell_vertices"),
-                            " により頂点集合に属する。", ref("def_cell_vertex_graph"),
+                            " により頂点集合（", ref("def_cell_vertex_set"), "）に属する。", ref("def_cell_vertex_graph"),
                             " の隣接条件を適用する。",
                           ]),
                           displayMath(String.raw`\begin{aligned}
@@ -87489,7 +87499,7 @@ E(G_S)
                             " から頂点辺グラフ ", math(String.raw`G_S`),
                             " の辺集合への写像を ",
                             math(String.raw`\theta_S(e):=\operatorname{end}_{\square}(e)`),
-                            " と定める（", ref("def_encoded_cell_edge_set"), "、", ref("def_cell_vertex_graph"),
+                            " と定める（", ref("def_encoded_cell_edge_set"), "、", ref("def_cell_vertex_graph"), "、", ref("def_grid_edge_endpoints"),
                             "）。この写像は全単射である。",
                           ]),
                         ],
@@ -87498,7 +87508,7 @@ E(G_S)
                             "任意の ", math(String.raw`e\in\widetilde{\mathcal E}_{\square}(S)`), " について、",
                             math(String.raw`\operatorname{end}_{\square}(e)`), " の二点は ",
                             math(String.raw`\mathcal V_{\square}(S)`), " に属する（",
-                            ref("claim_cell_edge_endpoints_belong_to_cell_vertices"), "）ので、",
+                            ref("def_cell_vertex_set"), "、", ref("claim_cell_edge_endpoints_belong_to_cell_vertices"), "）ので、",
                             math(String.raw`\theta_S(e)`), " は ", math(String.raw`G_S`),
                             " の頂点の二元集合である。",
                             "任意の ", math(String.raw`e,f\in\widetilde{\mathcal E}_{\square}(S)`),
@@ -87540,7 +87550,7 @@ e&=f
                         statement: [
                           paragraph([
                             "有限セル集合 ", math(String.raw`S\subset\mathbb Z\times\mathbb Z`),
-                            "、符号化辺 ", math(String.raw`e\in\widetilde{\mathcal E}_{\square}(S)`),
+                            "、符号化辺 ", math(String.raw`e\in\widetilde{\mathcal E}_{\square}(S)`), "（", ref("def_encoded_cell_edge_set"), "）",
                             "、頂点 ", math(String.raw`v\in\mathcal V_{\square}(S)`),
                             " に対し、", ref("claim_cell_graph_edge_bijection"),
                             " の写像 ", math(String.raw`\theta_S`), " は次を満たす。",
@@ -87585,11 +87595,11 @@ e&=f
                         statement: [
                           paragraph([
                             "有限セル集合 ", math(String.raw`S\subset\mathbb Z\times\mathbb Z`),
-                            "、部分集合 ", math(String.raw`A\subset\widetilde{\mathcal E}_{\square}(S)`),
-                            "、頂点 ", math(String.raw`v\in\mathcal V_{\square}(S)`),
+                            "、部分集合 ", math(String.raw`A\subset\widetilde{\mathcal E}_{\square}(S)`), "（", ref("def_encoded_cell_edge_set"), "）",
+                            "、頂点 ", math(String.raw`v\in\mathcal V_{\square}(S)`), "（", ref("def_cell_vertex_set"), "）",
                             " を取る。", ref("claim_cell_graph_edge_bijection"), " の写像による像を ",
                             math(String.raw`\theta_S(A):=\{\theta_S(e)\mid e\in A\}`),
-                            " と書く。このとき接続辺数は等しい。",
+                            " と書く。このとき接続辺数（", ref("def_grid_edge_endpoints"), "）は等しい。",
                           ]),
                           displayMath(String.raw`\left|\{e\in A\mid v\in\operatorname{end}_{\square}(e)\}\right|
 =\left|\{g\in\theta_S(A)\mid v\in g\}\right|`),
@@ -87689,7 +87699,7 @@ e\in\{a\in A\mid v\in\operatorname{end}_{\square}(a)\}
                         statement: [
                           paragraph([
                             "有限セル集合 ", math(String.raw`S\subset\mathbb Z\times\mathbb Z`),
-                            " の符号化辺集合の部分集合 ", math(String.raw`A\subset\widetilde{\mathcal E}_{\square}(S)`),
+                            " の符号化辺集合の部分集合 ", math(String.raw`A\subset\widetilde{\mathcal E}_{\square}(S)`), "（", ref("def_encoded_cell_edge_set"), "）",
                             " を取る。", ref("claim_cell_graph_edge_bijection"), " の写像 ",
                             math(String.raw`\theta_S`), " を用いる。", ref("def_cell_vertex_graph"),
                             " の頂点辺グラフ ", math(String.raw`G_S`),
@@ -87705,7 +87715,7 @@ e\in\{a\in A\mid v\in\operatorname{end}_{\square}(a)\}
                         ],
                         proof: [
                           paragraph([
-                            "任意の ", math(String.raw`v\in\mathcal V_{\square}(S)`),
+                            "任意の ", math(String.raw`v\in\mathcal V_{\square}(S)`), "（", ref("def_cell_vertex_set"), "）",
                             " で、", ref("claim_cell_graph_incident_edge_parity_preserved"),
                             " は ", math(String.raw`A`), " と ", math(String.raw`\theta_S(A)`),
                             " の接続辺数の偶奇が一致することを示す。",
@@ -87719,7 +87729,7 @@ e\in\{a\in A\mid v\in\operatorname{end}_{\square}(a)\}
                             ref("claim_cell_edge_endpoints_belong_to_cell_vertices"), "）。",
                           ]),
                           displayMath(String.raw`\{e\in A\mid v\in\operatorname{end}_{\square}(e)\}=\varnothing
-\qquad\bigl(\because\ \blkref{claim_cell_edge_endpoints_belong_to_cell_vertices},\ v\notin\mathcal V_{\square}(S)\bigr)`),
+\qquad\bigl(\because\ \blkref{def_grid_edge_endpoints},\ \blkref{claim_cell_edge_endpoints_belong_to_cell_vertices},\ v\notin\mathcal V_{\square}(S)\bigr)`),
                           paragraph([
                             "従って全格子頂点で偶数という条件は、", math(String.raw`G_S`),
                             " の全頂点で偶数という条件と同値である。",
@@ -88773,7 +88783,7 @@ w&\in\mathcal V_{\square}(\{p\})\cap\mathcal V_{\square}(\{q\})
                             " が辺連結（", ref("def_edge_connected_cell_set"), "）なら、頂点集合 ",
                             math(String.raw`\mathcal V_{\square}(S)`), " と辺集合 ",
                             math(String.raw`\mathcal E_{\square}(S)`),
-                            " からなる有限単純グラフ（", ref("def_cell_vertex_graph"),
+                            " からなる有限単純グラフ（", ref("def_finite_simple_graph"), "、", ref("def_cell_vertex_graph"),
                             "）は連結である（", ref("def_finite_graph_connected"), "）。",
                           ]),
                         ],
@@ -88785,7 +88795,7 @@ w&\in\mathcal V_{\square}(\{p\})\cap\mathcal V_{\square}(\{q\})
                             math(String.raw`v\in\mathcal V_{\square}(\{q\})`),
                             " を満たすセル ", math(String.raw`p,q\in S`), " がある。",
                             ref("def_edge_connected_cell_set"), " により、", math(String.raw`p=p_0,p_1,\ldots,p_n=q`),
-                            " という辺隣接列を取る。", math(String.raw`n=0`),
+                            " という辺隣接列（", ref("def_cell_edge_adjacency"), "）を取る。", math(String.raw`n=0`),
                             " のときは ", ref("claim_single_cell_corners_connected"),
                             " で結べる。",
                           ]),
