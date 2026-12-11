@@ -15,11 +15,10 @@ theorem openSquare_realLimit_eq_periodicFreeEnergyDensity_of_le_one_from_necSuf 
   obtain ⟨I, hlim⟩ := exists_realLimit_openSquareDensitySequence_of_le_one_from_necSuf hq0 hq1
   refine ⟨I, hlim, ?_⟩
   calc
-    periodicFreeEnergyDensity q = sSup (periodicRealizedLowerSet q) :=
-      periodicFreeEnergyDensity_eq_sSup q
-    _ = sSup (realizeRational '' openSquareDensityLowerSet q) := by
-      rw [periodicRealizedLowerSet_eq_openSquare_of_le_one hq0 hq1]
-      rfl
+    periodicFreeEnergyDensity q = openSquareFreeEnergyDensity q :=
+      periodicFreeEnergyDensity_eq_openSquare_of_le_one hq0 hq1
+    _ = sSup (realizeRational '' openSquareDensityLowerSet q) :=
+      openSquareFreeEnergyDensity_eq_sSup q
     _ = I :=
       (sequence_lowerSet_sup_eq_realLimit_from_necSuf
         (openSquareDensitySequence q) I hlim).2.2

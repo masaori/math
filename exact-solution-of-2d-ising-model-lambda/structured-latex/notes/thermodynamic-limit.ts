@@ -166,36 +166,6 @@ Z^{\mathrm{op}}_{a,b}(q)Z^{\mathrm{op}}_{a,c}(q)\le Z^{\mathrm{op}}_{a,b+c}(q)\l
     ],
   },
   {
-    id: "note_thermodynamic_limit_def_open_square_realized_lower_set_free_energy_density_archived",
-    targets: ["def_open_square_realized_lower_set", "def_periodic_free_energy_density_le_one"],
-    title: { text: "参照用: 開境界正方形の自由エネルギー密度と、周期境界の密度との一致（本文から退避）" },
-    body: [
-      paragraph([
-        "旧定義「下組の実現像の上限としての開境界正方形の自由エネルギー密度（実数体への脱出: 完備性）」と、",
-        "旧定義「周期境界の自由エネルギー密度」に添えていた等式 ", math(String.raw`f^{\mathrm{per}}(q)=f^{\mathrm{op}}(q)`),
-        "。どの主定理の証明も引かないので本文に置かない。",
-        "熱力学極限の段は周期境界の密度 ", ref("def_periodic_free_energy_density_le_one"),
-        " を直接扱い、その上限が定まることは開境界正方形の実現像 ", ref("def_open_square_realized_lower_set"),
-        " が空でなく上に有界であることから引く。開境界正方形の側で上限を取った実数は使わない。",
-        "Lean の具体版は lean/archive/thermodynamic-limit-unused-claims/ の OpenSquareFreeEnergyDensitySupremum・PeriodicFreeEnergyDensityEqOpenSquare に保管した。",
-      ]),
-      paragraph([
-        math(String.raw`q\in\mathbb{Q}_{>0}`), " に対し、", ref("def_open_square_realized_lower_set"),
-        " の実現像が空でなく上に有界であることと実数体の完備性から、",
-      ]),
-      displayMath(String.raw`f^{\mathrm{op}}(q):=\sup\rho_{\mathbb{R}}\bigl(A^{\mathrm{op}}(q)\bigr)\ \in\ \mathbb{R}`),
-      paragraph([
-        "と定めていた。上限の定義により、任意の ", math(String.raw`\mu\in A^{\mathrm{op}}(q)`), " で ",
-        math(String.raw`\rho_{\mathbb{R}}(\mu)\le f^{\mathrm{op}}(q)`), "（上界である）、任意の ", math(String.raw`b\in\mathbb{R}`),
-        " について全ての ", math(String.raw`\mu\in A^{\mathrm{op}}(q)`), " で ", math(String.raw`\rho_{\mathbb{R}}(\mu)\le b`),
-        " ならば ", math(String.raw`f^{\mathrm{op}}(q)\le b`), "（最小である）という二つの特徴づけを添えていた。",
-        math(String.raw`0<q\le1`), " では ", ref("claim_periodic_density_lower_set_eq_open_square_le_one"),
-        " により上限を取る二つの集合が等しいので、同じ集合の上限として ", math(String.raw`f^{\mathrm{per}}(q)=f^{\mathrm{op}}(q)`),
-        " が従う。",
-      ]),
-    ],
-  },
-  {
     id: "note_thermodynamic_limit_def_open_square_free_entropy_density_per_prime_value_archived",
     targets: ["def_open_square_free_entropy_density"],
     title: { text: "参照用: 開境界正方形の自由エントロピー密度の各素数での値（本文から退避）" },

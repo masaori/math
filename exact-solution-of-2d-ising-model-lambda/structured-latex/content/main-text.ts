@@ -104888,6 +104888,80 @@ d^{a,b}_{L,k,l}(\theta_1,\theta_2)&:=f_q(\theta_1,\theta_2)-f_q(t^{a,b}_{L,k,l})
                 },
             },
           },
+          {
+            role: "supporting",
+            element: {
+              kind: "elementGroup",
+              id: "group_of_thermodynamic_limit_def_open_square_free_energy_density",
+              focus:
+                {
+                  id: "thermodynamic_limit_def_open_square_free_energy_density",
+                  kind: "definition",
+                  title: { text: "下組の実現像の上限としての開境界正方形の自由エネルギー密度（実数体への脱出: 完備性）" },
+                  labels: ["def_open_square_free_energy_density"],
+                  habitat: "R",
+                  realEscape:
+                    "完備性。可算側の下組 A^op(q) ⊂ Λ_ℚ を実現写像 ρ_ℝ で実数体へ送った像は、空でなく上に有界な ℝ の部分集合である（def_open_square_realized_lower_set）。その上限（最小上界）を取るところで実数体の完備性（上に有界な空でない部分集合は上限を持つ）を使う。実対数について使うのは順序保存（claim_rational_log_order_group_realization_monotone）だけである。",
+                  lean: [
+                    "Ising2DLambda.ThermodynamicLimit.openSquareRealizedLowerSet_exists_isLUB",
+                    "Ising2DLambda.ThermodynamicLimit.openSquareFreeEnergyDensity",
+                    "Ising2DLambda.ThermodynamicLimit.openSquareFreeEnergyDensity_isLUB",
+                    "Ising2DLambda.ThermodynamicLimit.openSquareFreeEnergyDensity_eq_sSup",
+                  ],
+                  statement: [
+                    paragraph([
+                      math(String.raw`q\in\mathbb{Q}_{>0}`),
+                      " とする。",
+                      ref("def_open_square_realized_lower_set"),
+                      " の実現像 ",
+                      math(String.raw`\rho_{\mathbb{R}}\bigl(A^{\mathrm{op}}(q)\bigr)\subset\mathbb{R}`),
+                      " は空でなく上に有界である。",
+                      "実数体は完備である。すなわち、空でなく上に有界な部分集合 ",
+                      math(String.raw`S\subset\mathbb{R}`),
+                      " には上限（最小上界）",
+                      math(String.raw`\sup S\in\mathbb{R}`),
+                      " がただ一つ存在する。ここで完備性を使う（このブロックの脱出理由に書いた）。",
+                      "開境界正方形の自由エネルギー密度を",
+                    ]),
+                    displayMath(String.raw`f^{\mathrm{op}}(q):=\sup\rho_{\mathbb{R}}\bigl(A^{\mathrm{op}}(q)\bigr)\ \in\ \mathbb{R}`),
+                    paragraph([
+                      "と定める。上限の定義により、",
+                      math(String.raw`f^{\mathrm{op}}(q)`),
+                      " は次の二つで特徴づけられる。任意の ",
+                      math(String.raw`\mu\in A^{\mathrm{op}}(q)`),
+                      " について ",
+                      math(String.raw`\rho_{\mathbb{R}}(\mu)\le f^{\mathrm{op}}(q)`),
+                      "（上界である）。任意の実数 ",
+                      math(String.raw`b\in\mathbb{R}`),
+                      " について、すべての ",
+                      math(String.raw`\mu\in A^{\mathrm{op}}(q)`),
+                      " で ",
+                      math(String.raw`\rho_{\mathbb{R}}(\mu)\le b`),
+                      " ならば ",
+                      math(String.raw`f^{\mathrm{op}}(q)\le b`),
+                      "（最小である）。",
+                    ]),
+                    paragraph([
+                      "「自由エネルギー密度」の名は、",
+                      ref("def_open_square_free_entropy_density"),
+                      " の自由エントロピー密度 ",
+                      math(String.raw`\Psi^{\mathrm{op}}_L(q)\in\Lambda_{\mathbb{Q}}`),
+                      " の列が ",
+                      math(String.raw`L\to\infty`),
+                      " で近づく先として置いた実数、の意味で使う（符号や逆温度の因子は付けない。",
+                      math(String.raw`x`),
+                      " への代入も行っていない）。列の各項の実現 ",
+                      math(String.raw`\rho_{\mathbb{R}}\bigl(\Psi^{\mathrm{op}}_L(q)\bigr)`),
+                      " がこの値に近づくことは、ここでは主張しない（後で ",
+                      ref("claim_open_square_density_sequence_cauchy_le_one"),
+                      " と合わせて示す）。定義に使ったのは、下組の実現像が空でなく上に有界であること（",
+                      ref("def_open_square_realized_lower_set"),
+                      "）と、実数体の完備性だけである。",
+                    ]),
+                  ],
+                },
+            },
+          },
         ],
       },
     },
@@ -105928,11 +106002,11 @@ b
                 {
                   id: "thermodynamic_limit_def_periodic_free_energy_density_le_one",
                   kind: "definition",
-                  title: { text: "下組の実現像の上限としての周期境界の自由エネルギー密度（実数体への脱出: 完備性。q は 1 以下）" },
+                  title: { text: "下組の実現像の上限としての周期境界の自由エネルギー密度と、開境界正方形のそれとの一致（実数体への脱出: 完備性。q は 1 以下）" },
                   labels: ["def_periodic_free_energy_density_le_one"],
                   habitat: "R",
                   realEscape:
-                    "完備性。可算側の下組 A^per(q) ⊂ Λ_ℚ を実現写像 ρ_ℝ で実数体へ送った像の上限（最小上界）を取るところで初めて実数体の完備性（上に有界な空でない部分集合は上限を持つ）を使う。像は claim_periodic_density_lower_set_eq_open_square_le_one により開境界正方形の像 ρ_ℝ(A^op(q)) と同じ集合なので、空でなく上に有界であることは def_open_square_realized_lower_set で示した二つの性質をそのまま引く。",
+                    "完備性（再利用）。可算側の下組 A^per(q) ⊂ Λ_ℚ を実現写像 ρ_ℝ で実数体へ送った像の上限（最小上界）を取るところで実数体の完備性を使う。像は claim_periodic_density_lower_set_eq_open_square_le_one により開境界正方形の像 ρ_ℝ(A^op(q)) と同じ集合なので、空でなく上に有界であることは def_open_square_realized_lower_set で示した二つの性質をそのまま引く。上限は開境界正方形の自由エネルギー密度 def_open_square_free_energy_density と同じ実数である。新しい脱出理由は増えない。",
                   lean: [
                     "Ising2DLambda.ThermodynamicLimit.periodicRealizedLowerSet",
                     "Ising2DLambda.ThermodynamicLimit.periodicRealizedLowerSet_eq_openSquare_of_le_one",
@@ -105942,6 +106016,7 @@ b
                     "Ising2DLambda.ThermodynamicLimit.periodicFreeEnergyDensity",
                     "Ising2DLambda.ThermodynamicLimit.periodicFreeEnergyDensity_isLUB_of_le_one",
                     "Ising2DLambda.ThermodynamicLimit.periodicFreeEnergyDensity_eq_sSup",
+                    "Ising2DLambda.ThermodynamicLimit.periodicFreeEnergyDensity_eq_openSquare_of_le_one",
                   ],
                   statement: [
                     paragraph([
@@ -105990,13 +106065,25 @@ b
                     ]),
                     displayMath(String.raw`f^{\mathrm{per}}(q):=\sup\rho_{\mathbb{R}}\bigl(A^{\mathrm{per}}(q)\bigr)\ \in\ \mathbb{R}`),
                     paragraph([
-                      "と定める。「自由エネルギー密度」の名は、",
+                      "と定める。上限を取る対象の集合が同じなので、その値は開境界正方形の自由エネルギー密度と同じ実数である:",
+                    ]),
+                    displayMath(String.raw`\begin{aligned}
+f^{\mathrm{per}}(q)
+&=\sup\rho_{\mathbb{R}}\bigl(A^{\mathrm{per}}(q)\bigr)
+&&(\because\ \text{上の定義})\\
+&=\sup\rho_{\mathbb{R}}\bigl(A^{\mathrm{op}}(q)\bigr)
+&&(\because\ \text{上で示した }\rho_{\mathbb{R}}(A^{\mathrm{per}}(q))=\rho_{\mathbb{R}}(A^{\mathrm{op}}(q))\text{、同じ集合の上限は同じ})\\
+&=f^{\mathrm{op}}(q)
+&&(\because\ \blkref{def_open_square_free_energy_density})
+\end{aligned}`),
+                    paragraph([
+                      "「自由エネルギー密度」の名の使い方は ",
+                      ref("def_open_square_free_energy_density"),
+                      " と同じである（",
                       ref("def_finite_free_entropy_density"),
                       " の周期境界の密度 ",
                       math(String.raw`\Psi_L(q)\in\Lambda_{\mathbb{Q}}`),
-                      " の列が ",
-                      math(String.raw`L\to\infty`),
-                      " で近づく先として置いた実数、の意味で使う（符号や逆温度の因子は付けず、",
+                      " の列が近づく先として置いた実数。符号や逆温度の因子は付けず、",
                       math(String.raw`x`),
                       " への代入も行っていない）。定義に使ったのは、下組が等しいこと（可算側の主張）、開境界正方形の像が空でなく上に有界であること、実数体の完備性だけである。",
                     ]),
@@ -106014,7 +106101,7 @@ b
                       habitat: "Lambda",
                       statement: [
                         paragraph([
-                          "実数体を扱う四つの定義と四つの主張（",
+                          "実数体を扱う五つの定義と四つの主張（",
                           ref("def_real_logarithm"),
                           "、",
                           ref("def_rational_log_order_group_realization"),
@@ -106029,6 +106116,8 @@ b
                           "、",
                           ref("def_open_square_realized_lower_set"),
                           "、",
+                          ref("def_open_square_free_energy_density"),
+                          "、",
                           ref("def_periodic_free_energy_density_le_one"),
                           "）を除き、ここまでの本文はすべて可算な対象（",
                           math(String.raw`\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\Lambda\subset\Lambda_{\mathbb{Q}}`),
@@ -106040,9 +106129,11 @@ b
                           "熱力学極限は実数体を要するが、**要るのは極限の値に名前を与える一点だけ**である。",
                           "以下はその段の書き方の方針であり、開境界正方形の下組の実現像を ",
                           ref("def_open_square_realized_lower_set"),
-                          " で置き、周期境界については（下組が等しいことを経て）",
+                          " で置いてその上限を ",
+                          ref("def_open_square_free_energy_density"),
+                          " で取り、周期境界については（下組が等しいことを経て）",
                           ref("def_periodic_free_energy_density_le_one"),
-                          " で上限を取った。",
+                          " で同じ実数として取った。",
                         ]),
                         list([
                           [
@@ -106104,12 +106195,10 @@ b
                             ref("claim_log_order_group_realization_real_log"),
                             " で、順序を保つことは ",
                             ref("claim_rational_log_order_group_realization_monotone"),
-                            " で示した）、下組の実現像の上限（完備性）として実数を一つ取る（周期境界の密度 ",
-                            math(String.raw`f^{\mathrm{per}}(q)`),
-                            " は ",
-                            ref("def_periodic_free_energy_density_le_one"),
-                            " で、開境界正方形の下組の実現像と同じ集合の上限として取った。実現像が空でなく上に有界であることは ",
-                            ref("def_open_square_realized_lower_set"),
+                            " で示した）、下組の実現像の上限（完備性）として実数 ",
+                            math(String.raw`f^{\mathrm{op}}(q)`),
+                            " を一つ取る（",
+                            ref("def_open_square_free_energy_density"),
                             "）。引くのは「空でなく上に有界な実数集合は上限を持つ」ことと実現写像の順序保存だけで、それ以外の理由で実数体を呼ばない。",
                             "脱出したことは、そのブロックの住処と脱出理由に書いてある。",
                           ],
@@ -106169,19 +106258,13 @@ b
                     math(String.raw`J_q\in\mathbb R`), " を取る。",
                     ref("claim_sequence_lower_set_sup_eq_real_limit"),
                     " をこの列と ", math(String.raw`J_q`), " に適用する。",
-                    ref("def_periodic_free_energy_density_le_one"), " の上限が定まること（像 ",
-                    math(String.raw`\rho_{\mathbb R}(A^{\mathrm{per}}(q))`),
-                    " が空でなく上に有界であること）は、",
-                    ref("claim_open_square_density_lower_set_nonempty"), " と、",
-                    ref("claim_open_square_density_lower_set_le_upper_bound"), " の上からの評価を ",
-                    ref("claim_rational_log_order_group_realization_monotone"), " で実数へ移したものから従う。",
                   ]),
                   displayMath(String.raw`\begin{aligned}
 f^{\mathrm{per}}(q)
-&=\sup\rho_{\mathbb R}(A^{\mathrm{per}}(q))
-&&\bigl(\because\ \blkref{def_periodic_free_energy_density_le_one}\text{、上限が定まることは上の三つの主張}\bigr)\\
+&=f^{\mathrm{op}}(q)
+&&\bigl(\because\ \blkref{def_periodic_free_energy_density_le_one}\text{ の等式、}0<q\le1\bigr)\\
 &=\sup\rho_{\mathbb R}(A^{\mathrm{op}}(q))
-&&\bigl(\because\ \blkref{claim_periodic_density_lower_set_eq_open_square_le_one}\bigr)\\
+&&\bigl(\because\ \blkref{def_open_square_free_energy_density}\bigr)\\
 &=J_q
 &&\bigl(\because\ \blkref{claim_sequence_lower_set_sup_eq_real_limit}\text{ と }\blkref{def_open_square_density_lower_set}\bigr)
 \end{aligned}`),

@@ -1001,6 +1001,7 @@ export const ALL_LABELS = [
   "def_open_rectangle_vertices",
   "def_open_square_density_difference_bound_core",
   "def_open_square_density_lower_set",
+  "def_open_square_free_energy_density",
   "def_open_square_free_entropy_density",
   "def_open_square_realized_lower_set",
   "def_orbit_bijection_set",
