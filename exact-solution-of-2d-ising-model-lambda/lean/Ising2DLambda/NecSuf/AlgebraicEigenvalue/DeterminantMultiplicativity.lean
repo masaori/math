@@ -66,7 +66,7 @@ theorem permutation_row_sum_reindex_necSuf
     _ = c τ * (∑ π : Equiv.Perm J, c π * ∏ j : J, B j (π j)) :=
       (Finset.mul_sum _ _ _).symm
 
-/-- 非単射項の相殺、全単射集合と置換集合の往復、二つの和の分離を同じ順に辿る。
+/-- 非単射項の相殺、全単射の写像と置換の往復 α・β による外側の和の再添字付け、二つの和の分離を同じ順に辿る。
 可換環の加法逆元は相殺に、分配則は写像展開と最後の因数分離に使う。
 重みには合成保存と互換反転だけを要求し、単位元での値は仮定しない。 -/
 theorem matrixProduct_permutationSum_mul_necSuf
@@ -84,26 +84,6 @@ theorem matrixProduct_permutationSum_mul_necSuf
     ∑ σ : Equiv.Perm J, c σ * ∏ i : J, B (f i) (σ i)
   let D : R := ∑ π : Equiv.Perm J, c π * ∏ j : J, B j (π j)
   let U : Finset (J → J) := univ.filter Function.Bijective
-  let toFunction : Equiv.Perm J → {f : J → J // Function.Bijective f} :=
-    fun τ => ⟨fun i => τ i, τ.bijective⟩
-  let toPermutation : {f : J → J // Function.Bijective f} → Equiv.Perm J :=
-    fun f => Equiv.ofBijective f.val f.property
-  have hperm (τ : Equiv.Perm J) : toPermutation (toFunction τ) = τ := by
-    ext i
-    calc
-      (toPermutation ∘ toFunction) τ i = toPermutation (toFunction τ) i := rfl
-      _ = (toFunction τ).val i := rfl
-      _ = τ i := rfl
-  have hfun (f : {f : J → J // Function.Bijective f}) :
-      toFunction (toPermutation f) = f := by
-    apply Subtype.ext
-    funext i
-    calc
-      ((toFunction ∘ toPermutation) f).val i = (toFunction (toPermutation f)).val i := rfl
-      _ = toPermutation f i := rfl
-      _ = f.val i := rfl
-  let e : Equiv.Perm J ≃ {f : J → J // Function.Bijective f} :=
-    { toFun := toFunction, invFun := toPermutation, left_inv := hperm, right_inv := hfun }
   have hsurjective (f : J → J) (hinj : Function.Injective f) : Function.Surjective f := by
     have hcard : (univ.image f).card = (univ : Finset J).card :=
       card_image_of_injective univ hinj
@@ -122,6 +102,22 @@ theorem matrixProduct_permutationSum_mul_necSuf
     calc
       P f * I f = P f * 0 := congrArg (P f * ·) hinner
       _ = 0 := mul_zero _
+  let α : Equiv.Perm J → J → J := fun τ i => τ i
+  have hα (τ : Equiv.Perm J) (_ : τ ∈ (univ : Finset (Equiv.Perm J))) : α τ ∈ U :=
+    mem_filter.mpr ⟨mem_univ _, τ.bijective⟩
+  let β : (f : J → J) → f ∈ U → Equiv.Perm J :=
+    fun f hf => Equiv.ofBijective f (mem_filter.mp hf).2
+  have hperm (τ : Equiv.Perm J) (hτ : τ ∈ (univ : Finset (Equiv.Perm J))) :
+      β (α τ) (hα τ hτ) = τ := by
+    ext i
+    calc
+      β (α τ) (hα τ hτ) i = α τ i := rfl
+      _ = τ i := rfl
+  have hfun (f : J → J) (hf : f ∈ U) : α (β f hf) = f := by
+    funext i
+    calc
+      α (β f hf) i = β f hf i := rfl
+      _ = f i := rfl
   calc
     (∑ σ : Equiv.Perm J, c σ * ∏ i : J, (A * B) i (σ i)) =
         ∑ f : J → J, P f * I f :=
@@ -131,24 +127,22 @@ theorem matrixProduct_permutationSum_mul_necSuf
       apply Finset.sum_subset (Finset.filter_subset _ _)
       intro f _ hf
       exact hzero f (by simpa only [U, mem_filter, mem_univ, true_and] using hf)
-    _ = ∑ f : {f : J → J // Function.Bijective f}, P f.val * I f.val :=
-      Finset.sum_subtype U (fun f => by simp only [U, mem_filter, mem_univ, true_and])
-        (fun f => P f * I f)
-    _ = ∑ τ : Equiv.Perm J, P (toFunction τ).val * I (toFunction τ).val :=
-      (Fintype.sum_equiv e _ _ (fun _ => rfl)).symm
-    _ = ∑ τ : Equiv.Perm J, P (toFunction τ).val * (c τ * D) := by
+    _ = ∑ τ : Equiv.Perm J, P (α τ) * I (α τ) :=
+      (Finset.sum_bij' (fun τ _ => α τ) (fun f hf => β f hf) hα
+        (fun _ _ => mem_univ _) hperm hfun (fun _ _ => rfl)).symm
+    _ = ∑ τ : Equiv.Perm J, P (α τ) * (c τ * D) := by
       refine Finset.sum_congr rfl ?_
       intro τ _
-      exact congrArg (P (fun i => τ i) * ·) (permutation_row_sum_reindex_necSuf B c hc τ)
-    _ = ∑ τ : Equiv.Perm J, (P (toFunction τ).val * c τ) * D := by
+      exact congrArg (P (α τ) * ·) (permutation_row_sum_reindex_necSuf B c hc τ)
+    _ = ∑ τ : Equiv.Perm J, (P (α τ) * c τ) * D := by
       exact Finset.sum_congr rfl (fun τ _ => (mul_assoc _ _ _).symm)
-    _ = ∑ τ : Equiv.Perm J, (c τ * P (toFunction τ).val) * D := by
+    _ = ∑ τ : Equiv.Perm J, (c τ * P (α τ)) * D := by
       refine Finset.sum_congr rfl ?_
       intro τ _
-      exact congrArg (· * D) (mul_comm (P (fun i => τ i)) (c τ))
-    _ = (∑ τ : Equiv.Perm J, c τ * P (toFunction τ).val) * D :=
+      exact congrArg (· * D) (mul_comm (P (α τ)) (c τ))
+    _ = (∑ τ : Equiv.Perm J, c τ * P (α τ)) * D :=
       (Finset.sum_mul _ _ _).symm
-    _ = (∑ τ : Equiv.Perm J, c τ * ∏ i : J, A i ((toFunction τ).val i)) * D := rfl
+    _ = (∑ τ : Equiv.Perm J, c τ * ∏ i : J, A i (α τ i)) * D := rfl
     _ = (∑ τ : Equiv.Perm J, c τ * ∏ i : J, A i (τ i)) * D := rfl
 
 end Ising2DLambda.NecSuf.AlgebraicEigenvalue

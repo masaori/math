@@ -125,7 +125,16 @@ theorem cycle_short_product_necSuf {E K R : Type*} [CommRing K] [CommRing R]
   have hS : ∀ r < n + 1, S (ι (w r), w (r + 1)) =
       x * (C (g (ι (w r)) (w (r + 1))) * C (ψ (w r) (w (r + 1)))) := by
     intro r hr
-    rw [hSdef, if_pos (hcond r hr), hι, map_mul]
+    calc
+      S (ι (w r), w (r + 1)) = x * C (g (ι (w r)) (w (r + 1)) * ψ (ι (ι (w r))) (w (r + 1))) := by
+        -- 具体版と同じ一行目: 寄与の定義の第一の場合。
+        rw [hSdef, if_pos (hcond r hr)]
+      _ = x * C (g (ι (w r)) (w (r + 1)) * ψ (w r) (w (r + 1))) := by
+        -- 二行目: 反転の対合性。
+        rw [hι]
+      _ = x * (C (g (ι (w r)) (w (r + 1))) * C (ψ (w r) (w (r + 1)))) := by
+        -- 三行目: 定数埋込みの積の保存。
+        rw [map_mul]
   have hratioC : ∏ r : Fin (n + 1), C (g (ι (w (r - 1).val)) (w r.val)) =
       (-1) ^ (n + 1) * ∏ r : Fin (n + 1), C (g (w r.val) (ι (w r.val))) := by
     rw [← map_prod, hratio, map_mul, map_pow, map_neg, map_one, map_prod]

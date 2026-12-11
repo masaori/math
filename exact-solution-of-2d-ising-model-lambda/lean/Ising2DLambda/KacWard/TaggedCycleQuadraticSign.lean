@@ -1,28 +1,28 @@
 /-
 「非零項の位相は補辺の二次符号と短い対の横断数に等しい」（`claim_tagged_matching_quadratic_crossing_weight`）の
-具体版のうち、証明の二つ目の式鎖の二・三行目を一つの交互閉路について行う段。
+具体版のうち、最後の式鎖の二行目から五行目を一つの交互閉路 Y について行う段。
 
-実際の非零項 `(D, T)` の交互閉路（最小元 `m`）の射影した閉歩道 `w_r = ι(c(2r))`（`taggedCycleWalk`）を、
-長さ `k_C = n + 1` の辺列 `γ_C : Fin (n + 1) → OrientedEdge L` として取り出し、
+実際の非零項 `(D, T)` の交互閉路（最小元 `m`）の射影した閉歩道 `e_{Y,r} = ι(c_Y(2r))`（`taggedCycleWalk`）を、
+長さ `k_Y = n + 1` の辺列 `γ_Y : Fin (n + 1) → OrientedEdge L`（`taggedCycleFinWalk`）として取り出し、
 
-  `−Π_{r<k_C} ε_{a,b}(w_{r+1}) ρ(w_r, w_{r+1}) = χ_{a,b}(h(γ_C), v(γ_C)) (−1)^{c(γ_C)}`
+  `−Π_{r∈ℤ/k_Yℤ} ε_{a,b}(e_{Y,r}) ρ(e_{Y,r−1}, e_{Y,r}) = χ_{a,b}(h(γ_Y), v(γ_Y)) (−1)^{c(γ_Y)}`
 
 を示す。左辺の積は `claim_tagged_matching_cycle_weight` の具体版 `taggedMatchingTerm_cycleWeight` の
-閉路ごとの因子 `taggedCyclePhase` である。
+閉路ごとの因子 `taggedCyclePhase`（添字を r < k_Y で ε(e_{Y,r+1}) ρ(e_{Y,r}, e_{Y,r+1}) と読んだもの）である。
+定数埋込み `C` の加法逆元の保存（四行目）は `Qbar` の中で符号を外へ出すことに当たり、埋込みは合成の段で行う。
 
-  人手証明                                               このファイル
-  γ_C は閉じた非後退辺列（claim_projected_edge_cycle_nonbacktracking）
+  人手証明の段                                           このファイル
+  準備: γ_Y は閉じた非後退辺列（claim_projected_edge_cycle_nonbacktracking）
                                                          `taggedCycleFinWalk_closed`
-  γ_C の無向辺は相異なる（claim_projected_cycle_distinct_edges）
+  準備: γ_Y の無向辺は相異なる（claim_projected_cycle_distinct_edges）
                                                          `taggedCycleFinWalk_injective`
-  回転位相積は循環総回転数の冪（claim_tagged_matching_quadratic_crossing_weight の証明の段）
-                                                         `rotationPhase_eq_zpow_stepTurning`・
-                                                         `taggedCyclePhase_eq_turning`
-  位相と二次符号（claim_edge_distinct_walk_quadratic_sign を各閉路へ適用）
+  隣接二辺の回転位相は一歩の回転数の冪（claim_step_advances_direction・
+    def_rotation_phase・def_step_turning の場合分け）     `rotationPhase_eq_zpow_stepTurning`
+  二行目（回転位相の冪表示と整数指数の加法則）と
+    三行目（def_total_turning・def_cyclic_total_turning）  `taggedCyclePhase_eq_turning`
+  五行目（claim_edge_distinct_walk_quadratic_sign を γ_Y へ適用）
                                                          `taggedCyclePhase_quadraticSign`
 
-`claim_tagged_matching_quadratic_crossing_weight` の証明の「隣接二辺の回転位相は一歩の回転数の冪である」の段は、隣接二辺の回転位相 `ρ(e, f)` が一歩の回転数 `t(e, f)` の
-`ζ_8` 冪であること（方向番号が一歩の回転数だけ進むこと `step_advances_direction` から読む）と、整数指数の加法則で行う。
 住処は有限集合・`ℕ`・`ℤ`・`Qbar` で、ℝ / ℂ は現れない。必要十分版を呼ばない。
 -/
 import Ising2DLambda.KacWard.EdgeDistinctWalkQuadraticSign
@@ -36,8 +36,9 @@ open scoped Classical
 
 variable {L : ℕ}
 
-/-- 隣接二辺の回転位相は、一歩の回転数を指数とする `z` の整数冪である。
-    方向番号の進み方は「一歩で方向番号は一歩の回転数だけ進む」（`claim_step_advances_direction`）から読む。 -/
+/-- 隣接二辺の回転位相は、一歩の回転数を指数とする `z` の整数冪である: `ρ(e, f) = z^{τ(e, f)}`。
+    `claim_step_advances_direction` により方向番号は一歩の回転数だけ進むので、`def_rotation_phase` と
+    `def_step_turning` の場合分け（回転数 0, 1, −1）が一致する。 -/
 theorem rotationPhase_eq_zpow_stepTurning [NeZero L] (z : Qbar)
     (e f : OrientedEdge L) (hf : f ∈ nonbacktrackingSuccessors e) :
     rotationPhase z e f = z ^ stepTurning e f := by
@@ -85,7 +86,7 @@ section Cycle
 
 variable (D : PerfectMatching (OrientedEdge L)) (t : Finset (OrientedEdge L × OrientedEdge L))
 
-/-- 射影した閉歩道は閉路の長さ `k_C` を周期に持つ: `w_{r + k_C} = w_r`。 -/
+/-- 射影した閉歩道は閉路の長さ `k_Y` を周期に持つ: `e_{Y,r+k_Y} = e_{Y,r}`（`2k_Y` は最小周期）。 -/
 theorem taggedCycleWalk_periodic (m : TaggedActive D t) (r : ℕ) :
     taggedCycleWalk D t m (r + taggedCycleLength D t m) = taggedCycleWalk D t m r := by
   obtain ⟨_, ⟨k, hk⟩, hper⟩ := taggedCycle_period D t m
@@ -98,11 +99,12 @@ theorem taggedCycleWalk_periodic (m : TaggedActive D t) (r : ℕ) :
   simp only [taggedCycleWalk]
   rw [hlen, show 2 * (r + k) = 2 * r + 2 * k by ring, finiteMapIterate_add, hper]
 
-/-- 長さ `n + 1 = k_C` の辺列 `γ_C`。第 `r` 辺は `w_r`。 -/
+/-- 長さ `n + 1 = k_Y` の辺列 `γ_Y`。第 `r` 辺は `e_{Y,r}`。 -/
 noncomputable def taggedCycleFinWalk (m : TaggedActive D t) (n : ℕ) : Fin (n + 1) → OrientedEdge L :=
   fun r => taggedCycleWalk D t m r.val
 
-/-- `claim_projected_edge_cycle_nonbacktracking`: 非零項の交互閉路の射影 `γ_C` は閉じた非後退辺列である。 -/
+/-- 本文の準備の段: `claim_projected_edge_cycle_nonbacktracking` により、非零項の交互閉路の射影 `γ_Y` は
+    閉じた非後退辺列である。 -/
 theorem taggedCycleFinWalk_closed [NeZero L] (z : Qbar) (s : SpinStructure)
     (ht : t ⊆ matchingOrientedPairs D)
     (hterm : matchingSignPolynomial D *
@@ -117,7 +119,7 @@ theorem taggedCycleFinWalk_closed [NeZero L] (z : Qbar) (s : SpinStructure)
   set m := matchingPairComponentMinimum (concreteShortInvolution D t) (concreteLongInvolution D t) i
   set w := taggedCycleWalk D t m with hw
   obtain ⟨k', hk', hret, hsucc⟩ := taggedActive_projectedCycle_nonbacktracking z s D t ht hterm i
-  -- `k'` 歩で戻ることから、`w` は周期 `k'` を持つ
+  -- `k'` 歩で戻ることから、`e_{Y,r}` は周期 `k'` を持つ
   have hret' : finiteMapIterate (concreteAlternatingSuccessor D t) (2 * k') m = m :=
     Subtype.ext (by
       have h := congrArg reversal hret
@@ -126,7 +128,7 @@ theorem taggedCycleFinWalk_closed [NeZero L] (z : Qbar) (s : SpinStructure)
     intro r
     simp only [hw, taggedCycleWalk]
     rw [show 2 * (r + k') = 2 * r + 2 * k' by ring, finiteMapIterate_add, hret']
-  -- 全ての `r` で `w_{r+1}` は `w_r` の非後退な後続辺
+  -- 全ての `r` で `e_{Y,r+1}` は `e_{Y,r}` の非後退な後続辺
   have hall : ∀ r, w (r + 1) ∈ nonbacktrackingSuccessors (w r) := by
     intro r
     have h1 : w (r + 1) = w (r % k' + 1) := by
@@ -145,7 +147,7 @@ theorem taggedCycleFinWalk_closed [NeZero L] (z : Qbar) (s : SpinStructure)
     rw [hwrap] at hl
     simpa [taggedCycleFinWalk, hw] using hl
 
-/-- `claim_projected_cycle_distinct_edges`: `γ_C` の無向辺は相異なる。 -/
+/-- 本文の準備の段: `claim_projected_cycle_distinct_edges` により、`γ_Y` の無向辺は相異なる。 -/
 theorem taggedCycleFinWalk_injective (i : TaggedActive D t) (n : ℕ)
     (hn : taggedCycleLength D t
       (matchingPairComponentMinimum (concreteShortInvolution D t) (concreteLongInvolution D t) i) = n + 1) :
@@ -167,8 +169,10 @@ theorem taggedCycleFinWalk_injective (i : TaggedActive D t) (n : ℕ)
     rw [hk]; exact s.isLt
   exact Fin.ext (hdist r.val s.val hr hs hrs)
 
-/-- `claim_tagged_matching_quadratic_crossing_weight` の証明の、一つの閉路の回転位相の積を回転数で書く段:
-    `Π_{r<k_C} ε(w_{r+1}) ρ(w_r, w_{r+1}) = (Π_r ε(γ_C(r))) ζ_8^{t_∘(γ_C)}`。 -/
+/-- 最後の式鎖の二行目（回転位相の冪表示と整数指数の加法則）と三行目（`def_total_turning`・
+    `def_cyclic_total_turning`）を一つの閉路について読んだもの:
+    `Π_{r<k_Y} ε(e_{Y,r+1}) ρ(e_{Y,r}, e_{Y,r+1}) = (Π_r ε(γ_Y(r))) ζ_8^{t_∘(γ_Y)}`。
+    ねじれ符号の積の添字のずらしは `e_{Y,k_Y} = e_{Y,0}` による添字の巡回である。 -/
 theorem taggedCyclePhase_eq_turning [NeZero L] {z : Qbar} (hz : z ≠ 0) (s : SpinStructure)
     (m : TaggedActive D t) (n : ℕ) (hn : taggedCycleLength D t m = n + 1)
     (hγ : closedNonbacktrackingWalk (taggedCycleFinWalk D t m n)) :
@@ -189,7 +193,7 @@ theorem taggedCyclePhase_eq_turning [NeZero L] {z : Qbar} (hz : z ≠ 0) (s : Sp
       simp only [taggedCycleFinWalk, Fin.val_last, Fin.val_zero] at this
       rw [hwrap]
       exact this
-  -- ねじれ符号の積を一つずらす（w_{k_C} = w_0）
+  -- ねじれ符号の積を一つずらす（e_{Y,k_Y} = e_{Y,0}）
   have htwist : (∏ r ∈ Finset.range (n + 1), (twistSign s (w (r + 1)) : Qbar)) =
       ∏ r : Fin (n + 1), ((twistSign s (taggedCycleFinWalk D t m n r) : ℤ) : Qbar) := by
     rw [show (∏ r : Fin (n + 1), ((twistSign s (taggedCycleFinWalk D t m n r) : ℤ) : Qbar)) =
@@ -203,7 +207,7 @@ theorem taggedCyclePhase_eq_turning [NeZero L] {z : Qbar} (hz : z ≠ 0) (s : Sp
       push_cast
       exact pow_ne_zero _ (by norm_num)
     exact mul_right_cancel₀ hne (h2.symm.trans h1)
-  -- 回転位相の積は一歩の回転数の和の冪
+  -- 回転位相の積は一歩の回転数の和の冪（二行目）、和は循環総回転数（三行目）
   have hphase : (∏ r ∈ Finset.range (n + 1), rotationPhase z (w r) (w (r + 1))) =
       z ^ cyclicTotalTurning (taggedCycleFinWalk D t m n) hγ := by
     rw [Finset.prod_congr rfl fun r hr =>
@@ -219,8 +223,9 @@ theorem taggedCyclePhase_eq_turning [NeZero L] {z : Qbar} (hz : z ≠ 0) (s : Sp
   unfold taggedCyclePhase
   rw [hn, Finset.prod_mul_distrib, htwist, hphase]
 
-/-- 一つの交互閉路について、証明の二つ目の式鎖の二・三行目:
-    `−Π_{r<k_C} ε(w_{r+1}) ρ(w_r, w_{r+1}) = χ_{a,b}(h(γ_C), v(γ_C)) (−1)^{c(γ_C)}`。 -/
+/-- 一つの交互閉路について、最後の式鎖の二行目から五行目:
+    `−Π_{r<k_Y} ε(e_{Y,r+1}) ρ(e_{Y,r}, e_{Y,r+1}) = χ_{a,b}(h(γ_Y), v(γ_Y)) (−1)^{c(γ_Y)}`。
+    五行目は `claim_edge_distinct_walk_quadratic_sign` を `γ_Y` へ適用する。 -/
 theorem taggedCyclePhase_quadraticSign [NeZero L] {z : Qbar} (hz4 : z ^ 4 = -1) (s : SpinStructure)
     (ht : t ⊆ matchingOrientedPairs D)
     (hterm : matchingSignPolynomial D *

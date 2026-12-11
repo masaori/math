@@ -1,20 +1,25 @@
 /-
 「非零項は閉歩道ごとのねじれ・回転位相の積に分かれる」（claim_tagged_matching_cycle_weight）の
-具体版のうち、項を向き付き対の列で書き直す段（本文の主鎖の二行目「昇順への向き直し」）。
+具体版のうち、証明の「向き直し」の段落（`claim_gauged_terminal_coefficient_skew` を引く段落と、
+その段落の等式）を受け持つファイル。最後の式変形の二行目「上の向き直しの等式」はこの段落の等式を引く。
 展開 `gaugedPfaffian_taggedMatchingExpansion` の項は昇順対の上の積である。実際の完全マッチング D の
-対を任意の向きで並べた列 l について、各対の寄与を l の向きで読むと、昇順へ直す符号 η の積だけが
-前に出る。
+対を任意の向きで並べた列 l（本文の列 W を含む）について、各対の寄与を l の向きで読むと、
+昇順へ直す符号 η の積だけが前に出る。
 
-  人手証明                                              このファイル
-  長い標識の寄与は対の向きを変えると符号を変える        `gaugedLongContribution_swap`
-  短い標識の寄与は対の向きを変えると符号を変える        `gaugedShortContribution_swap`
-  昇順対の寄与 = η(p) · 向き付き対 p の寄与              `taggedContribution_ascendingPair`
-  長い対の積と短い対の積を標識で読む一つの積へまとめる  `taggedMatchingTerm_labelledProduct`
-  本文の向き直し                                        `taggedMatchingTerm_oriented`
+  本文の向き直しの段落                                   このファイル
+  `claim_gauged_terminal_coefficient_skew` と
+  `def_tagged_matching_contributions`・定数埋込みの
+  加法逆元の保存により L_{f,e} = -L_{e,f}                `gaugedLongContribution_swap`
+  同じく S_{f,e} = -S_{e,f}                              `gaugedShortContribution_swap`
+  E_D の対 p と、同じ二点を向きで並べた対 p⃗ の寄与は
+  η(p⃗) 倍だけ異なる                                     `taggedContribution_ascendingPair`
+  この反転を全ての対へ同時に適用する                     `taggedMatchingTerm_labelledProduct`（E_D \ T の
+                                                         長い寄与の積と T の短い寄与の積を、E_D の上で
+                                                         標識により読み分けた一つの積に書く）と
+                                                         `taggedMatchingTerm_oriented`
 
-二つの寄与の符号反転は、反対称化した端末行列の係数の反対称性（`gaugeLongCoefficient_skew`・
-`gaugeShortCoefficient_skew`）から得る。必要十分版は呼ばない。住処は有限集合・ℤ・Qbar・Qbar[x] で、
-ℝ / ℂ は現れない。
+`claim_gauged_terminal_coefficient_skew` の具体版は `gaugeLongCoefficient_skew`・`gaugeShortCoefficient_skew`
+である。必要十分版は呼ばない。住処は有限集合・ℤ・Qbar・Qbar[x] で、ℝ / ℂ は現れない。
 -/
 import Ising2DLambda.KacWard.TaggedMatchingExpansion
 import Ising2DLambda.KacWard.AlternatingCycleMatchingSign
@@ -120,8 +125,8 @@ theorem taggedMatchingTerm_labelledProduct (z : Qbar) (s : SpinStructure)
     _ = ∏ q ∈ matchingOrientedPairs D, taggedContribution z s t q :=
       (Finset.prod_ite _ _).symm
 
-/-- 本文の向き直し。D の対を任意の向きで並べた列 l について、項の寄与の積は
-    η の積と、l の向きで読んだ寄与の積の積である。 -/
+/-- 本文の向き直しの段落の等式（反転を全ての対へ同時に適用する段）。D の対を任意の向きで並べた
+    列 l について、項の寄与の積は η の積と、l の向きで読んだ寄与の積の積である。 -/
 theorem taggedMatchingTerm_oriented (z : Qbar) (hz : z ^ (4 : ℕ) = -1) (s : SpinStructure)
     (D : PerfectMatching (OrientedEdge L)) (t : Finset (OrientedEdge L × OrientedEdge L))
     (ht : t ⊆ matchingOrientedPairs D) (l : List (OrientedEdge L × OrientedEdge L))

@@ -5,25 +5,30 @@ import Ising2DLambda.KacWard.TaggedShortPairCrossingSplit
 `claim_local_pairing_signed_sum`（偶部分グラフ上の局所対合の符号付き和は一である）の
 二つ目の等式のうち、横断数の一致 `t(D,T) = t_P(κ)` の段と、二つの等式の合成の具体版。
 
-人手証明の段落「各交差は同じ頂点の四方向を全て使う二本の直進通過なので、その個数は
-`Σ_v c_v(κ_v) = t_P(κ) = t(D,T)` である」と、それに続く合成との対応:
+人手証明（`claim_local_pairing_signed_sum` の証明の、一対一対応の段落に続く二つの段落）の文の順との対応:
 
-* `shortPairsTransverse_iff_straight`（一歩の回転数が零であることは `stepTurning_eq_zero_iff`）: 二つの短い対が横断するのは、始点が等しく、ともに直進し
-  （後の半辺の方向番号が先の半辺の方向番号に二を足したもの）、方向軸が異なるときである
-  （`def_transverse_crossing`。反転は方向番号を二だけ進める `claim_reversal_direction_shift`）。
-* `shortPair_port_form`・`shortPair_directions`: 非零項の短い対は、始点 `v` の選んだ方向番号 `i` の
-  半辺と、対合族が指す方向番号 `κ_v(i)` の半辺の組である（`claim_tagged_matching_local_pairs`）。
-* `localPairing_straight_pair_crossing`・`localPairing_crossing_straight`: 方向番号 `Fin 4` の上の
-  有限の確認。異なる方向軸の二本の直進通過があるのは `S_v(P)=I` かつ `κ_v(0)=2, κ_v(1)=3` のとき
-  だけで、そのとき四つの方向番号は全て直進の対に入る。
-* `shortPairs_not_transverse_of_noncrossing`・`vertexShortPairs_of_crossing`:
-  `c_v(κ_v)=0` の頂点を始点とする短い対はどれとも横断せず、`c_v(κ_v)=1` の頂点を始点とする短い対は
-  横断する二つの対のどちらかである。
-* `shortPairCrossingNumber_eq_localPairingCrossingCount`: 横断する順序のない対を頂点ごとの束に分け、
-  束の大きさが `c_v(κ_v)` であることから `t(D,T) = t_P(κ)`。
-* `nonzeroTaggedMatchings_signed_crossing_sum_eq_one`: 一対一対応による和の再添字付け
-  （`nonzeroTaggedMatchings_sum_eq_localPairing_sum`）と一つ目の等式
-  （`localPairingFamilies_signed_sum_eq_one`）の合成。
+1. 「対合族 `κ` から作った項 `(D,T)` の短い対は、`claim_vertex_port_bijection` の全単射で、頂点 `v` の方向番号
+   `i ∈ S_v(P)` の半辺 `e` と方向番号 `κ_v(i)` の半辺 `f` の組である」: `shortPair_port_form`・`shortPair_directions`
+   （全単射は `portEquiv`。選んだ半辺の相手が `κ_v` の指す半辺であることは仮定 `hmate` で受け、
+   `localPairingTaggedMatching_crossingNumber` が `claim_local_pairing_matching_local_mate_recovery` の具体版
+   `localPairingTaggedMatching_mate` で与える）。
+2. 「`tgt(ι(e)) = src(e) = src(f)`（`def_edge_reversal`）、`f ≠ ι(ι(e))`（`claim_reversal_is_involution`）なので
+   `f ∈ Next(ι(e))`（`def_nonbacktracking_successors`）」: `shortPairsTransverse_iff_straight` の中の `hsucc`。
+3. 「一歩の回転数が零であることは方向番号が等しいことと同値（`claim_disjoint_walk_mutual_crossing_intersection` の
+   証明の局所項の段）で、直進は `dir(f) = dir(ι(e)) = dir(e) + 2`（`claim_reversal_direction_shift`）」と
+   「`def_transverse_crossing` により、二つの短い対が横断するのは、始点が等しく、ともに直進し、方向軸が異なるとき」:
+   `shortPairsTransverse_iff_straight`（`stepTurning_eq_zero_iff`・`directionNumber_reversal`）。
+4. 「方向番号 `I` の上の有限の確認により、そのような二つの対があるのは `c_v(κ_v)=1` のときだけで、そのとき `v` を
+   始点とする短い対は方向番号 `{0,2}` と `{1,3}` の二つだけであり、この二つは横断する」:
+   有限の確認は `localPairing_straight_pair_crossing`・`localPairing_crossing_straight`、頂点ごとの結論は
+   `shortPairs_not_transverse_of_noncrossing`（`c_v = 0`）・`vertexShortPairs_of_crossing`（`c_v = 1`）。
+5. 「`t(D,T) = Σ_v |{v を始点とする横断する順序のない対}| = Σ_v c_v(κ_v) = t_P(κ)`」の式鎖:
+   `shortPairCrossingNumber_eq_localPairingCrossingCount`（一行目は始点で束に分ける数え上げ、二行目は 4. の頂点ごとの数）。
+6. 「一対一対応による和の再添字付け」と「一つ目の等式」の二行の式鎖: `nonzeroTaggedMatchings_signed_crossing_sum_eq_one`
+   （`nonzeroTaggedMatchings_sum_eq_localPairing_sum` と `localPairingFamilies_signed_sum_eq_one`）。
+
+3. で、反転した半辺の方向軸を元の半辺の方向軸に戻す段（`def_direction_axis` の四つの値の表）と、4. で
+`κ_v(i) = i + 2` の半辺の方向軸を `i` の半辺の方向軸に戻す段は、`directionAxis_add_two_of_table` で行う。
 
 順序のない対は、`shortPairCrossingNumber` と同じく第一成分の小さい側を先に置いた対で数える。
 住処は有限集合と `ℕ`・`ℤ` で、ℝ / ℂ は現れない。必要十分版を呼ばない。
@@ -47,15 +52,18 @@ theorem shortPairsTransverse_iff_straight (p q : OrientedEdge L × OrientedEdge 
         directionAxis (directionNumber p.1) ≠ directionAxis (directionNumber q.1) := by
   have hsucc : ∀ r : OrientedEdge L × OrientedEdge L, orientedSource r.2 = orientedSource r.1 →
       r.2 ≠ r.1 → r.2 ∈ nonbacktrackingSuccessors (reversal r.1) := by
+    -- 本文: tgt(ι(e)) = src(e) = src(f)、f ≠ ι(ι(e)) なので f ∈ Next(ι(e))。
     intro r hr hrne
     refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_, ?_⟩
     · rw [orientedTarget_reversal, hr]
     · rw [reversal_involutive]
       exact hrne
+  -- 本文: `def_transverse_crossing` を開き、回転数零を方向番号の一致へ、反転の方向番号を `+2` へ書き直し、
+  -- `def_direction_axis` の四つの値の表で反転した半辺の方向軸を元の半辺の方向軸に戻す。
   unfold shortPairsTransverse edgeTransverseCrossing
   rw [stepTurning_eq_zero_iff _ _ (hsucc p hp hpne), stepTurning_eq_zero_iff _ _ (hsucc q hq hqne),
     orientedTarget_reversal, orientedTarget_reversal, directionNumber_reversal,
-    directionNumber_reversal, directionAxis_add_two, directionAxis_add_two]
+    directionNumber_reversal, directionAxis_add_two_of_table, directionAxis_add_two_of_table]
   constructor
   · rintro ⟨_, _, hv, h1, h2, h3⟩
     exact ⟨hv, h1, h2, h3⟩
@@ -253,7 +261,7 @@ theorem vertexShortPairs_of_crossing (ht : t ⊆ matchingOrientedPairs D)
     rw [directionNumber_eq_port]
     rcases shortPair_port_of_mem ht hterm κ hmate p hp v hv k hk with hi | hi
     · rw [hi]
-    · rw [← hi, localPairing_crossing_straight (κ v) hκv h0 h1, directionAxis_add_two]
+    · rw [← hi, localPairing_crossing_straight (κ v) hκv h0 h1, directionAxis_add_two_of_table]
   have htrab : shortPairsTransverse a b := by
     apply (shortPairsTransverse_iff_straight a b (hShort a ha).1 (hShort a ha).2
       (hShort b hb).1 (hShort b hb).2).mpr

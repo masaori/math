@@ -32,8 +32,9 @@ theorem polynomialReversalMatrix_determinant_from_necSuf (L : ℕ) :
     integerConstantPolynomialHom (reversalMatrix L)
     (by simpa only [integerDeterminant_eq_mathlib] using reversalMatrix_determinant L)
 
-/-- 任意の行列に関する必要十分版に、本文の Kac--Ward 行列を代入する。 -/
-theorem terminalMatrix_determinant_from_necSuf (L : ℕ) (z : Qbar) (s : SpinStructure) :
+/-- 任意の行列に関する必要十分版に、本文の Kac--Ward 行列を代入する。主張の範囲は具体版と同じ L ≥ 1 に置く
+（必要十分版は空の添字でも成り立つので、この仮定を使わない）。 -/
+theorem terminalMatrix_determinant_from_necSuf (L : ℕ) [NeZero L] (z : Qbar) (s : SpinStructure) :
     qbarPolynomialDeterminant (terminalMatrix L z s) =
       kacWardDeterminant (kacWardTransitionMatrix L z s) := by
   rw [qbarPolynomialDeterminant_eq_mathlib]

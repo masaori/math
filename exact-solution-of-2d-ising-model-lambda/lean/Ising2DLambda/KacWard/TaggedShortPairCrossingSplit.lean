@@ -1,32 +1,50 @@
 /-
 「非零項の位相は補辺の二次符号と短い対の横断数に等しい」（`claim_tagged_matching_quadratic_crossing_weight`）の
-具体版のうち、証明の一つ目の式
+具体版のうち、証明の二つの段落「短い標識の対と通過を対応させる」「短い対の通過と横断対の分割」と、
+その結論の式
 
-  `t(D,T) = Σ_C c_C + Σ_{C<C'} c_mut(γ_C, γ_C')`
+  `t(D,T) = Σ_Y c(γ_Y) + Σ_{Y<Y'} c_mut(γ_Y, γ_Y')`
 
-を示す段。実際の非零項 `(D, T)` の短い標識の対の横断対の個数 `t(D,T)`（`shortPairCrossingNumber`）を定め、
-閉路ごとの辺列 `γ_C`（`taggedCycleFinWalk`。閉路は最小元 `m ∈ taggedCycleMinima` で表す）の横断数
+を受け持つ。実際の非零項 `(D, T)` の短い標識の対の横断対の個数 `t(D,T)`（`shortPairCrossingNumber`）を定め、
+閉路ごとの辺列 `γ_Y`（`taggedCycleFinWalk`。閉路は最小元 `m ∈ taggedCycleMinima` で表す）の横断数
 `closedWalkCrossingNumber` と二閉路間の混合横断数 `closedWalkMutualCrossingNumber` の和に等しいことを示す。
 
-  人手証明                                               このファイル
-  短い対 p の通過（向きに依らない）                        `shortPairsTransverse`・
+  本文の段                                                このファイル
+  準備: 偶数番目は第一色、c(2r+1) = m_D(c(2r))、
+  c(2r+2) = ι(c(2r+1))（def_matching_pair_successor、
+  claim_reference_long_mate_reversal）と、
+  c(2r) = ι(e_r)、c(2r+1) = e_{r+1}
+  （claim_reversal_is_involution）                        `taggedCycleWalk_pair_points`
+  準備: 相異なる閉路は点を共有せず、一周期の列挙は
+  各点を一度ずつ並べる                                    `taggedCyclePoint_inj`
+  (Y, r) ↦ {ι(e_{Y,r}), e_{Y,r+1}} は T に入る
+  （claim_ascending_mate_pair_short_iff_active）           `taggedCycleShortPair`・`taggedCycleShortPair_mem`
+  この対応は単射                                          `taggedCycleShortPair_injOn`
+  この対応は全射（claim_perfect_matching_involution、
+  claim_ascending_mate_pair_short_iff_active、
+  claim_matching_pair_reconstructed_orbit、
+  claim_finite_permutation_orbit_enumeration）            `taggedCycleShortPair_surj`
+  短い対 {y, z} の二点のどちらを先に書いても横断の条件は
+  変わらない（claim_reversal_direction_shift、
+  claim_reversal_is_involution）                          `edgeTransverseCrossing_reverse_left`・
+                                                         `shortPairsTransverse_swap_left/right`・
                                                          `shortPairsTransverse_ascendingPair_left/right`
-  横断対の個数 t(D,T)（順序のない対）                      `shortPairCrossingNumber`
-  短い標識の対は閉路の通過に一対一に対応する
-  （claim_projected_edge_cycle_nonbacktracking）            `taggedCycleShortPair`・
-                                                         `taggedCycleShortPair_mem`・
-                                                         `taggedCycleShortPair_injOn`・
-                                                         `taggedCycleShortPair_surj`
-  横断する対は同じ閉路内のものと二閉路間のものに
-  重複なく分かれる                                        `cycleIndexPairs_split`
-  同じ閉路内の対の個数は c_C（def_closed_walk_crossing_number）
-                                                         `cycleSelfCross_eq_crossingNumber`
-  二閉路間の対の個数は c_mut                               `cycleMutualCross_eq_mutualCrossingNumber`
-  本文の式                                               `shortPairCrossingNumber_cycleSplit`
+  横断する短い対の順序のない対は、def_transverse_crossing
+  で横断する通過の順序のない対に一対一に対応する          `shortPairCrossingNumber`・
+                                                         `taggedCycleShortPair_transverse_iff`
+  同じ閉路内のものと二閉路間のものに重複なく分かれる      `cycleIndexPairs_split`
+  同じ閉路内のものは c(γ_Y) 個
+  （def_closed_walk_crossing_number）                     `cycleSelfCross_eq_crossingNumber`
+  二閉路間のものは c_mut(γ_Y, γ_Y') 個
+  （claim_disjoint_walk_mutual_crossing_intersection
+  の混合横断数）                                          `cycleMutualCross_eq_mutualCrossingNumber`
+  結論の式                                                `shortPairCrossingNumber_cycleSplit`
 
-順序のない対は、第一成分の小さい側を先に置いた対で数える。分割の等式は、どの順序のない対の数え上げも
-相異なる順序付き対の個数の半分であること（`card_ne_pairs_eq_two_mul_key`）を通して、閉路の添字の順序へ
-移して示す。住処は有限集合と `ℕ` で、ℝ / ℂ は現れない。必要十分版を呼ばない。
+順序のない対は、鍵（第一成分、または閉路の添字）の小さい側を先に置いた対で数える。分割の等式は、
+どの順序のない対の数え上げも相異なる順序付き対の個数の半分であること（`card_ne_pairs_eq_two_mul_key`・
+`sum_ne_pairs_eq_two_mul_key`）を通して、閉路の添字の順序へ移して示す。これは本文の「順序のない対」を
+数える書き方であって、本文の段を足したものではない。本文の「閉路集合の任意の線型順序」は最小元の順序で取る。
+住処は有限集合と `ℕ` で、ℝ / ℂ は現れない。必要十分版を呼ばない。
 -/
 import Ising2DLambda.KacWard.TaggedCycleQuadraticSign
 import Ising2DLambda.KacWard.DisjointWalkMutualCrossing
@@ -100,8 +118,20 @@ end Counting
 
 variable {L : ℕ}
 
-/-- 一つの通過を逆に通っても、横断の条件は変わらない: 短い対 `{x, y}` の通過を `(ι(x), y)` と
-    `(ι(y), x)` のどちらに取っても横断するかは同じ（第一の通過の側）。 -/
+/-- `def_direction_axis` の四つの値の表 ax(0̄) = ax(2̄) = 0̄、ax(1̄) = ax(3̄) = 1̄ から、方向番号を二つずらしても
+    軸は変わらない。四つの方向番号のそれぞれで、両辺を表から読む。 -/
+theorem directionAxis_add_two_of_table (d : ZMod 4) : directionAxis (d + 2) = directionAxis d :=
+  match d with
+  | 0 => rfl
+  | 1 => rfl
+  | 2 => rfl
+  | 3 => rfl
+
+/-- 本文の「短い対 {y, z} の二点のどちらを先に書いても横断の条件は変わらない」（第一の通過の側）:
+    短い対 `{x, y}` の通過を `(ι(x), y)` と `(ι(y), x)` のどちらに取っても横断するかは同じ。
+    本文の段: 直進なら `claim_reversal_direction_shift` により `dir(y) = dir(ι(x)) = dir(x) + 2`、
+    従って `dir(x) = dir(ι(y))`。`claim_reversal_is_involution` と合わせて逆向きの通過 `ι(y) → x` も
+    同じ頂点で直進し、方向軸も等しい（`def_direction_axis` の四つの値の表、`directionAxis_add_two_of_table`）。 -/
 theorem edgeTransverseCrossing_reverse_left [NeZero L] (x y e f : OrientedEdge L)
     (h : edgeTransverseCrossing (reversal x) y e f) :
     edgeTransverseCrossing (reversal y) x e f := by
@@ -110,7 +140,7 @@ theorem edgeTransverseCrossing_reverse_left [NeZero L] (x y e f : OrientedEdge L
     intro a
     rcases a with ⟨_, _ | _⟩ <;> rfl
   have hy' := Finset.mem_filter.mp hy
-  -- y は ι(x) の後続辺: 終点と始点の一致、y ≠ x
+  -- y は ι(x) の後続辺（def_nonbacktracking_successors）: 終点と始点の一致と、`claim_reversal_is_involution` による y ≠ x
   have hyx : y ≠ x := by
     intro h
     exact hy'.2.2 (by rw [h, reversal_involutive])
@@ -124,29 +154,31 @@ theorem edgeTransverseCrossing_reverse_left [NeZero L] (x y e f : OrientedEdge L
   have hfour : (2 : ZMod 4) + 2 = 0 := by decide
   have hdx : directionNumber x = directionNumber (reversal y) := by
     rw [directionNumber_reversal, hdir, add_assoc, hfour, add_zero]
-  have haxis : ∀ d : ZMod 4, directionAxis (d + 2) = directionAxis d := by decide
   refine ⟨hx, hf, ?_, ?_, hst', ?_⟩
   · rw [hsrc, ← hy'.2.1, htgt]
   · exact (stepTurning_eq_zero_iff _ _ hx).mpr hdx
-  · rw [← hdx, ← haxis, ← directionNumber_reversal]
+  -- 方向軸も等しい: ax(dir(ι(y))) = ax(dir(x)) = ax(dir(x) + 2) = ax(dir(ι(x)))（`def_direction_axis` の表）。
+  · rw [← hdx, ← directionAxis_add_two_of_table, ← directionNumber_reversal]
     exact hax
 
-/-- 横断の関係は二つの通過について対称である（def_transverse_crossing、claim_transverse_crossing_symmetric）。 -/
+/-- 横断の関係は二つの通過について対称である。二つの後続の条件を入れ替え、残りの三条件
+    （頂点の一致・二つの直進・方向軸の相違）は `claim_transverse_crossing_symmetric` の具体版
+    `transverse_crossing_condition_symmetric` で入れ替える。本文は「順序のない対」として数えることの中で使う。 -/
 theorem edgeTransverseCrossing_symm {e f e' f' : OrientedEdge L}
     (h : edgeTransverseCrossing e f e' f') : edgeTransverseCrossing e' f' e f :=
-  ⟨h.2.1, h.1, h.2.2.1.symm, h.2.2.2.2.1, h.2.2.2.1, Ne.symm h.2.2.2.2.2⟩
+  ⟨h.2.1, h.1, transverse_crossing_condition_symmetric e f e' f' h.2.2⟩
 
-/-- 短い標識の対 `p` の通過を `(ι(p.1), p.2)` に取ったとき、二つの短い対が横断すること
-    （def_transverse_crossing: 通過の終点が等しく、ともに直進し、方向軸が異なる）。 -/
+/-- 本文の「短い対 {ι(e_{Y,r}), e_{Y,r+1}} の通過は e_{Y,r} → e_{Y,r+1}」: 短い標識の対 `p` の通過を
+    `(ι(p.1), p.2)` に取ったとき、二つの短い対が `def_transverse_crossing` で横断すること。 -/
 def shortPairsTransverse (p q : OrientedEdge L × OrientedEdge L) : Prop :=
   edgeTransverseCrossing (reversal p.1) p.2 (reversal q.1) q.2
 
-/-- 第一の対の向きを入れ替えても横断は変わらない。 -/
+/-- 第一の対の向きを入れ替えても横断は変わらない（上の `edgeTransverseCrossing_reverse_left`）。 -/
 theorem shortPairsTransverse_swap_left [NeZero L] (p q : OrientedEdge L × OrientedEdge L) :
     shortPairsTransverse p.swap q ↔ shortPairsTransverse p q :=
   ⟨edgeTransverseCrossing_reverse_left _ _ _ _, edgeTransverseCrossing_reverse_left _ _ _ _⟩
 
-/-- 第二の対の向きを入れ替えても横断は変わらない。 -/
+/-- 第二の対の向きを入れ替えても横断は変わらない（横断の対称性で第一の側へ移す）。 -/
 theorem shortPairsTransverse_swap_right [NeZero L] (p q : OrientedEdge L × OrientedEdge L) :
     shortPairsTransverse p q.swap ↔ shortPairsTransverse p q :=
   ⟨fun h => edgeTransverseCrossing_symm (edgeTransverseCrossing_reverse_left _ _ _ _
@@ -185,7 +217,7 @@ theorem ascendingPair_swap_of_ne {J : Type*} [LinearOrder J] {x y : J} (hxy : x 
       · exact h2 h
       · exact h1 h)
 
-/-- `t(D,T)`: 横断する短い標識の対の、順序のない対の個数。マッチングの対は第一成分で決まるので、
+/-- `t(D,T)`（本文の主張文の横断数）: 横断する短い標識の対の、順序のない対の個数。マッチングの対は第一成分で決まるので、
     順序のない対 `{p, q}` を第一成分の小さい側を先に置いた `(p, q)` で数える。 -/
 noncomputable def shortPairCrossingNumber (t : Finset (OrientedEdge L × OrientedEdge L)) : ℕ :=
   ((t ×ˢ t).filter fun pq => pq.1.1 < pq.2.1 ∧ shortPairsTransverse pq.1 pq.2).card
@@ -225,7 +257,9 @@ theorem taggedCycleShortPair_transverse_iff [NeZero L] (a b : (_ : TaggedActive 
   unfold shortPairsTransverse cyclePassesCross
   simp only [reversal_involutive]
 
-/-- 最小元から読んだ閉路では、`ι(w_r) = c(2r)`、`w_{r+1} = c(2r+1)` は `c(2r)` の D の相手である。 -/
+/-- 本文の準備: 最小元から読んだ閉路では、`ι(e_r) = c(2r)` であり、`e_{r+1} = c(2r+1) = m_D(c(2r))` である
+    （偶数番目は第一色、奇数番目は第二色。`def_matching_pair_successor` の二つの場合、
+    `claim_reference_long_mate_reversal`、`claim_reversal_is_involution`）。 -/
 theorem taggedCycleWalk_pair_points (m : TaggedActive D t) (hm : m ∈ taggedCycleMinima D t) (r : ℕ) :
     reversal (taggedCycleWalk D t m r) = taggedCyclePoint D t m (2 * r) ∧
       taggedCycleWalk D t m (r + 1) = taggedCyclePoint D t m (2 * r + 1) ∧
@@ -249,7 +283,7 @@ theorem taggedCycleWalk_pair_points (m : TaggedActive D t) (hm : m ∈ taggedCyc
   · simp only [taggedCyclePoint]
     rw [iterate_succ_val D t m (2 * r), if_pos heven]
 
-/-- 閉路の点は、周期より小さい添字で相異なり、相異なる閉路の点とも異なる。 -/
+/-- 本文の準備: 一周期の列挙は各点を一度ずつ並べ、相異なる閉路は点を共有しない。 -/
 theorem taggedCyclePoint_inj (m m' : TaggedActive D t) (hm : m ∈ taggedCycleMinima D t)
     (hm' : m' ∈ taggedCycleMinima D t) (j j' : ℕ)
     (hj : j < finitePermutationMinimalPeriod (concreteAlternatingSuccessor D t) m)
@@ -276,7 +310,8 @@ theorem taggedCycle_period_eq (m : TaggedActive D t) :
   unfold taggedCycleLength
   omega
 
-/-- 閉路の通過に対応する対は T の短い対である（`taggedCycle_pairs_short` の添字の形）。 -/
+/-- 本文の段: `c(2r)` は活動点なので、`{c(2r), c(2r+1)} = {ι(e_r), e_{r+1}}` を昇順に向けた `D` の対は
+    `claim_ascending_mate_pair_short_iff_active` により `T` の元である。 -/
 theorem taggedCycleShortPair_mem (z : Qbar) (s : SpinStructure)
     (ht : t ⊆ matchingOrientedPairs D)
     (hterm : matchingSignPolynomial D *
@@ -292,13 +327,15 @@ theorem taggedCycleShortPair_mem (z : Qbar) (s : SpinStructure)
   exact (ascendingMatePair_mem_iff_active D t z s ht hterm _).mpr
     (finiteMapIterate (concreteAlternatingSuccessor D t) (2 * a.2) a.1).2
 
-/-- マッチングの昇順対の第二成分は第一成分の相手である。 -/
+/-- マッチングの昇順対の第二成分は第一成分の相手である（`claim_perfect_matching_involution` の相手の一意性）。 -/
 theorem matchingOrientedPairs_snd (p : OrientedEdge L × OrientedEdge L)
     (hp : p ∈ matchingOrientedPairs D) : p.2 = perfectMatchingMate D p.1 := by
   have hp' := (Finset.mem_filter.mp hp).2
   exact (perfectMatchingMate_eq_of_pair D p.1 p.2 (ne_of_lt hp'.1).symm hp'.2).symm
 
-/-- 閉路の通過から短い対への対応は単射である。 -/
+/-- 本文の段「この対応は単射である」: 二つの像が等しければ `c_Y(2r)` は `c_{Y'}(2r')` か `c_{Y'}(2r'+1)` に等しく、
+    相異なる閉路は点を共有せず、一周期の列挙は各点を一度ずつ並べるので `Y = Y'`、`2r = 2r'`
+    （`2r = 2r'+1` は偶奇で起きない）。 -/
 theorem taggedCycleShortPair_injOn :
     Set.InjOn (taggedCycleShortPair D t) (taggedCycleIndices D t) := by
   intro a ha b hb hab
@@ -313,7 +350,7 @@ theorem taggedCycleShortPair_injOn :
   have hset := congrArg (fun p : OrientedEdge L × OrientedEdge L =>
     ({p.1, p.2} : Set (OrientedEdge L))) hab
   rw [a3, b3, (ascendingMatePair_spec D _).2, (ascendingMatePair_spec D _).2, ← a3, ← b3] at hset
-  -- c_a(2r) は c_b(2r') か c_b(2r'+1) に等しい
+  -- 本文: c_Y(2r) は c_{Y'}(2r') か c_{Y'}(2r'+1) に等しい
   have hx : taggedCyclePoint D t a.1 (2 * a.2) ∈
       ({taggedCyclePoint D t b.1 (2 * b.2), taggedCyclePoint D t b.1 (2 * b.2 + 1)} :
         Set (OrientedEdge L)) := by
@@ -333,7 +370,11 @@ theorem taggedCycleShortPair_injOn :
   · obtain ⟨_, hr⟩ := taggedCyclePoint_inj D t a.1 b.1 hma hmb _ _ (by omega) (by omega) h
     omega
 
-/-- T の各短い対は、ある閉路の通過に対応する。 -/
+/-- 本文の段「この対応は全射でもある」: `T` の元 `(p_1, p_2)` は `claim_perfect_matching_involution` により
+    `p_2 = m_D(p_1)` で、`claim_ascending_mate_pair_short_iff_active` により `p_1` は活動点である。`p_1` を含む閉路を
+    取ると（`claim_matching_pair_component_basepoint`・`claim_matching_pair_reconstructed_orbit`）、
+    `claim_finite_permutation_orbit_enumeration` により `p_1 = c_Y(j)`（`j < 2k_Y`）となる。`j = 2q` なら像は
+    `(Y, q)` のもの、`j = 2q+1` なら相手写像の対合性により `c_Y(2q) = p_2` で、像はやはり `(Y, q)` のもの。 -/
 theorem taggedCycleShortPair_surj (z : Qbar) (s : SpinStructure)
     (ht : t ⊆ matchingOrientedPairs D)
     (hterm : matchingSignPolynomial D *
@@ -413,7 +454,7 @@ theorem cycleMutualCross_symm (m m' : TaggedActive D t) :
   · intro p _
     exact Prod.swap_swap p
 
-/-- 横断する短い対の順序付き対は、同じ閉路内のものと、相異なる二閉路間のものに重複なく分かれる。 -/
+/-- 本文の段「同じ閉路内のものと相異なる二閉路間のものに重複なく分かれる」を、相異なる順序付き対で数えた形。 -/
 theorem cycleIndexPairs_split :
     ((taggedCycleIndices D t ×ˢ taggedCycleIndices D t).filter
         fun p => p.1 ≠ p.2 ∧ cyclePassesCross D t p.1.1 p.1.2 p.2.1 p.2.2).card =
@@ -479,7 +520,7 @@ theorem cycleIndexPairs_split :
   · exact Finset.sum_congr rfl fun m _ => hdiag m
   · exact Finset.sum_congr rfl fun q hq => hoff q.1 q.2 (Finset.mem_filter.mp hq).2
 
-/-- `γ_C` の巡回後続の辺は `w_{r+1}`。 -/
+/-- `γ_Y` の巡回後続の辺は `e_{Y,r+1}`（添字を `ℤ/k_Y ℤ` で読む）。 -/
 theorem taggedCycleFinWalk_successor (m : TaggedActive D t) (n : ℕ)
     (hn : taggedCycleLength D t m = n + 1) (j : Fin (n + 1)) :
     taggedCycleFinWalk D t m n (closedWalkSuccessor j) = taggedCycleWalk D t m (j.val + 1) := by
@@ -492,7 +533,7 @@ theorem taggedCycleFinWalk_successor (m : TaggedActive D t) (n : ℕ)
     simp only [taggedCycleFinWalk, Fin.val_zero, hj]
     exact this.symm
 
-/-- 同じ閉路内の横断対の個数は、`γ_C` の横断数 `c_C` である（def_closed_walk_crossing_number）。 -/
+/-- 同じ閉路内の横断対の個数は、`γ_Y` の横断数 `c(γ_Y)` である（`def_closed_walk_crossing_number`）。 -/
 theorem cycleSelfCross_eq_crossingNumber (m : TaggedActive D t) (n : ℕ)
     (hn : taggedCycleLength D t m = n + 1)
     (hγ : closedNonbacktrackingWalk (taggedCycleFinWalk D t m n)) :
@@ -522,7 +563,8 @@ theorem cycleSelfCross_eq_crossingNumber (m : TaggedActive D t) (n : ℕ)
     · rw [taggedCycleFinWalk_successor D t m n hn, taggedCycleFinWalk_successor D t m n hn]
       exact hx
 
-/-- 二閉路間の横断対の個数は、`γ_C` と `γ_C'` の混合横断数である。 -/
+/-- 二閉路間の横断対の個数は、`γ_Y` と `γ_Y'` の混合横断数 `c_mut(γ_Y, γ_Y')` である
+    （`claim_disjoint_walk_mutual_crossing_intersection` の混合横断数）。 -/
 theorem cycleMutualCross_eq_mutualCrossingNumber (m m' : TaggedActive D t) (n n' : ℕ)
     (hn : taggedCycleLength D t m = n + 1) (hn' : taggedCycleLength D t m' = n' + 1)
     (hγ : closedNonbacktrackingWalk (taggedCycleFinWalk D t m n))
@@ -552,7 +594,7 @@ theorem cycleMutualCross_eq_mutualCrossingNumber (m m' : TaggedActive D t) (n n'
     rw [taggedCycleFinWalk_successor D t m n hn, taggedCycleFinWalk_successor D t m' n' hn']
     exact hx
 
-/-- 最小元で表した閉路の辺列 `γ_C` は閉じた非後退辺列である。 -/
+/-- 本文の準備: 最小元で表した閉路の辺列 `γ_Y` は閉じた非後退辺列である（`claim_projected_edge_cycle_nonbacktracking`）。 -/
 theorem taggedCycleMinWalk_closed [NeZero L] (z : Qbar) (s : SpinStructure)
     (ht : t ⊆ matchingOrientedPairs D)
     (hterm : matchingSignPolynomial D *
@@ -567,8 +609,8 @@ theorem taggedCycleMinWalk_closed [NeZero L] (z : Qbar) (s : SpinStructure)
           (matchingPairComponentMinimum (concreteShortInvolution D t)
             (concreteLongInvolution D t) i); omega)
 
-/-- 本文の証明の一つ目の式: `t(D,T) = Σ_C c_C + Σ_{C<C'} c_mut(γ_C, γ_C')`。
-    閉路は最小元で表し、`C < C'` は最小元の順序で読む。 -/
+/-- 本文の証明の式 `t(D,T) = Σ_Y c(γ_Y) + Σ_{Y<Y'} c_mut(γ_Y, γ_Y')`（根拠: 短い対と通過の一対一対応と横断対の分割）。
+    閉路は最小元で表し、`Y < Y'` は最小元の順序で読む。 -/
 theorem shortPairCrossingNumber_cycleSplit [NeZero L] (z : Qbar) (s : SpinStructure)
     (ht : t ⊆ matchingOrientedPairs D)
     (hterm : matchingSignPolynomial D *
@@ -594,7 +636,7 @@ theorem shortPairCrossingNumber_cycleSplit [NeZero L] (z : Qbar) (s : SpinStruct
     intro m
     have := taggedCycleLength_pos D t m
     omega
-  -- 短い対の横断対を、閉路の添字の対へ移す（短い対と通過の一対一対応）
+  -- 本文: 短い対と通過の一対一対応で、横断する短い対の対を横断する通過の対へ移す
   have htransport : shortPairCrossingNumber t =
       ((I ×ˢ I).filter fun ab => (ψ ab.1).1 < (ψ ab.2).1 ∧
         cyclePassesCross D t ab.1.1 ab.1.2 ab.2.1 ab.2.2).card := by
@@ -636,7 +678,7 @@ theorem shortPairCrossingNumber_cycleSplit [NeZero L] (z : Qbar) (s : SpinStruct
       exact congrArg _ h)
   have hdouble := card_ne_pairs_eq_two_mul_key I (fun a => (ψ a).1) hkey
     (fun a b => cyclePassesCross D t a.1 a.2 b.1 b.2) (fun _ _ h => cyclePassesCross_symm D t h)
-  -- 同じ閉路内の対: 相異なる順序付き対は c_C の二倍
+  -- 本文: 同じ閉路内のもの。相異なる順序付き対は c(γ_Y) の二倍
   have hself : ∀ m, ((Finset.range (taggedCycleLength D t m) ×ˢ
       Finset.range (taggedCycleLength D t m)).filter
         fun p => p.1 ≠ p.2 ∧ cyclePassesCross D t m p.1 m p.2).card =
@@ -644,7 +686,7 @@ theorem shortPairCrossingNumber_cycleSplit [NeZero L] (z : Qbar) (s : SpinStruct
     intro m
     exact card_ne_pairs_eq_two_mul_key _ id (Set.injOn_id _)
       (fun r r' => cyclePassesCross D t m r m r') (fun _ _ h => cyclePassesCross_symm D t h)
-  -- 二閉路間の対: 相異なる閉路の順序付き対は C < C' の二倍
+  -- 本文: 二閉路間のもの。相異なる閉路の順序付き対は Y < Y' の二倍
   have hmut := sum_ne_pairs_eq_two_mul_key M id (Set.injOn_id _)
     (cycleMutualCross D t) (cycleMutualCross_symm D t)
   have htotal : 2 * shortPairCrossingNumber t =

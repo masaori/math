@@ -196,7 +196,8 @@ theorem orientedPairWord_sign (D : PerfectMatching J) (l : List (J × J))
     · simp only [Function.comp, if_pos ((hS p hp).mpr h), pairOrientation, if_pos h]
     · simp only [Function.comp, if_neg (fun hm => h ((hS p hp).mp hm)), pairOrientation, if_neg h]
 
-/-- 一文字を列 c の後ろへ送る |c| 回の隣接交換。符号は (-1)^{|c|} 倍になる。 -/
+/-- 一文字を列 c の後ろへ送る |c| 回の隣接交換。各交換に claim_matching_word_sign_swap の具体版
+    `matchingWordSign_swap` を適用し、符号は (-1)^{|c|} 倍になる。 -/
 theorem matchingWordSign_move_back (a : J) (c : List J) : ∀ (u v : List J),
     IsCompleteWord (u ++ a :: (c ++ v)) →
     matchingWordSign (u ++ (c ++ a :: v)) =
@@ -213,7 +214,8 @@ theorem matchingWordSign_move_back (a : J) (c : List J) : ∀ (u v : List J),
       rw [ih', hs, pow_succ]
       ring
 
-/-- 本文の巡回移動の符号。一つ左へ巡回移動した点列は、置換の符号 (-1)^{|c|-1} を掛ける。 -/
+/-- 本文の巡回移動の符号。2k_C 文字の閉路 a :: c を一つ左へ巡回移動すると、先頭の一文字を隣接交換
+    |c| = 2k_C-1 回で末尾へ送るので、符号は (-1)^{2k_C-1} 倍になる。 -/
 theorem matchingWordSign_rotate_one (u v : List J) (a : J) (c : List J)
     (h : IsCompleteWord (u ++ ((a :: c) ++ v))) :
     matchingWordSign (u ++ ((a :: c).rotate 1 ++ v)) =
@@ -371,7 +373,10 @@ lemma int_prod_sq_of_sq : ∀ l : List ℤ, (∀ x ∈ l, x * x = 1) → l.prod 
         _ = 1 := by
           rw [h x (by simp), int_prod_sq_of_sq l (fun y hy => h y (by simp [hy])), one_mul]
 
-/-- 本文の主張。sgn(D) sgn(𝒟₀) = (-1)^{|𝒞|} ∏_C α_D(C) α₀(C)。本文の三つ目の式鎖を同順に記す。
+/-- 本文の主張。sgn(D) sgn(𝒟₀) = (-1)^{|𝒞|} ∏_C α_D(C) α₀(C)。本文の三つ目の式鎖を同順に記す:
+    一行目は α₀² = 1（各因子の平方は一）、二行目は二つ目の式鎖、三行目は sgn(D)² = 1
+    （claim_perfect_matching_sign_enumeration_independent の具体版 `perfectMatchingSign_eq_one_or_neg_one`）。
+    間の `ring` の行は同じ等式の並べ替えで、最後の行は ∏_C α_D(C) と ∏_C α₀(C) を閉路ごとの積へまとめる。
     𝒟₀ は実際の基準完全マッチング、順序は向き付き辺の辞書式順序である。 -/
 theorem alternatingCycleWords_matching_sign {L : ℕ} (D : PerfectMatching (OrientedEdge L))
     (cs : List (List (OrientedEdge L))) (P : List (OrientedEdge L × OrientedEdge L))

@@ -14,7 +14,7 @@ def finitePathEdgeProjection {P E : Type*} (n : ℕ)
     (step : P → P → E) (W : Fin (n + 1) → P) (j : Fin n) : E :=
   step (W ⟨j.val, by omega⟩) (W ⟨j.val + 1, by omega⟩)
 
-/-- Endpoint compatibility of a step map is inherited by its finite path projection. -/
+/-- 一歩の写像の端点の整合性は、有限路の射影へ引き継がれる。 -/
 theorem finitePathEdgeProjection_endpoints {P V E : Type*} (n : ℕ)
     (step : P → P → E) (W : Fin (n + 1) → P)
     (projectVertex : P → V) (source target : E → V)

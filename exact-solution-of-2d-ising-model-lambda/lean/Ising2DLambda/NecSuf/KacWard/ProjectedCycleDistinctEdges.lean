@@ -8,8 +8,8 @@ open Ising2DLambda.NecSuf.AlgebraicEigenvalue
 
 variable {J E : Type*} [Fintype J]
 
-/-- A two-point fibre consisting of an edge and its second-colour mate meets
-    the first colour of an alternating cycle at most once per period. -/
+/-- 一点とその第二色の相手からなる二点のファイバーは、交互閉路の一周期の第一色の点と高々一度しか
+    交わらない（具体版 `taggedActive_projectedCycle_distinctEdges` と同じ手順）。 -/
 theorem projectedCycle_edges_injective (σ : Equiv.Perm J) (υ : J → J)
     (C : J → Prop)
     (hflip : ∀ j, C (σ j) ↔ ¬ C j)

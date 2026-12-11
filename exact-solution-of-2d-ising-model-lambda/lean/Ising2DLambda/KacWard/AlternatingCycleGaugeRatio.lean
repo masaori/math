@@ -1,8 +1,15 @@
 /-
 「短い対と基準の長い対の対角変換因子の比」（claim_alternating_cycle_gauge_ratio）の具体版。
 実際の対角変換の成分 u_e（diagonalGaugeWeight）、v_e（diagonalGaugeInverseWeight）と
-重み w_{e,f}（gaugePairWeight）について、本文の準備の三等号（各辺の比の平方は負の一）、
-主鎖の六等号、掛け戻しの二等号を順に示す。必要十分版は呼ばない。
+重み w_{e,f}（gaugePairWeight）について、本文の証明の段を次の順に示す。必要十分版は呼ばない。
+  準備: v_e = u_e⁻¹（def_diagonal_gauge、claim_diagonal_gauge_inverse）→ diagonalGaugeInverseWeight_eq_inv。
+    全ての u_e は非零 → diagonalGaugeWeight_ne_zero。反転した方向の代表との差（def_direction_standard_representative
+    の四つの値の比較）→ directionStandardRepresentative_reversal_double。
+  一つ目の式鎖（三等号。各辺の比の平方は負の一）→ diagonalGaugeWeight_reversal_ratio_sq。
+  二つ目の式鎖（六等号。比の値は (-1)^k）→ alternating_cycle_gauge_ratio_quotient。
+    巡回再添字付けの段 → prod_fin_cyclic_pred。
+  分母の非零（claim_gauge_pair_weight_nonzero）→ longPairWeight_prod_ne_zero。
+  三つ目の式鎖（二等号。長い対の重みの積を掛け戻す）→ alternating_cycle_gauge_ratio。
 閉路の添字は Fin (m + 1) の巡回の減法で読む（本文の ℤ/kℤ で k = m + 1）。
 閉路の性質（非後退・交互閉路）は使わないので、任意の巡回辺列について述べる。
 -/
@@ -15,7 +22,8 @@ namespace Ising2DLambda.KacWard
 open Ising2DLambda.AlgebraicEigenvalue
 open scoped BigOperators
 
-/-- 本文の v_e = u_e⁻¹。claim_diagonal_gauge_inverse の UV = I の (e,e) 成分から得る。 -/
+/-- 本文の準備の v_e = u_e⁻¹。def_diagonal_gauge の対角成分と、claim_diagonal_gauge_inverse の
+    UV = I の (e,e) 成分から得る。 -/
 lemma diagonalGaugeInverseWeight_eq_inv {L : ℕ} (z : Qbar) (hz : z ^ (4 : ℕ) = -1)
     (s : SpinStructure) (e : OrientedEdge L) :
     diagonalGaugeInverseWeight z s e = (diagonalGaugeWeight z s e)⁻¹ := by
@@ -31,18 +39,22 @@ lemma diagonalGaugeInverseWeight_eq_inv {L : ℕ} (z : Qbar) (hz : z ^ (4 : ℕ)
   rw [hentry, Matrix.one_apply_eq] at h
   exact eq_inv_of_mul_eq_one_right h
 
-/-- u_e は零でない。 -/
+/-- 本文の準備の「全ての u_e は非零」。def_diagonal_gauge の u_e は ζ₈ の冪の積である。 -/
 lemma diagonalGaugeWeight_ne_zero {L : ℕ} (z : Qbar) (hz : z ≠ 0)
     (s : SpinStructure) (e : OrientedEdge L) : diagonalGaugeWeight z s e ≠ 0 :=
   mul_ne_zero (zpow_ne_zero _ hz) (zpow_ne_zero _ hz)
 
-/-- 反転した方向の代表と元の方向の代表の差の二倍は四または負の四である。 -/
+/-- 本文の準備: def_direction_standard_representative の四つの値を比べると、方向番号を 2 ずらした
+    代表と元の代表の差は 2 または -2 なので、その二倍は四または負の四である（四つの値の確認）。 -/
 lemma directionStandardRepresentative_reversal_double (d : ZMod 4) :
     2 * (directionStandardRepresentative (d + 2) - directionStandardRepresentative d) = 4 ∨
       2 * (directionStandardRepresentative (d + 2) - directionStandardRepresentative d) = -4 := by
   fin_cases d <;> decide
 
-/-- 本文の準備の三等号。各辺について (u_e / u_{ι(e)})² = -1。 -/
+/-- 本文の一つ目の式鎖（三等号）。各辺について (u_e / u_{ι(e)})² = -1。
+    calc の初めの五段が一行目（def_diagonal_gauge と、def_twist_parity による反転でのねじれ偶奇の一致
+    `hq`。指数の整理は同じ根拠の ring）、六段目が二行目の claim_reversal_direction_shift、
+    七段目が二行目の def_direction_standard_representative と三行目（ζ₈⁴ = ζ₈⁻⁴ = -1）である。 -/
 theorem diagonalGaugeWeight_reversal_ratio_sq {L : ℕ} (z : Qbar) (hz : z ^ (4 : ℕ) = -1)
     (s : SpinStructure) (e : OrientedEdge L) :
     (diagonalGaugeWeight z s e / diagonalGaugeWeight z s (reversal e)) ^ (2 : ℕ) = -1 := by
@@ -77,18 +89,20 @@ theorem diagonalGaugeWeight_reversal_ratio_sq {L : ℕ} (z : Qbar) (hz : z ^ (4 
       · rw [h, hfour]
       · rw [h, hnegfour]
 
-/-- 長い対の重みの積は零でない（claim_gauge_pair_weight_nonzero の各因子から）。 -/
+/-- 本文の「分母は claim_gauge_pair_weight_nonzero により非零である」。各因子が非零なので積も非零。 -/
 lemma longPairWeight_prod_ne_zero {L : ℕ} (z : Qbar) (hz : z ^ (4 : ℕ) = -1)
     (s : SpinStructure) {m : ℕ} (γ : Fin (m + 1) → OrientedEdge L) :
     ∏ r : Fin (m + 1), gaugePairWeight z s (γ r) (reversal (γ r)) ≠ 0 :=
   Finset.prod_ne_zero_iff.mpr fun _ _ => gaugePairWeight_ne_zero z hz s _ _
 
-/-- 有限積の巡回再添字付け: 添字を一つずらしても積は変わらない。 -/
+/-- 本文の二つ目の式鎖の二行目の根拠「有限積の巡回再添字付け」: 添字を一つずらしても積は変わらない。 -/
 lemma prod_fin_cyclic_pred {m : ℕ} (f : Fin (m + 1) → Qbar) :
     ∏ r : Fin (m + 1), f (r - 1) = ∏ r : Fin (m + 1), f r :=
   Fintype.prod_equiv (Equiv.subRight (1 : Fin (m + 1))) _ _ (fun _ => rfl)
 
-/-- 本文の主鎖の六等号。短い対と長い対の重みの積の比は (-1)^k である。 -/
+/-- 本文の二つ目の式鎖（六等号）。短い対と長い対の重みの積の比は (-1)^k である。
+    一行目は def_gauged_terminal_matrix の定義（rfl）。三行目「非零の共通因子の約分」は、
+    商の積への分配と ζ₈² の約分の二段で書く。 -/
 theorem alternating_cycle_gauge_ratio_quotient {L : ℕ} (z : Qbar) (hz : z ^ (4 : ℕ) = -1)
     (s : SpinStructure) {m : ℕ} (γ : Fin (m + 1) → OrientedEdge L) :
     (∏ r : Fin (m + 1), gaugePairWeight z s (reversal (γ (r - 1))) (γ r)) /
@@ -103,6 +117,7 @@ theorem alternating_cycle_gauge_ratio_quotient {L : ℕ} (z : Qbar) (hz : z ^ (4
         (∏ r : Fin (m + 1), gaugePairWeight z s (γ r) (reversal (γ r))) =
         (∏ r : Fin (m + 1), z ^ (2 : ℕ) * (v (reversal (γ (r - 1))) * u (γ r))) /
           (∏ r : Fin (m + 1), z ^ (2 : ℕ) * (v (γ r) * u (reversal (γ r)))) := rfl
+    -- 二行目: 有限積の巡回再添字付け（prod_fin_cyclic_pred）。
     _ = (∏ r : Fin (m + 1), z ^ (2 : ℕ) * (v (reversal (γ r)) * u (γ r))) /
           (∏ r : Fin (m + 1), z ^ (2 : ℕ) * (v (γ r) * u (reversal (γ r)))) := by
       congr 1
@@ -116,25 +131,31 @@ theorem alternating_cycle_gauge_ratio_quotient {L : ℕ} (z : Qbar) (hz : z ^ (4
           rw [prod_fin_cyclic_pred (fun r => v (reversal (γ r)))]
         _ = ∏ r : Fin (m + 1), z ^ (2 : ℕ) * (v (reversal (γ r)) * u (γ r)) := by
           rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib]
+    -- 三行目の前半: 商の積への分配。
     _ = ∏ r : Fin (m + 1), (z ^ (2 : ℕ) * (v (reversal (γ r)) * u (γ r))) /
           (z ^ (2 : ℕ) * (v (γ r) * u (reversal (γ r)))) :=
       (Finset.prod_div_distrib _ _).symm
+    -- 三行目の後半: 非零の共通因子 ζ₈² の約分。
     _ = ∏ r : Fin (m + 1), (v (reversal (γ r)) * u (γ r)) / (v (γ r) * u (reversal (γ r))) := by
       refine Finset.prod_congr rfl fun r _ => ?_
       exact mul_div_mul_left _ _ htwo
+    -- 四行目: v_e = u_e⁻¹（diagonalGaugeInverseWeight_eq_inv）と u_e の非零。
     _ = ∏ r : Fin (m + 1), (u (γ r) / u (reversal (γ r))) ^ (2 : ℕ) := by
       refine Finset.prod_congr rfl fun r _ => ?_
       have hu := diagonalGaugeWeight_ne_zero z hnz s (γ r)
       have hu' := diagonalGaugeWeight_ne_zero z hnz s (reversal (γ r))
       simp only [v, u, diagonalGaugeInverseWeight_eq_inv z hz]
       field_simp
+    -- 五行目: 一つ目の式鎖で求めた各因子の値。
     _ = ∏ _r : Fin (m + 1), (-1 : Qbar) := by
       refine Finset.prod_congr rfl fun r _ => ?_
       exact diagonalGaugeWeight_reversal_ratio_sq z hz s (γ r)
+    -- 六行目: 有限積の定義（定数の積は冪）。
     _ = (-1) ^ (m + 1) := by
       rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
 
-/-- 本文の主張。短い標識の対の重みの積は、長い標識の対の重みの積の (-1)^k 倍である。 -/
+/-- 本文の主張。短い標識の対の重みの積は、長い標識の対の重みの積の (-1)^k 倍である。
+    証明は本文の三つ目の式鎖（二等号）。 -/
 theorem alternating_cycle_gauge_ratio {L : ℕ} (z : Qbar) (hz : z ^ (4 : ℕ) = -1)
     (s : SpinStructure) {m : ℕ} (γ : Fin (m + 1) → OrientedEdge L) :
     ∏ r : Fin (m + 1), gaugePairWeight z s (reversal (γ (r - 1))) (γ r) =

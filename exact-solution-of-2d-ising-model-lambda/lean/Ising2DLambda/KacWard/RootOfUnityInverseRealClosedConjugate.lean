@@ -8,6 +8,8 @@
   zw の一意表示、conj_R(zw) の三行                                   `realClosedConj_mul`
   r ∈ R の表示 r+0ω と conj_R(r) = r の二行                          `realClosedConj_of_mem`、`realClosedConj_one`
   conj_R(conj_R(z)) = z の三行、従って全単射                         `realClosedConj_involutive`、`realClosedConj_bijective`
+  加法・乗法と単位元を保つので体の自己同型（主張の結論に単位元の保存も入れる）
+                                                                    `rootOfUnity_inverse_realClosedConj` の冒頭
   N := ζ conj_R(ζ) = α²+β² の四行（Lean は ζ の表示の代入と conj_R の定義を一つの書き換えにまとめる）
                                                                     `realClosedConj_norm`
   N^n = (ζ conj_R ζ)^n = ζ^n conj_R(ζ)^n = ζ^n conj_R(ζ^n) = 1·conj_R(1) = 1
@@ -18,8 +20,9 @@
   1 <_R N^n = 1 なら 0 = 1−1 = w·w で w = 0 となる矛盾（N <_R 1 も同じ）  `realClosed_not_one_lt_one`
   三分法で N = 1                                                     `rootOfUnity_realClosedNorm_eq_one`
   ζ ≠ 0、α²+β² = N = 1 の二行、ζ^{-1} = ζ^{-1}N = ζ^{-1}(ζ conj_R ζ) = conj_R(ζ) = α−βω の四行
-  （Lean は ζ^{-1} = ζ^{-1}·1 = ζ^{-1}(α²+β²) = ζ^{-1}(ζ conj_R ζ) と N の計算を経由し、
-  最後の行は `realClosedConj_eq` で別に示す）                         `rootOfUnity_inverse_realClosedConj`
+  （Lean は N := ζ conj_R(ζ) を置き、本文と同じ行で書く。結論が ζ^{-1} = conj_R(ζ) と
+  conj_R(ζ) = α−βω の二つなので、式鎖の最後の行だけを二つ目の結論として分けて書く）
+                                                                    `rootOfUnity_inverse_realClosedConj`
 
 順序の事実は本文の定義・主張（狭義順序の定義、推移律、三分法、二つの平方の和は平方）の具体版を引く。
 必要十分版の定理・定義は使わない。住処: Qbar（実閉部分体 R ⊂ Qbar）。実数体・複素数体は現れない。
@@ -223,7 +226,8 @@ theorem rootOfUnity_realClosedNorm_eq_one (data : RealClosedSubfieldData) (n : �
     exact absurd hlt (realClosed_not_one_lt_one data)
 
 /-- `claim_root_of_unity_inverse_is_real_closed_conjugate` の具体版。
-`α² + β² = N = 1`、`ζ^{-1} = ζ^{-1}·N = ζ^{-1}(ζ conj_R ζ) = conj_R(ζ) = α − βω`。 -/
+結論は本文の主張の順に、`conj_R` が加法・乗法・単位元を保ち `R` を点ごとに固定する全単射であること、
+`α² + β² = 1`、`ζ^{-1} = conj_R(ζ) = α − βω`。 -/
 theorem rootOfUnity_inverse_realClosedConj (data : RealClosedSubfieldData) (n : ℕ) (hn : 0 < n)
     (z : Qbar) (hz : z ∈ RootOfUnity n) (a b : data.carrier)
     (h : z = (a : Qbar) + (b : Qbar) * data.omega) :
@@ -233,31 +237,43 @@ theorem rootOfUnity_inverse_realClosedConj (data : RealClosedSubfieldData) (n : 
           realClosedConj data w₁ + realClosedConj data w₂) ∧
         (∀ w₁ w₂ : Qbar, realClosedConj data (w₁ * w₂) =
           realClosedConj data w₁ * realClosedConj data w₂) ∧
+        realClosedConj data 1 = 1 ∧
         (∀ r : data.carrier, realClosedConj data (r : Qbar) = r) ∧
         Function.Bijective (realClosedConj data)) := by
-  -- 本文の第一段: `conj_R` は `R` を点ごとに固定する体の自己同型である。
+  -- 本文の第一段: `conj_R` は加法・乗法と単位元を保ち、`R` を点ごとに固定する全単射（体の自己同型）である。
   have hauto : (∀ w₁ w₂ : Qbar, realClosedConj data (w₁ + w₂) =
           realClosedConj data w₁ + realClosedConj data w₂) ∧
         (∀ w₁ w₂ : Qbar, realClosedConj data (w₁ * w₂) =
           realClosedConj data w₁ * realClosedConj data w₂) ∧
+        realClosedConj data 1 = 1 ∧
         (∀ r : data.carrier, realClosedConj data (r : Qbar) = r) ∧
         Function.Bijective (realClosedConj data) :=
-    ⟨realClosedConj_add data, realClosedConj_mul data,
+    ⟨realClosedConj_add data, realClosedConj_mul data, realClosedConj_one data,
       realClosedConj_of_mem data, realClosedConj_bijective data⟩
+  -- `N := ζ conj_R(ζ)`。
+  obtain ⟨N, hNdef⟩ : ∃ N : Qbar, N = z * realClosedConj data z := ⟨_, rfl⟩
+  -- 本文の段: `N = α² + β²`、`N^n = 1`、`N = c·c` で `c ≠ 0`、三分法で `N = 1`（`R` の中で）。
   have hpow := realClosedNorm_pow_eq_one data n z hz a b h
   obtain ⟨c, hc0, hc⟩ := rootOfUnity_realClosedNorm_pos data n hn a b hpow
-  have hN1 : a * a + b * b = 1 :=
+  have hN1R : a * a + b * b = 1 :=
     rootOfUnity_realClosedNorm_eq_one data n hn (a * a + b * b) hpow c hc0 hc
+  -- `ζ^n = 1` と `n ≥ 1` から `ζ ≠ 0`。
   have hz0 : z ≠ 0 := by
     intro hz0
     have hzn : z ^ n = 1 := hz
     rw [hz0, zero_pow hn.ne'] at hzn
     exact zero_ne_one hzn
-  have hNq : ((a * a + b * b : data.carrier) : Qbar) = 1 := by rw [hN1]; rfl
-  refine ⟨hN1, ?_, realClosedConj_eq data z a b h, hauto⟩
-  calc z⁻¹ = z⁻¹ * 1 := (mul_one _).symm
-    _ = z⁻¹ * ((a * a + b * b : data.carrier) : Qbar) := by rw [hNq]
-    _ = z⁻¹ * (z * realClosedConj data z) := by rw [realClosedConj_norm data z a b h]
-    _ = realClosedConj data z := by rw [← mul_assoc, inv_mul_cancel₀ hz0, one_mul]
+  -- `α² + β² = N`（N の計算）`= 1`（三分法による結論）。
+  have hN1 : N = 1 := by
+    calc N = z * realClosedConj data z := hNdef
+      _ = ((a * a + b * b : data.carrier) : Qbar) := realClosedConj_norm data z a b h
+      _ = 1 := by rw [hN1R]; rfl
+  -- `ζ^{-1} = ζ^{-1}N = ζ^{-1}(ζ conj_R ζ) = conj_R(ζ)`。
+  have hinv : z⁻¹ = realClosedConj data z := by
+    calc z⁻¹ = z⁻¹ * N := by rw [hN1, mul_one]
+      _ = z⁻¹ * (z * realClosedConj data z) := by rw [hNdef]
+      _ = realClosedConj data z := by rw [← mul_assoc, inv_mul_cancel₀ hz0, one_mul]
+  -- 式鎖の最後の行 `conj_R(ζ) = α − βω`（`conj_R` の定義）。
+  exact ⟨hN1R, hinv, realClosedConj_eq data z a b h, hauto⟩
 
 end Ising2DLambda.KacWard

@@ -1,8 +1,9 @@
 /-
 「1 の冪根の逆元は実閉部分体上の共役である」の必要十分版。
 
-具体版と同じ手順（共役の加法・乗法・単位元の保存、`R` の固定、対合、`N := ζ conj ζ = α²+β²`、
-`N^n = 1`、`N = c·c` で `c ≠ 0`、二つの帰納法と三分法で `N = 1`、`ζ conj ζ = 1`）を、次の仮定だけで行う。
+具体版と同じ手順（共役の加法・乗法の保存、`R` の固定と単位元の保存、対合で全単射、
+`N := ζ conj ζ = α²+β²`、`N^n = 1`、`N = c·c` で `c ≠ 0`、二つの帰納法と三分法で `N = 1`、
+`ζ^{-1} = ζ^{-1}N = ζ^{-1}(ζ conj ζ) = conj ζ`）を、次の仮定だけで行う。
 
 - `R`: 可換環で零因子を持たず、`0 ≠ 1`。零因子が無いことは帰納段の `cu ≠ 0` と `1 <_R 1` の否定
   （`0 = w·w ⇒ w = 0`）で使う。`0 ≠ 1` は `N = 0` なら `N^n = 0 ≠ 1` の段で使う。体であることは使わない。
@@ -11,8 +12,9 @@
   その結論 `sum_is_square` を仮定に置く。`ι` の単射性は一意表示から従うので仮定しない。
 - 順序は差が零でない平方であること。推移律 `lt_trans` と三分法の選言 `lt_trichotomy` だけを仮定する
   （三分法の排他性は使わない）。
-- 結論の `ζ^{-1} = conj ζ` は、`K` が体でなくても述べられる形 `ζ · conj ζ = 1` にした。
-  具体版の `ζ^{-1}` はこの両側逆元の一意性から得る（導出版）。
+- 結論の `ζ^{-1} = conj ζ` は、`K` が体でなくても述べられる形「`y·ζ = 1` を満たす任意の `y` は
+  `conj ζ` に等しい」にした。式鎖は本文の `ζ^{-1}` を `y` に置き換えた `y = yN = y(ζ conj ζ) = conj ζ`
+  で同じ段を踏む。具体版の `ζ^{-1}` は導出で `y := ζ^{-1}` と置いて得る。
 
 住処: 一般の可換環。実数体・複素数体は現れない。
 -/
@@ -63,6 +65,18 @@ theorem conjOf_mul (z w : K) :
         rw [conjOf_eq ι ω hdec z a b hz, conjOf_eq ι ω hdec w c d hw]
 
 include hdec in
+theorem conjOf_add (z w : K) :
+    conjOf ι ω hdec (z + w) = conjOf ι ω hdec z + conjOf ι ω hdec w := by
+  obtain ⟨⟨a, b⟩, hz, _⟩ := hdec z
+  obtain ⟨⟨c, d⟩, hw, _⟩ := hdec w
+  have hzw : z + w = ι (a + c) + ι (b + d) * ω := by
+    rw [hz, hw, map_add, map_add]; ring
+  calc conjOf ι ω hdec (z + w) = ι (a + c) - ι (b + d) * ω :=
+        conjOf_eq ι ω hdec _ _ _ hzw
+    _ = conjOf ι ω hdec z + conjOf ι ω hdec w := by
+        rw [conjOf_eq ι ω hdec z a b hz, conjOf_eq ι ω hdec w c d hw, map_add, map_add]; ring
+
+include hdec in
 theorem conjOf_of_mem (r : R) : conjOf ι ω hdec (ι r) = ι r := by
   calc conjOf ι ω hdec (ι r) = ι r - ι 0 * ω := conjOf_eq ι ω hdec _ r 0 (by rw [map_zero]; ring)
     _ = ι r := by rw [map_zero]; ring
@@ -70,6 +84,27 @@ theorem conjOf_of_mem (r : R) : conjOf ι ω hdec (ι r) = ι r := by
 include hdec in
 theorem conjOf_one : conjOf ι ω hdec 1 = 1 := by
   simpa using conjOf_of_mem ι ω hdec 1
+
+include hdec in
+/-- 対合性。`conj(α − βω) = α + βω`（表示 `α + (−β)ω`）。 -/
+theorem conjOf_involutive (z : K) : conjOf ι ω hdec (conjOf ι ω hdec z) = z := by
+  obtain ⟨⟨a, b⟩, hz, _⟩ := hdec z
+  have hc : conjOf ι ω hdec z = ι a + ι (-b) * ω := by
+    rw [conjOf_eq ι ω hdec z a b hz, map_neg]; ring
+  calc conjOf ι ω hdec (conjOf ι ω hdec z) = ι a - ι (-b) * ω := conjOf_eq ι ω hdec _ _ _ hc
+    _ = ι a + ι b * ω := by rw [map_neg]; ring
+    _ = z := hz.symm
+
+include hdec in
+/-- 対合なので全単射。 -/
+theorem conjOf_bijective : Function.Bijective (conjOf ι ω hdec) := by
+  constructor
+  · intro z w h
+    calc z = conjOf ι ω hdec (conjOf ι ω hdec z) := (conjOf_involutive ι ω hdec z).symm
+      _ = conjOf ι ω hdec (conjOf ι ω hdec w) := by rw [h]
+      _ = w := conjOf_involutive ι ω hdec w
+  · intro z
+    exact ⟨conjOf ι ω hdec z, conjOf_involutive ι ω hdec z⟩
 
 include hω hdec in
 theorem conjOf_pow (z : K) : ∀ m : ℕ, conjOf ι ω hdec (z ^ m) = conjOf ι ω hdec z ^ m := by
@@ -175,18 +210,41 @@ theorem norm_eq_one [NoZeroDivisors R] (lt_trans : ∀ a b c : R, sqLt a b → s
     rw [hpow] at hlt
     exact absurd hlt not_one_lt_one
 
-/-- 必要十分版の本体。`α² + β² = 1`、`ζ · conj ζ = 1`、`conj ζ = ι α − ι β · ω`。 -/
+/-- 必要十分版の本体。`α² + β² = 1`、`y·ζ = 1` なら `y = conj ζ`、`conj ζ = ι α − ι β · ω`、
+`conj` は加法・乗法・単位元を保ち `ι(R)` を点ごとに固定する全単射。 -/
 theorem rootOfUnity_inverse_conj_necSuf [NoZeroDivisors R] [Nontrivial R] (ι : R →+* K) (ω : K) (hω : ω * ω = -1)
     (hdec : ∀ z : K, ∃! ab : R × R, z = ι ab.1 + ι ab.2 * ω)
     (sum_is_square : ∀ u v : R, ∃ c : R, u * u + v * v = c * c)
     (lt_trans : ∀ a b c : R, sqLt a b → sqLt b c → sqLt a c)
     (lt_trichotomy : ∀ a b : R, sqLt a b ∨ a = b ∨ sqLt b a)
     (n : ℕ) (hn : 0 < n) (z : K) (hz : z ^ n = 1) (a b : R) (h : z = ι a + ι b * ω) :
-    a * a + b * b = 1 ∧ z * conjOf ι ω hdec z = 1 ∧ conjOf ι ω hdec z = ι a - ι b * ω := by
+    a * a + b * b = 1 ∧ (∀ y : K, y * z = 1 → y = conjOf ι ω hdec z) ∧
+      conjOf ι ω hdec z = ι a - ι b * ω ∧
+      ((∀ w₁ w₂ : K, conjOf ι ω hdec (w₁ + w₂) = conjOf ι ω hdec w₁ + conjOf ι ω hdec w₂) ∧
+        (∀ w₁ w₂ : K, conjOf ι ω hdec (w₁ * w₂) = conjOf ι ω hdec w₁ * conjOf ι ω hdec w₂) ∧
+        conjOf ι ω hdec 1 = 1 ∧
+        (∀ r : R, conjOf ι ω hdec (ι r) = ι r) ∧
+        Function.Bijective (conjOf ι ω hdec)) := by
+  have hauto : (∀ w₁ w₂ : K, conjOf ι ω hdec (w₁ + w₂) = conjOf ι ω hdec w₁ + conjOf ι ω hdec w₂) ∧
+        (∀ w₁ w₂ : K, conjOf ι ω hdec (w₁ * w₂) = conjOf ι ω hdec w₁ * conjOf ι ω hdec w₂) ∧
+        conjOf ι ω hdec 1 = 1 ∧
+        (∀ r : R, conjOf ι ω hdec (ι r) = ι r) ∧
+        Function.Bijective (conjOf ι ω hdec) :=
+    ⟨conjOf_add ι ω hdec, conjOf_mul ι ω hω hdec, conjOf_one ι ω hdec,
+      conjOf_of_mem ι ω hdec, conjOf_bijective ι ω hdec⟩
+  obtain ⟨N, hNdef⟩ : ∃ N : K, N = z * conjOf ι ω hdec z := ⟨_, rfl⟩
   have hpow := norm_pow_eq_one ι ω hω hdec n z hz a b h
   obtain ⟨c, hc0, hc⟩ := norm_pos sum_is_square n hn a b hpow
-  have hN1 : a * a + b * b = 1 := norm_eq_one lt_trans lt_trichotomy n hn _ hpow c hc0 hc
-  refine ⟨hN1, ?_, conjOf_eq ι ω hdec z a b h⟩
-  rw [conjOf_norm ι ω hω hdec z a b h, hN1, map_one]
+  have hN1R : a * a + b * b = 1 := norm_eq_one lt_trans lt_trichotomy n hn _ hpow c hc0 hc
+  have hN1 : N = 1 := by
+    calc N = z * conjOf ι ω hdec z := hNdef
+      _ = ι (a * a + b * b) := conjOf_norm ι ω hω hdec z a b h
+      _ = 1 := by rw [hN1R, map_one]
+  have hinv : ∀ y : K, y * z = 1 → y = conjOf ι ω hdec z := by
+    intro y hy
+    calc y = y * N := by rw [hN1, mul_one]
+      _ = y * (z * conjOf ι ω hdec z) := by rw [hNdef]
+      _ = conjOf ι ω hdec z := by rw [← mul_assoc, hy, one_mul]
+  exact ⟨hN1R, hinv, conjOf_eq ι ω hdec z a b h, hauto⟩
 
 end Ising2DLambda.NecSuf.KacWard

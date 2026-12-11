@@ -1,7 +1,11 @@
 /-
 端末行列と Kac--Ward 行列の行列式の一致の具体版。
 整数から定数多項式への写像について、行指定の置換展開・有限積・積・有限和の
-順に計算する準備の八つの等号と、乗法性を使う本体の五つの等号を本文に対応させる。
+順に計算する準備の八つの等号（`polynomialReversalMatrix_determinant`）と、乗法性を使う本体の
+五つの等号（`terminalMatrix_determinant`）を本文に対応させる。本文の主張は L ≥ 1 についてなので、
+本体は `[NeZero L]` を仮定し、本文に無い L = 0 の場合分けを持たない。
+`polynomialOrientedIdentity_determinant`（単位行列の行列式は一）は本体では使わず、
+ほかのファイル（ゲージを掛けた端末行列、Fourier 相似）が使う。
 -/
 import Ising2DLambda.KacWard.TerminalMatrix
 import Ising2DLambda.KacWard.ReversalMatrixDeterminant
@@ -102,26 +106,23 @@ theorem polynomialReversalMatrix_determinant (L : ℕ) :
     _ = integerConstantPolynomialHom 1 := by rw [reversalMatrix_determinant]
     _ = 1 := map_one _
 
-/-- 端末行列の定義、行列式の乗法性、準備の等式の順に進む本文の五つの等号。 -/
-theorem terminalMatrix_determinant (L : ℕ) (z : Qbar) (s : SpinStructure) :
+/-- 端末行列の定義、行列式の乗法性、準備の等式の順に進む本文の五つの等号。
+本文の主張の範囲 `L ∈ ℕ_{≥1}` を `[NeZero L]` で受ける。乗法性（`claim_polynomial_determinant_mul`）
+は空でない添字集合についての主張なので、向き付き辺の集合が空でないことをここで確かめて渡す。 -/
+theorem terminalMatrix_determinant (L : ℕ) [NeZero L] (z : Qbar) (s : SpinStructure) :
     qbarPolynomialDeterminant (terminalMatrix L z s) =
       kacWardDeterminant (kacWardTransitionMatrix L z s) := by
+  have hpos : 0 < L := NeZero.pos L
+  letI : Nonempty (OrientedEdge L) := by
+    change Nonempty (Fin (2 * L ^ 2) × Bool)
+    exact ⟨(⟨0, by positivity⟩, false)⟩
   calc
     qbarPolynomialDeterminant (terminalMatrix L z s) =
         qbarPolynomialDeterminant
           (polynomialReversalMatrix L * spinKacWardPolynomialMatrix L z s) := rfl
     _ = qbarPolynomialDeterminant (polynomialReversalMatrix L) *
-        qbarPolynomialDeterminant (spinKacWardPolynomialMatrix L z s) := by
-      classical
-      -- 本文の L ≥ 1 では非空側。公開定理が含む空添字では、行列は全て単位行列に等しい。
-      cases isEmpty_or_nonempty (OrientedEdge L) with
-      | inl h =>
-        have hone (A : QbarPolynomialMatrix (OrientedEdge L)) : A = 1 :=
-          Matrix.ext fun i _ => (IsEmpty.false i).elim
-        rw [hone (polynomialReversalMatrix L * spinKacWardPolynomialMatrix L z s),
-          hone (polynomialReversalMatrix L), hone (spinKacWardPolynomialMatrix L z s),
-          polynomialOrientedIdentity_determinant, one_mul]
-      | inr h => exact qbarPolynomial_det_mul _ _
+        qbarPolynomialDeterminant (spinKacWardPolynomialMatrix L z s) :=
+      qbarPolynomial_det_mul _ _
     _ = 1 * qbarPolynomialDeterminant (spinKacWardPolynomialMatrix L z s) := by
       rw [polynomialReversalMatrix_determinant]
     _ = qbarPolynomialDeterminant (spinKacWardPolynomialMatrix L z s) := one_mul _
