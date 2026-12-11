@@ -80792,6 +80792,9 @@ t_{\circ}(\gamma_A)+t_{\circ}(\gamma_B)-t_{\circ}(\gamma)
                 "Ising2DLambda.KacWard.contactPairCount_reindex",
                 "Ising2DLambda.KacWard.contact_split_walks_pair_descent",
                 "Ising2DLambda.NecSuf.KacWard.exclusive_split_witness_descent_necSuf",
+                "Ising2DLambda.NecSuf.KacWard.pair_count_reindex_necSuf",
+                "Ising2DLambda.NecSuf.KacWard.contact_split_pair_descent_necSuf",
+                "Ising2DLambda.KacWard.contact_split_walks_pair_descent_from_necSuf",
               ],
               statement: [
                 paragraph([
