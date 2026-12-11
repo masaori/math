@@ -682,7 +682,6 @@ targets=(
   Ising2DLambda.KacWard.reversal_ne_from_necSuf
   Ising2DLambda.KacWard.spinStructures_card_from_necSuf
   Ising2DLambda.NecSuf.KacWard.pow_eight_of_pow_four_neg_one
-  Ising2DLambda.NecSuf.KacWard.signed_phase_pow_eight
   Ising2DLambda.PartitionPolynomial.multiplicity_sum_eq_two_pow
   Ising2DLambda.PartitionPolynomial.multiplicity_sum_eq_two_pow_from_necSuf
   Ising2DLambda.NecSuf.PartitionPolynomial.sum_card_fiber_eq_card
@@ -2138,17 +2137,11 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.exclusive_split_witness_descent_necSuf
   Ising2DLambda.NecSuf.KacWard.sign_transposition
   Ising2DLambda.NecSuf.KacWard.sign_noncommProd
-  Ising2DLambda.NecSuf.KacWard.transpositionChain_apply_of_notMem
-  Ising2DLambda.NecSuf.KacWard.transpositionChain_apply_head
-  Ising2DLambda.NecSuf.KacWard.transpositionChain_apply_getElem
-  Ising2DLambda.NecSuf.KacWard.transpositionChain_apply_getLast
-  Ising2DLambda.NecSuf.KacWard.sign_transpositionChain
   Ising2DLambda.NecSuf.KacWard.commute_of_disjoint_supports
   Ising2DLambda.NecSuf.KacWard.noncommProd_eq_of_disjoint_supports
-  Ising2DLambda.NecSuf.KacWard.sign_eq_prod_of_noncommProd
-  Ising2DLambda.NecSuf.KacWard.sign_eq_prod_of_disjoint_supports
   Ising2DLambda.NecSuf.KacWard.weightedSum_eq_sum_label_fibers_necSuf
   Ising2DLambda.KacWard.signedEvenSubgraphPolynomial_eq_sectorSum
+  Ising2DLambda.KacWard.signedEvenSubgraphPolynomial_eq_sectorSum_from_necSuf
   Ising2DLambda.Tools.integerSequence_levelCrossing
   Ising2DLambda.NecSuf.Tools.adjacent_difference_sum_necSuf
   Ising2DLambda.Tools.integerSequence_levelCrossing_from_necSuf
