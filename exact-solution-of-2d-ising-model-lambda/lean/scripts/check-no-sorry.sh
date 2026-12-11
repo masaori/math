@@ -2105,6 +2105,7 @@ targets=(
   Ising2DLambda.KacWard.vertex_crossing_number_factorization
   Ising2DLambda.KacWard.vertex_crossing_number_factorization_from_necSuf
   Ising2DLambda.NecSuf.KacWard.flip_single_membership_card_necSuf
+  Ising2DLambda.NecSuf.KacWard.smoothing_straight_visit_count_update_necSuf
   Ising2DLambda.KacWard.smoothing_straight_visit_count_update
   Ising2DLambda.KacWard.smoothing_straight_visit_count_update_from_necSuf
   Ising2DLambda.NecSuf.KacWard.two_factor_after_single_decrement_necSuf

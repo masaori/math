@@ -80313,7 +80313,7 @@ c_v(\gamma)&=|H_v\times V_v|
                         "Ising2DLambda.KacWard.smoothing_straight_visit_count_update",
                         "Ising2DLambda.KacWard.smoothedExit_not_straight_left",
                         "Ising2DLambda.KacWard.smoothedExit_not_straight_right",
-                        "Ising2DLambda.NecSuf.KacWard.flip_single_membership_card_necSuf",
+                        "Ising2DLambda.NecSuf.KacWard.smoothing_straight_visit_count_update_necSuf",
                         "Ising2DLambda.KacWard.smoothing_straight_visit_count_update_from_necSuf",
                       ],
                       statement: [
