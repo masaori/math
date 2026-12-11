@@ -20,6 +20,7 @@ for (const entry of entries) {
 
 const kinds = new Map<string, string>();
 const uses = new Map<string, Set<string>>();
+const typeUses = new Map<string, Set<string>>();
 for (const line of readFileSync(dependenciesPath, "utf8").trimEnd().split("\n")) {
   const [name, relation, target, extra] = line.split("\t");
   if (!name || !relation || !target || extra !== undefined) throw new Error(`不正な TSV 行: ${line}`);
@@ -30,7 +31,11 @@ for (const line of readFileSync(dependenciesPath, "utf8").trimEnd().split("\n"))
     const edges = uses.get(name) ?? new Set<string>();
     edges.add(target);
     uses.set(name, edges);
-  } else if (relation !== "type") {
+  } else if (relation === "type") {
+    const edges = typeUses.get(name) ?? new Set<string>();
+    edges.add(target);
+    typeUses.set(name, edges);
+  } else {
     throw new Error(`不明な依存の種類: ${relation}`);
   }
 }
@@ -39,6 +44,13 @@ const result = entries.map((entry) => {
   const found = new Set<string>();
   const visited = new Set<string>();
   const pending = [...entry.concrete];
+  for (const name of entry.concrete) {
+    for (const dependency of typeUses.get(name) ?? []) {
+      for (const owner of owners.get(dependency) ?? []) {
+        if (owner.kind === "definition" && owner.id !== entry.id) found.add(owner.labels[0]!);
+      }
+    }
+  }
   for (const name of pending) {
     if (!kinds.has(name)) throw new Error(`登録された宣言が Lean 環境にありません: ${name}`);
   }
