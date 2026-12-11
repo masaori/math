@@ -82663,6 +82663,7 @@ s(j')-s(j)
                         "、", ref("def_lattice"), "）。", ref("def_walk_base_edge_parity"), " の通過偶奇について、"]),
                       displayMath(String.raw`\bigl(N_\gamma(n_{\mathrm h}(i,j))+N_\gamma(n_{\mathrm h}(i,j-1))+N_\gamma(n_{\mathrm v}(i,j))+N_\gamma(n_{\mathrm v}(i-1,j))\bigr)\bmod2=0`),
                       paragraph(["が成り立つ。四辺は位置ごとに数え、", math(String.raw`L=1`), " で同じ辺が現れても重複を保つ。"]),
+                      paragraph([math(String.raw`\gamma`), " の各項は ", ref("def_oriented_edges"), " の向き付き辺である。", "辺の番号 ", math(String.raw`n_{\mathrm h},n_{\mathrm v}`), " は ", ref("def_edge_numbering"), " による。"]),
                     ],
                     proof: [
                       paragraph(["基底辺 ", math(String.raw`e\in E_L`), " の通過回数を ",
@@ -82734,6 +82735,7 @@ s(j')-s(j)
                         " と置く（", ref("def_walk_base_edge_parity"), "、", ref("claim_edge_row_partition"), "）。"]),
                       displayMath(String.raw`A_\gamma(j+1)=A_\gamma(j)`),
                       paragraph(["が成り立つ。列の加算は ", math(String.raw`\mathbb Z/L\mathbb Z`), " で行う。"]),
+                      paragraph([math(String.raw`\gamma`), " は閉じた非後退辺列（", ref("def_closed_nonbacktracking_walk"), "）で、その各項は ", ref("def_oriented_edges"), " の向き付き辺である。", "辺の番号 ", math(String.raw`n_{\mathrm h}`), " は ", ref("def_edge_numbering"), " による。"]),
                     ],
                     proof: [
                       paragraph([ref("claim_closed_walk_four_edge_parity"), " を頂点 ",
@@ -82793,6 +82795,7 @@ A_\gamma(j+1)
                         " と置く（", ref("def_walk_base_edge_parity"), "、", ref("claim_edge_row_partition"), "）。"]),
                       displayMath(String.raw`B_\gamma(i+1)=B_\gamma(i)`),
                       paragraph(["が成り立つ。行の加算は ", math(String.raw`\mathbb Z/L\mathbb Z`), " で行う。"]),
+                      paragraph([math(String.raw`\gamma`), " は閉じた非後退辺列（", ref("def_closed_nonbacktracking_walk"), "）で、その各項は ", ref("def_oriented_edges"), " の向き付き辺である。", "辺の番号 ", math(String.raw`n_{\mathrm v}`), " は ", ref("def_edge_numbering"), " による。"]),
                     ],
                     proof: [
                       paragraph([ref("claim_closed_walk_four_edge_parity"), " を頂点 ", math(String.raw`(i+1,j)`),
@@ -82853,6 +82856,7 @@ B_\gamma(i+1)
                       paragraph(["を満たす（", ref("def_edge_sequence_seam_parities"),
                         "、", ref("claim_edge_row_partition"), "）。", math(String.raw`L-1`),
                         " は ", ref("def_residue_maps"), " の射影で剰余類へ写す。"]),
+                      paragraph([math(String.raw`\gamma`), " の各項は ", ref("def_oriented_edges"), " の向き付き辺である。", "辺の番号 ", math(String.raw`n_{\mathrm h}`), " は ", ref("def_edge_numbering"), " による。"]),
                     ],
                     proof: [
                       paragraph(["任意の向き付き辺 ", math(String.raw`\vec e\in\vec E_L`),
@@ -82908,6 +82912,7 @@ B_\gamma(i+1)
                       paragraph(["を満たす（", ref("def_edge_sequence_seam_parities"),
                         "、", ref("claim_edge_row_partition"), "）。", math(String.raw`L-1`),
                         " は ", ref("def_residue_maps"), " の射影で剰余類へ写す。"]),
+                      paragraph([math(String.raw`\gamma`), " の各項は ", ref("def_oriented_edges"), " の向き付き辺である。", "辺の番号 ", math(String.raw`n_{\mathrm v}`), " は ", ref("def_edge_numbering"), " による。"]),
                     ],
                     proof: [
                       paragraph(["任意の向き付き辺 ", math(String.raw`\vec e\in\vec E_L`),
@@ -82962,6 +82967,7 @@ B_\gamma(i+1)
 N_\gamma(n_{\mathrm h}(i,j))\right)\bmod2=0`),
                       paragraph(["が成り立つ。辺の通過偶奇は ", ref("def_walk_base_edge_parity"),
                         " に従う。"]),
+                      paragraph([math(String.raw`\gamma`), " は閉じた非後退辺列（", ref("def_closed_nonbacktracking_walk"), "）で、その各項は ", ref("def_oriented_edges"), " の向き付き辺である。", "辺の番号 ", math(String.raw`n_{\mathrm h}`), " は ", ref("def_edge_numbering"), " による。"]),
                     ],
                     proof: [
                       paragraph(["列 ", math(String.raw`c\in\mathbb Z/L\mathbb Z`),
@@ -83058,6 +83064,7 @@ A_\gamma(j)
 N_\gamma(n_{\mathrm v}(i,j))\right)\bmod2=0`),
                       paragraph(["が成り立つ。辺の通過偶奇は ", ref("def_walk_base_edge_parity"),
                         " に従う。"]),
+                      paragraph([math(String.raw`\gamma`), " は閉じた非後退辺列（", ref("def_closed_nonbacktracking_walk"), "）で、その各項は ", ref("def_oriented_edges"), " の向き付き辺である。", "辺の番号 ", math(String.raw`n_{\mathrm v}`), " は ", ref("def_edge_numbering"), " による。"]),
                     ],
                     proof: [
                       paragraph(["行 ", math(String.raw`r\in\mathbb Z/L\mathbb Z`),
@@ -83157,6 +83164,7 @@ B_\gamma(i)
                       displayMath(String.raw`\bigl(N_\gamma(n_{\mathrm h}(r,j))+N_\gamma(n_{\mathrm h}(r,j+1))+N_\gamma(n_{\mathrm v}(r-1,j+1))+N_\gamma(n_{\mathrm v}(r,j+1))\bigr)\bmod2=0`),
                       paragraph(["このとき、長方形の対向辺の通過偶奇は次を満たす。"]),
                       displayMath(String.raw`\left(\sum_{r=1}^{i}N_\gamma(n_{\mathrm h}(r,j))+\sum_{r=1}^{i}N_\gamma(n_{\mathrm h}(r,j+1))+N_\gamma(n_{\mathrm v}(0,j+1))+N_\gamma(n_{\mathrm v}(i,j+1))\right)\bmod2=0`),
+                      paragraph([math(String.raw`\gamma`), " の各項は ", ref("def_oriented_edges"), " の向き付き辺である。", "辺の番号 ", math(String.raw`n_{\mathrm h},n_{\mathrm v}`), " は ", ref("def_edge_numbering"), " による。"]),
                     ],
                     proof: [
                       paragraph(["縦辺の内側の項は隣り合う頂点の局所偶奇に二度現れる。まず ", math(String.raw`i=0`), " なら二つの縦辺は同じ辺であり、"]),
@@ -83210,6 +83218,7 @@ B_\gamma(i)
                       paragraph(["このとき、", ref("def_standard_dual_height"), " の高さは"]),
                       displayMath(String.raw`f_\gamma(i,j+1)=\bigl(f_\gamma(i,j)+N_\gamma(n_{\mathrm v}(i,j+1))\bigr)\bmod2`),
                       paragraph(["を満たす。高さが変わることと ", math(String.raw`N_\gamma(n_{\mathrm v}(i,j+1))=1`), " は同値である。"]),
+                      paragraph([math(String.raw`\gamma`), " の各項は ", ref("def_oriented_edges"), " の向き付き辺である。", "辺の番号 ", math(String.raw`n_{\mathrm h},n_{\mathrm v}`), " は ", ref("def_edge_numbering"), " による。"]),
                     ],
                     proof: [
                       paragraph(["高さの定義の列方向の和から末項を分ける。行方向の二つの和の差は、長方形の辺偶奇で基底の縦辺と目的の縦辺に置き換わる。"]),
@@ -83253,6 +83262,7 @@ f_\gamma(i,j+1)
                       displayMath(String.raw`f_\gamma(i,j+1)=\bigl(f_\gamma(i,j)+N_\gamma(n_{\mathrm v}(i,j+1))\bigr)\bmod2`),
                       paragraph(["が成り立つ。高さが変わることと ",
                         math(String.raw`N_\gamma(n_{\mathrm v}(i,j+1))=1`), " は同値である。"]),
+                      paragraph([math(String.raw`\gamma`), " は閉じた非後退辺列（", ref("def_closed_nonbacktracking_walk"), "）で、その各項は ", ref("def_oriented_edges"), " の向き付き辺である。", "辺の番号 ", math(String.raw`n_{\mathrm v}`), " は ", ref("def_edge_numbering"), " による。", "通過偶奇 ", math(String.raw`N_\gamma`), " は ", ref("def_walk_base_edge_parity"), " による。"]),
                     ],
                     proof: [
                       paragraph(["任意の ", math(String.raw`1\le r\le i`), " を取る。", ref("claim_closed_walk_four_edge_parity"),
@@ -83300,6 +83310,7 @@ f_\gamma(i,j+1)
                       displayMath(String.raw`f_\gamma(i+1,j)=\bigl(f_\gamma(i,j)+N_\gamma(n_{\mathrm h}(i+1,j))\bigr)\bmod2`),
                       paragraph(["を満たす。したがって、高さが変わることと ",
                         math(String.raw`N_\gamma(n_{\mathrm h}(i+1,j))=1`), " は同値である。"]),
+                      paragraph([math(String.raw`\gamma`), " の各項は ", ref("def_oriented_edges"), " の向き付き辺である。", "辺の番号 ", math(String.raw`n_{\mathrm h}`), " は ", ref("def_edge_numbering"), " による。"]),
                     ],
                     proof: [
                       paragraph(["定義の列方向の和は同じ ", math(String.raw`j`),
@@ -83352,6 +83363,7 @@ f_\gamma(i+1,j)
                       displayMath(String.raw`f_\gamma(0,j)=\bigl(f_\gamma(L-1,j)+N_\gamma(n_{\mathrm h}(0,j))\bigr)\bmod2`),
                       paragraph(["である。従って切断線を越える一歩で高さが変わることと ",
                         math(String.raw`N_\gamma(n_{\mathrm h}(0,j))=1`), " は同値である。"]),
+                      paragraph([math(String.raw`\gamma`), " の各項は ", ref("def_oriented_edges"), " の向き付き辺である。", "辺の番号 ", math(String.raw`n_{\mathrm h}`), " は ", ref("def_edge_numbering"), " による。"]),
                     ],
                     proof: [
                       paragraph(["列方向の和を ", math(String.raw`C_j:=\sum_{c=1}^{j}N_\gamma(n_{\mathrm v}(0,c))\in\mathbb N`),
@@ -83407,6 +83419,7 @@ f_\gamma(L-1,j)&=(C_j+R_j)\bmod2&&\bigl(\because\ \blkref{def_standard_dual_heig
                       displayMath(String.raw`f_\gamma(i,0)=\bigl(f_\gamma(i,L-1)+N_\gamma(n_{\mathrm v}(i,0))\bigr)\bmod2`),
                       paragraph(["である。従って切断線を越える一歩で高さが変わることと ",
                         math(String.raw`N_\gamma(n_{\mathrm v}(i,0))=1`), " は同値である。"]),
+                      paragraph([math(String.raw`\gamma`), " の各項は ", ref("def_oriented_edges"), " の向き付き辺である。", "辺の番号 ", math(String.raw`n_{\mathrm v}`), " は ", ref("def_edge_numbering"), " による。"]),
                     ],
                     proof: [
                       paragraph(["まず ", math(String.raw`j=0`), " では、空和と高さの値域 ",
@@ -83478,6 +83491,7 @@ f_\gamma(i,j+1)
                       paragraph(["を満たす。従って切断線を越える一歩で高さが変わることと ",
                         math(String.raw`N_\gamma(n_{\mathrm h}(0,j))=1`), " は同値である（",
                         ref("def_walk_base_edge_parity"), "）。"]),
+                      paragraph([math(String.raw`\gamma`), " の各項は ", ref("def_oriented_edges"), " の向き付き辺である。", "辺の番号 ", math(String.raw`n_{\mathrm h}`), " は ", ref("def_edge_numbering"), " による。"]),
                     ],
                     proof: [
                       paragraph([ref("claim_closed_walk_horizontal_column_parity_zero"),
@@ -83525,6 +83539,7 @@ f_\gamma(i,j+1)
                       paragraph(["を満たす。従って切断線を越える一歩で高さが変わることと ",
                         math(String.raw`N_\gamma(n_{\mathrm v}(i,0))=1`), " は同値である（",
                         ref("def_walk_base_edge_parity"), "）。"]),
+                      paragraph([math(String.raw`\gamma`), " の各項は ", ref("def_oriented_edges"), " の向き付き辺である。", "辺の番号 ", math(String.raw`n_{\mathrm v}`), " は ", ref("def_edge_numbering"), " による。"]),
                     ],
                     proof: [
                       paragraph([ref("claim_closed_walk_vertical_row_parity_zero"),
@@ -83823,9 +83838,12 @@ f_\gamma(i,j+1)
                     ],
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge1`), " と閉じた非後退辺列 ", math(String.raw`\gamma`),
-                        " を取る（", ref("def_closed_nonbacktracking_walk"), "）。", ref("def_standard_dual_height"),
+                        " を取る（", ref("def_closed_nonbacktracking_walk"), "。各項は ", ref("def_oriented_edges"),
+                        " の向き付き辺）。", ref("def_standard_dual_height"),
                         " の高さが一のセル集合を ", math(String.raw`S_\gamma:=\{(i,j):f_\gamma(i,j)=1\}`),
-                        " とする。任意の ", math(String.raw`i,j\in\mathbb Z/L\mathbb Z`), " について" ]),
+                        " とする。任意の ", math(String.raw`i,j\in\mathbb Z/L\mathbb Z`), " について、辺の番号 ",
+                        math(String.raw`n_{\mathrm h},n_{\mathrm v}`), "（", ref("def_edge_numbering"), "）の辺での境界係数 ",
+                        math(String.raw`[\partial_\square S_\gamma]_e`), "（", ref("def_signed_edge_coefficient"), "）は" ]),
                       displayMath(String.raw`\begin{aligned}
 [\partial_\square S_\gamma]_{n_{\mathrm h}(i,j)}\ne0
 &\iff f_\gamma(i,j)\ne f_\gamma(i-1,j),\\
@@ -83881,9 +83899,11 @@ f_\gamma(i,j+1)
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge2`), "、閉じた非後退辺列 ", math(String.raw`\gamma`),
                         "、代表 ", math(String.raw`0\le i<L-1`), " と ", math(String.raw`0\le j<L`),
-                        " を取る。高さ一のセル集合 ", math(String.raw`S_\gamma`),
-                        " の境界係数（", ref("claim_height_one_boundary_support"), "）と辺の通過偶奇（",
-                        ref("def_walk_base_edge_parity"), "）について、"]),
+                        " を取る。", math(String.raw`\gamma`), " の各項は ", ref("def_oriented_edges"),
+                        " の向き付き辺である。高さ一のセル集合 ", math(String.raw`S_\gamma`), "（", ref("def_standard_dual_height"),
+                        " の ", math(String.raw`f_\gamma`), " が一のセル）の境界係数（", ref("def_signed_edge_coefficient"), "、",
+                        ref("claim_height_one_boundary_support"), "）と、辺の番号（", ref("def_edge_numbering"),
+                        "）の辺の通過偶奇（", ref("def_walk_base_edge_parity"), "）について、"]),
                       displayMath(String.raw`[\partial_\square S_\gamma]_{n_{\mathrm h}(i+1,j)}\ne0
 \iff N_\gamma(n_{\mathrm h}(i+1,j))=1`),
                       paragraph(["が成り立つ。左辺の係数は ", math(String.raw`\mathbb Z`),
@@ -83924,10 +83944,14 @@ f_\gamma(i,j+1)
                       "Ising2DLambda.KacWard.heightOneBoundary_horizontal_seam_parity_from_necSuf",
                     ],
                     statement: [
-                      paragraph(["任意の ", math(String.raw`L\ge1`), "、閉じた非後退辺列 ", math(String.raw`\gamma`),
+                      paragraph(["任意の ", math(String.raw`L\ge1`), "、閉じた非後退辺列 ", math(String.raw`\gamma`), "（", ref("def_closed_nonbacktracking_walk"), "）",
                         "、代表 ", math(String.raw`0\le j<L`), " を取る。横切断線偶奇 ",
                         math(String.raw`h(\gamma)=0`), " と仮定する（", ref("def_edge_sequence_seam_parities"), "）。",
-                        "高さ一のセル集合 ", math(String.raw`S_\gamma`), " の境界係数と通過偶奇について、"]),
+                        math(String.raw`\gamma`), " の各項は ", ref("def_oriented_edges"), " の向き付き辺である。",
+                        "高さ一のセル集合 ", math(String.raw`S_\gamma`), "（", ref("def_standard_dual_height"),
+                        " の ", math(String.raw`f_\gamma`), " が一のセル）の境界係数（", ref("def_signed_edge_coefficient"),
+                        "）と、辺の番号（", ref("def_edge_numbering"), "）の辺の通過偶奇（", ref("def_walk_base_edge_parity"),
+                        "）について、"]),
                       displayMath(String.raw`[\partial_\square S_\gamma]_{n_{\mathrm h}(0,j)}\ne0
 \iff N_\gamma(n_{\mathrm h}(0,j))=1`),
                       paragraph(["左辺の係数は ", math(String.raw`\mathbb Z`),
@@ -83976,11 +84000,13 @@ N_\gamma(n_{\mathrm h}(0,0))
                       "Ising2DLambda.KacWard.heightOneBoundary_vertical_internal_parity_from_necSuf",
                     ],
                     statement: [
-                      paragraph(["任意の ", math(String.raw`L\ge2`), "、閉じた非後退辺列 ", math(String.raw`\gamma`),
+                      paragraph(["任意の ", math(String.raw`L\ge2`), "、閉じた非後退辺列 ", math(String.raw`\gamma`), "（", ref("def_closed_nonbacktracking_walk"), "）",
                         "、代表 ", math(String.raw`0\le i<L`), " と ", math(String.raw`0\le j<L-1`),
-                        " を取る。高さ一のセル集合 ", math(String.raw`S_\gamma`),
-                        " の境界係数（", ref("claim_height_one_boundary_support"), "）と辺の通過偶奇（",
-                        ref("def_walk_base_edge_parity"), "）について、"]),
+                        " を取る。", math(String.raw`\gamma`), " の各項は ", ref("def_oriented_edges"),
+                        " の向き付き辺である。高さ一のセル集合 ", math(String.raw`S_\gamma`), "（", ref("def_standard_dual_height"),
+                        " の ", math(String.raw`f_\gamma`), " が一のセル）の境界係数（", ref("def_signed_edge_coefficient"), "、",
+                        ref("claim_height_one_boundary_support"), "）と、辺の番号（", ref("def_edge_numbering"),
+                        "）の辺の通過偶奇（", ref("def_walk_base_edge_parity"), "）について、"]),
                       displayMath(String.raw`[\partial_\square S_\gamma]_{n_{\mathrm v}(i,j+1)}\ne0
 \iff N_\gamma(n_{\mathrm v}(i,j+1))=1`),
                       paragraph(["が成り立つ。左辺の係数は ", math(String.raw`\mathbb Z`),
@@ -84023,10 +84049,14 @@ N_\gamma(n_{\mathrm h}(0,0))
                       "Ising2DLambda.KacWard.heightOneBoundary_vertical_seam_parity_from_necSuf",
                     ],
                     statement: [
-                      paragraph(["任意の ", math(String.raw`L\ge1`), "、閉じた非後退辺列 ", math(String.raw`\gamma`),
+                      paragraph(["任意の ", math(String.raw`L\ge1`), "、閉じた非後退辺列 ", math(String.raw`\gamma`), "（", ref("def_closed_nonbacktracking_walk"), "）",
                         "、代表 ", math(String.raw`0\le i<L`), " を取る。縦切断線偶奇 ",
                         math(String.raw`v(\gamma)=0`), " と仮定する（", ref("def_edge_sequence_seam_parities"), "）。",
-                        "高さ一のセル集合 ", math(String.raw`S_\gamma`), " の境界係数と通過偶奇について、"]),
+                        math(String.raw`\gamma`), " の各項は ", ref("def_oriented_edges"), " の向き付き辺である。",
+                        "高さ一のセル集合 ", math(String.raw`S_\gamma`), "（", ref("def_standard_dual_height"),
+                        " の ", math(String.raw`f_\gamma`), " が一のセル）の境界係数（", ref("def_signed_edge_coefficient"),
+                        "）と、辺の番号（", ref("def_edge_numbering"), "）の辺の通過偶奇（", ref("def_walk_base_edge_parity"),
+                        "）について、"]),
                       displayMath(String.raw`[\partial_\square S_\gamma]_{n_{\mathrm v}(i,0)}\ne0
 \iff N_\gamma(n_{\mathrm v}(i,0))=1`),
                       paragraph(["が成り立つ。左辺の係数は ", math(String.raw`\mathbb Z`),
