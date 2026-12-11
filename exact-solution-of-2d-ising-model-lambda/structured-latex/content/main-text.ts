@@ -53374,13 +53374,17 @@ e(\tau)\ \text{は}\ k\ \text{を割り切る}`),
                           math(String.raw`S^{[e\,q]}(\tau)=\tau`),
                           " を示す。",
                           math(String.raw`q=0`),
-                          " のときは ",
-                          math(String.raw`S^{[0]}(\tau)=\tau`),
-                          " であり（",
-                          ref("def_row_config_shift_iterate"),
-                          " の ",
-                          math(String.raw`S^{[0]}=\mathrm{id}_{R_L}`),
-                          "）、",
+                          " のときは",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+S^{[e\,0]}(\tau)
+&=S^{[0]}(\tau)
+&&(\because\ e\cdot0=0)\\
+&=\tau
+&&(\because\ \blkref{def_row_config_shift_iterate}\ \text{の}\ S^{[0]}=\mathrm{id}_{R_L})
+\end{aligned}`),
+                        paragraph([
+                          "である。",
                           math(String.raw`q`),
                           " について成り立つとすると",
                         ]),
