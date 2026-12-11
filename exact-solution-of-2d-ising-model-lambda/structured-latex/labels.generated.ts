@@ -837,6 +837,7 @@ export const ALL_LABELS = [
   "claim_walk_direction_difference",
   "claim_walk_side_exterior_band_edge_connected",
   "claim_walk_side_interior_band_edge_connected",
+  "claim_walk_step_edge_interior_boundary",
   "claim_walk_twist_sign_product",
   "claim_winding_parallel_staircase_step_increase",
   "claim_winding_transverse_staircase_step_increase",
