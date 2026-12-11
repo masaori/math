@@ -35,7 +35,8 @@ theorem orientedEdgeLatticeStep_direction {L : ℕ} (e : OrientedEdge L) :
   by_cases hh : edge.val < L ^ 2 <;> cases reverse <;>
     norm_num [orientedEdgeLatticeStep, unitStepDirection, directionNumber, hh]
 
-/-- 漸化式の最後の一歩には、端点の周期並進を代入する。 -/
+/-- 漸化式の最後の一歩には、端点の周期並進を代入する。一周期の外の一歩は、周期の並進
+（`periodicPlaneLift_translate`、周期持ち上げの定義と整数除法だけによる）で一周期内へ戻す。 -/
 theorem periodicPlaneLift_step_edgeDisplacement
     (m L : ℕ) [NeZero m] (base : ℤ → ℤ × ℤ) (wv wh : ℤ)
     (γ : ZMod m → OrientedEdge L)
@@ -62,11 +63,23 @@ theorem periodicPlaneLift_step_edgeDisplacement
         rw [heq, hterminal]
     rw [hnext, hbase j hj, hstep j hj]
     abel
-  -- 既存の任意整数位置の余りへの同定を使うので、負の基点も含む。
+  -- 整数除法 `k = (k mod m) + (k div m)·m` と周期の並進で一周期内の一歩へ戻す（負の `k` も含む）。
+  have hdiv : k = k / (m : ℤ) * m + k % m := (Int.ediv_mul_add_emod k m).symm
+  have hnext : periodicPlaneLift m base L wv wh (k + 1) =
+      periodicPlaneLift m base L wv wh (k % m + 1) + (k / m) • windingShift L wv wh := by
+    rw [← periodicPlaneLift_translate m L hm]
+    congr 1
+    omega
+  have hcur : periodicPlaneLift m base L wv wh k =
+      periodicPlaneLift m base L wv wh (k % m) + (k / m) • windingShift L wv wh := by
+    rw [← periodicPlaneLift_translate m L hm]
+    congr 1
+    omega
   calc
     _ = periodicPlaneLift m base L wv wh (k % m + 1) -
         periodicPlaneLift m base L wv wh (k % m) := by
-      simpa only [zero_add] using periodicPlaneLift_step_remainder m L hm base wv wh 0 k
+      rw [hnext, hcur]
+      abel
     _ = periodicPlaneLift m base L wv wh (((k : ZMod m).val : ℤ) + 1) -
         periodicPlaneLift m base L wv wh ((k : ZMod m).val : ℤ) := by
       rw [ZMod.val_intCast]

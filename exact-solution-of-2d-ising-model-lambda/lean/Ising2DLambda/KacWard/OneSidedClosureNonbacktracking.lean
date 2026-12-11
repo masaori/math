@@ -7,7 +7,7 @@ import Ising2DLambda.KacWard.ClosedNonbacktrackingWalk
 import Ising2DLambda.KacWard.SuccessorDirectionSelection
 import Ising2DLambda.KacWard.PeriodicPlaneLiftTransverseBounded
 import Ising2DLambda.KacWard.PlaneLift
-import Ising2DLambda.KacWard.PlaneLiftIntegerBaseEndpoint
+import Ising2DLambda.KacWard.PeriodicPlaneLiftStepDisplacement
 
 namespace Ising2DLambda.KacWard
 
@@ -110,19 +110,16 @@ theorem orientedEdgeLatticeStep_nonopposite {L : ℕ} (e f : OrientedEdge L)
 theorem periodicPlaneLift_nonbacktracking_of_direction
     (m L : ℕ) [NeZero m] (base : ℤ → ℤ × ℤ) (wv wh k₀ : ℤ)
     (γ : ZMod m → OrientedEdge L)
-    (hstep : ∀ j : ℕ, j < m →
-      base ((j : ℤ) + 1) = base j + orientedEdgeLatticeStep (γ (j : ZMod m)))
-    (hend : base m = base 0 + windingShift L wv wh)
+    (hdisp : ∀ k : ℤ, periodicPlaneLift m base L wv wh (k + 1) -
+      periodicPlaneLift m base L wv wh k = orientedEdgeLatticeStep (γ (k : ZMod m)))
     (hnb : ∀ j : ZMod m, directionNumber (γ (j + 1)) ≠ directionNumber (γ j) + 2) :
     let p := fun i : ℕ => periodicPlaneLift m base L wv wh (k₀ + i)
     ∀ j, j < m → p ((j + 1) % m + 1) - p ((j + 1) % m) ≠
       -(p (j + 1) - p j) := by
   dsimp
   intro j _
-  have hfirst := periodicPlaneLift_step_edgeDisplacement m L base wv wh γ hstep hend
-    (k₀ + (((j + 1) % m : ℕ) : ℤ))
-  have hsecond := periodicPlaneLift_step_edgeDisplacement m L base wv wh γ hstep hend
-    (k₀ + (j : ℤ))
+  have hfirst := hdisp (k₀ + (((j + 1) % m : ℕ) : ℤ))
+  have hsecond := hdisp (k₀ + (j : ℤ))
   have hcast : ((((j + 1) % m : ℕ) : ℤ) : ZMod m) = ((j : ZMod m) + 1) := by
     simp
   have hneq := orientedEdgeLatticeStep_nonopposite
@@ -482,19 +479,12 @@ theorem oneSidedClosurePointFromWalk_nonbacktracking {L m : ℕ} [NeZero L]
         W 1 - W 0 ≠ -(W N - W (N - 1)) := by
   have hall := periodicPlaneLiftFromWalk_transverse_le_of_period_maximum γ k₀ hmax
   intro t c ht hc
-  have hstep (j : ℕ) (hj : j < m + 1) :
-      planeLiftIntegerBase γ ((j : ℤ) + 1) =
-        planeLiftIntegerBase γ j +
-          orientedEdgeLatticeStep (γ ⟨(j : ZMod (m + 1)).val,
-            ZMod.val_lt (j : ZMod (m + 1))⟩) := by
-    simpa [ZMod.val_natCast, Nat.mod_eq_of_lt hj] using
-      planeLiftIntegerBase_step γ j hj
-  have hend := planeLiftIntegerBase_endpoint γ hγ
   have hnb := periodicPlaneLift_nonbacktracking_of_direction
     (m + 1) L (planeLiftIntegerBase γ)
     (verticalDirectedWindingNumber γ) (horizontalDirectedWindingNumber γ) k₀
     (fun j => γ ⟨j.val, ZMod.val_lt j⟩)
-    hstep hend (closedWalk_periodic_direction_nonbacktracking γ hγ)
+    (fun k => periodicPlaneLiftFromWalk_step_edgeDisplacement γ hγ k)
+    (closedWalk_periodic_direction_nonbacktracking γ hγ)
   have hsum : 0 < (horizontalDirectedWindingNumber γ).natAbs +
       (verticalDirectedWindingNumber γ).natAbs := by
     by_contra h

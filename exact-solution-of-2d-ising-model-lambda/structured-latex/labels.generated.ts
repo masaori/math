@@ -430,6 +430,7 @@ export const ALL_LABELS = [
   "claim_periodic_open_boundary_comparison_rational",
   "claim_periodic_plane_lift_period_turning",
   "claim_periodic_plane_lift_points_distinct",
+  "claim_periodic_plane_lift_step_displacement",
   "claim_periodic_plane_lift_transverse_bounded",
   "claim_permutation_sign_mul",
   "claim_permutation_sign_orbit_product",

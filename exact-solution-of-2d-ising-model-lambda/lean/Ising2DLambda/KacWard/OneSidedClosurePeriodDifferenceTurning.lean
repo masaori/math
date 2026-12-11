@@ -246,18 +246,18 @@ theorem oneSidedClosurePoint_unit_steps
 /-- 射影の回転和を、実際の格子歩の回転和へ同定する。 -/
 theorem oneSidedClosureProjectedTurning_eq_lattice
     (m L : ℕ) [NeZero m] [NeZero L] (base : ℤ → ℤ × ℤ) (wv wh k₀ : ℤ) (t c : ℕ)
-    (γ : ZMod m → OrientedEdge L)
-    (hstep : ∀ j : ℕ, j < m →
-      base ((j : ℤ) + 1) = base j + orientedEdgeLatticeStep (γ (j : ZMod m)))
-    (hend : base m = base 0 + windingShift L wv wh)
     (hn : 0 < L * wh.natAbs + L * wv.natAbs)
-    (hb : 0 < t * (wh.natAbs + wv.natAbs)) (hc : 0 < c) :
+    (hb : 0 < t * (wh.natAbs + wv.natAbs)) (hc : 0 < c)
+    (hunit : ∀ j < oneSidedClosureLength m L wv wh t c,
+      let u := oneSidedClosurePoint m L base wv wh k₀ t c (j + 1) -
+        oneSidedClosurePoint m L base wv wh k₀ t c j
+      u = (0, 1) ∨ u = (1, 0) ∨ u = (0, -1) ∨ u = (-1, 0)) :
     oneSidedClosureProjectedTurning m L base wv wh k₀ t c =
       cyclicAdjacentSum latticeStepTurning (oneSidedClosureLength m L wv wh t c)
         (fun j => oneSidedClosurePoint m L base wv wh k₀ t c (j + 1) -
           oneSidedClosurePoint m L base wv wh k₀ t c j) := by
   apply planeProjection_cyclicTurning L _ (by unfold oneSidedClosureLength; omega)
-  exact oneSidedClosurePoint_unit_steps m L base wv wh k₀ t c γ hstep hend hn hb hc
+  exact hunit
 
 /-- 有限語の零延長は、その長さの循環隣接和を変えない。 -/
 theorem cyclicTurning_extend_finite_word (m : ℕ) (hm : 0 < m) (u : ℕ → ℤ × ℤ) :
@@ -317,10 +317,10 @@ theorem negatedParallelStaircase_turning_via_projection
 /-- `claim_one_sided_closure_period_difference_turning`。周期数差の八行の合成。 -/
 theorem oneSidedClosure_periodDifferenceTurning
     (m L : ℕ) [NeZero m] [NeZero L] (base : ℤ → ℤ × ℤ) (wv wh k₀ : ℤ) (t c : ℕ)
-    (γ : ZMod m → OrientedEdge L)
-    (hstep : ∀ j : ℕ, j < m →
-      base ((j : ℤ) + 1) = base j + orientedEdgeLatticeStep (γ (j : ZMod m)))
-    (hend : base m = base 0 + windingShift L wv wh)
+    (hunit : ∀ k : ℕ, 0 < k → ∀ j < oneSidedClosureLength m L wv wh t k,
+      let u := oneSidedClosurePoint m L base wv wh k₀ t k (j + 1) -
+        oneSidedClosurePoint m L base wv wh k₀ t k j
+      u = (0, 1) ∨ u = (1, 0) ∨ u = (0, -1) ∨ u = (-1, 0))
     (hn : 0 < L * wh.natAbs + L * wv.natAbs)
     (hb : 0 < t * (wh.natAbs + wv.natAbs)) (hc : 0 < c) (original : ℤ)
     (hperiodTurning : cyclicAdjacentSum latticeStepTurning m
@@ -345,7 +345,7 @@ theorem oneSidedClosure_periodDifferenceTurning
       (k * m)) (repeatedLatticeWord r) (k * m + b)) (extendLatticeWord x) (k * m + b + k * n)
   have hm : 0 < m := NeZero.pos m
   have hprojection (k : ℕ) (hk : 0 < k) : T k = C k :=
-    oneSidedClosureProjectedTurning_eq_lattice m L base wv wh k₀ t k γ hstep hend hn hb hk
+    oneSidedClosureProjectedTurning_eq_lattice m L base wv wh k₀ t k hn hb hk (hunit k hk)
   have hword (k : ℕ) (hk : 0 < k) : C k = cyclicAdjacentSum latticeStepTurning (N k) (z k) :=
     oneSidedClosure_cyclicTurning_identification m L base wv wh k₀ t k hm hn hb hk
   have hperiod : cyclicAdjacentSum latticeStepTurning m (extendLatticeWord u) = original := by

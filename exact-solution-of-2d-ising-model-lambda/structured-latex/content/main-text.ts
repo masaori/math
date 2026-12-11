@@ -91314,6 +91314,71 @@ C_{N_c}\bigl(w^{(c)}\bigr)
               labels: [],
               title: { text: "周期持ち上げの一周期と元の閉歩道の回転数" },
               children: [{
+                role: "supporting",
+                element: {
+                  kind: "elementGroup",
+                  id: "group_of_kac_ward_claim_periodic_plane_lift_step_displacement",
+                  focus: {
+                    id: "kac_ward_claim_periodic_plane_lift_step_displacement",
+                    kind: "claim",
+                    title: { text: "周期持ち上げの一歩は元の辺の変位である" },
+                    labels: ["claim_periodic_plane_lift_step_displacement"],
+                    habitat: "Z",
+                    lean: [
+                      "Ising2DLambda.KacWard.periodicPlaneLiftFromWalk_step_edgeDisplacement",
+                    ],
+                    verification: ["sagemath/check/periodic-plane-lift-step-displacement"],
+                    statement: [
+                      paragraph(["閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), "（", ref("def_closed_nonbacktracking_walk"), "）を取り、", math(String.raw`L,m\in\mathbb N_{>0}`), " とする。添字集合 ", math(String.raw`I_m=\{0,\ldots,m-1\}`), " と整数の余り ", math(String.raw`[h]_m`), " は ", ref("claim_cyclic_shift_adjacent_integer_sum"), " の記法を使い、", math(String.raw`i\in I_m`), " に対し"]),
+                      displayMath(String.raw`D_i:=\bigl(\delta_{\mathrm{row}}(\vec e_{i+1}),\delta_{\mathrm{col}}(\vec e_{i+1})\bigr)\in\mathbb Z^2`),
+                      paragraph(["と置く（", ref("def_plane_displacement"), "）。周期持ち上げ ", math(String.raw`\widetilde P_h(\gamma)`), "（", ref("def_periodic_plane_lift"), "）について、任意の ", math(String.raw`h\in\mathbb Z`), " で"]),
+                      displayMath(String.raw`\widetilde P_{h+1}(\gamma)-\widetilde P_h(\gamma)=D_{[h]_m}\quad\text{in }\mathbb Z^2`),
+                      paragraph(["が成り立つ。巻き付きが非零であることは仮定しない。"]),
+                    ],
+                    proof: [
+                      paragraph(["この証明では ", math(String.raw`P_j:=P_j(\gamma)`), "、", math(String.raw`\widetilde P_h:=\widetilde P_h(\gamma)`), "、", math(String.raw`B:=(Lw_{\mathrm v}(\gamma),Lw_{\mathrm h}(\gamma))\in\mathbb Z^2`), " と略記する。まず一周期内の点を読み直す。", math(String.raw`r\in I_m`), " について"]),
+                      displayMath(String.raw`\widetilde P_r=P_r\qquad\bigl(\because\ \blkref{def_periodic_plane_lift}\text{、商 }0\text{ と余り }r\bigr)`),
+                      paragraph([math(String.raw`r+1<m`), " ならば、同じ定義で"]),
+                      displayMath(String.raw`\widetilde P_{r+1}=P_{r+1}\qquad\bigl(\because\ \blkref{def_periodic_plane_lift}\text{、商 }0\text{ と余り }r+1\bigr)`),
+                      paragraph([math(String.raw`r=m-1`), " ならば、周期の継ぎ目で次のようになる。"]),
+                      displayMath(String.raw`\begin{aligned}
+\widetilde P_{r+1}
+&=\widetilde P_m&&\bigl(\because\ r+1=m\bigr)\\
+&=P_0+B&&\bigl(\because\ \blkref{def_periodic_plane_lift}\text{、商 }1\text{ と余り }0\bigr)\\
+&=P_m&&\bigl(\because\ \blkref{claim_plane_lift_endpoint_winding}\bigr)\\
+&=P_{r+1}&&\bigl(\because\ m=r+1\bigr)
+\end{aligned}`),
+                      paragraph(["従って ", math(String.raw`\widetilde P_{r+1}=P_{r+1}`), " は ", math(String.raw`r\in I_m`), " の全てで成り立つ。次に周期の並進を確かめる。任意の ", math(String.raw`j,a\in\mathbb Z`), " を取り、整数除法で ", math(String.raw`j=qm+r`), "、", math(String.raw`q\in\mathbb Z`), "、", math(String.raw`r\in I_m`), " と書くと"]),
+                      displayMath(String.raw`\begin{aligned}
+j+am&=(q+a)m+r&&\bigl(\because\ j=qm+r\text{ と }\mathbb Z\text{ の環の法則}\bigr)\\
+\widetilde P_{j+am}&=P_r+(q+a)B&&\bigl(\because\ \blkref{def_periodic_plane_lift}\text{、商 }q+a\text{ と余り }r\text{（}0\le r<m\text{ と整数除法の一意性）}\bigr)\\
+&=(P_r+qB)+aB&&\bigl(\because\ \mathbb Z^2\text{ の整数倍の分配則と加法の結合則}\bigr)\\
+&=\widetilde P_j+aB&&\bigl(\because\ \blkref{def_periodic_plane_lift}\text{、商 }q\text{ と余り }r\bigr)
+\end{aligned}`),
+                      paragraph(["である。任意の ", math(String.raw`h\in\mathbb Z`), " を整数除法で ", math(String.raw`h=qm+r`), "、", math(String.raw`q\in\mathbb Z`), "、", math(String.raw`r=[h]_m\in I_m`), " と書く。並進を二点に使うと"]),
+                      displayMath(String.raw`\begin{aligned}
+\widetilde P_{h+1}-\widetilde P_h
+&=\widetilde P_{(r+1)+qm}-\widetilde P_{r+qm}
+&&\bigl(\because\ h=qm+r\text{ と }\mathbb Z\text{ の加法の結合則・交換則}\bigr)\\
+&=(\widetilde P_{r+1}+qB)-(\widetilde P_r+qB)
+&&\bigl(\because\ \text{上の並進を }j=r+1,\ r\text{、}a=q\text{ で使う}\bigr)\\
+&=\widetilde P_{r+1}-\widetilde P_r
+&&\bigl(\because\ \mathbb Z^2\text{ の共通の加数の消去}\bigr)\\
+&=P_{r+1}-\widetilde P_r
+&&\bigl(\because\ \text{上で示した }\widetilde P_{r+1}=P_{r+1}\bigr)\\
+&=P_{r+1}-P_r
+&&\bigl(\because\ \widetilde P_r=P_r\bigr)\\
+&=\bigl(P_r+(\delta_{\mathrm{row}}(\vec e_{r+1}),\delta_{\mathrm{col}}(\vec e_{r+1}))\bigr)-P_r
+&&\bigl(\because\ \blkref{def_plane_lift}\text{ の有限漸化式}\bigr)\\
+&=(\delta_{\mathrm{row}}(\vec e_{r+1}),\delta_{\mathrm{col}}(\vec e_{r+1}))
+&&\bigl(\because\ \mathbb Z^2\text{ の加法の消去則}\bigr)\\
+&=D_{[h]_m}&&\bigl(\because\ D\text{ の定義と }r=[h]_m\bigr)
+\end{aligned}`),
+                      paragraph(["を得る。比較したのは整数ベクトルであり、平行移動した辺の位置を同一視していない。全過程は有限列と整数の演算だけで閉じる。"]),
+                    ],
+                  },
+                },
+              }, {
                 role: "primary",
                 element: {
                   kind: "elementGroup",
@@ -91338,47 +91403,14 @@ C_{N_c}\bigl(w^{(c)}\bigr)
                       paragraph(["が成り立つ。頂点の相異性や巻き付きが非零であることは仮定しない。"]),
                     ],
                     proof: [
-                      paragraph(["この証明では ", math(String.raw`P_j:=P_j(\gamma)`), "、", math(String.raw`\widetilde P_h:=\widetilde P_h(\gamma)`), "、", math(String.raw`B:=(Lw_{\mathrm v}(\gamma),Lw_{\mathrm h}(\gamma))\in\mathbb Z^2`), " と略記する。また、", math(String.raw`i\in I_m`), " に対し"]),
+                      paragraph(["この証明では ", math(String.raw`i\in I_m`), " に対し"]),
                       displayMath(String.raw`D_i:=\bigl(\delta_{\mathrm{row}}(\vec e_{i+1}),\delta_{\mathrm{col}}(\vec e_{i+1})\bigr)\in\mathbb Z^2`),
-                      paragraph(["と置く（", ref("def_plane_displacement"), "）。まず一周期内の点を読み直す。", math(String.raw`r\in I_m`), " について"]),
-                      displayMath(String.raw`\widetilde P_r=P_r\qquad\bigl(\because\ \blkref{def_periodic_plane_lift}\text{、商 }0\text{ と余り }r\bigr)`),
-                      paragraph([math(String.raw`r+1<m`), " ならば、同じ定義で"]),
-                      displayMath(String.raw`\widetilde P_{r+1}=P_{r+1}\qquad\bigl(\because\ \blkref{def_periodic_plane_lift}\text{、商 }0\text{ と余り }r+1\bigr)`),
-                      paragraph([math(String.raw`r=m-1`), " ならば、周期の継ぎ目で次のようになる。"]),
-                      displayMath(String.raw`\begin{aligned}
-\widetilde P_{r+1}
-&=\widetilde P_m&&\bigl(\because\ r+1=m\bigr)\\
-&=P_0+B&&\bigl(\because\ \blkref{def_periodic_plane_lift}\text{、商 }1\text{ と余り }0\bigr)\\
-&=P_m&&\bigl(\because\ \blkref{claim_plane_lift_endpoint_winding}\bigr)\\
-&=P_{r+1}&&\bigl(\because\ m=r+1\bigr)
-\end{aligned}`),
-                      paragraph(["従って ", math(String.raw`\widetilde P_{r+1}=P_{r+1}`), " は ", math(String.raw`r\in I_m`), " の全てで成り立つ。次に任意の ", math(String.raw`h\in\mathbb Z`), " を整数除法で ", math(String.raw`h=qm+r`), "、", math(String.raw`q\in\mathbb Z`), "、", math(String.raw`r=[h]_m\in I_m`), " と書く。", ref("claim_one_sided_periodic_lift_repetition"), " の証明中の並進等式 ", math(String.raw`\widetilde P_{j+am}=\widetilde P_j+aB`), " は、周期持ち上げの定義と整数除法だけから任意の整数 ", math(String.raw`j,a`), " について得たものである。それを使うと、"]),
-                      displayMath(String.raw`\begin{aligned}
-\widetilde P_{h+1}-\widetilde P_h
-&=\widetilde P_{qm+r+1}-\widetilde P_{qm+r}
-&&\bigl(\because\ h=qm+r\bigr)\\
-&=\widetilde P_{(r+1)+qm}-\widetilde P_{r+qm}
-&&\bigl(\because\ \mathbb Z\text{ の加法の結合則・交換則}\bigr)\\
-&=(\widetilde P_{r+1}+qB)-(\widetilde P_r+qB)
-&&\bigl(\because\ \blkref{claim_one_sided_periodic_lift_repetition}\text{ の並進等式}\bigr)\\
-&=\widetilde P_{r+1}-\widetilde P_r
-&&\bigl(\because\ \mathbb Z^2\text{ の共通の加数の消去}\bigr)\\
-&=P_{r+1}-\widetilde P_r
-&&\bigl(\because\ \text{上で示した }\widetilde P_{r+1}=P_{r+1}\bigr)\\
-&=P_{r+1}-P_r
-&&\bigl(\because\ \widetilde P_r=P_r\bigr)\\
-&=\bigl(P_r+(\delta_{\mathrm{row}}(\vec e_{r+1}),\delta_{\mathrm{col}}(\vec e_{r+1}))\bigr)-P_r
-&&\bigl(\because\ \blkref{def_plane_lift}\text{ の有限漸化式}\bigr)\\
-&=(\delta_{\mathrm{row}}(\vec e_{r+1}),\delta_{\mathrm{col}}(\vec e_{r+1}))
-&&\bigl(\because\ \mathbb Z^2\text{ の加法の消去則}\bigr)\\
-&=D_r&&\bigl(\because\ D_r\text{ の定義}\bigr)
-\end{aligned}`),
-                      paragraph(["よって任意の ", math(String.raw`j\in I_m`), " について、"]),
+                      paragraph(["と置く（", ref("def_plane_displacement"), "）。任意の ", math(String.raw`j\in I_m`), " について、"]),
                       displayMath(String.raw`\begin{aligned}
 u^{(k_0)}_j
-&=\widetilde P_{k_0+j+1}-\widetilde P_{k_0+j}
+&=\widetilde P_{k_0+j+1}(\gamma)-\widetilde P_{k_0+j}(\gamma)
 &&\bigl(\because\ u^{(k_0)}\text{ の定義}\bigr)\\
-&=D_{[k_0+j]_m}&&\bigl(\because\ \text{直前の等式に }h=k_0+j\text{ を代入}\bigr)\\
+&=D_{[k_0+j]_m}&&\bigl(\because\ \blkref{claim_periodic_plane_lift_step_displacement}\text{ に }h=k_0+j\text{ を代入}\bigr)\\
 &=D_{\rho_{k_0}(j)}&&\bigl(\because\ \rho_{k_0}\text{ の定義}\bigr).
 \end{aligned}`),
                       paragraph(["変位の四つの値と辺の方向の対応は ", ref("claim_displacement_is_direction_unit"), " で確かめた。", math(String.raw`\gamma`), " の循環する隣接辺対は全て非後退なので、", ref("claim_plane_projection_cyclic_turning"), " の証明中の十二方向対の表を読むと、任意の ", math(String.raw`i\in I_m`), " について"]),
@@ -91645,14 +91677,16 @@ w^{(c)}_j
                         "横断二列の内部は横断座標の同じ厳密な符号により非後退である。",
                         "周期持ち上げ部分の内部と反復境界は、隣接対 ",
                         math(String.raw`(u(j),u((j+1)\bmod m))\ (0\le j<m)`), " である。",
-                        math(String.raw`I_m:=\{0,\ldots,m-1\}`), "、余り ", math(String.raw`[h]_m`),
-                        " と巡回移動 ", math(String.raw`\rho_1`), " を ",
-                        ref("claim_periodic_plane_lift_period_turning"), " の記法とし、",
+                        math(String.raw`I_m:=\{0,\ldots,m-1\}`), "、整数 ", math(String.raw`h`),
+                        " の ", math(String.raw`m`), " による整数除法の余りを ", math(String.raw`[h]_m\in I_m`),
+                        "、巡回移動を ", math(String.raw`\rho_1(i):=[i+1]_m\ (i\in I_m)`), " と書き、",
                         math(String.raw`D_i:=(\delta_{\mathrm{row}}(\vec e_{i+1}),\delta_{\mathrm{col}}(\vec e_{i+1}))\in\mathbb Z^2\ (i\in I_m)`),
                         " と置く（", ref("def_plane_displacement"), "）。",
-                        ref("claim_periodic_plane_lift_period_turning"),
-                        " の証明中の一歩の同定（周期の継ぎ目では ", ref("claim_plane_lift_endpoint_winding"),
-                        " を使う）により、任意の ", math(String.raw`j\in I_m`), " について ",
+                        ref("claim_periodic_plane_lift_step_displacement"),
+                        " に ", math(String.raw`h=k_0+j`), " と ", math(String.raw`h=k_0+((j+1)\bmod m)`),
+                        " を代入し、", math(String.raw`[k_0+((j+1)\bmod m)]_m=\rho_1([k_0+j]_m)`),
+                        "（", math(String.raw`(j+1)\bmod m`), " と ", math(String.raw`j+1`), " は ", math(String.raw`m`),
+                        " を法として等しい）を使うと、任意の ", math(String.raw`j\in I_m`), " について ",
                         math(String.raw`u(j)=D_{[k_0+j]_m}`), " かつ ",
                         math(String.raw`u((j+1)\bmod m)=D_{\rho_1([k_0+j]_m)}`), " である。",
                         "任意の ", math(String.raw`i\in I_m`), " を取り、",

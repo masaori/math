@@ -1,21 +1,6 @@
 # 対象ラベル: claim_periodic_plane_lift_period_turning
 load('sagemath/check/periodic-plane-lift-period-turning/_prelude.sage')
 for filename in (
-    'check_base_representative.sage',
-    'check_interior_successor.sage',
-    'check_boundary_index.sage',
-    'check_boundary_definition.sage',
-    'check_endpoint_winding.sage',
-    'check_boundary_last_index.sage',
-    'check_step_index.sage',
-    'check_step_reorder.sage',
-    'check_step_translate.sage',
-    'check_step_cancel.sage',
-    'check_step_successor.sage',
-    'check_step_base.sage',
-    'check_step_recurrence.sage',
-    'check_step_displacement.sage',
-    'check_step_original_direction.sage',
     'check_word_definition.sage',
     'check_word_remainder.sage',
     'check_word_rotation.sage',

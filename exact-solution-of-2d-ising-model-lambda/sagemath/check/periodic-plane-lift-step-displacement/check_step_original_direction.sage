@@ -1,8 +1,8 @@
-# 対象ラベル: claim_periodic_plane_lift_period_turning
+# 対象ラベル: claim_periodic_plane_lift_step_displacement
 # 帰属: 有限集合と任意精度の整数。浮動小数点は使わない。
 if '_period_turning_rows' not in globals():
     load('sagemath/check/periodic-plane-lift-period-turning/_prelude.sage')
-# 式ペア: 後の点を一周期の点へ戻す
+# 式ペア: 元辺の変位と列 D の同定
 checked = 0
 for row in _period_turning_rows:
     m, L, P, B, D, edges, k, u = (row[name] for name in ('m', 'L', 'P', 'B', 'D', 'edges', 'k', 'u'))
@@ -10,7 +10,7 @@ for row in _period_turning_rows:
     for j in range(m):
         h = k+j
         q, r = divmod(h, m)
-        assert pt_sub(lift(r+1), lift(r)) == pt_sub(P[r+1], lift(r))
+        assert pt_displacement(L, edges[r]) == D[r]
         checked += 1
 assert checked > 0
-print('check_step_successor.sage: PASS (%d)' % checked)
+print('check_step_original_direction.sage: PASS (%d)' % checked)

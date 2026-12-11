@@ -39,7 +39,8 @@ theorem oneSidedClosure_periodDifferenceTurning_from_necSuf
     (extendLatticeWord u) (extendLatticeWord v) (extendLatticeWord r) (extendLatticeWord x)
     (oneSidedClosureProjectedTurning m L base wv wh k₀ t) C _ m b n c hm hb hn hc
   · intro k hk
-    exact oneSidedClosureProjectedTurning_eq_lattice m L base wv wh k₀ t k γ hstep hend hn hb hk
+    exact oneSidedClosureProjectedTurning_eq_lattice m L base wv wh k₀ t k hn hb hk
+      (oneSidedClosurePoint_unit_steps m L base wv wh k₀ t k γ hstep hend hn hb hk)
   · intro k hk
     exact oneSidedClosure_cyclicTurning_identification_from_necSuf m L base wv wh k₀ t k hm hn hb hk
   · calc

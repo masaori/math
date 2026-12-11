@@ -6,21 +6,6 @@
 
 | ファイル | 本文の等式 | 状態 |
 |---|---|---|
-| `check_base_representative.sage` | tilde P_r = P_r | PASS（132092） |
-| `check_interior_successor.sage` | tilde P_(r+1) = P_(r+1), r+1<m | PASS（108760） |
-| `check_boundary_index.sage` | tilde P_(r+1) = tilde P_m | PASS（23332） |
-| `check_boundary_definition.sage` | tilde P_m = P_0+B | PASS（23332） |
-| `check_endpoint_winding.sage` | P_0+B = P_m | PASS（23332） |
-| `check_boundary_last_index.sage` | P_m = P_(r+1) | PASS（23332） |
-| `check_step_index.sage` | 整数除法 h=qm+r への代入 | PASS（132092） |
-| `check_step_reorder.sage` | 添字の加法の並べ替え | PASS（132092） |
-| `check_step_translate.sage` | 二点への整数並進式の代入 | PASS（132092） |
-| `check_step_cancel.sage` | 共通の qB の消去 | PASS（132092） |
-| `check_step_successor.sage` | 後の点を一周期の点へ戻す | PASS（132092） |
-| `check_step_base.sage` | 前の点を一周期の点へ戻す | PASS（132092） |
-| `check_step_recurrence.sage` | 持ち上げの有限漸化式 | PASS（132092） |
-| `check_step_displacement.sage` | 整数ベクトルの加法の消去 | PASS（132092） |
-| `check_step_original_direction.sage` | 元辺の変位と列 D の同定 | PASS（132092） |
 | `check_word_definition.sage` | u_j = tilde P_(k+j+1)-tilde P_(k+j) | PASS（132092） |
 | `check_word_remainder.sage` | 一歩の同定へ h=k+j を代入 | PASS（132092） |
 | `check_word_rotation.sage` | 余りを巡回移動の添字へ戻す | PASS（132092） |
@@ -42,4 +27,4 @@
 
 プロジェクト直下で `sage sagemath/check/periodic-plane-lift-period-turning/check.sage` を実行する。行別ファイルも同じ場所から単独で実行できる。
 
-実行結果（2026-10-04、SageMath 10.9）: 行別30本と一周期の独立照合が全て通過した。23,332周期の循環回転数は −4 が2,444例、0 が18,444例、4 が2,444例であり、非零巻き付きかつ非零回転数の2,760例も含む。
+実行結果（2026-10-04、SageMath 10.9）: 行別30本と一周期の独立照合が全て通過した。一歩の同定（周期持ち上げの一歩は元の辺の変位である）の行別は `periodic-plane-lift-step-displacement` が持つ。23,332周期の循環回転数は −4 が2,444例、0 が18,444例、4 が2,444例であり、非零巻き付きかつ非零回転数の2,760例も含む。

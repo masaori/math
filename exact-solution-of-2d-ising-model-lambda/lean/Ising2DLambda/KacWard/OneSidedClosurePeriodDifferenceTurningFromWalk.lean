@@ -1,5 +1,5 @@
 import Ising2DLambda.KacWard.OneSidedClosurePeriodDifferenceTurning
-import Ising2DLambda.KacWard.PlaneLiftIntegerBaseEndpoint
+import Ising2DLambda.KacWard.OneSidedClosureProjectedLiftFromWalk
 import Ising2DLambda.KacWard.ClosedNonbacktrackingWalk
 import Ising2DLambda.KacWard.OneSidedClosureNonbacktracking
 import Ising2DLambda.KacWard.PeriodicPlaneLiftPeriodTurningOfWalk
@@ -40,14 +40,6 @@ theorem oneSidedClosureFromWalk_periodDifferenceTurning {L m : ℕ} [NeZero L]
   -- 射影が閉じた非後退辺列になること（最大横断水準で切断した一側閉包の非後退性）
   refine ⟨fun c' hc' => oneSidedClosurePointFromWalk_nonbacktracking γ hγ hwind k₀ hmax t c' ht
     (by rcases hc' with rfl | rfl <;> omega), ?_⟩
-  let γz : ZMod (m + 1) → OrientedEdge L :=
-    fun j => γ ⟨j.val, ZMod.val_lt j⟩
-  have hstep (j : ℕ) (hj : j < m + 1) :
-      planeLiftIntegerBase γ ((j : ℤ) + 1) =
-        planeLiftIntegerBase γ j + orientedEdgeLatticeStep (γz (j : ZMod (m + 1))) := by
-    simpa [γz, ZMod.val_natCast, Nat.mod_eq_of_lt hj] using
-      planeLiftIntegerBase_step γ j hj
-  have hend := planeLiftIntegerBase_endpoint γ hγ
   have hsum : 0 < (horizontalDirectedWindingNumber γ).natAbs +
       (verticalDirectedWindingNumber γ).natAbs := by
     by_contra h
@@ -65,8 +57,10 @@ theorem oneSidedClosureFromWalk_periodDifferenceTurning {L m : ℕ} [NeZero L]
   -- 周期持ち上げの一周期の回転和は元の辺列の循環総回転数（`claim_periodic_plane_lift_period_turning`）
   have hperiodTurning := periodicPlaneLiftFromWalk_periodTurning γ hγ k₀
   rw [← sum_zmod_directionPairTurning_eq_cyclicTotalTurning γ hγ] at hperiodTurning
+  -- 各周期数の一側閉包の歩は単位格子歩である（`claim_one_sided_periodic_lift_closure_closed_unit_steps`）
   exact oneSidedClosure_periodDifferenceTurning (m + 1) L (planeLiftIntegerBase γ)
     (verticalDirectedWindingNumber γ) (horizontalDirectedWindingNumber γ)
-    k₀ t c γz hstep hend hn hb hc _ hperiodTurning
+    k₀ t c (fun k hk => oneSidedClosureFromWalk_unit_steps γ hγ hwind k₀ t k ht hk)
+    hn hb hc _ hperiodTurning
 
 end Ising2DLambda.KacWard

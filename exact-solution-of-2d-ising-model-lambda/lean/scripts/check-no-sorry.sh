@@ -2209,6 +2209,7 @@ targets=(
   Ising2DLambda.KacWard.orientedEdgeLatticeStep_direction
   Ising2DLambda.KacWard.orientedEdgeLatticeStep_turning
   Ising2DLambda.KacWard.periodicPlaneLift_step_edgeDisplacement
+  Ising2DLambda.KacWard.periodicPlaneLiftFromWalk_step_edgeDisplacement
   Ising2DLambda.KacWard.periodicPlaneLift_periodTurning_from_necSuf
   Ising2DLambda.NecSuf.KacWard.cyclicAdjacentSum_congr_range
   Ising2DLambda.NecSuf.KacWard.oneSidedClosure_periodDifferenceTurning_necSuf
