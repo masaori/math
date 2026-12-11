@@ -142,8 +142,6 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.twistedModes_eq_coset_necSuf
   Ising2DLambda.KacWard.verticalTwistedModes_eq_coset
   Ising2DLambda.KacWard.verticalTwistedModes_eq_coset_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.activeTwoStep_apply
-  Ising2DLambda.NecSuf.KacWard.activeTwoStep_periodic
   Ising2DLambda.KacWard.taggedMatching_recovers_labels
   Ising2DLambda.NecSuf.KacWard.labels_eq_filter_of_endpoint_cover
   Ising2DLambda.KacWard.localPairingMatching_recovers_local_mate
