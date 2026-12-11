@@ -80430,10 +80430,10 @@ c_v(\gamma)&=|H_v\times V_v|
                       ],
                       statement: [
                         paragraph([
-                          "任意の閉じた非後退辺列 ", math(String.raw`\gamma`),
+                          "任意の閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), "（", ref("def_closed_nonbacktracking_walk"), "。各 ", math(String.raw`\vec e_r`), " は ", ref("def_oriented_edges"), " の向き付き辺）",
                           "、横断する添字 ", math(String.raw`k<l`), "、その共通の通過頂点 ",
                           math(String.raw`v\in V_L`), " について、任意の格子頂点 ",
-                          math(String.raw`w\in V_L`), " と軸 ",
+                          math(String.raw`w\in V_L`), "（", ref("def_lattice"), "）と軸 ",
                           math(String.raw`a\in\mathbb Z/2\mathbb Z`), " に対し",
                         ]),
                         displayMath(String.raw`n^{\mathrm{sm}}_{w,a}(\gamma;k,l)=
@@ -80454,7 +80454,7 @@ n_{w,a}(\gamma) & (w\ne v)
                           math(String.raw`S_{w,a}:=\{r\in I_m\mid\operatorname{tgt}(\vec e_r)=w,\ \tau(\vec e_r,\vec e_{\sigma(r)})=0,\ \operatorname{ax}(\operatorname{dir}(\vec e_r))=a\}`),
                           "、",
                           math(String.raw`S^{\mathrm{sm}}_{w,a}:=\{r\in I_m\mid\operatorname{tgt}(\vec e_r)=w,\ \tau(\vec e_r,\vec f_r)=0,\ \operatorname{ax}(\operatorname{dir}(\vec e_r))=a\}`),
-                          " と置く。", ref("def_vertex_axis_straight_visit_count"), " より ",
+                          " と置く。ここで ", math(String.raw`\operatorname{tgt}`), " は ", ref("def_oriented_edge_endpoints"), " の終点写像、", math(String.raw`\sigma`), " は ", ref("def_closed_walk_passes"), " の巡回後続写像、", math(String.raw`\tau`), " は ", ref("def_step_turning"), " の一歩の回転数、", math(String.raw`\operatorname{dir}`), " は ", ref("def_oriented_edge_direction"), " の方向番号、", math(String.raw`\operatorname{ax}`), " は ", ref("def_direction_axis"), " の方向軸である。", ref("def_vertex_axis_straight_visit_count"), " より ",
                           math(String.raw`|S_{w,a}|=n_{w,a}(\gamma)`), "、",
                           ref("def_smoothing_straight_visit_count"), " より ",
                           math(String.raw`|S^{\mathrm{sm}}_{w,a}|=n^{\mathrm{sm}}_{w,a}(\gamma;k,l)`),
@@ -80475,7 +80475,7 @@ n_{w,a}(\gamma) & (w\ne v)
                           math(String.raw`\tau(\vec e_k,\vec f_k)=0`), " ならば、",
                           ref("claim_step_advances_direction"), " を接続 ",
                           math(String.raw`\vec e_k\to\vec f_k`), "（",
-                          ref("claim_smoothed_exit_nonbacktracking"), " により非後退接続である）に適用して ",
+                          ref("claim_smoothed_exit_nonbacktracking"), " により非後退接続、すなわち ", math(String.raw`\vec f_k\in\operatorname{Next}(\vec e_k)`), " である。", math(String.raw`\operatorname{Next}`), " は ", ref("def_nonbacktracking_successors"), "）に適用し、回転数 ", math(String.raw`0`), " の分だけ ", ref("def_direction_residue_projection"), " の ", math(String.raw`\operatorname{red}_4(0)=0`), " 進むことから ",
                           math(String.raw`\operatorname{dir}(\vec f_k)=\operatorname{dir}(\vec e_k)`),
                           "。一方 ", math(String.raw`\vec f_k=\vec e_{\sigma(l)}`), " と ",
                           math(String.raw`\tau(\vec e_l,\vec e_{\sigma(l)})=0`), " に同じ主張を適用して ",
@@ -80771,8 +80771,8 @@ r<s,\ \operatorname{tgt}(\vec e_r)=\operatorname{tgt}(\vec e_s),\
                     ],
                     statement: [
                       paragraph([
-                        "任意の閉じた非後退辺列 ", math(String.raw`\gamma`), "、横断する添字 ", math(String.raw`k<l`),
-                        "、その共通の通過頂点 ", math(String.raw`v\in V_L`), " について",
+                        "任意の閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), "（", ref("def_closed_nonbacktracking_walk"), "。", ref("def_nonbacktracking_edge_sequence"), " の辺列で、各 ", math(String.raw`\vec e_r`), " は ", ref("def_oriented_edges"), " の元、", math(String.raw`\vec e_{r+1}\in\operatorname{Next}(\vec e_r)`), " は ", ref("def_nonbacktracking_successors"), "）、", ref("def_index_pair_crossing"), " の意味で横断する添字 ", math(String.raw`k<l`),
+                        "、その共通の通過頂点 ", math(String.raw`v=\operatorname{tgt}(\vec e_k)\in V_L`), "（", ref("def_oriented_edge_endpoints"), "、", ref("def_lattice"), "）について",
                       ]),
                       displayMath(String.raw`c(\gamma)+1=c_{\mathrm{sm}}(\gamma;k,l)+n_{v,0}(\gamma)+n_{v,1}(\gamma)`),
                       paragraph([
@@ -80808,7 +80808,7 @@ c_{\mathrm{sm}}(\gamma;k,l)
 &=\sum_{w\in V_L}c_w^{\mathrm{sm}}(\gamma;k,l)
 &&\bigl(\because\ \blkref{def_smoothed_vertexwise_crossing_number}\bigr)
 \end{aligned}`),
-                      paragraph(["横断の頂点 ", math(String.raw`v`), " の項とそれ以外の項に分ける。"]),
+                      paragraph(["横断の頂点 ", math(String.raw`v`), " の項とそれ以外の項に分ける。", math(String.raw`c_w(\gamma)`), " は ", ref("def_vertexwise_crossing_number"), " の頂点ごとの横断数である。"]),
                       displayMath(String.raw`\begin{aligned}
 c(\gamma)+1
 &=\sum_{w\in V_L}c_w(\gamma)+1
@@ -80828,8 +80828,8 @@ c(\gamma)+1
 &&\bigl(\because\ \text{平滑化後の横断対のファイバー分解}\bigr)
 \end{aligned}`),
                       paragraph([
-                        "各軸の直進通過数が 1 以上であることは ", ref("claim_smoothing_straight_visit_count_update"),
-                        " の証明で確定済みである。全過程は有限集合の数え上げと自然数の算術だけで閉じる。",
+                        "各軸の直進通過数が 1 以上であることは次による。横断（", ref("def_index_pair_crossing"), "、", ref("def_transverse_crossing"), "）により添字 ", math(String.raw`k,l`), " の通過はともに ", math(String.raw`v`), " で直進し（", ref("def_step_turning"), " の回転数が ", math(String.raw`0`), "）、方向軸 ", math(String.raw`\operatorname{ax}(\operatorname{dir}(\vec e_k))\ne\operatorname{ax}(\operatorname{dir}(\vec e_l))`), "（", ref("def_direction_axis"), "、", ref("def_oriented_edge_direction"), "）である。", ref("claim_smoothing_straight_visit_count_update"),
+                        " により各軸 ", math(String.raw`a`), " で ", math(String.raw`n_{v,a}(\gamma)=n^{\mathrm{sm}}_{v,a}(\gamma;k,l)+1`), "（", math(String.raw`n^{\mathrm{sm}}`), " は ", ref("def_smoothing_straight_visit_count"), "）なので、", math(String.raw`n_{v,a}(\gamma)\ge1`), " である。全過程は有限集合の数え上げと自然数の算術だけで閉じる。",
                       ]),
                     ],
                   },
@@ -81994,8 +81994,8 @@ d_k&=1-d_k
               ],
               statement: [
                 paragraph([
-                  ref("claim_edge_simple_contact_split"), " と同じ仮定の下で、巡回後続写像を ",
-                  math(String.raw`\sigma`), " とすると、整数の等式",
+                  ref("claim_edge_simple_contact_split"), " と同じ仮定", "（閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), "（", ref("def_closed_nonbacktracking_walk"), "。各 ", math(String.raw`\vec e_r`), " は ", ref("def_oriented_edges"), " の元）と接触対 ", math(String.raw`k<l`), "）の下で、巡回後続写像を ",
+                        math(String.raw`\sigma`), "（", ref("def_closed_walk_passes"), "）とすると、整数の等式",
                 ]),
                 displayMath(String.raw`\begin{aligned}
 t_{\circ}(\gamma_A)+t_{\circ}(\gamma_B)-t_{\circ}(\gamma)
@@ -82023,7 +82023,7 @@ t_{\circ}(\gamma_A)+t_{\circ}(\gamma_B)-t_{\circ}(\gamma)
                   math(String.raw`\nu(r)=\sigma(r)=r+1`), " である。",
                   "二つの準備をする。第一に、", math(String.raw`t_{\circ}(\gamma_A)`),
                   " を ", ref("def_contact_split_edge_sequences"), " の添字区間 ",
-                  math(String.raw`A=\{r\in I_m\mid k<r\le l\}`), " の上の和として表す。",
+                  math(String.raw`A=\{r\in I_m\mid k<r\le l\}`), "（式は ", ref("def_smoothed_split_edge_sequences"), " と同じで、", math(String.raw`A`), " と補集合 ", math(String.raw`B=I_m\setminus A`), " は ", ref("def_smoothing_index_blocks"), " の分割である）の上の和として表す。",
                 ]),
                 displayMath(String.raw`\begin{aligned}
 t_{\circ}(\gamma_A)
@@ -82160,7 +82160,7 @@ t_{\circ}(\gamma_A)+t_{\circ}(\gamma_B)-t_{\circ}(\gamma)
               ],
               statement: [
                 paragraph([
-                  ref("claim_edge_simple_contact_split"), " と同じ仮定の下で、自然数の不等式",
+                  ref("claim_edge_simple_contact_split"), " と同じ仮定", "（閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), "（", ref("def_closed_nonbacktracking_walk"), "。各 ", math(String.raw`\vec e_r`), " は ", ref("def_oriented_edges"), " の元）と接触対 ", math(String.raw`k<l`), "）の下で、自然数の不等式",
                 ]),
                 displayMath(String.raw`n_{\mathrm{ct}}(\gamma_A)+n_{\mathrm{ct}}(\gamma_B)<n_{\mathrm{ct}}(\gamma)`),
                 paragraph([
@@ -82174,11 +82174,11 @@ t_{\circ}(\gamma_A)+t_{\circ}(\gamma_B)-t_{\circ}(\gamma)
                   "証明の中だけで使う記号を置く。", math(String.raw`\gamma`),
                   " の接触対の集合を ",
                   math(String.raw`S:=\{(a,b)\in I_m\times I_m\mid a<b,\ \operatorname{tgt}(\vec e_a)=\operatorname{tgt}(\vec e_b)\}`),
-                  " と置く（", ref("def_contact_pair_count"), " により ",
+                  " と置く（", math(String.raw`\operatorname{tgt}:\vec E_L\to V_L`), " は ", ref("def_oriented_edge_endpoints"), " の終点写像、", math(String.raw`V_L`), " は ", ref("def_lattice"), " の頂点集合。", ref("def_contact_pair_count"), " により ",
                   math(String.raw`n_{\mathrm{ct}}(\gamma)=|S|`),
                   "）。添字の二集合を ",
                   math(String.raw`A:=\{r\in I_m\mid k<r\le l\}`), "、",
-                  math(String.raw`B:=I_m\setminus A`), " と置き、", math(String.raw`S`),
+                  math(String.raw`B:=I_m\setminus A`), " と置き", "（式は ", ref("def_smoothed_split_edge_sequences"), " と同じで、", math(String.raw`A`), " と補集合 ", math(String.raw`B=I_m\setminus A`), " は ", ref("def_smoothing_index_blocks"), " の分割である）、", math(String.raw`S`),
                   " の三つの部分を",
                 ]),
                 displayMath(String.raw`S_A:=\{(a,b)\in S\mid a\in A\text{ かつ }b\in A\},\qquad
@@ -96615,7 +96615,7 @@ d_{\vec e}&=r_{\vec e}&&(\because\ \blkref{claim_reference_long_matching}\text{ 
                       "Ising2DLambda.KacWard.ascendingMatePair_mem_iff_active",
                     ],
                     statement: [
-                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、ねじれ ", math(String.raw`(a,b)\in\mathcal S`), "、", ref("claim_tagged_matching_expansion"), " の非零項 ", math(String.raw`(D,T)`), " を取る。", ref("claim_perfect_matching_involution"), " の相手写像を ", math(String.raw`m_D:\vec E_L\to\vec E_L`), " と書き、", ref("claim_tagged_matching_expansion"), " の線型順序 ", math(String.raw`\prec`), " で相異なる二点 ", math(String.raw`\vec e,\vec f`), " を小さい方から並べた対を ", math(String.raw`\operatorname{asc}(\vec e,\vec f)`), " と書く。このとき任意の ", math(String.raw`\vec e\in\vec E_L`), " について ", math(String.raw`\operatorname{asc}(\vec e,m_D(\vec e))\in E_D`), " であり、"]),
+                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、ねじれ ", math(String.raw`(a,b)\in\mathcal S`), "（", ref("def_spin_structures"), "）、", ref("claim_tagged_matching_expansion"), " の非零項 ", math(String.raw`(D,T)`), "（", math(String.raw`D`), " は ", ref("def_finite_perfect_matching"), " の完全マッチング、", math(String.raw`T\subseteq E_D`), " は ", ref("def_perfect_matching_enumeration"), " の昇順対の部分集合で、項 ", math(String.raw`M_{D,T}(x)=c_D(-1)^{|T|}\prod_{p\in E_D\setminus T}\mathsf L_p\prod_{p\in T}\mathsf S_p\in\overline{\mathbb Q}[x]`), " は非零。", math(String.raw`c_D`), " は ", ref("def_qbar_polynomial_pfaffian"), " の符号因子、", math(String.raw`\mathsf L_p,\mathsf S_p`), " は ", ref("def_tagged_matching_contributions"), " の寄与、", math(String.raw`\overline{\mathbb Q}`), " は ", ref("def_algebraic_numbers"), "）", " を取る。", ref("claim_perfect_matching_involution"), " の相手写像を ", math(String.raw`m_D:\vec E_L\to\vec E_L`), " と書き、", ref("claim_tagged_matching_expansion"), " の線型順序 ", math(String.raw`\prec`), " で相異なる二点 ", math(String.raw`\vec e,\vec f`), " を小さい方から並べた対を ", math(String.raw`\operatorname{asc}(\vec e,\vec f)`), " と書く。このとき任意の ", math(String.raw`\vec e\in\vec E_L`), "（", ref("def_oriented_edges"), "）について ", math(String.raw`\operatorname{asc}(\vec e,m_D(\vec e))\in E_D`), " であり、"]),
                       displayMath(String.raw`\operatorname{asc}(\vec e,m_D(\vec e))\in T\iff\vec e\in V_{\mathcal A}`),
                       paragraph(["が成り立つ。", math(String.raw`V_{\mathcal A}`), " は ", ref("def_tagged_difference_active_vertices"), " の活動点集合である。辺長一でも長短の標識を区別する。実数体と複素数体は現れない。"]),
                     ],
@@ -98025,11 +98025,11 @@ c(\gamma)\bmod2
                     ],
                     statement: [
                       paragraph([
-                        math(String.raw`L\in\mathbb N_{>0}`), " とする。無向辺の標識が相異なり ",
-                        math(String.raw`c(\gamma)=0`), " である閉じた非後退辺列 ",
-                        math(String.raw`\gamma`), " の接触対 ", math(String.raw`k<l`), " を取る。",
+                        math(String.raw`L\in\mathbb N_{>0}`), "（格子は ", ref("def_lattice"), "）とする。無向辺の標識が相異なり ",
+                        math(String.raw`c(\gamma)=0`), "（", ref("def_closed_walk_crossing_number"), "）である閉じた非後退辺列 ",
+                        math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), "（", ref("def_closed_nonbacktracking_walk"), "。", ref("def_nonbacktracking_edge_sequence"), " の辺列で、各 ", math(String.raw`\vec e_r`), " は ", ref("def_oriented_edges"), " の元）の接触対 ", math(String.raw`k<l`), "（", math(String.raw`\operatorname{tgt}(\vec e_k)=\operatorname{tgt}(\vec e_l)`), "、終点は ", ref("def_oriented_edge_endpoints"), "）を取る。",
                         ref("claim_edge_simple_contact_split"), " の二本を ",
-                        math(String.raw`\gamma_A,\gamma_B`), "、それらの辺の台を ",
+                        math(String.raw`\gamma_A,\gamma_B`), "（", ref("def_contact_split_edge_sequences"), "。式は ", ref("def_smoothed_split_edge_sequences"), " と同じで、添字は ", ref("def_smoothing_index_blocks"), " の分割 ", math(String.raw`A,B`), " を尽くす）、それらの辺の台を ",
                         math(String.raw`C_A,C_B`), " とする。このとき ",
                       ]),
                       displayMath(String.raw`\zeta_8^{\,t_{\circ}(\gamma)}=(-1)^{1+I_L(C_A,C_B)}
@@ -98037,23 +98037,23 @@ c(\gamma)\bmod2
                       paragraph([
                         "が成り立つ。右辺の符号の指数は二元体の値を整数代表 ",
                         math(String.raw`0,1`), " で読む。交差形式は ",
-                        ref("def_even_edge_chain_intersection"), " による。等式は ",
-                        math(String.raw`\overline{\mathbb Q}`), " に属する。",
+                        ref("def_even_edge_chain_intersection"), " による。", math(String.raw`t_{\circ}`), " は ", ref("def_cyclic_total_turning"), " の巡回総回転数である。等式は ",
+                        math(String.raw`\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）に属する。",
                       ]),
                     ],
                     proof: [
                       paragraph([
                         "辺の標識が相異なるので、接触頂点 ", math(String.raw`v`),
                         " で使う四半辺は全て相異なる。従って ", math(String.raw`v`),
-                        " の通過は選んだ二つだけである。元に横断が無いので、二通過はともに曲がる。",
-                        "実際、一方が直進なら残る二半辺も対向し、二通過が横断してしまう（",
+                        " の通過（", ref("def_closed_walk_passes"), "）は選んだ二つだけである。元に横断が無いので、二通過はともに曲がる。",
+                        "実際、一方が直進なら残る二半辺も対向し、二通過の方向軸（", ref("def_direction_axis"), "）が異なって ", ref("def_transverse_crossing"), " の意味で横断してしまう（",
                         ref("def_index_pair_crossing"), "）。",
                       ]),
                       paragraph([
                         "四方向を巡回して最初の入辺の方向番号を零とし、もう一方の入辺、",
-                        "最初の出辺、もう一方の出辺の方向番号を順に並べる。",
-                        "四半辺の相異性と非後退性を満たす場合は次の四つで尽くされる。",
-                        "表の最後の値は、分割後の二通過が横断する場合に一、それ以外に零とする。",
+                        "最初の出辺、もう一方の出辺の方向番号（", ref("def_oriented_edge_direction"), "）を順に並べる。",
+                        "四半辺の相異性と非後退性（出辺は入辺の ", ref("def_nonbacktracking_successors"), " の元で、入辺の ", ref("def_edge_reversal"), " の反転ではない）を満たす場合は次の四つで尽くされる。",
+                        "表の最後の値は、分割後の二通過が横断する場合に一、それ以外に零とする。これは ", ref("def_split_mutual_crossing_number"), " の混合横断数（分割 ", math(String.raw`A,B`), " の間で数える）の、接触頂点での値である。",
                       ]),
                       displayMath(String.raw`\begin{array}{c|c|c}
 (d_k,d_l,d_{\sigma(k)},d_{\sigma(l)})
@@ -98125,7 +98125,7 @@ c(\gamma)\bmod2
                         math(String.raw`0`), " または ", math(String.raw`1`), " として読んだものを ",
                         math(String.raw`[x]\in\{0,1\}\subset\mathbb N`), " と書く。任意の ",
                         math(String.raw`x,y\in\mathbb F_2`), " について、",
-                        math(String.raw`\overline{\mathbb Q}`), " の等式",
+                        math(String.raw`\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）の等式",
                       ]),
                       displayMath(String.raw`(-1)^{[x+y]}=(-1)^{[x]}\,(-1)^{[y]}`),
                       paragraph([
@@ -98173,11 +98173,11 @@ c(\gamma)\bmod2
                     ],
                     statement: [
                       paragraph([
-                        math(String.raw`L\in\mathbb N_{>0}`), " とし、無向辺の標識が相異なり ",
-                        math(String.raw`c(\gamma)=0`), " である閉じた非後退辺列 ",
-                        math(String.raw`\gamma`), " を取る。ある ", math(String.raw`n\in\mathbb N_{>0}`),
+                        math(String.raw`L\in\mathbb N_{>0}`), "（格子は ", ref("def_lattice"), "）とし、無向辺の標識が相異なり ",
+                        math(String.raw`c(\gamma)=0`), "（", ref("def_closed_walk_crossing_number"), "）である閉じた非後退辺列 ",
+                        math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), "（", ref("def_closed_nonbacktracking_walk"), "。各 ", math(String.raw`\vec e_r`), " は ", ref("def_oriented_edges"), " の元）を取る。ある ", math(String.raw`n\in\mathbb N_{>0}`),
                         " と閉じた非後退辺列 ", math(String.raw`(\delta_i)_{1\le i\le n}`),
-                        " が存在する。各子は無向辺の標識と通過する頂点がそれぞれ相異なり、横断を持たない。",
+                        " が存在する。各子は無向辺の標識と通過する頂点（", ref("def_oriented_edge_endpoints"), " の終点）がそれぞれ相異なり、横断を持たない。",
                         "各子の無向辺の台 ", math(String.raw`C_i`), " は互いに素で、合併は元の台 ",
                         math(String.raw`C_{\gamma}`), " である。切断線偶奇と回転位相について",
                       ]),
@@ -98185,11 +98185,11 @@ c(\gamma)\bmod2
 \zeta_8^{\,t_{\circ}(\gamma)}=(-1)^{(n-1)+\sum_{1\le i<j\le n}I_L(C_i,C_j)}
 \prod_{i=1}^{n}\zeta_8^{\,t_{\circ}(\delta_i)}`),
                       paragraph([
-                        "が成り立つ。", math(String.raw`\bigoplus`), " と符号の指数は ",
+                        "が成り立つ。", math(String.raw`h,v`), " は ", ref("def_edge_sequence_seam_parities"), " の辺列の切断線偶奇（", ref("def_seam_parities"), " の指示子の和の偶奇）、", math(String.raw`t_{\circ}`), " は ", ref("def_cyclic_total_turning"), " の巡回総回転数である。", math(String.raw`\bigoplus`), " と符号の指数は ",
                         math(String.raw`\mathbb F_2`), " で計算し、符号の指数は整数代表 ",
                         math(String.raw`0,1`), " で読む。交差形式は ",
                         ref("def_even_edge_chain_intersection"), " による。回転位相の等式は ",
-                        math(String.raw`\overline{\mathbb Q}`), " に属する。",
+                        math(String.raw`\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）に属する。",
                       ]),
                     ],
                     proof: [
@@ -98206,7 +98206,7 @@ c(\gamma)\bmod2
                       paragraph([
                         math(String.raw`n_{\mathrm{ct}}(\gamma)>0`), " とする。接触対 ",
                         math(String.raw`k<l`), " を一つ選び、", ref("claim_edge_simple_contact_split"),
-                        " の二本を ", math(String.raw`\gamma_A,\gamma_B`), "、その台を ",
+                        " の二本を ", math(String.raw`\gamma_A,\gamma_B`), "（", ref("def_contact_split_edge_sequences"), "。式は ", ref("def_smoothed_split_edge_sequences"), " と同じで、添字は ", ref("def_smoothing_index_blocks"), " の分割を尽くす）、その台を ",
                         math(String.raw`C_A,C_B`), " とする（辺の台は ",
                         ref("claim_disjoint_walk_mutual_crossing_intersection"),
                         " の二本の辺の台と同じく、辺列に現れる無向辺の有限集合である）。二本の台は互いに素で元の台を尽くす。",
@@ -98811,12 +98811,12 @@ w_{\iota(\vec e_{r-1}),\vec e_r}
                       "Ising2DLambda.KacWard.taggedMatchingTerm_cycleWeight_from_necSuf",
                     ],
                     statement: [
-                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{>0}`), "、ねじれ ", math(String.raw`(a,b)\in\mathcal S`), "、", ref("claim_tagged_matching_expansion"), " の非零項 ", math(String.raw`(D,T)`), " を取る。", ref("claim_tagged_difference_cycle_cover"), " の交互閉路の集合を ", math(String.raw`\mathcal C(D,T)`), " とする。各 ", math(String.raw`Y\in\mathcal C(D,T)`), " について、", ref("claim_alternating_cycle_matching_sign"), " の点列を最小元から取って ", math(String.raw`c_Y(0),\ldots,c_Y(2k_Y)`), " とし、", math(String.raw`\vec e_{Y,r}:=\iota(c_Y(2r))\in\vec E_L\ (0\le r\le k_Y)`), " と置く。", ref("claim_projected_edge_cycle_nonbacktracking"), " により ", math(String.raw`\gamma_Y=(\vec e_{Y,0},\ldots,\vec e_{Y,k_Y-1})`), " は射影した閉歩道であり、", math(String.raw`\vec e_{Y,k_Y}=\vec e_{Y,0}`), " である。添字を ", math(String.raw`\mathbb Z/k_Y\mathbb Z`), " で読む。", math(String.raw`k_Y\in\mathbb N_{>0}`), " である。", math(String.raw`C:\overline{\mathbb Q}\to\overline{\mathbb Q}[x]`), " は ", ref("def_qbar_constant_embedding"), " の定数埋込みである。"]),
+                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{>0}`), "（格子は ", ref("def_lattice"), "）、ねじれ ", math(String.raw`(a,b)\in\mathcal S`), "（", ref("def_spin_structures"), "）、", ref("claim_tagged_matching_expansion"), " の非零項 ", math(String.raw`(D,T)`), "（", math(String.raw`D`), " は ", ref("def_finite_perfect_matching"), " の完全マッチング、", math(String.raw`T\subseteq E_D`), " は ", ref("def_perfect_matching_enumeration"), " の昇順対の部分集合で、項は ", ref("def_qbar_polynomial_ring"), " の ", math(String.raw`\overline{\mathbb Q}[x]`), "（", math(String.raw`\overline{\mathbb Q}`), " は ", ref("def_algebraic_numbers"), "）の非零元）", " を取る。", ref("claim_tagged_difference_cycle_cover"), " の交互閉路の集合を ", math(String.raw`\mathcal C(D,T)`), " とする。各 ", math(String.raw`Y\in\mathcal C(D,T)`), " について、", ref("claim_alternating_cycle_matching_sign"), " の点列を最小元から取って ", math(String.raw`c_Y(0),\ldots,c_Y(2k_Y)`), " とし、", math(String.raw`\vec e_{Y,r}:=\iota(c_Y(2r))\in\vec E_L\ (0\le r\le k_Y)`), "（", math(String.raw`\iota`), " は ", ref("def_edge_reversal"), " の反転、", math(String.raw`\vec E_L`), " は ", ref("def_oriented_edges"), "）と置く。", ref("claim_projected_edge_cycle_nonbacktracking"), " により ", math(String.raw`\gamma_Y=(\vec e_{Y,0},\ldots,\vec e_{Y,k_Y-1})`), " は射影した閉歩道であり、", math(String.raw`\vec e_{Y,k_Y}=\vec e_{Y,0}`), " である。添字を ", math(String.raw`\mathbb Z/k_Y\mathbb Z`), " で読む。", math(String.raw`k_Y\in\mathbb N_{>0}`), " である。", math(String.raw`C:\overline{\mathbb Q}\to\overline{\mathbb Q}[x]`), " は ", ref("def_qbar_constant_embedding"), " の定数埋込み、", math(String.raw`\rho`), " は ", ref("def_rotation_phase"), " の回転位相である。"]),
                       displayMath(String.raw`M_{D,T}(x)=\prod_{Y\in\mathcal C(D,T)}\left[-x^{k_Y}\,C\Bigl(\prod_{r\in\mathbb Z/k_Y\mathbb Z}\varepsilon_{a,b}(\vec e_{Y,r})\rho(\vec e_{Y,r-1},\vec e_{Y,r})\Bigr)\right]\quad\text{in }\overline{\mathbb Q}[x].`),
                       paragraph(["左辺は ", ref("claim_tagged_matching_expansion"), " の当該項である。空積は一であり、辺長一の一歩閉路も含む。実数体・複素数体は使わない。"]),
                     ],
                     proof: [
-                      paragraph(["準備として、各 ", math(String.raw`Y\in\mathcal C(D,T)`), " の点列を最小元から読む。", ref("def_matching_pair_component_minimum"), " の最小元を ", math(String.raw`\mu_Y\in Y`), " と書く。", ref("claim_matching_pair_component_basepoint"), " により ", math(String.raw`\mu_Y`), " を含む二歩軌道の合併は ", math(String.raw`Y`), " に等しいので、", math(String.raw`\mu_Y`), " は ", ref("def_matching_pair_coloring"), " の第一色である。", ref("claim_matching_pair_permutation"), " により ", ref("def_matching_pair_successor"), " の後続写像 ", math(String.raw`\sigma`), " は置換であり、", ref("claim_finite_permutation_positive_return"), "・", ref("claim_finite_permutation_orbit_enumeration"), "・", ref("claim_matching_pair_even_orbit"), " により ", math(String.raw`\sigma`), " の ", math(String.raw`\mu_Y`), " での最小周期は正の偶数 ", math(String.raw`2k_Y`), " であって、", math(String.raw`c_Y(s)=\sigma^{[s]}(\mu_Y)\ (0\le s\le 2k_Y)`), " である。", ref("claim_perfect_matching_involution"), " の相手写像を ", math(String.raw`m_D,m_{\mathcal D_0}:\vec E_L\to\vec E_L`), " と書く。", ref("claim_matching_pair_successor_color"), " により後続写像は一歩ごとに ", ref("def_matching_pair_coloring"), " の色を入れ替えるので、", math(String.raw`s`), " についての帰納法で偶数番目の点は第一色、奇数番目の点は第二色であり、各 ", math(String.raw`0\le r<k_Y`), " で"]),
+                      paragraph(["準備として、各 ", math(String.raw`Y\in\mathcal C(D,T)`), " の点列を最小元から読む。", ref("def_matching_pair_component_minimum"), " の最小元を ", math(String.raw`\mu_Y\in Y`), " と書く。", ref("claim_matching_pair_component_basepoint"), " により ", math(String.raw`\mu_Y`), " を含む二歩軌道（", ref("def_matching_pair_step"), " の二歩置換の軌道）の合併（", ref("def_matching_pair_component"), "）は ", math(String.raw`Y`), " に等しいので、", math(String.raw`\mu_Y`), " は ", ref("def_matching_pair_coloring"), " の第一色である。", ref("claim_matching_pair_permutation"), " により ", ref("def_matching_pair_successor"), " の後続写像 ", math(String.raw`\sigma`), " は置換であり、", ref("claim_finite_permutation_positive_return"), "・", ref("claim_finite_permutation_orbit_enumeration"), "・", ref("claim_matching_pair_even_orbit"), " により ", math(String.raw`\sigma`), " の ", math(String.raw`\mu_Y`), " での最小周期（", ref("def_finite_permutation_minimal_period"), "）は、", math(String.raw`\mu_Y`), " を通る軌道（", ref("def_finite_permutation_orbit"), "）の長さ（", ref("def_finite_permutation_orbit_length"), "）に等しい正の偶数 ", math(String.raw`2k_Y`), " であって、", math(String.raw`c_Y(s)=\sigma^{[s]}(\mu_Y)\ (0\le s\le 2k_Y)`), "（反復は ", ref("def_finite_map_iteration"), "）である。", ref("claim_perfect_matching_involution"), " の相手写像を ", math(String.raw`m_D,m_{\mathcal D_0}:\vec E_L\to\vec E_L`), "（いずれも ", ref("def_fixed_point_free_involution"), " の不動点のない対合）と書く。", ref("claim_matching_pair_successor_color"), " により後続写像は一歩ごとに ", ref("def_matching_pair_coloring"), " の色を入れ替えるので、", math(String.raw`s`), " についての帰納法で偶数番目の点は第一色、奇数番目の点は第二色であり、各 ", math(String.raw`0\le r<k_Y`), " で"]),
                       displayMath(String.raw`\begin{aligned}
 c_Y(2r+1)&=m_D(c_Y(2r))&&\bigl(\because\ \blkref{def_matching_pair_successor}\text{ の第一色の場合}\bigr)\\
 c_Y(2r+2)&=m_{\mathcal D_0}(c_Y(2r+1))&&\bigl(\because\ \blkref{def_matching_pair_successor}\text{ の第二色の場合}\bigr)\\
@@ -98832,15 +98832,15 @@ c_Y(2r+1)&=\iota(\iota(c_Y(2r+1)))&&\bigl(\because\ \blkref{claim_reversal_is_in
 &=\vec e_{Y,r+1}&&\bigl(\because\ \vec e_{Y,r+1}\text{ の定義}\bigr)
 \end{aligned}`),
                       paragraph(["である。従って閉路の ", math(String.raw`D`), " の対は ", math(String.raw`(\iota(\vec e_{Y,r}),\vec e_{Y,r+1})`), "、", math(String.raw`\mathcal D_0`), " の対は ", math(String.raw`(\vec e_{Y,r+1},\iota(\vec e_{Y,r+1}))`), " の向きで現れ、それらを昇順へ直す符号の積が ", ref("claim_alternating_cycle_matching_sign"), " の ", math(String.raw`\alpha_D(Y)`), " と ", math(String.raw`\alpha_0(Y)`), " である。"]),
-                      paragraph(["閉路の ", math(String.raw`D`), " の対 ", math(String.raw`(c_Y(2r),c_Y(2r+1))\ (0\le r<k_Y)`), " を閉路の順に並べ、続いて ", ref("claim_tagged_cycle_common_pair_partition"), " の共通対の集合 ", math(String.raw`\mathcal P_{\mathrm{com}}`), " の元を第一端点の昇順に並べた向き付き対の列を ", math(String.raw`W`), " と書く。", ref("claim_perfect_matching_involution"), " により閉路の対 ", math(String.raw`\{c_Y(2r),m_D(c_Y(2r))\}`), " は ", math(String.raw`D`), " の対であり、", ref("claim_tagged_cycle_common_pair_partition"), " により共通対も ", math(String.raw`D`), " の対である。", math(String.raw`W`), " の端点を順に書き出した列は同じ主張の列であって全ての向き付き辺をちょうど一度ずつ含むので、", math(String.raw`W`), " は ", math(String.raw`E_D`), " の各対をただ一度ずつ向きを付けて並べる。点 ", math(String.raw`\vec e`), " を含む ", math(String.raw`D`), " の対を昇順に向けたもの ", math(String.raw`\operatorname{asc}(\vec e,m_D(\vec e))`), " は ", ref("claim_ascending_mate_pair_short_iff_active"), " により ", math(String.raw`E_D`), " の元であり、同じ主張によりそれが ", math(String.raw`T`), " に属することと ", math(String.raw`\vec e`), " が活動点であることは同値である。閉路の点は活動点であり、共通対の点は ", ref("claim_tagged_cycle_common_pair_partition"), " により活動点でない。従って ", math(String.raw`T`), " の元はちょうど閉路の ", math(String.raw`D`), " の対を昇順へ直したものであり、共通対は長い標識を持つ。共通対は同じ主張により ", math(String.raw`\mathcal D_0`), " の対なので、", ref("claim_reference_long_mate_reversal"), " により ", math(String.raw`(\vec e,\iota(\vec e))`), " の形をしている。閉路 ", math(String.raw`Y`), " の ", math(String.raw`D`), " の対は ", math(String.raw`k_Y`), " 個なので"]),
+                      paragraph(["閉路の ", math(String.raw`D`), " の対 ", math(String.raw`(c_Y(2r),c_Y(2r+1))\ (0\le r<k_Y)`), " を閉路の順に並べ、続いて ", ref("claim_tagged_cycle_common_pair_partition"), " の共通対の集合 ", math(String.raw`\mathcal P_{\mathrm{com}}`), " の元を第一端点の昇順に並べた向き付き対の列を ", math(String.raw`W`), " と書く。", ref("claim_perfect_matching_involution"), " により閉路の対 ", math(String.raw`\{c_Y(2r),m_D(c_Y(2r))\}`), " は ", math(String.raw`D`), " の対であり、", ref("claim_tagged_cycle_common_pair_partition"), " により共通対も ", math(String.raw`D`), " の対である。", math(String.raw`W`), " の端点を順に書き出した列は同じ主張の列であって全ての向き付き辺をちょうど一度ずつ含むので、", math(String.raw`W`), " は ", math(String.raw`E_D`), " の各対をただ一度ずつ向きを付けて並べる。点 ", math(String.raw`\vec e`), " を含む ", math(String.raw`D`), " の対を昇順に向けたもの ", math(String.raw`\operatorname{asc}(\vec e,m_D(\vec e))`), " は ", ref("claim_ascending_mate_pair_short_iff_active"), " により ", math(String.raw`E_D`), " の元であり、同じ主張によりそれが ", math(String.raw`T`), " に属することと ", math(String.raw`\vec e`), " が活動点であることは同値である。閉路の点は活動点（", ref("def_tagged_difference_active_vertices"), "）であり、共通対の点は ", ref("claim_tagged_cycle_common_pair_partition"), " により活動点でない。従って ", math(String.raw`T`), " の元はちょうど閉路の ", math(String.raw`D`), " の対を昇順へ直したものであり、共通対は長い標識を持つ。共通対は同じ主張により ", math(String.raw`\mathcal D_0`), " の対なので、", ref("claim_reference_long_mate_reversal"), " により ", math(String.raw`(\vec e,\iota(\vec e))`), " の形をしている。閉路 ", math(String.raw`Y`), " の ", math(String.raw`D`), " の対は ", math(String.raw`k_Y`), " 個なので"]),
                       displayMath(String.raw`|T|=\sum_{Y\in\mathcal C(D,T)}k_Y\qquad\bigl(\because\ T\text{ の元と閉路の }D\text{ の対の一対一対応}\bigr)`),
-                      paragraph([ref("claim_gauged_terminal_coefficient_skew"), " により ", math(String.raw`\ell_{\vec f,\vec e}=-\ell_{\vec e,\vec f}`), "、", math(String.raw`q_{\vec f,\vec e}=-q_{\vec e,\vec f}`), " であり、", ref("def_tagged_matching_contributions"), " と定数埋込みの加法逆元の保存により、任意の ", math(String.raw`\vec e,\vec f\in\vec E_L`), " で ", math(String.raw`\mathsf L_{\vec f,\vec e}=-\mathsf L_{\vec e,\vec f}`), " と ", math(String.raw`\mathsf S_{\vec f,\vec e}=-\mathsf S_{\vec e,\vec f}`), " である。", math(String.raw`E_D`), " の対 ", math(String.raw`p`), " と、同じ二点を ", math(String.raw`W`), " の向きで並べた対 ", math(String.raw`\vec p`), " の寄与は、", math(String.raw`\vec p`), " を昇順へ直す符号 ", math(String.raw`\eta(\vec p)`), " 倍だけ異なる。共通対は昇順なので ", math(String.raw`\eta=1`), " である。この反転を全ての対へ同時に適用すると"]),
+                      paragraph([ref("claim_gauged_terminal_coefficient_skew"), " により ", math(String.raw`\ell_{\vec f,\vec e}=-\ell_{\vec e,\vec f}`), "、", math(String.raw`q_{\vec f,\vec e}=-q_{\vec e,\vec f}`), " であり、", ref("def_tagged_matching_contributions"), " と定数埋込みの加法逆元の保存により、任意の ", math(String.raw`\vec e,\vec f\in\vec E_L`), " で ", math(String.raw`\mathsf L_{\vec f,\vec e}=-\mathsf L_{\vec e,\vec f}`), " と ", math(String.raw`\mathsf S_{\vec f,\vec e}=-\mathsf S_{\vec e,\vec f}`), " である。", math(String.raw`E_D`), " の対 ", math(String.raw`p`), " と、同じ二点を ", math(String.raw`W`), " の向きで並べた対 ", math(String.raw`\vec p`), " の寄与は、", math(String.raw`\vec p`), " を昇順へ直す符号 ", math(String.raw`\eta(\vec p)`), "（二点の列 ", math(String.raw`\vec p`), " の ", ref("def_matching_word_sign"), " の符号）倍だけ異なる。共通対は昇順なので ", math(String.raw`\eta=1`), " である。この反転を全ての対へ同時に適用すると"]),
                       displayMath(String.raw`\Bigl(\prod_{p\in E_D\setminus T}\mathsf L_p\Bigr)\Bigl(\prod_{p\in T}\mathsf S_p\Bigr)
 =\prod_{Y\in\mathcal C(D,T)}\Bigl[\alpha_D(Y)\prod_{r=0}^{k_Y-1}\mathsf S_{\iota(\vec e_{Y,r}),\vec e_{Y,r+1}}\Bigr]\prod_{(\vec e,\iota(\vec e))\in\mathcal P_{\mathrm{com}}}\mathsf L_{\vec e,\iota(\vec e)}
 \qquad\bigl(\because\ \blkref{claim_gauged_terminal_coefficient_skew}\bigr)`),
-                      paragraph(["長い対の重みは昇順へ直す符号で書ける。任意の ", math(String.raw`\vec e\in\vec E_L`), " について、", ref("def_reference_long_pairs"), " の昇順対は ", math(String.raw`\vec e\prec\iota(\vec e)`), " なら ", math(String.raw`(\vec e,\iota(\vec e))`), "、そうでなければ ", math(String.raw`(\iota(\vec e),\vec e)`), " であり、", ref("claim_reference_matching_sign_and_long_contribution"), " によりその長い寄与は一である。", ref("claim_reversal_is_involution"), " の ", math(String.raw`\iota(\iota(\vec e))=\vec e`), " と長い係数の反対称性を合わせると"]),
+                      paragraph(["長い対の重みは昇順へ直す符号で書ける。ここで ", math(String.raw`w_{\vec e,\vec f}`), " は ", ref("def_gauged_terminal_matrix"), " の重みである。任意の ", math(String.raw`\vec e\in\vec E_L`), " について、", ref("def_reference_long_pairs"), " の昇順対は ", math(String.raw`\vec e\prec\iota(\vec e)`), " なら ", math(String.raw`(\vec e,\iota(\vec e))`), "、そうでなければ ", math(String.raw`(\iota(\vec e),\vec e)`), " であり、", ref("claim_reference_matching_sign_and_long_contribution"), " によりその長い寄与は一である。", ref("claim_reversal_is_involution"), " の ", math(String.raw`\iota(\iota(\vec e))=\vec e`), " と長い係数の反対称性を合わせると"]),
                       displayMath(String.raw`w_{\vec e,\iota(\vec e)}=\eta(\vec e,\iota(\vec e))\in\{-1,1\}\qquad\bigl(\because\ \blkref{claim_reference_matching_sign_and_long_contribution},\ \blkref{claim_gauged_terminal_coefficient_skew}\bigr)`),
-                      paragraph(["である。特に共通対は昇順なので、その長い寄与は ", math(String.raw`\mathsf L_{\vec e,\iota(\vec e)}=C(1)=1`), " である。非零項なので ", math(String.raw`T`), " の各短い寄与は零でなく、反転で符号だけが変わるので、", math(String.raw`W`), " の向きの短い寄与も ", ref("def_tagged_matching_contributions"), " の第一の場合に当たる。各 ", math(String.raw`Y`), " で ", math(String.raw`\Phi_Y:=\prod_{r\in\mathbb Z/k_Y\mathbb Z}\varepsilon_{a,b}(\vec e_{Y,r})\rho(\vec e_{Y,r-1},\vec e_{Y,r})\in\overline{\mathbb Q}`), " と置き、", math(String.raw`k:=k_Y`), " と略記すると"]),
+                      paragraph(["である。特に共通対は昇順なので、その長い寄与は ", math(String.raw`\mathsf L_{\vec e,\iota(\vec e)}=C(1)=1`), " である。非零項なので ", math(String.raw`T`), " の各短い寄与は零でなく、反転で符号だけが変わるので、", math(String.raw`W`), " の向きの短い寄与も ", ref("def_tagged_matching_contributions"), " の第一の場合（", ref("def_oriented_edge_endpoints"), " の始点が等しく二点が相異なる場合）に当たる。各 ", math(String.raw`Y`), " で ", math(String.raw`\Phi_Y:=\prod_{r\in\mathbb Z/k_Y\mathbb Z}\varepsilon_{a,b}(\vec e_{Y,r})\rho(\vec e_{Y,r-1},\vec e_{Y,r})\in\overline{\mathbb Q}`), " と置き、", math(String.raw`k:=k_Y`), " と略記すると"]),
                       displayMath(String.raw`\begin{aligned}
 \prod_{r=0}^{k-1}\mathsf S_{\iota(\vec e_{Y,r}),\vec e_{Y,r+1}}
 &=\prod_{r=0}^{k-1}x\,C\bigl(w_{\iota(\vec e_{Y,r}),\vec e_{Y,r+1}}\varepsilon_{a,b}(\vec e_{Y,r+1})\rho(\iota(\iota(\vec e_{Y,r})),\vec e_{Y,r+1})\bigr)
@@ -98920,15 +98920,15 @@ M_{D,T}(x)
                     ],
                     verification: ["sagemath/check/tagged-matching-quadratic-crossing-weight"],
                     statement: [
-                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{>0}`), "、ねじれ ", math(String.raw`(a,b)\in\mathcal S`), " と、", ref("claim_tagged_matching_expansion"), " の非零項 ", math(String.raw`(D,T)`), " を取る。補辺を ", math(String.raw`P:=P(D,T)\subseteq E_L`), " とし、", ref("claim_tagged_matching_cycle_weight"), " の交互閉路集合を ", math(String.raw`\mathcal C(D,T)`), " とする。短い標識の対は ", ref("claim_projected_edge_cycle_nonbacktracking"), " により閉歩道の通過に一対一に対応する。" ]),
+                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{>0}`), "、ねじれ ", math(String.raw`(a,b)\in\mathcal S`), "（", ref("def_spin_structures"), "）と、", ref("claim_tagged_matching_expansion"), " の非零項 ", math(String.raw`(D,T)`), " を取る。すなわち ", math(String.raw`D`), " は ", ref("def_finite_perfect_matching"), " の完全マッチング、", math(String.raw`T\subseteq E_D`), " は ", ref("def_perfect_matching_enumeration"), " の昇順対の部分集合で、項 ", math(String.raw`M_{D,T}(x)=c_D(-1)^{|T|}\prod_{p\in E_D\setminus T}\mathsf L_p\prod_{p\in T}\mathsf S_p`), " は ", ref("def_qbar_polynomial_ring"), " の ", math(String.raw`\overline{\mathbb Q}[x]`), "（", math(String.raw`\overline{\mathbb Q}`), " は ", ref("def_algebraic_numbers"), "）の非零元である。ここで ", math(String.raw`c_D`), " は ", ref("def_qbar_polynomial_pfaffian"), " の符号因子、", math(String.raw`\mathsf L_p,\mathsf S_p`), " は ", ref("def_tagged_matching_contributions"), " の寄与であり、", ref("claim_gauged_terminal_coefficient_skew"), " の場合分けにより ", math(String.raw`\mathsf S_{\vec e,\vec f}`), " は ", math(String.raw`\operatorname{src}(\vec f)=\operatorname{src}(\vec e)`), "（", ref("def_oriented_edge_endpoints"), " の始点）のときだけ零でありうる。補辺を ", math(String.raw`P:=P(D,T)\subseteq E_L`), "（", ref("def_tagged_matching_complement_edges"), "、", math(String.raw`E_L`), " は ", ref("def_lattice"), "）とし、", ref("claim_tagged_matching_cycle_weight"), " の交互閉路集合を ", math(String.raw`\mathcal C(D,T)`), " とする。短い標識の対は ", ref("claim_projected_edge_cycle_nonbacktracking"), " により閉歩道の通過（", ref("def_closed_walk_passes"), "）に一対一に対応する。" ]),
                       paragraph(["相異なる二つの短い標識の対が横断するとは、対応する通過の終点が等しく、ともに直進し、方向軸が異なることとする（", ref("def_transverse_crossing"), "）。そのような順序のない対の個数を ", math(String.raw`t(D,T)\in\mathbb N`), " と定める。補辺の切断線偶奇 ", math(String.raw`h(P),v(P)\in\{0,1\}`), " を、", ref("def_seam_parities"), " の指示子により " ]),
                       displayMath(String.raw`h(P):=\Bigl(\sum_{e\in P}c_{\mathrm h}(e,0)\Bigr)\bmod 2,\qquad v(P):=\Bigl(\sum_{e\in P}c_{\mathrm v}(e,0)\Bigr)\bmod 2`),
-                      paragraph(["と定める（指示子は向きによらないので、向き ", math(String.raw`0`), " で読む）。このとき ", math(String.raw`\overline{\mathbb Q}[x]`), " の等式" ]),
+                      paragraph(["と定める（指示子は向きによらないので、向き ", math(String.raw`0`), " で読む）。", math(String.raw`\chi_{a,b}`), " は ", ref("def_torus_quadratic_sign"), " の二次符号である。このとき ", math(String.raw`\overline{\mathbb Q}[x]`), " の等式" ]),
                       displayMath(String.raw`M_{D,T}(x)=C\bigl(\chi_{a,b}(h(P),v(P))(-1)^{t(D,T)}\bigr)\,x^{|P|}`),
                       paragraph(["が成り立つ。", math(String.raw`C:\overline{\mathbb Q}\to\overline{\mathbb Q}[x]`), " は ", ref("def_qbar_constant_embedding"), " の定数埋込みである。辺長一の短い対も標識と方向で区別して数える。実数体・複素数体は使わない。"]),
                     ],
                     proof: [
-                      paragraph(["準備として、各 ", math(String.raw`Y\in\mathcal C(D,T)`), " の点列を ", ref("claim_tagged_matching_cycle_weight"), " の主張文と同じく最小元から読む。", ref("def_matching_pair_component_minimum"), " の最小元を ", math(String.raw`\mu_Y\in Y`), " と書く。", ref("claim_matching_pair_component_basepoint"), " により、", math(String.raw`Y`), " の任意の点を含む二歩軌道の合併は ", math(String.raw`Y`), " に等しい。従って ", math(String.raw`\mu_Y`), " は ", ref("def_matching_pair_coloring"), " の第一色であり、相異なる閉路は点を共有しない。", ref("claim_matching_pair_permutation"), " により ", ref("def_matching_pair_successor"), " の後続写像 ", math(String.raw`\sigma`), " は置換であり、", ref("claim_finite_permutation_positive_return"), "・", ref("claim_finite_permutation_orbit_enumeration"), "・", ref("claim_matching_pair_even_orbit"), " により ", math(String.raw`\sigma`), " の ", math(String.raw`\mu_Y`), " での最小周期は正の偶数 ", math(String.raw`2k_Y`), " である。任意の ", math(String.raw`s\in\mathbb N`), " で ", math(String.raw`c_Y(s):=\sigma^{[s]}(\mu_Y)`), "、任意の ", math(String.raw`r\in\mathbb N`), " で ", math(String.raw`\vec e_{Y,r}:=\iota(c_Y(2r))`), " と置く。", ref("claim_matching_pair_successor_color"), " により後続写像は一歩ごとに色を入れ替えるので、", math(String.raw`s`), " についての帰納法で ", math(String.raw`c_Y(2r)`), " は第一色、", math(String.raw`c_Y(2r+1)`), " は第二色である。", ref("claim_matching_pair_reconstructed_orbit"), " により ", math(String.raw`\sigma`), " の ", math(String.raw`\mu_Y`), " を通る軌道は ", math(String.raw`Y`), " に等しく、", ref("claim_finite_permutation_orbit_enumeration"), " により ", math(String.raw`c_Y(0),\ldots,c_Y(2k_Y-1)`), " は ", math(String.raw`Y`), " の各点をちょうど一度ずつ並べる。", ref("claim_perfect_matching_involution"), " の相手写像を ", math(String.raw`m_D,m_{\mathcal D_0}:\vec E_L\to\vec E_L`), " と書く。", ref("def_matching_pair_coloring"), " と ", ref("def_matching_pair_successor"), " により後続写像は一歩ごとに色を入れ替えるので、偶数番目の点は第一色、奇数番目の点は第二色であり、任意の ", math(String.raw`s,r\in\mathbb N`), " で"]),
+                      paragraph(["準備として、各 ", math(String.raw`Y\in\mathcal C(D,T)`), "（", ref("def_matching_pair_component"), " の成分。二歩置換は ", ref("def_matching_pair_step"), "）の点列を ", ref("claim_tagged_matching_cycle_weight"), " の主張文と同じく最小元から読む。", ref("def_matching_pair_component_minimum"), " の最小元を ", math(String.raw`\mu_Y\in Y`), " と書く。", ref("claim_matching_pair_component_basepoint"), " により、", math(String.raw`Y`), " の任意の点を含む二歩軌道の合併は ", math(String.raw`Y`), " に等しい。従って ", math(String.raw`\mu_Y`), " は ", ref("def_matching_pair_coloring"), " の第一色であり、相異なる閉路は点を共有しない。", ref("claim_matching_pair_permutation"), " により ", ref("def_matching_pair_successor"), " の後続写像 ", math(String.raw`\sigma`), " は置換であり、", ref("claim_finite_permutation_positive_return"), "・", ref("claim_finite_permutation_orbit_enumeration"), "・", ref("claim_matching_pair_even_orbit"), " により ", math(String.raw`\sigma`), " の ", math(String.raw`\mu_Y`), " での最小周期（", ref("def_finite_permutation_minimal_period"), "）は正の偶数 ", math(String.raw`2k_Y`), " である。任意の ", math(String.raw`s\in\mathbb N`), " で ", math(String.raw`c_Y(s):=\sigma^{[s]}(\mu_Y)`), "（反復は ", ref("def_finite_map_iteration"), "）、任意の ", math(String.raw`r\in\mathbb N`), " で ", math(String.raw`\vec e_{Y,r}:=\iota(c_Y(2r))`), "（", math(String.raw`\iota`), " は ", ref("def_edge_reversal"), " の反転）と置く。", ref("claim_matching_pair_successor_color"), " により後続写像は一歩ごとに色を入れ替えるので、", math(String.raw`s`), " についての帰納法で ", math(String.raw`c_Y(2r)`), " は第一色、", math(String.raw`c_Y(2r+1)`), " は第二色である。", ref("claim_matching_pair_reconstructed_orbit"), " により ", math(String.raw`\sigma`), " の ", math(String.raw`\mu_Y`), " を通る軌道（", ref("def_finite_permutation_orbit"), "）は ", math(String.raw`Y`), " に等しく、", ref("claim_finite_permutation_orbit_enumeration"), " により ", math(String.raw`c_Y(0),\ldots,c_Y(2k_Y-1)`), " は ", math(String.raw`Y`), " の各点をちょうど一度ずつ並べる。従って ", ref("def_finite_permutation_orbit_length"), " の軌道の長さは ", math(String.raw`\operatorname{len}_\sigma(\mu_Y)=|Y|=2k_Y`), " である。", ref("claim_perfect_matching_involution"), " の相手写像を ", math(String.raw`m_D,m_{\mathcal D_0}:\vec E_L\to\vec E_L`), "（", math(String.raw`\vec E_L`), " は ", ref("def_oriented_edges"), "。いずれも ", ref("def_fixed_point_free_involution"), " の不動点のない対合）と書く。", ref("def_matching_pair_coloring"), " と ", ref("def_matching_pair_successor"), " により後続写像は一歩ごとに色を入れ替えるので、偶数番目の点は第一色、奇数番目の点は第二色であり、任意の ", math(String.raw`s,r\in\mathbb N`), " で"]),
                       displayMath(String.raw`\begin{aligned}
 c_Y(s+2k_Y)&=\sigma^{[s]}\bigl(\sigma^{[2k_Y]}(\mu_Y)\bigr)&&\bigl(\because\ \blkref{claim_finite_map_iterate_add}\bigr)\\
 &=c_Y(s)&&\bigl(\because\ 2k_Y\text{ は最小周期}\bigr)\\
@@ -98936,13 +98936,13 @@ c_Y(2r+1)&=m_D(c_Y(2r))&&\bigl(\because\ \blkref{def_matching_pair_successor}\te
 c_Y(2r+2)&=m_{\mathcal D_0}(c_Y(2r+1))&&\bigl(\because\ \blkref{def_matching_pair_successor}\text{ の第二色の場合}\bigr)\\
 &=\iota(c_Y(2r+1))&&\bigl(\because\ \blkref{claim_reference_long_mate_reversal}\bigr)
 \end{aligned}`),
-                      paragraph(["である。", ref("claim_reversal_is_involution"), " により ", math(String.raw`c_Y(2r)=\iota(\vec e_{Y,r})`), "、", math(String.raw`c_Y(2r+1)=\iota(c_Y(2r+2))=\vec e_{Y,r+1}`), "、", math(String.raw`\vec e_{Y,r+k_Y}=\vec e_{Y,r}`), " である。", ref("claim_projected_edge_cycle_nonbacktracking"), " により ", math(String.raw`\gamma_Y:=(\vec e_{Y,0},\ldots,\vec e_{Y,k_Y-1})`), " は閉じた非後退辺列であり、", ref("claim_projected_cycle_distinct_edges"), " によりその無向辺は相異なる。", math(String.raw`\gamma_Y`), " の無向辺の集合を ", math(String.raw`P_Y\subseteq E_L`), " と書く。"]),
-                      paragraph(["相異なる閉路 ", math(String.raw`Y\ne Y'`), " と ", math(String.raw`r,r'\in\mathbb N`), " について、", math(String.raw`\vec e_{Y,r}`), " と ", math(String.raw`\vec e_{Y',r'}`), " の無向辺は異なる。等しければ ", math(String.raw`\vec e_{Y,r}=\vec e_{Y',r'}`), " または ", math(String.raw`\vec e_{Y,r}=\iota(\vec e_{Y',r'})`), " であり、両辺に ", math(String.raw`\iota`), " を施すと ", ref("claim_reversal_is_involution"), " により前者では ", math(String.raw`c_Y(2r)=c_{Y'}(2r')`), "、後者では ", math(String.raw`c_Y(2r)=\vec e_{Y',r'}=\vec e_{Y',r'+k_{Y'}}=c_{Y'}(2(r'+k_{Y'})-1)`), " となって、相異なる閉路が点を共有することになるからである。従って ", math(String.raw`P_Y`), " は互いに素であり、", ref("claim_projected_cycle_support_union"), " により ", math(String.raw`P=\bigsqcup_Y P_Y`), " である。", math(String.raw`\gamma_Y`), " の無向辺は相異なるので ", math(String.raw`|P_Y|=k_Y`), " であり、", ref("def_seam_parities"), " の指示子の和は台の非交和で加わる。"]),
+                      paragraph(["である。", ref("claim_reversal_is_involution"), " により ", math(String.raw`c_Y(2r)=\iota(\vec e_{Y,r})`), "、", math(String.raw`c_Y(2r+1)=\iota(c_Y(2r+2))=\vec e_{Y,r+1}`), "、", math(String.raw`\vec e_{Y,r+k_Y}=\vec e_{Y,r}`), " である。", ref("claim_projected_edge_cycle_nonbacktracking"), " により ", math(String.raw`\gamma_Y:=(\vec e_{Y,0},\ldots,\vec e_{Y,k_Y-1})`), " は閉じた非後退辺列（", ref("def_closed_nonbacktracking_walk"), "。辺列は ", ref("def_nonbacktracking_edge_sequence"), "）であり、", ref("claim_projected_cycle_distinct_edges"), " によりその無向辺は相異なる。", math(String.raw`\gamma_Y`), " の無向辺の集合を ", math(String.raw`P_Y\subseteq E_L`), " と書く。"]),
+                      paragraph(["相異なる閉路 ", math(String.raw`Y\ne Y'`), " と ", math(String.raw`r,r'\in\mathbb N`), " について、", math(String.raw`\vec e_{Y,r}`), " と ", math(String.raw`\vec e_{Y',r'}`), " の無向辺は異なる。等しければ ", math(String.raw`\vec e_{Y,r}=\vec e_{Y',r'}`), " または ", math(String.raw`\vec e_{Y,r}=\iota(\vec e_{Y',r'})`), " であり、両辺に ", math(String.raw`\iota`), " を施すと ", ref("claim_reversal_is_involution"), " により前者では ", math(String.raw`c_Y(2r)=c_{Y'}(2r')`), "、後者では ", math(String.raw`c_Y(2r)=\vec e_{Y',r'}=\vec e_{Y',r'+k_{Y'}}=c_{Y'}(2(r'+k_{Y'})-1)`), " となって、相異なる閉路が点を共有することになるからである。従って ", math(String.raw`P_Y`), " は互いに素であり、", ref("claim_projected_cycle_support_union"), " により ", math(String.raw`P=\bigsqcup_Y P_Y`), " である。", math(String.raw`\gamma_Y`), " の無向辺は相異なるので ", math(String.raw`|P_Y|=k_Y`), " であり、", ref("def_seam_parities"), " の指示子の和は台の非交和で加わる。", math(String.raw`h(\gamma_Y),v(\gamma_Y)`), " は ", ref("def_edge_sequence_seam_parities"), " の辺列の切断線偶奇である。"]),
                       displayMath(String.raw`|P|=\sum_Y k_Y,\qquad h(P)=\Bigl(\sum_Y h(\gamma_Y)\Bigr)\bmod 2,\qquad v(P)=\Bigl(\sum_Y v(\gamma_Y)\Bigr)\bmod 2\quad(\because\ P=\textstyle\bigsqcup_Y P_Y)`),
-                      paragraph(["短い標識の対と通過を対応させる。各 ", math(String.raw`Y`), " と ", math(String.raw`0\le r<k_Y`), " について、", math(String.raw`\{c_Y(2r),c_Y(2r+1)\}=\{\iota(\vec e_{Y,r}),\vec e_{Y,r+1}\}`), " は ", math(String.raw`c_Y(2r)`), " を含む ", math(String.raw`D`), " の対であり、", math(String.raw`c_Y(2r)`), " は活動点なので、", ref("claim_ascending_mate_pair_short_iff_active"), " によりそれを昇順に向けた対は ", math(String.raw`T`), " の元である。この対応 ", math(String.raw`(Y,r)\mapsto\{\iota(\vec e_{Y,r}),\vec e_{Y,r+1}\}`), " は単射である。二つの像が等しければ ", math(String.raw`c_Y(2r)`), " は ", math(String.raw`c_{Y'}(2r')`), " か ", math(String.raw`c_{Y'}(2r'+1)`), " に等しく、相異なる閉路は点を共有せず、一周期の列挙は各点を一度ずつ並べるので、", math(String.raw`Y=Y'`), " かつ ", math(String.raw`2r=2r'`), " である（", math(String.raw`2r=2r'+1`), " は偶奇で起きない）。この対応は全射でもある。", math(String.raw`T`), " の元 ", math(String.raw`(\vec p_1,\vec p_2)`), " は ", math(String.raw`E_D`), " の昇順対なので ", ref("claim_perfect_matching_involution"), " により ", math(String.raw`\vec p_2=m_D(\vec p_1)`), " であり、", ref("claim_ascending_mate_pair_short_iff_active"), " により ", math(String.raw`\vec p_1`), " は活動点である。", math(String.raw`\vec p_1`), " を含む閉路 ", math(String.raw`Y`), " を取ると、上の列挙により ", math(String.raw`\vec p_1=c_Y(j)`), " となる ", math(String.raw`0\le j<2k_Y`), " がある。", math(String.raw`j=2q`), " なら像は ", math(String.raw`(Y,q)`), " のものである。", math(String.raw`j=2q+1`), " なら ", math(String.raw`m_D`), " が対合であること（", ref("claim_perfect_matching_involution"), "）により ", math(String.raw`c_Y(2q)=m_D(c_Y(2q+1))=\vec p_2`), " であり、像はやはり ", math(String.raw`(Y,q)`), " のものである。"]),
-                      paragraph(["短い対 ", math(String.raw`\{\iota(\vec e_{Y,r}),\vec e_{Y,r+1}\}`), " の通過は ", math(String.raw`\vec e_{Y,r}\to\vec e_{Y,r+1}`), " である。短い対 ", math(String.raw`\{\vec y,\vec z\}`), " の二点のどちらを先に書いても横断の条件は変わらない。", math(String.raw`\vec z\in\operatorname{Next}(\iota(\vec y))`), " の通過が直進なら、", ref("claim_reversal_direction_shift"), " により ", math(String.raw`\operatorname{dir}(\vec z)=\operatorname{dir}(\iota(\vec y))=\operatorname{dir}(\vec y)+2`), "、従って ", math(String.raw`\operatorname{dir}(\vec y)=\operatorname{dir}(\iota(\vec z))`), " であり、", ref("claim_reversal_is_involution"), " と合わせて逆向きの通過 ", math(String.raw`\iota(\vec z)\to\vec y`), " も同じ頂点で直進し、方向軸も等しい（", ref("def_direction_axis"), " の四つの値の表）からである。従って横断する短い対の順序のない対は、", ref("def_transverse_crossing"), " で横断する通過の順序のない対（横断が二つの通過の順序に依らないことは ", ref("claim_transverse_crossing_symmetric"), "）に一対一に対応し、同じ閉路内のもの（", ref("def_closed_walk_crossing_number"), " の横断数 ", math(String.raw`c(\gamma_Y)`), " 個）と相異なる二閉路間のもの（", ref("claim_disjoint_walk_mutual_crossing_intersection"), " の混合横断数 ", math(String.raw`c_{\mathrm{mut}}(\gamma_Y,\gamma_{Y'})`), " 個）に重複なく分かれる。閉路集合には任意の線型順序を固定し、", math(String.raw`Y<Y'`), " はその順序で読む。"]),
+                      paragraph(["短い標識の対と通過を対応させる。各 ", math(String.raw`Y`), " と ", math(String.raw`0\le r<k_Y`), " について、", math(String.raw`\{c_Y(2r),c_Y(2r+1)\}=\{\iota(\vec e_{Y,r}),\vec e_{Y,r+1}\}`), " は ", math(String.raw`c_Y(2r)`), " を含む ", math(String.raw`D`), " の対であり、", math(String.raw`c_Y(2r)`), " は活動点（", ref("def_tagged_difference_active_vertices"), "）なので、", ref("claim_ascending_mate_pair_short_iff_active"), " によりそれを昇順に向けた対は ", math(String.raw`T`), " の元である。この対応 ", math(String.raw`(Y,r)\mapsto\{\iota(\vec e_{Y,r}),\vec e_{Y,r+1}\}`), " は単射である。二つの像が等しければ ", math(String.raw`c_Y(2r)`), " は ", math(String.raw`c_{Y'}(2r')`), " か ", math(String.raw`c_{Y'}(2r'+1)`), " に等しく、相異なる閉路は点を共有せず、一周期の列挙は各点を一度ずつ並べるので、", math(String.raw`Y=Y'`), " かつ ", math(String.raw`2r=2r'`), " である（", math(String.raw`2r=2r'+1`), " は偶奇で起きない）。この対応は全射でもある。", math(String.raw`T`), " の元 ", math(String.raw`(\vec p_1,\vec p_2)`), " は ", math(String.raw`E_D`), " の昇順対なので ", ref("claim_perfect_matching_involution"), " により ", math(String.raw`\vec p_2=m_D(\vec p_1)`), " であり、", ref("claim_ascending_mate_pair_short_iff_active"), " により ", math(String.raw`\vec p_1`), " は活動点である。", math(String.raw`\vec p_1`), " を含む閉路 ", math(String.raw`Y`), " を取ると、上の列挙により ", math(String.raw`\vec p_1=c_Y(j)`), " となる ", math(String.raw`0\le j<2k_Y`), " がある。", math(String.raw`j=2q`), " なら像は ", math(String.raw`(Y,q)`), " のものである。", math(String.raw`j=2q+1`), " なら ", math(String.raw`m_D`), " が対合であること（", ref("claim_perfect_matching_involution"), "）により ", math(String.raw`c_Y(2q)=m_D(c_Y(2q+1))=\vec p_2`), " であり、像はやはり ", math(String.raw`(Y,q)`), " のものである。"]),
+                      paragraph(["短い対 ", math(String.raw`\{\iota(\vec e_{Y,r}),\vec e_{Y,r+1}\}`), " の通過は ", math(String.raw`\vec e_{Y,r}\to\vec e_{Y,r+1}`), " である。短い対 ", math(String.raw`\{\vec y,\vec z\}`), " の二点のどちらを先に書いても横断の条件は変わらない。", math(String.raw`\vec z\in\operatorname{Next}(\iota(\vec y))`), "（", math(String.raw`\operatorname{Next}`), " は ", ref("def_nonbacktracking_successors"), "、", math(String.raw`\operatorname{dir}`), " は ", ref("def_oriented_edge_direction"), " の方向番号）の通過が直進なら、", ref("claim_reversal_direction_shift"), " により ", math(String.raw`\operatorname{dir}(\vec z)=\operatorname{dir}(\iota(\vec y))=\operatorname{dir}(\vec y)+2`), "、従って ", math(String.raw`\operatorname{dir}(\vec y)=\operatorname{dir}(\iota(\vec z))`), " であり、", ref("claim_reversal_is_involution"), " と合わせて逆向きの通過 ", math(String.raw`\iota(\vec z)\to\vec y`), " も同じ頂点で直進し、方向軸も等しい（", ref("def_direction_axis"), " の四つの値の表）からである。従って横断する短い対の順序のない対は、", ref("def_transverse_crossing"), " で横断する通過の順序のない対（横断が二つの通過の順序に依らないことは ", ref("claim_transverse_crossing_symmetric"), "）に一対一に対応し、同じ閉路内のもの（", ref("def_closed_walk_crossing_number"), " の横断数 ", math(String.raw`c(\gamma_Y)`), " 個。", ref("def_index_pair_crossing"), " で横断する添字の対の個数）と相異なる二閉路間のもの（", ref("claim_disjoint_walk_mutual_crossing_intersection"), " の混合横断数 ", math(String.raw`c_{\mathrm{mut}}(\gamma_Y,\gamma_{Y'})`), " 個）に重複なく分かれる。閉路集合には任意の線型順序を固定し、", math(String.raw`Y<Y'`), " はその順序で読む。"]),
                       displayMath(String.raw`t(D,T)=\sum_Y c(\gamma_Y)+\sum_{Y<Y'}c_{\mathrm{mut}}(\gamma_Y,\gamma_{Y'})\quad(\because\ \text{短い対と通過の一対一対応と横断対の分割})`),
-                      paragraph(["二次符号の積は、", ref("claim_walk_family_quadratic_sign_product"), " を ", math(String.raw`(\gamma_Y)_Y`), " に適用して書き直す。"]),
+                      paragraph(["二次符号の積は、", ref("claim_walk_family_quadratic_sign_product"), " を ", math(String.raw`(\gamma_Y)_Y`), " に適用して書き直す。", math(String.raw`I_L`), " は ", ref("def_even_edge_chain_intersection"), " の交差数である。"]),
                       displayMath(String.raw`\begin{aligned}
 \prod_Y\chi_{a,b}(h(\gamma_Y),v(\gamma_Y))(-1)^{c(\gamma_Y)}
 &=\chi_{a,b}(h(P),v(P))
@@ -98954,7 +98954,7 @@ c_Y(2r+2)&=m_{\mathcal D_0}(c_Y(2r+1))&&\bigl(\because\ \blkref{def_matching_pai
 &=\chi_{a,b}(h(P),v(P))(-1)^{t(D,T)}
 &&\bigl(\because\ \text{上の横断対の分割}\bigr)
 \end{aligned}`),
-                      paragraph(["隣接二辺の回転位相は一歩の回転数の冪である。", ref("claim_step_advances_direction"), " により ", math(String.raw`\vec e_{Y,r}`), " の方向番号は ", math(String.raw`\vec e_{Y,r-1}`), " の方向番号から ", math(String.raw`\tau(\vec e_{Y,r-1},\vec e_{Y,r})`), " だけ進むので、", ref("def_rotation_phase"), " と ", ref("def_step_turning"), " の場合分けが一致し、", math(String.raw`\rho(\vec e_{Y,r-1},\vec e_{Y,r})=\zeta_8^{\,\tau(\vec e_{Y,r-1},\vec e_{Y,r})}`), " である。求めたい左辺から始める。"]),
+                      paragraph(["隣接二辺の回転位相は一歩の回転数の冪である。", ref("claim_step_advances_direction"), " により ", math(String.raw`\vec e_{Y,r}`), " の方向番号は ", math(String.raw`\vec e_{Y,r-1}`), " の方向番号から ", math(String.raw`\tau(\vec e_{Y,r-1},\vec e_{Y,r})`), " だけ進む（", math(String.raw`\mathbb Z`), " の回転数を方向番号へ送るのは ", ref("def_direction_residue_projection"), " の射影 ", math(String.raw`\operatorname{red}_4`), "）ので、", ref("def_rotation_phase"), " と ", ref("def_step_turning"), " の場合分けが一致し、", math(String.raw`\rho(\vec e_{Y,r-1},\vec e_{Y,r})=\zeta_8^{\,\tau(\vec e_{Y,r-1},\vec e_{Y,r})}`), " である。求めたい左辺から始める。"]),
                       displayMath(String.raw`\begin{aligned}
 M_{D,T}(x)
 &=\prod_Y\left[-x^{k_Y}\,C\Bigl(\prod_{r\in\mathbb Z/k_Y\mathbb Z}\varepsilon_{a,b}(\vec e_{Y,r})\rho(\vec e_{Y,r-1},\vec e_{Y,r})\Bigr)\right]
