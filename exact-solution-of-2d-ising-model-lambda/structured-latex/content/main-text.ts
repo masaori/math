@@ -79484,13 +79484,13 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                             paragraph([
                               "任意の非後退辺列 ",
                               math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
-                              "（", ref("def_nonbacktracking_edge_sequence"), "）について、",
+                              "（", ref("def_nonbacktracking_edge_sequence"), "。各項は ", math(String.raw`\vec E_L`), " の元。", ref("def_oriented_edges"), "）について、",
                               math(String.raw`\mathbb Z/4\mathbb Z`), " の等式",
                             ]),
                             displayMath(String.raw`\operatorname{dir}(\vec e_m)
 =\operatorname{dir}(\vec e_1)+\operatorname{red}_4(t(\gamma))`),
                             paragraph([
-                              "が成り立つ。指数の中は総回転数 ",
+                              "が成り立つ。方向番号 ", math(String.raw`\operatorname{dir}`), " は ", ref("def_oriented_edge_direction"), " である。指数の中は総回転数 ",
                               math(String.raw`t(\gamma)\in\mathbb Z`),
                               "（", ref("def_total_turning"), "）である。",
                             ]),
@@ -79515,12 +79515,12 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                               " について主張が成り立つと仮定する。",
                               math(String.raw`\gamma`), " が非後退辺列なので ",
                               math(String.raw`\gamma'`),
-                              " も非後退辺列である（条件の全称範囲が狭まるだけである）。このとき",
+                              " も非後退辺列である（条件の全称範囲が狭まるだけである）。一歩の回転数 ", math(String.raw`\tau`), " は ", ref("def_step_turning"), " のものである。このとき",
                             ]),
                             displayMath(String.raw`\begin{aligned}
 \operatorname{dir}(\vec e_m)
 &=\operatorname{dir}(\vec e_{m-1})+\operatorname{red}_4(\tau(\vec e_{m-1},\vec e_m))
-&&\bigl(\because\ \blkref{claim_step_advances_direction}\bigr)\\
+&&\bigl(\because\ \vec e_m\in\operatorname{Next}(\vec e_{m-1})\ \blkref{def_nonbacktracking_edge_sequence}\ \blkref{def_nonbacktracking_successors}\text{、}\blkref{claim_step_advances_direction}\bigr)\\
 &=\operatorname{dir}(\vec e_1)+\operatorname{red}_4(t(\gamma'))+\operatorname{red}_4(\tau(\vec e_{m-1},\vec e_m))
 &&\bigl(\because\ \text{帰納法の仮定}\bigr)\\
 &=\operatorname{dir}(\vec e_1)+\operatorname{red}_4(t(\gamma')+\tau(\vec e_{m-1},\vec e_m))
@@ -79556,7 +79556,7 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                         paragraph([
                           "任意の閉じた非後退辺列 ",
                           math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
-                          "（", ref("def_closed_nonbacktracking_walk"), "）について、",
+                          "（", ref("def_closed_nonbacktracking_walk"), "。各項は ", math(String.raw`\vec E_L`), " の元。", ref("def_oriented_edges"), "）について、",
                           math(String.raw`\mathbb Z/4\mathbb Z`), " の等式",
                         ]),
                         displayMath(String.raw`\operatorname{red}_4(t_{\circ}(\gamma))=0`),
@@ -79573,14 +79573,14 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                         paragraph([
                           "閉性により ",
                           math(String.raw`\vec e_1\in\operatorname{Next}(\vec e_m)`),
-                          " である（", ref("def_closed_nonbacktracking_walk"), "）。このとき",
+                          " である（", ref("def_closed_nonbacktracking_walk"), "、", ref("def_nonbacktracking_successors"), "）。方向番号 ", math(String.raw`\operatorname{dir}`), " は ", ref("def_oriented_edge_direction"), "、一歩の回転数 ", math(String.raw`\tau`), " は ", ref("def_step_turning"), "、総回転数 ", math(String.raw`t`), " は ", ref("def_total_turning"), " のものである。このとき",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \operatorname{dir}(\vec e_1)
 &=\operatorname{dir}(\vec e_m)+\operatorname{red}_4(\tau(\vec e_m,\vec e_1))
 &&\bigl(\because\ \blkref{claim_step_advances_direction}\bigr)\\
 &=\operatorname{dir}(\vec e_1)+\operatorname{red}_4(t(\gamma))+\operatorname{red}_4(\tau(\vec e_m,\vec e_1))
-&&\bigl(\because\ \blkref{claim_walk_direction_difference}\bigr)\\
+&&\bigl(\because\ \gamma\text{ は非後退辺列}\ \blkref{def_closed_nonbacktracking_walk}\ \blkref{def_nonbacktracking_edge_sequence}\text{、}\blkref{claim_walk_direction_difference}\bigr)\\
 &=\operatorname{dir}(\vec e_1)+\operatorname{red}_4(t(\gamma)+\tau(\vec e_m,\vec e_1))
 &&\bigl(\because\ \operatorname{red}_4\text{ の加法性、}\blkref{def_direction_residue_projection}\bigr)\\
 &=\operatorname{dir}(\vec e_1)+\operatorname{red}_4(t_{\circ}(\gamma))
@@ -82688,15 +82688,15 @@ s(j')-s(j)
                       paragraph([
                         "任意の ", math(String.raw`L\ge1`), "、閉じた非後退辺列 ",
                         math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
-                        "（", ref("def_closed_nonbacktracking_walk"), "）、頂点 ",
-                        math(String.raw`v\in V_L`), " を取る。辺列の始点・終点のうち ",
+                        "（", ref("def_closed_nonbacktracking_walk"), "。各項は ", math(String.raw`\vec E_L`), " の元。", ref("def_oriented_edges"), "）、頂点 ",
+                        math(String.raw`v\in V_L`), "（", ref("def_lattice"), "）を取る。辺列の始点・終点のうち ",
                         math(String.raw`v`), " に等しいものの総数は偶数である。すなわち",
                       ]),
                       displayMath(String.raw`\left(\sum_{k=1}^{m}\bigl(\mathbf1_{\operatorname{src}(\vec e_k)=v}+\mathbf1_{\operatorname{tgt}(\vec e_k)=v}\bigr)\right)\bmod2=0`),
                       paragraph(["向き付き辺の始点と終点は ", ref("def_oriented_edge_endpoints"), " による。端点は重複を保って数えるため、ループ辺も二回寄与する。"]),
                     ],
                     proof: [
-                      paragraph(["閉性により、各辺の終点は次の辺の始点であり、末辺の終点は始辺の始点である（", ref("def_closed_nonbacktracking_walk"), "）。したがって巡回添字の付け替えで"]),
+                      paragraph(["閉性により、各辺の終点は次の辺の始点であり、末辺の終点は始辺の始点である（", ref("def_closed_nonbacktracking_walk"), "。隣り合う二項は ", math(String.raw`\vec e_{k+1}\in\operatorname{Next}(\vec e_k)`), "（", ref("def_nonbacktracking_edge_sequence"), "）を満たし、", ref("def_nonbacktracking_successors"), " により ", math(String.raw`\operatorname{tgt}(\vec e_k)=\operatorname{src}(\vec e_{k+1})`), " である）。したがって巡回添字の付け替えで"]),
                       displayMath(String.raw`\sum_{k=1}^{m}\mathbf1_{\operatorname{tgt}(\vec e_k)=v}
 =\sum_{k=1}^{m}\mathbf1_{\operatorname{src}(\vec e_k)=v}
 \qquad\bigl(\because\ \blkref{def_closed_nonbacktracking_walk}\text{ と巡回添字の全単射}\bigr)`),
@@ -84236,16 +84236,16 @@ N_\gamma(n_{\mathrm v}(0,0))
                     ],
                     statement: [
                       paragraph(["閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
-                        " の接触対数が零とする（", ref("def_contact_pair_count"), "）。任意の ",
+                        "（各項は ", math(String.raw`\vec E_L`), " の元。", ref("def_oriented_edges"), "）の接触対数が零とする（", ref("def_contact_pair_count"), "）。任意の ",
                         math(String.raw`k\in I_m`), " に対し、通過頂点 ",
-                        math(String.raw`v_k:=\operatorname{tgt}(\vec e_k)`), " に接する辺の端点寄与は" ]),
+                        math(String.raw`v_k:=\operatorname{tgt}(\vec e_k)\in V_L`), "（", ref("def_oriented_edge_endpoints"), "、", ref("def_lattice"), "）に接する辺の端点寄与は" ]),
                       displayMath(String.raw`\sum_{j\in I_m}\left(\mathbf1_{\operatorname{src}(\vec e_j)=v_k}+\mathbf1_{\operatorname{tgt}(\vec e_j)=v_k}\right)=2`),
                       paragraph(["である。和は辺列の各項を標識とともに数えるので、辺長一で基底辺の両端が同じ頂点でも二つの端点寄与を残す。"]),
                     ],
                     proof: [
                       paragraph(["接触対数が零なので通過頂点は添字ごとに相異なる（", ref("claim_zero_contact_iff_distinct_pass_vertices"), "）。従って終点寄与の和は、添字 ", math(String.raw`k`), " の一項だけである。"]),
                       displayMath(String.raw`\sum_{j\in I_m}\mathbf1_{\operatorname{tgt}(\vec e_j)=v_k}=1\qquad\bigl(\because\ \blkref{claim_zero_contact_iff_distinct_pass_vertices}\bigr)`),
-                      paragraph(["閉歩道の各接続では、次の辺の始点が前の辺の終点であり、末項の次は初項である（", ref("def_closed_nonbacktracking_walk"), "、", ref("def_closed_walk_passes"), "）。巡回添字の付け替えにより始点寄与の和も一である。"]),
+                      paragraph(["閉歩道の各接続では、次の辺の始点が前の辺の終点であり、末項の次は初項である（", ref("def_closed_nonbacktracking_walk"), "、", ref("def_closed_walk_passes"), "。隣り合う二項は ", math(String.raw`\vec e_{j+1}\in\operatorname{Next}(\vec e_j)`), "（", ref("def_nonbacktracking_edge_sequence"), "）を満たし、", ref("def_nonbacktracking_successors"), " により ", math(String.raw`\operatorname{tgt}(\vec e_j)=\operatorname{src}(\vec e_{j+1})`), " である）。巡回添字の付け替えにより始点寄与の和も一である。"]),
                       displayMath(String.raw`\begin{aligned}
 \sum_{j\in I_m}\left(\mathbf1_{\operatorname{src}(\vec e_j)=v_k}+\mathbf1_{\operatorname{tgt}(\vec e_j)=v_k}\right)
 &=\sum_{j\in I_m}\mathbf1_{\operatorname{tgt}(\vec e_j)=v_k}+\sum_{j\in I_m}\mathbf1_{\operatorname{tgt}(\vec e_j)=v_k}
@@ -84362,8 +84362,8 @@ N_\gamma(n_{\mathrm v}(0,0))
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge1`), "、有限セル集合 ",
                         math(String.raw`S\subset(\mathbb Z/L\mathbb Z)^2`), "、頂点 ",
-                        math(String.raw`v\in V_L`), " を取る。基底辺 ", math(String.raw`e\in E_L`),
-                        " の正向きの始点と終点による頂点寄与を "]),
+                        math(String.raw`v\in V_L`), " を取る（", ref("def_lattice"), "）。基底辺 ", math(String.raw`e\in E_L`),
+                        " の正向きの始点と終点（", ref("def_oriented_edge_endpoints"), "）による頂点寄与を "]),
                       displayMath(String.raw`D_v(e):=\mathbf1_{\operatorname{src}(e,0)=v}-\mathbf1_{\operatorname{tgt}(e,0)=v}\in\mathbb Z`),
                       paragraph(["と定める。境界鎖の各基底辺の符号付き係数（",
                         ref("def_signed_edge_coefficient"), "）について"]),
@@ -84374,10 +84374,10 @@ N_\gamma(n_{\mathrm v}(0,0))
                     proof: [
                       paragraph(["向き付き辺 ", math(String.raw`\vec f=(e,d)\in\vec E_L`),
                         " の反転は始点と終点を交換する（", ref("def_oriented_edges"),
-                        "）。", math(String.raw`d\in\{0,1\}`), " の二場合で"]),
+                        "、", ref("def_oriented_edge_endpoints"), "。", math(String.raw`\operatorname{src}(e,0)=\operatorname{tgt}(e,1)=\partial_0(e)`), "、", math(String.raw`\operatorname{tgt}(e,0)=\operatorname{src}(e,1)=\partial_1(e)`), "、", ref("def_boundary_maps"), "）。", math(String.raw`d\in\{0,1\}`), " の二場合で"]),
                       displayMath(String.raw`\mathbf1_{\operatorname{src}(\vec f)=v}-\mathbf1_{\operatorname{tgt}(\vec f)=v}
-=(1-2d)D_v(e)\quad\bigl(\because\ \blkref{def_oriented_edges}\text{ と }D_v(e)\text{ の定義}\bigr)`),
-                      paragraph(["を得る。境界鎖の標識付き四辺列を全セルで足して、基底辺で集めると"]),
+=(1-2d)D_v(e)\quad\bigl(\because\ \blkref{def_oriented_edges}\ \blkref{def_oriented_edge_endpoints}\text{ と }D_v(e)\text{ の定義}\bigr)`),
+                      paragraph(["を得る。境界鎖の標識付き四辺列 ", math(String.raw`B_L(i,j)`), "（", ref("def_cell_boundary_edge_sequence"), "）を全セルで足して、基底辺で集めると"]),
                       displayMath(String.raw`\begin{aligned}
 \sum_{(i,j)\in S}\sum_{t=1}^{4}
  \bigl(\mathbf1_{\operatorname{src}(B_L(i,j)_t)=v}-\mathbf1_{\operatorname{tgt}(B_L(i,j)_t)=v}\bigr)
@@ -85861,18 +85861,21 @@ N_{r,c}^{\rightarrow}(\gamma)\bmod 2
                     ],
                     statement: [
                       paragraph([
-                        "閉じた非後退辺列 ", math(String.raw`\gamma`), " の平面持ち上げについて、",
+                        "整数巻き付き数（", ref("def_directed_winding_numbers"), "）が ", math(String.raw`w_{\mathrm h}(\gamma)=w_{\mathrm v}(\gamma)=0`), " である閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), "（", ref("def_closed_nonbacktracking_walk"), "。各項は ", math(String.raw`\vec E_L`), " の元。", ref("def_oriented_edges"), "）の平面持ち上げ（", ref("def_plane_lift"), "）について、",
                         "有限な内側セル集合を ", math(String.raw`\mathcal F_{\rightarrow}(\gamma)`),
                         " とする（", ref("def_odd_ray_interior_cells"), "、",
                         ref("claim_odd_ray_interior_cells_bounded"), "）。任意の ",
                         math(String.raw`r,c\in\mathbb Z`), " に対し、縦辺 ",
                         math(String.raw`\{(r,c+1),(r+1,c+1)\}`),
-                        " の通過回数が奇数なら、この辺は ",
+                        " の通過回数 ", math(String.raw`V_{r,c+1}(\gamma)`), "（", ref("def_vertical_edge_traversal_count"), "）が奇数なら、この辺は ",
                         math(String.raw`\mathcal F_{\rightarrow}(\gamma)`),
                         " の境界辺である。",
                       ]),
                     ],
                     proof: [
+                      paragraph([
+                        "交差数 ", math(String.raw`N_{r,c}^{\rightarrow}(\gamma)`), " は ", ref("def_right_ray_vertical_crossing_count"), " のものである。",
+                      ]),
                       displayMath(String.raw`\begin{aligned}
 N_{r,c}^{\rightarrow}(\gamma)\bmod 2
 &=\bigl(N_{r,c+1}^{\rightarrow}(\gamma)+V_{r,c+1}(\gamma)\bigr)\bmod 2
@@ -90879,7 +90882,7 @@ D^{\gamma,S,t}_{N-j},&cm+t\,n_{\perp}+c\,n_{\parallel}\le j\le N.
                     verification: ["sagemath/check/one-sided-periodic-lift-closure"],
                     statement: [
                       paragraph([
-                        "一側閉包（", ref("def_one_sided_periodic_lift_closure"), "）は",
+                        "整数巻き付き数（", ref("def_directed_winding_numbers"), "）が ", math(String.raw`(w_{\mathrm h}(\gamma),w_{\mathrm v}(\gamma))\ne(0,0)`), " である閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), "（", ref("def_closed_nonbacktracking_walk"), "。各項は ", math(String.raw`\vec E_L`), " の元。", ref("def_oriented_edges"), "）と、その周期延長した平面持ち上げ ", math(String.raw`\widetilde P_k(\gamma)`), "（", ref("def_periodic_plane_lift"), "）から作った一側閉包（", ref("def_one_sided_periodic_lift_closure"), "）は",
                       ]),
                       displayMath(String.raw`F^{\gamma,k_0,t,c}_0=F^{\gamma,k_0,t,c}_N=\widetilde P_{k_0}(\gamma)`),
                       paragraph([
@@ -90945,13 +90948,13 @@ F^{\gamma,k_0,t,c}_0
                       displayMath(String.raw`\begin{aligned}
 \widetilde P_{k_0+j+1}(\gamma)-\widetilde P_{k_0+j}(\gamma)
 &=\bigl(\delta_{\mathrm{row}}(\vec e_{[k_0+j]_m+1}),\delta_{\mathrm{col}}(\vec e_{[k_0+j]_m+1})\bigr)
-&&\bigl(\because\ \blkref{claim_periodic_plane_lift_step_displacement}\text{ に }h=k_0+j\text{ を代入}\bigr)\\
+&&\bigl(\because\ \blkref{claim_periodic_plane_lift_step_displacement}\text{ に }h=k_0+j\text{ を代入。}\delta_{\mathrm{row}},\delta_{\mathrm{col}}\text{ は }\blkref{def_plane_displacement}\bigr)\\
 &=u\bigl(\operatorname{dir}(\vec e_{[k_0+j]_m+1})\bigr)
-&&\bigl(\because\ \blkref{claim_displacement_is_direction_unit}\bigr)
+&&\bigl(\because\ \blkref{claim_displacement_is_direction_unit}\text{。}\operatorname{dir}\text{ は }\blkref{def_oriented_edge_direction}\bigr)
 \end{aligned}`),
                       paragraph([
                         "である。方向単位ベクトルは四つの単位格子ベクトルのいずれかである（",
-                        ref("def_direction_unit_vector"), "）。第二部分と第四部分の連続差は、反復横断階段の一歩",
+                        ref("def_direction_unit_vector"), "）。第二部分と第四部分の連続差は、反復横断階段の一歩（横断階段 ", ref("def_winding_transverse_staircase"), " の一歩）",
                         "またはその逆向きなので単位格子ベクトルである（",
                         ref("claim_iterated_transverse_staircase_lower_bound"), "）。第三部分の ",
                         math(String.raw`i=a\,n_{\parallel}+b`), " から ", math(String.raw`i+1`),
