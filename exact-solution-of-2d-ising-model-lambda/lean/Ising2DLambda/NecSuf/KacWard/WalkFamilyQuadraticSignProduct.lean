@@ -3,8 +3,9 @@
 （`claim_walk_family_quadratic_sign_product`）の必要十分版。
 
 具体版 `torusQuadraticSign_walkFamily` と同じ段を辿る。
-- 切断線偶奇（`cutSum_support_eq_seamParity_necSuf`）: 台の切断線上の係数和を、有限和の順序交換、
-  辺ごとの係数の和、台の元を歩道の添字で数え直す再添字付け（辺の標識の単射性）、二を法とした和の順に読む。
+- 切断線偶奇（`horizontalCutSum_support_eq_seamParity_necSuf`・`verticalCutSum_support_eq_seamParity_necSuf`）:
+  台の切断線上の係数和を、有限和の順序交換、一つの辺の係数の行（列）にわたる和が切断線の指示子であること、
+  台の元を歩道の添字で数え直す再添字付け（辺の標識の単射性）、二を法とした和の順に読む。
 - 先頭の台と残りの台の交差数の和（`intersection_sum_seamParity_necSuf`）: 族の長さについての帰納法で、
   台が偶辺鎖であること（`claim_disjoint_walk_mutual_crossing_intersection`）と
   `claim_even_edge_chain_intersection` を各項へ当てる。
@@ -15,8 +16,10 @@
 
 格子・辺の向き・閉歩道の非後退性は使わない。使うのは次だけである。
 - 歩道 `δ` の辺の添字の有限集合 `ι δ` と辺の標識 `edge δ`。台は標識の像 `univ.image (edge δ)`。
-- 辺ごとの切断線の指示子 `sH`・`sV`（`def_seam_parities`）。切断線偶奇は添字にわたる和の二を法とした余り。
-- 台の切断線上の係数を与える辺ごとの寄与 `indH`・`indV`（行・列の添字の有限集合 `Ih`・`Iv`）。
+- 辺の行・列の座標 `row`・`col`（有限集合 `R` の元）、横辺・縦辺の述語 `horiz`・`vert`、切断線の座標 `c`。
+  台の係数（`def_even_edge_chain_intersection`）はこれらの指示子の台にわたる和。
+- 辺ごとの切断線の指示子 `sH`・`sV`（`def_seam_parities`）と、それが座標の指示子であること。
+  切断線偶奇は添字にわたる和の二を法とした余り。
 - 符号の値の住処 `K` は可換環。積の並べ替え（帰納の最後の段）に可換性が要る。
 -/
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -75,42 +78,93 @@ def walkPairIntersectionSum {E : Type*} (I : Finset E → Finset E → ZMod 2) :
   | [] => 0
   | C :: Cs => (Cs.map fun D => I C D).sum + walkPairIntersectionSum I Cs
 
-/-- 切断線偶奇: 辺の標識が相異なる歩道の台の切断線上の係数和は、歩道の切断線偶奇に等しい。 -/
-theorem cutSum_support_eq_seamParity_necSuf {E ι J : Type*} [DecidableEq E] [Fintype ι]
-    [Fintype J] (edge : ι → E)
+/-- 一つの辺について、真ん中の座標にわたる指示子 `[p ∧ row = i ∧ col = c]` の和は `[p ∧ col = c]`。 -/
+theorem sum_middle_indicator_necSuf {E R : Type*} [Fintype R] [DecidableEq R]
+    (p : E → Prop) [DecidablePred p] (row col : E → R) (c : R) (e : E) :
+    (∑ i, (if p e ∧ row e = i ∧ col e = c then (1 : ZMod 2) else 0)) =
+      if p e ∧ col e = c then 1 else 0 := by
+  by_cases h1 : p e <;> by_cases h2 : col e = c <;> simp [h1, h2, Finset.sum_ite_eq]
+
+/-- 一つの辺について、最後の座標にわたる指示子 `[p ∧ row = c ∧ col = j]` の和は `[p ∧ row = c]`。 -/
+theorem sum_last_indicator_necSuf {E R : Type*} [Fintype R] [DecidableEq R]
+    (p : E → Prop) [DecidablePred p] (row col : E → R) (c : R) (e : E) :
+    (∑ j, (if p e ∧ row e = c ∧ col e = j then (1 : ZMod 2) else 0)) =
+      if p e ∧ row e = c then 1 else 0 := by
+  by_cases h1 : p e <;> by_cases h2 : row e = c <;> simp [h1, h2, Finset.sum_ite_eq]
+
+/-- 切断線偶奇: 辺の標識が相異なる歩道の台の横の切断線上の係数和は、歩道の横の切断線偶奇に等しい。 -/
+theorem horizontalCutSum_support_eq_seamParity_necSuf {E ι R : Type*} [DecidableEq E] [Fintype ι]
+    [Fintype R] [DecidableEq R] (edge : ι → E)
     -- 歩道の無向辺の標識は相異なる（主張の前提）。台の元を歩道の添字で数え直すのに要る。
     (hinj : Function.Injective edge)
-    (ind : E → J → ZMod 2) (s : E → ℕ)
-    -- 一つの辺の係数への寄与を添字にわたって足すと切断線の指示子になる
-    -- （`def_even_edge_chain_intersection` の係数と `def_seam_parities` の指示子の関係）。
-    -- 格子の座標を持たないので削れない。
-    (hind : ∀ e, ∑ j, ind e j = (s e : ZMod 2)) :
-    (∑ j, ∑ e ∈ univ.image edge, ind e j) = (((∑ k, s (edge k)) % 2 : ℕ) : ZMod 2) := by
-  calc (∑ j, ∑ e ∈ univ.image edge, ind e j)
+    (horiz : E → Prop) [DecidablePred horiz] (row col : E → R) (c : R) (s : E → ℕ)
+    -- 横の切断線の指示子は「横辺で列が切断線の列 `c`」の指示子である（`def_seam_parities`）。
+    -- 格子の座標（列の番号と剰余類の対応）を持たないので削れない。
+    (hs : ∀ e, (s e : ZMod 2) = if horiz e ∧ col e = c then 1 else 0) :
+    (∑ i, ∑ e ∈ univ.image edge, (if horiz e ∧ row e = i ∧ col e = c then (1 : ZMod 2) else 0)) =
+      (((∑ k, s (edge k)) % 2 : ℕ) : ZMod 2) := by
+  calc (∑ i, ∑ e ∈ univ.image edge, (if horiz e ∧ row e = i ∧ col e = c then (1 : ZMod 2) else 0))
       -- 有限和の順序交換
-      = ∑ e ∈ univ.image edge, ∑ j, ind e j := Finset.sum_comm
-      -- 一つの辺の寄与の和は切断線の指示子
-    _ = ∑ e ∈ univ.image edge, (s e : ZMod 2) := Finset.sum_congr rfl fun e _ => hind e
+      = ∑ e ∈ univ.image edge, ∑ i, (if horiz e ∧ row e = i ∧ col e = c then (1 : ZMod 2) else 0) :=
+        Finset.sum_comm
+      -- 行の添字にわたる和は切断線上の横辺の指示子
+    _ = ∑ e ∈ univ.image edge, (s e : ZMod 2) := Finset.sum_congr rfl fun e _ => by
+        rw [sum_middle_indicator_necSuf horiz row col c e, hs e]
       -- 台の元を歩道の添字で数え直す（辺の標識の単射性）
     _ = ∑ k, (s (edge k) : ZMod 2) := Finset.sum_image fun k _ l _ h => hinj h
       -- 切断線偶奇の定義（二を法とした和）
     _ = (((∑ k, s (edge k)) % 2 : ℕ) : ZMod 2) := by
         rw [ZMod.natCast_mod, Nat.cast_sum]
 
+/-- 切断線偶奇: 辺の標識が相異なる歩道の台の縦の切断線上の係数和は、歩道の縦の切断線偶奇に等しい。 -/
+theorem verticalCutSum_support_eq_seamParity_necSuf {E ι R : Type*} [DecidableEq E] [Fintype ι]
+    [Fintype R] [DecidableEq R] (edge : ι → E)
+    -- 歩道の無向辺の標識は相異なる（主張の前提）。
+    (hinj : Function.Injective edge)
+    (vert : E → Prop) [DecidablePred vert] (row col : E → R) (c : R) (s : E → ℕ)
+    -- 縦の切断線の指示子は「縦辺で行が切断線の行 `c`」の指示子である（`def_seam_parities`）。
+    -- 格子の座標を持たないので削れない。
+    (hs : ∀ e, (s e : ZMod 2) = if vert e ∧ row e = c then 1 else 0) :
+    (∑ j, ∑ e ∈ univ.image edge, (if vert e ∧ row e = c ∧ col e = j then (1 : ZMod 2) else 0)) =
+      (((∑ k, s (edge k)) % 2 : ℕ) : ZMod 2) := by
+  calc (∑ j, ∑ e ∈ univ.image edge, (if vert e ∧ row e = c ∧ col e = j then (1 : ZMod 2) else 0))
+      -- 有限和の順序交換
+      = ∑ e ∈ univ.image edge, ∑ j, (if vert e ∧ row e = c ∧ col e = j then (1 : ZMod 2) else 0) :=
+        Finset.sum_comm
+      -- 列の添字にわたる和は切断線上の縦辺の指示子
+    _ = ∑ e ∈ univ.image edge, (s e : ZMod 2) := Finset.sum_congr rfl fun e _ => by
+        rw [sum_last_indicator_necSuf vert row col c e, hs e]
+      -- 台の元を歩道の添字で数え直す（辺の標識の単射性）
+    _ = ∑ k, (s (edge k) : ZMod 2) := Finset.sum_image fun k _ l _ h => hinj h
+      -- 切断線偶奇の定義（二を法とした和）
+    _ = (((∑ k, s (edge k)) % 2 : ℕ) : ZMod 2) := by
+        rw [ZMod.natCast_mod, Nat.cast_sum]
+
+/-- 有限辺鎖 `C` の横の切断線上の係数和（`def_even_edge_chain_intersection` の係数の、切断線の列での和）。 -/
+def horizontalCutSum {E R : Type*} [Fintype R] [DecidableEq R] (horiz : E → Prop)
+    [DecidablePred horiz] (row col : E → R) (c : R) (C : Finset E) : ZMod 2 :=
+  ∑ i, ∑ e ∈ C, (if horiz e ∧ row e = i ∧ col e = c then (1 : ZMod 2) else 0)
+
+/-- 有限辺鎖 `C` の縦の切断線上の係数和。 -/
+def verticalCutSum {E R : Type*} [Fintype R] [DecidableEq R] (vert : E → Prop)
+    [DecidablePred vert] (row col : E → R) (c : R) (C : Finset E) : ZMod 2 :=
+  ∑ j, ∑ e ∈ C, (if vert e ∧ row e = c ∧ col e = j then (1 : ZMod 2) else 0)
+
 /-- 一つの台 `C_δ` と族の台 `C_i` の交差数の和は `h(δ) Σ_i v(δ_i) + v(δ) Σ_i h(δ_i)`（`𝔽₂`）。 -/
-theorem intersection_sum_seamParity_necSuf {W E Ih Iv : Type*} [DecidableEq E] [Fintype Ih]
-    [Fintype Iv] (ι : W → Type*) [∀ δ, Fintype (ι δ)] (edge : ∀ δ, ι δ → E)
-    (sH sV : E → ℕ) (indH : E → Ih → ZMod 2) (indV : E → Iv → ZMod 2)
-    -- 辺ごとの寄与と切断線の指示子の関係（`cutSum_support_eq_seamParity_necSuf` の `hind`）。
-    (hindH : ∀ e, ∑ i, indH e i = (sH e : ZMod 2))
-    (hindV : ∀ e, ∑ j, indV e j = (sV e : ZMod 2))
+theorem intersection_sum_seamParity_necSuf {W E R : Type*} [DecidableEq E] [Fintype R]
+    [DecidableEq R] (ι : W → Type*) [∀ δ, Fintype (ι δ)] (edge : ∀ δ, ι δ → E)
+    (horiz vert : E → Prop) [DecidablePred horiz] [DecidablePred vert] (row col : E → R) (c : R)
+    (sH sV : E → ℕ)
+    -- 切断線の指示子と座標の関係（`horizontalCutSum_support_eq_seamParity_necSuf` の `hs`）。
+    (hsH : ∀ e, (sH e : ZMod 2) = if horiz e ∧ col e = c then 1 else 0)
+    (hsV : ∀ e, (sV e : ZMod 2) = if vert e ∧ row e = c then 1 else 0)
     (even : Finset E → Prop) (I : Finset E → Finset E → ZMod 2)
     -- 辺の標識が相異なる閉歩道の台は偶辺鎖（`claim_disjoint_walk_mutual_crossing_intersection`）。
     (heven : ∀ δ, Function.Injective (edge δ) → even (univ.image (edge δ)))
     -- 偶辺鎖の交差数は切断線上の係数和で書ける（`claim_even_edge_chain_intersection`）。
     (hI : ∀ C D, even C → even D →
-      I C D = (∑ i, ∑ e ∈ C, indH e i) * (∑ j, ∑ e ∈ D, indV e j) +
-        (∑ j, ∑ e ∈ C, indV e j) * (∑ i, ∑ e ∈ D, indH e i))
+      I C D = horizontalCutSum horiz row col c C * verticalCutSum vert row col c D +
+        verticalCutSum vert row col c C * horizontalCutSum horiz row col c D)
     (δ : W) (hδ : Function.Injective (edge δ)) (δs : List W)
     (hδs : ∀ η ∈ δs, Function.Injective (edge η)) :
     ((δs.map fun η => univ.image (edge η)).map fun D => I (univ.image (edge δ)) D).sum =
@@ -128,19 +182,20 @@ theorem intersection_sum_seamParity_necSuf {W E Ih Iv : Type*} [DecidableEq E] [
           (∑ k, sV (edge δ k)) % 2 * ((∑ k, sH (edge η k)) % 2) : ℕ) : ZMod 2) := by
       calc I (univ.image (edge δ)) (univ.image (edge η))
           -- 台は偶辺鎖なので交差数は切断線上の係数和で書ける
-          = (∑ i, ∑ e ∈ univ.image (edge δ), indH e i) *
-                (∑ j, ∑ e ∈ univ.image (edge η), indV e j) +
-              (∑ j, ∑ e ∈ univ.image (edge δ), indV e j) *
-                (∑ i, ∑ e ∈ univ.image (edge η), indH e i) :=
+          = horizontalCutSum horiz row col c (univ.image (edge δ)) *
+                verticalCutSum vert row col c (univ.image (edge η)) +
+              verticalCutSum vert row col c (univ.image (edge δ)) *
+                horizontalCutSum horiz row col c (univ.image (edge η)) :=
             hI _ _ (heven δ hδ) (heven η hη)
           -- 切断線上の係数和は歩道の切断線偶奇
         _ = (((∑ k, sH (edge δ k)) % 2 : ℕ) : ZMod 2) * (((∑ k, sV (edge η k)) % 2 : ℕ) : ZMod 2) +
               (((∑ k, sV (edge δ k)) % 2 : ℕ) : ZMod 2) *
                 (((∑ k, sH (edge η k)) % 2 : ℕ) : ZMod 2) := by
-            rw [cutSum_support_eq_seamParity_necSuf (edge δ) hδ indH sH hindH,
-              cutSum_support_eq_seamParity_necSuf (edge η) hη indV sV hindV,
-              cutSum_support_eq_seamParity_necSuf (edge δ) hδ indV sV hindV,
-              cutSum_support_eq_seamParity_necSuf (edge η) hη indH sH hindH]
+            rw [horizontalCutSum, verticalCutSum, horizontalCutSum, verticalCutSum,
+              horizontalCutSum_support_eq_seamParity_necSuf (edge δ) hδ horiz row col c sH hsH,
+              verticalCutSum_support_eq_seamParity_necSuf (edge η) hη vert row col c sV hsV,
+              verticalCutSum_support_eq_seamParity_necSuf (edge δ) hδ vert row col c sV hsV,
+              horizontalCutSum_support_eq_seamParity_necSuf (edge η) hη horiz row col c sH hsH]
         _ = _ := by push_cast; ring
     simp only [List.map_cons, List.sum_cons]
     rw [ih hrest, hIη]
@@ -149,20 +204,21 @@ theorem intersection_sum_seamParity_necSuf {W E Ih Iv : Type*} [DecidableEq E] [
 
 /-- 「`claim_torus_quadratic_sign_polarization` の反復」: 辺の標識が相異なる歩道の族について
 `χ_{a,b}(⊕_i h(δ_i), ⊕_i v(δ_i)) = (−1)^{Σ_{i<j} I(C_i, C_j)} Π_i χ_{a,b}(h(δ_i), v(δ_i))`。 -/
-theorem walk_family_quadratic_sign_product_necSuf {K W E Ih Iv : Type*} [CommRing K]
-    [DecidableEq E] [Fintype Ih] [Fintype Iv] (a b : Bool)
+theorem walk_family_quadratic_sign_product_necSuf {K W E R : Type*} [CommRing K]
+    [DecidableEq E] [Fintype R] [DecidableEq R] (a b : Bool)
     (ι : W → Type*) [∀ δ, Fintype (ι δ)] (edge : ∀ δ, ι δ → E)
-    (sH sV : E → ℕ) (indH : E → Ih → ZMod 2) (indV : E → Iv → ZMod 2)
-    -- 辺ごとの寄与と切断線の指示子の関係（`cutSum_support_eq_seamParity_necSuf` の `hind`）。
-    (hindH : ∀ e, ∑ i, indH e i = (sH e : ZMod 2))
-    (hindV : ∀ e, ∑ j, indV e j = (sV e : ZMod 2))
+    (horiz vert : E → Prop) [DecidablePred horiz] [DecidablePred vert] (row col : E → R) (c : R)
+    (sH sV : E → ℕ)
+    -- 切断線の指示子と座標の関係（`horizontalCutSum_support_eq_seamParity_necSuf` の `hs`）。
+    (hsH : ∀ e, (sH e : ZMod 2) = if horiz e ∧ col e = c then 1 else 0)
+    (hsV : ∀ e, (sV e : ZMod 2) = if vert e ∧ row e = c then 1 else 0)
     (even : Finset E → Prop) (I : Finset E → Finset E → ZMod 2)
     -- 辺の標識が相異なる閉歩道の台は偶辺鎖（`claim_disjoint_walk_mutual_crossing_intersection`）。
     (heven : ∀ δ, Function.Injective (edge δ) → even (univ.image (edge δ)))
     -- 偶辺鎖の交差数は切断線上の係数和で書ける（`claim_even_edge_chain_intersection`）。
     (hI : ∀ C D, even C → even D →
-      I C D = (∑ i, ∑ e ∈ C, indH e i) * (∑ j, ∑ e ∈ D, indV e j) +
-        (∑ j, ∑ e ∈ C, indV e j) * (∑ i, ∑ e ∈ D, indH e i))
+      I C D = horizontalCutSum horiz row col c C * verticalCutSum vert row col c D +
+        verticalCutSum vert row col c C * horizontalCutSum horiz row col c D)
     (δs : List W)
     -- 各歩道の無向辺の標識は相異なる（主張の前提）。
     (hδs : ∀ δ ∈ δs, Function.Injective (edge δ)) :
@@ -239,7 +295,7 @@ theorem walk_family_quadratic_sign_product_necSuf {K W E Ih Iv : Type*} [CommRin
               (decide ((∑ k, sH (edge η k)) % 2 = 1))
               (decide ((∑ k, sV (edge η k)) % 2 = 1))) : ℤ) : K)).prod := by
           simp only [List.map_cons, walkPairIntersectionSum, List.prod_cons]
-          rw [intersection_sum_seamParity_necSuf ι edge sH sV indH indV hindH hindV even I heven hI
+          rw [intersection_sum_seamParity_necSuf ι edge horiz vert row col c sH sV hsH hsV even I heven hI
               δ hδ δs hrest, neg_one_pow_zmod_two_val_add_necSuf,
             neg_one_pow_natCast_zmod_two_val_necSuf]
           ring

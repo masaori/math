@@ -8,9 +8,10 @@
 - `mutualCrossing_parity`: 通過の対の和へ頂点の和を差し込み、分配して
   頂点ごとの半辺の使用回数の積の和にする（有限和）。
 - `vertexHalfEdgeUse_four_directions`: 各頂点で四つの半辺の使用回数の和は零（台が偶辺鎖であること）。
-本文の式変形の残りの二段（局所項の和を交差形式 `I_L` の和の形へ並べ替える段と、
-`claim_even_edge_chain_intersection` を引く段）は、前者がトーラスの座標の付け替えだけ、
-後者がその主張自身の必要十分版を持つので、ここには置かない。
+- `mutualCrossing_eq_intersection_necSuf`: 頂点を座標の対 `(i, j)` に取り、半辺の使用回数を台の係数で書き、
+  頂点の和を二重和に分け、`j` をずらして交差形式 `I_L` の和の形へ並べ替える（式変形の二行目まで）。
+本文の式変形の最後の段（`claim_even_edge_chain_intersection` を引く段）は、その主張自身の必要十分版を持つので、
+ここには置かない。導出はその主張の導出を引いて得る。
 
 格子・トーラス・辺の標識は取り去った。残した仮定と、その理由:
 - 方向を `ZMod 4` に置き、入辺は `a + 2`、出辺は `a'` の半辺を使うとする。四半辺のうち
@@ -19,6 +20,9 @@
   `b = 0, b' = 3`（左の半辺を共有する）で、横断しないのに局所項が一になる。
 - 係数は `𝔽₂`。`a = 0, a' = 1` と `b = 1, b' = 0` のように二本がともに曲がると、
   局所項の二つの真偽値がともに一になり、和 `2` を零と読む必要がある。
+- 座標は有限加法群 `G` の元の対。隣の座標へのずれ `o`（具体版では `1`）による係数のずらしと、
+  `j ↦ j - o` の全単射による和の付け替えに加法群が要る。`G` の乗法と `o = 1` は使わない。半辺と台の係数の対応（どの辺が頂点の左・上・下・右か）は
+  格子の幾何なので、使用回数と係数の等式として受ける。
 - 非後退 `a' ≠ a + 2` は仮定しない。局所の場合分けは、半辺が交わらなければ非後退なしで通る
   （具体版で非後退を使うのは、一歩の回転数が零であることを `a' = a` へ直す段だけである）。
 -/
@@ -120,5 +124,54 @@ theorem mutualCrossing_parity {I J V : Type*} [Fintype I] [Fintype J] [Fintype V
           vertexHalfEdgeUse p a a' v 1 * vertexHalfEdgeUse q b b' v 0) := by
           refine sum_congr rfl fun v _ => ?_
           simp only [vertexHalfEdgeUse, sum_mul_sum, ← sum_add_distrib]
+
+/-- 頂点の和を座標の二重和に分け、`j` を `o` だけずらして交差形式の和の形へ並べ替える。 -/
+theorem vertexSum_eq_coefficientIntersection_necSuf {G K : Type*} [AddCommGroup G] [Fintype G]
+    [NonUnitalNonAssocSemiring K] (o : G) (HC VC HD VD : G → G → K) :
+    (∑ v : G × G, (HC v.1 (v.2 - o) * VD (v.1 - o) v.2 + VC v.1 v.2 * HD v.1 v.2)) =
+      ∑ i : G, ∑ j : G, (HC i j * VD (i - o) (j + o) + VC i j * HD i j) := by
+  calc (∑ v : G × G, (HC v.1 (v.2 - o) * VD (v.1 - o) v.2 + VC v.1 v.2 * HD v.1 v.2))
+      -- 頂点の和を座標の二重和に分ける
+      = ∑ i : G, ∑ j : G, (HC i (j - o) * VD (i - o) j + VC i j * HD i j) :=
+        Fintype.sum_prod_type _
+      -- 第一項の `j` を `j - o ↦ j` で付け替える
+    _ = ∑ i : G, ∑ j : G, (HC i j * VD (i - o) (j + o) + VC i j * HD i j) := by
+        refine sum_congr rfl fun i _ => ?_
+        rw [sum_add_distrib, sum_add_distrib]
+        congr 1
+        exact Fintype.sum_equiv (Equiv.subRight o) _ _ (fun j => by simp)
+
+/-- 混合横断の指示子の和は、二つの台の交差形式に等しい（式変形の二行目まで）。 -/
+theorem mutualCrossing_eq_intersection_necSuf {I J G : Type*} [Fintype I] [Fintype J]
+    [AddCommGroup G] [Fintype G] [DecidableEq G]
+    (p : I → G × G) (q : J → G × G) (a a' : I → ZMod 4) (b b' : J → ZMod 4)
+    -- 共通の頂点で二本の使う半辺は交わらない（主張の前提「辺を共有しない」から）。
+    (hdisj : ∀ r s, p r = q s →
+      ∀ d, ¬ ((a r + 2 = d ∨ a' r = d) ∧ (b s + 2 = d ∨ b' s = d)))
+    (o : G) (HC VC HD VD : G → G → ZMod 2)
+    -- 頂点 `(i, j)` の左・下の半辺の使用回数は、一本目の台の横辺 `(i, j - o)`・縦辺 `(i, j)` の係数。
+    -- どの辺が頂点のどの向きの半辺かは格子の幾何なので削れない。
+    (hp2 : ∀ i j, vertexHalfEdgeUse p a a' (i, j) 2 = HC i (j - o))
+    (hp1 : ∀ i j, vertexHalfEdgeUse p a a' (i, j) 1 = VC i j)
+    -- 頂点 `(i, j)` の上・右の半辺の使用回数は、二本目の台の縦辺 `(i - o, j)`・横辺 `(i, j)` の係数。
+    (hq3 : ∀ i j, vertexHalfEdgeUse q b b' (i, j) 3 = VD (i - o) j)
+    (hq0 : ∀ i j, vertexHalfEdgeUse q b b' (i, j) 0 = HD i j) :
+    (∑ r, ∑ s, if p r = q s ∧ a' r = a r ∧ b' s = b s ∧
+        halfEdgeAxis (a r) ≠ halfEdgeAxis (b s) then (1 : ZMod 2) else 0) =
+      ∑ i : G, ∑ j : G, (HC i j * VD (i - o) (j + o) + VC i j * HD i j) := by
+  calc (∑ r, ∑ s, if p r = q s ∧ a' r = a r ∧ b' s = b s ∧
+        halfEdgeAxis (a r) ≠ halfEdgeAxis (b s) then (1 : ZMod 2) else 0)
+      -- 式変形の一行目: 頂点ごとの局所項の和
+      = ∑ v, (vertexHalfEdgeUse p a a' v 2 * vertexHalfEdgeUse q b b' v 3 +
+          vertexHalfEdgeUse p a a' v 1 * vertexHalfEdgeUse q b b' v 0) :=
+        mutualCrossing_parity p q a a' b b' hdisj
+      -- 半辺の使用回数を台の係数で書く
+    _ = ∑ v : G × G, (HC v.1 (v.2 - o) * VD (v.1 - o) v.2 + VC v.1 v.2 * HD v.1 v.2) := by
+        refine sum_congr rfl fun v _ => ?_
+        rcases v with ⟨i, j⟩
+        rw [hp2, hq3, hp1, hq0]
+      -- 座標の二重和に分けて `j` を付け替える
+    _ = ∑ i : G, ∑ j : G, (HC i j * VD (i - o) (j + o) + VC i j * HD i j) :=
+        vertexSum_eq_coefficientIntersection_necSuf o HC VC HD VD
 
 end Ising2DLambda.NecSuf.KacWard
