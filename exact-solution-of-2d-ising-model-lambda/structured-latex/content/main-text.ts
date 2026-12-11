@@ -83950,7 +83950,9 @@ P_{k+1}(\gamma)_{\mathrm{row}}
                     verification: ["sagemath/check/vertex-simple-plane-lift-distinct"],
                     lean: [
                       "Ising2DLambda.KacWard.vertexSimplePlaneLift_points_distinct",
-                      "Ising2DLambda.NecSuf.KacWard.lift_points_injective_of_projected_vertices_injective",
+                      "Ising2DLambda.KacWard.residueRepresentative_eq_of_add_mul_eq",
+                      "Ising2DLambda.NecSuf.KacWard.representative_eq_of_add_mul_eq_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.lift_points_injective_necSuf",
                       "Ising2DLambda.KacWard.vertexSimplePlaneLift_points_distinct_from_necSuf",
                     ],
                     statement: [
