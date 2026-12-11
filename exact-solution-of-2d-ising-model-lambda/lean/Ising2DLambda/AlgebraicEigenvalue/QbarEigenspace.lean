@@ -2,10 +2,8 @@
 章「固有値の代数性」の「固有空間と、固有空間がスカラー倍で閉じること」の具体版
 （人手証明と 1 対 1 に対応させる）。
 
-人手証明の正本は `structured-latex/content/main-text.ts`。このファイルは定義 1 件
-（`def_qbar_eigenspace`）と主張 1 件
-（`claim_qbar_eigenspace_smul`）に対応する。固有空間が和で閉じる主張は参照用ノートへ移し、
-その形式化は `lean/archive/algebraic-eigenvalue-unused-claims/` に置いた。
+人手証明の正本は `structured-latex/content/main-text.ts`。このファイルは零ベクトル、
+固有ベクトル、固有値、固有空間の定義と、固有空間がスカラー倍で閉じる主張に対応する。
 
   人手証明                                    このファイル
   固有空間 E_A(z)                             qbarEigenspace
@@ -26,6 +24,14 @@ namespace Ising2DLambda.AlgebraicEigenvalue
 open Ising2DLambda.TransferMatrix
 
 variable (L : ℕ) [NeZero L]
+
+noncomputable def qbarZeroVector : QbarRowVector L := fun _ => 0
+
+def IsQbarEigenvector (A : QbarRowMatrix L) (z : Qbar) (v : QbarRowVector L) : Prop :=
+  qbarAction L A v = qbarVectorSmul L z v ∧ v ≠ qbarZeroVector L
+
+def IsQbarEigenvalue (A : QbarRowMatrix L) (z : Qbar) : Prop :=
+  ∃ v : QbarRowVector L, IsQbarEigenvector L A z v
 
 /-- 固有空間 `E_A(z)`（`def_qbar_eigenspace`）。 -/
 def qbarEigenspace (A : QbarRowMatrix L) (z : Qbar) : Set (QbarRowVector L) :=

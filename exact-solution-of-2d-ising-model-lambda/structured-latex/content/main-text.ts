@@ -6919,6 +6919,36 @@ z^{n}
               ],
             },
           },
+                {
+                  role: "supporting",
+                  element: {
+                    kind: "elementGroup",
+                    id: "group_of_algebraic_eigenvalue_definition_qbar_zero_vector",
+                    focus: {
+                      id: "algebraic_eigenvalue_definition_qbar_zero_vector",
+                      kind: "definition",
+                      title: { text: "零ベクトル" },
+                      labels: ["def_qbar_zero_vector"],
+                      habitat: "Qbar",
+                      lean: ["Ising2DLambda.AlgebraicEigenvalue.qbarZeroVector"],
+                      verification: ["sagemath/check/qbar-eigenspace"],
+                      statement: [
+                        paragraph([
+                          "零ベクトル ",
+                          math(String.raw`o_{\mathcal{J}}\in V_{\mathcal{J}}`),
+                          "（", ref("def_qbar_vector"), "）を",
+                        ]),
+                        displayMath(String.raw`o_{\mathcal{J}}(u):=0\qquad(u\in \mathcal{J})`),
+                        paragraph([
+                          "で定める。右辺の ", math(String.raw`0`), " は ",
+                          math(String.raw`\overline{\mathbb{Q}}`),
+                          "（", ref("def_algebraic_numbers"), "）の零元である。",
+                          "実数体も複素数体も現れない。",
+                        ]),
+                      ],
+                    },
+                  },
+                },
           {
             role: "subsection",
             element: {
@@ -6932,6 +6962,101 @@ z^{n}
                   element: {
                     kind: "elementGroup",
                     id: "group_of_algebraic_eigenvalue_definition_qbar_eigenspace",
+                    beforeFocus: [
+                      {
+                        role: "prerequisiteDefinition",
+                        element:
+                          {
+                            id: "algebraic_eigenvalue_definition_qbar_eigenvector",
+                            kind: "definition",
+                            title: { text: "代数的数を成分とする行列の固有ベクトル" },
+                            labels: ["def_qbar_eigenvector"],
+                            habitat: "Qbar",
+                            lean: ["Ising2DLambda.AlgebraicEigenvalue.IsQbarEigenvector"],
+                            verification: ["sagemath/check/qbar-eigenspace"],
+                            statement: [
+                              paragraph([
+                                math(String.raw`A\in\mathrm{Mat}_{\mathcal{J}}(\overline{\mathbb{Q}})`),
+                                "（",
+                                ref("def_qbar_matrix"),
+                                "）と ",
+                                math(String.raw`z\in\overline{\mathbb{Q}}`),
+                                " と ",
+                                math(String.raw`v\in V_{\mathcal{J}}`),
+                                " について、",
+                              ]),
+                              displayMath(String.raw`A\cdot v=z\odot v\quad\text{かつ}\quad v\ne o_{\mathcal{J}}`),
+                              paragraph([
+                                "が成り立つとき、",
+                                math(String.raw`v`),
+                                " は ",
+                                math(String.raw`A`),
+                                " の ",
+                                math(String.raw`z`),
+                                " に属する固有ベクトルであるという（点は ",
+                                ref("def_qbar_matrix_action"),
+                                "、",
+                                math(String.raw`\odot`),
+                                " は ",
+                                ref("def_qbar_vector_smul"),
+                                "、",
+                                math(String.raw`o_{\mathcal{J}}`),
+                                " は ",
+                                ref("def_qbar_zero_vector"),
+                                "）。",
+                                "零ベクトルを除くのは、除かないと任意の ",
+                                math(String.raw`z`),
+                                " について ",
+                                math(String.raw`o_{\mathcal{J}}`),
+                                " が条件を満たしてしまい、",
+                                math(String.raw`z`),
+                                " が ",
+                                math(String.raw`A`),
+                                " から何も決まらなくなるためである。",
+                              ]),
+                            ],
+                          },
+                      },
+                      {
+                        role: "prerequisiteDefinition",
+                        element:
+                          {
+                            id: "algebraic_eigenvalue_definition_qbar_eigenvalue",
+                            kind: "definition",
+                            title: { text: "代数的数を成分とする行列の固有値" },
+                            labels: ["def_qbar_eigenvalue"],
+                            habitat: "Qbar",
+                            lean: ["Ising2DLambda.AlgebraicEigenvalue.IsQbarEigenvalue"],
+                            verification: ["sagemath/check/qbar-eigenspace"],
+                            statement: [
+                              paragraph([
+                                math(String.raw`A\in\mathrm{Mat}_{\mathcal{J}}(\overline{\mathbb{Q}})`),
+                                " と ",
+                                math(String.raw`z\in\overline{\mathbb{Q}}`),
+                                " について、",
+                                math(String.raw`z`),
+                                " に属する ",
+                                math(String.raw`A`),
+                                " の固有ベクトル（",
+                                ref("def_qbar_eigenvector"),
+                                "）が少なくとも 1 つ存在するとき、",
+                                math(String.raw`z`),
+                                " は ",
+                                math(String.raw`A`),
+                                " の固有値であるという。",
+                              ]),
+                              paragraph([
+                                "固有ベクトルは ",
+                                math(String.raw`V_{\mathcal{J}}`),
+                                " の元、固有値は ",
+                                math(String.raw`\overline{\mathbb{Q}}`),
+                                " の元であり、別の集合の対象である。",
+                                "実数体も複素数体も現れない。",
+                              ]),
+                            ],
+                          },
+                      },
+                    ],
                     focus:
                       {
                         id: "algebraic_eigenvalue_definition_qbar_eigenspace",
@@ -7225,6 +7350,188 @@ z^{n}
                             " から始めるのは、その出発点が ",
                             ref("claim_qbar_identity_action"),
                             " でそのまま済むためである。",
+                            "実数体も複素数体も現れない。",
+                          ]),
+                        ],
+                      },
+                  },
+                },
+                {
+                  role: "supporting",
+                  element: {
+                    kind: "elementGroup",
+                    id: "group_of_algebraic_eigenvalue_claim_qbar_eigenvector_pow",
+                    focus:
+                      {
+                        id: "algebraic_eigenvalue_claim_qbar_eigenvector_pow",
+                        kind: "claim",
+                        title: { text: "固有ベクトルへ行列の冪を作用させると、固有値の冪のスカラー倍になる" },
+                        labels: ["claim_qbar_eigenvector_pow"],
+                        habitat: "Qbar",
+                        lean: [
+                          "Ising2DLambda.AlgebraicEigenvalue.qbarAction_pow_smul",
+                          "Ising2DLambda.NecSuf.AlgebraicEigenvalue.action_pow_smul_necSuf",
+                          "Ising2DLambda.AlgebraicEigenvalue.qbarAction_pow_smul_from_necSuf",
+                        ],
+                        verification: ["sagemath/check/qbar-eigenvector-pow"],
+                        statement: [
+                          paragraph([
+                            math(String.raw`A\in\mathrm{Mat}_{\mathcal{J}}(\overline{\mathbb{Q}})`),
+                            "（",
+                            ref("def_qbar_matrix"),
+                            "）と ",
+                            math(String.raw`v\in V_{\mathcal{J}}`),
+                            "（",
+                            ref("def_qbar_vector"),
+                            "）と ",
+                            math(String.raw`z\in\overline{\mathbb{Q}}`),
+                            "（",
+                            ref("def_algebraic_numbers"),
+                            "）が ",
+                            math(String.raw`A\cdot v=z\odot v`),
+                            " を満たすとする。このとき任意の ",
+                            math(String.raw`k\in\mathbb{N}`),
+                            " について",
+                          ]),
+                          displayMath(String.raw`A^{k}\cdot v=z^{k}\odot v`),
+                          paragraph([
+                            "が成り立つ（左辺の冪は ",
+                            ref("def_qbar_matrix_power"),
+                            "、点は ",
+                            ref("def_qbar_matrix_action"),
+                            "、",
+                            math(String.raw`\odot`),
+                            " は ",
+                            ref("def_qbar_vector_smul"),
+                            "、右辺の ",
+                            math(String.raw`z^{k}`),
+                            " は ",
+                            math(String.raw`\overline{\mathbb{Q}}`),
+                            " の積の反復で ",
+                            math(String.raw`z^{0}=1`),
+                            "・",
+                            math(String.raw`z^{k+1}=z^{k}z`),
+                            " と約束したもの（",
+                            ref("def_root_of_unity_set"),
+                            "）である）。",
+                          ]),
+                          paragraph([
+                            "仮定は ",
+                            ref("def_qbar_eigenvector"),
+                            " の 2 条件のうち等式の側だけである。",
+                            math(String.raw`v\ne o_{\mathcal{J}}`),
+                            " は使わないので、",
+                            math(String.raw`z`),
+                            " に属する固有ベクトルにはこの主張がそのまま当たる。",
+                          ]),
+                        ],
+                        proof: [
+                          paragraph([
+                            "準備として、スカラー倍についての 2 つの等式を作る。",
+                            "第一に、任意の ",
+                            math(String.raw`w\in V_{\mathcal{J}}`),
+                            " と任意の ",
+                            math(String.raw`u\in \mathcal{J}`),
+                            " について",
+                          ]),
+                          displayMath(String.raw`\begin{aligned}
+(1\odot w)(u)
+&=1\,w(u)
+&&\bigl(\because\ \blkref{def_qbar_vector_smul}\bigr)\\
+&=w(u)
+&&\bigl(\because\ \overline{\mathbb{Q}}\ \text{の単位元との積}\bigr)
+\end{aligned}`),
+                          paragraph([
+                            math(String.raw`u`),
+                            " は任意なので、写像の等号として",
+                          ]),
+                          displayMath(String.raw`1\odot w=w\qquad\bigl(\because\ \mathcal{J}\text{ の各元で値が等しい}\bigr)`),
+                          paragraph([
+                            "第二に、任意の ",
+                            math(String.raw`y,z\in\overline{\mathbb{Q}}`),
+                            " と任意の ",
+                            math(String.raw`w\in V_{\mathcal{J}}`),
+                            " と任意の ",
+                            math(String.raw`u\in \mathcal{J}`),
+                            " について",
+                          ]),
+                          displayMath(String.raw`\begin{aligned}
+\bigl((y\,z)\odot w\bigr)(u)
+&=(y\,z)\,w(u)
+&&\bigl(\because\ \blkref{def_qbar_vector_smul}\bigr)\\
+&=y\,\bigl(z\,w(u)\bigr)
+&&\bigl(\because\ \overline{\mathbb{Q}}\ \text{の積の結合則}\bigr)\\
+&=y\,\bigl((z\odot w)(u)\bigr)
+&&\bigl(\because\ \blkref{def_qbar_vector_smul}\bigr)\\
+&=\bigl(y\odot(z\odot w)\bigr)(u)
+&&\bigl(\because\ \blkref{def_qbar_vector_smul}\bigr)
+\end{aligned}`),
+                          paragraph([
+                            math(String.raw`u`),
+                            " は任意なので、写像の等号として",
+                          ]),
+                          displayMath(String.raw`(y\,z)\odot w=y\odot(z\odot w)\qquad\bigl(\because\ \mathcal{J}\text{ の各元で値が等しい}\bigr)`),
+                          paragraph([
+                            math(String.raw`A`),
+                            " と ",
+                            math(String.raw`v`),
+                            " と ",
+                            math(String.raw`z`),
+                            " を固定し、",
+                            math(String.raw`k`),
+                            " についての帰納法で示す。",
+                          ]),
+                          paragraph([
+                            math(String.raw`k=0`),
+                            " の場合。",
+                          ]),
+                          displayMath(String.raw`\begin{aligned}
+A^{0}\cdot v
+&=I^{\overline{\mathbb{Q}}}_{\mathcal{J}}\cdot v
+&&\bigl(\because\ \blkref{def_qbar_matrix_power}\bigr)\\
+&=v
+&&\bigl(\because\ \blkref{claim_qbar_identity_action}\bigr)\\
+&=1\odot v
+&&\bigl(\because\ \text{準備の第 1 の等式}\bigr)\\
+&=z^{0}\odot v
+&&\bigl(\because\ z^{0}=1\ \text{の約束と}\ \blkref{def_root_of_unity_set}\bigr)
+\end{aligned}`),
+                          paragraph([
+                            math(String.raw`k`),
+                            " の場合に ",
+                            math(String.raw`A^{k}\cdot v=z^{k}\odot v`),
+                            " が成り立つとして、",
+                            math(String.raw`k+1`),
+                            " の場合を示す。",
+                          ]),
+                          displayMath(String.raw`\begin{aligned}
+A^{k+1}\cdot v
+&=\bigl(A\,A^{k}\bigr)\cdot v
+&&\bigl(\because\ \blkref{def_qbar_matrix_power}\bigr)\\
+&=A\cdot\bigl(A^{k}\cdot v\bigr)
+&&\bigl(\because\ \blkref{claim_qbar_action_product}\bigr)\\
+&=A\cdot\bigl(z^{k}\odot v\bigr)
+&&\bigl(\because\ \text{帰納法の仮定}\bigr)\\
+&=z^{k}\odot\bigl(A\cdot v\bigr)
+&&\bigl(\because\ \blkref{claim_qbar_action_smul}\bigr)\\
+&=z^{k}\odot\bigl(z\odot v\bigr)
+&&\bigl(\because\ \text{仮定}\ A\cdot v=z\odot v\bigr)\\
+&=\bigl(z^{k}z\bigr)\odot v
+&&\bigl(\because\ \text{準備の第 2 の等式}\bigr)\\
+&=z^{k+1}\odot v
+&&\bigl(\because\ z^{k+1}=z^{k}z\ \text{の約束と}\ \blkref{def_root_of_unity_set}\bigr)
+\end{aligned}`),
+                          paragraph([
+                            "よって任意の ",
+                            math(String.raw`k\in\mathbb{N}`),
+                            " について主張が成り立つ。",
+                          ]),
+                          paragraph([
+                            "この段が ",
+                            math(String.raw`\overline{\mathbb{Q}}`),
+                            " について使っているのは、単位元との積と積の結合則だけである",
+                            "（準備の 2 つの等式でだけ使う。逆元も、可換性も、体であることも使わない）。",
+                            "行列については上の各行で引いた 3 つの主張だけを使う。",
                             "実数体も複素数体も現れない。",
                           ]),
                         ],
@@ -8690,6 +8997,470 @@ A\cdot P_{A,z}(v)
                         ]),
                       ],
                     },
+                  },
+                },
+              ],
+            },
+          },
+          {
+            role: "subsection",
+            element: {
+              kind: "section",
+              id: "tools_heading_algebraic_eigenvalue_heading_matrix_evaluation",
+              labels: [],
+              title: { text: "代数的数を成分とする行列の積の結合性と冪" },
+              children: [
+                {
+                  role: "primary",
+                  element: {
+                    kind: "elementGroup",
+                    id: "group_of_algebraic_eigenvalue_claim_qbar_smul_eq_zero",
+                    beforeFocus: [
+                      {
+                        role: "supportingClaim",
+                        element:
+                          {
+                            id: "algebraic_eigenvalue_claim_qbar_matrix_product_assoc",
+                            kind: "claim",
+                            title: { text: "代数的数を成分とする行列の積は結合的である" },
+                            labels: ["claim_qbar_matrix_product_assoc"],
+                            habitat: "Qbar",
+                            lean: [
+                              "Ising2DLambda.AlgebraicEigenvalue.qbarMatrixProduct_assoc",
+                              "Ising2DLambda.NecSuf.AlgebraicEigenvalue.action_product_necSuf",
+                              "Ising2DLambda.AlgebraicEigenvalue.qbarMatrixProduct_assoc_from_necSuf",
+                            ],
+                            verification: ["sagemath/check/qbar-matrix-product-assoc"],
+                            statement: [
+                              paragraph([
+                                math(String.raw`A,B,C\in\mathrm{Mat}_{\mathcal{J}}(\overline{\mathbb{Q}})`),
+                                "（",
+                                ref("def_qbar_matrix"),
+                                "）を任意に取る。このとき",
+                              ]),
+                              displayMath(String.raw`(AB)C=A(BC)`),
+                              paragraph([
+                                "が成り立つ（積はいずれも ",
+                                ref("def_qbar_matrix_product"),
+                                "）。",
+                              ]),
+                            ],
+                            proof: [
+                              paragraph([
+                                ref("def_qbar_matrix"),
+                                " の行列は ",
+                                math(String.raw`\mathcal{J}\times \mathcal{J}`),
+                                " から ",
+                                math(String.raw`\overline{\mathbb{Q}}`),
+                                " への写像なので、2 つの行列が等しいこととすべての成分が等しいことは同じである。",
+                                math(String.raw`u,u'''\in \mathcal{J}`),
+                                " を任意に取る。",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+\bigl((AB)C\bigr)_{u,u'''}
+&=\sum_{u''\in \mathcal{J}}(AB)_{u,u''}\,C_{u'',u'''}
+&&(\because\ \blkref{def_qbar_matrix_product})\\
+&=\sum_{u''\in \mathcal{J}}\Bigl(\sum_{u'\in \mathcal{J}}A_{u,u'}\,B_{u',u''}\Bigr)C_{u'',u'''}
+&&(\because\ \blkref{def_qbar_matrix_product})\\
+&=\sum_{u''\in \mathcal{J}}\ \sum_{u'\in \mathcal{J}}\bigl(A_{u,u'}\,B_{u',u''}\bigr)C_{u'',u'''}
+&&(\because\ \text{有限和と元の積についての分配則})\\
+&=\sum_{u''\in \mathcal{J}}\ \sum_{u'\in \mathcal{J}}A_{u,u'}\bigl(B_{u',u''}\,C_{u'',u'''}\bigr)
+&&(\because\ \text{積の結合則})\\
+&=\sum_{u'\in \mathcal{J}}\ \sum_{u''\in \mathcal{J}}A_{u,u'}\bigl(B_{u',u''}\,C_{u'',u'''}\bigr)
+&&(\because\ \text{有限和の順序の入れ替え})\\
+&=\sum_{u'\in \mathcal{J}}A_{u,u'}\sum_{u''\in \mathcal{J}}B_{u',u''}\,C_{u'',u'''}
+&&(\because\ \text{元と有限和の積についての分配則})\\
+&=\sum_{u'\in \mathcal{J}}A_{u,u'}\,(BC)_{u',u'''}
+&&(\because\ \blkref{def_qbar_matrix_product})\\
+&=\bigl(A(BC)\bigr)_{u,u'''}
+&&(\because\ \blkref{def_qbar_matrix_product})
+\end{aligned}`),
+                              paragraph([
+                                math(String.raw`u`),
+                                " と ",
+                                math(String.raw`u'''`),
+                                " は任意なので、2 つの行列のすべての成分が等しく、主張が成り立つ。",
+                              ]),
+                              paragraph([
+                                "この段が ",
+                                math(String.raw`\overline{\mathbb{Q}}`),
+                                " について使っているのは、積の結合則と、有限和と元の積についての分配則（両側）だけである",
+                                "（積の可換性も、単位元も、加法の逆元も、零元でない元の逆元も、体であることも使っていない）。",
+                                "有限和の順序の入れ替えが使えるのは、固定した添字集合 ",
+                                math(String.raw`\mathcal{J}`),
+                                " が有限集合であり（",
+                                ref("def_qbar_matrix"),
+                                "）、加法が可換かつ結合的だからである。",
+                                "現れるのは ",
+                                math(String.raw`\overline{\mathbb{Q}}`),
+                                " の元と有限和・有限積だけであり、実数体も複素数体も現れない。",
+                              ]),
+                            ],
+                          },
+                      },
+                      {
+                        role: "supportingClaim",
+                        element:
+                          {
+                            id: "algebraic_eigenvalue_claim_qbar_identity_matrix_unit",
+                            kind: "claim",
+                            title: { text: "代数的数を成分とする単位行列は積の単位元である" },
+                            labels: ["claim_qbar_identity_matrix_unit"],
+                            habitat: "Qbar",
+                            lean: [
+                              "Ising2DLambda.AlgebraicEigenvalue.qbarIdentityMatrix_mul",
+                              "Ising2DLambda.AlgebraicEigenvalue.qbarMatrix_mul_qbarIdentityMatrix",
+                              "Ising2DLambda.NecSuf.AlgebraicEigenvalue.identity_action_right_necSuf",
+                              "Ising2DLambda.AlgebraicEigenvalue.qbarIdentityMatrix_mul_from_necSuf",
+                              "Ising2DLambda.AlgebraicEigenvalue.qbarMatrix_mul_qbarIdentityMatrix_from_necSuf",
+                            ],
+                            verification: ["sagemath/check/qbar-identity-matrix-unit"],
+                            statement: [
+                              paragraph([
+                                math(String.raw`A\in\mathrm{Mat}_{\mathcal{J}}(\overline{\mathbb{Q}})`),
+                                "（",
+                                ref("def_qbar_matrix"),
+                                "）を任意に取る。このとき",
+                              ]),
+                              displayMath(String.raw`I^{\overline{\mathbb{Q}}}_{\mathcal{J}}\,A=A\qquad\text{かつ}\qquad A\,I^{\overline{\mathbb{Q}}}_{\mathcal{J}}=A`),
+                              paragraph([
+                                "が成り立つ（単位行列は ",
+                                ref("def_qbar_identity_matrix"),
+                                "、積は ",
+                                ref("def_qbar_matrix_product"),
+                                "）。",
+                              ]),
+                              paragraph([
+                                "これは ",
+                                ref("claim_qbar_identity_action"),
+                                "（単位行列の作用が列ベクトルを動かさないこと）とは別の主張である。",
+                                "あちらは行列 1 つと列ベクトル 1 つ、こちらは行列 2 つについての等式であり、",
+                                "右から掛ける側は列ベクトルへの作用としては書けない。",
+                              ]),
+                            ],
+                            proof: [
+                              paragraph([
+                                ref("def_qbar_matrix"),
+                                " の行列は ",
+                                math(String.raw`\mathcal{J}\times \mathcal{J}`),
+                                " から ",
+                                math(String.raw`\overline{\mathbb{Q}}`),
+                                " への写像なので、2 つの行列が等しいこととすべての成分が等しいことは同じである。",
+                                math(String.raw`u,u''\in \mathcal{J}`),
+                                " を任意に取る。",
+                              ]),
+                              paragraph(["左から掛ける側。"]),
+                              displayMath(String.raw`\begin{aligned}
+\bigl(I^{\overline{\mathbb{Q}}}_{\mathcal{J}}\,A\bigr)_{u,u''}
+&=\sum_{u'\in \mathcal{J}}\bigl(I^{\overline{\mathbb{Q}}}_{\mathcal{J}}\bigr)_{u,u'}\,A_{u',u''}
+&&(\because\ \blkref{def_qbar_matrix_product})\\
+&=\bigl(I^{\overline{\mathbb{Q}}}_{\mathcal{J}}\bigr)_{u,u}\,A_{u,u''}
++\sum_{\substack{u'\in \mathcal{J}\\ u'\ne u}}\bigl(I^{\overline{\mathbb{Q}}}_{\mathcal{J}}\bigr)_{u,u'}\,A_{u',u''}
+&&(\because\ \text{有限和から }u'=u\text{ の 1 項を分ける})\\
+&=1\cdot A_{u,u''}+\sum_{\substack{u'\in \mathcal{J}\\ u'\ne u}}0\cdot A_{u',u''}
+&&(\because\ \blkref{def_qbar_identity_matrix})\\
+&=A_{u,u''}+\sum_{\substack{u'\in \mathcal{J}\\ u'\ne u}}0\cdot A_{u',u''}
+&&(\because\ \text{単位元との積})\\
+&=A_{u,u''}+\sum_{\substack{u'\in \mathcal{J}\\ u'\ne u}}0
+&&(\because\ \text{零元との積})\\
+&=A_{u,u''}+0
+&&(\because\ \text{零元だけの有限和は零元である})\\
+&=A_{u,u''}
+&&(\because\ \text{零元を足しても変わらない})
+\end{aligned}`),
+                              paragraph([
+                                "右から掛ける側。分けるのは ",
+                                math(String.raw`u'=u''`),
+                                " の項であり、単位行列の成分は第 2 添字が第 1 添字に等しいときに ",
+                                math(String.raw`1`),
+                                " なので、残る項では第 2 添字 ",
+                                math(String.raw`u''`),
+                                " が第 1 添字 ",
+                                math(String.raw`u'`),
+                                " と異なる。",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+\bigl(A\,I^{\overline{\mathbb{Q}}}_{\mathcal{J}}\bigr)_{u,u''}
+&=\sum_{u'\in \mathcal{J}}A_{u,u'}\,\bigl(I^{\overline{\mathbb{Q}}}_{\mathcal{J}}\bigr)_{u',u''}
+&&(\because\ \blkref{def_qbar_matrix_product})\\
+&=A_{u,u''}\,\bigl(I^{\overline{\mathbb{Q}}}_{\mathcal{J}}\bigr)_{u'',u''}
++\sum_{\substack{u'\in \mathcal{J}\\ u'\ne u''}}A_{u,u'}\,\bigl(I^{\overline{\mathbb{Q}}}_{\mathcal{J}}\bigr)_{u',u''}
+&&(\because\ \text{有限和から }u'=u''\text{ の 1 項を分ける})\\
+&=A_{u,u''}\cdot1+\sum_{\substack{u'\in \mathcal{J}\\ u'\ne u''}}A_{u,u'}\cdot0
+&&(\because\ \blkref{def_qbar_identity_matrix})\\
+&=A_{u,u''}+\sum_{\substack{u'\in \mathcal{J}\\ u'\ne u''}}A_{u,u'}\cdot0
+&&(\because\ \text{単位元との積})\\
+&=A_{u,u''}+\sum_{\substack{u'\in \mathcal{J}\\ u'\ne u''}}0
+&&(\because\ \text{零元との積})\\
+&=A_{u,u''}+0
+&&(\because\ \text{零元だけの有限和は零元である})\\
+&=A_{u,u''}
+&&(\because\ \text{零元を足しても変わらない})
+\end{aligned}`),
+                              paragraph([
+                                math(String.raw`u`),
+                                " と ",
+                                math(String.raw`u''`),
+                                " は任意なので、2 つの等式のいずれも全成分で成り立ち、主張が成り立つ。",
+                              ]),
+                              paragraph([
+                                "この段が ",
+                                math(String.raw`\overline{\mathbb{Q}}`),
+                                " について使っているのは、単位元との積・零元との積・零元との和だけである",
+                                "（積の可換性も、積の結合則も、分配則も、加法の逆元も、零元でない元の逆元も、",
+                                "体であることも使っていない）。",
+                                "ただし左から掛ける側が使うのは ",
+                                math(String.raw`1\cdot a=a`),
+                                " と ",
+                                math(String.raw`0\cdot a=0`),
+                                "、右から掛ける側が使うのは ",
+                                math(String.raw`a\cdot1=a`),
+                                " と ",
+                                math(String.raw`a\cdot0=0`),
+                                " であり、積の可換性を使わない以上この 2 組は別々に要る。",
+                                math(String.raw`\mathcal{J}`),
+                                " について使っているのは、有限集合であることと 2 元の相等が判定できることの 2 つだけである。",
+                                "実数体も複素数体も現れない。",
+                              ]),
+                            ],
+                          },
+                      },
+                      {
+                        role: "supportingClaim",
+                        element:
+                          {
+                            id: "algebraic_eigenvalue_claim_qbar_matrix_pow_succ_right",
+                            kind: "claim",
+                            title: { text: "代数的数を成分とする行列の冪は右から掛けても得られる" },
+                            labels: ["claim_qbar_matrix_pow_succ_right"],
+                            habitat: "Qbar",
+                            lean: [
+                              "Ising2DLambda.AlgebraicEigenvalue.qbarMatrixPow_succ_right",
+                              "Ising2DLambda.NecSuf.AlgebraicEigenvalue.pow_succ_right_necSuf",
+                              "Ising2DLambda.AlgebraicEigenvalue.qbarMatrixPow_succ_right_from_necSuf",
+                            ],
+                            verification: ["sagemath/check/qbar-matrix-pow-succ-right"],
+                            statement: [
+                              paragraph([
+                                math(String.raw`A\in\mathrm{Mat}_{\mathcal{J}}(\overline{\mathbb{Q}})`),
+                                "（",
+                                ref("def_qbar_matrix"),
+                                "）と ",
+                                math(String.raw`k\in\mathbb{N}`),
+                                " を任意に取る。このとき",
+                              ]),
+                              displayMath(String.raw`A^{k+1}=A^{k}A`),
+                              paragraph([
+                                "が成り立つ（冪は ",
+                                ref("def_qbar_matrix_power"),
+                                "、積は ",
+                                ref("def_qbar_matrix_product"),
+                                "）。",
+                              ]),
+                              paragraph([
+                                ref("def_qbar_matrix_power"),
+                                " の冪は ",
+                                math(String.raw`A^{k+1}:=A\,A^{k}`),
+                                " と左から掛けて定めてあるので、右から掛けた形は定義ではなく主張である。",
+                                "これが要るのは、成分ごとの評価が冪を保つことを ",
+                                math(String.raw`k`),
+                                " についての帰納法で示すときに、右から掛ける形と一歩の向きを揃える必要があるためである",
+                                "（評価そのものは、この節の外で整係数多項式を成分とする行列に対して定める）。",
+                              ]),
+                            ],
+                            proof: [
+                              paragraph([
+                                math(String.raw`A`),
+                                " を固定し、",
+                                math(String.raw`k`),
+                                " についての帰納法で示す。",
+                              ]),
+                              paragraph([
+                                math(String.raw`k=0`),
+                                " のとき。",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+A^{0+1}
+&=A\,A^{0}
+&&(\because\ \blkref{def_qbar_matrix_power})\\
+&=A\,I^{\overline{\mathbb{Q}}}_{\mathcal{J}}
+&&(\because\ \blkref{def_qbar_matrix_power})\\
+&=A
+&&(\because\ \blkref{claim_qbar_identity_matrix_unit})\\
+&=I^{\overline{\mathbb{Q}}}_{\mathcal{J}}\,A
+&&(\because\ \blkref{claim_qbar_identity_matrix_unit})\\
+&=A^{0}A
+&&(\because\ \blkref{def_qbar_matrix_power})
+\end{aligned}`),
+                              paragraph([
+                                math(String.raw`k`),
+                                " について ",
+                                math(String.raw`A^{k+1}=A^{k}A`),
+                                " が成り立つとする（帰納法の仮定）。",
+                                math(String.raw`k+1`),
+                                " のとき。",
+                              ]),
+                              displayMath(String.raw`\begin{aligned}
+A^{(k+1)+1}
+&=A\,A^{k+1}
+&&(\because\ \blkref{def_qbar_matrix_power})\\
+&=A\,\bigl(A^{k}A\bigr)
+&&(\because\ \text{帰納法の仮定})\\
+&=\bigl(A\,A^{k}\bigr)A
+&&(\because\ \blkref{claim_qbar_matrix_product_assoc})\\
+&=A^{k+1}A
+&&(\because\ \blkref{def_qbar_matrix_power})
+\end{aligned}`),
+                              paragraph([
+                                "以上より、任意の ",
+                                math(String.raw`k\in\mathbb{N}`),
+                                " について主張が成り立つ。",
+                              ]),
+                              paragraph([
+                                "この段が ",
+                                math(String.raw`\overline{\mathbb{Q}}`),
+                                " について使っているのは、",
+                                ref("claim_qbar_matrix_product_assoc"),
+                                " と ",
+                                ref("claim_qbar_identity_matrix_unit"),
+                                " の 2 つだけである",
+                                "（成分の性質は、その 2 つの主張が要求するもの以上には使っていない）。",
+                                "とくに、出発点で単位行列を左右の両側から掛けるので、",
+                                ref("claim_qbar_identity_matrix_unit"),
+                                " の左右 2 つの等式がどちらも要る。実数体も複素数体も現れない。",
+                              ]),
+                            ],
+                          },
+                      },
+                    ],
+                    focus:
+                      {
+                        id: "algebraic_eigenvalue_claim_qbar_smul_eq_zero",
+                        kind: "claim",
+                        title: { text: "零でない列ベクトルのスカラー倍が零ベクトルならば、スカラーは 0 である" },
+                        labels: ["claim_qbar_smul_eq_zero"],
+                        habitat: "Qbar",
+                        lean: [
+                          "Ising2DLambda.AlgebraicEigenvalue.qbarSmul_eq_zero",
+                          "Ising2DLambda.NecSuf.AlgebraicEigenvalue.smul_eq_zero_necSuf",
+                          "Ising2DLambda.AlgebraicEigenvalue.qbarSmul_eq_zero_from_necSuf",
+                        ],
+                        verification: ["sagemath/check/qbar-smul-eq-zero"],
+                        statement: [
+                          paragraph([
+                            math(String.raw`z\in\overline{\mathbb{Q}}`),
+                            "（",
+                            ref("def_algebraic_numbers"),
+                            "）と ",
+                            math(String.raw`v\in V_{\mathcal{J}}`),
+                            "（",
+                            ref("def_qbar_vector"),
+                            "）を任意に取る。",
+                            math(String.raw`z\odot v=o_{\mathcal{J}}`),
+                            "（",
+                            ref("def_qbar_vector_smul"),
+                            "、",
+                            ref("def_qbar_zero_vector"),
+                            "）かつ ",
+                            math(String.raw`v\ne o_{\mathcal{J}}`),
+                            " ならば ",
+                            math(String.raw`z=0`),
+                            " である（",
+                            math(String.raw`0`),
+                            " は ",
+                            math(String.raw`\overline{\mathbb{Q}}`),
+                            " の零元）。",
+                          ]),
+                          paragraph([
+                            math(String.raw`v\ne o_{\mathcal{J}}`),
+                            " という仮定は落とせない。",
+                            math(String.raw`v=o_{\mathcal{J}}`),
+                            " のときは任意の ",
+                            math(String.raw`z`),
+                            " について ",
+                            math(String.raw`z\odot v=o_{\mathcal{J}}`),
+                            " が成り立つからである。",
+                          ]),
+                        ],
+                        proof: [
+                          paragraph([
+                            math(String.raw`V_{\mathcal{J}}`),
+                            " の元は ",
+                            math(String.raw`\mathcal{J}`),
+                            " から ",
+                            math(String.raw`\overline{\mathbb{Q}}`),
+                            " への写像であり（",
+                            ref("def_qbar_vector"),
+                            "）、2 つの写像が等しいことは各点で値が等しいことである。",
+                            "したがって ",
+                            math(String.raw`v\ne o_{\mathcal{J}}`),
+                            " から、",
+                            math(String.raw`v(u_1)\ne o_{\mathcal{J}}(u_1)`),
+                            " を満たす ",
+                            math(String.raw`u_1\in \mathcal{J}`),
+                            " が存在する（",
+                            ref("def_qbar_matrix"),
+                            "）。この ",
+                            math(String.raw`u_1`),
+                            " を 1 つ固定する。",
+                          ]),
+                          displayMath(String.raw`\begin{aligned}
+v(u_1)&\ne o_{\mathcal{J}}(u_1)
+&&(\because\ u_1\ \text{の取り方})\\
+&=0
+&&(\because\ \blkref{def_qbar_zero_vector})
+\end{aligned}`),
+                          paragraph([
+                            "すなわち ",
+                            math(String.raw`v(u_1)\ne0`),
+                            " である。次に、この点での値を計算する。",
+                          ]),
+                          displayMath(String.raw`\begin{aligned}
+z\,v(u_1)
+&=(z\odot v)(u_1)
+&&(\because\ \blkref{def_qbar_vector_smul})\\
+&=o_{\mathcal{J}}(u_1)
+&&(\because\ \text{仮定}\ z\odot v=o_{\mathcal{J}})\\
+&=0
+&&(\because\ \blkref{def_qbar_zero_vector})
+\end{aligned}`),
+                          paragraph([
+                            math(String.raw`\overline{\mathbb{Q}}`),
+                            " は体なので ",
+                            math(String.raw`v(u_1)`),
+                            " は積についての逆元 ",
+                            math(String.raw`v(u_1)^{-1}\in\overline{\mathbb{Q}}`),
+                            " を持つ（",
+                            ref("def_algebraic_numbers"),
+                            "。",
+                            math(String.raw`v(u_1)\ne0`),
+                            " は上で示した）。",
+                          ]),
+                          displayMath(String.raw`\begin{aligned}
+z&=z\cdot1
+&&(\because\ 1\ \text{は積の単位元})\\
+&=z\cdot\bigl(v(u_1)\,v(u_1)^{-1}\bigr)
+&&(\because\ v(u_1)^{-1}\ \text{は}\ v(u_1)\ \text{の積についての逆元})\\
+&=\bigl(z\,v(u_1)\bigr)\,v(u_1)^{-1}
+&&(\because\ \text{積の結合則})\\
+&=0\cdot v(u_1)^{-1}
+&&(\because\ \text{上の鎖で得た}\ z\,v(u_1)=0)\\
+&=0
+&&(\because\ \text{零元との積は零元である})
+\end{aligned}`),
+                          paragraph([
+                            "この段が ",
+                            math(String.raw`\overline{\mathbb{Q}}`),
+                            " について使っているのは、零でない元が積についての逆元を持つことだけである",
+                            "（",
+                            ref("def_algebraic_numbers"),
+                            "。代数閉であることも、各元が ",
+                            math(String.raw`\mathbb{Q}`),
+                            " 上代数的であることも使っていない）。",
+                            "実数体も複素数体も現れない。",
+                          ]),
+                        ],
+                      },
                   },
                 },
               ],
@@ -63012,8 +63783,11 @@ const chapter_algebraic_eigenvalue = defineSection({
             role: "supporting",
             element: {
               kind: "elementGroup",
-              id: "group_of_algebraic_eigenvalue_claim_qbar_matrix_eval_product",
-              focus:
+              id: "group_of_algebraic_eigenvalue_claim_qbar_matrix_eval_pow",
+              beforeFocus: [
+                {
+                  role: "supportingClaim",
+                  element:
                     {
                       id: "algebraic_eigenvalue_claim_qbar_matrix_eval_product",
                       kind: "claim",
@@ -63099,6 +63873,245 @@ const chapter_algebraic_eigenvalue = defineSection({
                         ]),
                       ],
                     },
+                },
+                {
+                  role: "supportingClaim",
+                  element:
+                    {
+                      id: "algebraic_eigenvalue_claim_qbar_matrix_eval_identity",
+                      kind: "claim",
+                      title: { text: "成分ごとの評価は単位行列を単位行列へ写す" },
+                      labels: ["claim_qbar_matrix_eval_identity"],
+                      habitat: "Qbar",
+                      lean: [
+                        "Ising2DLambda.AlgebraicEigenvalue.qbarMatrixEval_identity",
+                        "Ising2DLambda.NecSuf.AlgebraicEigenvalue.matEval_identity_necSuf",
+                        "Ising2DLambda.AlgebraicEigenvalue.qbarMatrixEval_identity_from_necSuf",
+                      ],
+                      verification: ["sagemath/check/qbar-matrix-eval-identity"],
+                      statement: [
+                        paragraph([
+                          math(String.raw`\xi\in\overline{\mathbb{Q}}`),
+                          "（",
+                          ref("def_algebraic_numbers"),
+                          "）を任意に取る。",
+                          ref("def_identity_matrix"),
+                          " の単位行列 ",
+                          math(String.raw`I\in\mathrm{Mat}_{R_L}(\mathbb{Z}[x])`),
+                          " と ",
+                          ref("def_qbar_identity_matrix"),
+                          " の単位行列 ",
+                          math(String.raw`I^{\overline{\mathbb{Q}}}_L\in\mathrm{Mat}_{R_L}(\overline{\mathbb{Q}})`),
+                          " について",
+                        ]),
+                        displayMath(String.raw`\mathrm{Ev}_{\xi}(I)=I^{\overline{\mathbb{Q}}}_L`),
+                        paragraph([
+                          "が成り立つ（",
+                          math(String.raw`\mathrm{Ev}_{\xi}`),
+                          " は ",
+                          ref("def_qbar_matrix_eval"),
+                          "）。左辺と右辺は成分の型が違う 2 つの単位行列を結ぶ等式であり、同一視ではない。",
+                        ]),
+                      ],
+                      proof: [
+                        paragraph([
+                          ref("def_qbar_matrix"),
+                          " の行列は ",
+                          math(String.raw`R_L\times R_L`),
+                          " から ",
+                          math(String.raw`\overline{\mathbb{Q}}`),
+                          " への写像なので、2 つの行列が等しいこととすべての成分が等しいことは同じである。",
+                          math(String.raw`\tau,\tau'\in R_L`),
+                          " を任意に取る。",
+                          ref("def_row_configuration"),
+                          " の行配位の 2 元が等しいか否かは判定できるので、次の 2 つの場合に分かれる。",
+                        ]),
+                        paragraph([
+                          math(String.raw`\tau=\tau'`),
+                          " のとき。",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\bigl(\mathrm{Ev}_{\xi}(I)\bigr)_{\tau,\tau'}
+&=\bigl(I_{\tau,\tau'}\bigr)(\xi)
+&&(\because\ \blkref{def_qbar_matrix_eval})\\
+&=\bigl(\kappa(1)\bigr)(\xi)
+&&(\because\ \blkref{def_identity_matrix}\ \text{の}\ \tau=\tau'\ \text{の場合})\\
+&=1
+&&(\because\ \text{代入が単位元を単位元へ送ること}\ \blkref{def_partition_polynomial}\text{、}\ \kappa(1)\ \text{が}\ \mathbb{Z}[x]\ \text{の単位元であることは}\ \blkref{def_constant_polynomial})\\
+&=\bigl(I^{\overline{\mathbb{Q}}}_L\bigr)_{\tau,\tau'}
+&&(\because\ \blkref{def_qbar_identity_matrix}\ \text{の}\ \tau'=\tau\ \text{の場合})
+\end{aligned}`),
+                        paragraph([
+                          math(String.raw`\tau\ne\tau'`),
+                          " のとき。",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\bigl(\mathrm{Ev}_{\xi}(I)\bigr)_{\tau,\tau'}
+&=\bigl(I_{\tau,\tau'}\bigr)(\xi)
+&&(\because\ \blkref{def_qbar_matrix_eval})\\
+&=\bigl(\kappa(0)\bigr)(\xi)
+&&(\because\ \blkref{def_identity_matrix}\ \text{の}\ \tau\ne\tau'\ \text{の場合})\\
+&=0
+&&(\because\ \text{代入が零元を零元へ送ること}\ \blkref{def_partition_polynomial}\text{、}\ \kappa(0)\ \text{が}\ \mathbb{Z}[x]\ \text{の零元であることは}\ \blkref{def_constant_polynomial})\\
+&=\bigl(I^{\overline{\mathbb{Q}}}_L\bigr)_{\tau,\tau'}
+&&(\because\ \blkref{def_qbar_identity_matrix}\ \text{の}\ \tau'\ne\tau\ \text{の場合})
+\end{aligned}`),
+                        paragraph([
+                          math(String.raw`\tau`),
+                          " と ",
+                          math(String.raw`\tau'`),
+                          " は任意なので、2 つの行列のすべての成分が等しく、主張が成り立つ。",
+                        ]),
+                        paragraph([
+                          "この段が使っているのは、代入が ",
+                          math(String.raw`\mathbb{Z}[x]`),
+                          " の単位元と零元をそれぞれ ",
+                          math(String.raw`\overline{\mathbb{Q}}`),
+                          " の単位元と零元へ送ること（",
+                          ref("def_partition_polynomial"),
+                          " で置いた約束であり、証明すべきことではない）と、2 つの単位行列の定義だけである。",
+                          "有限和も有限積も現れず、実数体も複素数体も現れない。",
+                        ]),
+                      ],
+                    },
+                },
+              ],
+              focus:
+                {
+                  id: "algebraic_eigenvalue_claim_qbar_matrix_eval_pow",
+                  kind: "claim",
+                  title: { text: "成分ごとの評価は行列の冪を保つ" },
+                  labels: ["claim_qbar_matrix_eval_pow"],
+                  habitat: "Qbar",
+                  lean: [
+                    "Ising2DLambda.AlgebraicEigenvalue.qbarMatrixEval_pow",
+                    "Ising2DLambda.NecSuf.AlgebraicEigenvalue.eval_pow_necSuf",
+                    "Ising2DLambda.AlgebraicEigenvalue.qbarMatrixEval_pow_from_necSuf",
+                  ],
+                  verification: ["sagemath/check/qbar-matrix-eval-pow"],
+                  statement: [
+                    paragraph([
+                      math(String.raw`\xi\in\overline{\mathbb{Q}}`),
+                      "（",
+                      ref("def_algebraic_numbers"),
+                      "）と ",
+                      math(String.raw`A\in\mathrm{Mat}_{R_L}\bigl(\mathbb{Z}[x]\bigr)`),
+                      "（",
+                      ref("def_matrix_over_row_configs"),
+                      "）と、",
+                      math(String.raw`k\ge1`),
+                      " を満たす整数 ",
+                      math(String.raw`k`),
+                      " を任意に取る。このとき",
+                    ]),
+                    displayMath(
+                      String.raw`\mathrm{Ev}_{\xi}\bigl(A^{k}\bigr)=\bigl(\mathrm{Ev}_{\xi}(A)\bigr)^{k}`,
+                    ),
+                    paragraph([
+                      "が成り立つ（左辺の冪は ",
+                      ref("def_matrix_over_row_configs"),
+                      " の ",
+                      math(String.raw`\mathbb{Z}[x]`),
+                      " の行列の冪、右辺の冪は ",
+                      ref("def_qbar_matrix_power"),
+                      " の ",
+                      math(String.raw`\overline{\mathbb{Q}}`),
+                      " の行列の冪であり、別の演算である。",
+                      math(String.raw`\mathrm{Ev}_{\xi}`),
+                      " は ",
+                      ref("def_qbar_matrix_eval"),
+                      "）。",
+                    ]),
+                    paragraph([
+                      math(String.raw`k\ge1`),
+                      " に限るのは、",
+                      ref("def_matrix_over_row_configs"),
+                      " の冪が ",
+                      math(String.raw`A^{1}:=A`),
+                      " から始めて ",
+                      math(String.raw`k\ge1`),
+                      " についてだけ定めてあるためである",
+                      "（",
+                      math(String.raw`\mathbb{Z}[x]`),
+                      " の行列については単位行列を使う冪の出発点を置いていない）。",
+                    ]),
+                  ],
+                  proof: [
+                    paragraph([
+                      math(String.raw`\xi`),
+                      " と ",
+                      math(String.raw`A`),
+                      " を固定し、",
+                      math(String.raw`k\ge1`),
+                      " についての帰納法で示す。",
+                    ]),
+                    paragraph([
+                      math(String.raw`k=1`),
+                      " のとき。",
+                    ]),
+                    displayMath(String.raw`\begin{aligned}
+\mathrm{Ev}_{\xi}\bigl(A^{1}\bigr)
+&=\mathrm{Ev}_{\xi}(A)
+&&(\because\ \blkref{def_matrix_over_row_configs})\\
+&=\mathrm{Ev}_{\xi}(A)\,I^{\overline{\mathbb{Q}}}_L
+&&(\because\ \blkref{claim_qbar_identity_matrix_unit})\\
+&=\mathrm{Ev}_{\xi}(A)\,\bigl(\mathrm{Ev}_{\xi}(A)\bigr)^{0}
+&&(\because\ \blkref{def_qbar_matrix_power})\\
+&=\bigl(\mathrm{Ev}_{\xi}(A)\bigr)^{1}
+&&(\because\ \blkref{def_qbar_matrix_power})
+\end{aligned}`),
+                    paragraph([
+                      math(String.raw`k\ge1`),
+                      " について ",
+                      math(String.raw`\mathrm{Ev}_{\xi}(A^{k})=\bigl(\mathrm{Ev}_{\xi}(A)\bigr)^{k}`),
+                      " が成り立つとする（帰納法の仮定）。",
+                      math(String.raw`k+1`),
+                      " のとき。",
+                    ]),
+                    displayMath(String.raw`\begin{aligned}
+\mathrm{Ev}_{\xi}\bigl(A^{k+1}\bigr)
+&=\mathrm{Ev}_{\xi}\bigl(A^{k}A\bigr)
+&&(\because\ \blkref{def_matrix_over_row_configs})\\
+&=\mathrm{Ev}_{\xi}\bigl(A^{k}\bigr)\,\mathrm{Ev}_{\xi}(A)
+&&(\because\ \blkref{claim_qbar_matrix_eval_product})\\
+&=\bigl(\mathrm{Ev}_{\xi}(A)\bigr)^{k}\,\mathrm{Ev}_{\xi}(A)
+&&(\because\ \text{帰納法の仮定})\\
+&=\bigl(\mathrm{Ev}_{\xi}(A)\bigr)^{k+1}
+&&(\because\ \blkref{claim_qbar_matrix_pow_succ_right})
+\end{aligned}`),
+                    paragraph([
+                      "以上より、",
+                      math(String.raw`k\ge1`),
+                      " を満たす任意の整数 ",
+                      math(String.raw`k`),
+                      " について主張が成り立つ。",
+                    ]),
+                    paragraph([
+                      "2 つの冪は出発点も一歩の向きも違うので、一歩を合わせるために ",
+                      ref("claim_qbar_matrix_pow_succ_right"),
+                      " が要る。これが最後の段である。",
+                      "出発点の側は、",
+                      math(String.raw`\mathbb{Z}[x]`),
+                      " の冪が ",
+                      math(String.raw`k=1`),
+                      " から始まるので、",
+                      math(String.raw`\overline{\mathbb{Q}}`),
+                      " の側でも ",
+                      math(String.raw`k=1`),
+                      " に合わせる必要があり、そこで ",
+                      ref("claim_qbar_identity_matrix_unit"),
+                      " の右から掛ける側を使う。",
+                    ]),
+                    paragraph([
+                      "この段が ",
+                      math(String.raw`\overline{\mathbb{Q}}`),
+                      " について使っているのは、上の各行で引いた 3 つの主張だけである",
+                      "（代入については ",
+                      ref("claim_qbar_matrix_eval_product"),
+                      " を通してしか触れていない）。実数体も複素数体も現れない。",
+                    ]),
+                  ],
+                },
             },
           },
         ],
@@ -63112,6 +64125,202 @@ const chapter_algebraic_eigenvalue = defineSection({
         labels: [],
         title: { text: "シフト行列の固有値と固有空間" },
         children: [
+          {
+            role: "primary",
+            element: {
+              kind: "elementGroup",
+              id: "group_of_algebraic_eigenvalue_claim_shift_matrix_eigenvalue_root_of_unity",
+              focus:
+                    {
+                      id: "algebraic_eigenvalue_claim_shift_matrix_eigenvalue_root_of_unity",
+                      kind: "claim",
+                      standing: "mainTheorem",
+                      title: { text: "シフト行列の固有値は 1 の L 乗根である" },
+                      labels: ["claim_shift_matrix_eigenvalue_root_of_unity"],
+                      habitat: "Qbar",
+                      lean: [
+                        "Ising2DLambda.AlgebraicEigenvalue.shiftMatrix_eigenvalue_rootOfUnity",
+                        "Ising2DLambda.NecSuf.AlgebraicEigenvalue.eigenvalue_pow_eq_one_necSuf",
+                        "Ising2DLambda.AlgebraicEigenvalue.shiftMatrix_eigenvalue_rootOfUnity_from_necSuf",
+                      ],
+                      verification: ["sagemath/check/shift-matrix-eigenvalue-root-of-unity"],
+                      statement: [
+                        paragraph([
+                          math(String.raw`\xi\in\overline{\mathbb{Q}}`),
+                          "（",
+                          ref("def_algebraic_numbers"),
+                          "）を任意に取り、",
+                          ref("def_shift_matrix"),
+                          " のシフト行列 ",
+                          math(String.raw`U\in\mathrm{Mat}_{R_L}(\mathbb{Z}[x])`),
+                          " を ",
+                          ref("def_qbar_matrix_eval"),
+                          " で運んだ行列 ",
+                          math(String.raw`\mathrm{Ev}_{\xi}(U)\in\mathrm{Mat}_{R_L}(\overline{\mathbb{Q}})`),
+                          " を考える。",
+                          math(String.raw`z\in\overline{\mathbb{Q}}`),
+                          " が ",
+                          math(String.raw`\mathrm{Ev}_{\xi}(U)`),
+                          " の固有値（",
+                          ref("def_qbar_eigenvalue"),
+                          "）ならば",
+                        ]),
+                        displayMath(String.raw`z\in\mu_{L}`),
+                        paragraph([
+                          "である（",
+                          math(String.raw`\mu_{L}`),
+                          " は ",
+                          ref("def_root_of_unity_set"),
+                          "。すなわち ",
+                          math(String.raw`z^{L}=1`),
+                          "）。",
+                        ]),
+                        paragraph([
+                          "この主張は ",
+                          math(String.raw`\xi`),
+                          " の取り方によらない。",
+                          ref("def_shift_matrix"),
+                          " のシフト行列の成分は ",
+                          math(String.raw`\kappa(1)`),
+                          " と ",
+                          math(String.raw`\kappa(0)`),
+                          " という定数多項式だけであり（",
+                          ref("def_constant_polynomial"),
+                          "）、代入しても値は ",
+                          math(String.raw`1`),
+                          " と ",
+                          math(String.raw`0`),
+                          " のままだからである。",
+                        ]),
+                      ],
+                      proof: [
+                        paragraph([
+                          ref("def_qbar_eigenvalue"),
+                          " より、",
+                          math(String.raw`\mathrm{Ev}_{\xi}(U)\cdot v=z\odot v`),
+                          " かつ ",
+                          math(String.raw`v\ne o_{R_L}`),
+                          " を満たす ",
+                          math(String.raw`v\in V_{R_L}`),
+                          " が存在する（",
+                          ref("def_qbar_eigenvector"),
+                          "、",
+                          ref("def_qbar_vector"),
+                          "）。この ",
+                          math(String.raw`v`),
+                          " を 1 つ固定する。",
+                          ref("def_lattice"),
+                          " の格子は ",
+                          math(String.raw`L\ge1`),
+                          " を満たす。",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\bigl(\mathrm{Ev}_{\xi}(U)\bigr)^{L}
+&=\mathrm{Ev}_{\xi}\bigl(U^{L}\bigr)
+&&(\because\ \blkref{claim_qbar_matrix_eval_pow}\text{、}\ L\ge1\ \text{は}\ \blkref{def_lattice})\\
+&=\mathrm{Ev}_{\xi}(I)
+&&(\because\ \blkref{theorem_shift_matrix_order})\\
+&=I^{\overline{\mathbb{Q}}}_L
+&&(\because\ \blkref{claim_qbar_matrix_eval_identity})
+\end{aligned}`),
+                        displayMath(String.raw`\begin{aligned}
+z^{L}\odot v
+&=\bigl(\mathrm{Ev}_{\xi}(U)\bigr)^{L}\cdot v
+&&(\because\ \blkref{claim_qbar_eigenvector_pow}\ \text{を}\ k=L\ \text{で使った})\\
+&=I^{\overline{\mathbb{Q}}}_L\cdot v
+&&(\because\ \text{上の鎖})\\
+&=v
+&&(\because\ \blkref{claim_qbar_identity_action})
+\end{aligned}`),
+                        paragraph([
+                          "次に、",
+                          math(String.raw`\bigl(z^{L}+(-1)\bigr)\odot v=o_{R_L}`),
+                          " を示す（",
+                          math(String.raw`-1`),
+                          " は ",
+                          math(String.raw`\overline{\mathbb{Q}}`),
+                          " の単位元 ",
+                          math(String.raw`1`),
+                          " の加法についての逆元である）。",
+                          math(String.raw`V_{R_L}`),
+                          " の元は ",
+                          math(String.raw`R_L`),
+                          " から ",
+                          math(String.raw`\overline{\mathbb{Q}}`),
+                          " への写像なので、各点で値が等しいことを示せばよい（",
+                          ref("def_qbar_vector"),
+                          "）。",
+                          math(String.raw`\tau\in R_L`),
+                          " を任意に取る。",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\bigl(\bigl(z^{L}+(-1)\bigr)\odot v\bigr)(\tau)
+&=\bigl(z^{L}+(-1)\bigr)\,v(\tau)
+&&(\because\ \blkref{def_qbar_vector_smul})\\
+&=z^{L}\,v(\tau)+(-1)\,v(\tau)
+&&(\because\ \text{分配則})\\
+&=\bigl(z^{L}\odot v\bigr)(\tau)+(-1)\,v(\tau)
+&&(\because\ \blkref{def_qbar_vector_smul})\\
+&=v(\tau)+(-1)\,v(\tau)
+&&(\because\ \text{上の鎖で得た}\ z^{L}\odot v=v)\\
+&=1\cdot v(\tau)+(-1)\,v(\tau)
+&&(\because\ 1\ \text{は積の単位元})\\
+&=\bigl(1+(-1)\bigr)\,v(\tau)
+&&(\because\ \text{分配則})\\
+&=0\cdot v(\tau)
+&&(\because\ -1\ \text{は}\ 1\ \text{の加法についての逆元})\\
+&=0
+&&(\because\ \text{零元との積は零元である})\\
+&=o_{R_L}(\tau)
+&&(\because\ \blkref{def_qbar_zero_vector})
+\end{aligned}`),
+                        paragraph([
+                          math(String.raw`\tau\in R_L`),
+                          " は任意だったので ",
+                          math(String.raw`\bigl(z^{L}+(-1)\bigr)\odot v=o_{R_L}`),
+                          " である。",
+                          math(String.raw`v\ne o_{R_L}`),
+                          " と合わせて ",
+                          ref("claim_qbar_smul_eq_zero"),
+                          " を ",
+                          math(String.raw`z^{L}+(-1)`),
+                          " と ",
+                          math(String.raw`v`),
+                          " に当てると ",
+                          math(String.raw`z^{L}+(-1)=0`),
+                          " を得る。",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+z^{L}
+&=z^{L}+0
+&&(\because\ 0\ \text{は加法の単位元})\\
+&=z^{L}+\bigl((-1)+1\bigr)
+&&(\because\ -1\ \text{は}\ 1\ \text{の加法についての逆元})\\
+&=\bigl(z^{L}+(-1)\bigr)+1
+&&(\because\ \text{加法の結合則})\\
+&=0+1
+&&(\because\ \text{上で得た}\ z^{L}+(-1)=0)\\
+&=1
+&&(\because\ 0\ \text{は加法の単位元})
+\end{aligned}`),
+                        paragraph([
+                          math(String.raw`z^{L}=1`),
+                          " すなわち ",
+                          math(String.raw`z\in\mu_{L}`),
+                          " である（",
+                          ref("def_root_of_unity_set"),
+                          "）。",
+                        ]),
+                        paragraph([
+                          "この段が ",
+                          math(String.raw`\overline{\mathbb{Q}}`),
+                          " について使っているのは、上の各行で引いた主張と、体の四則の規則",
+                          "（分配則・単位元・加法の逆元・零元との積）だけである。実数体も複素数体も現れない。",
+                        ]),
+                      ],
+                    },
+            },
+          },
           {
             role: "primary",
             element: {

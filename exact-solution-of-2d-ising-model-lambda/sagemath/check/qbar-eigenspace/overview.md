@@ -8,7 +8,7 @@
 - 本文: `structured-latex/content/main-text.ts` の章「固有値の代数性」の主張 1 件
 - 併せて引く定義: `def_qbar_eigenspace`（固有空間）・`def_qbar_vector_smul`（スカラー倍）・
   `def_qbar_matrix`・`def_qbar_vector`・`def_qbar_matrix_action`
-- 零ベクトル・固有ベクトル・固有値・列ベクトルの二項の和は参照用ノートに保管した。検算中の比較例は残す。
+- 零ベクトル・固有ベクトル・固有値は本文に定義している。列ベクトルの二項の和は参照用ノートに保管している。
 
 ### 何を確定させるための検証か
 
