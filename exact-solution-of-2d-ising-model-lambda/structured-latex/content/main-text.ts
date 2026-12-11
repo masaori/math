@@ -14187,11 +14187,12 @@ w^{m}
                             ],
                             proof: [
                               paragraph([
+                                "個数の記法は ", ref("def_cardinality_notation"), " に従う。",
                                 "準備を 2 つ置く。第 1 に、",
                                 math(String.raw`\mu_{n}`), " の元の個数は",
                               ]),
                               displayMath(String.raw`\lvert\mu_{n}\rvert=n
-\quad(\because\ \blkref{claim_root_of_unity_card};\ \text{個数の記法は}\ \blkref{def_cardinality_notation})`),
+\quad(\because\ \blkref{claim_root_of_unity_card})`),
                               paragraph([
                                 "第 2 の準備として、有限集合の元の個数が ", math(String.raw`n`),
                                 " であることから、番号の集合 ",
