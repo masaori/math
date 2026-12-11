@@ -28,6 +28,7 @@ import {
   CHAPTER_NAVIGATION_SCRIPT,
   renderChapterNavigation,
 } from "../../../structured-latex/renderers/html/chapter-navigation.ts";
+import { DEFAULT_UI_TEXT } from "../../../structured-latex/renderers/html/ui-text.ts";
 import {
   renderMainTheoremLead,
   renderStandingAwareBlock,
@@ -175,7 +176,7 @@ function renderHeading(block: HeadingBlock): string {
   const ids = block.labels.map((label) => `<span id="sec-${label}"></span>`).join("");
   const shown = number === "" ? title : `${number}　${title}`;
   const heading = `${ids}<${tag} id="sec-${anchor}" class="lv${block.level}">${shown}</${tag}>`;
-  return heading + renderMainTheoremLead(mainTheoremsByHeading.get(block.id) ?? []);
+  return heading + renderMainTheoremLead(mainTheoremsByHeading.get(block.id) ?? [], DEFAULT_UI_TEXT.ja);
 }
 
 /** ブロックの見出し行。見出し冒頭の一覧とブロック本体で同じ文字列を使う。 */
@@ -275,7 +276,7 @@ function katexCss(): string {
   }).replace(/,\s*;/g, ";");
 }
 
-const { desktopHtml, mobileHtml } = renderChapterNavigation(toc);
+const { desktopHtml, mobileHtml } = renderChapterNavigation(toc, DEFAULT_UI_TEXT.ja);
 
 const html = `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">

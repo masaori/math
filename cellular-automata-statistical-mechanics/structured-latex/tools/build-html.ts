@@ -28,6 +28,7 @@ import {
   CHAPTER_NAVIGATION_SCRIPT,
   renderChapterNavigation,
 } from "../../../structured-latex/renderers/html/chapter-navigation.ts";
+import { DEFAULT_UI_TEXT } from "../../../structured-latex/renderers/html/ui-text.ts";
 import type { HeadingBlock, Node, TheoremLikeBlock, TheoremLikeKind } from "../schema.ts";
 import { loadContentFiles, structuredLatexDir } from "./content-modules.ts";
 import { ROADMAP_CSS, renderRoadmapHtml, roadmapTocEntries } from "./render-roadmap.ts";
@@ -238,7 +239,7 @@ function katexCss(): string {
 // 段取りは本文の前に置く。目次の項目も本文の見出しより前へ入れる。
 // 本文ブロックの採番はこの経路を通らないので、番号は段取りの有無で変わらない。
 const roadmapHtml = renderRoadmapHtml();
-const { desktopHtml, mobileHtml } = renderChapterNavigation([...roadmapTocEntries(), ...toc]);
+const { desktopHtml, mobileHtml } = renderChapterNavigation([...roadmapTocEntries(), ...toc], DEFAULT_UI_TEXT.ja);
 
 const html = `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">

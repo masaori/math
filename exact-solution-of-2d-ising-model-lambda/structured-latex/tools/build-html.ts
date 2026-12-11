@@ -28,6 +28,7 @@ import {
   CHAPTER_NAVIGATION_SCRIPT,
   renderChapterNavigation,
 } from "../../../structured-latex/renderers/html/chapter-navigation.ts";
+import { DEFAULT_UI_TEXT } from "../../../structured-latex/renderers/html/ui-text.ts";
 import {
   renderStandingAwareBlock,
   THEOREM_STANDING_CSS,
@@ -107,7 +108,7 @@ const primaryLeadBySection = new Map<string, string>();
           ? ""
           : headLine(block as TheoremLikeBlock),
       ).map((entry) => ({ ...entry, anchor: `blk-${entry.anchor}` }));
-      primaryLeadBySection.set(section.sectionId, renderPrimaryElementsLead(entries));
+      primaryLeadBySection.set(section.sectionId, renderPrimaryElementsLead(entries, DEFAULT_UI_TEXT.ja));
     }
   }
 }
@@ -286,7 +287,7 @@ function katexCss(): string {
   }).replace(/,\s*;/g, ";");
 }
 
-const { desktopHtml, mobileHtml } = renderChapterNavigation(toc);
+const { desktopHtml, mobileHtml } = renderChapterNavigation(toc, DEFAULT_UI_TEXT.ja);
 
 const html = `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">

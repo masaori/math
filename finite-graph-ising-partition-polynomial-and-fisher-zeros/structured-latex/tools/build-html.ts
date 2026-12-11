@@ -28,6 +28,7 @@ import {
   CHAPTER_NAVIGATION_SCRIPT,
   renderChapterNavigation,
 } from "../../../structured-latex/renderers/html/chapter-navigation.ts";
+import { DEFAULT_UI_TEXT } from "../../../structured-latex/renderers/html/ui-text.ts";
 import {
   renderStandingAwareBlock,
   THEOREM_STANDING_CSS,
@@ -164,7 +165,7 @@ function renderHeading(block: HeadingBlock): string {
     return headLine(candidate);
   })
     .map((entry) => ({ ...entry, anchor: `blk-${entry.anchor}` }));
-  return heading + renderPrimaryElementsLead(primaryEntries);
+  return heading + renderPrimaryElementsLead(primaryEntries, DEFAULT_UI_TEXT.ja);
 }
 
 /** ブロックの見出し行。見出し冒頭の一覧とブロック本体で同じ文字列を使う。 */
@@ -264,7 +265,7 @@ function katexCss(): string {
   }).replace(/,\s*;/g, ";");
 }
 
-const { desktopHtml, mobileHtml } = renderChapterNavigation(toc);
+const { desktopHtml, mobileHtml } = renderChapterNavigation(toc, DEFAULT_UI_TEXT.ja);
 
 const html = `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
