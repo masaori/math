@@ -102,4 +102,57 @@ theorem contact_split_child_crossing_free {ι κ V : Type*} [Fintype ι] [Linear
   · exact hempty (x := (p j, p i)) (mem_product.mpr ⟨mem_univ _, mem_univ _⟩)
       ⟨hlt, hsymm _ _ hcγ⟩
 
+open Classical in
+/-- 「横断のない閉歩道を接触点で分けても各子に横断は生じない」の必要十分版。本文の証明の段をそのまま辿る:
+接触頂点の通過が `k`・`l` だけであること（`contact_vertex_passes`）、子の横断が接触頂点の外では元の横断になること、
+子の横断数が零であること（`contact_split_child_crossing_free`）を中で示す。
+
+仮定の分類:
+* `hshared`・`hown`: 相異なる通過が半辺を共有しないこと・一つの通過の二半辺が異なること（具体の対象の基本的な性質。
+  台の辺の相異性と非後退から従う）。
+* `hX`・`hXsymm`: 横断が同じ頂点の二通過を要すること・入れ替えて変わらないこと（横断の定義）。
+* `hpos`・`hsucc`・`hnot`: 子の各項が元の項であり、`k`・`l` 以外の添字では出辺が元と同じで、子の添字の像は `k`・`l` を
+  同時には含まないこと（引用する「接触点で分けると二本の閉歩道になる」の結論と、出辺の交換の定義）。 -/
+theorem crossing_free_contact_split_children_necSuf {ι κ V E : Type*} [Fintype ι] [LinearOrder ι]
+    [Fintype κ] [LinearOrder κ]
+    (tgt : E → V) (X : E → E → E → E → Prop)
+    (hX : ∀ a b c d, X a b c d → tgt a = tgt c)
+    (hXsymm : ∀ a b c d, X a b c d → X c d a b)
+    (γ : ι → E) (succγ : ι → ι) (δ : κ → E) (succδ : κ → κ)
+    (dIn dOut : ι → ZMod 4)
+    (hshared : ∀ r p d, tgt (γ r) = tgt (γ p) →
+      passUsesHalfEdge (dIn r) (dOut r) d → passUsesHalfEdge (dIn p) (dOut p) d → r = p)
+    (hown : ∀ r, dIn r + 2 ≠ dOut r)
+    (k l : ι) (hkl : k ≠ l) (hv : tgt (γ k) = tgt (γ l))
+    (p : κ → ι) (hp : Function.Injective p)
+    (hpos : ∀ j, δ j = γ (p j))
+    (hsucc : ∀ j, p j ≠ k → p j ≠ l → δ (succδ j) = γ (succγ (p j)))
+    (hzero : ((univ ×ˢ univ).filter fun q : ι × ι => q.1 < q.2 ∧
+      (q.1 ≠ q.2 ∧ X (γ q.1) (γ (succγ q.1)) (γ q.2) (γ (succγ q.2)))).card = 0)
+    (hnot : ∀ i j, p i = k → p j = l → False) :
+    ((univ ×ˢ univ).filter fun q : κ × κ => q.1 < q.2 ∧
+      (q.1 ≠ q.2 ∧ X (δ q.1) (δ (succδ q.1)) (δ q.2) (δ (succδ q.2)))).card = 0 := by
+  -- 接触頂点の通過は `k` と `l` だけである。
+  have hpasses := contact_vertex_passes (fun r => tgt (γ r)) dIn dOut hshared hown k l hkl hv
+  -- 子の横断は相異なる二添字の同じ頂点の通過である。
+  have hδ : ∀ i j, (i ≠ j ∧ X (δ i) (δ (succδ i)) (δ j) (δ (succδ j))) →
+      i ≠ j ∧ tgt (γ (p i)) = tgt (γ (p j)) := by
+    intro i j hc
+    refine ⟨hc.1, ?_⟩
+    rw [← hpos i, ← hpos j]
+    exact hX _ _ _ _ hc.2
+  -- 接触頂点の外では出辺が元と同じなので、子の横断は元の横断である。
+  have horig : ∀ i j, (i ≠ j ∧ X (δ i) (δ (succδ i)) (δ j) (δ (succδ j))) →
+      p i ≠ k → p i ≠ l → p j ≠ k → p j ≠ l →
+      (p i ≠ p j ∧ X (γ (p i)) (γ (succγ (p i))) (γ (p j)) (γ (succγ (p j)))) := by
+    intro i j hc hik hil hjk hjl
+    have hcr := hc.2
+    rw [hpos i, hpos j, hsucc i hik hil, hsucc j hjk hjl] at hcr
+    exact ⟨fun h => hc.1 (hp h), hcr⟩
+  convert contact_split_child_crossing_free (fun r => tgt (γ r))
+    (fun a b => a ≠ b ∧ X (γ a) (γ (succγ a)) (γ b) (γ (succγ b)))
+    (fun i j => i ≠ j ∧ X (δ i) (δ (succδ i)) (δ j) (δ (succδ j)))
+    p hp k l hpasses hv hδ horig
+    (fun a b h => ⟨Ne.symm h.1, hXsymm _ _ _ _ h.2⟩) (by convert hzero) hnot
+
 end Ising2DLambda.NecSuf.KacWard

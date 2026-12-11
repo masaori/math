@@ -33,15 +33,19 @@ theorem contact_split_child_crossing_free_from_necSuf (γ : Fin (m + 1) → Orie
     (hsucc : ∀ j, δ (closedWalkSuccessor j) = smoothedExitEdge γ k l (p j))
     (hnot : ∀ i j, p i = k → p j = l → False) :
     closedWalkCrossingNumber δ hδ = 0 := by
-  unfold closedWalkCrossingNumber at hzero ⊢
-  convert Ising2DLambda.NecSuf.KacWard.contact_split_child_crossing_free
-    (fun r => orientedTarget (γ r)) (indexPairCrossing γ hγ) (indexPairCrossing δ hδ) p hp k l
-    (contact_vertex_passes_from_necSuf γ hγ hinj hkl hcontact) hcontact
-    (fun i j hc => ⟨hc.1, by rw [← hpos i, ← hpos j]; exact hc.2.2.2.1⟩)
-    (fun i j hc hik hil hjk hjl =>
-      contact_split_child_original_crossing γ hγ k l δ hδ p hp hpos hsucc hc hik hil hjk hjl)
-    (fun a b h => ⟨Ne.symm h.1, h.2.2.1, h.2.1, h.2.2.2.1.symm, h.2.2.2.2.2.1, h.2.2.2.2.1,
-      Ne.symm h.2.2.2.2.2.2⟩)
+  unfold closedWalkCrossingNumber indexPairCrossing at hzero ⊢
+  convert Ising2DLambda.NecSuf.KacWard.crossing_free_contact_split_children_necSuf
+    orientedTarget edgeTransverseCrossing
+    (fun a b c d h => h.2.2.1)
+    (fun a b c d h => ⟨h.2.1, h.1, h.2.2.1.symm, h.2.2.2.2.1, h.2.2.2.1, Ne.symm h.2.2.2.2.2⟩)
+    γ closedWalkSuccessor δ closedWalkSuccessor
+    (fun r => directionNumber (γ r)) (fun r => directionNumber (γ (closedWalkSuccessor r)))
+    (fun r p d hv hr hp => pass_shared_halfEdge_eq γ hγ hinj r p d hv hr hp)
+    (pass_halfEdges_ne γ hγ) k l hkl hcontact p hp hpos
+    (fun j hjk hjl => by
+      rw [hsucc j]
+      unfold smoothedExitEdge
+      rw [if_neg hjk, if_neg hjl])
     (by convert hzero) hnot
 
 theorem crossing_free_contact_split_children_from_necSuf (γ : Fin (m + 1) → OrientedEdge L)

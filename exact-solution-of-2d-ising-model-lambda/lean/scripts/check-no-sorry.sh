@@ -93,6 +93,7 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.boundary_vertices_covered
   Ising2DLambda.KacWard.crossing_free_contact_split_children
   Ising2DLambda.NecSuf.KacWard.contact_split_child_crossing_free
+  Ising2DLambda.NecSuf.KacWard.crossing_free_contact_split_children_necSuf
   Ising2DLambda.NecSuf.KacWard.contact_vertex_passes
   Ising2DLambda.KacWard.crossing_free_contact_split_children_from_necSuf
   Ising2DLambda.KacWard.vertexSimpleWalk_consecutive_interior_sides_eq
@@ -1638,6 +1639,8 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.four_cells_form_parity_arcs_necSuf
   Ising2DLambda.KacWard.vertexSurroundingCells_formParityArcs_from_necSuf
   Ising2DLambda.NecSuf.KacWard.finite_chain_union_connected_necSuf
+  Ising2DLambda.NecSuf.KacWard.walkSideBand_nonempty_connected_necSuf
+  Ising2DLambda.NecSuf.KacWard.four_cycle_parity_arc_nonempty_connected_necSuf
   Ising2DLambda.KacWard.edgeConnectedCellSet_from_necSuf
   Ising2DLambda.KacWard.walkSideInteriorBand_nonempty_edgeConnected
   Ising2DLambda.KacWard.walkSideInteriorBandFromWalk_nonempty_edgeConnected

@@ -86412,7 +86412,7 @@ P_j(\gamma)\in\{(r,c),(r,c+1),(r+1,c),(r+1,c+1)\}
                     lean: [
                       "Ising2DLambda.KacWard.walkSideInteriorBandFromWalk_nonempty_edgeConnected",
                       "Ising2DLambda.KacWard.consecutive_surroundingInteriorCells_intersect",
-                      "Ising2DLambda.NecSuf.KacWard.finite_chain_union_connected_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.walkSideBand_nonempty_connected_necSuf",
                       "Ising2DLambda.KacWard.walkSideInteriorBand_coordinates_nonempty_edgeConnected_from_necSuf",
                       "Ising2DLambda.KacWard.walkSideInteriorBand_nonempty_edgeConnected_from_necSuf",
                     ],
@@ -97655,6 +97655,7 @@ c(\gamma)\bmod2
                         "Ising2DLambda.NecSuf.KacWard.four_distinct_directions_cover",
                         "Ising2DLambda.NecSuf.KacWard.contact_vertex_passes",
                         "Ising2DLambda.NecSuf.KacWard.contact_split_child_crossing_free",
+                        "Ising2DLambda.NecSuf.KacWard.crossing_free_contact_split_children_necSuf",
                         "Ising2DLambda.KacWard.contact_vertex_passes_from_necSuf",
                         "Ising2DLambda.KacWard.contact_split_child_crossing_free_from_necSuf",
                         "Ising2DLambda.KacWard.crossing_free_contact_split_children_from_necSuf",
