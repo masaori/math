@@ -1508,6 +1508,7 @@ import Ising2DLambda.NecSuf.KacWard.ReversedParallelStaircaseTurning
 import Ising2DLambda.KacWard.NegatedParallelStaircaseTurning
 import Ising2DLambda.NecSuf.KacWard.NegatedParallelStaircaseTurning
 import Ising2DLambda.KacWard.NegatedParallelStaircaseTurningFromNecSuf
+import Ising2DLambda.KacWard.NegatedParallelStaircaseProjectionTurning
 import Ising2DLambda.NecSuf.KacWard.FourPartAdjacentSum
 import Ising2DLambda.KacWard.FourPartAdjacentSum
 import Ising2DLambda.KacWard.FourPartAdjacentSumFromNecSuf
@@ -1550,6 +1551,7 @@ import Ising2DLambda.KacWard.FourPartRepeatedDifferenceFromNecSuf
 import Ising2DLambda.KacWard.PlaneProjectionCyclicTurning
 import Ising2DLambda.NecSuf.KacWard.PlaneProjectionCyclicTurning
 import Ising2DLambda.KacWard.PlaneProjectionCyclicTurningFromNecSuf
+import Ising2DLambda.KacWard.ProjectedWalkCyclicTotalTurning
 import Ising2DLambda.KacWard.OneSidedClosureCyclicSum
 import Ising2DLambda.NecSuf.KacWard.OneSidedClosureCyclicSum
 import Ising2DLambda.KacWard.OneSidedClosureCyclicSumFromNecSuf

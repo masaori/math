@@ -645,8 +645,6 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.negatedParallelStaircase_turning_zero_necSuf
   Ising2DLambda.KacWard.negatedParallelStaircaseStep_difference
   Ising2DLambda.KacWard.negatedParallelStaircaseStep_unit_negative
-  Ising2DLambda.KacWard.negatedParallelStaircaseStep_turn_spec
-  Ising2DLambda.KacWard.negatedParallelStaircase_turnValue_sum_eq
   Ising2DLambda.KacWard.negatedParallelStaircaseStep_eq
   Ising2DLambda.KacWard.negatedParallelStaircase_cyclicSum_eq
   Ising2DLambda.KacWard.negatedParallelStaircase_latticeTurning_zero
@@ -661,7 +659,8 @@ targets=(
   Ising2DLambda.KacWard.oneSidedClosure_stepSequence
   Ising2DLambda.KacWard.oneSidedClosure_stepSequence_from_necSuf
   Ising2DLambda.KacWard.latticeTurnOfSteps_spec
-  Ising2DLambda.KacWard.cyclicTurnValue_sum_eq_latticeTurning
+  Ising2DLambda.KacWard.latticeTurning_cyclicTotalTurning_agreement
+  Ising2DLambda.KacWard.planeUnitPathTorusProjection_closedNonbacktracking_of_nonreversing
   Ising2DLambda.KacWard.latticeStepTurning_eq_turnValue
   Ising2DLambda.KacWard.latticeStepTurning_self
   Ising2DLambda.KacWard.latticeStepTurning_reverse_cancel
@@ -2258,7 +2257,10 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.boundary_turn_sum
   Ising2DLambda.KacWard.projectedUnitStep_direction
   Ising2DLambda.KacWard.unitStepDirection_turning
-  Ising2DLambda.KacWard.projectedUnitStep_turning
+  Ising2DLambda.KacWard.unitStep_stepTurning
+  Ising2DLambda.KacWard.mem_nonbacktrackingSuccessors_of
+  Ising2DLambda.KacWard.edgeSequenceTotalTurning_eq_sum_range
+  Ising2DLambda.KacWard.planeVertexProjection_add_mul
   Ising2DLambda.KacWard.planeProjection_cyclicTurning
   Ising2DLambda.NecSuf.KacWard.cyclicAdjacentSum_transport_necSuf
   Ising2DLambda.KacWard.planeProjection_cyclicTurning_from_necSuf
@@ -2279,9 +2281,8 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.cyclicAdjacentSum_congr_range
   Ising2DLambda.NecSuf.KacWard.oneSidedClosure_periodDifferenceTurning_necSuf
   Ising2DLambda.KacWard.oneSidedClosurePoint_unit_steps
-  Ising2DLambda.KacWard.oneSidedClosureProjectedTurning_eq_lattice
+  Ising2DLambda.KacWard.oneSidedClosureProjection_cyclicTurning_eq_lattice
   Ising2DLambda.KacWard.cyclicTurning_extend_finite_word
-  Ising2DLambda.KacWard.negatedParallelStaircase_projectedTurning_zero
   Ising2DLambda.KacWard.negatedParallelStaircase_turning_via_projection
   Ising2DLambda.KacWard.oneSidedClosure_periodDifferenceTurning
   Ising2DLambda.KacWard.oneSidedClosure_periodDifferenceTurning_from_necSuf

@@ -40,23 +40,6 @@ theorem latticeTurnOfSteps_spec (u v : ℤ × ℤ)
   rw [hturn] at hvalue
   exact hvalue.symm
 
-/-- `claim_lattice_turning_weight_step_turning_agreement`。単位歩の列で、隣接する歩（末歩と始歩の対を含む）が
-逆向きでなければ、循環総回転数の各項は回転の重みの各項に等しい。 -/
-theorem cyclicTurnValue_sum_eq_latticeTurning (n : ℕ) (u : ℕ → ℤ × ℤ) (hn : 0 < n)
-    (hunit : ∀ s < n, u s = (0, 1) ∨ u s = (1, 0) ∨ u s = (0, -1) ∨ u s = (-1, 0))
-    (hadjacent : ∀ s, s + 1 < n → u (s + 1) ≠ -u s)
-    (hclose : u 0 ≠ -u (n - 1)) :
-    cyclicAdjacentSum (fun u v => turnValue (latticeTurnOfSteps u v)) n u =
-      cyclicAdjacentSum latticeStepTurning n u := by
-  unfold cyclicAdjacentSum
-  congr 1
-  · apply Finset.sum_congr rfl
-    intro s hs
-    have hs' := Finset.mem_range.mp hs
-    exact (latticeTurnOfSteps_spec _ _ (hunit s (by omega)) (hunit (s + 1) (by omega))
-      (hadjacent s (by omega))).2
-  · exact (latticeTurnOfSteps_spec _ _ (hunit (n - 1) (by omega)) (hunit 0 hn) hclose).2
-
 theorem latticeStepTurning_self (u : ℤ × ℤ) : latticeStepTurning u u = 0 := by
   unfold latticeStepTurning
   ring

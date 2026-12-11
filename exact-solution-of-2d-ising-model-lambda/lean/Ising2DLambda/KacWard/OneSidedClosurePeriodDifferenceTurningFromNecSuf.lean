@@ -72,9 +72,17 @@ theorem oneSidedClosure_periodDifferenceTurning_from_necSuf
     (hb : 0 < t * (wh.natAbs + wv.natAbs)) (hc : 0 < c) (original : ℤ)
     (hperiodTurning : cyclicAdjacentSum latticeStepTurning m
         (fun j => periodicPlaneLift m base L wv wh (k₀ + j + 1) -
-          periodicPlaneLift m base L wv wh (k₀ + j)) = original) :
-    oneSidedClosureProjectedTurning m L base wv wh k₀ t (c + 1) -
-        oneSidedClosureProjectedTurning m L base wv wh k₀ t c = original := by
+          periodicPlaneLift m base L wv wh (k₀ + j)) = original)
+    (hΓ' : closedNonbacktrackingWalk
+      (planeUnitPathTorusProjection L (oneSidedClosureLength m L wv wh t (c + 1) - 1 + 1)
+        (fun i : Fin (oneSidedClosureLength m L wv wh t (c + 1) - 1 + 1 + 1) =>
+          oneSidedClosurePoint m L base wv wh k₀ t (c + 1) i.val)))
+    (hΓ : closedNonbacktrackingWalk
+      (planeUnitPathTorusProjection L (oneSidedClosureLength m L wv wh t c - 1 + 1)
+        (fun i : Fin (oneSidedClosureLength m L wv wh t c - 1 + 1 + 1) =>
+          oneSidedClosurePoint m L base wv wh k₀ t c i.val))) :
+    cyclicTotalTurning _ hΓ' - cyclicTotalTurning _ hΓ = original := by
+  classical
   let p := fun i : ℕ => periodicPlaneLift m base L wv wh (k₀ + i)
   let b := t * (wh.natAbs + wv.natAbs)
   let n := L * wh.natAbs + L * wv.natAbs
@@ -86,24 +94,39 @@ theorem oneSidedClosure_periodDifferenceTurning_from_necSuf
   let N := oneSidedClosureLength m L wv wh t
   let W := oneSidedClosurePoint m L base wv wh k₀ t
   let C := fun k => cyclicAdjacentSum latticeStepTurning (N k) (fun j => W k (j + 1) - W k j)
+  -- 射影が閉じた非後退辺列である周期数では循環総回転数、そうでなければ C k を取る列
+  let T : ℕ → ℤ := fun k =>
+    if h : closedNonbacktrackingWalk
+        (planeUnitPathTorusProjection L (N k - 1 + 1)
+          (fun i : Fin (N k - 1 + 1 + 1) => W k i.val)) then cyclicTotalTurning _ h else C k
   have hm : 0 < m := NeZero.pos m
-  apply oneSidedClosure_periodDifferenceTurning_necSuf latticeStepTurning
-    (extendLatticeWord u) (extendLatticeWord v) (extendLatticeWord r) (extendLatticeWord x)
-    (oneSidedClosureProjectedTurning m L base wv wh k₀ t) C _ m b n c hm hb hn hc
-  · intro k hk
-    exact oneSidedClosureProjectedTurning_eq_lattice m L base wv wh k₀ t k hn hb hk
-      (oneSidedClosurePoint_unit_steps m L base wv wh k₀ t k
-        (periodicPlaneLift_step_unit_of_remainder m L base wv wh γ hstep hend) hn hb hk)
-  · intro k hk
-    exact oneSidedClosure_cyclicTurning_identification_from_necSuf m L base wv wh k₀ t k hm hn hb hk
-  · calc
-      _ = cyclicAdjacentSum latticeStepTurning m (fun j => p (j + 1) - p j) :=
-        cyclicTurning_extend_finite_word m hm _
-      _ = _ := by
-        simpa [p, Nat.cast_add, add_assoc] using hperiodTurning
-  · calc
-      _ = cyclicAdjacentSum latticeStepTurning n (negatedParallelStaircaseStep L wh wv) :=
-        cyclicTurning_extend_finite_word n hn _
-      _ = 0 := negatedParallelStaircase_turning_via_projection L wh wv hn
+  have hT : T (c + 1) - T c = original := by
+    apply oneSidedClosure_periodDifferenceTurning_necSuf latticeStepTurning
+      (extendLatticeWord u) (extendLatticeWord v) (extendLatticeWord r) (extendLatticeWord x)
+      T C _ m b n c hm hb hn hc
+    · intro k hk
+      by_cases h : closedNonbacktrackingWalk
+          (planeUnitPathTorusProjection L (N k - 1 + 1)
+            (fun i : Fin (N k - 1 + 1 + 1) => W k i.val))
+      · simp only [T, dif_pos h]
+        exact oneSidedClosureProjection_cyclicTurning_eq_lattice m L base wv wh k₀ t k hk
+          (oneSidedClosurePoint_unit_steps m L base wv wh k₀ t k
+            (periodicPlaneLift_step_unit_of_remainder m L base wv wh γ hstep hend) hn hb hk) h
+      · simp only [T, dif_neg h]
+    · intro k hk
+      exact oneSidedClosure_cyclicTurning_identification_from_necSuf m L base wv wh k₀ t k hm hn hb hk
+    · calc
+        _ = cyclicAdjacentSum latticeStepTurning m (fun j => p (j + 1) - p j) :=
+          cyclicTurning_extend_finite_word m hm _
+        _ = _ := by
+          simpa [p, Nat.cast_add, add_assoc] using hperiodTurning
+    · calc
+        _ = cyclicAdjacentSum latticeStepTurning n (negatedParallelStaircaseStep L wh wv) :=
+          cyclicTurning_extend_finite_word n hn _
+        _ = 0 := negatedParallelStaircase_turning_via_projection L wh wv hn
+  have hT' : T (c + 1) = cyclicTotalTurning _ hΓ' := dif_pos hΓ'
+  have hT0 : T c = cyclicTotalTurning _ hΓ := dif_pos hΓ
+  rw [← hT', ← hT0]
+  exact hT
 
 end Ising2DLambda.KacWard

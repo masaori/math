@@ -9,6 +9,7 @@ check_files = [
     'check_turn_case_positive.sage',
     'check_turn_case_negative.sage',
     'check_turn_table.sage',
+    'check_reversal_direction_negation.sage',
     'check_cyclic_agreement.sage',
 ]
 for check_file in check_files:

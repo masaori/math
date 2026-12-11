@@ -12,9 +12,10 @@
 | `check_turn_case_positive.sage` | $\vartheta(u,(u_2,-u_1))=1$ | PASS | 4 |
 | `check_turn_case_negative.sage` | $\vartheta(u,(-u_2,u_1))=-1$ | PASS | 4 |
 | `check_turn_table.sage` | $\vartheta(u,v)=\tau(u,v)$ を方向番号の差と照合 | PASS | 12 |
+| `check_reversal_direction_negation.sage` | $d(v)=d(u)+\bar2\Rightarrow v=-u$（射影が非後退であることの段） | PASS | 16 |
 | `check_cyclic_agreement.sage` | $t_\circ(R)=\sum_{s=0}^{n-2}\vartheta(u_s,u_{s+1})+\vartheta(u_{n-1},u_0)$ | PASS | 1,104 |
 
-SageMath（`micromamba run -n sage sage`）で全 5 ファイルを実行し、すべて通過した。
+SageMath（`micromamba run -n sage sage`）で全 6 ファイルを実行し、すべて通過した。
 
 ## 実行方法
 

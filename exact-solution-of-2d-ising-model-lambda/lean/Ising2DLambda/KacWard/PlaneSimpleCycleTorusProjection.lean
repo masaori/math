@@ -4,6 +4,7 @@
 住処は ℤ と有限剰余類だけである。
 
   本文の段                                                        このファイル
+  vt の周期性（def_plane_unit_path_torus_projection の vt）            `planeVertexProjection_add_mul`
   端点の等式（四つの場合。def_plane_unit_path_torus_projection、
     def_oriented_edge_endpoints、claim_edge_row_partition の端点の項、
     def_residue_maps の射影と剰余類の加法）                        `projectedUnitStep_endpoints`、
@@ -32,6 +33,12 @@ open Ising2DLambda.PartitionPolynomial Ising2DLambda.TransferMatrix
     （def_residue_maps）でトーラス頂点へ送る。 -/
 def planeVertexProjection (L : ℕ) (w : ℤ × ℤ) : Vertex L :=
   ((w.1 : ZMod L), (w.2 : ZMod L))
+
+/-- def_plane_unit_path_torus_projection の vt の周期性。両成分に L の倍数を足しても vt の値は変わらない
+    （def_residue_maps の red(n) = n + Lℤ）。 -/
+theorem planeVertexProjection_add_mul (L : ℕ) (x : ℤ × ℤ) (a b : ℤ) :
+    planeVertexProjection L (x + ((L : ℤ) * a, (L : ℤ) * b)) = planeVertexProjection L x := by
+  simp [planeVertexProjection]
 
 /-- 本文の端点の等式の四つの場合。単位格子の一歩の射影の始点は vt(始点)、終点は vt(始点 + 差) である
     （def_oriented_edge_endpoints、claim_edge_row_partition の端点の項、def_residue_maps）。 -/
