@@ -17,4 +17,13 @@ theorem contactPairCount_from_necSuf {L m : ℕ}
   ext p
   simp
 
+/-- 「接触対が無いことと通過の頂点が相異なることは同値」を、必要十分版へ
+通過の列 `γ` と終点の写像 `orientedTarget` を渡して得る。 -/
+theorem contactPairCount_eq_zero_iff_pass_vertices_injective_from_necSuf {L m : ℕ}
+    (γ : Fin (m + 1) → OrientedEdge L)
+    (hγ : closedNonbacktrackingWalk γ) :
+    contactPairCount γ hγ = 0 ↔ Function.Injective (orientedTarget ∘ γ) := by
+  rw [contactPairCount_from_necSuf]
+  exact Ising2DLambda.NecSuf.KacWard.contactPairCount_eq_zero_iff_injective γ orientedTarget
+
 end Ising2DLambda.KacWard

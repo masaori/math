@@ -10,6 +10,14 @@ theorem directionResidueProjection_from_necSuf (n : ℤ) :
     directionResidueProjection n =
       Ising2DLambda.NecSuf.KacWard.residueProjection 4 n := rfl
 
+/-- π₄ の加法性を、必要十分版の剰余類への射影の加法性を法 4 で読んで得る。 -/
+theorem directionResidueProjection_add_from_necSuf (a b : ℤ) :
+    directionResidueProjection (a + b) =
+      directionResidueProjection a + directionResidueProjection b := by
+  rw [directionResidueProjection_from_necSuf, directionResidueProjection_from_necSuf,
+    directionResidueProjection_from_necSuf]
+  exact Ising2DLambda.NecSuf.KacWard.residueProjection_add 4 a b
+
 /-- 具体版 `cyclicTotalTurning_residue_eq_zero` が必要十分版の特殊化として得られることの記録。
 `A = ZMod 4`（加法群なので左簡約を持つ）、`φ` を整数キャスト（`Int.cast_zero` と `Int.cast_add` が
 π₄ の零の保存と加法性）、更新量の列を実際の辺列の一歩の回転数の列、閉じる更新量を終辺から始辺への

@@ -6,6 +6,7 @@
 -/
 import Ising2DLambda.KacWard.CrossingFreeContactSplitChildren
 import Ising2DLambda.NecSuf.KacWard.CrossingFreeContactSplitChildren
+import Ising2DLambda.NecSuf.KacWard.ContactSplitConnections
 
 namespace Ising2DLambda.KacWard
 
@@ -65,5 +66,139 @@ theorem crossing_free_contact_split_children_from_necSuf (γ : Fin (m + 1) → O
       (closedWalkTextIndex l).val ≤ (closedWalkTextIndex l).val
     rw [closedWalkTextIndex_lt_iff, closedWalkTextIndex_le_iff]
     exact ⟨hkl, le_refl _⟩
+
+/-- 本文の添字 `n`（`1, …, m + 1` を巡回的に延ばしたもの）が指す `γ` の添字 `(n - 1) mod (m + 1)`。
+`n + m` の剰余で書くので、`n = 0` は最後の添字 `m` を指す。 -/
+def contactSplitTextIndex (m n : ℕ) : Fin (m + 1) :=
+  ⟨(n + m) % (m + 1), Nat.mod_lt _ (Nat.succ_pos m)⟩
+
+omit [NeZero L] in
+theorem contactSplitTextIndex_succ_val (j : Fin (m + 1)) :
+    contactSplitTextIndex m (j.val + 1) = j := by
+  apply Fin.ext
+  simp only [contactSplitTextIndex]
+  rw [show j.val + 1 + m = j.val + (m + 1) by ring, Nat.add_mod_right]
+  exact Nat.mod_eq_of_lt j.isLt
+
+omit [NeZero L] in
+/-- 本文の巡回後続 `σ` で一つ進めた添字は、`γ` の巡回後続の添字である。 -/
+theorem contactSplitTextIndex_successor (r : ℕ) :
+    contactSplitTextIndex m (if r = m + 1 then 1 else r + 1) =
+      closedWalkSuccessor (contactSplitTextIndex m r) := by
+  unfold contactSplitTextIndex
+  rw [closedWalkSuccessor_mod]
+  apply Fin.ext
+  simp only
+  split_ifs with hr
+  · subst hr
+    rw [show m + 1 + m + 1 = (m + 1) + (m + 1) by ring, Nat.add_mod_right, Nat.mod_self,
+      show 1 + m = m + 1 by ring, Nat.mod_self]
+  · rw [show r + 1 + m = r + m + 1 by ring]
+
+omit [NeZero L] in
+/-- 必要十分版 `contactSplitConnections_necSuf` を、本文の添字の辺列 `n ↦ γ_{(n - 1) mod (m + 1)}`、
+接続の関係「非後退な後続」、接触対 `k + 1 < l + 1` に適用したもの。 -/
+theorem contactSplitConnections_of_walk (γ : Fin (m + 1) → OrientedEdge L)
+    (hγ : closedNonbacktrackingWalk γ) (hinj : Function.Injective fun r => (γ r).1)
+    {k l : Fin (m + 1)} (hkl : k < l) (hcontact : orientedTarget (γ k) = orientedTarget (γ l)) :
+    let edge : ℕ → OrientedEdge L := fun n => γ (contactSplitTextIndex m n)
+    let Next : OrientedEdge L → OrientedEdge L → Prop := fun e f => f ∈ nonbacktrackingSuccessors e
+    (∀ r, k.val + 1 < r → r < l.val + 1 → Next (edge r) (edge (r + 1))) ∧
+    Next (edge (l.val + 1)) (edge (k.val + 1 + 1)) ∧
+    (∀ r, l.val + 1 < r → r < m + 1 → Next (edge r) (edge (r + 1))) ∧
+    (l.val + 1 < m + 1 → Next (edge (m + 1)) (edge 1)) ∧
+    (∀ r, 1 ≤ r → r < k.val + 1 → Next (edge r) (edge (r + 1))) ∧
+    Next (edge (k.val + 1))
+      (edge (if l.val + 1 = m + 1 then 1 else l.val + 1 + 1)) := by
+  intro edge Next
+  have hkl' : k.val < l.val := hkl
+  let σ : ℕ → ℕ := fun r => if r = m + 1 then 1 else r + 1
+  let ν : ℕ → ℕ := fun r =>
+    if r = k.val + 1 then σ (l.val + 1) else if r = l.val + 1 then σ (k.val + 1) else σ r
+  have hne : k.val + 1 ≠ l.val + 1 := by omega
+  have hlk : l.val ≠ k.val := by omega
+  have hedgeσ (r : ℕ) : edge (σ r) = γ (closedWalkSuccessor (contactSplitTextIndex m r)) := by
+    simp only [edge, σ]
+    rw [contactSplitTextIndex_successor]
+  have hk : edge (k.val + 1) = γ k := by simp only [edge, contactSplitTextIndex_succ_val]
+  have hl : edge (l.val + 1) = γ l := by simp only [edge, contactSplitTextIndex_succ_val]
+  have hσk : edge (σ (k.val + 1)) = γ (closedWalkSuccessor k) := by
+    rw [hedgeσ, contactSplitTextIndex_succ_val]
+  have hσl : edge (σ (l.val + 1)) = γ (closedWalkSuccessor l) := by
+    rw [hedgeσ, contactSplitTextIndex_succ_val]
+  exact Ising2DLambda.NecSuf.KacWard.contactSplitConnections_necSuf Next edge (m + 1)
+    (k.val + 1) (l.val + 1) σ ν (fun r => rfl)
+    (by simp only [ν, if_pos rfl])
+    (by simp [ν, hlk])
+    (fun r hrk hrl => by simp only [ν, if_neg hrk, if_neg hrl])
+    (fun r _ _ => by
+      show edge (σ r) ∈ nonbacktrackingSuccessors (edge r)
+      rw [hedgeσ]
+      exact closedWalkPass_valid γ hγ (contactSplitTextIndex m r))
+    (by
+      show edge (σ (l.val + 1)) ∈ nonbacktrackingSuccessors (edge (k.val + 1))
+      rw [hσl, hk]
+      exact contactSwappedExit_mem_nonbacktrackingSuccessors γ hγ hinj hcontact)
+    (by
+      show edge (σ (k.val + 1)) ∈ nonbacktrackingSuccessors (edge (l.val + 1))
+      rw [hσk, hl]
+      exact contactSwappedExit_mem_nonbacktrackingSuccessors γ hγ hinj hcontact.symm)
+    (by omega) (by have := l.isLt; omega)
+
+omit [NeZero L] in
+/-- `γ_A` が閉じた非後退辺列であること（`contactSplitWalkA_closed`）を、必要十分版
+`contactSplitConnections_necSuf` が与える終辺 `e_l` から始辺 `e_{k+1}` への接続から導く。 -/
+theorem contactSplitWalkA_closed_from_necSuf (γ : Fin (m + 1) → OrientedEdge L)
+    (hγ : closedNonbacktrackingWalk γ) (hinj : Function.Injective fun r => (γ r).1)
+    {k l : Fin (m + 1)} (hkl : k < l) (hcontact : orientedTarget (γ k) = orientedTarget (γ l)) :
+    closedNonbacktrackingWalk (smoothedSplitWalkA γ hγ k l) := by
+  apply closedWalkSegment_closed γ hγ
+  have hk' : k.val < l.val := hkl
+  have hconn := (contactSplitConnections_of_walk γ hγ hinj hkl hcontact).2.1
+  simp only at hconn
+  have hl : contactSplitTextIndex m (l.val + 1) = l := contactSplitTextIndex_succ_val l
+  have hfirst : contactSplitTextIndex m (k.val + 1 + 1) =
+      (⟨(k.val + 1) % (m + 1), Nat.mod_lt _ (Nat.succ_pos m)⟩ : Fin (m + 1)) := by
+    apply Fin.ext
+    simp only [contactSplitTextIndex]
+    rw [show k.val + 1 + 1 + m = (k.val + 1) + (m + 1) by ring, Nat.add_mod_right]
+  have hlast : (⟨(k.val + 1 + (l.val - k.val - 1)) % (m + 1),
+      Nat.mod_lt _ (Nat.succ_pos m)⟩ : Fin (m + 1)) = l := by
+    apply Fin.ext
+    simp only
+    rw [show k.val + 1 + (l.val - k.val - 1) = l.val by omega]
+    exact Nat.mod_eq_of_lt l.isLt
+  rw [hlast, ← hfirst, ← hl]
+  exact hconn
+
+omit [NeZero L] in
+/-- `γ_B` が閉じた非後退辺列であること（`contactSplitWalkB_closed`）を、必要十分版
+`contactSplitConnections_necSuf` が与える終辺 `e_k` から始辺 `e_{σ(l)}` への接続から導く。 -/
+theorem contactSplitWalkB_closed_from_necSuf (γ : Fin (m + 1) → OrientedEdge L)
+    (hγ : closedNonbacktrackingWalk γ) (hinj : Function.Injective fun r => (γ r).1)
+    {k l : Fin (m + 1)} (hkl : k < l) (hcontact : orientedTarget (γ k) = orientedTarget (γ l)) :
+    closedNonbacktrackingWalk (smoothedSplitWalkB γ hγ k l) := by
+  apply closedWalkSegment_closed γ hγ
+  have hk' : k.val < l.val := hkl
+  have hl' := l.isLt
+  have hconn := (contactSplitConnections_of_walk γ hγ hinj hkl hcontact).2.2.2.2.2
+  simp only at hconn
+  have hk : contactSplitTextIndex m (k.val + 1) = k := contactSplitTextIndex_succ_val k
+  have hfirst : contactSplitTextIndex m
+      (if l.val + 1 = m + 1 then 1 else l.val + 1 + 1) =
+      (⟨(l.val + 1) % (m + 1), Nat.mod_lt _ (Nat.succ_pos m)⟩ : Fin (m + 1)) := by
+    apply Fin.ext
+    simp only [contactSplitTextIndex]
+    split_ifs with hlm
+    · rw [show 1 + m = m + 1 by ring, hlm]
+    · rw [show l.val + 1 + 1 + m = (l.val + 1) + (m + 1) by ring, Nat.add_mod_right]
+  have hlast : (⟨(l.val + 1 + (m - l.val + k.val)) % (m + 1),
+      Nat.mod_lt _ (Nat.succ_pos m)⟩ : Fin (m + 1)) = k := by
+    apply Fin.ext
+    simp only
+    rw [show l.val + 1 + (m - l.val + k.val) = (m + 1) + k.val by omega, Nat.add_mod_left]
+    exact Nat.mod_eq_of_lt k.isLt
+  rw [hlast, ← hfirst, ← hk]
+  exact hconn
 
 end Ising2DLambda.KacWard

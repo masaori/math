@@ -78001,6 +78001,7 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                             "Ising2DLambda.KacWard.directionResidueProjection_add",
                             "Ising2DLambda.NecSuf.KacWard.residueProjection",
                             "Ising2DLambda.NecSuf.KacWard.residueProjection_add",
+                            "Ising2DLambda.KacWard.directionResidueProjection_add_from_necSuf",
                             "Ising2DLambda.KacWard.directionResidueProjection_from_necSuf",
                           ],
                           statement: [
@@ -78318,6 +78319,7 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                         "Ising2DLambda.KacWard.four_mul_closedWalkRotationNumber",
                         "Ising2DLambda.NecSuf.KacWard.rotationNumber",
                         "Ising2DLambda.NecSuf.KacWard.four_mul_rotationNumber",
+                        "Ising2DLambda.KacWard.four_mul_closedWalkRotationNumber_from_necSuf",
                         "Ising2DLambda.KacWard.closedWalkRotationNumber_from_necSuf",
                       ],
                       statement: [
@@ -80460,6 +80462,8 @@ c(\gamma_A)+c(\gamma_B)+2
               lean: [
                 "Ising2DLambda.NecSuf.KacWard.reversal_avoidance_necSuf",
                 "Ising2DLambda.NecSuf.KacWard.contactSplitConnections_necSuf",
+                "Ising2DLambda.KacWard.contactSplitWalkA_closed_from_necSuf",
+                "Ising2DLambda.KacWard.contactSplitWalkB_closed_from_necSuf",
                 "Ising2DLambda.KacWard.contactSwappedExit_mem_nonbacktrackingSuccessors",
                 "Ising2DLambda.KacWard.contactSplitWalkA_closed",
                 "Ising2DLambda.KacWard.contactSplitWalkB_closed",
@@ -80628,6 +80632,7 @@ d_k&=1-d_k
               lean: [
                 "Ising2DLambda.KacWard.contact_split_walk_turning_update",
                 "Ising2DLambda.NecSuf.KacWard.two_point_sum_difference_necSuf",
+                "Ising2DLambda.KacWard.contact_split_walk_turning_update_from_necSuf",
                 "Ising2DLambda.KacWard.contactSplitWalkA_cyclicTotalTurning",
                 "Ising2DLambda.KacWard.contactSplitWalkB_cyclicTotalTurning",
               ],
@@ -81185,6 +81190,7 @@ s(j')-s(j)
                                  lean: [
                                    "Ising2DLambda.KacWard.closedWalk_planeDisplacement",
                                    "Ising2DLambda.NecSuf.KacWard.closed_sequence_displacement_sum",
+                                   "Ising2DLambda.KacWard.closedWalk_planeDisplacement_from_necSuf",
                                  ],
                                  statement: [
                                    paragraph([
@@ -82347,6 +82353,8 @@ f_\gamma(i,j+1)
                       "Ising2DLambda.KacWard.cellBoundary_horizontalSeam_sum_zero",
                       "Ising2DLambda.KacWard.cellBoundary_verticalSeam_sum_zero",
                       "Ising2DLambda.NecSuf.KacWard.fourSideBoundaryEvaluation_zero",
+                      "Ising2DLambda.KacWard.cellBoundary_horizontalSeam_sum_zero_from_necSuf",
+                      "Ising2DLambda.KacWard.cellBoundary_verticalSeam_sum_zero_from_necSuf",
                     ],
                     statement: [
                       paragraph([
@@ -82416,6 +82424,8 @@ f_\gamma(i,j+1)
                       "Ising2DLambda.KacWard.cellSetBoundary_horizontalSeam_sum_zero",
                       "Ising2DLambda.KacWard.cellSetBoundary_verticalSeam_sum_zero",
                       "Ising2DLambda.NecSuf.KacWard.finiteBoundaryEvaluation_zero",
+                      "Ising2DLambda.KacWard.cellSetBoundary_horizontalSeam_sum_zero_from_necSuf",
+                      "Ising2DLambda.KacWard.cellSetBoundary_verticalSeam_sum_zero_from_necSuf",
                     ],
                     statement: [
                       paragraph([
@@ -82906,6 +82916,7 @@ N_\gamma(n_{\mathrm v}(0,0))
                       "Ising2DLambda.KacWard.cellSetBoundary_vertex_balance",
                       "Ising2DLambda.KacWard.cellBoundaryEdges_connected",
                       "Ising2DLambda.NecSuf.KacWard.closedFourEdgeBoundary_vertex_balance",
+                      "Ising2DLambda.KacWard.cellSetBoundary_vertex_balance_from_necSuf",
                     ],
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge1`), "、有限セル集合 ",
@@ -82990,6 +83001,7 @@ N_\gamma(n_{\mathrm v}(0,0))
                     lean: [
                       "Ising2DLambda.KacWard.cellSetBoundary_coefficient_vertex_balance",
                       "Ising2DLambda.NecSuf.KacWard.coefficient_vertex_balance",
+                      "Ising2DLambda.KacWard.cellSetBoundary_coefficient_vertex_balance_from_necSuf",
                     ],
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge1`), "、有限セル集合 ",
@@ -83520,6 +83532,7 @@ c_{k+1}&=c_k&&\bigl(\because\ \blkref{claim_vertex_simple_boundary_distinct_pass
                       lean: [
                         "Ising2DLambda.KacWard.contactPairCount_eq_zero_iff_pass_vertices_injective",
                         "Ising2DLambda.NecSuf.KacWard.contactPairCount_eq_zero_iff_injective",
+                        "Ising2DLambda.KacWard.contactPairCount_eq_zero_iff_pass_vertices_injective_from_necSuf",
                       ],
                       statement: [
                         paragraph([
@@ -84591,6 +84604,7 @@ N_{r,c}^{\rightarrow}(\gamma)+N_{r+1,c}^{\rightarrow}(\gamma)
                     lean: [
                       "Ising2DLambda.KacWard.horizontalEdge_oddRay_boundary_ofWalk",
                       "Ising2DLambda.NecSuf.KacWard.odd_shared_edge_separates_cells_necSuf",
+                      "Ising2DLambda.KacWard.horizontalEdge_oddRay_boundary_ofWalk_from_necSuf",
                     ],
                     statement: [
                       paragraph([
@@ -87767,6 +87781,7 @@ H_{a,b}(\gamma)&=0
                       "Ising2DLambda.KacWard.vertexSimpleWalk_cyclicTotalTurning_eq_boundary_turn_sum_left_from_necSuf",
                       "Ising2DLambda.KacWard.vertexSimpleWalk_cyclicTotalTurning_eq_neg_boundary_turn_sum_right_from_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.boundary_vertices_equiv_positions",
+                      "Ising2DLambda.KacWard.vertexSimpleWalk_departure_equiv_boundaryVertices_from_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.boundary_vertices_covered",
                       "Ising2DLambda.KacWard.interiorCellsOfWalk_boundaryVertex_has_departure_from_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.departure_mem_edgeBoundaryVertices",
@@ -87774,6 +87789,7 @@ H_{a,b}(\gamma)&=0
                       "Ising2DLambda.NecSuf.KacWard.reversed_pair_turn_sign_necSuf",
                       "Ising2DLambda.KacWard.cellBoundary_turn_by_incidence",
                       "Ising2DLambda.NecSuf.KacWard.local_turn_by_cell_count",
+                      "Ising2DLambda.KacWard.cellBoundary_turn_by_incidence_from_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.local_incoming_outgoing_sides_ne",
                       "Ising2DLambda.KacWard.cellBoundary_local_directions_selected_left",
                       "Ising2DLambda.NecSuf.KacWard.local_directions_selected_left",
@@ -87781,20 +87797,27 @@ H_{a,b}(\gamma)&=0
                       "Ising2DLambda.KacWard.cellBoundary_outgoing_unique",
                       "Ising2DLambda.NecSuf.KacWard.local_incoming_unique",
                       "Ising2DLambda.NecSuf.KacWard.local_outgoing_unique",
+                      "Ising2DLambda.KacWard.cellBoundary_outgoing_unique_from_necSuf",
                       "Ising2DLambda.KacWard.cellBoundary_east_outgoing_matches_next_incoming",
                       "Ising2DLambda.NecSuf.KacWard.local_east_outgoing_matches_next_incoming",
+                      "Ising2DLambda.KacWard.cellBoundary_east_outgoing_matches_next_incoming_from_necSuf",
                       "Ising2DLambda.KacWard.cellBoundary_west_outgoing_matches_next_incoming",
                       "Ising2DLambda.NecSuf.KacWard.local_west_outgoing_matches_next_incoming",
+                      "Ising2DLambda.KacWard.cellBoundary_west_outgoing_matches_next_incoming_from_necSuf",
                       "Ising2DLambda.KacWard.cellBoundary_south_outgoing_matches_next_incoming",
                       "Ising2DLambda.NecSuf.KacWard.local_south_outgoing_matches_next_incoming",
+                      "Ising2DLambda.KacWard.cellBoundary_south_outgoing_matches_next_incoming_from_necSuf",
                       "Ising2DLambda.KacWard.cellBoundary_north_outgoing_matches_next_incoming",
                       "Ising2DLambda.NecSuf.KacWard.local_north_outgoing_matches_next_incoming",
+                      "Ising2DLambda.KacWard.cellBoundary_north_outgoing_matches_next_incoming_from_necSuf",
                       "Ising2DLambda.KacWard.cellBoundaryVertices_card_eq_incidenceClasses",
                       "Ising2DLambda.KacWard.interiorCellsOfWalk_boundaryEdge_card_eq_incidenceClasses",
                       "Ising2DLambda.NecSuf.KacWard.boundary_vertex_edge_count_necSuf",
                       "Ising2DLambda.KacWard.cellBoundaryVertices_card_eq_boundary_card_from_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.boundary_vertex_incidence_necSuf",
+                      "Ising2DLambda.KacWard.vertexCellIncidenceCount_boundary_criterion_from_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.boundary_vertex_two_changes",
+                      "Ising2DLambda.KacWard.cellBoundaryVertices_two_incident_edges_from_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.plane_simple_polygon_cyclic_turning_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.edgeIncidence_sum_partition",
                       "Ising2DLambda.NecSuf.KacWard.finiteWeightedSum_fourClasses",
@@ -95148,6 +95171,7 @@ d_{\vec e}&=r_{\vec e}&&(\because\ \blkref{claim_reference_long_matching}\text{ 
                       "Ising2DLambda.KacWard.taggedActive_alternatingCycle",
                       "Ising2DLambda.KacWard.taggedActive_alternatingCycle_even_return",
                       "Ising2DLambda.NecSuf.KacWard.alternatingCycleAtRepresentative",
+                      "Ising2DLambda.KacWard.taggedActive_alternatingCycle_even_return_from_necSuf",
                     ],
                     statement: [
                       paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " の非零項 ", math(String.raw`(D,T)`), " と活動点 ", math(String.raw`\vec e\in V_{\mathcal A}`), " を取る。", ref("claim_tagged_difference_active_mate_restrictions"), " の活動点集合への制限 ", math(String.raw`m_D^{\mathcal A},m_{\mathcal D_0}^{\mathcal A}:V_{\mathcal A}\to V_{\mathcal A}`), " を第一・第二の相手とする。", ref("def_matching_pair_component_minimum"), " の意味で二歩軌道の合併の最小元を ", math(String.raw`m`), " とし、", ref("def_matching_pair_successor"), " の第一の相手を ", math(String.raw`m_D^{\mathcal A}`), "、第二の相手を ", math(String.raw`m_{\mathcal D_0}^{\mathcal A}`), " とした後続置換を ", math(String.raw`\sigma`), " とする。", math(String.raw`n:=\operatorname{per}_{\sigma}(m)\in\mathbb N_{\ge1}`), " は ", ref("def_finite_permutation_minimal_period"), " の最小正周期とする。"]),

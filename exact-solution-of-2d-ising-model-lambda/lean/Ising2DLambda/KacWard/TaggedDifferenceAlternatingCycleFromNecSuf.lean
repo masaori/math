@@ -1,5 +1,7 @@
 import Ising2DLambda.KacWard.TaggedDifferenceOrbitSeparation
 import Ising2DLambda.NecSuf.KacWard.AlternatingCycleEnumeration
+import Ising2DLambda.NecSuf.KacWard.AlternatingCycleAtRepresentative
+import Ising2DLambda.KacWard.TaggedDifferenceAlternatingCycle
 
 namespace Ising2DLambda.KacWard
 
@@ -36,5 +38,26 @@ theorem taggedActive_alternatingCycle_from_necSuf {L : ℕ}
   have hυcolor (j) : C (υ.val j) ↔ ¬ C j := matchingPairSecondColor_alternates τ υ j
   exact Ising2DLambda.NecSuf.KacWard.alternatingCycleEnumeration_necSuf
     τ.val υ.val C τ.property.2 υ.property.2 hτcolor hυcolor i
+
+/-- 本文の主張のうち周期が偶数であることと周期で始点へ帰ること
+（`taggedActive_alternatingCycle_even_return`）を、必要十分版 `alternatingCycleAtRepresentative` から導く。
+成分の代表を実際の成分最小元、比較を活動点の全順序に取り、最小元の所属と下界性を具体版の補題で供給する。
+後続置換・最小正周期・反復は、具体版の定義と必要十分版の定義が定義上一致する。 -/
+theorem taggedActive_alternatingCycle_even_return_from_necSuf {L : ℕ}
+    (D : PerfectMatching (OrientedEdge L))
+    (t : Finset (OrientedEdge L × OrientedEdge L))
+    (i : {i : OrientedEdge L // i ∈ concreteTaggedActiveVertices D t}) :
+    let τ := concreteShortInvolution D t
+    let υ := concreteLongInvolution D t
+    let m := matchingPairComponentMinimum τ υ i
+    let σ := matchingPairPermutation τ υ
+    let n := finitePermutationMinimalPeriod σ m
+    Even n ∧ finiteMapIterate σ n m = m := by
+  have h := Ising2DLambda.NecSuf.KacWard.alternatingCycleAtRepresentative
+    (concreteShortInvolution D t) (concreteLongInvolution D t) (· ≤ ·) (fun _ _ => le_antisymm)
+    (matchingPairComponentMinimum (concreteShortInvolution D t) (concreteLongInvolution D t))
+    (matchingPairComponentMinimum_mem (concreteShortInvolution D t) (concreteLongInvolution D t))
+    (matchingPairComponentMinimum_le (concreteShortInvolution D t) (concreteLongInvolution D t)) i
+  exact ⟨h.1, h.2.2.2.1⟩
 
 end Ising2DLambda.KacWard
