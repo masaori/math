@@ -34126,7 +34126,7 @@ y&=\mathrm{aev}_{\alpha}(f)&&\bigl(\because\ f\ \text{の取り方}\bigr)\\
 &=0\cdot\mathrm{ac}_0(p')
 &&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の}\ \mathrm{ac}_0(t)=0\bigr)\\
 &=0
-&&\bigl(\because\ \overline{\mathbb{Q}}\ \text{の四則}\bigr),\\[4pt]
+&&\bigl(\because\ \blkref{def_algebraic_numbers}\ \text{の}\ \overline{\mathbb{Q}}\ \text{の四則}\bigr),\\[4pt]
 \mathrm{ac}_k(t\cdot p')
 &=\sum_{i=0}^{k}\mathrm{ac}_i(t)\cdot\mathrm{ac}_{k-i}(p')
 &&\bigl(\because\ \blkref{def_qbar_polynomial_ring}\ \text{の積の係数}\bigr)\\
@@ -34305,8 +34305,7 @@ p&=\widehat{\mathrm{ac}_0(p)}+t\cdot p'
                           paragraph([
                             ref("def_qbar_constant_embedding"),
                             " により ",
-                            math(String.raw`\mathrm{ac}_0(\widehat{c})=c\in F`),
-                            "、",
+                            math(String.raw`\mathrm{ac}_0(\widehat{c})=c\in F`), "（", math(String.raw`\mathrm{ac}_k`), " は ", ref("def_qbar_polynomial_ring"), " の係数）、",
                             math(String.raw`k\ge1`),
                             " で ",
                             math(String.raw`\mathrm{ac}_k(\widehat{c})=0\in F`),
@@ -34472,7 +34471,7 @@ p&=\widehat{\mathrm{ac}_0(p)}+t\cdot p'
                             math(String.raw`-g`),
                             " は ",
                             math(String.raw`F[t]`),
-                            " に属し、",
+                            " に属し（", math(String.raw`F[t]`), " は ", ref("def_subfield_coefficient_polynomials"), "、和・積・符号反転は ", ref("def_qbar_polynomial_ring"), " のもの）、",
                           ]),
                           displayMath(String.raw`\begin{aligned}
 y+z&=\mathrm{aev}_{\alpha}(g)+\mathrm{aev}_{\alpha}(h)&&\bigl(\because\ g,h\ \text{の取り方}\bigr)\\
@@ -34560,7 +34559,7 @@ y\cdot z&=\mathrm{aev}_{\alpha}(g)\cdot\mathrm{aev}_{\alpha}(h)&&\bigl(\because\
                             math(String.raw`k`),
                             " について",
                           ]),
-                          displayMath(String.raw`\mathrm{ac}_k(h)\in F\qquad\bigl(\because\ h\in F[t]\text{ と }\blkref{def_subfield_coefficient_polynomials}\bigr)`),
+                          displayMath(String.raw`\mathrm{ac}_k(h)\in F\qquad\bigl(\because\ h\in F[t]\text{ と }\blkref{def_subfield_coefficient_polynomials}\text{、}\mathrm{ac}_k\text{ は }\blkref{def_qbar_polynomial_ring}\text{ の係数}\bigr)`),
                           displayMath(String.raw`\mathrm{ac}_k(h)\in\mathrm{Val}_F(\alpha)\qquad\bigl(\because\ \blkref{claim_subfield_polynomial_values_contains_subfield}\bigr)`),
                           displayMath(String.raw`\mathrm{ac}_k(h)\cdot y^{k}\in\mathrm{Val}_F(\alpha)\qquad\bigl(\because\ \text{冪の段と }\blkref{claim_subfield_polynomial_values_ring_closed}\bigr)`),
                           paragraph([
@@ -34665,7 +34664,7 @@ y\cdot z&=\mathrm{aev}_{\alpha}(g)\cdot\mathrm{aev}_{\alpha}(h)&&\bigl(\because\
 p&=\widehat{\mathrm{ac}_0(p)}+t\cdot p'&&\bigl(\because\ p'\ \text{の取り方}\bigr)\\
 &=\widehat{0}+t\cdot p'&&\bigl(\because\ \mathrm{ac}_0(p)=0\ \text{（仮定）}\bigr)\\
 &=0+t\cdot p'&&\bigl(\because\ \blkref{def_qbar_constant_embedding}\ \text{の}\ \widehat{0}=0\bigr)\\
-&=t\cdot p'&&\bigl(\because\ \overline{\mathbb{Q}}[t]\ \text{の零元との和}\bigr),\\[4pt]
+&=t\cdot p'&&\bigl(\because\ \overline{\mathbb{Q}}[t]\ \text{の零元との和（}\blkref{def_qbar_polynomial_ring}\text{）}\bigr),\\[4pt]
 y\cdot\mathrm{aev}_{y}(p')&=\mathrm{aev}_{y}(t)\cdot\mathrm{aev}_{y}(p')&&\bigl(\because\ \blkref{def_qbar_poly_evaluation}\ \text{の}\ \mathrm{aev}_{y}(t)=y\bigr)\\
 &=\mathrm{aev}_{y}(t\cdot p')&&\bigl(\because\ \blkref{def_qbar_poly_evaluation}\ \text{の積の保存}\bigr)\\
 &=\mathrm{aev}_{y}(p)&&\bigl(\because\ p=t\cdot p'\bigr)\\
@@ -34820,7 +34819,7 @@ p&=t\cdot p'&&\bigl(\because\ \text{上の鎖}\bigr)\\
                             " について ",
                             math(String.raw`\mathrm{ac}_k(p')=\mathrm{ac}_{k+1}(p)`),
                             " かつ ",
-                            math(String.raw`p=\widehat{c}+t\cdot p'`),
+                            math(String.raw`p=\widehat{c}+t\cdot p'`), "（", math(String.raw`\widehat{\ \cdot\ }`), " は ", ref("def_qbar_constant_embedding"), "、和と積は ", ref("def_qbar_polynomial_ring"), " のもの）",
                             " を満たすものがある。",
                             math(String.raw`\mathrm{ac}_k(p')=\mathrm{ac}_{k+1}(p)\in F`),
                             " なので ",
@@ -44903,8 +44902,7 @@ N
                             "（",
                             ref("def_qbar_multivariate_polynomial_ring"),
                             "）と写像 ",
-                            math(String.raw`\alpha:\mathbb{N}_{<m}\to\overline{\mathbb{Q}}`),
-                            " を取り、写像 ",
+                            math(String.raw`\alpha:\mathbb{N}_{<m}\to\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）を取り、写像 ",
                             math(String.raw`\mathrm{mev}_{m,\alpha}\circ y:\mathbb{N}_{<n}\to\overline{\mathbb{Q}}`),
                             " を ",
                             math(String.raw`(\mathrm{mev}_{m,\alpha}\circ y)(r):=\mathrm{mev}_{m,\alpha}\bigl(y(r)\bigr)`),
@@ -44974,7 +44972,7 @@ N
                             math(String.raw`F`),
                             " を ",
                             math(String.raw`\overline{\mathbb{Q}}`),
-                            " の部分体（",
+                            "（", ref("def_algebraic_numbers"), "）の部分体（",
                             ref("def_subfield_positive_cone"),
                             " の冒頭の意味）、",
                             math(String.raw`n\in\mathbb{N}`),
@@ -44998,7 +44996,7 @@ N
                         proof: [
                           paragraph([
                             math(String.raw`A:=\{\,a\in\mathrm{Ex}_n\mid\mathrm{mco}_a(P)\ne0\,\}`),
-                            "（有限集合）と置く。",
+                            "（有限集合。", ref("def_qbar_multivariate_polynomial_ring"), "）と置く。",
                             math(String.raw`F`),
                             " は零元と単位元を含み、和と積で閉じる。したがって ",
                             math(String.raw`F`),
@@ -45066,7 +45064,7 @@ N
                             math(String.raw`F`),
                             " を ",
                             math(String.raw`\overline{\mathbb{Q}}`),
-                            " の部分体、",
+                            "（", ref("def_algebraic_numbers"), "）の部分体、",
                             math(String.raw`d\in\mathbb{N}`),
                             " とし、代数的数の列 ",
                             math(String.raw`\alpha:\mathbb{N}\to\overline{\mathbb{Q}}`),
@@ -45126,7 +45124,7 @@ N
                             math(String.raw`r\in\mathbb{N}_{<N}`),
                             " を取り、",
                             math(String.raw`(i,j):=\nu(r)`),
-                            " と置くと",
+                            " と置くと（", math(String.raw`X^{(d)}_{i}`), " と ", math(String.raw`\mathrm{mk}_d`), " は ", ref("def_qbar_multivariate_polynomial_ring"), "）",
                           ]),
                           displayMath(String.raw`\begin{aligned}
 \mathrm{mev}_{d,\alpha_{<d}}\bigl(\mathrm{ps}(r)\bigr)
@@ -45164,7 +45162,7 @@ N
                           displayMath(String.raw`\begin{aligned}
 \mathrm{mev}_{d,\alpha_{<d}}\bigl(\mathrm{ee}_d(i)\bigr)
 &=\mathrm{mev}_{d,\alpha_{<d}}\bigl(\mathrm{es}_{d,i+1}\bigr)
-&&\bigl(\because\ \blkref{def_elementary_symmetric_substitution}\text{ の }\mathrm{ee}_d\bigr)\\
+&&\bigl(\because\ \blkref{def_elementary_symmetric_substitution}\text{ の }\mathrm{ee}_d\text{、}\mathrm{es}_{d,i+1}\text{ は }\blkref{def_qbar_elementary_symmetric_polynomial}\bigr)\\
 &=(-1)^{i+1}\cdot(-1)^{i+1}\cdot\mathrm{mev}_{d,\alpha_{<d}}\bigl(\mathrm{es}_{d,i+1}\bigr)
 &&\bigl(\because\ (-1)^{i+1}\cdot(-1)^{i+1}=(-1)^{2(i+1)}=1\bigr)\\
 &=(-1)^{i+1}\cdot\mathrm{ac}_{d-(i+1)}(f)
@@ -45202,13 +45200,12 @@ N
                             ref("claim_pair_shift_elementary_symmetric_is_symmetric"),
                             " により ",
                             math(String.raw`\mathrm{ms}_{\mathrm{ps}}(\mathrm{es}_{N,k})`),
-                            " は対称であり、",
+                            "（", ref("def_qbar_multivariate_substitution"), "）は対称であり、",
                             math(String.raw`c\in F`),
                             " と ",
                             ref("claim_pair_shift_elementary_symmetric_subfield_coefficient"),
                             " により ",
-                            math(String.raw`\mathrm{ms}_{\mathrm{ps}}(\mathrm{es}_{N,k})\in F[X_{<d}]`),
-                            " である。よって ",
+                            math(String.raw`\mathrm{ms}_{\mathrm{ps}}(\mathrm{es}_{N,k})\in F[X_{<d}]`), "（", ref("def_subfield_coefficient_multivariate_polynomials"), "）である。よって ",
                             ref("claim_symmetric_polynomial_fundamental_theorem"),
                             " により、",
                             math(String.raw`\mathrm{ms}_{\mathrm{ps}}(\mathrm{es}_{N,k})=\mathrm{se}_d(Q_k)`),
@@ -68251,7 +68248,7 @@ H_L
                         ]),
                         displayMath(String.raw`Z_L(x_c)=\sum_{m=0}^{2L^2}\Omega_L(m)\,x_c^m\in P_s`),
                         paragraph([
-                          "である。したがってこの値は ", math(String.raw`Q_s`),
+                          "である（", math(String.raw`Z_L`), " は ", ref("def_partition_polynomial"), "、", math(String.raw`Z_L(x_c)`), " は ", ref("def_qbar_polynomial_evaluation"), " の代入、", math(String.raw`P_s`), " は ", ref("def_quadratic_positive_cone"), "）。したがってこの値は ", math(String.raw`Q_s`), "（", ref("def_quadratic_field_set"), "）",
                           " に属する。和は ", math(String.raw`\overline{\mathbb{Q}}`),
                           " の有限和であり、多項式とその値を区別して ", math(String.raw`Z_L(x_c)`),
                           " と書く。任意の ", math(String.raw`c\in\mathbb N`), " と ",
@@ -68263,7 +68260,7 @@ H_L
                       ],
                       proof: [
                         paragraph([
-                          math(String.raw`\sigma_+\in\Sigma_L`), " を定数正配位（",
+                          math(String.raw`\sigma_+\in\Sigma_L`), "（", ref("def_configuration"), "）を定数正配位（",
                           ref("def_constant_plus_configuration"), "）とする。各 ",
                           math(String.raw`n\in\mathbb N`), " に対し ",
                           math(String.raw`S_n:=\sum_{m=0}^{n}\Omega_L(m)x_c^m\in\overline{\mathbb Q}`),
@@ -68274,7 +68271,7 @@ H_L
                         displayMath(String.raw`\begin{aligned}
 b(\sigma_+)
 &=0
-&&\bigl(\because\ \blkref{claim_constant_plus_breaks_no_bond}\bigr)\\
+&&\bigl(\because\ \blkref{claim_constant_plus_breaks_no_bond}\text{、}b\text{ は }\blkref{def_broken_bond_count}\bigr)\\
 1
 &\le\Omega_L(0)
 &&\bigl(\because\ \blkref{def_multiplicity}\bigr)\\
@@ -68996,7 +68993,7 @@ b&=-1&&\bigl(\because\ \blkref{claim_self_dual_root_minus_representation}\text{ 
                       statement: [
                         paragraph([
                           math(String.raw`L\ge1`), "、", math(String.raw`a,b\in\{0,1\}`), "、",
-                          math(String.raw`\xi\in\overline{\mathbb{Q}}`), " とし、",
+                          math(String.raw`\xi\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）とし、",
                           math(String.raw`1+\xi\ne0`), " とする。このとき ",
                           math(String.raw`\overline{\mathbb{Q}}`), " の中で",
                         ]),
@@ -69032,12 +69029,12 @@ b&=-1&&\bigl(\because\ \blkref{claim_self_dual_root_minus_representation}\text{ 
                         paragraph([
                           "任意の ", math(String.raw`A\in\mathcal{E}^{a,b}_L`), " について ",
                           math(String.raw`A\subseteq E_L`), " かつ ", math(String.raw`|E_L|=2L^2`), " なので（",
-                          ref("def_torus_homology_sector"), "）、", math(String.raw`|A|\le2L^2`), " である。よって",
+                          ref("def_torus_homology_sector"), "、", ref("def_lattice"), "）、", math(String.raw`|A|\le2L^2`), " である。よって",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 H^{a,b}_L(\xi)
 &=\sum_{A\in\mathcal{E}^{a,b}_L}(1+\xi)^{2L^2-|A|}\cdot(1-\xi)^{|A|}
-&&\bigl(\because\ \blkref{def_high_temperature_sector_polynomial}\text{ と代入が和と積を保つこと}\bigr)\\
+&&\bigl(\because\ \blkref{def_high_temperature_sector_polynomial}\text{ と }\blkref{def_qbar_polynomial_evaluation}\text{ の代入が和と積を保つこと}\bigr)\\
 &=\sum_{A\in\mathcal{E}^{a,b}_L}(1+\xi)^{2L^2-|A|}\cdot\bigl((1+\xi)\cdot\mathrm{KW}(\xi)\bigr)^{|A|}
 &&\bigl(\because\ 1-\xi=(1+\xi)\cdot\mathrm{KW}(\xi)\bigr)\\
 &=\sum_{A\in\mathcal{E}^{a,b}_L}(1+\xi)^{2L^2-|A|}\cdot(1+\xi)^{|A|}\cdot\mathrm{KW}(\xi)^{|A|}
@@ -69074,16 +69071,16 @@ H^{a,b}_L(\xi)
                       statement: [
                         paragraph([
                           math(String.raw`L\ge1`), "、", math(String.raw`a,b\in\{0,1\}`), " とする。",
-                          math(String.raw`s\in\overline{\mathbb{Q}}`), " は ", math(String.raw`s^2=2`),
+                          math(String.raw`s\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）は ", math(String.raw`s^2=2`),
                           " を満たす固定済みの元とし、自己双対点を ", math(String.raw`x_{\mathrm{sd}}:=-1+s`), " と置く。このとき",
                         ]),
                         displayMath(
                           String.raw`H^{a,b}_L(x_{\mathrm{sd}})=(1+x_{\mathrm{sd}})^{2L^2}\cdot G^{a,b}_L(x_{\mathrm{sd}})`,
                         ),
                         paragraph([
-                          "が成り立つ。すなわち、高温側のセクター多項式と低温側のセクター生成多項式を結ぶ ",
+                          "が成り立つ（", math(String.raw`H^{a,b}_L`), " は ", ref("def_high_temperature_sector_polynomial"), "、", math(String.raw`G^{a,b}_L`), " は ", ref("def_sector_generating_polynomial"), "、丸括弧は ", ref("def_qbar_polynomial_evaluation"), " の代入である）。すなわち、高温側のセクター多項式と低温側のセクター生成多項式を結ぶ ",
                           ref("claim_sector_value_duality_at_algebraic_point"), " の二つの変数 ",
-                          math(String.raw`\xi`), " と ", math(String.raw`\mathrm{KW}(\xi)`), " は、自己双対点では同じ元になる。",
+                          math(String.raw`\xi`), " と ", math(String.raw`\mathrm{KW}(\xi)`), "（", ref("def_kw_dual_transform"), "）は、自己双対点では同じ元になる。",
                           "この有限系の恒等式だけでは相転移の存在は従わず、自己双対点を熱力学的な臨界点と同定するには、",
                           "後続の Onsager 閉形式で極限後の非解析性を別に示す必要がある。",
                         ]),
@@ -69482,8 +69479,7 @@ q&<1&&\bigl(\because\ \blkref{def_unit_interval_rationals}\bigr),\\
                       " かつ ",
                       math(String.raw`|E_L|=2L^2`),
                       " なので（",
-                      ref("def_torus_homology_sector"),
-                      "）、指数 ",
+                      ref("def_torus_homology_sector"), "、", ref("def_lattice"), "）、指数 ",
                       math(String.raw`2L^2-|A|`),
                       " と ",
                       math(String.raw`|A|`),
@@ -70231,7 +70227,7 @@ z&=2&&\bigl(\because\ z\text{ の置き方}\bigr)\\
                           math(String.raw`\mathcal{F}_{L}`), "（", ref("def_finite_lattice_fisher_zeros"),
                           "）は空でない。すなわち、ある ",
                           math(String.raw`\xi\in\overline{\mathbb{Q}}`), " が存在して ",
-                          math(String.raw`\mathrm{Ev}^{F}_{\xi}(Z_L)=0`), " である。",
+                          math(String.raw`\mathrm{Ev}^{F}_{\xi}(Z_L)=0`), "（", math(String.raw`Z_L`), " は ", ref("def_partition_polynomial"), "、", math(String.raw`\mathrm{Ev}^{F}_{\xi}`), " は ", ref("def_qbar_polynomial_evaluation"), "）である。",
                         ]),
                       ],
                       proof: [
@@ -70239,12 +70235,11 @@ z&=2&&\bigl(\because\ z\text{ の置き方}\bigr)\\
                           "頂点 ", math(String.raw`(0,0)\in V_L`), " のスピンだけを ",
                           math(String.raw`-1`), "、ほかのすべての頂点のスピンを ",
                           math(String.raw`+1`), " とする配位を ",
-                          math(String.raw`\sigma_{\mathrm{flip}}\in\Sigma_L`), " と書く。",
+                          math(String.raw`\sigma_{\mathrm{flip}}\in\Sigma_L`), "（", ref("def_configuration"), "）と書く。",
                           math(String.raw`L\ge2`), " なので ", math(String.raw`(0,0)`), " と ",
                           math(String.raw`(0,1)`), " は ", math(String.raw`V_L=(\mathbb{Z}/L\mathbb{Z})^2`),
                           " の相異なる元である。横向きの最初の辺はこの二頂点を端点に持つ（",
-                          ref("def_lattice"), "）ので、この辺は ", math(String.raw`\sigma_{\mathrm{flip}}`),
-                          " で破れている。したがって",
+                          ref("def_lattice"), " と ", ref("def_boundary_maps"), "）ので、この辺は ", math(String.raw`\sigma_{\mathrm{flip}}`), " で破れている。", math(String.raw`m:=b(\sigma_{\mathrm{flip}})\in\mathbb{N}`), "（", ref("def_broken_bond_count"), "）と置く。したがって",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 m&=b(\sigma_{\mathrm{flip}})
@@ -70262,7 +70257,7 @@ m&=b(\sigma_{\mathrm{flip}})
                           ref("def_integer_polynomial_qbar_lift"), " で係数を ",
                           math(String.raw`\overline{\mathbb{Q}}`), " へ送った多項式 ",
                           math(String.raw`\operatorname{Lift}^{F}(Z_L)`), " でも同じ ", math(String.raw`m`),
-                          " 次の係数は零でないから、その次数は零でない。",
+                          " 次の係数（", ref("def_qbar_polynomial_ring"), "）は零でないから、その次数は零でない。",
                         ]),
                         paragraph([
                           ref("def_algebraic_numbers"), " の第 3 条件（代数閉性）により、次数が零でない ",
@@ -70270,7 +70265,7 @@ m&=b(\sigma_{\mathrm{flip}})
                           math(String.raw`\xi\in\overline{\mathbb{Q}}`), " が存在する。すなわち",
                         ]),
                         displayMath(String.raw`\mathrm{aev}_{\xi}\!\left(\operatorname{Lift}^{F}(Z_L)\right)=0
-\qquad\bigl(\because\ \blkref{def_algebraic_numbers}\text{ の代数閉性}\bigr)`),
+\qquad\bigl(\because\ \blkref{def_algebraic_numbers}\text{ の代数閉性、}\mathrm{aev}_{\xi}\text{ は }\blkref{def_qbar_poly_evaluation}\bigr)`),
                         paragraph([ref("claim_integer_polynomial_qbar_lift_evaluation"), " により、"]),
                         displayMath(String.raw`\begin{aligned}
 \mathrm{Ev}^{F}_{\xi}(Z_L)
