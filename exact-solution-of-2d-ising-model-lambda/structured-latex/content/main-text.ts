@@ -95090,6 +95090,9 @@ d_{\vec e}&=r_{\vec e}&&(\because\ \blkref{claim_reference_long_matching}\text{ 
                     lean: [
                       "Ising2DLambda.KacWard.taggedConcreteShortMate",
                       "Ising2DLambda.KacWard.taggedConcreteLongMate",
+                      "Ising2DLambda.NecSuf.KacWard.activeMate",
+                      "Ising2DLambda.KacWard.taggedActiveShortMate",
+                      "Ising2DLambda.KacWard.taggedActiveLongMate",
                     ],
                     statement: [
                       paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " の非零項 ", math(String.raw`(D,T)`), " について、", ref("def_tagged_difference_active_vertices"), " の活動点集合 ", math(String.raw`V_{\mathcal A}`), " を取る。", ref("claim_tagged_difference_active_mates"), " により、二つの相手写像の ", math(String.raw`V_{\mathcal A}`), " への制限 "]),
