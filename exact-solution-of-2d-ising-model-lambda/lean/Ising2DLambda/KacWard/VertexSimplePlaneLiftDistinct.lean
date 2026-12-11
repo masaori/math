@@ -25,7 +25,9 @@ theorem planeLiftVertex_injective_of_no_contacts {L m : ℕ}
     (hγ : closedNonbacktrackingWalk γ)
     (hcontact : contactPairCount γ hγ = 0) :
     Function.Injective (fun i : Fin (m + 1) => planeLiftVertex γ i.castSucc) := by
-  have hinj := (contactPairCount_eq_zero_iff_pass_vertices_injective γ hγ).mp hcontact
+  -- 本文: 頂点 v_r は第 r 項の通過の頂点であり（def_closed_walk_passes）、零接触から通過の頂点は相異なる。
+  have hinj : Function.Injective (closedWalkPassVertex γ hγ) :=
+    (contactPairCount_eq_zero_iff_pass_vertices_injective γ hγ).mp hcontact
   have hclose : orientedSource (γ 0) = orientedTarget (γ (Fin.last m)) :=
     (Finset.mem_filter.mp hγ.2).2.1.symm
   intro i j hij
@@ -34,23 +36,23 @@ theorem planeLiftVertex_injective_of_no_contacts {L m : ℕ}
     induction j using Fin.cases with
     | zero => rfl
     | succ j =>
-      have heq : (orientedTarget (γ (Fin.last m)) : ZMod L × ZMod L) =
-          orientedTarget (γ j.castSucc) := by
-        simpa [planeLiftVertex, hclose, Vertex] using hij
+      have heq : closedWalkPassVertex γ hγ (Fin.last m) =
+          closedWalkPassVertex γ hγ j.castSucc := by
+        simpa [closedWalkPassVertex, planeLiftVertex, hclose, Vertex] using hij
       have hindex := hinj heq
       exact False.elim (Fin.castSucc_ne_last j hindex.symm)
   | succ i =>
     induction j using Fin.cases with
     | zero =>
-      have heq : (orientedTarget (γ i.castSucc) : ZMod L × ZMod L) =
-          orientedTarget (γ (Fin.last m)) := by
-        simpa [planeLiftVertex, hclose, Vertex] using hij
+      have heq : closedWalkPassVertex γ hγ i.castSucc =
+          closedWalkPassVertex γ hγ (Fin.last m) := by
+        simpa [closedWalkPassVertex, planeLiftVertex, hclose, Vertex] using hij
       have hindex := hinj heq
       exact False.elim (Fin.castSucc_ne_last i hindex)
     | succ j =>
-      have heq : (orientedTarget (γ i.castSucc) : ZMod L × ZMod L) =
-          orientedTarget (γ j.castSucc) := by
-        simpa [planeLiftVertex, Vertex] using hij
+      have heq : closedWalkPassVertex γ hγ i.castSucc =
+          closedWalkPassVertex γ hγ j.castSucc := by
+        simpa [closedWalkPassVertex, planeLiftVertex, Vertex] using hij
       exact congrArg Fin.succ (Fin.castSucc_inj.mp (hinj heq))
 
 /-- 持ち上げ点の一成分 `s(x)+L a = s(y)+L b` から `x = y` を得る。

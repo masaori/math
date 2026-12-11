@@ -31,7 +31,10 @@ theorem planeLiftVertex_succ_source {L m : ℕ}
   | zero => rfl
   | succ j =>
     change orientedTarget (γ j.castSucc) = orientedSource (γ j.succ)
-    exact (Finset.mem_filter.mp (hγ j)).2.1
+    -- 本文: e_{k+1} ∈ Next(e_k)（def_nonbacktracking_edge_sequence）なので、
+    -- Next の定義（def_nonbacktracking_successors）により tgt(e_k) = src(e_{k+1})。
+    have hnext : γ j.succ ∈ nonbacktrackingSuccessors (γ j.castSucc) := hγ j
+    exact (Finset.mem_filter.mp hnext).2.1
 
 /-- `claim_plane_lift_coordinates` for the actual nonbacktracking edge sequence. -/
 theorem planeLift_coordinates {L m : ℕ} [NeZero L]
