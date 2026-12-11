@@ -9,4 +9,5 @@ node structured-latex/tools/trace-proof-dependencies.ts \
   > lean/.lake/one-to-one/traced.json
 node structured-latex/tools/check-proof-correspondence.ts \
   lean/.lake/one-to-one/citations.json lean/.lake/one-to-one/traced.json \
-  lean/one-to-one-dependency-ledger.tsv
+  lean/one-to-one-dependency-ledger.tsv \
+  lean/one-to-one-mathlib-allowed.tsv lean/one-to-one-mathlib-ledger.tsv

@@ -14895,8 +14895,6 @@ w^{m}
                                 math(String.raw`n\mid m`), " より、", math(String.raw`m=nk`),
                                 " を満たす ", math(String.raw`k\in\mathbb{N}`), " を取る。",
                               ]),
-                              displayMath(String.raw`w^n=1
-\quad(\because\ w\in\mu_n,\ \blkref{def_root_of_unity_set})`),
                               displayMath(String.raw`\begin{aligned}
 w^{m}
 &=w^{nk}
@@ -14904,7 +14902,7 @@ w^{m}
 &=(w^n)^k
 &&(\because\ \overline{\mathbb{Q}}\ \text{の冪の法則})\\
 &=1^k
-&&(\because\ w^n=1)\\
+&&(\because\ w\in\mu_n,\ \blkref{def_root_of_unity_set}\ \text{より}\ w^n=1)\\
 &=1
 &&(\because\ \overline{\mathbb{Q}}\ \text{の単位元の冪})
 \end{aligned}`),
