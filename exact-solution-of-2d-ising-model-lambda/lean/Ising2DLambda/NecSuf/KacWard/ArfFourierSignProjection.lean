@@ -1,4 +1,4 @@
-/- 必要十分版: 二元集合の四場合だけから Arf--Fourier 符号射影を示す。 -/
+/- 二元集合の上の二次偶奇・Arf 偶奇・符号の定義（必要十分版の側）。 -/
 import Mathlib.Data.Int.Basic
 
 namespace Ising2DLambda.NecSuf.KacWard
@@ -9,12 +9,5 @@ def quadraticParity (a b h v : Bool) : Bool :=
 def arfParity (a b : Bool) : Bool := (!a) && (!b)
 
 def sign (b : Bool) : ℤ := if b then -1 else 1
-
-theorem arfFourierSignProjection_necSuf (h v : Bool) :
-    sign (arfParity false false) * sign (quadraticParity false false h v) +
-    sign (arfParity false true) * sign (quadraticParity false true h v) +
-    sign (arfParity true false) * sign (quadraticParity true false h v) +
-    sign (arfParity true true) * sign (quadraticParity true true h v) = 2 := by
-  cases h <;> cases v <;> decide
 
 end Ising2DLambda.NecSuf.KacWard

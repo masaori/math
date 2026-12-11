@@ -61,7 +61,7 @@ private lemma signedPrefix_between (a b : ℤ) (n : ℕ) (hn : n ≤ a.natAbs) :
       · have := mul_le_mul_of_nonneg_left hnz hbNonneg
         nlinarith
 
-lemma windingTransverseStaircase_parallel_between
+private lemma windingTransverseStaircase_parallel_between
     (wh wv : ℤ) (r : ℕ) (hr : r < wh.natAbs + wv.natAbs) :
     min 0 (wh * wv) ≤
         windingParallelCoordinate wv wh (windingTransverseStaircase wh wv r) ∧

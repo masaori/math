@@ -671,7 +671,6 @@ targets=(
   Ising2DLambda.KacWard.threeTermPmFour_difference_zero
   Ising2DLambda.NecSuf.KacWard.threeTermTwoValue_difference_zero_necSuf
   Ising2DLambda.KacWard.threeTermPmFour_difference_zero_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.arfFourierSignProjection_necSuf
   Ising2DLambda.NecSuf.KacWard.reverseBool_involutive
   Ising2DLambda.NecSuf.KacWard.reverseBool_ne
   Ising2DLambda.NecSuf.KacWard.card_bool_product
@@ -2197,7 +2196,6 @@ targets=(
   Ising2DLambda.KacWard.iteratedTransverseStaircase_lower_bound
   Ising2DLambda.KacWard.iteratedTransverseStaircase_unit_step
   Ising2DLambda.KacWard.iteratedTransverseStaircase_lower_bound_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.translatedFamily_coordinate_necSuf
   Ising2DLambda.KacWard.transverseTranslatedPeriodicPlaneLift_coordinate
   Ising2DLambda.KacWard.transverseTranslatedPeriodicPlaneLift_coordinate_from_necSuf
   Ising2DLambda.NecSuf.KacWard.internalAdjacentSum_join_necSuf

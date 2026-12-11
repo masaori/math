@@ -88818,6 +88818,8 @@ K_{\max}(\gamma):=\max_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z`),
                     lean: [
                       "Ising2DLambda.KacWard.iteratedTransverseStaircase_parallel_width_bound",
                       "Ising2DLambda.NecSuf.KacWard.iteratedStaircase_coordinate_between_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.twoPhaseStaircase_coordinate_between_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.iteratedTwoPhaseStaircase_coordinate_between_necSuf",
                       "Ising2DLambda.KacWard.iteratedTransverseStaircase_parallel_width_bound_from_necSuf",
                     ],
                     verification: ["sagemath/check/iterated-staircase-parallel-width"],
@@ -94231,6 +94233,7 @@ w_{\vec e,\vec f}&\ne0
                       "Ising2DLambda.KacWard.shortPairRotationPhase_three_values",
                       "Ising2DLambda.KacWard.shortPairRotationPhase_ne_zero",
                       "Ising2DLambda.NecSuf.KacWard.three_value_phase_ne_zero",
+                      "Ising2DLambda.NecSuf.KacWard.short_pair_rotation_phase_necSuf",
                       "Ising2DLambda.KacWard.shortPairRotationPhase_ne_zero_from_necSuf",
                     ],
                     statement: [
