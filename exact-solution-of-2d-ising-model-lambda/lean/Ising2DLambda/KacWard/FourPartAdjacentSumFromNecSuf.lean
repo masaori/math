@@ -6,6 +6,14 @@ namespace Ising2DLambda.KacWard
 
 open Ising2DLambda.NecSuf.KacWard
 
+/-- 二列の分割の必要十分版を、整数格子の歩と整数の回転表へ特殊化する。 -/
+theorem latticeInternalTurning_join_from_necSuf (u v : ℕ → ℤ × ℤ) (a b : ℕ)
+    (ha : 0 < a) (hb : 0 < b) :
+    internalAdjacentSum latticeStepTurning (a + b) (joinDirectionSequence u v a) =
+      internalAdjacentSum latticeStepTurning a u + latticeStepTurning (u (a - 1)) (v 0) +
+        internalAdjacentSum latticeStepTurning b v := by
+  exact internalAdjacentSum_join_necSuf latticeStepTurning u v a b ha hb
+
 theorem fourPart_latticeCyclicTurning_from_necSuf
     (a b c d : ℕ)
     (u : Fin a → ℤ × ℤ) (v : Fin b → ℤ × ℤ)

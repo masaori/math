@@ -41,16 +41,36 @@ theorem taggedEdges_incident_iff (D : PerfectMatching J) (T : Set (Set J))
         (perfectMatchingMate_spec D i).2, rfl⟩
     · simp [taggedPairAt]
 
-/-- At every point the two incident pairs cancel together, or both survive.
-    If every long pair of the first matching belongs to the reference matching,
-    a surviving pair of the first matching must have the short label. -/
-theorem taggedDifference_local_degree (D R : PerfectMatching J)
-    (T : Set (Set J))
-    (hLong : ∀ p ∈ D.val, p ∉ T → p ∈ R.val) (i : J) :
+/-- 本文の主張の前半（点に接する二つの標識付き対は、ともに消えるか、短い対と長い対としてともに残る）。
+    具体版と同じ順に、長い標識の D の対が R の対であること（本文の「claim_nonzero_long_pair_reference より
+    d ∈ 𝒟₀」）を対の列挙で読み、点の対の標識で場合を分ける。
+    * pairs・hpairs・hcover: D の対の昇順の列挙（本文の def_finite_perfect_matching）。長い標識の D の対を
+      昇順対として読み、claim_nonzero_long_pair_reference を当てるのに要る。
+    * hT: 短い昇順対の二元集合は短い標識を持つ（本文の def_tagged_symmetric_difference の標識）。
+      短い標識の付かない対の昇順対が短くないことに要る。
+    * hLongPair: claim_nonzero_long_pair_reference の結論。その主張自身に必要十分版がある。 -/
+theorem taggedDifference_local_degree [DecidableEq J] (D R : PerfectMatching J)
+    (T : Set (Set J)) (pairs t : Finset (J × J))
+    (hpairs : ∀ p ∈ pairs, ({p.1, p.2} : Set J) ∈ D.val)
+    (hcover : ∀ i, ∃ p ∈ pairs, i = p.1 ∨ i = p.2)
+    (hT : ∀ p ∈ t, ({p.1, p.2} : Set J) ∈ T)
+    (hLongPair : ∀ p ∈ pairs \ t, ({p.1, p.2} : Set J) ∈ R.val) (i : J) :
     let d := taggedPairAt D T i
     let r := taggedPairAt R ∅ i
     (d = r ∨ (d ≠ r ∧ d.2 = true ∧ r.2 = false)) := by
   classical
+  -- 短い標識の付かない D の対は、その昇順対が長いので R の対である。
+  have hLong : ∀ q ∈ D.val, q ∉ T → q ∈ R.val := by
+    intro q hq hn
+    obtain ⟨a, b, _, hqab⟩ := D.property.1 q hq
+    obtain ⟨p, hp, hap⟩ := hcover a
+    have hpa : a ∈ ({p.1, p.2} : Set J) := by
+      rcases hap with h | h <;> simp [h]
+    have hqeq : q = ({p.1, p.2} : Set J) :=
+      (D.property.2 a).unique ⟨hq, by rw [hqab]; simp⟩ ⟨hpairs p hp, hpa⟩
+    have hpt : p ∉ t := fun hpt => hn (hqeq ▸ hT p hpt)
+    rw [hqeq]
+    exact hLongPair p (Finset.mem_sdiff.mpr ⟨hp, hpt⟩)
   dsimp
   by_cases hshort : ({i, perfectMatchingMate D i} : Set J) ∈ T
   · right

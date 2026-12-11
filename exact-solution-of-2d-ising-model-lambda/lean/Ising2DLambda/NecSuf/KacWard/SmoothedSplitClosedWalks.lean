@@ -70,6 +70,26 @@ theorem swappedExit_next_necSuf {E V D A : Type*}
     _ = axis (dir f') := by rw [hf]
     _ = axis (dir e') := by rw [hstraight e' f' hsrc' hrev' hst']
 
+/-- 平滑化後の出辺はどの添字でも接続である（`claim_smoothed_exit_nonbacktracking`）。具体版と同じく、
+添字 `k`・`l` では付け替えた接続、それ以外では元の通過で場合を分ける。
+`hk`・`hl` は付け替えた二つの接続が接続であること（`swappedExit_next_necSuf` の結論）で、
+`hpass` は元の歩道の各通過が接続であること。どれを削っても、対応する添字で出辺が接続でなくなりうる。 -/
+theorem smoothedExit_next_necSuf {ι E : Type*} [DecidableEq ι] (Next : E → E → Prop)
+    (γ : ι → E) (succ : ι → ι) (hpass : ∀ r, Next (γ r) (γ (succ r)))
+    (k l : ι) (hk : Next (γ k) (γ (succ l))) (hl : Next (γ l) (γ (succ k))) (r : ι) :
+    Next (γ r) (if r = k then γ (succ l) else if r = l then γ (succ k) else γ (succ r)) := by
+  by_cases hrk : r = k
+  · subst hrk
+    rw [if_pos rfl]
+    exact hk
+  · rw [if_neg hrk]
+    by_cases hrl : r = l
+    · subst hrl
+      rw [if_pos rfl]
+      exact hl
+    · rw [if_neg hrl]
+      exact hpass r
+
 /-- 平滑化で分かれる二つの区間 `(k+1, …, l)` と `(l+1, …, m, 0, …, k)` は、付け替えた二つの接続
 `γ_k → γ_{σ(l)}`・`γ_l → γ_{σ(k)}` があれば、どちらも閉じた接続列である。 -/
 theorem smoothedSplitSegments_closed_necSuf {E : Type*} {m : ℕ} (Next : E → E → Prop)

@@ -36,8 +36,11 @@ theorem concreteTaggedActiveVertices_eq_necSuf {L : ℕ}
           PerfectMatching (OrientedEdge L)) (shortUnderlyingPairs t) := by
   classical
   ext e
-  rw [Ising2DLambda.NecSuf.KacWard.mem_activeVertices_iff_incident]
-  exact ⟨fun ⟨q, hq, he⟩ => ⟨q, concreteTaggedDifference_eq_necSuf D t ▸ hq, he⟩,
-    fun ⟨q, hq, he⟩ => ⟨q, (concreteTaggedDifference_eq_necSuf D t).symm ▸ hq, he⟩⟩
+  change (∃ q ∈ concreteTaggedDifference D t, e ∈ q.1) ↔
+    ∃ q ∈ Ising2DLambda.NecSuf.KacWard.taggedEdges D (shortUnderlyingPairs t) ∆
+      Ising2DLambda.NecSuf.KacWard.taggedEdges
+        (⟨referenceLongPairs L, referenceLongMatching_isPerfectMatching L⟩ :
+          PerfectMatching (OrientedEdge L)) ∅, e ∈ q.1
+  rw [concreteTaggedDifference_eq_necSuf]
 
 end Ising2DLambda.KacWard

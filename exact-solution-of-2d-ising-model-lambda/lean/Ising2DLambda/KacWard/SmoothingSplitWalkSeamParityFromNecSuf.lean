@@ -8,6 +8,22 @@ open Finset
 
 variable {L m : ℕ}
 
+open Classical in
+/-- 具体版 `smoothedSplit_seam_sum` が必要十分版 `split_position_sum_necSuf` の特殊化として得られること。
+添字を `Fin (m + 1)`、`A` を `def_smoothing_index_blocks` の `A`、位置の写像を
+`smoothedSplitIndexA`・`smoothedSplitIndexB`、値を `c ∘ γ` に取る。 -/
+theorem smoothedSplit_seam_sum_from_necSuf (c : OrientedEdge L → ℕ)
+    (γ : Fin (m + 1) → OrientedEdge L)
+    (hγ : closedNonbacktrackingWalk γ) {k l : Fin (m + 1)} (hkl : k < l) :
+    (∑ j, c (smoothedSplitWalkA γ hγ k l j)) + ∑ j, c (smoothedSplitWalkB γ hγ k l j)
+      = ∑ r, c (γ r) := by
+  simp only [smoothedSplitWalkA_apply, smoothedSplitWalkB_apply]
+  exact Ising2DLambda.NecSuf.KacWard.split_position_sum_necSuf
+    (univ.filter (fun r => r ∈ smoothingIndexBlockA γ hγ k l)) (fun r => c (γ r))
+    (smoothedSplitIndexA k l) (smoothedSplitIndexB k l)
+    (smoothedSplitIndexA_injective hkl) (smoothedSplitIndexB_injective hkl)
+    (smoothedSplitIndexA_image γ hγ hkl) (smoothedSplitIndexB_image γ hγ hkl)
+
 /-- 具体版が必要十分版 `split_position_reading_pair_necSuf` の特殊化として得られること。
 添字を `Fin (m + 1)`、`A` を `def_smoothing_index_blocks` の `A`、位置の写像を
 `smoothedSplitIndexA`・`smoothedSplitIndexB`、値を ℕ、読み取りを二で割った余りに取る。 -/

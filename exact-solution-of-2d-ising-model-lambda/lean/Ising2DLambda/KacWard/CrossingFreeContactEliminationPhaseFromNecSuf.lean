@@ -43,7 +43,7 @@ theorem crossing_free_contact_elimination_phase_from_necSuf {z : Qbar} (hz4 : z 
           * (z ^ a.turning * z ^ b.turning) := by
     rintro ⟨n, δ, hδ⟩ ⟨hδinj, hδzero⟩ hpos
     obtain ⟨k, l, hkl, hcontact⟩ := exists_contact_pair_of_contactPairCount_pos δ hδ hpos
-    have hs := closedWalk_smoothing_split_seam_parity δ hδ hkl
+    have hs := closedWalk_contact_split_seam_parity δ hδ hkl
     obtain ⟨hzA, hzB⟩ := crossing_free_contact_split_children δ hδ hδinj hδzero hkl hcontact
     refine ⟨⟨_, _, contactSplitWalkA_closed δ hδ hδinj hkl hcontact⟩,
       ⟨_, _, contactSplitWalkB_closed δ hδ hδinj hkl hcontact⟩,

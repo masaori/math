@@ -19,7 +19,8 @@ theorem successorDirection_selection_from_necSuf {L : ℕ} [NeZero L]
   refine ⟨f, ⟨hs, hd, ?_⟩, ?_⟩
   · simpa [nonbacktrackingSuccessors, hs] using hmem
   · intro g hg
-    apply sourceDirection_bijective.1
-    exact Prod.ext (hg.1.trans hs.symm) (hg.2.1.trans hd.symm)
+    apply huniq g
+    refine ⟨hg.1, hg.2.1, ?_⟩
+    simpa [nonbacktrackingSuccessors, hg.1] using hg.2.2
 
 end Ising2DLambda.KacWard

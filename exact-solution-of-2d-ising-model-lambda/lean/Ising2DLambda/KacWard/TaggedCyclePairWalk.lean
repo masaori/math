@@ -115,9 +115,8 @@ theorem taggedCycle_pairs_walk (i : TaggedActive D t) :
     apply List.map_congr_left
     intro r _
     have hodd : ¬ finiteMapIterate (concreteAlternatingSuccessor D t) (2 * r + 1) m ∈
-        matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t) := by
-      rw [iterate_color_parity D t m hcolor (2 * r + 1)]
-      exact Nat.not_even_iff_odd.mpr (odd_two_mul_add_one r)
+        matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t) :=
+      (iterate_color_parity D t m hcolor r).2
     have hnext : (finiteMapIterate (concreteAlternatingSuccessor D t) (2 * (r + 1)) m).1 =
         reversal (finiteMapIterate (concreteAlternatingSuccessor D t) (2 * r + 1) m).1 := by
       rw [show 2 * (r + 1) = 2 * r + 1 + 1 by ring, iterate_succ_val D t m (2 * r + 1),
@@ -168,8 +167,7 @@ theorem taggedCycle_pair_mate (c : List (OrientedEdge L)) (hc : c ∈ taggedCycl
   unfold taggedCyclePoints at hp
   rw [hk2, consecutivePairs_map_range] at hp
   obtain ⟨r, _, rfl⟩ := List.mem_map.mp hp
-  have hcol := (iterate_color_parity D t m (cycleMinimum_self_and_color D t i).2 (2 * r)).mpr
-    (even_two_mul r)
+  have hcol := (iterate_color_parity D t m (cycleMinimum_self_and_color D t i).2 r).1
   refine ⟨(finiteMapIterate (concreteAlternatingSuccessor D t) (2 * r) m).2, ?_⟩
   simp only
   rw [iterate_succ_val D t m (2 * r), if_pos hcol]

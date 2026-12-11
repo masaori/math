@@ -149,6 +149,8 @@ targets=(
   Ising2DLambda.KacWard.taggedMatching_recovers_matching
   Ising2DLambda.NecSuf.KacWard.matching_eq_of_branch_mates
   Ising2DLambda.NecSuf.KacWard.splicePairingMatching_selected_mate
+  Ising2DLambda.NecSuf.KacWard.splicePairingMatching_mate
+  Ising2DLambda.KacWard.localPairingMatching_mate_from_necSuf
   Ising2DLambda.KacWard.localPairingMatching_complement_edges
   Ising2DLambda.KacWard.taggedMatching_mate_outside_complement
   Ising2DLambda.NecSuf.KacWard.tagged_mate_outside_complement_necSuf
@@ -2106,9 +2108,9 @@ targets=(
   Ising2DLambda.KacWard.cyclicTotalTurning_residue_eq_zero_from_necSuf
   Ising2DLambda.NecSuf.KacWard.dvd_four_bounded_mem_necSuf
   Ising2DLambda.KacWard.reconnection_turning_difference_from_necSuf
+  Ising2DLambda.KacWard.edge_reconnection_turning_difference_from_necSuf
   Ising2DLambda.NecSuf.KacWard.transverse_crossing_symmetric_necSuf
   Ising2DLambda.KacWard.transverse_crossing_symmetric_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.ordered_pairs_double_necSuf
   Ising2DLambda.NecSuf.KacWard.card_eq_sum_fiber_card_necSuf
   Ising2DLambda.KacWard.crossing_number_vertex_decomposition
   Ising2DLambda.KacWard.crossing_number_vertex_decomposition_from_necSuf
@@ -2119,10 +2121,15 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.smoothing_straight_visit_count_update_necSuf
   Ising2DLambda.KacWard.smoothing_straight_visit_count_update
   Ising2DLambda.KacWard.smoothing_straight_visit_count_update_from_necSuf
+  Ising2DLambda.NecSuf.KacWard.smoothedExit_not_straight_necSuf
+  Ising2DLambda.KacWard.smoothedExit_not_straight_left_from_necSuf
+  Ising2DLambda.KacWard.smoothedExit_not_straight_right_from_necSuf
   Ising2DLambda.NecSuf.KacWard.two_factor_after_single_decrement_necSuf
   Ising2DLambda.KacWard.smoothing_vertex_crossing_number_update
   Ising2DLambda.KacWard.smoothing_vertex_crossing_number_update_from_necSuf
   Ising2DLambda.KacWard.smoothing_other_vertex_crossing_invariance
+  Ising2DLambda.NecSuf.KacWard.other_vertex_two_factor_invariance_necSuf
+  Ising2DLambda.KacWard.smoothing_other_vertex_crossing_invariance_from_necSuf
   Ising2DLambda.NecSuf.KacWard.single_fiber_update_sum_necSuf
   Ising2DLambda.KacWard.smoothing_crossing_number_update_from_necSuf
   Ising2DLambda.NecSuf.KacWard.two_point_preserved_sum_necSuf
@@ -2138,8 +2145,8 @@ targets=(
   Ising2DLambda.KacWard.smoothing_split_closed_connections_from_necSuf
   Ising2DLambda.NecSuf.KacWard.interval_split_sum_necSuf
   Ising2DLambda.KacWard.smoothing_split_turning_sum_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.interval_split_parity_pair_necSuf
-  Ising2DLambda.KacWard.smoothing_split_seam_parity_from_necSuf
+  Ising2DLambda.NecSuf.KacWard.split_position_reading_pair_necSuf
+  Ising2DLambda.KacWard.closedWalk_contact_split_seam_parity_from_necSuf
   Ising2DLambda.NecSuf.KacWard.three_way_filter_card_necSuf
   Ising2DLambda.KacWard.smoothing_split_crossing_partition
   Ising2DLambda.KacWard.smoothing_split_crossing_partition_from_necSuf
@@ -2228,6 +2235,7 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.fourPart_cyclicAdjacentSum_necSuf
   Ising2DLambda.KacWard.latticeInternalTurning_join
   Ising2DLambda.KacWard.fourPart_latticeCyclicTurning
+  Ising2DLambda.KacWard.latticeInternalTurning_join_from_necSuf
   Ising2DLambda.KacWard.fourPart_latticeCyclicTurning_from_necSuf
   Ising2DLambda.NecSuf.KacWard.repeatDirectionSequence_period
   Ising2DLambda.NecSuf.KacWard.repeatDirectionSequence_last

@@ -65,6 +65,22 @@ theorem localPairingMatching_eq_splicePairingMatching {L : ℕ}
     refine ⟨i, ?_⟩
     by_cases hh : i.1 ∈ P <;> simp_all
 
+/-- `claim_local_pairing_matching_construction` の相手の式を、必要十分版 `splicePairingMatching_mate` から導く。 -/
+theorem localPairingMatching_mate_from_necSuf {L : ℕ} (P : Finset (Edge L))
+    (κ : OrientedEdge L → OrientedEdge L)
+    (hlocalSelected : ∀ h, h.1 ∈ P → (κ h).1 ∈ P)
+    (hlocalInvolutive : ∀ h, h.1 ∈ P → κ (κ h) = h)
+    (hlocalNe : ∀ h, h.1 ∈ P → κ h ≠ h)
+    (h : OrientedEdge L) :
+    perfectMatchingMate (localPairingMatching P κ hlocalSelected hlocalInvolutive hlocalNe) h =
+      if h.1 ∈ P then κ h else reversal h := by
+  classical
+  change NecSuf.AlgebraicEigenvalue.perfectMatchingMate
+    (localPairingMatching P κ hlocalSelected hlocalInvolutive hlocalNe) h = _
+  rw [localPairingMatching_eq_splicePairingMatching]
+  exact NecSuf.KacWard.splicePairingMatching_mate
+    (fun h : OrientedEdge L => h.1 ∈ P) κ reversal _ _ _ _ _ _ h
+
 /-- `claim_local_pairing_matching_local_mate_recovery`: 必要十分版
 `splicePairingMatching_selected_mate` から、選んだ半辺での相手が `κ` であることを得る。 -/
 theorem localPairingMatching_recovers_local_mate_from_necSuf {L : ℕ} (P : Finset (Edge L))
@@ -82,7 +98,7 @@ theorem localPairingMatching_recovers_local_mate_from_necSuf {L : ℕ} (P : Fins
     (fun h : OrientedEdge L => h.1 ∈ P) κ reversal _ _ _ _ _ _ h hh
 
 /-- `claim_local_pairing_matching_label_support`: 正準な対の各々の相手を二つの枝で書き、
-必要十分版 `splice_label_support` を適用する。短い対で二成分が異なることは、正準な対が昇順であることから従う。 -/
+必要十分版 `splice_label_support` を適用する。対の二成分が異なることは、正準な対が昇順であることから渡す。 -/
 theorem localPairingMatching_label_support_from_necSuf {L : ℕ} (P : Finset (Edge L))
     (κ : OrientedEdge L → OrientedEdge L)
     (hlocalSelected : ∀ h, h.1 ∈ P → (κ h).1 ∈ P)
@@ -106,7 +122,7 @@ theorem localPairingMatching_label_support_from_necSuf {L : ℕ} (P : Finset (Ed
     have h := perfectMatchingMate_eq_of_pair
       (localPairingMatching P κ hlocalSelected hlocalInvolutive hlocalNe)
       p.1 p.2 hp'.1.ne' hp'.2
-    rw [localPairingMatching_mate] at h
+    rw [localPairingMatching_mate_from_necSuf] at h
     exact h.symm
   obtain ⟨hsub, hshort, hlong⟩ := NecSuf.KacWard.splice_label_support
     (matchingOrientedPairs
@@ -114,10 +130,8 @@ theorem localPairingMatching_label_support_from_necSuf {L : ℕ} (P : Finset (Ed
     (fun h : OrientedEdge L => h.1 ∈ P) κ reversal orientedSource
     (fun h hh => hlocalSelected h hh) (fun h hh => hlocalSource h hh)
     (fun h hh => by simpa [reversal] using hh) hmate
-  refine ⟨hsub, fun p hp => ⟨(hshort p hp).1, (hshort p hp).2.1, (hshort p hp).2.2, ?_⟩,
-    hlong⟩
-  have hlt := (Finset.mem_filter.mp (hsub hp)).2.1
-  exact hlt.ne'
+    (fun p hp => (Finset.mem_filter.mp hp).2.1.ne')
+  exact ⟨hsub, hshort, hlong⟩
 
 /-- `claim_local_pairing_matching_complement_recovery`: 台の辺への射影を向き付き辺の第一成分に取り、
 被覆・枝の一致・長い対の台の辺の一致を必要十分版 `selected_eq_long_pair_complement` へ渡す。 -/

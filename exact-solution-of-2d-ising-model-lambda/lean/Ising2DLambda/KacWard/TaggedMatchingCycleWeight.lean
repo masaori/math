@@ -252,9 +252,8 @@ theorem taggedCycle_odd_step (i : TaggedActive D t) (r : ℕ) :
   intro m
   have hcolor := (cycleMinimum_self_and_color D t i).2
   have hodd : ¬ finiteMapIterate (concreteAlternatingSuccessor D t) (2 * r + 1) m ∈
-      matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t) := by
-    rw [iterate_color_parity D t m hcolor (2 * r + 1)]
-    exact Nat.not_even_iff_odd.mpr (odd_two_mul_add_one r)
+      matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t) :=
+    (iterate_color_parity D t m hcolor r).2
   rw [iterate_succ_val D t m (2 * r + 1), if_neg hodd]
   exact referenceLongMate_eq_reversal _
 

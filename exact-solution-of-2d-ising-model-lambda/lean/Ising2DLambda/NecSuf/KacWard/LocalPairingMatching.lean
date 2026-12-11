@@ -46,6 +46,33 @@ noncomputable def splicePairingMatching {J : Type*}
     (splicePairings selected localMate reverse hlocalSelected hlocalInvolutive
       hlocalNe hreverseOutside hreverseInvolutive hreverseNe)
 
+/-- 接ぎ合わせの完全マッチングの相手は、選んだ点では局所の相手、それ以外では外側の相手である
+（具体版 `localPairingMatching_mate` と同じく、完全マッチングから固定点のない対合へ戻す写像が
+対合から完全マッチングを作る写像の右逆であることを使う）。仮定は接ぎ合わせを定義するのに要るものだけ。 -/
+theorem splicePairingMatching_mate {J : Type*}
+    (selected : J → Prop) [DecidablePred selected]
+    (localMate reverse : J → J)
+    (hlocalSelected : ∀ j, selected j → selected (localMate j))
+    (hlocalInvolutive : ∀ j, selected j → localMate (localMate j) = j)
+    (hlocalNe : ∀ j, selected j → localMate j ≠ j)
+    (hreverseOutside : ∀ j, ¬ selected j → ¬ selected (reverse j))
+    (hreverseInvolutive : ∀ j, ¬ selected j → reverse (reverse j) = j)
+    (hreverseNe : ∀ j, ¬ selected j → reverse j ≠ j) (j : J) :
+    Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate
+      (splicePairingMatching selected localMate reverse hlocalSelected
+        hlocalInvolutive hlocalNe hreverseOutside hreverseInvolutive hreverseNe) j =
+      if selected j then localMate j else reverse j := by
+  classical
+  let τ := splicePairings selected localMate reverse hlocalSelected
+    hlocalInvolutive hlocalNe hreverseOutside hreverseInvolutive hreverseNe
+  have hm : Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate
+      (Ising2DLambda.NecSuf.AlgebraicEigenvalue.involutionToPerfectMatching τ) j =
+      τ.val j :=
+    congrArg (fun σ : Ising2DLambda.NecSuf.AlgebraicEigenvalue.FixedPointFreeInvolution J =>
+      σ.val j)
+      (Ising2DLambda.NecSuf.AlgebraicEigenvalue.matching_involution_right_inverse τ)
+  by_cases hj : selected j <;> simpa [splicePairingMatching, τ, splicePairings, hj] using hm
+
 /-- The matching made by splicing retains the chosen mate on selected points. -/
 theorem splicePairingMatching_selected_mate {J : Type*}
     (selected : J → Prop) [DecidablePred selected]
@@ -61,16 +88,7 @@ theorem splicePairingMatching_selected_mate {J : Type*}
       (splicePairingMatching selected localMate reverse hlocalSelected
         hlocalInvolutive hlocalNe hreverseOutside hreverseInvolutive hreverseNe) j =
       localMate j := by
-  classical
-  let τ := splicePairings selected localMate reverse hlocalSelected
-    hlocalInvolutive hlocalNe hreverseOutside hreverseInvolutive hreverseNe
-  have hm : Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate
-      (Ising2DLambda.NecSuf.AlgebraicEigenvalue.involutionToPerfectMatching τ) j =
-      τ.val j :=
-    congrArg (fun σ : Ising2DLambda.NecSuf.AlgebraicEigenvalue.FixedPointFreeInvolution J =>
-      σ.val j)
-      (Ising2DLambda.NecSuf.AlgebraicEigenvalue.matching_involution_right_inverse τ)
-  simpa [splicePairingMatching, τ, splicePairings, hj] using hm
+  rw [splicePairingMatching_mate, if_pos hj]
 
 /-- Only branch preservation and a mate equation are needed for pair support. -/
 theorem splice_pair_support {J : Type*} (selected : J → Prop)
@@ -103,11 +121,14 @@ theorem splice_label_support {J V : Type*} [DecidableEq J]
     (hlocalSource : ∀ j, selected j → source (localMate j) = source j)
     (hreverseOutside : ∀ j, ¬ selected j → ¬ selected (reverse j))
     (hmate : ∀ p ∈ pairs,
-      p.2 = if selected p.1 then localMate p.1 else reverse p.1) :
+      p.2 = if selected p.1 then localMate p.1 else reverse p.1)
+    -- 対の二成分が異なること。具体版では正準な対が昇順であることから来る対の集合の性質で、
+    -- 短い対の二成分が異なるという結論の成分に要る（無いと一点からなる対を除けない）。
+    (hne : ∀ p ∈ pairs, p.2 ≠ p.1) :
     let short := pairs.filter (fun p => selected p.1)
     short ⊆ pairs ∧
       (∀ p ∈ short,
-        p.2 = localMate p.1 ∧ selected p.2 ∧ source p.2 = source p.1) ∧
+        p.2 = localMate p.1 ∧ selected p.2 ∧ source p.2 = source p.1 ∧ p.2 ≠ p.1) ∧
       (∀ p ∈ pairs \ short, p.2 = reverse p.1 ∧ ¬ selected p.2) := by
   classical
   dsimp only
@@ -117,8 +138,9 @@ theorem splice_label_support {J V : Type*} [DecidableEq J]
   constructor
   · intro p hp
     have hmem := (Finset.mem_filter.mp hp)
-    exact (splice_pair_support selected localMate reverse source
+    have hpair := (splice_pair_support selected localMate reverse source
       hlocalSelected hlocalSource hreverseOutside p (hmate p hmem.1)).1 hmem.2
+    exact ⟨hpair.1, hpair.2.1, hpair.2.2, hne p hmem.1⟩
   · intro p hp
     have hmem := Finset.mem_sdiff.mp hp
     have hnot : ¬ selected p.1 := by

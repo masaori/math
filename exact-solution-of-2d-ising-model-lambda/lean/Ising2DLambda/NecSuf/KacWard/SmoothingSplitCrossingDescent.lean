@@ -22,13 +22,29 @@ theorem crossing_straightVisitCount_pos_necSuf {ι V α : Type} [Fintype ι]
   · exact Finset.card_pos.mpr ⟨k, Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl, hk, ha.symm⟩⟩
   · exact Finset.card_pos.mpr ⟨l, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hv.symm, hl, ha.symm⟩⟩
 
-/-- 分割等式と更新式で、二本の横断数の和は元の横断数より小さくなる。 -/
-theorem smoothing_split_crossing_descent_necSuf
-    (original smoothed split mutualCrossings axisZero axisOne : ℕ)
+/-- 分割等式と更新式で、二本の横断数の和は元の横断数より小さくなる。
+具体版と同じく、まず横断の頂点の二軸の直進通過数が一以上であること
+（`crossing_straightVisitCount_pos_necSuf`）を得て、分割等式・更新式と合わせて自然数の順序で結ぶ。
+`hpartition` は `claim_smoothing_split_crossing_partition` の結論、`hupdate` は
+`claim_smoothing_crossing_number_update` の結論で、どちらも他の主張から受ける。
+`htwo`・`hv`・`hk`・`hl`・`haxis` は二軸の直進通過数が一以上であることを得るのに要る
+（選んだ二通過が同じ頂点の軸の異なる直進通過でなければ、一方の軸の直進通過数は零になりうる）。 -/
+theorem smoothing_split_crossing_descent_necSuf {ι V α : Type} [Fintype ι]
+    (vertex : ι → V) (straight : ι → Prop) (axis : ι → α)
+    [DecidableEq V] [DecidablePred straight] [DecidableEq α]
+    (htwo : ∀ x y z : α, x ≠ y → z = x ∨ z = y)
+    (k l : ι) (hv : vertex k = vertex l) (hk : straight k) (hl : straight l)
+    (haxis : axis k ≠ axis l) (a₀ a₁ : α)
+    (original smoothed split mutualCrossings : ℕ)
     (hpartition : split + mutualCrossings = smoothed)
-    (hupdate : original + 1 = smoothed + axisZero + axisOne)
-    (haxisZero : 1 ≤ axisZero) (haxisOne : 1 ≤ axisOne) :
+    (hupdate : original + 1 = smoothed
+      + (Finset.univ.filter fun r => vertex r = vertex k ∧ straight r ∧ axis r = a₀).card
+      + (Finset.univ.filter fun r => vertex r = vertex k ∧ straight r ∧ axis r = a₁).card) :
     split < original := by
+  -- 二軸の直進通過数は一以上
+  have h₀ := crossing_straightVisitCount_pos_necSuf vertex straight axis htwo k l hv hk hl haxis a₀
+  have h₁ := crossing_straightVisitCount_pos_necSuf vertex straight axis htwo k l hv hk hl haxis a₁
+  -- 不等式の鎖と自然数の順序
   omega
 
 end Ising2DLambda.NecSuf.KacWard

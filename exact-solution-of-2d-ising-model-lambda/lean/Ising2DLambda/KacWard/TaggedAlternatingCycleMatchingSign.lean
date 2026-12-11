@@ -158,20 +158,35 @@ theorem cycleMinimum_self_and_color (i : TaggedActive D t) :
   exact finitePermutationOrbit_self_mem _ _
 
 /-- claim_alternating_cycle_matching_sign の第三段: claim_matching_pair_successor_color により後続写像は
-    一歩ごとに色を入れ替えるので、第一色の点からの反復は偶数回なら第一色、奇数回なら第二色にある。 -/
+    一歩ごとに色を入れ替えるので、第一色の点から r についての帰納法で、偶数番目 c(2r) は第一色、
+    奇数番目 c(2r+1) は第二色にある。 -/
 theorem iterate_color_parity (m : TaggedActive D t)
     (hm : m ∈ matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t)) :
-    ∀ r : ℕ, finiteMapIterate (concreteAlternatingSuccessor D t) r m ∈
-        matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t) ↔ Even r
-  | 0 => by simpa [finiteMapIterate] using hm
-  | r + 1 => by
-      have ih := iterate_color_parity m hm r
-      have hstep : finiteMapIterate (concreteAlternatingSuccessor D t) (r + 1) m =
-          matchingPairSuccessor (concreteShortInvolution D t) (concreteLongInvolution D t)
-            (finiteMapIterate (concreteAlternatingSuccessor D t) r m) := by
-        simp only [finiteMapIterate, Function.iterate_succ_apply']
-        rfl
-      rw [hstep, matchingPairSuccessor_color, ih, Nat.even_add_one]
+    ∀ r : ℕ, finiteMapIterate (concreteAlternatingSuccessor D t) (2 * r) m ∈
+        matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t) ∧
+      finiteMapIterate (concreteAlternatingSuccessor D t) (2 * r + 1) m ∉
+        matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t) := by
+  have hstep (n : ℕ) : finiteMapIterate (concreteAlternatingSuccessor D t) (n + 1) m =
+      matchingPairSuccessor (concreteShortInvolution D t) (concreteLongInvolution D t)
+        (finiteMapIterate (concreteAlternatingSuccessor D t) n m) := by
+    simp only [finiteMapIterate, Function.iterate_succ_apply']
+    rfl
+  have hodd (r : ℕ) (heven : finiteMapIterate (concreteAlternatingSuccessor D t) (2 * r) m ∈
+      matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t)) :
+      finiteMapIterate (concreteAlternatingSuccessor D t) (2 * r + 1) m ∉
+        matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t) := by
+    rw [hstep, matchingPairSuccessor_color]
+    exact fun h => h heven
+  intro r
+  induction r with
+  | zero => exact ⟨hm, hodd 0 hm⟩
+  | succ r ih =>
+      have heven : finiteMapIterate (concreteAlternatingSuccessor D t) (2 * (r + 1)) m ∈
+          matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t) := by
+        show finiteMapIterate (concreteAlternatingSuccessor D t) (2 * r + 1 + 1) m ∈ _
+        rw [hstep, matchingPairSuccessor_color]
+        exact ih.2
+      exact ⟨heven, hodd (r + 1) heven⟩
 
 /-- claim_alternating_cycle_matching_sign の第三段: def_matching_pair_successor により、
     第一色では D の相手、第二色では 𝒟₀ の相手へ進む。 -/
@@ -240,8 +255,7 @@ theorem taggedCycle_pairs_D (i : TaggedActive D t) :
   unfold taggedCyclePoints at hp
   rw [hk2, consecutivePairs_map_range] at hp
   obtain ⟨r, _, rfl⟩ := List.mem_map.mp hp
-  have hcol := (iterate_color_parity D t m (cycleMinimum_self_and_color D t i).2 (2 * r)).mpr
-    (even_two_mul r)
+  have hcol := (iterate_color_parity D t m (cycleMinimum_self_and_color D t i).2 r).1
   simp only
   rw [iterate_succ_val D t m (2 * r), if_pos hcol]
   exact (perfectMatchingMate_spec D _).2
@@ -264,9 +278,8 @@ theorem taggedCycle_pairs_reference (i : TaggedActive D t) :
     consecutivePairs_map_range] at hp
   obtain ⟨r, _, rfl⟩ := List.mem_map.mp hp
   have hcol : ¬ finiteMapIterate (concreteAlternatingSuccessor D t) (2 * r + 1) m ∈
-      matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t) := by
-    rw [iterate_color_parity D t m (cycleMinimum_self_and_color D t i).2 (2 * r + 1)]
-    exact Nat.not_even_iff_odd.mpr (odd_two_mul_add_one r)
+      matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t) :=
+    (iterate_color_parity D t m (cycleMinimum_self_and_color D t i).2 r).2
   simp only
   rw [iterate_succ_val D t m (2 * r + 1), if_neg hcol]
   exact (perfectMatchingMate_spec _ _).2

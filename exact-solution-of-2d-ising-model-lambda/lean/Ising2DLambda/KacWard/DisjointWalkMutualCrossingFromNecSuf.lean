@@ -39,11 +39,6 @@ theorem closedWalkSupport_even_from_necSuf {m : ℕ} (γ : Fin (m + 1) → Orien
   have hfour := Ising2DLambda.NecSuf.KacWard.vertexHalfEdgeUse_four_directions
     (fun r => orientedTarget (γ r)) (fun r => directionNumber (γ r))
     (fun r => directionNumber (γ (closedWalkSuccessor r))) (i, j)
-  change walkHalfEdgeUse γ (i, j) 0 + walkHalfEdgeUse γ (i, j) 1 +
-    walkHalfEdgeUse γ (i, j) 2 + walkHalfEdgeUse γ (i, j) 3 = 0 at hfour
-  calc
-    _ = walkHalfEdgeUse γ (i, j) 0 + walkHalfEdgeUse γ (i, j) 1 +
-          walkHalfEdgeUse γ (i, j) 2 + walkHalfEdgeUse γ (i, j) 3 := by ring
-    _ = 0 := hfour
+  exact hfour
 
 end Ising2DLambda.KacWard

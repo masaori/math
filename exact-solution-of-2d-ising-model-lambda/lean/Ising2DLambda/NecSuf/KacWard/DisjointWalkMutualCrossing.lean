@@ -7,7 +7,10 @@
   局所項「左を `C`・上を `D`」+「下を `C`・右を `D`」に等しい（四半辺の場合分け）。
 - `mutualCrossing_parity`: 通過の対の和へ頂点の和を差し込み、分配して
   頂点ごとの半辺の使用回数の積の和にする（有限和）。
-- `halfEdgeUse_vertex_sum`: 各頂点で四つの半辺の使用回数の和は零（台が偶辺鎖であること）。
+- `vertexHalfEdgeUse_four_directions`: 各頂点で四つの半辺の使用回数の和は零（台が偶辺鎖であること）。
+本文の式変形の残りの二段（局所項の和を交差形式 `I_L` の和の形へ並べ替える段と、
+`claim_even_edge_chain_intersection` を引く段）は、前者がトーラスの座標の付け替えだけ、
+後者がその主張自身の必要十分版を持つので、ここには置かない。
 
 格子・トーラス・辺の標識は取り去った。残した仮定と、その理由:
 - 方向を `ZMod 4` に置き、入辺は `a + 2`、出辺は `a'` の半辺を使うとする。四半辺のうち
@@ -42,9 +45,9 @@ theorem halfEdgeUse_local_crossing (a a' b b' : ZMod 4)
   unfold halfEdgeUse halfEdgeAxis
   decide
 
-/-- 各頂点で四つの半辺の使用回数の和は零である。 -/
+/-- 一つの通過の四つの半辺の使用回数の和は零である（右・左・下・上の順。具体版の台の係数の並び）。 -/
 theorem halfEdgeUse_four_directions (a a' : ZMod 4) :
-    halfEdgeUse a a' 0 + halfEdgeUse a a' 1 + halfEdgeUse a a' 2 + halfEdgeUse a a' 3 = 0 := by
+    halfEdgeUse a a' 0 + halfEdgeUse a a' 2 + halfEdgeUse a a' 1 + halfEdgeUse a a' 3 = 0 := by
   revert a a'
   unfold halfEdgeUse
   decide
@@ -57,8 +60,8 @@ def vertexHalfEdgeUse {I V : Type*} [Fintype I] [DecidableEq V]
 /-- 頂点ごとの四半辺の使用回数の和は零（台が偶辺鎖であること）。 -/
 theorem vertexHalfEdgeUse_four_directions {I V : Type*} [Fintype I] [DecidableEq V]
     (p : I → V) (a a' : I → ZMod 4) (v : V) :
-    vertexHalfEdgeUse p a a' v 0 + vertexHalfEdgeUse p a a' v 1 +
-      vertexHalfEdgeUse p a a' v 2 + vertexHalfEdgeUse p a a' v 3 = 0 := by
+    vertexHalfEdgeUse p a a' v 0 + vertexHalfEdgeUse p a a' v 2 +
+      vertexHalfEdgeUse p a a' v 1 + vertexHalfEdgeUse p a a' v 3 = 0 := by
   unfold vertexHalfEdgeUse
   rw [← sum_add_distrib, ← sum_add_distrib, ← sum_add_distrib]
   apply sum_eq_zero
@@ -88,18 +91,26 @@ theorem mutualCrossing_parity {I J V : Type*} [Fintype I] [Fintype J] [Fintype V
           · rw [if_pos hv, ← halfEdgeUse_local_crossing _ _ _ _ (hdisj r s hv)]
             simp [hv]
           · simp [hv]
-    _ = ∑ r, ∑ s, ∑ v, if p r = v then (if q s = v then
-            (halfEdgeUse (a r) (a' r) 2 * halfEdgeUse (b s) (b' s) 3 +
-              halfEdgeUse (a r) (a' r) 1 * halfEdgeUse (b s) (b' s) 0) else 0) else 0 := by
-          refine sum_congr rfl fun r _ => sum_congr rfl fun s _ => ?_
-          rw [sum_ite_eq]
-          simp [eq_comm]
     _ = ∑ r, ∑ s, ∑ v, ((if p r = v then halfEdgeUse (a r) (a' r) 2 else 0) *
             (if q s = v then halfEdgeUse (b s) (b' s) 3 else 0) +
           (if p r = v then halfEdgeUse (a r) (a' r) 1 else 0) *
             (if q s = v then halfEdgeUse (b s) (b' s) 0 else 0)) := by
-          refine sum_congr rfl fun r _ => sum_congr rfl fun s _ => sum_congr rfl fun v _ => ?_
-          split_ifs <;> simp
+          -- 具体版と同じ段: 共通の頂点なら頂点の和はその頂点の項だけ、そうでなければ全ての項が零。
+          refine sum_congr rfl fun r _ => sum_congr rfl fun s _ => ?_
+          by_cases hv : p r = q s
+          · rw [if_pos hv, Finset.sum_eq_single (p r)]
+            · simp [hv]
+            · intro v _ hne
+              simp [Ne.symm hne]
+            · simp
+          · rw [if_neg hv]
+            symm
+            apply sum_eq_zero
+            intro v _
+            by_cases h1 : p r = v
+            · have h2 : q s ≠ v := fun h => hv (h1.trans h.symm)
+              simp [h2]
+            · simp [h1]
     _ = ∑ v, ∑ r, ∑ s, ((if p r = v then halfEdgeUse (a r) (a' r) 2 else 0) *
             (if q s = v then halfEdgeUse (b s) (b' s) 3 else 0) +
           (if p r = v then halfEdgeUse (a r) (a' r) 1 else 0) *

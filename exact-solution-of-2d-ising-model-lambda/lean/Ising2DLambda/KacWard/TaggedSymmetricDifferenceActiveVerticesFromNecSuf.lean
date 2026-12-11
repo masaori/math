@@ -22,6 +22,7 @@ theorem taggedDifference_active_iff_short_from_necSuf {L : ℕ} (z : Qbar)
     (e : OrientedEdge L) :
     (∃ q ∈ concreteTaggedDifference D t, e ∈ q.1) ↔
         ({e, perfectMatchingMate D e} : Set (OrientedEdge L)) ∈ shortUnderlyingPairs t := by
+  classical
   have hmate : perfectMatchingMate D e =
       Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate D e :=
     perfectMatchingMate_eq_of_pair D e _
@@ -30,6 +31,8 @@ theorem taggedDifference_active_iff_short_from_necSuf {L : ℕ} (z : Qbar)
   rw [concreteTaggedDifference_eq_necSuf, hmate]
   exact Ising2DLambda.NecSuf.KacWard.taggedDifference_active_iff_short D
     ⟨referenceLongPairs L, referenceLongMatching_isPerfectMatching L⟩
-    (shortUnderlyingPairs t) (taggedMatching_unlabelled_pair_mem_reference z s D t hterm) e
+    (shortUnderlyingPairs t) (matchingOrientedPairs D) t
+    (fun p hp => (Finset.mem_filter.mp hp).2.2) (matching_pair_cover D)
+    (fun p hp => ⟨p, hp, rfl⟩) (nonzeroLongPair_mem_referenceLongPairs z s D t hterm) e
 
 end Ising2DLambda.KacWard

@@ -6,11 +6,12 @@
 特殊化: 係数の住処は `Qbar`、族は横断消去の具体版が与える `ClosedNonbacktrackingWalkData L` のリスト、
 `a`・`b` はスピン構造の成分の `Bool.toNat`、二次符号 `q` は切断線偶奇の対での巻き付き二次符号、
 `Pfam` は台の対ごとの交差形式の和 `chainPairIntersectionSum`。引用する主張の結論は、横断消去・接触消去・
-接触対数の零・頂点単純な閉歩道の二次符号・族の二次符号の積・ねじれ符号の積の具体版から得る。
+接触対数の零・頂点単純な閉歩道の二次符号・ねじれ符号の積の具体版と、族の二次符号の積の導出版から得る。
 前半の式鎖は必要十分版の中で示すので、具体版の前半 `crossingFreeWalk_quadraticSign` は使わない。
 -/
 import Ising2DLambda.KacWard.EdgeDistinctWalkQuadraticSign
 import Ising2DLambda.NecSuf.KacWard.EdgeDistinctWalkQuadraticSign
+import Ising2DLambda.KacWard.WalkFamilyQuadraticSignProductFromNecSuf
 
 namespace Ising2DLambda.KacWard
 
@@ -63,7 +64,7 @@ theorem crossingFreeWalk_quadraticSign_from_necSuf {m : ℕ} (s : SpinStructure)
   -- claim_vertex_simple_orbit_quadratic_sign
   · exact fun α hα => vertexSimpleOrbit_quadraticSign (a, b) hz4 α.walk α.closed hα
   -- claim_walk_family_quadratic_sign_product
-  · exact fun βs hβs => torusQuadraticSign_walkFamily a b βs hβs
+  · exact fun βs hβs => torusQuadraticSign_walkFamily_from_necSuf a b βs hβs
   -- claim_crossing_free_contact_elimination_phase
   · exact hgood
   · exact hH
@@ -102,7 +103,7 @@ theorem edgeDistinctWalk_quadraticSign_from_necSuf {m : ℕ} (s : SpinStructure)
   -- claim_vertex_simple_orbit_quadratic_sign
   · exact fun α hα => vertexSimpleOrbit_quadraticSign (a, b) hz4 α.walk α.closed hα
   -- claim_walk_family_quadratic_sign_product
-  · exact fun βs hβs => torusQuadraticSign_walkFamily a b βs hβs
+  · exact fun βs hβs => torusQuadraticSign_walkFamily_from_necSuf a b βs hβs
   -- claim_edge_distinct_crossing_elimination_parity
   · exact hinjs
   -- claim_crossing_free_contact_elimination_phase を各 δ_i へ

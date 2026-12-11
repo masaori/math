@@ -36,7 +36,7 @@ theorem taggedComplement_iff_active_from_necSuf {L : ℕ} (z : Qbar) (s : SpinSt
       intro p hp
       have hp' := (Finset.mem_filter.mp hp).2
       exact perfectMatchingMate_eq_of_pair D p.1 p.2 hp'.1.ne' hp'.2)
-    (perfectMatchingMate_involutive D) (fun _ => Iff.rfl)
+    (perfectMatchingMate_involutive D) (fun p hp => shortUnderlyingPairs_iff D t ht p hp)
     (fun x => by
       rw [taggedActiveByLabels_eq_concreteTaggedActiveVertices]
       exact taggedDifference_active_iff_short_from_necSuf z s D t hterm x) e

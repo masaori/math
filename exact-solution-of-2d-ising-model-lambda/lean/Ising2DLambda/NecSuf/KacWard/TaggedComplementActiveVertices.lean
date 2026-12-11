@@ -5,8 +5,13 @@
 短い標識であることと活動点であることの同値（本文が引く claim_tagged_symmetric_difference_active_vertices の
 結論を仮定 hactive で受ける）。
 
-舞台は `TaggedMatchingEvenComplement` の必要十分版と同じで、加えて相手 mate は昇順対の第一成分を
-第二成分へ送る対合であること、短い標識の二元集合の族 T は短い昇順対の二元集合であること（hT）だけを使う。
+舞台は `TaggedMatchingEvenComplement` の必要十分版と同じで、加えて次だけを使う。
+* 相手 mate は昇順対の第一成分を第二成分へ送る対合である（hfirst・hmate）。点を含む対の二元集合を
+  {x, mate x} と読む段に要る。
+* 短い標識の二元集合の族 T は、対の二元集合が T に属することと対が t に属することが同値な族である（hT）。
+  本文の標識付き対称差の定義（具体版 shortUnderlyingPairs_iff）で、二元集合から標識を読む段に要る。
+* 活動点であることと {x, mate x} ∈ T の同値（hactive）。本文が引く
+  claim_tagged_symmetric_difference_active_vertices の結論で、その主張自身に必要十分版がある。
 -/
 import Ising2DLambda.NecSuf.KacWard.TaggedMatchingEvenComplement
 import Mathlib.Data.Set.Insert
@@ -24,22 +29,30 @@ theorem tagged_complement_iff_active_necSuf {X B : Type*} [DecidableEq X]
     (hLong : ∀ p ∈ pairs \ t, p.2 = rev p.1)
     (hP : ∀ b, b ∈ P ↔ ¬ ∃ p ∈ pairs \ t, base p.1 = b ∧ base p.2 = b)
     (hfirst : ∀ p ∈ pairs, mate p.1 = p.2) (hmate : Function.Involutive mate)
-    (hT : ∀ q, q ∈ T ↔ ∃ p ∈ t, q = {p.1, p.2})
+    (hT : ∀ p ∈ pairs, ({p.1, p.2} : Set X) ∈ T ↔ p ∈ t)
     (hactive : ∀ x, active x ↔ ({x, mate x} : Set X) ∈ T) (x : X) :
     base x ∈ P ↔ active x := by
-  rw [tagged_complement_iff_short_endpoint_necSuf base rev pairs t P hrevBase hsame ht hcover
-    hdisj hLong hP x, hactive, hT]
-  constructor
-  · -- x を含む短い対の二元集合は {x, mate x} である。
-    rintro ⟨p, hp, hxp⟩
-    refine ⟨p, hp, ?_⟩
-    have hpair := hfirst p (ht hp)
-    rcases hxp with rfl | rfl
-    · rw [hpair]
-    · have hback : mate p.2 = p.1 := by rw [← hpair]; exact hmate p.1
-      rw [hback, Set.pair_comm]
-  · rintro ⟨p, hp, hq⟩
-    have hx : x ∈ ({p.1, p.2} : Set X) := by rw [← hq]; exact Set.mem_insert x _
-    exact ⟨p, hp, hx⟩
+  have hPendpoint := tagged_complement_iff_short_endpoint_necSuf base rev pairs t P
+    hrevBase hsame ht hcover hdisj hLong hP x
+  -- x を含む対 p について、二元集合 {x, mate x} は p の二元集合である。
+  have hpair (p : X × X) (hp : p ∈ pairs) (hx : x = p.1 ∨ x = p.2) :
+      ({x, mate x} : Set X) = {p.1, p.2} := by
+    have hm := hfirst p hp
+    rcases hx with rfl | rfl
+    · rw [hm]
+    · rw [← hm, hmate, Set.pair_comm]
+  -- 補辺に入ることは、x を含む D の対が短い標識であることと同値である。
+  have hPshort : base x ∈ P ↔ ({x, mate x} : Set X) ∈ T := by
+    rw [hPendpoint]
+    constructor
+    · rintro ⟨p, hp, hx⟩
+      rw [hpair p (ht hp) hx]
+      exact (hT p (ht hp)).2 hp
+    · intro hshort
+      obtain ⟨p, hp, hx⟩ := hcover x
+      rw [hpair p hp hx] at hshort
+      exact ⟨p, (hT p hp).1 hshort, hx⟩
+  -- 短い標識であることは活動点であることである。
+  exact hPshort.trans (hactive x).symm
 
 end Ising2DLambda.NecSuf.KacWard

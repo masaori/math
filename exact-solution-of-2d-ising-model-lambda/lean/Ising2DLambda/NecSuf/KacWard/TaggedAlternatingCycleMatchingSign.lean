@@ -18,6 +18,8 @@ import Ising2DLambda.NecSuf.AlgebraicEigenvalue.PeriodicTwoWayOrbit
 import Ising2DLambda.NecSuf.AlgebraicEigenvalue.MatchingPairMinimumOrbit
 import Ising2DLambda.NecSuf.AlgebraicEigenvalue.PermutationOrbitMinimum
 import Ising2DLambda.NecSuf.KacWard.MatchingPairOutsideEnumeration
+import Ising2DLambda.NecSuf.KacWard.AlternatingCycleAtRepresentative
+import Ising2DLambda.NecSuf.KacWard.TaggedDifferenceCycleCover
 
 namespace Ising2DLambda.NecSuf.KacWard
 
@@ -26,7 +28,7 @@ attribute [local instance] Classical.propDecidable
 variable {J : Type*} [Fintype J] [LinearOrder J]
 
 /-- 周期の終点が始点に戻る点列を一つ左へ巡回移動する。 -/
-private theorem rotate_range_of_period {K : Type*} (n : ℕ) (f : ℕ → K)
+theorem rotate_range_of_period {K : Type*} (n : ℕ) (f : ℕ → K)
     (hn : 0 < n) (hper : f n = f 0) :
     ((List.range n).map f).rotate 1 =
       (List.range n).map (fun r => f (r + 1)) := by
@@ -313,5 +315,139 @@ theorem cycleWords_complete_necSuf (mate : J → J)
           (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hout', by rw [hyx]; exact hgt⟩), rfl⟩
 
 end Facts
+
+section Assembly
+
+open Ising2DLambda.NecSuf.AlgebraicEigenvalue
+
+variable {R : Type*} [CommRing R]
+
+/-- 本文の主張の全体。具体版 `taggedAlternatingCycles_matching_sign` と同じ順に、準備（最小元は自分の合併の
+最小元で第一色、最小正周期は正で偶数）、第二段（閉路の点列と共通対の端点を連結した列は完全列挙。閉路の点の
+相異は軌道の列挙の単射性、閉路どうしの相異は合併の始点独立性、活動点の被覆は交互閉路の主張と被覆の主張）、
+第三段（色の偶奇による D・D₀ の対の帰属）、共通対の帰属を示し、端点列の符号の段の必要十分版
+`alternating_cycle_matching_sign_necSuf` に渡す。
+仮定は端点列の符号の段と同じ F・hswap・hsD と、二つのマッチング D・D₀、活動点 A、その上の不動点のない
+二つの対合 τ・υ だけである。
+* hτ・hυ: τ・υ は A への D・D₀ の相手の制限である（本文の claim_tagged_difference_active_mate_restrictions）。
+  第三段で後続の一歩を D・D₀ の相手と読み、第二段で A が D の相手で閉じることに要る。
+* hout: A の外では D₀ の相手が D の相手に等しい（本文の claim_tagged_cycle_common_pair_partition の
+  一つ目）。外すと共通対が D₀ の対にならない。 -/
+theorem tagged_alternating_cycles_matching_sign_necSuf (F : List J → R)
+    (hswap : ∀ (u : List J) (a b : J) (v : List J),
+      IsCompleteWord (u ++ a :: b :: v) → F (u ++ b :: a :: v) = -F (u ++ a :: b :: v))
+    (D D₀ : PerfectMatching J) (A : Set J) (τ υ : FixedPointFreeInvolution {x // x ∈ A})
+    (hτ : ∀ i, (τ.val i).1 = perfectMatchingMate D i.1)
+    (hυ : ∀ i, (υ.val i).1 = perfectMatchingMate D₀ i.1)
+    (hout : ∀ e, e ∉ A → perfectMatchingMate D₀ e = perfectMatchingMate D e)
+    (hsD : matchingSignOf F D * matchingSignOf F D = 1) :
+    let M := matchingPairComponentMinimum τ υ
+    let σ := matchingPairPermutation τ.val υ.val (fun j => j ∈ matchingPairColor τ υ M)
+      τ.property.2 υ.property.2
+      (matchingPairColor_alternates τ υ (· ≤ ·) (fun _ _ => le_antisymm) M
+        (matchingPairComponentMinimum_mem τ υ) (matchingPairComponentMinimum_le τ υ))
+      (matchingPairSecondColor_alternates τ υ (· ≤ ·) (fun _ _ => le_antisymm) M
+        (matchingPairComponentMinimum_mem τ υ) (matchingPairComponentMinimum_le τ υ))
+    matchingSignOf F D * matchingSignOf F D₀ =
+      (-1) ^ (cycleMinimaOf M).card *
+        ((cycleWordsOf M (finiteInjectiveMinimalPeriod σ σ.injective) (fun n x => σ^[n] x)
+          Subtype.val).map (fun c =>
+            ((pairChunks c).map (pairOrientationIn R)).prod *
+              ((pairChunks (c.rotate 1)).map (pairOrientationIn R)).prod)).prod := by
+  intro M σ
+  let C : {x // x ∈ A} → Prop := fun j => j ∈ matchingPairColor τ υ M
+  let per := finiteInjectiveMinimalPeriod σ σ.injective
+  let it : ℕ → {x // x ∈ A} → {x // x ∈ A} := fun n x => σ^[n] x
+  have hmem := matchingPairComponentMinimum_mem τ υ
+  have hleast := matchingPairComponentMinimum_le τ υ
+  have hanti : ∀ a b : {x // x ∈ A}, a ≤ b → b ≤ a → a = b := fun _ _ => le_antisymm
+  -- 準備: 最小元は自分の合併の最小元で、第一色に属する。
+  have hminimum (i : {x // x ∈ A}) : M (M i) = M i ∧ C (M i) :=
+    matchingPairMinimum_self_and_color τ υ (· ≤ ·) hanti M hmem hleast i
+  -- 後続置換は一歩ごとに色を入れ替える。
+  have hflip (j : {x // x ∈ A}) : C (σ j) ↔ ¬ C j :=
+    matchingPairSuccessor_color_necSuf τ.val υ.val C
+      (matchingPairColor_alternates τ υ (· ≤ ·) hanti M hmem hleast)
+      (matchingPairSecondColor_alternates τ υ (· ≤ ·) hanti M hmem hleast) j
+  -- 準備: 最小正周期は正で始点へ帰り、偶数である。
+  have hcyc (m : {x // x ∈ A}) : 0 < per m ∧ Even (per m) ∧ it (per m) m = m :=
+    cycle_period_necSuf σ C per it (fun _ _ => rfl) hflip
+      (fun j => ⟨(finiteInjectiveMinimalPeriod_spec σ σ.injective j).1,
+        (finiteInjectiveMinimalPeriod_spec σ σ.injective j).2.1⟩) m
+  have hlen : (cycleWordsOf M per it Subtype.val).length = (cycleMinimaOf M).card := by
+    simp [cycleWordsOf]
+  rw [← hlen]
+  apply alternating_cycle_matching_sign_necSuf F hswap D D₀ (cycleWordsOf M per it Subtype.val)
+    (matchingPairOutsideEnumeration (perfectMatchingMate D) A)
+  -- 準備: 閉路の点列は空でなく偶数長である。
+  · intro c hc
+    obtain ⟨m, _, rfl⟩ := List.mem_map.mp hc
+    exact cyclePoints_even_necSuf per it Subtype.val m (hcyc m).1 (hcyc m).2.1
+  -- 第二段: 閉路の点列と共通対の端点を連結した列は完全列挙である。
+  · refine cycleWords_complete_necSuf A (perfectMatchingMate D) (perfectMatchingMate_ne D)
+      (perfectMatchingMate_involutive D) ?_ per it ?_ M (fun i => (hminimum i).1) ?_ ?_
+    -- A は D の相手で閉じる（τ は A への D の相手の制限）。
+    · intro e he
+      have h := (τ.val ⟨e, he⟩).2
+      rwa [hτ] at h
+    -- 一つの閉路の点は相異なる（最小正周期未満の反復の列挙の単射性）。
+    · intro m r s hr hs hrs
+      have hspec := finiteInjectiveMinimalPeriod_spec σ σ.injective m
+      have hinj := (twoWayOrbitEnumeration_bijective_necSuf σ σ.symm σ.symm_apply_apply m
+        (per m) hspec.1 hspec.2.1 hspec.2.2).1
+      have := @hinj ⟨r, hr⟩ ⟨s, hs⟩ (Subtype.ext (Subtype.ext hrs))
+      exact congrArg Fin.val this
+    -- 閉路の点の最小元は始点の最小元に等しい（軌道は合併に等しく、合併の最小元は始点によらない）。
+    · intro i r
+      have horbit : it r i ∈ matchingPairComponent τ.val υ.val τ.property.2 υ.property.2 i := by
+        rw [← matchingPairPermutation_orbit_eq_component τ.val υ.val C τ.property.2 υ.property.2
+          (matchingPairColor_alternates τ υ (· ≤ ·) hanti M hmem hleast)
+          (matchingPairSecondColor_alternates τ υ (· ≤ ·) hanti M hmem hleast) i]
+        exact ⟨r, Or.inl rfl⟩
+      exact matchingPairMinimum_basepoint τ υ (· ≤ ·) hanti M hmem hleast i (it r i) horbit
+    -- 全ての活動点はその最小元から一周期未満の反復で得られる（交互閉路の主張と被覆の主張）。
+    · intro i
+      refine ⟨M i, (mem_cycleMinimaOf M (M i)).mpr ⟨i, rfl⟩, ?_⟩
+      obtain ⟨_, hbij, horb, -⟩ :=
+        alternatingCycleAtRepresentative τ υ (· ≤ ·) hanti M hmem hleast i
+      have hcov : i ∈ matchingPairComponent τ.val υ.val τ.property.2 υ.property.2 i :=
+        (alternatingCycle_cover τ.val υ.val τ.property.2 υ.property.2).1 i
+      have horbit : i ∈ twoWayOrbit σ σ.symm (M i) := by
+        rw [horb]
+        exact hcov
+      obtain ⟨r, hr⟩ := hbij.2 ⟨i, horbit⟩
+      exact ⟨r.val, r.isLt, congrArg Subtype.val hr⟩
+  -- 第三段: 偶数番目の点は第一色で、二つずつの区切りは D の対である。
+  · intro c hc
+    obtain ⟨m, hm, rfl⟩ := List.mem_map.mp hc
+    obtain ⟨i, rfl⟩ := (mem_cycleMinimaOf M m).mp ((Finset.mem_sort _).mp hm)
+    exact cycle_pairs_D_necSuf D.val (perfectMatchingMate D)
+      (fun e => (perfectMatchingMate_spec D e).2) σ C per it Subtype.val (M i)
+      (fun _ _ => rfl) hflip
+      (fun a ha => by
+        show (matchingPairSuccessor τ.val υ.val C a).val = _
+        rw [matchingPairSuccessor, if_pos ha]
+        exact hτ a)
+      (hminimum i).2 (hcyc (M i)).2.1
+  -- 第三段: 奇数番目の点は第二色で、一つ左へ巡回移動した二つずつの区切りは D₀ の対である。
+  · intro c hc
+    obtain ⟨m, hm, rfl⟩ := List.mem_map.mp hc
+    obtain ⟨i, rfl⟩ := (mem_cycleMinimaOf M m).mp ((Finset.mem_sort _).mp hm)
+    exact cycle_pairs_reference_necSuf D₀.val (perfectMatchingMate D₀)
+      (fun e => (perfectMatchingMate_spec D₀ e).2) σ C per it Subtype.val (M i)
+      (fun _ _ => rfl) hflip
+      (fun a ha => by
+        show (matchingPairSuccessor τ.val υ.val C a).val = _
+        rw [matchingPairSuccessor, if_neg ha]
+        exact hυ a)
+      (hminimum i).2 (hcyc (M i)).1 (hcyc (M i)).2.1 (congrArg Subtype.val (hcyc (M i)).2.2)
+  -- 共通対は昇順で、D の対であり D₀ の対でもある。
+  · exact matchingPairOutsideEnumeration_spec D.val D₀.val
+      (perfectMatchingMate D) (perfectMatchingMate D₀) A
+      (fun e => (perfectMatchingMate_spec D e).2)
+      (fun e => (perfectMatchingMate_spec D₀ e).2) hout
+  · exact hsD
+
+end Assembly
 
 end Ising2DLambda.NecSuf.KacWard

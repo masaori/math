@@ -27,6 +27,6 @@ theorem selectedVertexPort_bijective_from_necSuf {L : ℕ} [NeZero L]
         orientedSource e = v ∧ e.1 ∈ P ∧ directionNumber e = d} :=
   Ising2DLambda.NecSuf.KacWard.selected_fiber_bijective
     (fun e : OrientedEdge L => (orientedSource e, directionNumber e))
-    sourceDirection_bijective v (fun e => e.1 ∈ P)
+    sourceDirection_bijective.1 v (fun e => e.1 ∈ P)
 
 end Ising2DLambda.KacWard

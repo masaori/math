@@ -9,9 +9,14 @@ import Ising2DLambda.NecSuf.KacWard.QuadraticSignPolarization
 
 namespace Ising2DLambda.KacWard
 
-theorem torusQuadraticParity_eq_quadraticForm (a b h v : Bool) :
-    torusQuadraticParity a b h v =
-      NecSuf.KacWard.quadraticForm xor (· && ·) (!a) (!b) h v := rfl
+/-- 指数の式鎖の必要十分版を `R = Bool`（`add = xor`・`mul = &&`）、`α = !a`・`β = !b` へ特殊化する。 -/
+theorem torusQuadraticParity_polarization_from_necSuf (a b h₁ v₁ h₂ v₂ : Bool) :
+    torusQuadraticParity a b (xor h₁ h₂) (xor v₁ v₂) =
+      xor (xor (torusQuadraticParity a b h₁ v₁) (torusQuadraticParity a b h₂ v₂))
+        (xor (h₁ && v₂) (h₂ && v₁)) := by
+  exact NecSuf.KacWard.quadraticForm_polarization_necSuf xor (· && ·)
+    Bool.xor_comm Bool.xor_assoc Bool.and_xor_distrib_left Bool.and_xor_distrib_right
+    (!a) (!b) h₁ v₁ h₂ v₂
 
 theorem torusQuadraticSign_polarization_from_necSuf (a b h₁ v₁ h₂ v₂ : Bool) :
     torusQuadraticSign a b (xor h₁ h₂) (xor v₁ v₂) =

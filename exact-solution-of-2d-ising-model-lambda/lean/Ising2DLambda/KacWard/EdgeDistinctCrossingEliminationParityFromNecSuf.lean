@@ -5,11 +5,13 @@
 
 特殊化: 対象は `ClosedNonbacktrackingWalkData L`、`good` は辺の標識が相異なること、台は `closedWalkSupport`、
 横断数・回転数は実際の閉歩道の値、切断線偶奇は ℕ の値を二で割った余りで読み（`hread` は `Nat.ModEq.add_right`）、
-`R = 𝔽₂`、交差形式は `evenEdgeChainIntersection`。分割の公理は一回の平滑化の具体版の各補題から得る。
+`R = 𝔽₂`、交差形式は `evenEdgeChainIntersection`（辺の寄与を必要十分版の交差形式へ代入したもの、
+`evenEdgeChainIntersection_eq_finiteChainIntersection_from_necSuf`）。分割の公理は一回の平滑化の具体版の各補題から得る。
 -/
 import Mathlib.Data.Nat.ModEq
 import Ising2DLambda.KacWard.EdgeDistinctCrossingEliminationParity
 import Ising2DLambda.NecSuf.KacWard.EdgeDistinctCrossingEliminationParity
+import Ising2DLambda.KacWard.EvenEdgeChainIntersectionDisjointUnionFromNecSuf
 
 namespace Ising2DLambda.KacWard
 
@@ -46,7 +48,9 @@ theorem edge_distinct_crossing_elimination_parity_from_necSuf [NeZero L] {m : �
         a.support ∪ b.support = δ.support ∧ a.turning + b.turning = δ.turning ∧
         (a.seam.1 + b.seam.1) % 2 = δ.seam.1 % 2 ∧ (a.seam.2 + b.seam.2) % 2 = δ.seam.2 % 2 ∧
         (δ.crossing : ZMod 2) = ((a.crossing + b.crossing + 1 : ℕ) : ZMod 2)
-          + evenEdgeChainIntersection L a.support b.support := by
+          + Ising2DLambda.NecSuf.KacWard.finiteChainIntersection
+              (fun i : ZMod L => i - 1) (fun j : ZMod L => j + 1)
+              (horizontalEdgeContribution L) (verticalEdgeContribution L) a.support b.support := by
     rintro ⟨n, δ, hδ⟩ hδinj hpos
     obtain ⟨k, l, hkl, hcross⟩ := exists_indexPairCrossing_of_crossingNumber_pos δ hδ hpos
     have hs := closedWalk_smoothing_split_seam_parity δ hδ hkl
@@ -58,27 +62,34 @@ theorem edge_distinct_crossing_elimination_parity_from_necSuf [NeZero L] {m : �
       smoothedSplitWalks_support_disjoint δ hδ hδinj hkl,
       smoothedSplitWalks_support_union δ hδ hkl,
       closedWalk_smoothing_split_turning_sum δ hδ hcross hkl, ?_, ?_,
-      edge_distinct_smoothing_crossing_parity δ hδ hδinj hcross hkl⟩
+      ?_⟩
     · have h1 := congrArg Prod.fst hs
       simp only [ClosedNonbacktrackingWalkData.seam] at h1 ⊢
       rw [h1, edgeSequenceSeamParities, Nat.mod_mod]
     · have h2 := congrArg Prod.snd hs
       simp only [ClosedNonbacktrackingWalkData.seam] at h2 ⊢
       rw [h2, edgeSequenceSeamParities, Nat.mod_mod]
+    · rw [← evenEdgeChainIntersection_eq_finiteChainIntersection_from_necSuf]
+      exact edge_distinct_smoothing_crossing_parity δ hδ hδinj hcross hkl
   obtain ⟨δs, hne, hdisj, hunion, hzero, hgood, hturn, hseam, hcross⟩ :=
     Ising2DLambda.NecSuf.KacWard.crossing_elimination_family_necSuf
       (fun δ : ClosedNonbacktrackingWalkData L => Function.Injective fun r => (δ.walk r).1)
       (·.support) (·.crossing) (·.turning) (fun δ => δ.seam.1) (fun δ => δ.seam.2)
-      (fun x : ℕ => x % 2) (evenEdgeChainIntersection L)
+      (fun x : ℕ => x % 2) (fun i : ZMod L => i - 1) (fun j : ZMod L => j + 1)
+      (horizontalEdgeContribution L) (verticalEdgeContribution L)
       (fun x x' y h => Nat.ModEq.add_right y h)
-      evenEdgeChainIntersection_empty_left evenEdgeChainIntersection_empty_right
-      evenEdgeChainIntersection_union_left evenEdgeChainIntersection_union_right
       hsplit ⟨m, γ, hγ⟩ hinj
   refine ⟨δs, hne, hdisj, (chainListUnion_eq_finsetListUnion _).trans hunion, hzero, hgood, hturn,
     ?_, ?_⟩
   · rw [hseam]
     simp [ClosedNonbacktrackingWalkData.seam, edgeSequenceSeamParities]
   · rw [chainPairIntersectionSum_eq_finsetListPairSum]
+    have hI : evenEdgeChainIntersection L = Ising2DLambda.NecSuf.KacWard.finiteChainIntersection
+        (fun i : ZMod L => i - 1) (fun j : ZMod L => j + 1)
+        (horizontalEdgeContribution L) (verticalEdgeContribution L) := by
+      funext C D
+      exact evenEdgeChainIntersection_eq_finiteChainIntersection_from_necSuf C D
+    rw [hI]
     exact hcross
 
 end Ising2DLambda.KacWard

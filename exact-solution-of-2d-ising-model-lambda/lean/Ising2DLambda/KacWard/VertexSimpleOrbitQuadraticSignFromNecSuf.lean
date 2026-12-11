@@ -1,7 +1,7 @@
 /-
 「頂点単純閉路の位相因子はトーラスの巻き付き二次符号に等しい」の導出版。
 必要十分版 `vertex_simple_orbit_quadratic_sign_necSuf` を、係数の住処を `Qbar`、
-切断線偶奇を実際の閉歩道の `decide (· = 1)`、回転数を循環総回転数として特殊化し、具体版と同じ結論を得る。
+切断線偶奇を実際の閉歩道の `decide (· = 1)`、総回転を循環総回転数、回転数を閉歩道の回転数として特殊化し、具体版と同じ結論を得る。
 二つの含意は具体版と同じく `claim_vertex_simple_cycle_turning_by_seam_parity` の具体版から得る。
 -/
 import Ising2DLambda.KacWard.VertexSimpleOrbitQuadraticSign
@@ -46,7 +46,7 @@ theorem vertexSimpleOrbit_quadraticSign_from_necSuf {L m : ℕ} [NeZero L]
     rfl
   have hres := Ising2DLambda.NecSuf.KacWard.vertex_simple_orbit_quadratic_sign_necSuf
     z hz4 s.1 s.2 (decide (p.1 = 1)) (decide (p.2 = 1)) (cyclicTotalTurning γ hγ)
-    hzero hnonzero
+    (closedWalkRotationNumber γ hγ) (four_mul_closedWalkRotationNumber γ hγ) hzero hnonzero
   rw [torusQuadraticSign_from_necSuf, ← torusQuadraticParity_from_necSuf]
   rw [← torusQuadraticParity_from_necSuf] at hres
   conv_lhs => rw [hpb]

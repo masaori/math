@@ -25,8 +25,8 @@ theorem taggedActiveByLabels_eq_activeVertices {L : ℕ}
         (⟨referenceLongPairs L, referenceLongMatching_isPerfectMatching L⟩ :
           PerfectMatching (OrientedEdge L)) (shortUnderlyingPairs t) := by
   ext e
-  simp only [taggedActiveByLabels, Ising2DLambda.NecSuf.KacWard.activeVertices,
-    Ising2DLambda.NecSuf.KacWard.taggedPairAt, Set.mem_setOf_eq]
+  rw [Ising2DLambda.NecSuf.KacWard.mem_activeVertices_iff_incident]
+  simp only [taggedActiveByLabels, Ising2DLambda.NecSuf.KacWard.taggedPairAt, Set.mem_setOf_eq]
   simp only [← concreteMate_eq_necSuf]
   rw [referenceLongMate_eq_reversal]
   simp

@@ -26,4 +26,29 @@ theorem smoothingIndexBlockB_from_necSuf {L m : ℕ}
     r ∉ Ising2DLambda.NecSuf.KacWard.smoothingIndexBlockA k l
   rw [smoothingIndexBlockA_from_necSuf]
 
+/-- `smoothingIndexBlockB_membership` を必要十分版から導く（二つの区間を必要十分版の区間に書き換える）。 -/
+theorem smoothingIndexBlockB_membership_from_necSuf {L m : ℕ}
+    (γ : Fin (m + 1) → OrientedEdge L) (hγ : closedNonbacktrackingWalk γ)
+    (k l r : Fin (m + 1)) :
+    r ∈ smoothingIndexBlockB γ hγ k l ↔ r ≤ k ∨ l < r := by
+  rw [smoothingIndexBlockB_from_necSuf]
+  exact Ising2DLambda.NecSuf.KacWard.smoothingIndexBlockB_membership k l r
+
+/-- `smoothingIndexBlocks_partition` を必要十分版から導く。 -/
+theorem smoothingIndexBlocks_partition_from_necSuf {L m : ℕ}
+    (γ : Fin (m + 1) → OrientedEdge L) (hγ : closedNonbacktrackingWalk γ)
+    (k l r : Fin (m + 1)) :
+    (r ∈ smoothingIndexBlockA γ hγ k l ∧ r ∉ smoothingIndexBlockB γ hγ k l) ∨
+      (r ∉ smoothingIndexBlockA γ hγ k l ∧ r ∈ smoothingIndexBlockB γ hγ k l) := by
+  rw [smoothingIndexBlockA_from_necSuf, smoothingIndexBlockB_from_necSuf]
+  exact Ising2DLambda.NecSuf.KacWard.smoothingIndexBlocks_partition k l r
+
+/-- `smoothingIndexBlocks_nonempty` を必要十分版から導く。 -/
+theorem smoothingIndexBlocks_nonempty_from_necSuf {L m : ℕ}
+    (γ : Fin (m + 1) → OrientedEdge L) (hγ : closedNonbacktrackingWalk γ)
+    {k l : Fin (m + 1)} (hkl : k < l) :
+    l ∈ smoothingIndexBlockA γ hγ k l ∧ k ∈ smoothingIndexBlockB γ hγ k l := by
+  rw [smoothingIndexBlockA_from_necSuf, smoothingIndexBlockB_from_necSuf]
+  exact Ising2DLambda.NecSuf.KacWard.smoothingIndexBlocks_nonempty hkl
+
 end Ising2DLambda.KacWard

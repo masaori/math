@@ -1,10 +1,9 @@
 /-
 具体版が必要十分版の特殊化として得られることの導出。
 
-`claim_tagged_difference_cycle_cover` を、活動点の上の二つの相手写像（短い相手と長い相手）へ
-必要十分版 `alternatingCycle_cover`・`alternatingCycle_pair_step` を適用して得る。
-対の端点が二つの相手のどちらかで結ばれることは必要十分版 `tagged_difference_pair_endpoints_necSuf` を
-同じ D・𝒟₀・短い標識の二元集合へ適用して得る。
+`claim_tagged_difference_cycle_cover` を、必要十分版 `tagged_difference_cycle_cover_necSuf` を
+D・𝒟₀・短い標識の二元集合、具体版の活動点、その上の二つの相手写像（短い相手と長い相手）と色へ
+適用して得る。標識付き対称差と活動点は、具体版の定義を必要十分版の定義へ書き換えて渡す。
 -/
 import Ising2DLambda.KacWard.TaggedDifferenceCycleCover
 import Ising2DLambda.KacWard.TaggedSymmetricDifferenceConcreteFromNecSuf
@@ -34,61 +33,28 @@ theorem taggedActive_cycleCover_from_necSuf {L : ℕ}
   dsimp
   let R : PerfectMatching (OrientedEdge L) :=
     ⟨referenceLongPairs L, referenceLongMatching_isPerfectMatching L⟩
-  let A := concreteTaggedActiveVertices D t
   let τ := concreteShortInvolution D t
   let υ := concreteLongInvolution D t
-  -- 被覆・一致か交わらないこと・二つの相手が同じ成分に在ることは、必要十分版
-  -- `alternatingCycle_cover` を二つの相手写像へ適用して得る。
-  obtain ⟨hself, hdisj, hmates⟩ := Ising2DLambda.NecSuf.KacWard.alternatingCycle_cover
-    τ.val υ.val τ.property.2 υ.property.2
-  -- 相手の対が後続写像の一方向の一歩であることは、必要十分版 `alternatingCycle_pair_step` を
-  -- 色 `matchingPairColor τ υ` と二つの色反転へ適用して得る。
-  have hstep := Ising2DLambda.NecSuf.KacWard.alternatingCycle_pair_step
-    τ.val υ.val (fun j => j ∈ matchingPairColor τ υ) τ.property.2 υ.property.2
-    (matchingPairColor_alternates τ υ) (matchingPairSecondColor_alternates τ υ)
-  refine ⟨hself, hdisj, ?_⟩
-  intro q hq i hi j hj hne
-  -- 対の二端は、i と二つの相手のどちらかで結ばれる（必要十分版 `tagged_difference_pair_endpoints_necSuf`）。
-  have hmate (M : PerfectMatching (OrientedEdge L)) :
-      Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate M i =
-        perfectMatchingMate M i :=
-    (perfectMatchingMate_eq_of_pair M i _
+  -- 具体版の活動点は、必要十分版の標識付き対称差に接する点である。
+  have hA (i : OrientedEdge L) : i ∈ concreteTaggedActiveVertices D t ↔
+      ∃ q ∈ Ising2DLambda.NecSuf.KacWard.taggedEdges D (shortUnderlyingPairs t) ∆
+        Ising2DLambda.NecSuf.KacWard.taggedEdges R ∅, i ∈ q.1 := by
+    change (∃ q ∈ concreteTaggedDifference D t, i ∈ q.1) ↔ _
+    rw [concreteTaggedDifference_eq_necSuf]
+  -- 二つの相手写像の制限は、活動点で元の相手と同じ値を取る。
+  have hmate (M : PerfectMatching (OrientedEdge L)) (i : OrientedEdge L) :
+      perfectMatchingMate M i =
+        Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate M i :=
+    perfectMatchingMate_eq_of_pair M i _
       (Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate_spec M i).1
-      (Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate_spec M i).2).symm
-  have hpair :
-      (j = i ∨ j = perfectMatchingMate D i) ∨
-        (j = i ∨ j = perfectMatchingMate R i) := by
-    have h := Ising2DLambda.NecSuf.KacWard.tagged_difference_pair_endpoints_necSuf D R
-      (shortUnderlyingPairs t) q (concreteTaggedDifference_eq_necSuf D t ▸ hq) i j hi hj
-    rwa [hmate D, hmate R] at h
-  let ii : {k : OrientedEdge L // k ∈ A} := ⟨i, ⟨q, hq, hi⟩⟩
-  let jj : {k : OrientedEdge L // k ∈ A} := ⟨j, ⟨q, hq, hj⟩⟩
-  refine ⟨ii, jj, rfl, rfl, ?_, ?_⟩
-  · rcases hpair with hd | hr
-    · rcases hd with h | h
-      · have hsub : jj = ii := Subtype.ext h
-        rw [hsub]
-        exact hself ii
-      · have hsub : jj = τ.val ii := Subtype.ext h
-        rw [hsub]
-        exact (hmates ii).1
-    · rcases hr with h | h
-      · have hsub : jj = ii := Subtype.ext h
-        rw [hsub]
-        exact hself ii
-      · have hsub : jj = υ.val ii := Subtype.ext h
-        rw [hsub]
-        exact (hmates ii).2
-  · rcases hpair with hd | hr
-    · rcases hd with h | h
-      · exact False.elim (hne h.symm)
-      · have hsub : jj = τ.val ii := Subtype.ext h
-        rw [hsub]
-        exact (hstep ii).1
-    · rcases hr with h | h
-      · exact False.elim (hne h.symm)
-      · have hsub : jj = υ.val ii := Subtype.ext h
-        rw [hsub]
-        exact (hstep ii).2
+      (Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate_spec M i).2
+  have h := Ising2DLambda.NecSuf.KacWard.tagged_difference_cycle_cover_necSuf D R
+    (shortUnderlyingPairs t) (concreteTaggedActiveVertices D t) hA τ.val υ.val
+    (fun i => hmate D i.1) (fun i => hmate R i.1) τ.property.2 υ.property.2
+    (fun j => j ∈ matchingPairColor τ υ)
+    (matchingPairColor_alternates τ υ) (matchingPairSecondColor_alternates τ υ)
+  refine ⟨h.1, h.2.1, ?_⟩
+  intro q hq
+  exact h.2.2 q (concreteTaggedDifference_eq_necSuf D t ▸ hq)
 
 end Ising2DLambda.KacWard

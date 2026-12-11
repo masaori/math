@@ -267,11 +267,10 @@ theorem taggedCycleWalk_pair_points (m : TaggedActive D t) (hm : m ∈ taggedCyc
   obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hm
   set m := matchingPairComponentMinimum (concreteShortInvolution D t) (concreteLongInvolution D t) i
   have hcolor := (cycleMinimum_self_and_color D t i).2
-  have heven := (iterate_color_parity D t m hcolor (2 * r)).mpr (even_two_mul r)
+  have heven := (iterate_color_parity D t m hcolor r).1
   have hodd : ¬ finiteMapIterate (concreteAlternatingSuccessor D t) (2 * r + 1) m ∈
-      matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t) := by
-    rw [iterate_color_parity D t m hcolor (2 * r + 1)]
-    exact Nat.not_even_iff_odd.mpr (odd_two_mul_add_one r)
+      matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t) :=
+    (iterate_color_parity D t m hcolor r).2
   have hnext : (finiteMapIterate (concreteAlternatingSuccessor D t) (2 * (r + 1)) m).1 =
       reversal (finiteMapIterate (concreteAlternatingSuccessor D t) (2 * r + 1) m).1 := by
     rw [show 2 * (r + 1) = 2 * r + 1 + 1 by ring, iterate_succ_val D t m (2 * r + 1), if_neg hodd]

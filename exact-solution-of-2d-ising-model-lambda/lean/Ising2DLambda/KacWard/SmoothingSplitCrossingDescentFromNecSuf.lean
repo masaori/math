@@ -24,8 +24,9 @@ theorem crossing_vertexAxisStraightVisitCount_pos_from_necSuf (γ : Fin (m + 1) 
     (fun r => directionAxis (directionNumber (γ r)))
     (by decide) k l hcross.2.2.2.1 hcross.2.2.2.2.1 hcross.2.2.2.2.2.1 hcross.2.2.2.2.2.2 a
 
-/-- 具体版が必要十分版 `smoothing_split_crossing_descent_necSuf` の特殊化として得られること
-（四つの自然数の関係は上の具体版の各段）。 -/
+/-- 具体版が必要十分版 `smoothing_split_crossing_descent_necSuf` の特殊化として得られること。
+分割等式（`claim_smoothing_split_crossing_partition`）と更新式（`claim_smoothing_crossing_number_update`）を
+渡し、直進通過数を通過の集合の数え上げとして開いて渡す。 -/
 theorem smoothing_split_crossing_descent_from_necSuf (γ : Fin (m + 1) → OrientedEdge L)
     (hγ : closedNonbacktrackingWalk γ) {k l : Fin (m + 1)}
     (hcross : indexPairCrossing γ hγ k l) (hkl : k < l) :
@@ -33,11 +34,16 @@ theorem smoothing_split_crossing_descent_from_necSuf (γ : Fin (m + 1) → Orien
         (smoothedSplitWalkA_closed γ hγ hcross hkl)
       + closedWalkCrossingNumber (smoothedSplitWalkB γ hγ k l)
         (smoothedSplitWalkB_closed γ hγ hcross hkl)
-      < closedWalkCrossingNumber γ hγ :=
-  Ising2DLambda.NecSuf.KacWard.smoothing_split_crossing_descent_necSuf _ _ _ _ _ _
-    (smoothing_split_crossing_partition γ hγ hcross hkl)
-    (closedWalk_smoothing_crossing_number_update γ hγ hcross)
-    (crossing_vertexAxisStraightVisitCount_pos γ hγ hcross 0)
-    (crossing_vertexAxisStraightVisitCount_pos γ hγ hcross 1)
+      < closedWalkCrossingNumber γ hγ := by
+  classical
+  have hupdate := closedWalk_smoothing_crossing_number_update γ hγ hcross
+  unfold vertexAxisStraightVisitCount at hupdate
+  simp only [closedWalkPassVertex, closedWalkPass] at hupdate
+  exact Ising2DLambda.NecSuf.KacWard.smoothing_split_crossing_descent_necSuf
+    (fun r => orientedTarget (γ r))
+    (fun r => stepTurning (γ r) (γ (closedWalkSuccessor r)) = 0)
+    (fun r => directionAxis (directionNumber (γ r)))
+    (by decide) k l hcross.2.2.2.1 hcross.2.2.2.2.1 hcross.2.2.2.2.2.1 hcross.2.2.2.2.2.2 0 1
+    _ _ _ _ (smoothing_split_crossing_partition γ hγ hcross hkl) hupdate
 
 end Ising2DLambda.KacWard

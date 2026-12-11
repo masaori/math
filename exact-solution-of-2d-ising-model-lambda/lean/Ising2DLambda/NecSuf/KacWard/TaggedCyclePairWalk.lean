@@ -18,8 +18,13 @@
   hshort・hlong のどちらかを外すと、その対の寄与が 𝔰 と ℓ のどちらかに決まらない。
   偶数長（hev）を外すと、二つずつ区切った対の端点列が閉路の点列に戻らず、hc から列の完全性が出ない。
   活動点・非零項・射影した閉歩道であることは使わない（具体版ではそれらから hshort・hlong を得る）。
+* hshort・hlong を得る段（具体版 `taggedCycle_pair_mate`・`ascendingMatePair_mem_iff_active`・
+  `taggedCycle_pairs_short`・`taggedCommonPairs_long`）は、それぞれ `cycle_pair_mate_necSuf`・
+  `ascending_mate_pair_short_iff_active_necSuf`・`cycle_pairs_short_necSuf`・`common_pairs_long_necSuf` が
+  同じ段で行う。
 -/
 import Ising2DLambda.NecSuf.KacWard.TaggedMatchingTermOrientation
+import Ising2DLambda.NecSuf.KacWard.TaggedAlternatingCycleMatchingSign
 
 namespace Ising2DLambda.NecSuf.KacWard
 
@@ -55,22 +60,21 @@ private theorem pairWord_pairChunks_of_even {K : Type*} :
       simpa [pairChunks, matchingPairWord] using
         congrArg (fun l => a :: b :: l) (pairWord_pairChunks_of_even rest hr)
 
-/-- 閉歩道の辺による読みの必要十分版。偶数番目の点は第一色、奇数番目の点は第二色なので
-c(2r+2) = m₀(c(2r+1)) = ι(c(2r+1)) であり、w_r = ι(c(2r)) と置くと (c(2r), c(2r+1)) = (ι(w_r), w_{r+1})。 -/
+/-- 閉歩道の辺による読みの必要十分版。偶数番目の点は第一色、奇数番目の点は第二色（本文が引く後続写像の
+色の入れ替えから、色の偶奇の段 `iterate_color_parity_necSuf` で読む）なので
+c(2r+2) = m₀(c(2r+1)) = ι(c(2r+1)) であり、w_r = ι(c(2r)) と置くと (c(2r), c(2r+1)) = (ι(w_r), w_{r+1})。
+さらに 2k が始点への帰還時刻なら（hret、本文の「2k_Y は最小周期」）w_k = w_0 である。 -/
 theorem cycle_pairs_walk_necSuf {A K : Type*} (σ : A → A) (first : A → Prop) (π : A → K)
     (m₀ ι : K → K) (μ : A) (hμ : first μ) (hswap : ∀ a, first (σ a) ↔ ¬ first a)
     (hsecond : ∀ a, ¬ first a → π (σ a) = m₀ (π a)) (hm₀ : ∀ x, m₀ x = ι x)
-    (hι : ∀ e, ι (ι e) = e) (k : ℕ) :
+    (hι : ∀ e, ι (ι e) = e) (k : ℕ) (hret : σ^[2 * k] μ = μ) :
     pairChunks ((List.range (2 * k)).map (fun s => π (σ^[s] μ))) =
-      (List.range k).map (fun r =>
-        (ι (ι (π (σ^[2 * r] μ))), ι (π (σ^[2 * (r + 1)] μ)))) := by
-  -- 偶数番目の点は第一色、奇数番目の点は第二色（一歩ごとの色の入れ替えについての帰納法）。
-  have hparity : ∀ s, first (σ^[s] μ) ↔ Even s := by
-    intro s
-    induction s with
-    | zero => simpa using hμ
-    | succ s ih =>
-      rw [Function.iterate_succ_apply', hswap, ih, Nat.even_add_one]
+        (List.range k).map (fun r =>
+          (ι (ι (π (σ^[2 * r] μ))), ι (π (σ^[2 * (r + 1)] μ)))) ∧
+      ι (π (σ^[2 * k] μ)) = ι (π (σ^[2 * 0] μ)) := by
+  -- 偶数番目の点は第一色、奇数番目の点は第二色（色の偶奇の段）。
+  have hparity : ∀ s, first (σ^[s] μ) ↔ Even s :=
+    iterate_color_parity_necSuf σ first (fun n a => σ^[n] a) (fun _ _ => rfl) hswap μ hμ
   -- c(2r+2) = m₀(c(2r+1)) = ι(c(2r+1))。
   have hstep : ∀ r, π (σ^[2 * r + 2] μ) = ι (π (σ^[2 * r + 1] μ)) := by
     intro r
@@ -82,10 +86,91 @@ theorem cycle_pairs_walk_necSuf {A K : Type*} (σ : A → A) (first : A → Prop
         rw [show 2 * r + 2 = (2 * r + 1) + 1 by ring, Function.iterate_succ_apply']
       _ = m₀ (π (σ^[2 * r + 1] μ)) := hsecond _ hodd
       _ = ι (π (σ^[2 * r + 1] μ)) := hm₀ _
-  rw [pairChunks_map_range]
-  apply List.map_congr_left
-  intro r _
-  rw [hι, show 2 * (r + 1) = 2 * r + 2 by ring, hstep r, hι]
+  refine ⟨?_, ?_⟩
+  · rw [pairChunks_map_range]
+    apply List.map_congr_left
+    intro r _
+    rw [hι, show 2 * (r + 1) = 2 * r + 2 by ring, hstep r, hι]
+  · rw [hret, Nat.mul_zero, Function.iterate_zero_apply]
+
+/-- 本文の準備の「c(2r+1) = m_D(c(2r))」の段。偶数番目の点は第一色（色の偶奇の段）で、第一色では後続写像は
+D の相手へ進む（hfirst、本文の後続写像の定義の第一色の場合）。区切った対の第一成分は閉路の点、すなわち π の像
+（具体版では活動点）である。 -/
+theorem cycle_pair_mate_necSuf {A K : Type*} (σ : A → A) (first : A → Prop) (π : A → K)
+    (mD : K → K) (μ : A) (hμ : first μ) (hswap : ∀ a, first (σ a) ↔ ¬ first a)
+    (hfirst : ∀ a, first a → π (σ a) = mD (π a)) (k : ℕ) :
+    ∀ p ∈ pairChunks ((List.range (2 * k)).map (fun s => π (σ^[s] μ))),
+      (∃ a, π a = p.1) ∧ p.2 = mD p.1 := by
+  have hparity : ∀ s, first (σ^[s] μ) ↔ Even s :=
+    iterate_color_parity_necSuf σ first (fun n a => σ^[n] a) (fun _ _ => rfl) hswap μ hμ
+  intro p hp
+  rw [pairChunks_map_range] at hp
+  obtain ⟨r, _, rfl⟩ := List.mem_map.mp hp
+  have hcol := (hparity (2 * r)).mpr (even_two_mul r)
+  refine ⟨⟨σ^[2 * r] μ, rfl⟩, ?_⟩
+  simp only
+  rw [Function.iterate_succ_apply']
+  exact hfirst _ hcol
+
+/-- claim_ascending_mate_pair_short_iff_active の必要十分版。具体版と同じ四段で行う: asc(e, m_D(e)) は
+E_D の元でその二元集合は {e, m_D(e)}（E_D の定義 hED と、m_D(e) ≠ e・{e, m_D(e)} が D の対であること）、
+E_D の元が T に属することは二元集合が短い標識の族 T' に属することと同値（hT、本文の標識付き対称差の定義）、
+二元集合を {e, m_D(e)} に書き換え、それは活動点であることと同値（hactive、本文が引く
+claim_tagged_symmetric_difference_active_vertices の結論で、その主張自身に必要十分版がある）。
+hne を外すと asc が昇順の対にならず E_D に入らない。 -/
+theorem ascending_mate_pair_short_iff_active_necSuf {K : Type*} [LinearOrder K]
+    (Dval : Set (Set K)) (mD : K → K) (hne : ∀ e, mD e ≠ e)
+    (hmate : ∀ e, ({e, mD e} : Set K) ∈ Dval)
+    (ED : Set (K × K)) (hED : ∀ p, p ∈ ED ↔ p.1 < p.2 ∧ ({p.1, p.2} : Set K) ∈ Dval)
+    (t : Finset (K × K)) (T' : Set (Set K))
+    (hT : ∀ p ∈ ED, ({p.1, p.2} : Set K) ∈ T' ↔ p ∈ t)
+    (active : K → Prop) (hactive : ∀ e, active e ↔ ({e, mD e} : Set K) ∈ T') (e : K) :
+    ascendingPairOf (e, mD e) ∈ t ↔ active e := by
+  -- 具体版の ascendingMatePair_spec: 二元集合は {e, m_D(e)} で、昇順なので E_D の元である。
+  have hset : ({(ascendingPairOf (e, mD e)).1, (ascendingPairOf (e, mD e)).2} : Set K) =
+      {e, mD e} := by
+    unfold ascendingPairOf
+    split_ifs
+    · rfl
+    · exact Set.pair_comm _ _
+  have hmem : ascendingPairOf (e, mD e) ∈ ED := by
+    refine (hED _).mpr ⟨?_, by rw [hset]; exact hmate e⟩
+    unfold ascendingPairOf
+    split_ifs with hlt
+    · exact hlt
+    · exact lt_of_le_of_ne (not_lt.mp hlt) (hne e)
+  calc
+    ascendingPairOf (e, mD e) ∈ t ↔
+        ({(ascendingPairOf (e, mD e)).1, (ascendingPairOf (e, mD e)).2} : Set K) ∈ T' :=
+      (hT _ hmem).symm
+    _ ↔ ({e, mD e} : Set K) ∈ T' := by rw [hset]
+    _ ↔ active e := (hactive e).symm
+
+/-- 本文の「閉路の点は活動点なので、閉路の D の対は T の元」の段。対 p が (e, m_D(e)) の形で e が活動点なら、
+本文が引く「昇順に直した相手との対が T に在ることと活動点であることの同値」（hiff）により昇順の p は T に在る。 -/
+theorem cycle_pairs_short_necSuf {K : Type*} [LinearOrder K] (mD : K → K) (active : K → Prop)
+    (t : Finset (K × K)) (hiff : ∀ e, ascendingPairOf (e, mD e) ∈ t ↔ active e)
+    (p : K × K) (hact : active p.1) (hmate : p.2 = mD p.1) :
+    ascendingPairOf p ∈ t := by
+  have hp : p = (p.1, mD p.1) := Prod.ext rfl hmate
+  rw [hp]
+  exact (hiff p.1).mpr hact
+
+/-- 本文の「共通対は活動点でないので長い標識を持ち、𝒟₀ の対なので (e, ι(e)) の形」の段。共通対は活動点でない e
+から作った (e, m_D(e)) である。hiff により昇順の対は T に無く、本文が引く「活動点でない e では m_𝒟₀(e) = m_D(e)」
+（hout）と「m_𝒟₀ は反転」（hm₀）により第二成分は ι(e) である。 -/
+theorem common_pairs_long_necSuf {K : Type*} [LinearOrder K] (mD m₀ ι : K → K)
+    (active : K → Prop) (t : Finset (K × K))
+    (hiff : ∀ e, ascendingPairOf (e, mD e) ∈ t ↔ active e)
+    (hout : ∀ e, ¬ active e → m₀ e = mD e) (hm₀ : ∀ e, m₀ e = ι e)
+    (l : List K) (hl : ∀ e ∈ l, ¬ active e) :
+    ∀ p ∈ l.map (fun e => (e, mD e)), ascendingPairOf p ∉ t ∧ p.2 = ι p.1 := by
+  intro p hp
+  obtain ⟨e, he, rfl⟩ := List.mem_map.mp hp
+  refine ⟨fun h => hl e he ((hiff e).mp h), ?_⟩
+  calc
+    mD e = m₀ e := (hout e (hl e he)).symm
+    _ = ι e := hm₀ e
 
 variable {J K R : Type*} [Fintype J] [LinearOrder J] [CommRing K] [CommRing R]
 

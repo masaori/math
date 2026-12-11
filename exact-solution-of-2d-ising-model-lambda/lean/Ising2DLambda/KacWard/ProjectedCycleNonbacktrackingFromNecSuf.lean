@@ -79,7 +79,7 @@ theorem taggedActive_projectedCycle_nonbacktracking_from_necSuf {L : ℕ} (z : Q
       (fun g f hp => shortUnderlyingPairs_iff D t ht (g, f) hp)
       (fun j => (taggedDifference_active_iff_short z s D t hterm j.val).mp (by
         have h : j.val ∈ concreteTaggedActiveVertices D t := by
-          rw [concreteTaggedActiveVertices_eq_activeVertices D t]
+          rw [concreteTaggedActiveVertices_eq_necSuf D t]
           exact j.property
         exact h))
       (fun g f h => taggedShortPair_successor z s D t hterm (g, f) h)
