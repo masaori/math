@@ -25,15 +25,17 @@ open Ising2DLambda.AlgebraicEigenvalue Ising2DLambda.PartitionPolynomial
 
 /-- 有向辺の反転行列を、実際の整数から定数多項式への写像で移した特殊化。 -/
 theorem polynomialReversalMatrix_determinant_from_necSuf (L : ℕ) :
-    Matrix.det (polynomialReversalMatrix L) = 1 := by
+    qbarPolynomialDeterminant (polynomialReversalMatrix L) = 1 := by
+  rw [qbarPolynomialDeterminant_eq_mathlib]
   exact NecSuf.KacWard.mappedMatrix_determinant_one_necSuf
     integerConstantPolynomialHom (reversalMatrix L)
     (by simpa only [integerDeterminant_eq_mathlib] using reversalMatrix_determinant L)
 
 /-- 任意の行列に関する必要十分版に、本文の Kac--Ward 行列を代入する。 -/
 theorem terminalMatrix_determinant_from_necSuf (L : ℕ) (z : Qbar) (s : SpinStructure) :
-    Matrix.det (terminalMatrix L z s) =
+    qbarPolynomialDeterminant (terminalMatrix L z s) =
       kacWardDeterminant (kacWardTransitionMatrix L z s) := by
+  rw [qbarPolynomialDeterminant_eq_mathlib]
   calc
     Matrix.det (terminalMatrix L z s) =
         Matrix.det (spinKacWardPolynomialMatrix L z s) :=
@@ -41,7 +43,7 @@ theorem terminalMatrix_determinant_from_necSuf (L : ℕ) (z : Qbar) (s : SpinStr
         integerConstantPolynomialHom (reversalMatrix L) (spinKacWardPolynomialMatrix L z s)
         (by simpa only [integerDeterminant_eq_mathlib] using reversalMatrix_determinant L)
     _ = kacWardDeterminant (kacWardTransitionMatrix L z s) := by
-      rw [kacWardDeterminant_eq_mathlib]
+      rw [kacWardDeterminant_eq_qbarPolynomialDeterminant, qbarPolynomialDeterminant_eq_mathlib]
       rfl
 
 end Ising2DLambda.KacWard

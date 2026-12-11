@@ -76297,7 +76297,7 @@ c_{\mathrm v}(e,d):=
                       kind: "definition",
                       title: { text: "四つの Kac--Ward 行列式" },
                       labels: ["def_kac_ward_determinants"],
-                      lean: ["Ising2DLambda.KacWard.kacWardDeterminant", "Ising2DLambda.KacWard.kacWardDeterminant_eq_qbarPolynomialDeterminant", "Ising2DLambda.KacWard.kacWardDeterminant_eq_mathlib"],
+                      lean: ["Ising2DLambda.KacWard.kacWardDeterminant", "Ising2DLambda.KacWard.kacWardDeterminant_eq_qbarPolynomialDeterminant"],
                       habitat: "Qbar",
                       statement: [
                         paragraph([

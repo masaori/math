@@ -14,7 +14,7 @@ theorem fourier_block_fiber_determinant_product_from_necSuf {L : ℕ} [NeZero L]
     (κ : OrientedEdge L ≃ {m // m ∈ fourierModeIndexSet L s}) :
     kacWardDeterminant (kacWardTransitionMatrix L z s) =
       ∏ m : FourierModePair L s,
-        Matrix.det (fun i j :
+        qbarPolynomialDeterminant (fun i j :
           {e : OrientedEdge L // fourierModeBlockIndex s κ e = m} =>
             (1 - (Polynomial.X : QbarPoly) •
               (modeBlockMatrix z s κ).map Polynomial.C) i.1 j.1) := by
@@ -23,14 +23,18 @@ theorem fourier_block_fiber_determinant_product_from_necSuf {L : ℕ} [NeZero L]
     1 - (Polynomial.X : QbarPoly) •
       (modeBlockMatrix z s κ).map Polynomial.C
   have hD : kacWardDeterminant (kacWardTransitionMatrix L z s) = Matrix.det T :=
-    fourier_similarity_preserves_determinant z s κ
+    (fourier_similarity_preserves_determinant z s κ).trans (qbarPolynomialDeterminant_eq_mathlib T)
   have hoff : ∀ i j : OrientedEdge L,
       fourierModeBlockIndex s κ i ≠ fourierModeBlockIndex s κ j → T i j = 0 := by
     intro i j hij
     exact fourierModeBlock_off_fiber_zero z s κ i j hij
+  simp only [qbarPolynomialDeterminant_eq_mathlib]
   exact NecSuf.KacWard.fourier_block_fiber_determinant_product_necSuf
     (kacWardDeterminant (kacWardTransitionMatrix L z s)) T
     (fourierModeBlockIndex s κ) hD hoff
-    (blockDiagonal_det_eq_prod_fiber_dets (fourierModeBlockIndex s κ) T)
+    (fun h => by
+      rw [← qbarPolynomialDeterminant_eq_mathlib T,
+        blockDiagonal_det_eq_prod_fiber_dets (fourierModeBlockIndex s κ) T h]
+      exact Finset.prod_congr rfl fun k _ => qbarPolynomialDeterminant_eq_mathlib _)
 
 end Ising2DLambda.KacWard

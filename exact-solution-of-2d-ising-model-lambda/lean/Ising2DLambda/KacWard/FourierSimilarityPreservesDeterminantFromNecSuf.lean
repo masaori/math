@@ -10,9 +10,10 @@ theorem fourier_similarity_preserves_determinant_from_necSuf {L : ℕ} [NeZero L
     (z : Qbar) (s : SpinStructure)
     (κ : OrientedEdge L ≃ {m // m ∈ fourierModeIndexSet L s}) :
     kacWardDeterminant (kacWardTransitionMatrix L z s) =
-      Matrix.det (1 - (Polynomial.X : QbarPoly) •
+      qbarPolynomialDeterminant (1 - (Polynomial.X : QbarPoly) •
         (modeBlockMatrix z s κ).map Polynomial.C) := by
   classical
+  rw [qbarPolynomialDeterminant_eq_mathlib]
   let F := (twistedFourierMatrix s κ).map Polynomial.C
   let G := (twistedFourierInverseCandidate s κ).map Polynomial.C
   let T : Matrix (OrientedEdge L) (OrientedEdge L) QbarPoly :=
@@ -25,13 +26,16 @@ theorem fourier_similarity_preserves_determinant_from_necSuf {L : ℕ} [NeZero L
       congrArg (fun A : Matrix (OrientedEdge L) (OrientedEdge L) Qbar =>
         A.map Polynomial.C) (twistedFourier_rightInverse s κ)
   have hdetMul (A B : Matrix (OrientedEdge L) (OrientedEdge L) QbarPoly) :
-      Matrix.det (A * B) = Matrix.det A * Matrix.det B := qbarPolynomial_det_mul A B
+      Matrix.det (A * B) = Matrix.det A * Matrix.det B := by
+    simp only [← qbarPolynomialDeterminant_eq_mathlib]
+    exact qbarPolynomial_det_mul A B
   calc
     kacWardDeterminant (kacWardTransitionMatrix L z s) = Matrix.det (F * T * G) := by
-      rw [kacWardDeterminant_eq_mathlib]
+      rw [kacWardDeterminant_eq_qbarPolynomialDeterminant, qbarPolynomialDeterminant_eq_mathlib]
       exact congrArg Matrix.det (polynomial_fourier_similarity z s κ)
     _ = Matrix.det T :=
       NecSuf.KacWard.similarity_preserves_determinant_necSuf F T G hFG hdetMul
-        (polynomialOrientedIdentity_determinant L)
+        ((qbarPolynomialDeterminant_eq_mathlib _).symm.trans
+          (polynomialOrientedIdentity_determinant L))
 
 end Ising2DLambda.KacWard

@@ -27,7 +27,7 @@ theorem qbarPolynomial_fixedPointFree_sum_sign_from_necSuf
 theorem qbarPolynomial_det_eq_sum_fixedPointFree_from_necSuf
     {J : Type*} [Fintype J] [LinearOrder J]
     (A : Matrix J J (Polynomial Qbar)) (hdiag : ∀ i : J, A i i = 0) :
-    Matrix.det A = ∑ σ ∈ fixedPointFreePermutations J,
+    qbarPolynomialDeterminant A = ∑ σ ∈ fixedPointFreePermutations J,
       Polynomial.C ((NecSuf.AlgebraicEigenvalue.sign (fun i j : J => i < j) σ : ℤ) : Qbar) *
         ∏ i : J, A i (σ i) := by
   classical
@@ -43,7 +43,7 @@ theorem qbarPolynomial_det_eq_sum_fixedPointFree_from_necSuf
       A j (σ j) = A j j := congrArg (A j) hfixed
       _ = 0 := hdiag j
   calc
-    Matrix.det A = ∑ σ : Equiv.Perm J, c σ * ∏ i : J, A i (σ i) :=
+    qbarPolynomialDeterminant A = ∑ σ : Equiv.Perm J, c σ * ∏ i : J, A i (σ i) :=
       qbarPolynomial_det_row_expansion_from_necSuf A
     _ = ∑ σ ∈ fixedPointFreePermutations J, c σ * ∏ i : J, A i (σ i) := by
       simpa only [fixedPointFreePermutations] using

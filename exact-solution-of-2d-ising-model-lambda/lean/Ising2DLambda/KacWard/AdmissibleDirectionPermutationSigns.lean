@@ -1,6 +1,13 @@
 import Ising2DLambda.KacWard.AdmissibleDirectionPermutations
+import Ising2DLambda.AlgebraicEigenvalue.PermutationSignFiniteOrderedSetIndependent
 
 namespace Ising2DLambda.KacWard
+
+open Ising2DLambda.AlgebraicEigenvalue.IndependentFiniteOrderedSign
+
+/-- 方向番号の線型順序 `0 < 1 < 2 < 3`（代表 `0, 1, 2, 3` の大小）。 -/
+instance directionLinearOrder : LinearOrder (ZMod 4) :=
+  inferInstanceAs (LinearOrder (Fin 4))
 
 /-- Inversions of the displayed four directions, in the order 0, 1, 2, 3. -/
 noncomputable def directionInversionCount (σ : Equiv.Perm (ZMod 4)) : ℕ :=
@@ -10,10 +17,20 @@ noncomputable def directionInversionCount (σ : Equiv.Perm (ZMod 4)) : ℕ :=
 noncomputable def directionPermSign (σ : Equiv.Perm (ZMod 4)) : ℤ :=
   (-1) ^ directionInversionCount σ
 
-/-- The determinant's permutation sign agrees with the inversion definition. -/
+/-- 表示した方向番号の転倒数は、順序 `0 < 1 < 2 < 3` についての本文の転倒数
+（`def_permutation_sign` を有限線型順序集合について書いたもの）である。 -/
+theorem directionInversionCount_eq_finiteOrderedInversionCount (σ : Equiv.Perm (ZMod 4)) :
+    directionInversionCount σ = finiteOrderedInversionCount σ := by
+  unfold directionInversionCount finiteOrderedInversionCount finiteOrderedPairs
+  rw [Finset.filter_filter]
+  exact congrArg Finset.card (Finset.filter_congr fun _ _ => Iff.rfl)
+
+/-- 行列式の置換の符号（本文の転倒数による符号）は、表示した方向番号の転倒数の符号である。 -/
 theorem directionPermSign_eq_sign :
-    ∀ σ : Equiv.Perm (ZMod 4), directionPermSign σ = σ.sign := by
-  decide
+    ∀ σ : Equiv.Perm (ZMod 4), directionPermSign σ = finiteOrderedSign σ := by
+  intro σ
+  unfold directionPermSign finiteOrderedSign
+  rw [directionInversionCount_eq_finiteOrderedInversionCount]
 
 /-- `claim_admissible_direction_permutation_signs`: compare the six ordered
 position pairs for every admissible permutation. -/

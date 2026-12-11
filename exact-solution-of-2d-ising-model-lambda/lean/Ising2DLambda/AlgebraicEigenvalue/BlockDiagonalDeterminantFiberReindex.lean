@@ -8,15 +8,15 @@ theorem blockDiagonal_det_eq_sum_fiber_permutation_families
     {J K : Type*} [Fintype J] [LinearOrder J] [Fintype K] [DecidableEq K]
     (block : J → K) (B : Matrix J J (Polynomial Qbar))
     (hoff : ∀ i j, block i ≠ block j → B i j = 0) :
-    Matrix.det B =
+    qbarPolynomialDeterminant B =
       ∑ parts : (∀ k : K, Equiv.Perm {j : J // block j = k}),
-        Polynomial.C (((Equiv.Perm.sign
-          ((blockPreservingPermutationEquiv block).symm parts).1 : ℤ) : Qbar)) *
+        Polynomial.C ((qbarPermutationSign
+          ((blockPreservingPermutationEquiv block).symm parts).1 : ℤ) : Qbar) *
           ∏ i : J, B i (((blockPreservingPermutationEquiv block).symm parts).1 i) := by
   classical
   rw [blockDiagonal_det_eq_sum_preserving block B hoff]
   let term : Equiv.Perm J → Polynomial Qbar := fun σ =>
-    Polynomial.C (((Equiv.Perm.sign σ : ℤ) : Qbar)) *
+    Polynomial.C ((qbarPermutationSign σ : ℤ) : Qbar) *
       ∏ i : J, B i (σ i)
   change (∑ σ ∈ blockPreservingPermutations block, term σ) = _
   calc

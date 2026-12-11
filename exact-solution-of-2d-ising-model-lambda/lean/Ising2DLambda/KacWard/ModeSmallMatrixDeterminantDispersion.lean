@@ -3,6 +3,7 @@ import Ising2DLambda.KacWard.ModeSmallMatrixFourCycles
 import Ising2DLambda.KacWard.ModeSmallMatrixForbiddenTerm
 import Ising2DLambda.KacWard.ModeSmallMatrixRemainingTerms
 import Ising2DLambda.KacWard.AdmissibleDirectionPermutationSigns
+import Ising2DLambda.AlgebraicEigenvalue.QbarPolynomialDeterminantFunctionExpansion
 
 namespace Ising2DLambda.KacWard
 
@@ -78,8 +79,8 @@ private theorem prod_direction_four {R : Type*} [CommMonoid R] (f : ZMod 4 → R
 theorem modeSmallMatrix_determinant_dispersion
     (z varpi varsigma : Qbar) (hz4 : z ^ 4 = -1)
     (hp : varpi ≠ 0) (hs : varsigma ≠ 0) :
-    (Matrix.det (1 - (X : QbarPoly) •
-      (modeSmallMatrix z varpi varsigma).map C : Matrix (ZMod 4) (ZMod 4) QbarPoly)) =
+    qbarPolynomialDeterminant (1 - (X : QbarPoly) •
+      (modeSmallMatrix z varpi varsigma).map C : Matrix (ZMod 4) (ZMod 4) QbarPoly) =
       (1+X^2)^2-X*(1-X^2)*(C varpi+C varpi⁻¹+C varsigma+C varsigma⁻¹) := by
   classical
   let A : Matrix (ZMod 4) (ZMod 4) QbarPoly :=
@@ -117,12 +118,12 @@ theorem modeSmallMatrix_determinant_dispersion
   dsimp only at hterms hcycles
   rcases hterms with ⟨ht0, ht1, ht2, ht3, ht4, ht5, ht6⟩
   rcases hcycles with ⟨hc0, hc1⟩
-  change A.det = _
+  change qbarPolynomialDeterminant A = _
   calc
-    A.det = ∑ σ : Equiv.Perm (ZMod 4), sgnC σ * P σ := by
+    qbarPolynomialDeterminant A = ∑ σ : Equiv.Perm (ZMod 4), sgnC σ * P σ := by
         -- 本文の定義の行指定の置換展開。符号は方向番号の転倒数による（`directionPermSign_eq_sign`）。
-        rw [← Matrix.det_transpose, Matrix.det_apply']
-        simp only [Matrix.transpose_apply, sgnC, P, directionPermSign_eq_sign]
+        refine Finset.sum_congr rfl fun σ _ => ?_
+        simp only [sgnC, P, qbarPermutationSign, directionPermSign_eq_sign, map_intCast]
     _ = ∑ σ ∈ Finset.univ.filter (fun σ : Equiv.Perm (ZMod 4) => ∀ i, σ i ≠ i + 2),
           sgnC σ * P σ := by
         refine (Finset.sum_filter_of_ne ?_).symm

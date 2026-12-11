@@ -25,21 +25,21 @@ theorem gaugeScalar_pow_card_from_necSuf (L : ℕ) (z : Qbar) (hz : z ^ 4 = -1) 
 
 theorem gaugedTerminalMatrix_determinant_from_necSuf (L : ℕ) [NeZero L]
     (z : Qbar) (hz : z ^ 4 = -1) (s : SpinStructure) :
-    Matrix.det (gaugedTerminalMatrix L z s) =
+    qbarPolynomialDeterminant (gaugedTerminalMatrix L z s) =
       kacWardDeterminant (kacWardTransitionMatrix L z s) := by
-  classical
   have hpos : 0 < L := NeZero.pos L
   letI : Nonempty (OrientedEdge L) := by
     change Nonempty (Fin (2 * L ^ 2) × Bool)
     exact ⟨(⟨0, by positivity⟩, false)⟩
   calc
-    Matrix.det (gaugedTerminalMatrix L z s) =
-        Matrix.det (qbarConst (z ^ 2) •
+    qbarPolynomialDeterminant (gaugedTerminalMatrix L z s) =
+        qbarPolynomialDeterminant (qbarConst (z ^ 2) •
           ((polynomialDiagonalGaugeInverse L z s * terminalMatrix L z s) *
             polynomialDiagonalGauge L z s)) := rfl
-    _ = Matrix.det (terminalMatrix L z s) :=
+    _ = qbarPolynomialDeterminant (terminalMatrix L z s) :=
       NecSuf.KacWard.scaledConjugate_determinant_necSuf
-        Matrix.det (fun c A => c • A) (Fintype.card (OrientedEdge L))
+        (M := QbarPolynomialMatrix (OrientedEdge L))
+        qbarPolynomialDeterminant (fun c A => c • A) (Fintype.card (OrientedEdge L))
         qbarPolynomial_det_mul_from_necSuf qbarPolynomial_det_smul_from_necSuf
         (polynomialOrientedIdentity_determinant L)
         (polynomialDiagonalGaugeInverse L z s) (terminalMatrix L z s)

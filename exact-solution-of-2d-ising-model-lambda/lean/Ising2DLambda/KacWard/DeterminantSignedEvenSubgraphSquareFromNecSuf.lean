@@ -4,7 +4,7 @@ import Ising2DLambda.NecSuf.KacWard.DeterminantSignedEvenSubgraphSquare
 /-!
 具体版 `kacWardDeterminant_eq_signedEvenSubgraphPolynomial_sq`（`claim_determinant_signed_even_subgraph_square`）を、
 必要十分版 `eq_sq_of_det_eq_of_pfaffian_sq_eq_det` を
-行列の型 `Matrix (OrientedEdge L) (OrientedEdge L) Qbar[X]`・値の型 `Qbar[X]`・行列式 `Matrix.det`・
+行列の型 `Matrix (OrientedEdge L) (OrientedEdge L) Qbar[X]`・値の型 `Qbar[X]`・本文の行列式 `qbarPolynomialDeterminant`・
 Pfaffian `qbarPolynomialPfaffian`・平方 `p ↦ p ^ 2`・行列 `K^as`・`D^{a,b}_L`・`Q^{a,b}_L` に特殊化して得る導出版。
 -/
 
@@ -21,7 +21,7 @@ theorem kacWardDeterminant_eq_signedEvenSubgraphPolynomial_sq_from_necSuf (z : Q
       ((signedEvenSubgraphPolynomial L (spinComponentFin s.1) (spinComponentFin s.2)).map
         (Int.castRingHom Qbar)) ^ 2 :=
   Ising2DLambda.NecSuf.KacWard.eq_sq_of_det_eq_of_pfaffian_sq_eq_det
-    Matrix.det qbarPolynomialPfaffian (fun p => p ^ 2) (gaugedTerminalMatrix L z s)
+    qbarPolynomialDeterminant qbarPolynomialPfaffian (fun p => p ^ 2) (gaugedTerminalMatrix L z s)
     (kacWardDeterminant (kacWardTransitionMatrix L z s))
     ((signedEvenSubgraphPolynomial L (spinComponentFin s.1) (spinComponentFin s.2)).map
       (Int.castRingHom Qbar))

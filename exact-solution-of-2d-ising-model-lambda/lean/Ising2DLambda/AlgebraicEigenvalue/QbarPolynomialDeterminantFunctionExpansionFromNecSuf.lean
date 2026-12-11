@@ -12,7 +12,7 @@ open Finset
 theorem qbarPolynomial_det_row_expansion_from_necSuf
     {J : Type*} [Fintype J] [LinearOrder J]
     (A : Matrix J J (Polynomial Qbar)) :
-    Matrix.det A = ∑ σ : Equiv.Perm J,
+    qbarPolynomialDeterminant A = ∑ σ : Equiv.Perm J,
       Polynomial.C ((NecSuf.AlgebraicEigenvalue.sign (fun i j : J => i < j) σ : ℤ) : Qbar) *
         ∏ i : J, A i (σ i) := by
   classical
@@ -26,7 +26,7 @@ theorem qbarPolynomial_det_row_expansion_from_necSuf
 theorem qbarPolynomial_det_mul_function_expansion_from_necSuf
     {J : Type*} [Fintype J] [LinearOrder J] [Nonempty J]
     (A B : Matrix J J (Polynomial Qbar)) :
-    Matrix.det (A * B) = ∑ f : J → J, (∏ i : J, A i (f i)) *
+    qbarPolynomialDeterminant (A * B) = ∑ f : J → J, (∏ i : J, A i (f i)) *
       (∑ σ : Equiv.Perm J,
         Polynomial.C ((NecSuf.AlgebraicEigenvalue.sign (fun i j : J => i < j) σ : ℤ) : Qbar) *
           ∏ i : J, B (f i) (σ i)) := by

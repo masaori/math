@@ -19,7 +19,7 @@ theorem qbarPolynomial_bijective_inner_sum_from_necSuf
     (∑ σ : Equiv.Perm J,
       Polynomial.C ((sign (fun i j : J => i < j) σ : ℤ) : Qbar) *
         ∏ i : J, B (τ i) (σ i)) =
-      Polynomial.C ((sign (fun i j : J => i < j) τ : ℤ) : Qbar) * Matrix.det B := by
+      Polynomial.C ((sign (fun i j : J => i < j) τ : ℤ) : Qbar) * qbarPolynomialDeterminant B := by
   classical
   let c : Equiv.Perm J → Polynomial Qbar := fun σ =>
     Polynomial.C ((sign (fun i j : J => i < j) σ : ℤ) : Qbar)
@@ -32,7 +32,7 @@ theorem qbarPolynomial_bijective_inner_sum_from_necSuf
             Polynomial.C ((qbarPermutationSign π : ℤ) : Qbar) *
               Polynomial.C ((qbarPermutationSign τ : ℤ) : Qbar)
           exact qbarPolynomial_sign_comp π τ) τ
-    _ = c τ * Matrix.det B :=
+    _ = c τ * qbarPolynomialDeterminant B :=
       congrArg (c τ * ·) (qbarPolynomial_det_row_expansion_from_necSuf B).symm
 
 /-- 可換環の相殺には具体的な互換による符号反転を渡す。
@@ -40,12 +40,12 @@ theorem qbarPolynomial_bijective_inner_sum_from_necSuf
 theorem qbarPolynomial_det_mul_from_necSuf
     {J : Type*} [Fintype J] [LinearOrder J] [Nonempty J]
     (A B : Matrix J J (Polynomial Qbar)) :
-    Matrix.det (A * B) = Matrix.det A * Matrix.det B := by
+    qbarPolynomialDeterminant (A * B) = qbarPolynomialDeterminant A * qbarPolynomialDeterminant B := by
   classical
   let c : Equiv.Perm J → Polynomial Qbar := fun σ =>
     Polynomial.C ((sign (fun i j : J => i < j) σ : ℤ) : Qbar)
   calc
-    Matrix.det (A * B) =
+    qbarPolynomialDeterminant (A * B) =
         ∑ σ : Equiv.Perm J, c σ * ∏ i : J, (A * B) i (σ i) :=
       qbarPolynomial_det_row_expansion_from_necSuf (A * B)
     _ = (∑ τ : Equiv.Perm J, c τ * ∏ i : J, A i (τ i)) *
@@ -58,10 +58,10 @@ theorem qbarPolynomial_det_mul_from_necSuf
           exact qbarPolynomial_sign_comp π τ)
         (fun a b hab σ => KacWard.finiteTranspositionPerm_eq_necSuf a b ▸
           qbarPolynomial_sign_right_transposition_neg a b hab σ)
-    _ = Matrix.det A * (∑ π : Equiv.Perm J, c π * ∏ j : J, B j (π j)) :=
+    _ = qbarPolynomialDeterminant A * (∑ π : Equiv.Perm J, c π * ∏ j : J, B j (π j)) :=
       congrArg (· * (∑ π : Equiv.Perm J, c π * ∏ j : J, B j (π j)))
         (qbarPolynomial_det_row_expansion_from_necSuf A).symm
-    _ = Matrix.det A * Matrix.det B :=
-      congrArg (Matrix.det A * ·) (qbarPolynomial_det_row_expansion_from_necSuf B).symm
+    _ = qbarPolynomialDeterminant A * qbarPolynomialDeterminant B :=
+      congrArg (qbarPolynomialDeterminant A * ·) (qbarPolynomial_det_row_expansion_from_necSuf B).symm
 
 end Ising2DLambda.AlgebraicEigenvalue

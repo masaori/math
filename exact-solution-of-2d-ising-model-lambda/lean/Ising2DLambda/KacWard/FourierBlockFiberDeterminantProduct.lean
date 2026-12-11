@@ -13,7 +13,7 @@ theorem fourier_block_fiber_determinant_product {L : ℕ} [NeZero L]
     (κ : OrientedEdge L ≃ {m // m ∈ fourierModeIndexSet L s}) :
     kacWardDeterminant (kacWardTransitionMatrix L z s) =
       ∏ m : FourierModePair L s,
-        Matrix.det (fun i j :
+        qbarPolynomialDeterminant (fun i j :
           {e : OrientedEdge L // fourierModeBlockIndex s κ e = m} =>
             (1 - (Polynomial.X : QbarPoly) •
               (modeBlockMatrix z s κ).map Polynomial.C) i.1 j.1) := by
@@ -21,7 +21,7 @@ theorem fourier_block_fiber_determinant_product {L : ℕ} [NeZero L]
   let T : Matrix (OrientedEdge L) (OrientedEdge L) QbarPoly :=
     1 - (Polynomial.X : QbarPoly) •
       (modeBlockMatrix z s κ).map Polynomial.C
-  have hD : kacWardDeterminant (kacWardTransitionMatrix L z s) = Matrix.det T :=
+  have hD : kacWardDeterminant (kacWardTransitionMatrix L z s) = qbarPolynomialDeterminant T :=
     fourier_similarity_preserves_determinant z s κ
   have hoff : ∀ i j : OrientedEdge L,
       fourierModeBlockIndex s κ i ≠ fourierModeBlockIndex s κ j → T i j = 0 := by

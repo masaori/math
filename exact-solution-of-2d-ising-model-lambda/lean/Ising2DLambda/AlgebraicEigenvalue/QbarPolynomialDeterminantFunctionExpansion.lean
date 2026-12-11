@@ -1,7 +1,7 @@
 /-
 多項式行列積の行列式を添字写像ごとの和へ開く具体版。
-本文の十等号を Polynomial Qbar 上で独立に辿る。行指定の行列式への定義橋だけは
-転置と mathlib の置換展開を使い、乗法性や添字写像展開の全体定理へは委ねない。
+本文の十等号を Polynomial Qbar 上で独立に辿る。行列式は本文の定義（転倒数の符号による
+行指定の置換和）であり、mathlib の行列式と符号は一致の補題一本だけが使う。
 -/
 import Ising2DLambda.IntegerMatrix.Determinant
 import Ising2DLambda.AlgebraicEigenvalue.QbarPolynomialProductSum
@@ -14,11 +14,6 @@ open Finset
 noncomputable def qbarPermutationSign {J : Type*} [Fintype J] [LinearOrder J]
     (σ : Equiv.Perm J) : ℤ :=
   IndependentFiniteOrderedSign.finiteOrderedSign σ
-
-theorem qbarPermutationSign_eq_mathlibSign {J : Type*} [Fintype J] [LinearOrder J]
-    (σ : Equiv.Perm J) : qbarPermutationSign σ = (Equiv.Perm.sign σ : ℤ) := by
-  classical
-  exact IntegerMatrix.inversionSignIndependent_eq_mathlibSign σ
 
 /-- 本文の定義どおり、転倒数の符号による行指定の有限和。 -/
 noncomputable def qbarPolynomialDeterminant {J : Type*} [Fintype J] [LinearOrder J]
@@ -33,7 +28,9 @@ theorem qbarPolynomialDeterminant_eq_signedPermutationSum
       Polynomial.C ((qbarPermutationSign σ : ℤ) : Qbar) *
         ∏ i : J, A i (σ i) := rfl
 
-/-- mathlib の列指定展開を転置で行指定へ直し、本文の定義に結ぶ。 -/
+/-- mathlib の行列式との一致（本文の行列式の定義と mathlib の `Matrix.det` を結ぶ唯一の補題）。
+mathlib の列指定展開を転置で行指定へ直し、符号は転倒数の符号と mathlib の符号の一致で結ぶ。
+具体版の証明はこれを使わない。 -/
 theorem qbarPolynomialDeterminant_eq_mathlib {J : Type*} [Fintype J] [LinearOrder J]
     (A : Matrix J J (Polynomial Qbar)) :
     qbarPolynomialDeterminant A = Matrix.det A := by
@@ -44,24 +41,24 @@ theorem qbarPolynomialDeterminant_eq_mathlib {J : Type*} [Fintype J] [LinearOrde
           ∏ i : J, A i (σ i) := rfl
     _ = ∑ σ : Equiv.Perm J, ((Equiv.Perm.sign σ : ℤ) : Polynomial Qbar) *
         ∏ i : J, A.transpose (σ i) i := by
-      simp only [qbarPermutationSign_eq_mathlibSign, Matrix.transpose_apply, map_intCast]
+      simp only [qbarPermutationSign, IntegerMatrix.inversionSignIndependent_eq_mathlibSign,
+        Matrix.transpose_apply, map_intCast]
     _ = Matrix.det A.transpose := (Matrix.det_apply' _).symm
     _ = Matrix.det A := Matrix.det_transpose A
 
 theorem qbarPolynomial_det_row_expansion {J : Type*} [Fintype J] [LinearOrder J]
     (A : Matrix J J (Polynomial Qbar)) :
-    Matrix.det A = ∑ σ : Equiv.Perm J,
+    qbarPolynomialDeterminant A = ∑ σ : Equiv.Perm J,
       Polynomial.C ((qbarPermutationSign σ : ℤ) : Qbar) *
-        ∏ i : J, A i (σ i) := by
-  rw [← qbarPolynomialDeterminant_eq_mathlib]
-  exact qbarPolynomialDeterminant_eq_signedPermutationSum A
+        ∏ i : J, A i (σ i) :=
+  qbarPolynomialDeterminant_eq_signedPermutationSum A
 
 /-- 本文の十等号。非空性は本文の対象に合わせた仮定で、有限和・有限積の展開は
 空添字でも成り立つ。減法、除法、代数閉性、次数は使わない。 -/
 theorem qbarPolynomial_det_mul_function_expansion
     {J : Type*} [Fintype J] [LinearOrder J] [Nonempty J]
     (A B : Matrix J J (Polynomial Qbar)) :
-    Matrix.det (A * B) = ∑ f : J → J, (∏ i : J, A i (f i)) *
+    qbarPolynomialDeterminant (A * B) = ∑ f : J → J, (∏ i : J, A i (f i)) *
       (∑ σ : Equiv.Perm J,
         Polynomial.C ((qbarPermutationSign σ : ℤ) : Qbar) *
           ∏ i : J, B (f i) (σ i)) := by
@@ -69,7 +66,7 @@ theorem qbarPolynomial_det_mul_function_expansion
   let c : Equiv.Perm J → Polynomial Qbar := fun σ =>
     Polynomial.C ((qbarPermutationSign σ : ℤ) : Qbar)
   calc
-    Matrix.det (A * B) = ∑ σ : Equiv.Perm J, c σ * ∏ i : J, (A * B) i (σ i) :=
+    qbarPolynomialDeterminant (A * B) = ∑ σ : Equiv.Perm J, c σ * ∏ i : J, (A * B) i (σ i) :=
       qbarPolynomial_det_row_expansion (A * B)
     _ = ∑ σ : Equiv.Perm J, c σ * ∏ i : J, ∑ j : J, A i j * B j (σ i) := by
       simp only [Matrix.mul_apply]

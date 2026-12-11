@@ -11,11 +11,10 @@ D(x) = det_x K(x)                            `kacWardDeterminant`
 -/
 import Ising2DLambda.AlgebraicEigenvalue.QbarPolyPowerDifferenceFactorization
 import Ising2DLambda.AlgebraicEigenvalue.QbarPolynomialDeterminantFunctionExpansion
-import Mathlib.LinearAlgebra.Matrix.Polynomial
 
 namespace Ising2DLambda.KacWard
 
-open Matrix Polynomial Equiv Ising2DLambda.AlgebraicEigenvalue
+open Matrix Polynomial Ising2DLambda.AlgebraicEigenvalue
 
 /-- 本文の `Mat_J(Qbar[x])`。 -/
 abbrev QbarPolynomialMatrix (ι : Type) := Matrix ι ι QbarPoly
@@ -25,27 +24,15 @@ noncomputable def kacWardPolynomialMatrix {ι : Type} [DecidableEq ι]
     (M : Matrix ι ι Qbar) : QbarPolynomialMatrix ι :=
   1 - (Polynomial.X : QbarPoly) • M.map Polynomial.C
 
-/-- 本文の行指定の置換和。線型順序がある場合は転倒数で定めた符号と一致する。 -/
-noncomputable def kacWardDeterminant {ι : Type} [Fintype ι] [DecidableEq ι]
+/-- 本文の `D(x) = det_x K(x)`。行列式は本文の定義 `def_qbar_polynomial_determinant`
+（転倒数の符号による行指定の置換和）である。 -/
+noncomputable def kacWardDeterminant {ι : Type} [Fintype ι] [LinearOrder ι]
     (M : Matrix ι ι Qbar) : QbarPoly :=
-  ∑ σ : Equiv.Perm ι,
-    Polynomial.C ((Equiv.Perm.sign σ : ℤ) : Qbar) *
-      ∏ i : ι, kacWardPolynomialMatrix M i (σ i)
+  qbarPolynomialDeterminant (kacWardPolynomialMatrix M)
 
-/-- 本文の転倒数による行指定の定義との一致。 -/
+/-- 本文の `D(x) = det_x K(x)`（定義の展開）。 -/
 theorem kacWardDeterminant_eq_qbarPolynomialDeterminant
     {ι : Type} [Fintype ι] [LinearOrder ι] (M : Matrix ι ι Qbar) :
-    kacWardDeterminant M = qbarPolynomialDeterminant (kacWardPolynomialMatrix M) := by
-  classical
-  simp only [kacWardDeterminant, qbarPolynomialDeterminant,
-    qbarPermutationSign_eq_mathlibSign]
-
-/-- mathlib の行列式との定義橋。 -/
-theorem kacWardDeterminant_eq_mathlib
-    {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι Qbar) :
-    kacWardDeterminant M = Matrix.det (kacWardPolynomialMatrix M) := by
-  classical
-  rw [kacWardDeterminant, ← Matrix.det_transpose]
-  simp only [Matrix.det_apply', Matrix.transpose_apply, map_intCast]
+    kacWardDeterminant M = qbarPolynomialDeterminant (kacWardPolynomialMatrix M) := rfl
 
 end Ising2DLambda.KacWard

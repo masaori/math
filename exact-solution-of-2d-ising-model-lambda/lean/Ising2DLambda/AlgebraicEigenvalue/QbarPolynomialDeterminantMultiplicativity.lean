@@ -44,7 +44,7 @@ theorem qbarPolynomial_bijective_inner_sum
     (∑ σ : Equiv.Perm J,
       Polynomial.C ((qbarPermutationSign σ : ℤ) : Qbar) *
         ∏ i : J, B (τ i) (σ i)) =
-      Polynomial.C ((qbarPermutationSign τ : ℤ) : Qbar) * Matrix.det B := by
+      Polynomial.C ((qbarPermutationSign τ : ℤ) : Qbar) * qbarPolynomialDeterminant B := by
   classical
   let c : Equiv.Perm J → Polynomial Qbar := fun σ =>
     Polynomial.C ((qbarPermutationSign σ : ℤ) : Qbar)
@@ -96,7 +96,7 @@ theorem qbarPolynomial_bijective_inner_sum
       exact Finset.sum_congr rfl (fun π _ => mul_assoc _ _ _)
     _ = c τ * (∑ π : Equiv.Perm J, c π * ∏ j : J, B j (π j)) :=
       (Finset.mul_sum _ _ _).symm
-    _ = c τ * Matrix.det B :=
+    _ = c τ * qbarPolynomialDeterminant B :=
       congrArg (c τ * ·) (qbarPolynomial_det_row_expansion B).symm
 
 /-- 非単射項を消し、全単射と置換の明示的な対応から二つの行列式を分離する。
@@ -104,7 +104,7 @@ theorem qbarPolynomial_bijective_inner_sum
 theorem qbarPolynomial_det_mul
     {J : Type*} [Fintype J] [LinearOrder J] [Nonempty J]
     (A B : Matrix J J (Polynomial Qbar)) :
-    Matrix.det (A * B) = Matrix.det A * Matrix.det B := by
+    qbarPolynomialDeterminant (A * B) = qbarPolynomialDeterminant A * qbarPolynomialDeterminant B := by
   classical
   let c : Equiv.Perm J → Polynomial Qbar := fun σ =>
     Polynomial.C ((qbarPermutationSign σ : ℤ) : Qbar)
@@ -151,7 +151,7 @@ theorem qbarPolynomial_det_mul
       P f * I f = P f * 0 := congrArg (P f * ·) hinner
       _ = 0 := mul_zero _
   calc
-    Matrix.det (A * B) = ∑ f : J → J, P f * I f :=
+    qbarPolynomialDeterminant (A * B) = ∑ f : J → J, P f * I f :=
       qbarPolynomial_det_mul_function_expansion A B
     _ = ∑ f ∈ U, P f * I f := by
       symm
@@ -163,21 +163,21 @@ theorem qbarPolynomial_det_mul
         (fun f => P f * I f)
     _ = ∑ τ : Equiv.Perm J, P (toFunction τ).val * I (toFunction τ).val :=
       (Fintype.sum_equiv e _ _ (fun _ => rfl)).symm
-    _ = ∑ τ : Equiv.Perm J, P (toFunction τ).val * (c τ * Matrix.det B) := by
+    _ = ∑ τ : Equiv.Perm J, P (toFunction τ).val * (c τ * qbarPolynomialDeterminant B) := by
       refine Finset.sum_congr rfl ?_
       intro τ _
       exact congrArg (P (fun i => τ i) * ·) (qbarPolynomial_bijective_inner_sum B τ)
-    _ = ∑ τ : Equiv.Perm J, (P (toFunction τ).val * c τ) * Matrix.det B := by
+    _ = ∑ τ : Equiv.Perm J, (P (toFunction τ).val * c τ) * qbarPolynomialDeterminant B := by
       exact Finset.sum_congr rfl (fun τ _ => (mul_assoc _ _ _).symm)
-    _ = ∑ τ : Equiv.Perm J, (c τ * P (toFunction τ).val) * Matrix.det B := by
+    _ = ∑ τ : Equiv.Perm J, (c τ * P (toFunction τ).val) * qbarPolynomialDeterminant B := by
       refine Finset.sum_congr rfl ?_
       intro τ _
-      exact congrArg (· * Matrix.det B) (mul_comm (P (fun i => τ i)) (c τ))
-    _ = (∑ τ : Equiv.Perm J, c τ * P (toFunction τ).val) * Matrix.det B :=
+      exact congrArg (· * qbarPolynomialDeterminant B) (mul_comm (P (fun i => τ i)) (c τ))
+    _ = (∑ τ : Equiv.Perm J, c τ * P (toFunction τ).val) * qbarPolynomialDeterminant B :=
       (Finset.sum_mul _ _ _).symm
-    _ = (∑ τ : Equiv.Perm J, c τ * ∏ i : J, A i ((toFunction τ).val i)) * Matrix.det B := rfl
-    _ = (∑ τ : Equiv.Perm J, c τ * ∏ i : J, A i (τ i)) * Matrix.det B := rfl
-    _ = Matrix.det A * Matrix.det B :=
-      congrArg (· * Matrix.det B) (qbarPolynomial_det_row_expansion A).symm
+    _ = (∑ τ : Equiv.Perm J, c τ * ∏ i : J, A i ((toFunction τ).val i)) * qbarPolynomialDeterminant B := rfl
+    _ = (∑ τ : Equiv.Perm J, c τ * ∏ i : J, A i (τ i)) * qbarPolynomialDeterminant B := rfl
+    _ = qbarPolynomialDeterminant A * qbarPolynomialDeterminant B :=
+      congrArg (· * qbarPolynomialDeterminant B) (qbarPolynomial_det_row_expansion A).symm
 
 end Ising2DLambda.AlgebraicEigenvalue

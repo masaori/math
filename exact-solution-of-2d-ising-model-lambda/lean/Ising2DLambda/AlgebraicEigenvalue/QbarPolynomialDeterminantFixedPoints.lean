@@ -35,7 +35,7 @@ theorem qbarPolynomial_signedPermutationTerm_eq_zero_of_fixed
 theorem qbarPolynomial_det_eq_sum_fixedPointFree
     {J : Type*} [Fintype J] [LinearOrder J]
     (A : Matrix J J (Polynomial Qbar)) (hdiag : ∀ i : J, A i i = 0) :
-    Matrix.det A = ∑ σ ∈ fixedPointFreePermutations J,
+    qbarPolynomialDeterminant A = ∑ σ ∈ fixedPointFreePermutations J,
       Polynomial.C ((qbarPermutationSign σ : ℤ) : Qbar) *
         ∏ i : J, A i (σ i) := by
   classical
@@ -49,7 +49,7 @@ theorem qbarPolynomial_det_eq_sum_fixedPointFree
     obtain ⟨j, hj⟩ := not_forall.mp hNotAll
     exact qbarPolynomial_signedPermutationTerm_eq_zero_of_fixed A hdiag σ j (not_not.mp hj) (c σ)
   calc
-    Matrix.det A = ∑ σ : Equiv.Perm J, c σ * ∏ i : J, A i (σ i) :=
+    qbarPolynomialDeterminant A = ∑ σ : Equiv.Perm J, c σ * ∏ i : J, A i (σ i) :=
       qbarPolynomial_det_row_expansion A
     _ = (∑ σ ∈ fixedPointFreePermutations J, c σ * ∏ i : J, A i (σ i)) +
         ∑ σ ∈ excluded, c σ * ∏ i : J, A i (σ i) := by

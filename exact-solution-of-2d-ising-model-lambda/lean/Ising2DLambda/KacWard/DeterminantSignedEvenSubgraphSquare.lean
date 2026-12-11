@@ -45,7 +45,7 @@ theorem kacWardDeterminant_eq_signedEvenSubgraphPolynomial_sq (z : Qbar)
       ((signedEvenSubgraphPolynomial L (spinComponentFin s.1) (spinComponentFin s.2)).map
         (Int.castRingHom Qbar)) ^ 2 := by
   calc kacWardDeterminant (kacWardTransitionMatrix L z s)
-      = Matrix.det (gaugedTerminalMatrix L z s) :=
+      = qbarPolynomialDeterminant (gaugedTerminalMatrix L z s) :=
         -- 一行目: `claim_gauged_terminal_matrix_determinant`
         (gaugedTerminalMatrix_determinant L z hz s).symm
     _ = qbarPolynomialPfaffian (gaugedTerminalMatrix L z s) ^ 2 :=

@@ -109,7 +109,7 @@ theorem derangement_partition (A : Matrix J J (Polynomial Qbar)) :
 theorem qbarPolynomialPfaffian_sq_eq_det
     (A : Matrix J J (Polynomial Qbar))
     (hA : IsZeroDiagonalSkewQbarPolynomialMatrix A) :
-    qbarPolynomialPfaffian A ^ 2 = Matrix.det A := by
+    qbarPolynomialPfaffian A ^ 2 = qbarPolynomialDeterminant A := by
   classical
   have hpartition := derangement_partition A
   have hcancel := oddOrbit_signed_sum_zero A hA.2
@@ -117,7 +117,7 @@ theorem qbarPolynomialPfaffian_sq_eq_det
   have hpf := qbarPolynomialPfaffian_sq_eq_sum_matching_pairs A hA
   apply Eq.symm
   calc
-    Matrix.det A = ∑ σ ∈ fixedPointFreePermutations J,
+    qbarPolynomialDeterminant A = ∑ σ ∈ fixedPointFreePermutations J,
       Polynomial.C ((qbarPermutationSign σ : ℤ) : Qbar) *
         ∏ i : J, A i (σ i) := qbarPolynomial_det_eq_sum_fixedPointFree A hA.1
     _ = ∑ σ ∈ fixedPointFreePermutations J,

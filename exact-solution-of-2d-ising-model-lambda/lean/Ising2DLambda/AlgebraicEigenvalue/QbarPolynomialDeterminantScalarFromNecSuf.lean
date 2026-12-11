@@ -15,18 +15,18 @@ open Finset
 theorem qbarPolynomial_det_smul_from_necSuf
     {J : Type*} [Fintype J] [LinearOrder J] [Nonempty J]
     (c : Polynomial Qbar) (A : Matrix J J (Polynomial Qbar)) :
-    Matrix.det (c • A) = c ^ Fintype.card J * Matrix.det A := by
+    qbarPolynomialDeterminant (c • A) = c ^ Fintype.card J * qbarPolynomialDeterminant A := by
   classical
   let w : Equiv.Perm J → Polynomial Qbar := fun σ =>
     Polynomial.C ((NecSuf.AlgebraicEigenvalue.sign (fun i j : J => i < j) σ : ℤ) : Qbar)
   calc
-    Matrix.det (c • A) = ∑ σ : Equiv.Perm J, w σ * ∏ i : J, (c • A) i (σ i) :=
+    qbarPolynomialDeterminant (c • A) = ∑ σ : Equiv.Perm J, w σ * ∏ i : J, (c • A) i (σ i) :=
       qbarPolynomial_det_row_expansion_from_necSuf (c • A)
     _ = ∑ σ : Equiv.Perm J, w σ * ∏ i : J, c * A i (σ i) := rfl
     _ = c ^ Fintype.card J * ∑ σ : Equiv.Perm J, w σ * ∏ i : J, A i (σ i) :=
       NecSuf.AlgebraicEigenvalue.weightedProduct_scale_necSuf c w (fun σ i => A i (σ i))
         (mul_zero _) (fun u v => mul_add _ u v)
-    _ = c ^ Fintype.card J * Matrix.det A :=
+    _ = c ^ Fintype.card J * qbarPolynomialDeterminant A :=
       congrArg (c ^ Fintype.card J * ·) (qbarPolynomial_det_row_expansion_from_necSuf A).symm
 
 end Ising2DLambda.AlgebraicEigenvalue

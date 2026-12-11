@@ -12,12 +12,12 @@ theorem dispersion_mode_product_from_necSuf {L : ℕ} [NeZero L]
   classical
   obtain ⟨κ⟩ := edgeModeIndex_equiv_exists (L := L) s
   let fiber (m : FourierModePair L s) : QbarPoly :=
-    Matrix.det (fun i j :
+    qbarPolynomialDeterminant (fun i j :
       {e : OrientedEdge L // fourierModeBlockIndex s κ e = m} =>
         (1 - (Polynomial.X : QbarPoly) •
           (modeBlockMatrix z s κ).map Polynomial.C) i.1 j.1)
   let direction (m : FourierModePair L s) : QbarPoly :=
-    Matrix.det (1 - (Polynomial.X : QbarPoly) •
+    qbarPolynomialDeterminant (1 - (Polynomial.X : QbarPoly) •
       (modeSmallMatrix z m.1.1 m.1.2).map Polynomial.C)
   apply Ising2DLambda.NecSuf.KacWard.dispersion_mode_product_necSuf
     (kacWardDeterminant (kacWardTransitionMatrix L z s)) fiber direction

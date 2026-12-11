@@ -18,13 +18,13 @@ theorem dispersion_mode_product {L : ℕ} [NeZero L]
   calc
     kacWardDeterminant (kacWardTransitionMatrix L z s) =
         ∏ m : FourierModePair L s,
-          Matrix.det (fun i j :
+          qbarPolynomialDeterminant (fun i j :
             {e : OrientedEdge L // fourierModeBlockIndex s κ e = m} =>
               (1 - (Polynomial.X : QbarPoly) •
                 (modeBlockMatrix z s κ).map Polynomial.C) i.1 j.1) :=
       fourier_block_fiber_determinant_product z s κ
     _ = ∏ m : FourierModePair L s,
-          Matrix.det (1 - (Polynomial.X : QbarPoly) •
+          qbarPolynomialDeterminant (1 - (Polynomial.X : QbarPoly) •
             (modeSmallMatrix z m.1.1 m.1.2).map Polynomial.C) := by
       apply Finset.prod_congr rfl
       intro m _
