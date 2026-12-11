@@ -43,6 +43,8 @@ import Ising2DLambda.NecSuf.Tools.RootedLeafEdge
 import Ising2DLambda.Tools.RootedLeafEdgeFromNecSuf
 import Ising2DLambda.Tools.RootedTreeHasNonrootLeafFromNecSuf
 import Ising2DLambda.Tools.InducedTreeLeafStep
+import Ising2DLambda.NecSuf.Tools.FiniteTreeEdgeSet
+import Ising2DLambda.NecSuf.Tools.InducedTreeNonrootLeaf
 import Ising2DLambda.NecSuf.Tools.InducedTreeLeafStep
 import Ising2DLambda.Tools.InducedTreeRemoveLeaf
 import Ising2DLambda.Tools.EvenEdgeTreeLeafInduction
@@ -51,7 +53,6 @@ import Ising2DLambda.Tools.EvenEdgeTreeExtension
 import Ising2DLambda.NecSuf.Tools.EvenEdgeTreeExtension
 import Ising2DLambda.Tools.EvenEdgeTreeComplementBijection
 import Ising2DLambda.NecSuf.Tools.EvenEdgeTreeComplementBijection
-import Ising2DLambda.Tools.FiniteSimpleGraphFromNecSuf
 import Ising2DLambda.Tools.EvenEdgeTreeComplementBijectionFromNecSuf
 import Ising2DLambda.Tools.EvenEdgeSetCount
 import Ising2DLambda.NecSuf.Tools.EvenEdgeSetCount

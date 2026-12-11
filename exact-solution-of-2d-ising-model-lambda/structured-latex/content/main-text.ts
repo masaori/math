@@ -22202,7 +22202,7 @@ A_i\cap(E\setminus F)
                           habitat: "N",
                           lean: [
                             "Ising2DLambda.Tools.inducedTree_has_nonrootLeaf",
-                            "Ising2DLambda.NecSuf.Tools.rootedTreeEdgeData_has_nonrootLeaf",
+                            "Ising2DLambda.NecSuf.Tools.inducedTreeEdgeSet_has_nonrootLeaf",
                           ],
                           verification: ["sagemath/check/induced-tree-nonroot-leaf"],
                           statement: [

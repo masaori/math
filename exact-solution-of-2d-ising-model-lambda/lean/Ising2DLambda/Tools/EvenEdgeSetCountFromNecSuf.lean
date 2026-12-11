@@ -1,26 +1,26 @@
 import Ising2DLambda.Tools.EvenEdgeSetCount
-import Ising2DLambda.Tools.EvenEdgeTreeComplementBijectionFromNecSuf
 import Ising2DLambda.NecSuf.Tools.EvenEdgeSetCount
 
 namespace Ising2DLambda.Tools
 
 /-- The finite labelled graph statement follows by specializing the necessary and sufficient
-proof to the graph on `Fin n` whose adjacency is membership in the edge set, with the spanning
-tree of `claim_finite_connected_graph_has_spanning_tree`. -/
+proof to the numbered vertices `Fin n` and the edge set of `G`: a path between two vertices is
+a walk, and a vertex exists because the graph is connected. -/
 theorem finiteConnectedGraph_evenEdgeSet_count_from_necSuf {n : ℕ}
     (G : FiniteSimpleGraphEdgeData n)
     (hG : FiniteGraphConnectedEdgeData G) :
     Nat.card {A : Finset (Sym2 (Fin n)) // IsEvenEdgeSubsetOfData n G A} =
       2 ^ (G.edges.card + 1 - n) := by
   classical
-  obtain ⟨T, hTree, hTG⟩ := finiteGraphConnected_has_spanningTree_edges G hG
-  have hle : T.toSimpleGraph ≤ G.toSimpleGraph :=
-    (FiniteSimpleGraphEdgeData.toSimpleGraph_le_iff T G).mpr hTG
-  have hIsTree : T.toSimpleGraph.IsTree := finiteTreeEdgeData_isTree_necSuf T hTree
-  let root : Fin n := Classical.choice hG.1
+  have hwalk : ∀ u v : Fin n, ∃ vertices : List (Fin n),
+      vertices.IsChain (fun x y => s(x, y) ∈ G.edges) ∧
+        vertices.head? = some u ∧ vertices.getLast? = some v := by
+    intro u v
+    obtain ⟨_, vertices, hpath, hu, hv⟩ := hG.2 u v
+    exact ⟨vertices, hpath.2.1, hu, hv⟩
   have h := Ising2DLambda.NecSuf.Tools.evenEdgeSet_count
-    G.toSimpleGraph T.toSimpleGraph hle hIsTree root
-  simp only [FiniteSimpleGraphEdgeData.edgeFinset_toSimpleGraph, Fintype.card_fin] at h
+    G.edges G.noLoops hwalk (Classical.choice hG.1)
+  rw [Fintype.card_fin] at h
   simpa only [IsEvenEdgeSubsetOfData, IsEvenEdgeSet, edgeParity,
     Ising2DLambda.NecSuf.Tools.IsEvenIncidence,
     Ising2DLambda.NecSuf.Tools.incidenceParity] using h
