@@ -1,4 +1,4 @@
-# このプロジェクトだけで一般論に数える接頭辞（線型写像・線型同型・多重線型写像・代数の準同型と同型・部分代数と生成・抽象テンソル積）。
+# このプロジェクトだけで一般論に数える接頭辞。
 # scripts/lean-concrete-general-theory/check.sh が共通の一覧に足して読む。
 AlgEquiv
 AlgHom
@@ -8,3 +8,13 @@ LinearEquiv
 LinearMap
 MultilinearMap
 PiTensorProduct
+# 本文が定義・証明する有限グラフ、行列式、置換、多項式、可算性、素因数分解、一様連続性。
+SimpleGraph
+Matrix.det
+Equiv.Perm.sign
+Polynomial.eq_of_infinite_eval_eq
+Countable
+Set.countable_iUnion
+Nat.factorization
+UniformContinuousOn
+IsCompact.uniformContinuousOn
