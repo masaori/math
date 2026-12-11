@@ -1,6 +1,6 @@
 # SageMath Check: 有限サイズスケーリングの検算と可算な命題候補の観察
 
-**退避した対象ラベル**: `def_finite_size_scaling_reading`
+**対象ラベル**: `def_finite_size_scaling_reading`
 
 一辺 $L=2$ の周期境界分配多項式を $\mathbb Z[x]$ で厳密に作り、全 Fisher 零点を
 `QQbar` で分離する。臨界点 $x_c=\sqrt2-1$ への距離の二乗を `AA` で計算し、
@@ -17,7 +17,7 @@ $$
 最小多項式等の可算な観察とは区別する。
 
 ```sh
-sage sagemath/archive/finite-size-scaling-observation/check.sage
+sage sagemath/check/finite-size-scaling-observation/check.sage
 ```
 
 **2026-08-18 実行結果**:

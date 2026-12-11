@@ -69176,6 +69176,118 @@ m&=b(\sigma_{\mathrm{flip}})
                   role: "supportingClaim",
                   element:
                     {
+                      id: "zero_pinching_claim_critical_distance_squared_zero_iff_equal",
+                      kind: "claim",
+                      title: { text: "臨界点への距離の二乗の零性は一致と同値である" },
+                      labels: ["claim_critical_distance_squared_zero_iff_equal"],
+                      habitat: "Qbar",
+                      lean: [
+                        "Ising2DLambda.FisherZero.distanceSquaredToCriticalPoint_eq_zero_iff",
+                        "Ising2DLambda.NecSuf.FisherZero.distanceSquaredOfPair_eq_zero_iff_necSuf",
+                        "Ising2DLambda.FisherZero.distanceSquaredToCriticalPoint_eq_zero_iff_from_necSuf",
+                      ],
+                      verification: ["sagemath/check/critical-distance-squared-zero-iff-equal"],
+                      statement: [
+                        paragraph([
+                          math(String.raw`\overline{\mathbb{Q}}`), " の任意の元 ", math(String.raw`\xi`),
+                          " について、", math(String.raw`\mathrm{dsq}_{c}(\xi)=0`), "（",
+                          ref("def_distance_squared_to_critical_point"), "）と ", math(String.raw`\xi=x_c`),
+                          " は同値である。右の等式は ", math(String.raw`\overline{\mathbb{Q}}`),
+                          " の中の等式であり、", math(String.raw`x_c\in R`), " は ",
+                          ref("claim_critical_point_mem_real_closed"), " による。",
+                        ]),
+                      ],
+                      proof: [
+                        paragraph([
+                          "準備。", math(String.raw`\xi=a+b\cdot\omega`),
+                          " を満たすちょうど 1 つの組 ", math(String.raw`(a,b)\in R\times R`),
+                          " を取る（", ref("def_real_closed_subfield"), " の第 4 条件）。",
+                          math(String.raw`x_c\in R`), " である（", ref("claim_critical_point_mem_real_closed"),
+                          "）。同値の 2 つの向きを別々に示す。",
+                        ]),
+                        paragraph([
+                          "第 1 の向き（", math(String.raw`\xi=x_c`), " ならば ",
+                          math(String.raw`\mathrm{dsq}_{c}(\xi)=0`), "）。",
+                          math(String.raw`x_c=x_c+0\cdot\omega`),
+                          " なので、表示の一意性から ", math(String.raw`a=x_c`), "、",
+                          math(String.raw`b=0`), " である。したがって",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\mathrm{dsq}_{c}(\xi)
+&=(a-x_c)\cdot(a-x_c)+b\cdot b
+&&(\because\ \blkref{def_distance_squared_to_critical_point})\\
+&=(x_c-x_c)\cdot(x_c-x_c)+0\cdot0
+&&(\because\ a=x_c\text{、}b=0)\\
+&=0\cdot0+0\cdot0
+&&(\because\ R\text{ の四則})\\
+&=0
+&&(\because\ R\text{ の四則})
+\end{aligned}`),
+                        paragraph([
+                          "第 2 の向き（", math(String.raw`\mathrm{dsq}_{c}(\xi)=0`), " ならば ",
+                          math(String.raw`\xi=x_c`), "）。まず ", math(String.raw`b=0`),
+                          " を背理法で示す。", math(String.raw`b\ne0`), " と仮定し、",
+                          math(String.raw`w:=(a-x_c)\cdot b^{-1}\in R`),
+                          " と置く（", ref("def_real_closed_subfield"),
+                          " の第 1 条件）。距離の二乗が零という仮定から ",
+                          math(String.raw`(a-x_c)\cdot(a-x_c)=-(b\cdot b)`), " である。このとき",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+w\cdot w
+&=\bigl((a-x_c)\cdot b^{-1}\bigr)\cdot\bigl((a-x_c)\cdot b^{-1}\bigr)
+&&(\because\ w\ \text{の定義})\\
+&=\bigl((a-x_c)\cdot(a-x_c)\bigr)\cdot\bigl(b^{-1}\cdot b^{-1}\bigr)
+&&(\because\ R\text{ の乗法の交換則と結合則})\\
+&=\bigl(-(b\cdot b)\bigr)\cdot\bigl(b^{-1}\cdot b^{-1}\bigr)
+&&(\because\ (a-x_c)\cdot(a-x_c)=-(b\cdot b))\\
+&=-\Bigl(\bigl(b\cdot b^{-1}\bigr)\cdot\bigl(b\cdot b^{-1}\bigr)\Bigr)
+&&(\because\ R\text{ の四則})\\
+&=-(1\cdot1)
+&&(\because\ b\ne0\text{ と乗法逆元の定義})\\
+&=-1
+&&(\because\ R\text{ の四則})
+\end{aligned}`),
+                        paragraph([
+                          math(String.raw`w=0`), " ならば上の等式から ", math(String.raw`0=-1`),
+                          " となり、体の公理 ", math(String.raw`1\ne0`), " に矛盾するので ",
+                          math(String.raw`w\ne0`), " である。これは ", ref("claim_neg_one_not_square"),
+                          " に矛盾する。ゆえに ", math(String.raw`b=0`), " である。すると",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+0
+&=\mathrm{dsq}_{c}(\xi)
+&&(\because\ \mathrm{dsq}_{c}(\xi)=0)\\
+&=(a-x_c)\cdot(a-x_c)+b\cdot b
+&&(\because\ \blkref{def_distance_squared_to_critical_point})\\
+&=(a-x_c)\cdot(a-x_c)+0\cdot0
+&&(\because\ b=0)\\
+&=(a-x_c)\cdot(a-x_c)
+&&(\because\ R\text{ の四則})
+\end{aligned}`),
+                        paragraph([
+                          "である。体 ", math(String.raw`R`), " は零因子を持たないので ",
+                          math(String.raw`a-x_c=0`), "、すなわち ", math(String.raw`a=x_c`), " である。したがって",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\xi
+&=a+b\cdot\omega
+&&(\because\ \text{組 }(a,b)\text{ の取り方})\\
+&=x_c+0\cdot\omega
+&&(\because\ a=x_c\text{、}b=0)\\
+&=x_c
+&&(\because\ \overline{\mathbb Q}\text{ の四則})
+\end{aligned}`),
+                        paragraph([
+                          "全過程は ", math(String.raw`\overline{\mathbb{Q}}`), " とその部分体 ",
+                          math(String.raw`R`), " の中で閉じ、実数体も複素数体も現れない。",
+                        ]),
+                      ],
+                    },
+                },
+                {
+                  role: "supportingClaim",
+                  element:
+                    {
                       id: "zero_pinching_claim_distance_squared_zero_iff_equal",
                       kind: "claim",
                       title: { text: "距離の二乗の零性は一致と同値である" },
@@ -108090,9 +108202,9 @@ const chapter_critical_exponent = defineSection({
                       String.raw`d_{1}(L)\in D_L\quad\text{かつ}\quad\text{任意の}\ y\in D_L\ \text{について}\ \bigl(y=d_{1}(L)\ \text{または}\ d_{1}(L)<_{R}y\bigr)`,
                     ),
                     paragraph([
-                      "を満たす ", math(String.raw`R`), " の元である（",
+                      "を満たすただ 1 つの ", math(String.raw`R`), " の元である（",
                       math(String.raw`<_{R}`), " は ", ref("def_real_algebraic_strict_order"), "）。",
-                      "のちに列 ",
+                      "のちにこの値が零でないこと（正値性）を示し、列 ",
                       math(String.raw`\{d_{1}(L)\}_{L\ge2}`),
                       " を零点の詰め寄りの述語と結ぶ。全体は ", math(String.raw`R`),
                       " の中の定義であり、実数体も複素数体も現れない。",
@@ -108107,6 +108219,106 @@ const chapter_critical_exponent = defineSection({
               kind: "elementGroup",
               id: "group_of_critical_exponent_claim_square_of_sum_le_twice_squares",
               beforeFocus: [
+                {
+                  role: "supportingClaim",
+                  element:
+                    {
+                      id: "critical_exponent_claim_leading_distance_positive",
+                      kind: "claim",
+                      title: { text: "先頭距離は正である" },
+                      labels: ["claim_leading_distance_positive"],
+                      habitat: "Qbar",
+                      lean: [
+                        "Ising2DLambda.CriticalExponent.leadingDistance_positive",
+                        "Ising2DLambda.NecSuf.CriticalExponent.leadingDistance_positive_necSuf",
+                        "Ising2DLambda.CriticalExponent.leadingDistance_positive_from_necSuf",
+                      ],
+                      verification: ["sagemath/check/leading-distance-positive"],
+                      statement: [
+                        paragraph([
+                          math(String.raw`L\in\mathbb{N}`), "、", math(String.raw`2\le L`),
+                          " とする。このとき、", ref("def_leading_distance"), " の先頭距離は",
+                        ]),
+                        displayMath(String.raw`0<_{R}d_{1}(L)`),
+                        paragraph([
+                          "を満たす。特に ", math(String.raw`d_{1}(L)\ne0`), " である。",
+                          "これは有限格子の Fisher 零点が臨界点そのものには一致せず、",
+                          "その距離の二乗が零でない平方として ", math(String.raw`R`),
+                          " に残ることを述べる。後続の距離列と零点の詰め寄りの接続で引く。",
+                        ]),
+                      ],
+                      proof: [
+                        paragraph([
+                          math(String.raw`d_{1}(L)`), " は、", ref("claim_fisher_zero_set_nonempty"),
+                          " により空でなく ", ref("claim_fisher_zero_set_finite_card_bound"),
+                          " により有限な ", math(String.raw`D_L`), " へ ",
+                          ref("claim_real_algebraic_min_unique"), " を当てて得た最小元である（",
+                          ref("def_leading_distance"), "）。",
+                        ]),
+                        paragraph([
+                          ref("def_leading_distance"), " により ", math(String.raw`d_{1}(L)\in D_L`),
+                          " だから、ある ", math(String.raw`\xi\in\mathcal{F}_{L}`),
+                          " が存在して",
+                        ]),
+                        displayMath(String.raw`d_{1}(L)=\mathrm{dsq}_{c}(\xi)
+\qquad\bigl(\because\ \blkref{def_leading_distance},\ d_{1}(L)\in D_L\bigr)`),
+                        paragraph([
+                          "である。まず ", math(String.raw`d_{1}(L)\ne0`), " を背理法で示す。",
+                          math(String.raw`d_{1}(L)=0`), " と仮定すると、",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\mathrm{dsq}_{c}(\xi)
+&=d_{1}(L)
+&&(\because\ \text{上の等式})\\
+&=0
+&&(\because\ \text{仮定})
+\end{aligned}`),
+                        paragraph([
+                          "となる。", ref("claim_critical_distance_squared_zero_iff_equal"),
+                          " により ", math(String.raw`\xi=x_c`), " であるが、これは ",
+                          math(String.raw`\xi\in\mathcal{F}_{L}`), " と ",
+                          ref("claim_critical_point_not_fisher_zero"), " に矛盾する。ゆえに ",
+                          math(String.raw`d_{1}(L)\ne0`), " である。",
+                        ]),
+                        paragraph([
+                          "次に、", math(String.raw`\xi=a+b\cdot\omega`),
+                          " を満たすちょうど 1 つの組 ", math(String.raw`(a,b)\in R\times R`),
+                          " を取る（", ref("def_real_closed_subfield"), " の第 4 条件）。",
+                          ref("claim_real_closed_sum_of_two_squares_is_square"), " を ",
+                          math(String.raw`x:=a-x_c`), "、", math(String.raw`y:=b`),
+                          " へ当てると、ある ", math(String.raw`w\in R`), " が存在して",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+d_{1}(L)
+&=\mathrm{dsq}_{c}(\xi)
+&&(\because\ \xi\ \text{の取り方})\\
+&=(a-x_c)\cdot(a-x_c)+b\cdot b
+&&(\because\ \blkref{def_distance_squared_to_critical_point})\\
+&=w\cdot w
+&&(\because\ \blkref{claim_real_closed_sum_of_two_squares_is_square})
+\end{aligned}`),
+                        paragraph([
+                          math(String.raw`w=0`), " ならば上の等式から ", math(String.raw`d_{1}(L)=0`),
+                          " となるので、すでに示した非零性に矛盾する。したがって ",
+                          math(String.raw`w\ne0`), " である。最後に",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+d_{1}(L)-0
+&=d_{1}(L)
+&&(\because\ R\text{ の四則})\\
+&=w\cdot w
+&&(\because\ \text{上の等式})\\
+&>_{R}0
+&&(\because\ w\in R,\ w\ne0,\ \blkref{def_real_algebraic_strict_order})
+\end{aligned}`),
+                        paragraph([
+                          "であり、", math(String.raw`0<_{R}d_{1}(L)`), " である。全過程は ",
+                          math(String.raw`\overline{\mathbb{Q}}`), " とその部分体 ", math(String.raw`R`),
+                          " の中で閉じ、実数体も複素数体も現れない。",
+                        ]),
+                      ],
+                    },
+                },
                 {
                   role: "supportingClaim",
                   element:
@@ -108943,6 +109155,299 @@ z_2\cdot z_2+\beta\cdot\beta&=z_3\cdot z_3
                       math(String.raw`\mathbb{Q}`), "、", math(String.raw`\overline{\mathbb{Q}}`),
                       " の部分体 ", math(String.raw`R`),
                       " の中で閉じ、実数体も複素数体も現れない。",
+                    ]),
+                  ],
+                },
+            },
+          },
+        ],
+      },
+    },
+    {
+      role: "subsection",
+      element: {
+        kind: "section",
+        id: "critical_exponent_heading_finite_size_scaling",
+        labels: [],
+        title: { text: "有限サイズスケーリング（条件付き読み）" },
+        children: [
+          {
+            role: "primary",
+            element: {
+              kind: "elementGroup",
+              id: "group_of_critical_exponent_definition_finite_size_scaling_reading",
+              beforeFocus: [
+                {
+                  role: "prerequisiteDefinition",
+                  element:
+                    {
+                      id: "critical_exponent_definition_real_closed_realization",
+                      kind: "definition",
+                      title: { text: "実閉部分体の順序を保つ実現（実数体への脱出）" },
+                      labels: ["def_real_closed_realization"],
+                      habitat: "R",
+                      realEscape:
+                        "実数値としての実現。固定した実閉部分体 R の元に実対数を適用する前に、R の四則と順序を保って ℝ へ送る写像をデータとして明示する。この定義は写像の値だけを ℝ に送り、R と先頭距離自体は可算側に残す。",
+                      lean: ["Ising2DLambda.CriticalExponent.RealClosedRealization"],
+                      statement: [
+                        paragraph([
+                          ref("def_real_closed_subfield"), " で固定した実閉部分体 ",
+                          math(String.raw`R\subset\overline{\mathbb{Q}}`), " に対し、実現データとは、写像",
+                        ]),
+                        displayMath(String.raw`\rho_{R\to\mathbb{R}}:R\to\mathbb{R}`),
+                        paragraph([
+                          "と、次の条件の組である。",
+                        ]),
+                        list([
+                          [
+                            "四則と単位元を保つ。任意の ", math(String.raw`a,b\in R`), " に対し、",
+                            math(String.raw`\rho_{R\to\mathbb{R}}(a+b)=\rho_{R\to\mathbb{R}}(a)+\rho_{R\to\mathbb{R}}(b)`), "、",
+                            math(String.raw`\rho_{R\to\mathbb{R}}(a\cdot b)=\rho_{R\to\mathbb{R}}(a)\cdot\rho_{R\to\mathbb{R}}(b)`), "、",
+                            math(String.raw`\rho_{R\to\mathbb{R}}(0)=0`), "、", math(String.raw`\rho_{R\to\mathbb{R}}(1)=1`), "。",
+                          ],
+                          [
+                            "狭義順序を保つ。任意の ", math(String.raw`a,b\in R`), " に対し、",
+                            math(String.raw`a<_{R}b\Rightarrow\rho_{R\to\mathbb{R}}(a)<\rho_{R\to\mathbb{R}}(b)`), "。",
+                          ],
+                        ]),
+                        paragraph([
+                          "このブロックは実現データの形だけを定め、固定済みの ", math(String.raw`R`),
+                          " に対するその存在や一意性は主張しない。後続の有限サイズスケーリングの読みは、このデータを固定した条件の下でのみ述べる。",
+                        ]),
+                      ],
+                    },
+                },
+              ],
+              focus:
+                {
+                  id: "critical_exponent_definition_finite_size_scaling_reading",
+                  kind: "definition",
+                  title: { text: "有限サイズスケーリングの条件付き読み（実数体への脱出: 実対数・極限）" },
+                  labels: ["def_finite_size_scaling_reading"],
+                  habitat: "R",
+                  realEscape:
+                    "実対数と極限。固定した実現データ ρ_{R→ℝ} で先頭距離 d_1(L) を正の実数として読み、その実対数と格子の大きさの実対数の比の列について、収束を ε–N の量化で述べる。可算側の d_1(L) 自身は変わらず、比の値と収束の言明だけが実数体に住む。",
+                  lean: [
+                    "Ising2DLambda.CriticalExponent.realizedLeadingDistance_pos",
+                    "Ising2DLambda.CriticalExponent.latticeSizeRealLog_pos",
+                    "Ising2DLambda.CriticalExponent.scalingLogRatio",
+                    "Ising2DLambda.CriticalExponent.FiniteSizeScalingReads",
+                  ],
+                  statement: [
+                    paragraph([
+                      ref("def_real_closed_realization"), " の実現データ ",
+                      math(String.raw`\rho_{R\to\mathbb{R}}:R\to\mathbb{R}`),
+                      " を一つ固定する。", math(String.raw`L\in\mathbb{N}`), "、",
+                      math(String.raw`2\le L`), " とする。まず、これから使う二つの実数が定まることを確かめる。",
+                    ]),
+                    list([
+                      [
+                        "分子。", ref("claim_leading_distance_positive"), " により ",
+                        math(String.raw`0<_{R}d_{1}(L)`), " である。",
+                        ref("def_real_closed_realization"),
+                        " の第一条件から ", math(String.raw`\rho_{R\to\mathbb{R}}(0)=0`),
+                        "、第二条件から ",
+                        math(String.raw`\rho_{R\to\mathbb{R}}(0)<\rho_{R\to\mathbb{R}}(d_{1}(L))`),
+                        " なので、",
+                        math(String.raw`0<\rho_{R\to\mathbb{R}}(d_{1}(L))`),
+                        "、すなわち ",
+                        math(String.raw`\rho_{R\to\mathbb{R}}(d_{1}(L))\in\mathbb{R}_{>0}`),
+                        "（", ref("def_real_logarithm"), "）である。したがって実対数 ",
+                        math(String.raw`\log_{\mathbb{R}}\bigl(\rho_{R\to\mathbb{R}}(d_{1}(L))\bigr)\in\mathbb{R}`),
+                        " が定まる。",
+                      ],
+                      [
+                        "分母。格子の大きさ ", math(String.raw`L`), " は鎖 ",
+                        math(String.raw`\mathbb{N}\subset\mathbb{Q}`),
+                        " で有理数として読み、包含写像 ",
+                        math(String.raw`\iota_{\mathbb{Q}\to\mathbb{R}}`),
+                        "（", ref("def_real_logarithm"), "）で実数体へ送る。",
+                        math(String.raw`2\le L`), " から ", math(String.raw`1<L`),
+                        "（", math(String.raw`\mathbb{Q}`), " の順序）であり、",
+                        math(String.raw`\iota_{\mathbb{Q}\to\mathbb{R}}`),
+                        " は単射で順序を保つので ",
+                        math(String.raw`1=\iota_{\mathbb{Q}\to\mathbb{R}}(1)<\iota_{\mathbb{Q}\to\mathbb{R}}(L)`),
+                        " である。", math(String.raw`\log_{\mathbb{R}}`),
+                        " の狭義単調性（", ref("def_real_logarithm"), "）と ",
+                        math(String.raw`\log_{\mathbb{R}}(1)=0`),
+                        "（", ref("claim_real_logarithm_int_power"), "）から ",
+                        math(String.raw`0<\log_{\mathbb{R}}\bigl(\iota_{\mathbb{Q}\to\mathbb{R}}(L)\bigr)`),
+                        " であり、", math(String.raw`0<2`), " と正の実数どうしの積の正値性（",
+                        math(String.raw`\mathbb{R}`), " の順序体の性質）から ",
+                        math(String.raw`0<2\cdot\log_{\mathbb{R}}\bigl(\iota_{\mathbb{Q}\to\mathbb{R}}(L)\bigr)`),
+                        "。特に分母は零でない。",
+                      ],
+                    ]),
+                    paragraph([
+                      "そこで、実現データ ", math(String.raw`\rho_{R\to\mathbb{R}}`),
+                      " の下での読みの列を",
+                    ]),
+                    displayMath(String.raw`a_{\rho}(L):=\frac{-\log_{\mathbb{R}}\bigl(\rho_{R\to\mathbb{R}}(d_{1}(L))\bigr)}{2\cdot\log_{\mathbb{R}}\bigl(\iota_{\mathbb{Q}\to\mathbb{R}}(L)\bigr)}\in\mathbb{R}\qquad(L\in\mathbb{N},\ 2\le L)`),
+                    paragraph([
+                      "と定める（記号 ", math(String.raw`a_{\rho}`),
+                      " はこの意味にだけ使う。除法は ", math(String.raw`\mathbb{R}`),
+                      " の除法で、分母が零でないことは上で確かめた）。分母の因子 ",
+                      math(String.raw`2`), " は、", math(String.raw`d_{1}(L)`),
+                      " が距離そのものではなく距離の二乗（",
+                      ref("def_distance_squared_to_critical_point"),
+                      "）であることに対応する。",
+                    ]),
+                    paragraph([
+                      math(String.raw`\nu\in\mathbb{Q}_{>0}`),
+                      " とする。「実現データ ", math(String.raw`\rho_{R\to\mathbb{R}}`),
+                      " の下で指数 ", math(String.raw`\nu`),
+                      " を読める」とは、次の条件が成り立つことをいう。任意の ",
+                      math(String.raw`\varepsilon\in\mathbb{Q}_{>0}`),
+                      " に対し、ある ", math(String.raw`N\in\mathbb{N}`),
+                      " が存在して、", math(String.raw`2\le L`), " かつ ",
+                      math(String.raw`N\le L`), " を満たす任意の ",
+                      math(String.raw`L\in\mathbb{N}`), " について",
+                    ]),
+                    displayMath(String.raw`\iota_{\mathbb{Q}\to\mathbb{R}}\Bigl(\frac{1}{\nu}\Bigr)-\iota_{\mathbb{Q}\to\mathbb{R}}(\varepsilon)\ <\ a_{\rho}(L)\ <\ \iota_{\mathbb{Q}\to\mathbb{R}}\Bigl(\frac{1}{\nu}\Bigr)+\iota_{\mathbb{Q}\to\mathbb{R}}(\varepsilon)`),
+                    paragraph([
+                      "が成り立つ（不等号は ", math(String.raw`\mathbb{R}`),
+                      " の順序、", math(String.raw`1/\nu\in\mathbb{Q}_{>0}`), " は ",
+                      math(String.raw`\mathbb{Q}`),
+                      " の除法である。量化はすべて ", math(String.raw`\mathbb{N}`),
+                      " と ", math(String.raw`\mathbb{Q}`),
+                      " の上を走り、実数体に住むのは ", math(String.raw`a_{\rho}(L)`),
+                      " と両側の値だけである）。",
+                    ]),
+                    paragraph([
+                      "このブロックは条件の形だけを定める。固定した実現データに対してこの条件を満たす ",
+                      math(String.raw`\nu`),
+                      " が存在することも、2 次元 Ising 格子で ",
+                      math(String.raw`\nu=1`),
+                      " が読めることも、ここでは主張しない。後続で先頭距離の列について何かを述べるときは、",
+                      "この条件を満たす実現データと ", math(String.raw`\nu`),
+                      " を固定した仮定の下でのみ述べる。",
+                    ]),
+                  ],
+                },
+            },
+          },
+          {
+            role: "primary",
+            element: {
+              kind: "elementGroup",
+              id: "group_of_critical_exponent_claim_finite_size_scaling_exponent_unique",
+              focus:
+                {
+                  id: "critical_exponent_claim_finite_size_scaling_exponent_unique",
+                  kind: "claim",
+                  standing: "mainTheorem",
+                  title: { text: "同じ実現データの下で読める指数は一つしかない（実数体への脱出: 実対数・極限）" },
+                  labels: ["claim_finite_size_scaling_exponent_unique"],
+                  habitat: "R",
+                  realEscape:
+                    "実対数と極限。読みの条件は実対数で作った列 a_ρ(L) ∈ ℝ と ℝ の順序で述べられるので、条件を仮定する段と、二つの条件の不等式をつなぐ段だけが実数体に住む。つないだ不等式は包含 ι_{ℚ→ℝ} の順序の反映で ℚ の不等式へ戻し、結論 ν = ν' は ℚ の等式である。",
+                  lean: [
+                    "Ising2DLambda.CriticalExponent.finiteSizeScaling_reads_unique",
+                    "Ising2DLambda.NecSuf.CriticalExponent.reads_target_unique_necSuf",
+                    "Ising2DLambda.CriticalExponent.finiteSizeScaling_reads_unique_from_necSuf",
+                  ],
+                  verification: ["sagemath/check/finite-size-scaling-exponent-unique"],
+                  statement: [
+                    paragraph([
+                      ref("def_real_closed_realization"), " の実現データ ",
+                      math(String.raw`\rho_{R\to\mathbb{R}}:R\to\mathbb{R}`),
+                      " を一つ固定する。", math(String.raw`\nu,\nu'\in\mathbb{Q}_{>0}`),
+                      " がともに、", ref("def_finite_size_scaling_reading"), " の意味で「実現データ ",
+                      math(String.raw`\rho_{R\to\mathbb{R}}`), " の下で読める」ならば、",
+                    ]),
+                    displayMath(String.raw`\nu=\nu'`),
+                    paragraph([
+                      "である（等号は ", math(String.raw`\mathbb{Q}`),
+                      " の等号）。すなわち、先頭距離の列から有限サイズスケーリングで読み取る指数は、読めるときには実現データごとにただ一つに定まる。",
+                    ]),
+                  ],
+                  proof: [
+                    paragraph([
+                      "準備。", math(String.raw`c:=1/\nu\in\mathbb{Q}`), "、",
+                      math(String.raw`c':=1/\nu'\in\mathbb{Q}`), " と置く（",
+                      math(String.raw`\nu\ne0`), "、", math(String.raw`\nu'\ne0`), " なので ",
+                      math(String.raw`\mathbb{Q}`), " の除法で定まる）。",
+                      math(String.raw`\iota_{\mathbb{Q}\to\mathbb{R}}`), " は ",
+                      ref("def_real_logarithm"), " の包含写像で、加法と順序を保つ。",
+                    ]),
+                    paragraph([
+                      "まず次を示す。", math(String.raw`\mu,\mu'\in\mathbb{Q}_{>0}`),
+                      " がともに実現データ ", math(String.raw`\rho_{R\to\mathbb{R}}`),
+                      " の下で読めるなら、", math(String.raw`1/\mu<1/\mu'`),
+                      " は成り立たない。背理法で、", math(String.raw`1/\mu<1/\mu'`),
+                      " と仮定する。",
+                    ]),
+                    displayMath(String.raw`\varepsilon:=\frac{1/\mu'-1/\mu}{2}\in\mathbb{Q}_{>0}\qquad\bigl(\because\ 1/\mu<1/\mu'\text{ と }\mathbb{Q}\text{ の四則と順序}\bigr)`),
+                    paragraph([
+                      "と置く。", ref("def_finite_size_scaling_reading"), " の条件を ",
+                      math(String.raw`\mu`), " と ", math(String.raw`\varepsilon`),
+                      " に当てて ", math(String.raw`N\in\mathbb{N}`), " を、",
+                      math(String.raw`\mu'`), " と ", math(String.raw`\varepsilon`),
+                      " に当てて ", math(String.raw`N'\in\mathbb{N}`), " を取る。",
+                      math(String.raw`L:=N+N'+2\in\mathbb{N}`), " と置くと、",
+                      math(String.raw`2\le L`), "、", math(String.raw`N\le L`), "、",
+                      math(String.raw`N'\le L`), " である（", math(String.raw`\mathbb{N}`),
+                      " の順序）。この ", math(String.raw`L`), " で二つの条件の不等式を並べて",
+                    ]),
+                    displayMath(String.raw`\begin{aligned}
+\iota_{\mathbb{Q}\to\mathbb{R}}\Bigl(\frac{1}{\mu'}-\varepsilon\Bigr)
+&=\iota_{\mathbb{Q}\to\mathbb{R}}\Bigl(\frac{1}{\mu'}\Bigr)-\iota_{\mathbb{Q}\to\mathbb{R}}(\varepsilon)
+&&\bigl(\because\ \iota_{\mathbb{Q}\to\mathbb{R}}\text{ は加法を保つ},\ \blkref{def_real_logarithm}\bigr)\\
+&<a_{\rho}(L)
+&&\bigl(\because\ \mu'\text{ の読みの条件},\ N'\le L,\ \blkref{def_finite_size_scaling_reading}\bigr)\\
+&<\iota_{\mathbb{Q}\to\mathbb{R}}\Bigl(\frac{1}{\mu}\Bigr)+\iota_{\mathbb{Q}\to\mathbb{R}}(\varepsilon)
+&&\bigl(\because\ \mu\text{ の読みの条件},\ N\le L,\ \blkref{def_finite_size_scaling_reading}\bigr)\\
+&=\iota_{\mathbb{Q}\to\mathbb{R}}\Bigl(\frac{1}{\mu}+\varepsilon\Bigr)
+&&\bigl(\because\ \iota_{\mathbb{Q}\to\mathbb{R}}\text{ は加法を保つ},\ \blkref{def_real_logarithm}\bigr)
+\end{aligned}`),
+                    paragraph([
+                      "を得る（不等号は ", math(String.raw`\mathbb{R}`),
+                      " の順序で、二つの不等号は推移律でつながる）。",
+                      math(String.raw`1/\mu+\varepsilon\le 1/\mu'-\varepsilon`),
+                      " なら、", math(String.raw`\iota_{\mathbb{Q}\to\mathbb{R}}`),
+                      " が順序を保つことから右辺が左辺以下になって矛盾するので、",
+                      math(String.raw`\mathbb{Q}`), " の順序の三分法により ",
+                      math(String.raw`1/\mu'-\varepsilon<1/\mu+\varepsilon`), " である。一方",
+                    ]),
+                    displayMath(String.raw`\begin{aligned}
+\Bigl(\frac{1}{\mu}+\varepsilon\Bigr)-\Bigl(\frac{1}{\mu'}-\varepsilon\Bigr)
+&=\frac{1}{\mu}-\frac{1}{\mu'}+2\cdot\varepsilon
+&&\bigl(\because\ \mathbb{Q}\text{ の四則}\bigr)\\
+&=\frac{1}{\mu}-\frac{1}{\mu'}+\Bigl(\frac{1}{\mu'}-\frac{1}{\mu}\Bigr)
+&&\bigl(\because\ \varepsilon\text{ の定義}\bigr)\\
+&=0
+&&\bigl(\because\ \mathbb{Q}\text{ の四則}\bigr)
+\end{aligned}`),
+                    paragraph([
+                      "なので ", math(String.raw`1/\mu'-\varepsilon=1/\mu+\varepsilon`),
+                      " であり、", math(String.raw`\mathbb{Q}`),
+                      " の狭義順序が非反射的であることに反する。ゆえに ",
+                      math(String.raw`1/\mu<1/\mu'`), " は成り立たない。",
+                    ]),
+                    paragraph([
+                      "これを ", math(String.raw`(\mu,\mu'):=(\nu,\nu')`), " に当てると ",
+                      math(String.raw`c<c'`), " でなく、", math(String.raw`(\mu,\mu'):=(\nu',\nu)`),
+                      " に当てると ", math(String.raw`c'<c`), " でない。",
+                      math(String.raw`\mathbb{Q}`), " の順序の三分法により ",
+                      math(String.raw`c=c'`), " である。したがって",
+                    ]),
+                    displayMath(String.raw`\begin{aligned}
+\nu
+&=\frac{1}{1/\nu}
+&&\bigl(\because\ \nu\ne0\text{ と }\mathbb{Q}\text{ の除法}\bigr)\\
+&=\frac{1}{c}
+&&\bigl(\because\ c\text{ の定義}\bigr)\\
+&=\frac{1}{c'}
+&&\bigl(\because\ c=c'\bigr)\\
+&=\frac{1}{1/\nu'}
+&&\bigl(\because\ c'\text{ の定義}\bigr)\\
+&=\nu'
+&&\bigl(\because\ \nu'\ne0\text{ と }\mathbb{Q}\text{ の除法}\bigr)
+\end{aligned}`),
+                    paragraph([
+                      "である。実数体が現れるのは読みの条件を並べた不等式の鎖だけで、",
+                      "そこから ", math(String.raw`\mathbb{Q}`), " の不等式へ戻した後は ",
+                      math(String.raw`\mathbb{Q}`), " の中で閉じている。",
                     ]),
                   ],
                 },

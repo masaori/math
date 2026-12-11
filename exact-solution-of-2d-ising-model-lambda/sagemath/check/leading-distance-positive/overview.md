@@ -1,6 +1,6 @@
 # SageMath Check: 先頭距離は正である
 
-**退避した対象ラベル**: `claim_leading_distance_positive`
+**対象ラベル**: `claim_leading_distance_positive`
 
 一辺 $L=2$ の分配多項式を $\mathbb Z[x]$ で厳密に作り、その全 Fisher 零点を
 `QQbar` で取る。$s^2=2$ の二根ごとに、各零点の臨界点への距離の二乗を
@@ -10,7 +10,9 @@ $d_1(L)$ が零でなく正であることを確認する。二平方和が `AA`
 浮動小数点は使わない。
 
 ```sh
-sage sagemath/archive/leading-distance-positive/check.sage
+sage sagemath/check/leading-distance-positive/check.sage
 ```
 
 **2026-11-11 再実行: 16 個の零点と 2 個の先頭距離、および平方表示の厳密標本がすべて通過。**
+
+**2026-12-11 再実行（本文へ戻した後）: 16 個の零点、2 個の先頭距離、平方表示の厳密標本が通過。**
