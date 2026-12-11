@@ -15,6 +15,15 @@ open Finset Ising2DLambda.PartitionPolynomial Ising2DLambda.TransferMatrix
 noncomputable def reconstructedEdgeSet (L : ℕ) [NeZero L] (A : Finset (Edge L)) :
     Finset (Edge L) := A.image (dualEdgeEquiv L).symm
 
+/-- 人手証明の `red(s(y)) = y`（`def_residue_maps`）。代表 `s(y) ∈ {0, …, L-1} ⊆ ℕ` を自然数のまま
+`red` へ渡した値として左辺を書く。 -/
+private lemma reconstruction_natCast_representative (L : ℕ) [NeZero L] (y : ZMod L) :
+    ((y.val : ℕ) : ZMod L) = y :=
+  calc
+    ((y.val : ℕ) : ZMod L) = residueProjection L (residueRepresentative L y) :=
+      (Int.cast_natCast y.val).symm
+    _ = y := (Int.cast_natCast y.val).trans (ZMod.natCast_zmod_val y)
+
 @[simp] lemma mem_reconstructedEdgeSet_iff (L : ℕ) [NeZero L] (A : Finset (Edge L))
     (e : Edge L) : e ∈ reconstructedEdgeSet L A ↔ dualEdgeEquiv L e ∈ A := by
   classical
@@ -425,7 +434,7 @@ theorem reconstructedEdgeSet_all_row_column_sums_zero (L : ℕ) [NeZero L]
       _ = H (-1 + (1 + i)) := congrArg H (add_assoc (-1 : ZMod L) 1 i)
       _ = H (-1 + (i + 1)) := congrArg H (congrArg (-1 + ·) (add_comm 1 i))
       _ = H (-1 + (((i + 1).val : ℕ) : ZMod L)) :=
-        congrArg H (congrArg (-1 + ·) (ZMod.natCast_rightInverse (i + 1)).symm)
+        congrArg H (congrArg (-1 + ·) (reconstruction_natCast_representative L (i + 1)).symm)
       _ = 0 := haux (i + 1).val
   · change ∀ j : ZMod L, V j = 0
     have haux : ∀ n : ℕ, V (-1 + (n : ZMod L)) = 0 := by
@@ -452,7 +461,7 @@ theorem reconstructedEdgeSet_all_row_column_sums_zero (L : ℕ) [NeZero L]
       _ = V (-1 + (1 + j)) := congrArg V (add_assoc (-1 : ZMod L) 1 j)
       _ = V (-1 + (j + 1)) := congrArg V (congrArg (-1 + ·) (add_comm 1 j))
       _ = V (-1 + (((j + 1).val : ℕ) : ZMod L)) :=
-        congrArg V (congrArg (-1 + ·) (ZMod.natCast_rightInverse (j + 1)).symm)
+        congrArg V (congrArg (-1 + ·) (reconstruction_natCast_representative L (j + 1)).symm)
       _ = 0 := haux (j + 1).val
 
 /-- 人手証明の「基点から縦向き、次に横向きへ進む道の偶奇」。
@@ -472,7 +481,7 @@ theorem reconstruction_horizontal_successor_val (L : ℕ) [NeZero L]
       ((j.val + 1 : ℕ) : ZMod L) = (j.val : ZMod L) + ((1 : ℕ) : ZMod L) :=
         Nat.cast_add j.val 1
       _ = j + ((1 : ℕ) : ZMod L) :=
-        congrArg (· + ((1 : ℕ) : ZMod L)) (ZMod.natCast_zmod_val j)
+        congrArg (· + ((1 : ℕ) : ZMod L)) (reconstruction_natCast_representative L j)
       _ = j + 1 := congrArg (j + ·) Nat.cast_one
   calc
     (j + 1).val = (((j.val + 1 : ℕ) : ZMod L)).val := congrArg ZMod.val hcast.symm
@@ -512,7 +521,7 @@ theorem reconstructionPathParity_horizontal_interior_difference (L : ℕ) [NeZer
     _ = f j.val := zero_add _
     _ = (if edgeOfRow L false i j ∈ reconstructedEdgeSet L A then 1 else 0) := by
       dsimp [f]
-      rw [ZMod.natCast_zmod_val]
+      rw [reconstruction_natCast_representative L]
 
 /-- 本文の境界の代表の七等号。末尾の次の座標は零で、その代表も零である。 -/
 theorem reconstruction_horizontal_boundary_successor_val (L : ℕ) [NeZero L]
@@ -520,7 +529,7 @@ theorem reconstruction_horizontal_boundary_successor_val (L : ℕ) [NeZero L]
   have hcast : j + 1 = (0 : ZMod L) := by
     calc
       j + 1 = (j.val : ZMod L) + 1 :=
-        congrArg (· + 1) (ZMod.natCast_zmod_val j).symm
+        congrArg (· + 1) (reconstruction_natCast_representative L j).symm
       _ = (j.val : ZMod L) + ((1 : ℕ) : ZMod L) := by rw [Nat.cast_one]
       _ = ((j.val + 1 : ℕ) : ZMod L) := (Nat.cast_add j.val 1).symm
       _ = (L : ZMod L) := congrArg (fun n : ℕ => (n : ZMod L)) hj
@@ -544,7 +553,7 @@ theorem reconstructedEdgeSet_horizontal_prefix_sum_zero (L : ℕ) [NeZero L]
       invFun := fun z => ⟨z.val, z.val_lt⟩
       left_inv := fun c => Fin.ext (by
         simp only [ZMod.val_natCast, Nat.mod_eq_of_lt c.isLt])
-      right_inv := fun z => ZMod.natCast_zmod_val z }
+      right_inv := fun z => reconstruction_natCast_representative L z }
   calc
     H L = ∑ c ∈ Finset.range L,
         (if edgeOfRow L false i (c : ZMod L) ∈ reconstructedEdgeSet L A
@@ -596,7 +605,7 @@ theorem reconstructionPathParity_horizontal_boundary_difference (L : ℕ) [NeZer
     _ = f j.val := hprefix
     _ = (if edgeOfRow L false i j ∈ reconstructedEdgeSet L A then 1 else 0) := by
       dsimp [f]
-      rw [ZMod.natCast_zmod_val]
+      rw [reconstruction_natCast_representative L]
 
 /-- 人手証明の横向き辺についての道和の差。非境界と周期境界の二場合を合わせる。 -/
 theorem reconstructionPathParity_horizontal_difference (L : ℕ) [NeZero L]
@@ -714,7 +723,7 @@ theorem reconstructionPathParity_vertical_interior_difference (L : ℕ) [NeZero 
     _ = (V (i.val + 1) + H (i + 1) j.val) + (V i.val + H i j.val) := by rw [hrep]
     _ = ((V i.val + bv (i.val : ZMod L) 0) + H (i + 1) j.val) + (V i.val + H i j.val) := by
       rw [show V (i.val + 1) = V i.val + bv (i.val : ZMod L) 0 from Finset.sum_range_succ _ _]
-    _ = ((V i.val + bv i 0) + H (i + 1) j.val) + (V i.val + H i j.val) := by rw [ZMod.natCast_zmod_val]
+    _ = ((V i.val + bv i 0) + H (i + 1) j.val) + (V i.val + H i j.val) := by rw [reconstruction_natCast_representative L]
     _ = (V i.val + (bv i 0 + H (i + 1) j.val)) + (V i.val + H i j.val) := by rw [add_assoc (V i.val) (bv i 0)]
     _ = V i.val + ((bv i 0 + H (i + 1) j.val) + (V i.val + H i j.val)) := add_assoc _ _ _
     _ = V i.val + (((bv i 0 + H (i + 1) j.val) + V i.val) + H i j.val) := by rw [← add_assoc (bv i 0 + H (i + 1) j.val)]
@@ -731,7 +740,7 @@ theorem reconstructionPathParity_vertical_interior_difference (L : ℕ) [NeZero 
       congr 1
       exact Finset.sum_congr rfl (fun c _ => reconstruction_vertical_face_pair L A hEven i c)
     _ = bv i 0 + (f j.val + f 0) := congrArg (bv i 0 + ·) (sum_range_adjacent_pairs_char_two f j.val)
-    _ = bv i 0 + (bv i j + f 0) := by dsimp [f]; rw [ZMod.natCast_zmod_val]
+    _ = bv i 0 + (bv i j + f 0) := by dsimp [f]; rw [reconstruction_natCast_representative L]
     _ = bv i 0 + (bv i j + bv i 0) := by dsimp [f]; rw [Nat.cast_zero]
     _ = bv i 0 + (bv i 0 + bv i j) := congrArg (bv i 0 + ·) (add_comm _ _)
     _ = (bv i 0 + bv i 0) + bv i j := (add_assoc _ _ _).symm
@@ -752,7 +761,7 @@ theorem reconstructedEdgeSet_vertical_prefix_sum_zero (L : ℕ) [NeZero L]
       invFun := fun z => ⟨z.val, z.val_lt⟩
       left_inv := fun r => Fin.ext (by
         simp only [ZMod.val_natCast, Nat.mod_eq_of_lt r.isLt])
-      right_inv := fun z => ZMod.natCast_zmod_val z }
+      right_inv := fun z => reconstruction_natCast_representative L z }
   calc
     V L = ∑ r ∈ Finset.range L,
         (if edgeOfRow L true (r : ZMod L) 0 ∈ reconstructedEdgeSet L A
@@ -792,7 +801,7 @@ theorem reconstructionPathParity_vertical_boundary_difference (L : ℕ) [NeZero 
       _ = V L + bv (i.val : ZMod L) 0 := by rw [hi]
       _ = 0 + bv (i.val : ZMod L) 0 := congrArg (· + bv (i.val : ZMod L) 0) hperiod
       _ = bv (i.val : ZMod L) 0 := zero_add _
-      _ = bv i 0 := by rw [ZMod.natCast_zmod_val]
+      _ = bv i 0 := by rw [reconstruction_natCast_representative L]
   calc
     reconstructionPathParity L A (i + 1) j + reconstructionPathParity L A i j =
         (V (i + 1).val + H (i + 1) j.val) + (V i.val + H i j.val) := rfl
@@ -811,7 +820,7 @@ theorem reconstructionPathParity_vertical_boundary_difference (L : ℕ) [NeZero 
       congr 1
       exact Finset.sum_congr rfl (fun c _ => reconstruction_vertical_face_pair L A hSector.1 i c)
     _ = bv i 0 + (f j.val + f 0) := congrArg (bv i 0 + ·) (sum_range_adjacent_pairs_char_two f j.val)
-    _ = bv i 0 + (bv i j + f 0) := by dsimp [f]; rw [ZMod.natCast_zmod_val]
+    _ = bv i 0 + (bv i j + f 0) := by dsimp [f]; rw [reconstruction_natCast_representative L]
     _ = bv i 0 + (bv i j + bv i 0) := by dsimp [f]; rw [Nat.cast_zero]
     _ = bv i 0 + (bv i 0 + bv i j) := congrArg (bv i 0 + ·) (add_comm _ _)
     _ = (bv i 0 + bv i 0) + bv i j := (add_assoc _ _ _).symm

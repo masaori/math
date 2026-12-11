@@ -25,6 +25,7 @@ import notes_algebraic_eigenvalue_unused_claims from './notes/algebraic-eigenval
 import notes_algebraic_eigenvalue_unused_definitions from './notes/algebraic-eigenvalue-unused-definitions.ts'
 import notes_connected_graph_crossing_edge from './notes/connected-graph-crossing-edge.ts'
 import notes_critical_exponent from './notes/critical-exponent.ts'
+import notes_fisher_zero_claim_uses from './notes/fisher-zero-claim-uses.ts'
 import notes_fisher_zero_unused_claims from './notes/fisher-zero-unused-claims.ts'
 import notes_formal_square_root_archive from './notes/formal-square-root-archive.ts'
 import notes_free_entropy from './notes/free-entropy.ts'
@@ -48,6 +49,7 @@ export type AllNotes = [
   ...typeof notes_algebraic_eigenvalue_unused_definitions,
   ...typeof notes_connected_graph_crossing_edge,
   ...typeof notes_critical_exponent,
+  ...typeof notes_fisher_zero_claim_uses,
   ...typeof notes_fisher_zero_unused_claims,
   ...typeof notes_formal_square_root_archive,
   ...typeof notes_free_entropy,

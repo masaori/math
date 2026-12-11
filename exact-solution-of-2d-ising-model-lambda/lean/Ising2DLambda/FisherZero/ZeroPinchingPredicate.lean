@@ -36,13 +36,13 @@ noncomputable def zeroPinchingPredicate
 /-- `claim_distance_positive_on_fisher_zeros` の具体版。 -/
 theorem distanceSquaredToPositiveRational_ne_zero
     (data : RealClosedSubfieldData) {L : ℕ} [NeZero L]
-    {xi : Qbar} (hxi : xi ∈ FisherZeroSet L) (q : PositiveRational) :
-    distanceSquaredToRational data xi q.1 ≠ 0 := by
+    {xi : Qbar} (hxi : xi ∈ FisherZeroSet L) {q : ℚ} (hq : 0 < q) :
+    distanceSquaredToRational data xi q ≠ 0 := by
   intro hzero
-  have hxiq : xi = (q.1 : Qbar) :=
-    (distanceSquaredToRational_eq_zero_iff data xi q.1).mp hzero
-  have hnot : (q.1 : Qbar) ∉ FisherZeroSet L :=
-    positiveRational_not_mem_fisherZero L q.2
+  have hxiq : xi = (q : Qbar) :=
+    (distanceSquaredToRational_eq_zero_iff data xi q).mp hzero
+  have hnot : (q : Qbar) ∉ FisherZeroSet L :=
+    positiveRational_not_mem_fisherZero L hq
   apply hnot
   rw [← hxiq]
   exact hxi
