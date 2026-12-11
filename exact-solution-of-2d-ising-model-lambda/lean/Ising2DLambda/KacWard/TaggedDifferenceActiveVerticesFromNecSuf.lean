@@ -1,4 +1,6 @@
-/- 具体版の活動点が必要十分版の活動点の特殊化であることと、二つの相手が活動点に留まることの導出。 -/
+/- 具体版の活動点が必要十分版の活動点の特殊化であることと、二つの相手が活動点に留まることの導出。
+二つの相手が活動点に留まることは、必要十分版 `activeVertices_mates` を基準のマッチングと
+短い印の対の集合へ適用して得る。 -/
 import Ising2DLambda.KacWard.TaggedDifferenceActiveVertices
 import Ising2DLambda.KacWard.TaggedSymmetricDifferenceDegreeFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.TaggedDifferenceActiveVertices
@@ -51,7 +53,16 @@ theorem taggedDifference_active_mates_from_necSuf {L : ℕ}
       Ising2DLambda.NecSuf.KacWard.activeVertices D
         ⟨referenceLongPairs L, referenceLongMatching_isPerfectMatching L⟩
         (shortUnderlyingPairs t) := by
-  rw [← concreteTaggedActiveVertices_eq_activeVertices] at hi ⊢
-  exact taggedDifference_active_mates D t i hi
+  -- 具体版の相手と必要十分版の相手は、どちらも `i` を含む `D` の対の他方の端点である。
+  have hmate (M : PerfectMatching (OrientedEdge L)) :
+      perfectMatchingMate M i =
+        Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate M i :=
+    perfectMatchingMate_eq_of_pair M i _
+      (Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate_spec M i).1
+      (Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate_spec M i).2
+  rw [hmate, hmate]
+  exact Ising2DLambda.NecSuf.KacWard.activeVertices_mates D
+    ⟨referenceLongPairs L, referenceLongMatching_isPerfectMatching L⟩
+    (shortUnderlyingPairs t) i hi
 
 end Ising2DLambda.KacWard

@@ -206,4 +206,52 @@ theorem taggedMatching_recovers_matching_from_necSuf {L : ℕ} (z : Qbar)
       rw [localPairingMatching_mate, if_neg hh]
       exact (taggedMatching_mate_outside_complement z s D t ht hterm h hh).symm)
 
+/-- 短い印の回復: 印の付いた対の集合は、補集合の辺の上に第一の端点を持つ昇順対の集合である。
+昇順対の互いに交わらないことと、補集合の辺が短い対の端点でちょうど覆われること
+（`complement_iff_short_endpoint`）を必要十分版 `labels_eq_filter_of_endpoint_cover` へ渡す。 -/
+theorem taggedMatching_recovers_labels_from_necSuf {L : ℕ} (z : Qbar)
+    (s : SpinStructure) (D : PerfectMatching (OrientedEdge L))
+    (t : Finset (OrientedEdge L × OrientedEdge L))
+    (ht : t ⊆ matchingOrientedPairs D)
+    (hterm : matchingSignPolynomial D *
+      ((-1 : Polynomial Qbar) ^ t.card *
+        (∏ p ∈ matchingOrientedPairs D \ t, gaugedLongContribution z s p) *
+        (∏ p ∈ t, gaugedShortContribution z s p)) ≠ 0) :
+    t = localPairingMatchingShortPairs (taggedComplementEdges D t) D := by
+  classical
+  obtain ⟨hLong, _⟩ := taggedMatching_nonzero_term_support z s D t hterm
+  exact NecSuf.KacWard.labels_eq_filter_of_endpoint_cover
+    (matchingOrientedPairs D) t (fun x : OrientedEdge L => x.1 ∈ taggedComplementEdges D t)
+    ht
+    (fun p hp q hq x hxp hxq => matchingOrientedPairs_disjoint D hp hq hxp hxq)
+    (fun x => complement_iff_short_endpoint D t ht hLong x)
+
+/-- `claim_tagged_matching_label_recovery`: マッチングの回復と、必要十分版
+`labels_eq_filter_of_endpoint_cover` による短い印の回復を合わせる。 -/
+theorem taggedMatching_recovers_matching_and_labels_from_necSuf {L : ℕ} (z : Qbar)
+    (s : SpinStructure) (D : PerfectMatching (OrientedEdge L))
+    (t : Finset (OrientedEdge L × OrientedEdge L))
+    (ht : t ⊆ matchingOrientedPairs D)
+    (hterm : matchingSignPolynomial D *
+      ((-1 : Polynomial Qbar) ^ t.card *
+        (∏ p ∈ matchingOrientedPairs D \ t, gaugedLongContribution z s p) *
+        (∏ p ∈ t, gaugedShortContribution z s p)) ≠ 0)
+    (κ : OrientedEdge L → OrientedEdge L)
+    (hlocalSelected : ∀ h, h.1 ∈ taggedComplementEdges D t →
+      (κ h).1 ∈ taggedComplementEdges D t)
+    (hlocalInvolutive : ∀ h, h.1 ∈ taggedComplementEdges D t → κ (κ h) = h)
+    (hlocalNe : ∀ h, h.1 ∈ taggedComplementEdges D t → κ h ≠ h)
+    (hκ : ∀ h, h.1 ∈ taggedComplementEdges D t →
+      κ h = perfectMatchingMate D h) :
+    localPairingMatching (taggedComplementEdges D t) κ
+        hlocalSelected hlocalInvolutive hlocalNe = D ∧
+      localPairingMatchingShortPairs (taggedComplementEdges D t)
+        (localPairingMatching (taggedComplementEdges D t) κ
+          hlocalSelected hlocalInvolutive hlocalNe) = t := by
+  have hD := taggedMatching_recovers_matching_from_necSuf z s D t ht hterm κ
+    hlocalSelected hlocalInvolutive hlocalNe hκ
+  refine ⟨hD, ?_⟩
+  rw [hD]
+  exact (taggedMatching_recovers_labels_from_necSuf z s D t ht hterm).symm
+
 end Ising2DLambda.KacWard
