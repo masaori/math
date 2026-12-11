@@ -155,10 +155,9 @@ theorem oneSidedParallelReturn_step_unit_of_remainder (L : ℕ) (wh wv : ℤ)
 一歩の逆向き）を `oneSidedPeriodicLiftClosure_closed_unit_steps` へ代入する。 -/
 theorem oneSidedClosurePoint_unit_steps
     (m L : ℕ) [NeZero m] (base : ℤ → ℤ × ℤ) (wv wh k₀ : ℤ) (t c : ℕ)
-    (γ : ZMod m → OrientedEdge L)
-    (hstep : ∀ j : ℕ, j < m →
-      base ((j : ℤ) + 1) = base j + orientedEdgeLatticeStep (γ (j : ZMod m)))
-    (hend : base m = base 0 + windingShift L wv wh)
+    (hlift : ∀ k : ℤ,
+      let u := periodicPlaneLift m base L wv wh (k + 1) - periodicPlaneLift m base L wv wh k
+      u = (0, 1) ∨ u = (1, 0) ∨ u = (0, -1) ∨ u = (-1, 0))
     (hn : 0 < L * wh.natAbs + L * wv.natAbs)
     (hb : 0 < t * (wh.natAbs + wv.natAbs)) (hc : 0 < c) :
     ∀ j < oneSidedClosureLength m L wv wh t c,
@@ -213,7 +212,7 @@ theorem oneSidedClosurePoint_unit_steps
   have hu : ∀ i < c * m, |(p (i + 1)).1 - (p i).1| + |(p (i + 1)).2 - (p i).2| = 1 := by
     intro i _
     have he : k₀ + ((i + 1 : ℕ) : ℤ) = k₀ + i + 1 := by push_cast; ring
-    have h := periodicPlaneLift_step_unit_of_remainder m L base wv wh γ hstep hend (k₀ + i)
+    have h := hlift (k₀ + i)
     rw [← he] at h
     exact (latticeUnitStep_iff_abs_sum _ _).1 h
   have hv : ∀ i < b, |(q (i + 1)).1 - (q i).1| + |(q (i + 1)).2 - (q i).2| = 1 := by

@@ -9,6 +9,11 @@ import Ising2DLambda.KacWard.PlaneLiftIntegerBaseStep
 
 namespace Ising2DLambda.KacWard
 
+theorem directionUnitVector_unit (d : ZMod 4) :
+    directionUnitVector d = (0, 1) ∨ directionUnitVector d = (1, 0) ∨
+      directionUnitVector d = (0, -1) ∨ directionUnitVector d = (-1, 0) := by
+  fin_cases d <;> decide
+
 /-- `claim_periodic_plane_lift_step_displacement`。周期持ち上げの任意の一歩 `P̃_{h+1} - P̃_h` は、
 余り `[h]_{m+1}` 番目の元の辺の変位である。 -/
 theorem periodicPlaneLiftFromWalk_step_edgeDisplacement {L m : ℕ} [NeZero L]

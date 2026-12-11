@@ -2,6 +2,7 @@ import Ising2DLambda.KacWard.OneSidedClosureNonbacktracking
 import Ising2DLambda.KacWard.PeriodicPlaneLiftPeriodTurning
 import Ising2DLambda.KacWard.OneSidedClosurePointInjectiveFromWalk
 import Ising2DLambda.KacWard.PlaneSimpleCycleTorusProjection
+import Ising2DLambda.KacWard.PeriodicPlaneLiftStepDisplacement
 
 namespace Ising2DLambda.KacWard
 
@@ -21,13 +22,15 @@ theorem oneSidedClosureFromWalk_unit_steps {L m : ℕ} [NeZero L]
       W (j + 1) - W j = (1, 0) ∨
       W (j + 1) - W j = (0, -1) ∨
       W (j + 1) - W j = (-1, 0) := by
-  have hstep (j : ℕ) (hj : j < m + 1) :
-      planeLiftIntegerBase γ ((j : ℤ) + 1) =
-        planeLiftIntegerBase γ j +
-          orientedEdgeLatticeStep (γ ⟨(j : ZMod (m + 1)).val,
-            ZMod.val_lt (j : ZMod (m + 1))⟩) := by
-    simpa [ZMod.val_natCast, Nat.mod_eq_of_lt hj] using
-      planeLiftIntegerBase_step γ j hj
+  -- 周期持ち上げの任意の一歩は元の辺の変位であり（`claim_periodic_plane_lift_step_displacement`）、
+  -- 変位は方向の単位ベクトルである（`claim_displacement_is_direction_unit`）
+  have hlift (k : ℤ) :
+      let u := periodicPlaneLiftFromWalk γ (k + 1) - periodicPlaneLiftFromWalk γ k
+      u = (0, 1) ∨ u = (1, 0) ∨ u = (0, -1) ∨ u = (-1, 0) := by
+    simp only
+    rw [periodicPlaneLiftFromWalk_step_edgeDisplacement γ hγ k,
+      orientedEdgeLatticeStep_eq_directionUnitVector]
+    exact directionUnitVector_unit _
   have hsum : 0 < (horizontalDirectedWindingNumber γ).natAbs +
       (verticalDirectedWindingNumber γ).natAbs := by
     by_contra h
@@ -37,9 +40,7 @@ theorem oneSidedClosureFromWalk_unit_steps {L m : ℕ} [NeZero L]
       Int.natAbs_eq_zero.mp (by omega)
     exact hwind (Prod.ext hh hv)
   exact oneSidedClosurePoint_unit_steps (m + 1) L (planeLiftIntegerBase γ)
-    (verticalDirectedWindingNumber γ) (horizontalDirectedWindingNumber γ) k₀ t c
-    (fun j => γ ⟨j.val, ZMod.val_lt j⟩) hstep
-    (planeLiftIntegerBase_endpoint γ hγ)
+    (verticalDirectedWindingNumber γ) (horizontalDirectedWindingNumber γ) k₀ t c hlift
     (by rw [← Nat.mul_add]; exact Nat.mul_pos (NeZero.pos L) hsum)
     (Nat.mul_pos ht hsum) hc
 

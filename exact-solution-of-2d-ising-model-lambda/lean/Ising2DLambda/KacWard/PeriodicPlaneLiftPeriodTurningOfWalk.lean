@@ -15,11 +15,6 @@ theorem unitStepDirection_directionUnitVector (d : ZMod 4) :
     unitStepDirection (directionUnitVector d) = d := by
   fin_cases d <;> decide
 
-theorem directionUnitVector_unit (d : ZMod 4) :
-    directionUnitVector d = (0, 1) ∨ directionUnitVector d = (1, 0) ∨
-      directionUnitVector d = (0, -1) ∨ directionUnitVector d = (-1, 0) := by
-  fin_cases d <;> decide
-
 /-- 剰余類で添字付けた隣接方向対の回転数の和は、循環総回転数（`def_total_turning` の和と閉じ目の一歩、
 `def_cyclic_total_turning`）である。各項は一歩の回転数（`def_step_turning`）を方向対で読んだもの。 -/
 theorem sum_zmod_directionPairTurning_eq_cyclicTotalTurning {L m : ℕ} [NeZero L]
