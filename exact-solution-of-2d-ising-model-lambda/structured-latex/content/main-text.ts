@@ -87706,6 +87706,8 @@ H_{a,b}(\gamma)&=0
                       "Ising2DLambda.KacWard.interiorCellsOfWalk_boundaryVertex_two_incident_edges",
                       "Ising2DLambda.KacWard.vertexSimpleWalk_step_interior_side",
                       "Ising2DLambda.NecSuf.KacWard.boundary_step_interior_side",
+                      "Ising2DLambda.NecSuf.KacWard.boundary_step_interior_side_cases_necSuf",
+                      "Ising2DLambda.KacWard.vertexSimpleWalk_step_interior_side_from_necSuf",
                       "Ising2DLambda.KacWard.boundaryVertex_consecutive_sides_eq",
                       "Ising2DLambda.NecSuf.KacWard.boundary_vertex_side_propagation_necSuf",
                       "Ising2DLambda.KacWard.boundaryVertex_consecutive_sides_eq_from_necSuf",
