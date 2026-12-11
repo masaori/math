@@ -11,20 +11,20 @@
   標本点は小区画 C_{L,k,l} に属し、座標の差は h_L 以下                 `cell_sample_close`
   |I − h_L²Σf_q(t)| = |Σ_{k,l}∫_{C_{L,k,l}}(f_q(x) − f_q(t))dx|
     ≤ Σ∫|f_q(x) − f_q(t)| ≤ ε/(8π²)·Σ area(C_{L,k,l}) = ε/2           `shiftedAngleRiemannSum_error_le`
-  一様連続性で η、Archimedes 性で 2π/L₀ < η、全ての L ≥ L₀ で誤差 < ε  `shiftedAngleRiemannSum_tendsto`
+  一様連続性（def_real_square_uniform_continuity）で η、Archimedes 性で 2π/L₀ < η、
+    全ての L ≥ L₀ で誤差 < ε                                         `shiftedAngleRiemannSum_tendsto`
 
 脱出理由: 連続極限（実数の角の格子和と Riemann 積分、辺長を無限大へ送る極限）。
 `f_q` の連続性は `claim_dispersion_angle_log_continuous` の具体版 `dispersion_angle_log_continuous` を引く。
 積分は mathlib の区間積分の累次積分で、小区画への分割は隣接区間の積分の和
 （`sum_integral_adjacent_intervals`）、片方の変数で積分した関数の連続性は
-`continuous_parametric_intervalIntegral_of_continuous'`、一様連続性は Heine–Cantor
-（`IsCompact.uniformContinuousOn_of_continuous`）である。
+`continuous_parametric_intervalIntegral_of_continuous'` である。一様連続性は
+`def_real_square_uniform_continuity` の具体版 `square_uniform_continuity` を引く。
 必要十分版の定理・定義は使わない。
 -/
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.Order.Compact
 import Ising2DLambda.RealEscape.DispersionAngleLogContinuous
+import Ising2DLambda.RealEscape.SquareUniformContinuity
 import Ising2DLambda.KacWard.Basic
 
 namespace Ising2DLambda.RealEscape
@@ -201,13 +201,10 @@ theorem shiftedAngleRiemannSum_tendsto (q : ℚ) (hq0 : 0 < q) (hq1 : q < 1) (s 
   rw [Metric.tendsto_atTop]
   intro ε hε
   have hpi : 0 < Real.pi ^ 2 := by positivity
-  -- claim_dispersion_angle_log_continuous と [0,2π]² のコンパクト性から一様連続
-  have hunif : UniformContinuousOn (dispersionAngleLog q hq0 hq1)
-      (Set.Icc 0 (2 * Real.pi) ×ˢ Set.Icc 0 (2 * Real.pi)) :=
-    (isCompact_Icc.prod isCompact_Icc).uniformContinuousOn_of_continuous
-      (dispersion_angle_log_continuous q hq0 hq1).2.continuousOn
+  -- claim_dispersion_angle_log_continuous の連続性と def_real_square_uniform_continuity から、
   -- |f_q(x) − f_q(y)| < ε/(8π²) となる η
-  obtain ⟨η, hη, hu⟩ := Metric.uniformContinuousOn_iff.1 hunif (ε / (8 * Real.pi ^ 2))
+  obtain ⟨η, hη, hu⟩ := square_uniform_continuity (dispersionAngleLog q hq0 hq1)
+    (dispersion_angle_log_continuous q hq0 hq1).2 0 (2 * Real.pi) (ε / (8 * Real.pi ^ 2))
     (by positivity)
   -- 自然数の Archimedes 性から 2π/L₀ < η
   obtain ⟨L₀, hL₀⟩ := exists_nat_gt (2 * Real.pi / η)
@@ -224,8 +221,9 @@ theorem shiftedAngleRiemannSum_tendsto (q : ℚ) (hq0 : 0 < q) (hq1 : q < 1) (s 
           rw [angleStep, div_lt_iff₀ hL₀pos]; rw [div_lt_iff₀ hη] at hL₀; linarith
   have hbound := shiftedAngleRiemannSum_error_le q hq0 hq1 s L hLpos (ε / (8 * Real.pi ^ 2))
     (fun x hx y hy hxy => by
-      rw [← Real.dist_eq]
-      exact (hu x hx y hy (lt_of_le_of_lt hxy hstep)).le)
+      refine (hu x hx y hy ?_).le
+      rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq] at hxy
+      exact lt_of_le_of_lt hxy hstep)
   rw [Real.dist_eq, abs_sub_comm]
   calc _ ≤ (2 * Real.pi) ^ 2 * (ε / (8 * Real.pi ^ 2)) := hbound
     _ = ε / 2 := by field_simp; ring

@@ -105581,6 +105581,38 @@ B_q(\theta_1,\theta_2)
                 {
                   role: "prerequisiteDefinition",
                   element: {
+                    id: "real_escape_def_real_square_uniform_continuity",
+                    kind: "definition",
+                    title: { text: "閉じた正方形上の連続関数の一様連続性（実数体への脱出: 連続極限）" },
+                    labels: ["def_real_square_uniform_continuity"],
+                    habitat: "R",
+                    realEscape:
+                      "連続極限。辺長を無限大へ送るとき小区画の上の誤差を一様に抑えるため、閉じた正方形の上の連続関数が一様連続であること（Heine--Cantor の定理）を、実数体の完備性から導く一般論として証明せずに呼び出す。",
+                    lean: [
+                      "Ising2DLambda.RealEscape.square_uniform_continuity",
+                    ],
+                    statement: [
+                      paragraph([
+                        "連続関数 ", math(String.raw`g:\mathbb R^2\to\mathbb R`), " と実数 ",
+                        math(String.raw`\alpha\le\beta`), " について、次の性質を ", math(String.raw`g`),
+                        " の閉じた正方形 ", math(String.raw`[\alpha,\beta]^2`), " の上の**一様連続性**と呼ぶ。",
+                      ]),
+                      displayMath(String.raw`\forall\varepsilon\in\mathbb R_{>0}\ \exists\eta\in\mathbb R_{>0}\ \forall x,y\in[\alpha,\beta]^2:\
+\max_{j\in\{1,2\}}|x_j-y_j|<\eta\ \Rightarrow\ |g(x)-g(y)|<\varepsilon`),
+                      paragraph([
+                        "本文は、連続関数 ", math(String.raw`g:\mathbb R^2\to\mathbb R`),
+                        " がどの閉じた正方形 ", math(String.raw`[\alpha,\beta]^2`),
+                        " の上でも一様連続であること（閉じた有界な集合の上の連続関数は一様連続であるという Heine--Cantor の定理）を、",
+                        "一般論として定義せずに用いる（本文に証明を置かない）。",
+                        "Lean の対応先は mathlib の ", math(String.raw`\texttt{IsCompact.uniformContinuousOn\_of\_continuous}`),
+                        " である。",
+                      ]),
+                    ],
+                  },
+                },
+                {
+                  role: "prerequisiteDefinition",
+                  element: {
                     id: "real_escape_def_real_sequence_limit",
                     kind: "definition",
                     title: { text: "実数列の収束と極限（実数体への脱出: 連続極限）" },
@@ -105702,9 +105734,10 @@ t^{a,b}_{L,k,l}:=\bigl(h_L(k+a/2),h_L(l+b/2)\bigr)\in[0,2\pi]^2`),
                   paragraph([
                     "次に ", math(String.raw`I:=\int_0^{2\pi}\!\int_0^{2\pi}f_q(\theta_1,\theta_2)\,d\theta_2\,d\theta_1`),
                     " と置く。", ref("claim_dispersion_angle_log_continuous"), " により ",
-                    math(String.raw`f_q`), " はコンパクトな正方形 ", math(String.raw`[0,2\pi]^2`),
-                    " 上で一様連続であり、", ref("def_real_interval_integral"), " の二重の区間積分 ", math(String.raw`I`), " が定まる。任意の実数 ",
-                    math(String.raw`\varepsilon>0`), " を取る。一様連続性から、",
+                    math(String.raw`f_q`), " は連続なので、", ref("def_real_square_uniform_continuity"),
+                    " により閉じた正方形 ", math(String.raw`[0,2\pi]^2`),
+                    " の上で一様連続であり、", ref("def_real_interval_integral"), " の二重の区間積分 ", math(String.raw`I`), " が定まる。任意の実数 ",
+                    math(String.raw`\varepsilon>0`), " を取る。", ref("def_real_square_uniform_continuity"), " の一様連続性から、",
                     math(String.raw`x,y\in[0,2\pi]^2`), " が ",
                     math(String.raw`\max_{j\in\{1,2\}}|x_j-y_j|<\eta`),
                     " を満たせば ", math(String.raw`|f_q(x)-f_q(y)|<\varepsilon/(8\pi^2)`),

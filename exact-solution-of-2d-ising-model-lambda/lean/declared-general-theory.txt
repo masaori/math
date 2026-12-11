@@ -13,3 +13,5 @@ MvPolynomial.eval₂Hom	def_qbar_multivariate_point_value
 # mathlib の素因数分解からそれを取り出すのは存在と一意性の二つの宣言だけで、指数・有限積表示・加法性は本文どおりその二つから示す。
 Nat.factorization	def_prime_exponent	Ising2DLambda.FreeEntropy.fundamentalTheoremOfArithmetic_exists
 Nat.factorization	def_prime_exponent	Ising2DLambda.FreeEntropy.fundamentalTheoremOfArithmetic_unique
+# 閉じた正方形の上の連続関数の一様連続性（Heine--Cantor の定理）は、本文が実数体への脱出の章で一般論として定義せずに用いる。
+UniformContinuousOn	def_real_square_uniform_continuity	Ising2DLambda.RealEscape.square_uniform_continuity

@@ -89,7 +89,6 @@ theorem rationalOfLog_logRat_add_log_two {M : ℚ} (hM : 0 < M) :
 theorem realizeRational_scaled_lower (L : ℕ) [NeZero L] {M : ℚ} (hM : 0 < M) :
     realizeRational (((1 : ℚ) / ((L : ℚ) ^ 2)) • toRational (logRat M - 2 • logRat 2))
       = (1 / ((L : ℝ) ^ 2)) * Real.log ((M : ℚ) : ℝ) - 2 * ((1 / ((L : ℝ) ^ 2)) * Real.log 2) := by
-  have hMr : (0 : ℝ) < ((M : ℚ) : ℝ) := Rat.cast_pos.mpr hM
   calc
     realizeRational (((1 : ℚ) / ((L : ℚ) ^ 2)) • toRational (logRat M - 2 • logRat 2))
         = (1 / ((L : ℝ) ^ 2)) * Real.log ((rationalOfLog (logRat M - 2 • logRat 2) : ℚ) : ℝ) :=
@@ -97,11 +96,17 @@ theorem realizeRational_scaled_lower (L : ℕ) [NeZero L] {M : ℚ} (hM : 0 < M)
     _ = (1 / ((L : ℝ) ^ 2)) * Real.log (((M / 4 : ℚ)) : ℝ) := by
           rw [rationalOfLog_logRat_sub_two_log_two hM]    -- rat_Λ(log M − 2ℓ₂) = M/4
     _ = (1 / ((L : ℝ) ^ 2)) * (Real.log ((M : ℚ) : ℝ) - 2 * Real.log 2) := by
-          -- 実対数の積法則: log_ℝ(M/4) = log_ℝ M − log_ℝ 4 = log_ℝ M − 2 log_ℝ 2
-          rw [Rat.cast_div, Real.log_div (ne_of_gt hMr) (by norm_num)]
-          have h4 : ((4 : ℚ) : ℝ) = (2 : ℝ) ^ 2 := by norm_num
-          rw [h4, Real.log_pow]
-          push_cast; ring
+          -- 実対数の積法則（def_real_logarithm の realLog_mul）:
+          -- log_ℝ M = log_ℝ(M/4) + log_ℝ 4、log_ℝ 4 = log_ℝ 2 + log_ℝ 2
+          have hM4r : (0 : ℝ) < ((M / 4 : ℚ) : ℝ) := by rw [Rat.cast_div]; positivity
+          have hsplit := realLog_mul ⟨((M / 4 : ℚ) : ℝ), hM4r⟩ ⟨4, by norm_num⟩
+          have hfour := realLog_mul ⟨2, by norm_num⟩ ⟨2, by norm_num⟩
+          simp only [realLog] at hsplit hfour
+          have hM' : ((M / 4 : ℚ) : ℝ) * 4 = ((M : ℚ) : ℝ) := by push_cast; ring
+          have h22 : (2 : ℝ) * 2 = 4 := by norm_num
+          simp only [hM', h22] at hsplit hfour
+          rw [hfour] at hsplit
+          rw [hsplit]; ring
     _ = (1 / ((L : ℝ) ^ 2)) * Real.log ((M : ℚ) : ℝ) - 2 * ((1 / ((L : ℝ) ^ 2)) * Real.log 2) := by
           ring                                            -- ℝ の四則
 
@@ -117,9 +122,12 @@ theorem realizeRational_scaled_upper (L : ℕ) [NeZero L] {M : ℚ} (hM : 0 < M)
     _ = (1 / ((L : ℝ) ^ 2)) * Real.log (((2 * M : ℚ)) : ℝ) := by
           rw [rationalOfLog_logRat_add_log_two hM]        -- rat_Λ(log M + ℓ₂) = 2M
     _ = (1 / ((L : ℝ) ^ 2)) * (Real.log 2 + Real.log ((M : ℚ) : ℝ)) := by
-          -- 実対数の積法則
-          rw [Rat.cast_mul, Real.log_mul (by norm_num) (ne_of_gt hMr)]
-          push_cast; ring
+          -- 実対数の積法則（def_real_logarithm の realLog_mul）
+          have hsplit := realLog_mul ⟨2, by norm_num⟩ ⟨((M : ℚ) : ℝ), hMr⟩
+          simp only [realLog] at hsplit
+          have h2M : (2 : ℝ) * ((M : ℚ) : ℝ) = ((2 * M : ℚ) : ℝ) := by push_cast; ring
+          simp only [h2M] at hsplit
+          rw [hsplit]
     _ = (1 / ((L : ℝ) ^ 2)) * Real.log ((M : ℚ) : ℝ) + (1 / ((L : ℝ) ^ 2)) * Real.log 2 := by
           ring                                            -- ℝ の四則
 

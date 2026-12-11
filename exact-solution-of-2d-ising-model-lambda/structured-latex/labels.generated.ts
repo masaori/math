@@ -1112,6 +1112,7 @@ export const ALL_LABELS = [
   "def_real_pi",
   "def_real_sequence_limit",
   "def_real_sine",
+  "def_real_square_uniform_continuity",
   "def_reference_long_pairs",
   "def_residue_addition_notation",
   "def_residue_maps",

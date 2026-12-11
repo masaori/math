@@ -83,6 +83,7 @@ targets=(
   Ising2DLambda.KacWard.transpositionInversionSet_eq
   Ising2DLambda.KacWard.finiteTranspositionPerm_comm
   Ising2DLambda.KacWard.finiteTransposition_sign_from_necSuf
+  Ising2DLambda.RealEscape.square_uniform_continuity
   Ising2DLambda.RealEscape.dispersion_minimum_self_dual_point
   Ising2DLambda.NecSuf.RealEscape.dispersion_minimum_self_dual_point_necSuf
   Ising2DLambda.RealEscape.dispersion_minimum_self_dual_point_from_necSuf
