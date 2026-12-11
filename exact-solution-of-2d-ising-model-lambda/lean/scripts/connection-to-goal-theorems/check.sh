@@ -88,7 +88,7 @@ else
 fi
 discard_new="$(LC_ALL=C comm -23 "$tmp/discard-now.txt" "$tmp/discard-ledger.txt")"
 discard_stale="$(LC_ALL=C comm -13 "$tmp/discard-now.txt" "$tmp/discard-ledger.txt")"
-echo "Ising2DLambda: 具体版の本体で、定数を含む値を使わずに捨てる束縛: $(wc -l < "$tmp/discard-now.txt" | tr -d ' ')"
+echo "Ising2DLambda: 具体版の本体で、ほかの宣言への依存を作る値を使わずに捨てる束縛: $(wc -l < "$tmp/discard-now.txt" | tr -d ' ')"
 discard_status=0
 if [ -n "$discard_new" ]; then
   echo "NG: 台帳に無い、使わずに捨てる束縛がある（束縛を消すか、本体で使う。依存を作るために置かない）:" >&2
