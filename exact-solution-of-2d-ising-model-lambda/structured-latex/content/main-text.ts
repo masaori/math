@@ -7497,9 +7497,9 @@ z^{n}
                                 "）。",
                               ]),
                               displayMath(String.raw`\begin{aligned}
-w^{0}&=1
+(w^{0})^{n}&=1^{n}
 &&\bigl(\because\ \blkref{def_root_of_unity_set}\ \text{の約束}\ y^{0}=1\bigr)\\
-1^{n}&=1
+&=1
 &&\bigl(\because\ \text{単位元の反復積は単位元である}\bigr)
 \end{aligned}`),
                               paragraph([
@@ -7511,7 +7511,7 @@ w^{0}&=1
                                 "）による。よって ",
                                 ref("def_root_of_unity_set"),
                                 " により ",
-                                math(String.raw`w^{0}=1\in\mu_{n}`),
+                                math(String.raw`w^{0}\in\mu_{n}`),
                                 " である。",
                               ]),
                               paragraph([
