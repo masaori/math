@@ -3,7 +3,7 @@
 「頂点単純閉路の位相因子はトーラスの巻き付き二次符号に等しい」
 （`claim_vertex_simple_orbit_quadratic_sign`）の具体版。
 
-`ζ_8` は `z ^ 4 = -1` を満たす `z : Qbar` で受ける（`claim_closed_walk_rotation_phase` の具体版と同じ）。
+`ζ_8` は `z ^ 4 = -1` を満たす `z : Qbar` で受ける（`taggedCyclePhase_eq_turning` と同じ）。
 切断線偶奇 `h(γ), v(γ) ∈ {0, 1}` は自然数で、巻き付き二次符号 `χ_{a,b}` の引数へは `decide (· = 1)` で渡す。
 人手証明と同じ二場合に分ける。
 - `(h, v) = (0, 0)`: `claim_vertex_simple_cycle_turning_by_seam_parity` の具体版から `t∘(γ) ∈ {4, -4}`、

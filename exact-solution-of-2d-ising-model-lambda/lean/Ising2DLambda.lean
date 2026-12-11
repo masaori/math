@@ -1228,7 +1228,6 @@ import Ising2DLambda.NecSuf.KacWard.VertexwiseCrossingNumber
 import Ising2DLambda.KacWard.VertexwiseCrossingNumber
 import Ising2DLambda.NecSuf.KacWard.VertexAxisStraightVisitCount
 import Ising2DLambda.KacWard.VertexAxisStraightVisitCount
-import Ising2DLambda.NecSuf.KacWard.CrossingNumberDouble
 import Ising2DLambda.KacWard.CrossingNumberDouble
 import Ising2DLambda.NecSuf.KacWard.CrossingNumberVertexDecomposition
 import Ising2DLambda.KacWard.CrossingNumberVertexDecomposition

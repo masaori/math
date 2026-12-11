@@ -15,13 +15,13 @@
                                                          `taggedCycleFinWalk_closed`
   γ_C の無向辺は相異なる（claim_projected_cycle_distinct_edges）
                                                          `taggedCycleFinWalk_injective`
-  回転位相積は循環総回転数の冪（claim_closed_walk_rotation_phase）
+  回転位相積は循環総回転数の冪（claim_tagged_matching_quadratic_crossing_weight の証明の段）
                                                          `rotationPhase_eq_zpow_stepTurning`・
                                                          `taggedCyclePhase_eq_turning`
   位相と二次符号（claim_edge_distinct_walk_quadratic_sign を各閉路へ適用）
                                                          `taggedCyclePhase_quadraticSign`
 
-`claim_closed_walk_rotation_phase` の一行は、隣接二辺の回転位相 `ρ(e, f)` が一歩の回転数 `t(e, f)` の
+`claim_tagged_matching_quadratic_crossing_weight` の証明の「隣接二辺の回転位相は一歩の回転数の冪である」の段は、隣接二辺の回転位相 `ρ(e, f)` が一歩の回転数 `t(e, f)` の
 `ζ_8` 冪であること（方向番号が一歩の回転数だけ進むこと `step_advances_direction` から読む）と、整数指数の加法則で行う。
 住処は有限集合・`ℕ`・`ℤ`・`Qbar` で、ℝ / ℂ は現れない。必要十分版を呼ばない。
 -/
@@ -167,7 +167,7 @@ theorem taggedCycleFinWalk_injective (i : TaggedActive D t) (n : ℕ)
     rw [hk]; exact s.isLt
   exact Fin.ext (hdist r.val s.val hr hs hrs)
 
-/-- `claim_closed_walk_rotation_phase` を一つの閉路へ当てた形:
+/-- `claim_tagged_matching_quadratic_crossing_weight` の証明の、一つの閉路の回転位相の積を回転数で書く段:
     `Π_{r<k_C} ε(w_{r+1}) ρ(w_r, w_{r+1}) = (Π_r ε(γ_C(r))) ζ_8^{t_∘(γ_C)}`。 -/
 theorem taggedCyclePhase_eq_turning [NeZero L] {z : Qbar} (hz : z ≠ 0) (s : SpinStructure)
     (m : TaggedActive D t) (n : ℕ) (hn : taggedCycleLength D t m = n + 1)

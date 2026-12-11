@@ -12,7 +12,7 @@ import Ising2DLambda.KacWard.TaggedMatchingEvenComplement
 * `localPairing_signed_sum_eq_one`: 頂点ごとの計算
   `∑_{κ_v∈𝒦(S_v(P))} (-1)^{c_v(κ_v)} = 1`。
 * `localPairingFamilies_signed_sum_eq_one`: `t_P` の定義と整数の冪の法則、
-  `claim_vertex_local_pairing_product` の直積と有限和の分配律、頂点ごとの計算、乗法単位元。
+  `def_vertex_local_pairing_choices` の直積と有限和の分配律、頂点ごとの計算、乗法単位元。
 -/
 
 namespace Ising2DLambda.KacWard
@@ -148,7 +148,7 @@ theorem localPairingFamilies_signed_sum_eq_one {L : ℕ} [NeZero L]
           rw [localPairingCrossingCount, Finset.prod_pow_eq_pow_sum]
     _ = ∏ v : Vertex L, ∑ κv ∈ localPairingChoices (selectedPortNumbers P v),
           (-1 : ℤ) ^ localPairingCrossingIndicator (selectedPortNumbers P v) κv := by
-          -- `claim_vertex_local_pairing_product` の直積と有限和の分配律
+          -- `def_vertex_local_pairing_choices` の直積と有限和の分配律
           rw [vertexLocalPairingChoices, Finset.prod_univ_sum]
     _ = ∏ _v : Vertex L, (1 : ℤ) := by
           -- 頂点ごとの計算

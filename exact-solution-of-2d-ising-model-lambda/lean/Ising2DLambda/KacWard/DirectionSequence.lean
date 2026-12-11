@@ -3,7 +3,7 @@
 二区間の列・余りによる反復と、整数値の重みの内部和 `I_n` と循環隣接和 `C_n` の具体版。
 
 本文（`claim_four_part_adjacent_sum`・`claim_repeated_adjacent_sum_difference`・
-`claim_reversed_parallel_staircase_turning_zero`）は、列を `ℕ` 上の写像として扱い、
+`claim_negated_parallel_staircase_turning_zero`）は、列を `ℕ` 上の写像として扱い、
 重みの値を ℤ に取る。ここでも値を ℤ に固定する。列の項の型は、本文が整数ベクトルの列にも
 方向の列にも同じ記法を使うので、型の引数として受け取る。必要十分版は import しない。
 -/

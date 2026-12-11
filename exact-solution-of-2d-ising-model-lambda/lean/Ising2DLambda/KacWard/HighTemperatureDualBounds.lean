@@ -23,7 +23,7 @@
     `≤ ½ Σ M^abs_L(q)`（`M^abs_L(q)` は四つの絶対値の最大）
     `= 2 M^abs_L(q)`（`|𝒮| = 4`、`def_spin_structures`）
 
-人手証明の残り（`claim_signed_even_subgraph_duality_sign` を `x = q` で評価して
+人手証明の残り（`claim_signed_even_subgraph_duality_up_to_sign` を `x = q` で評価して
 `(1+q)^{2L²}/2^{L²} M_L(t) = M^abs_L(q)` を得、下界を `¼ M^abs_L(q)` に書き直すこと）は、
 自己双対変換の符号の具体版を引いて合成する段で与える。
 必要十分版の定理・定義は使わない。住処は ℚ（四つの値の符号の判定だけ実閉部分体 R ⊂ Qbar を通る）。

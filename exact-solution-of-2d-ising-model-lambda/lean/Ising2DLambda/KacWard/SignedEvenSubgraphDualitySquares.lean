@@ -49,9 +49,9 @@ theorem onePlusX_ratFunc_ne_zero : (1 + RatFunc.X : RatFunc Qbar) ≠ 0 := by
 theorem dualityDenominatorCleared_ratFunc (n : ℕ) (p : QbarPoly) (hn : p.natDegree ≤ n) :
     algebraMap QbarPoly (RatFunc Qbar) (dualityDenominatorCleared n p) =
       (1 + RatFunc.X) ^ n *
-        Polynomial.aeval ((1 - RatFunc.X) / (1 + RatFunc.X) : RatFunc Qbar) p := by
+        p.eval₂ RatFunc.C ((1 - RatFunc.X) / (1 + RatFunc.X) : RatFunc Qbar) := by
   have hX : (1 + RatFunc.X : RatFunc Qbar) ≠ 0 := onePlusX_ratFunc_ne_zero
-  rw [dualityDenominatorCleared, map_sum, Polynomial.aeval_eq_sum_range' (Nat.lt_succ_of_le hn),
+  rw [dualityDenominatorCleared, map_sum, Polynomial.eval₂_eq_sum_range' RatFunc.C (Nat.lt_succ_of_le hn),
     Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j hj
@@ -60,7 +60,7 @@ theorem dualityDenominatorCleared_ratFunc (n : ℕ) (p : QbarPoly) (hn : p.natDe
       (1 + RatFunc.X) ^ (n - j) * (1 + RatFunc.X) ^ j := by
     rw [← pow_add, Nat.sub_add_cancel hjle]
   simp only [map_mul, map_pow, map_sub, map_add, map_one, RatFunc.algebraMap_X,
-    RatFunc.algebraMap_C, Algebra.smul_def, RatFunc.algebraMap_eq_C]
+    RatFunc.algebraMap_C, Polynomial.smul_eq_C_mul, RatFunc.algebraMap_eq_C]
   rw [hpow, div_pow]
   field_simp
 
@@ -84,7 +84,7 @@ theorem signedEvenSubgraphDuality_squares (L : ℕ) [NeZero L]
   have hX : (1 + RatFunc.X : RatFunc Qbar) ≠ 0 := onePlusX_ratFunc_ne_zero
   -- 本文: `F_L^{a,b} ∈ Qbar[x]` の式鎖
   have hF : ι (signedEvenSubgraphDualityCleared L (spinComponentFin s.1) (spinComponentFin s.2)) =
-      (1 + RatFunc.X) ^ (2 * L ^ 2) * Polynomial.aeval KW q :=
+      (1 + RatFunc.X) ^ (2 * L ^ 2) * q.eval₂ RatFunc.C KW :=
     dualityDenominatorCleared_ratFunc (2 * L ^ 2) q
       (Polynomial.natDegree_map_le.trans (signedEvenSubgraphPolynomial_natDegree_le L _ _))
   -- `claim_determinant_signed_even_subgraph_square`
@@ -96,28 +96,29 @@ theorem signedEvenSubgraphDuality_squares (L : ℕ) [NeZero L]
   have hcard : Fintype.card (FourierModePair L s) = L ^ 2 := fourierModePair_card_eq L s
   -- `claim_dispersion_kw_duality`
   have hfac : ∀ m : FourierModePair L s,
-      (1 + RatFunc.X) ^ 4 * Polynomial.aeval KW (dispersionPolynomial m.1.1 m.1.2) =
+      (1 + RatFunc.X) ^ 4 * (dispersionPolynomial m.1.1 m.1.2).eval₂ RatFunc.C KW =
         4 * ι (dispersionPolynomial m.1.1 m.1.2) := by
     intro m
     have h := dispersion_kw_duality RatFunc.X (RatFunc.C m.1.1) (RatFunc.C m.1.2) hX
     simp only [dispersionPolynomial, map_sub, map_add, map_mul, map_pow, map_one,
-      Polynomial.aeval_X, Polynomial.aeval_C, RatFunc.algebraMap_X, RatFunc.algebraMap_C,
+      Polynomial.eval₂_sub, Polynomial.eval₂_add, Polynomial.eval₂_mul, Polynomial.eval₂_pow,
+      Polynomial.eval₂_one, Polynomial.eval₂_ofNat, Polynomial.eval₂_X, Polynomial.eval₂_C, RatFunc.algebraMap_X, RatFunc.algebraMap_C,
       RatFunc.algebraMap_eq_C, map_inv₀, KW, ι]
     exact h
   apply RatFunc.algebraMap_injective Qbar
   change ι (_ ^ 2) = ι ((2 ^ (L ^ 2) * q) ^ 2)
   calc
     ι (signedEvenSubgraphDualityCleared L (spinComponentFin s.1) (spinComponentFin s.2) ^ 2)
-        = ((1 + RatFunc.X) ^ (2 * L ^ 2) * Polynomial.aeval KW q) ^ 2 := by
+        = ((1 + RatFunc.X) ^ (2 * L ^ 2) * q.eval₂ RatFunc.C KW) ^ 2 := by
           rw [map_pow, hF]
-    _ = (1 + RatFunc.X) ^ (4 * L ^ 2) * Polynomial.aeval KW d := by
-          rw [hsq, map_pow]
+    _ = (1 + RatFunc.X) ^ (4 * L ^ 2) * d.eval₂ RatFunc.C KW := by
+          rw [hsq, Polynomial.eval₂_pow]
           ring
     _ = (1 + RatFunc.X) ^ (4 * L ^ 2) *
-          ∏ m : FourierModePair L s, Polynomial.aeval KW (dispersionPolynomial m.1.1 m.1.2) := by
-          rw [hmode, map_prod]
+          ∏ m : FourierModePair L s, (dispersionPolynomial m.1.1 m.1.2).eval₂ RatFunc.C KW := by
+          rw [hmode, Polynomial.eval₂_finset_prod]
     _ = ∏ m : FourierModePair L s,
-          (1 + RatFunc.X) ^ 4 * Polynomial.aeval KW (dispersionPolynomial m.1.1 m.1.2) := by
+          (1 + RatFunc.X) ^ 4 * (dispersionPolynomial m.1.1 m.1.2).eval₂ RatFunc.C KW := by
           rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, hcard, ← pow_mul,
             mul_comm 4 (L ^ 2)]
     _ = ∏ m : FourierModePair L s, 4 * ι (dispersionPolynomial m.1.1 m.1.2) := by
