@@ -7,6 +7,7 @@
 import Ising2DLambda.KacWard.CrossingFreeContactSplitChildren
 import Ising2DLambda.NecSuf.KacWard.CrossingFreeContactSplitChildren
 import Ising2DLambda.NecSuf.KacWard.ContactSplitConnections
+import Ising2DLambda.NecSuf.KacWard.EdgeSimpleReconnection
 
 namespace Ising2DLambda.KacWard
 
@@ -200,5 +201,35 @@ theorem contactSplitWalkB_closed_from_necSuf (γ : Fin (m + 1) → OrientedEdge 
     exact Nat.mod_eq_of_lt k.isLt
   rw [hlast, ← hfirst, ← hk]
   exact hconn
+
+
+omit [NeZero L] in
+/-- 接触対の出辺交換が非後退であること（`contactSwappedExit_mem_nonbacktrackingSuccessors`）を、
+必要十分版 `reversal_avoidance_necSuf` から得る。向き付き辺 `(辺, 向き)` を
+`(辺, 向きの 0/1)` の整数の対へ送ると、反転は `(辺, 1 - 向き)` へ送られる。
+台の辺の一致から対の一致が従うことは、台の辺の相異性 `hinj` が与える。 -/
+theorem contactSwappedExit_mem_nonbacktrackingSuccessors_from_necSuf
+    (γ : Fin (m + 1) → OrientedEdge L)
+    (hγ : closedNonbacktrackingWalk γ) (hinj : Function.Injective fun r => (γ r).1)
+    {k l : Fin (m + 1)} (hcontact : orientedTarget (γ k) = orientedTarget (γ l)) :
+    γ (closedWalkSuccessor l) ∈ nonbacktrackingSuccessors (γ k) := by
+  let code : OrientedEdge L → Edge L × ℤ := fun e => (e.1, (e.2.toNat : ℤ))
+  have hcode_reversal (e : OrientedEdge L) :
+      code (reversal e) = ((code e).1, 1 - (code e).2) := by
+    rcases e with ⟨edge, direction⟩
+    cases direction <;> rfl
+  have hd : (code (γ k)).2 = 0 ∨ (code (γ k)).2 = 1 := by
+    cases (γ k).2 <;> simp [code]
+  have hcase : (code (γ (closedWalkSuccessor l))).1 = (code (γ k)).1 →
+      code (γ (closedWalkSuccessor l)) = code (γ k) := by
+    intro h
+    have hindex : closedWalkSuccessor l = k := hinj h
+    rw [hindex]
+  have havoid := Ising2DLambda.NecSuf.KacWard.reversal_avoidance_necSuf
+    (code (γ k)) (code (γ (closedWalkSuccessor l))) hd hcase
+  refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+    hcontact.trans (closedWalk_target_eq_source γ hγ l), fun hrev => ?_⟩
+  apply havoid
+  rw [hrev, hcode_reversal]
 
 end Ising2DLambda.KacWard
