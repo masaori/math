@@ -77318,6 +77318,7 @@ c_{\mathrm v}(e,d):=
                     lean: [
                       "Ising2DLambda.KacWard.signedEvenSubgraphPolynomial_eq_sectorSum",
                       "Ising2DLambda.NecSuf.KacWard.weightedSum_eq_sum_label_fibers_necSuf",
+                      "Ising2DLambda.KacWard.signedEvenSubgraphPolynomial_eq_sectorSum_from_necSuf",
                     ],
                     statement: [
                       paragraph([
