@@ -15381,19 +15381,14 @@ n
                     proof: [
                       paragraph(["ブロックを保たない ", math(String.raw`\sigma\in\operatorname{Perm}(\mathcal J)`), " を取る。否定の量化子を展開すると、ある ", math(String.raw`j\in\mathcal J`), " が存在して ", math(String.raw`b(\sigma(j))\ne b(j)`), " である。仮定より ", math(String.raw`B_{j,\sigma(j)}=0`), " となる。有限積をこの因子で分けると"]),
                       displayMath(String.raw`\begin{aligned}
-\prod_{i\in\mathcal J}B_{i,\sigma(i)}
-&=B_{j,\sigma(j)}\prod_{i\in\mathcal J\setminus\{j\}}B_{i,\sigma(i)}
-&&\bigl(\because\ \text{有限積から }j\text{ の因子を取り出す}\bigr)\\
-&=0\cdot\prod_{i\in\mathcal J\setminus\{j\}}B_{i,\sigma(i)}
-&&\bigl(\because\ b(j)\ne b(\sigma(j))\text{ とブロック外の零成分}\bigr)\\
-&=0
-&&\bigl(\because\ \overline{\mathbb Q}[x]\text{ の零元}\bigr)
-\end{aligned}`),
-                      displayMath(String.raw`\begin{aligned}
 \widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\sigma))}
 \prod_{i\in\mathcal J}B_{i,\sigma(i)}
-&=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\sigma))}\cdot0
-&&\bigl(\because\ \text{直前の積の等式}\bigr)\\
+&=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\sigma))}
+  B_{j,\sigma(j)}\prod_{i\in\mathcal J\setminus\{j\}}B_{i,\sigma(i)}
+&&\bigl(\because\ \text{有限積から }j\text{ の因子を取り出す}\bigr)\\
+&=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\sigma))}
+  0\prod_{i\in\mathcal J\setminus\{j\}}B_{i,\sigma(i)}
+&&\bigl(\because\ b(j)\ne b(\sigma(j))\text{ とブロック外の零成分}\bigr)\\
 &=0
 &&\bigl(\because\ \overline{\mathbb Q}[x]\text{ の零元}\bigr)
 \end{aligned}`),

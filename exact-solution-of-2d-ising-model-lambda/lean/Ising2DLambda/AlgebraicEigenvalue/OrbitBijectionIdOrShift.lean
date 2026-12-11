@@ -40,8 +40,10 @@ variable {L : ℕ} [NeZero L]
 theorem rowShift_orbitPreserving : OrbitPreserving L (rowShiftEquiv L) := by
   intro τ
   refine mem_rowShiftOrbit.mpr ⟨1, ?_⟩
-  -- S(τ) = S(S^[0](τ)) = S^[1](τ)
-  rfl
+  change rowShift L τ = rowShiftIterate L 1 τ
+  calc
+    rowShift L τ = rowShift L (rowShiftIterate L 0 τ) := by rfl
+    _ = rowShiftIterate L 1 τ := by rfl
 
 /-- 人手証明の主張の後半「任意の `O ∈ 𝒪_L` について `S↾_O ∈ 𝔅_O`」。
 
