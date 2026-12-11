@@ -1,5 +1,6 @@
 import Ising2DLambda.KacWard.SignedEvenSubgraphDualityPolynomiality
-import Ising2DLambda.KacWard.DispersionDualityFiniteProduct
+import Ising2DLambda.KacWard.DispersionKwDuality
+import Ising2DLambda.KacWard.DispersionModeProduct
 import Ising2DLambda.KacWard.DeterminantSignedEvenSubgraphSquare
 import Ising2DLambda.KacWard.TwistedModeCard
 
@@ -35,8 +36,37 @@ theorem fourierModePair_card_eq (L : ℕ) [NeZero L] (s : SpinStructure) :
   rw [Nat.card_coe_set_eq, Set.ncard_prod, hUcard, hWcard]
   ring
 
+/-- `1 + x ≠ 0` in `Qbar(x)`. -/
+theorem onePlusX_ratFunc_ne_zero : (1 + RatFunc.X : RatFunc Qbar) ≠ 0 := by
+  have h : (1 + Polynomial.X : QbarPoly) ≠ 0 := by
+    intro h
+    have := congrArg (fun p : QbarPoly => p.coeff 1) h
+    simp [Polynomial.coeff_one] at this
+  rw [← RatFunc.algebraMap_X, ← map_one (algebraMap QbarPoly (RatFunc Qbar)), ← map_add]
+  exact (map_ne_zero_iff _ (RatFunc.algebraMap_injective Qbar)).mpr h
+
+/-- 本文の一つ目の式鎖: 分母を払った多項式を有理関数体 `Qbar(x)` へ送ると `(1+x)^n p(KW(x))` である。 -/
+theorem dualityDenominatorCleared_ratFunc (n : ℕ) (p : QbarPoly) (hn : p.natDegree ≤ n) :
+    algebraMap QbarPoly (RatFunc Qbar) (dualityDenominatorCleared n p) =
+      (1 + RatFunc.X) ^ n *
+        Polynomial.aeval ((1 - RatFunc.X) / (1 + RatFunc.X) : RatFunc Qbar) p := by
+  have hX : (1 + RatFunc.X : RatFunc Qbar) ≠ 0 := onePlusX_ratFunc_ne_zero
+  rw [dualityDenominatorCleared, map_sum, Polynomial.aeval_eq_sum_range' (Nat.lt_succ_of_le hn),
+    Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j hj
+  have hjle : j ≤ n := Nat.le_of_lt_succ (Finset.mem_range.mp hj)
+  have hpow : (1 + RatFunc.X : RatFunc Qbar) ^ n =
+      (1 + RatFunc.X) ^ (n - j) * (1 + RatFunc.X) ^ j := by
+    rw [← pow_add, Nat.sub_add_cancel hjle]
+  simp only [map_mul, map_pow, map_sub, map_add, map_one, RatFunc.algebraMap_X,
+    RatFunc.algebraMap_C, Algebra.smul_def, RatFunc.algebraMap_eq_C]
+  rw [hpow, div_pow]
+  field_simp
+
 /-- The square identity for the actual signed subgraph polynomial, before
-extracting the sign. The equality is in `Qbar[X]`. -/
+extracting the sign. 本文の式鎖を有理関数体 `Qbar(x)` で辿り、多項式環から有理関数体への
+埋め込みの単射性で `Qbar[X]` の等式へ戻す。 -/
 theorem signedEvenSubgraphDuality_squares (L : ℕ) [NeZero L]
     (z : Qbar) (hz : z ^ 4 = -1) (s : SpinStructure) :
     (signedEvenSubgraphDualityCleared L (spinComponentFin s.1)
@@ -44,55 +74,61 @@ theorem signedEvenSubgraphDuality_squares (L : ℕ) [NeZero L]
       (2 ^ (L ^ 2) *
         (signedEvenSubgraphPolynomial L (spinComponentFin s.1)
           (spinComponentFin s.2)).map (Int.castRingHom Qbar)) ^ 2 := by
+  classical
+  let ι := algebraMap QbarPoly (RatFunc Qbar)
+  let KW : RatFunc Qbar := (1 - RatFunc.X) / (1 + RatFunc.X)
   let q : QbarPoly :=
     (signedEvenSubgraphPolynomial L (spinComponentFin s.1)
       (spinComponentFin s.2)).map (Int.castRingHom Qbar)
   let d : QbarPoly := kacWardDeterminant (kacWardTransitionMatrix L z s)
-  let f : QbarPoly := signedEvenSubgraphDualityCleared L
-    (spinComponentFin s.1) (spinComponentFin s.2)
-  apply Polynomial.eq_of_infinite_eval_eq
-  have hinf : Set.Infinite {x : Qbar | 1 + x ≠ 0} := by
-    have h : ({(-1 : Qbar)} : Set Qbar).Finite := Set.finite_singleton _
-    have heq : {x : Qbar | 1 + x ≠ 0} = ({(-1 : Qbar)} : Set Qbar)ᶜ := by
-      ext x
-      simp only [Set.mem_setOf_eq, Set.mem_compl_iff, Set.mem_singleton_iff]
-      constructor
-      · intro hx heq
-        subst x
-        exact hx (by ring)
-      · intro hx hzero
-        apply hx
-        linear_combination hzero
-    rw [heq]
-    exact h.infinite_compl
-  apply hinf.mono
-  intro x hx
-  change 1 + x ≠ 0 at hx
-  change (f ^ 2).eval x = ((2 ^ (L ^ 2) * q) ^ 2).eval x
-  have hmode := dispersion_mode_product_duality_factor (L := L) z x hz s hx
-  rw [fourierModePair_card_eq L s] at hmode
+  have hX : (1 + RatFunc.X : RatFunc Qbar) ≠ 0 := onePlusX_ratFunc_ne_zero
+  -- 本文: `F_L^{a,b} ∈ Qbar[x]` の式鎖
+  have hF : ι (signedEvenSubgraphDualityCleared L (spinComponentFin s.1) (spinComponentFin s.2)) =
+      (1 + RatFunc.X) ^ (2 * L ^ 2) * Polynomial.aeval KW q :=
+    dualityDenominatorCleared_ratFunc (2 * L ^ 2) q
+      (Polynomial.natDegree_map_le.trans (signedEvenSubgraphPolynomial_natDegree_le L _ _))
+  -- `claim_determinant_signed_even_subgraph_square`
   have hsq : d = q ^ 2 := kacWardDeterminant_eq_signedEvenSubgraphPolynomial_sq z hz s
-  rw [Polynomial.eval_pow, Polynomial.eval_pow, Polynomial.eval_mul,
-    Polynomial.eval_pow, Polynomial.eval_ofNat]
-  rw [signedEvenSubgraphDualityCleared_eval L (spinComponentFin s.1)
-    (spinComponentFin s.2) x hx]
-  change ((1 + x) ^ (2 * L ^ 2) * q.eval ((1 - x) / (1 + x))) ^ 2 =
-    (2 ^ (L ^ 2) * q.eval x) ^ 2
-  have hmode' : (1 + x) ^ (4 * L ^ 2) * d.eval ((1 - x) / (1 + x)) =
-      4 ^ (L ^ 2) * d.eval x := by
-    simpa only [Ising2DLambda.FisherZero.kwDualTransform, div_eq_mul_inv] using hmode
-  rw [hsq] at hmode'
-  simp only [Polynomial.eval_pow] at hmode'
+  -- `claim_dispersion_mode_product`
+  have hmode : d = ∏ m : FourierModePair L s, dispersionPolynomial m.1.1 m.1.2 :=
+    dispersion_mode_product z hz s
+  -- `claim_twisted_mode_sets_card`
+  have hcard : Fintype.card (FourierModePair L s) = L ^ 2 := fourierModePair_card_eq L s
+  -- `claim_dispersion_kw_duality`
+  have hfac : ∀ m : FourierModePair L s,
+      (1 + RatFunc.X) ^ 4 * Polynomial.aeval KW (dispersionPolynomial m.1.1 m.1.2) =
+        4 * ι (dispersionPolynomial m.1.1 m.1.2) := by
+    intro m
+    have h := dispersion_kw_duality RatFunc.X (RatFunc.C m.1.1) (RatFunc.C m.1.2) hX
+    simp only [dispersionPolynomial, map_sub, map_add, map_mul, map_pow, map_one,
+      Polynomial.aeval_X, Polynomial.aeval_C, RatFunc.algebraMap_X, RatFunc.algebraMap_C,
+      RatFunc.algebraMap_eq_C, map_inv₀, KW, ι]
+    exact h
+  apply RatFunc.algebraMap_injective Qbar
+  change ι (_ ^ 2) = ι ((2 ^ (L ^ 2) * q) ^ 2)
   calc
-    ((1 + x) ^ (2 * L ^ 2) * q.eval ((1 - x) / (1 + x))) ^ 2 =
-        (1 + x) ^ (4 * L ^ 2) * (q.eval ((1 - x) / (1 + x))) ^ 2 := by
+    ι (signedEvenSubgraphDualityCleared L (spinComponentFin s.1) (spinComponentFin s.2) ^ 2)
+        = ((1 + RatFunc.X) ^ (2 * L ^ 2) * Polynomial.aeval KW q) ^ 2 := by
+          rw [map_pow, hF]
+    _ = (1 + RatFunc.X) ^ (4 * L ^ 2) * Polynomial.aeval KW d := by
+          rw [hsq, map_pow]
           ring
-    _ = 4 ^ (L ^ 2) * (q.eval x) ^ 2 := hmode'
-    _ = (2 ^ (L ^ 2) * q.eval x) ^ 2 := by
-      have hpow : (4 : Qbar) ^ (L ^ 2) = (2 ^ (L ^ 2)) ^ 2 := by
-        rw [show (4 : Qbar) = 2 ^ 2 by norm_num, ← pow_mul, ← pow_mul,
-          Nat.mul_comm 2 (L ^ 2)]
-      rw [hpow]
-      ring
+    _ = (1 + RatFunc.X) ^ (4 * L ^ 2) *
+          ∏ m : FourierModePair L s, Polynomial.aeval KW (dispersionPolynomial m.1.1 m.1.2) := by
+          rw [hmode, map_prod]
+    _ = ∏ m : FourierModePair L s,
+          (1 + RatFunc.X) ^ 4 * Polynomial.aeval KW (dispersionPolynomial m.1.1 m.1.2) := by
+          rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, hcard, ← pow_mul,
+            mul_comm 4 (L ^ 2)]
+    _ = ∏ m : FourierModePair L s, 4 * ι (dispersionPolynomial m.1.1 m.1.2) := by
+          exact Finset.prod_congr rfl (fun m _ => hfac m)
+    _ = 4 ^ (L ^ 2) * ι d := by
+          rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, hcard, hmode, map_prod]
+    _ = ι ((2 ^ (L ^ 2) * q) ^ 2) := by
+          rw [hsq]
+          simp only [map_pow, map_mul, map_ofNat]
+          rw [show (4 : RatFunc Qbar) ^ (L ^ 2) = (2 ^ (L ^ 2)) ^ 2 by
+            rw [← pow_mul, mul_comm, pow_mul]; norm_num]
+          ring
 
 end Ising2DLambda.KacWard
