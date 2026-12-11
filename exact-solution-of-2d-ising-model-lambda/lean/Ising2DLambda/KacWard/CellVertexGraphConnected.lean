@@ -1,13 +1,17 @@
 import Ising2DLambda.KacWard.CellVertexGraph
 import Ising2DLambda.KacWard.ConnectedCellCorners
+import Ising2DLambda.Tools.ForestEdgeScan
 import Mathlib.Tactic
 
 namespace Ising2DLambda.KacWard
 
-/-- A grid-edge step is an adjacency step in the graph of cell corners. -/
+open Ising2DLambda.Tools
+
+/-- A grid-edge step between two cell corners is an edge of `G_S`: the step is a cell edge
+`e ∈ ℰ□(S)` with `end□(e) = {u, v}`, and `θ_S(e)` is that pair of vertices. -/
 theorem cellVertexStep_graphAdj (S : Finset GridCell)
     (u v : cellVertices S) (h : CellVertexStep S u.1 v.1) :
-    (cellVertexGraph S).Adj u v := by
+    s(cellVertexIndex S u, cellVertexIndex S v) ∈ (cellVertexGraph S).edges := by
   obtain ⟨e, he, hend⟩ := h
   let edge : cellEdges S := ⟨e, he⟩
   have hpair : cellGraphEdge S edge = s(u, v) := by
@@ -20,27 +24,17 @@ theorem cellVertexStep_graphAdj (S : Finset GridCell)
       rw [hend]
       simp [Sym2.toFinset_mk_eq]
     rw [← Sym2.mem_toFinset, ← Sym2.mem_toFinset, hset]
-  rw [cellVertexGraph, SimpleGraph.fromEdgeSet_adj]
-  constructor
-  · exact Finset.mem_coe.mpr (Finset.mem_image.mpr
-      ⟨edge, Finset.mem_attach _ _, hpair⟩)
-  · intro huv
-    have hdiag : (cellGraphEdge S edge).IsDiag := by
-      rw [hpair, Sym2.mk_isDiag_iff]
-      exact huv
-    exact cellGraphEdge_not_diag S edge hdiag
+  have hindex : cellGraphEdgeIndex S edge = s(cellVertexIndex S u, cellVertexIndex S v) := by
+    rw [cellGraphEdgeIndex, hpair, Sym2.map_pair_eq]
+  exact Finset.mem_image.mpr ⟨edge, Finset.mem_attach _ _, hindex⟩
 
-theorem cellVertexStep_eqvGen_graphConnected (S : Finset GridCell)
-    (hV : (cellVertices S).Nonempty)
-    (hpath : ∀ u ∈ cellVertices S, ∀ v ∈ cellVertices S,
-      Relation.EqvGen (CellVertexStep S) u v) :
-    (cellVertexGraph S).Connected := by
-  classical
-  have hnonempty : Nonempty (cellVertices S) := by
-    obtain ⟨v, hv⟩ := hV
-    exact ⟨⟨v, hv⟩⟩
-  refine { preconnected := ?_, nonempty := hnonempty }
-  intro u v
+/-- 格子辺の一歩の列で結ばれた二つの隅は、`G_S` の頂点重複のない路で結ばれる
+（歩道をつなぎ、重複する頂点の間の閉部分を除く）。 -/
+theorem cellVertexStep_eqvGen_pathJoined (S : Finset GridCell) :
+    ∀ a b : GridVertex, Relation.EqvGen (CellVertexStep S) a b →
+      (ha : a ∈ cellVertices S) → (hb : b ∈ cellVertices S) →
+        VertexPathJoined (cellVertexGraph S) (cellVertexIndex S ⟨a, ha⟩)
+          (cellVertexIndex S ⟨b, hb⟩) := by
   have hclosed : ∀ a b : GridVertex,
       Relation.EqvGen (CellVertexStep S) a b →
         (a ∈ cellVertices S ↔ b ∈ cellVertices S) := by
@@ -55,32 +49,61 @@ theorem cellVertexStep_eqvGen_graphConnected (S : Finset GridCell)
     | refl => rfl
     | symm a b _ ih => exact ih.symm
     | trans a b c _ _ hab hbc => exact hab.trans hbc
-  have hreach : ∀ a b : GridVertex,
-      (h : Relation.EqvGen (CellVertexStep S) a b) →
-      (ha : a ∈ cellVertices S) → (hb : b ∈ cellVertices S) →
-        (cellVertexGraph S).Reachable ⟨a, ha⟩ ⟨b, hb⟩ := by
-    intro a b h
-    induction h with
-    | rel a b hab =>
-        intro ha hb
-        exact (cellVertexStep_graphAdj S ⟨a, ha⟩ ⟨b, hb⟩ hab).reachable
-    | refl a =>
-        intro ha hb
-        have heq : (⟨a, ha⟩ : cellVertices S) = ⟨a, hb⟩ := Subtype.ext rfl
-        rw [← heq]
-    | symm a b hab ih =>
-        intro ha hb
-        exact (ih hb ha).symm
-    | trans a b c hab hbc ihab ihbc =>
-        intro ha hc
-        have hb := (hclosed a b hab).mp ha
-        exact (ihab ha hb).trans (ihbc hb hc)
-  exact hreach u.1 v.1 (hpath u.1 u.2 v.1 v.2) u.2 v.2
+  -- A path read as a vertex list whose consecutive vertices form edges.
+  have toWalk : ∀ {x y : Fin (cellVertices S).card},
+      VertexPathJoined (cellVertexGraph S) x y → VertexWalkJoined (cellVertexGraph S) x y := by
+    rintro x y ⟨m, vertices, hpath, hx, hy⟩
+    exact ⟨vertices, hpath.2.1, hx, hy⟩
+  intro a b h
+  induction h with
+  | rel a b hab =>
+      intro ha hb
+      -- the walk `(a, b)` of one edge
+      apply vertexWalkJoined_toPath [cellVertexIndex S ⟨a, ha⟩, cellVertexIndex S ⟨b, hb⟩]
+      · exact List.isChain_pair.mpr (cellVertexStep_graphAdj S ⟨a, ha⟩ ⟨b, hb⟩ hab)
+      · rfl
+      · rfl
+  | refl a =>
+      intro ha hb
+      exact ⟨0, [cellVertexIndex S ⟨a, ha⟩],
+        ⟨rfl, List.isChain_singleton _, List.nodup_singleton _⟩, rfl, rfl⟩
+  | symm a b _ ih =>
+      intro ha hb
+      obtain ⟨m, vertices, hpath, hx, hy⟩ := ih hb ha
+      refine ⟨m, vertices.reverse, vertexSimplePathSequence_reverse _ hpath, ?_, ?_⟩
+      · rw [List.head?_reverse]
+        exact hy
+      · rw [List.getLast?_reverse]
+        exact hx
+  | trans a b c hab _ ihab ihbc =>
+      intro ha hc
+      have hb := (hclosed a b hab).mp ha
+      obtain ⟨vertices, hchain, hx, hy⟩ :=
+        vertexWalkJoined_trans (toWalk (ihab ha hb)) (toWalk (ihbc hb hc))
+      exact vertexWalkJoined_toPath vertices _ _ hchain hx hy
 
-/-- Edge-connected cells give a connected graph on their actual corners. -/
+/-- `G_S` is connected when its vertex set is nonempty and any two corners are joined by grid
+edge steps. -/
+theorem cellVertexStep_eqvGen_graphConnected (S : Finset GridCell)
+    (hV : (cellVertices S).Nonempty)
+    (hpath : ∀ u ∈ cellVertices S, ∀ v ∈ cellVertices S,
+      Relation.EqvGen (CellVertexStep S) u v) :
+    FiniteGraphConnectedEdgeData (cellVertexGraph S) := by
+  constructor
+  · obtain ⟨v, hv⟩ := hV
+    exact ⟨cellVertexIndex S ⟨v, hv⟩⟩
+  · intro x y
+    have h := cellVertexStep_eqvGen_pathJoined S _ _
+      (hpath _ ((cellVertexIndex S).symm x).2 _ ((cellVertexIndex S).symm y).2)
+      ((cellVertexIndex S).symm x).2 ((cellVertexIndex S).symm y).2
+    simp only [Subtype.coe_eta, Equiv.apply_symm_apply] at h
+    exact h
+
+/-- Edge-connected cells give a connected graph on their actual corners
+（`claim_edge_connected_cell_set_vertex_graph_connected`）。 -/
 theorem edgeConnectedCellSet_actualVertexGraphConnected (S : Finset GridCell)
     (hS : S.Nonempty) (hconn : EdgeConnectedCellSet (S : Set GridCell)) :
-    (cellVertexGraph S).Connected := by
+    FiniteGraphConnectedEdgeData (cellVertexGraph S) := by
   obtain ⟨hV, hpath⟩ := edgeConnectedCellSet_vertexGraphConnected S hS hconn
   exact cellVertexStep_eqvGen_graphConnected S hV hpath
 

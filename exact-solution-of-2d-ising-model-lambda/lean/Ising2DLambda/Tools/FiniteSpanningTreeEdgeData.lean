@@ -7,11 +7,4 @@ def FiniteSpanningTreeEdgeData {n : ℕ}
     (G T : FiniteSimpleGraphEdgeData n) : Prop :=
   FiniteTreeEdgeData T ∧ T.edges ⊆ G.edges
 
-theorem finiteSpanningTreeEdgeData_iff {n : ℕ}
-    (G T : FiniteSimpleGraphEdgeData n) :
-    FiniteSpanningTreeEdgeData G T ↔
-      FiniteSpanningTree G.toSimpleGraph T.toSimpleGraph := by
-  rw [FiniteSpanningTreeEdgeData, FiniteSpanningTree,
-    finiteTreeEdgeData_iff, FiniteSimpleGraphEdgeData.toSimpleGraph_le_iff]
-
 end Ising2DLambda.Tools

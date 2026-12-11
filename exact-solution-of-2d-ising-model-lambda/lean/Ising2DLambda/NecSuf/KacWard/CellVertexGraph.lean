@@ -1,4 +1,5 @@
-import Mathlib.Combinatorics.SimpleGraph.Finite
+import Mathlib.Data.Finset.Image
+import Mathlib.Data.Sym.Sym2
 import Mathlib.Tactic
 
 namespace Ising2DLambda.NecSuf.KacWard
@@ -17,48 +18,44 @@ theorem endpoint_incidence_iff_of_subtype
     subst w
     simpa using hw
 
-/-- A loopless endpoint map on a finite edge index set yields exactly its image as graph edges. -/
-theorem finiteGraph_edgeSet_of_endpoint_image
-    {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
-    (endpoints : E → Sym2 V)
-    (hloopless : ∀ e, ¬ (endpoints e).IsDiag) :
-    (SimpleGraph.fromEdgeSet (↑(Finset.univ.image endpoints) : Set (Sym2 V))).edgeSet =
-      ↑(Finset.univ.image endpoints) := by
+/-- The graph edges are the images of the edge indices; reading each graph edge back as an
+endpoint set gives the image of the endpoint sets of the indices. Only the agreement of the two
+endpoint sets on each index is used. -/
+theorem edge_endpoint_image
+    {E G X : Type*} [DecidableEq G] [DecidableEq X]
+    (edges : Finset E) (graphEdge : edges → G) (endpointSet : G → Finset X)
+    (indexEndpoints : E → Finset X)
+    (hend : ∀ e : edges, endpointSet (graphEdge e) = indexEndpoints e.1) :
+    (edges.attach.image graphEdge).image endpointSet = edges.image indexEndpoints := by
   ext edge
-  simp only [SimpleGraph.edgeSet_fromEdgeSet,
-    Set.mem_sdiff, Finset.mem_coe, Sym2.mem_diagSet]
   constructor
-  · exact And.left
   · intro h
-    obtain ⟨e, _, rfl⟩ := Finset.mem_image.mp h
-    exact ⟨Finset.mem_image.mpr ⟨e, Finset.mem_univ _, rfl⟩, hloopless e⟩
+    obtain ⟨pair, hpair, rfl⟩ := Finset.mem_image.mp h
+    obtain ⟨index, _, rfl⟩ := Finset.mem_image.mp hpair
+    exact Finset.mem_image.mpr ⟨index.1, index.2, (hend index).symm⟩
+  · intro h
+    obtain ⟨index, hindex, rfl⟩ := Finset.mem_image.mp h
+    let e : edges := ⟨index, hindex⟩
+    exact Finset.mem_image.mpr ⟨graphEdge e,
+      Finset.mem_image.mpr ⟨e, Finset.mem_attach _ _, rfl⟩, hend e⟩
 
-/-- An injective, loopless endpoint map identifies the edge indices with the graph edges. -/
-noncomputable def finiteGraph_edgeEquiv_of_injective
-    {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
-    (endpoints : E → Sym2 V)
-    (hloopless : ∀ e, ¬ (endpoints e).IsDiag)
-    (hinj : Function.Injective endpoints) :
-    E ≃ (SimpleGraph.fromEdgeSet
-      (↑(Finset.univ.image endpoints) : Set (Sym2 V))).edgeFinset := by
-  classical
-  let G := SimpleGraph.fromEdgeSet
-    (↑(Finset.univ.image endpoints) : Set (Sym2 V))
-  have hedge : G.edgeFinset = Finset.univ.image endpoints := by
-    ext edge
-    rw [SimpleGraph.mem_edgeFinset]
-    exact Set.ext_iff.mp (finiteGraph_edgeSet_of_endpoint_image endpoints hloopless) edge
-  apply Equiv.ofBijective
-    (fun e => (⟨endpoints e, hedge.symm ▸
-      Finset.mem_image.mpr ⟨e, Finset.mem_univ _, rfl⟩⟩ : G.edgeFinset))
-  constructor
-  · intro e f h
-    exact hinj (congrArg Subtype.val h)
-  · intro edge
-    obtain ⟨edge, hmem⟩ := edge
-    rw [hedge] at hmem
-    obtain ⟨e, _, he⟩ := Finset.mem_image.mp hmem
-    exact ⟨e, Subtype.ext he⟩
+/-- An injective map from the edge indices identifies them with its image. -/
+noncomputable def edgeEquiv_of_injective
+    {E G : Type*} [DecidableEq G]
+    (edges : Finset E) (graphEdge : edges → G)
+    (hinj : Function.Injective graphEdge) :
+    edges ≃ (edges.attach.image graphEdge) :=
+  Equiv.ofBijective
+    (fun e => (⟨graphEdge e, Finset.mem_image.mpr ⟨e, Finset.mem_attach _ _, rfl⟩⟩ :
+      (edges.attach.image graphEdge)))
+    (by
+      constructor
+      · intro e f h
+        exact hinj (congrArg Subtype.val h)
+      · intro edge
+        obtain ⟨edge, hmem⟩ := edge
+        obtain ⟨e, _, he⟩ := Finset.mem_image.mp hmem
+        exact ⟨e, Subtype.ext he⟩)
 
 /-- An edge equivalence preserving incidence preserves the number of selected
 edges incident to each vertex. -/

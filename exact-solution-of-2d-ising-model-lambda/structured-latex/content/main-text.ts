@@ -21165,7 +21165,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                       title: { text: "有限単純グラフ" },
                       labels: ["def_finite_simple_graph"],
                       habitat: "N",
-                      lean: ["Ising2DLambda.Tools.FiniteSimpleGraph"],
+                      lean: ["Ising2DLambda.Tools.FiniteSimpleGraphEdgeData"],
                       statement: [
                         paragraph([
                           "有限集合 ", math(String.raw`V`), " を頂点集合とする。",
@@ -21192,7 +21192,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                       title: { text: "頂点重複のない路" },
                       labels: ["def_vertex_simple_path"],
                       habitat: "N",
-                      lean: ["Ising2DLambda.Tools.VertexSimplePathSequence", "Ising2DLambda.Tools.vertexSimplePathSequence_iff_isPath", "Ising2DLambda.Tools.FiniteSimplePath"],
+                      lean: ["Ising2DLambda.Tools.VertexSimplePathSequence"],
                       statement: [
                         paragraph([
                           ref("def_finite_simple_graph"), " のグラフ ", math(String.raw`G=(V,E)`),
@@ -21223,7 +21223,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                       title: { text: "有限単純グラフの連結性" },
                       labels: ["def_finite_graph_connected"],
                       habitat: "N",
-                      lean: ["Ising2DLambda.Tools.FiniteGraphConnectedEdgeData", "Ising2DLambda.Tools.finiteGraphConnectedEdgeData_iff", "Ising2DLambda.Tools.FiniteGraphConnected"],
+                      lean: ["Ising2DLambda.Tools.FiniteGraphConnectedEdgeData"],
                       statement: [
                         paragraph([
                           ref("def_finite_simple_graph"), " のグラフ ", math(String.raw`G=(V,E)`),
@@ -21248,7 +21248,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                       title: { text: "有限単純グラフの閉路" },
                       labels: ["def_finite_graph_cycle"],
                       habitat: "N",
-                      lean: ["Ising2DLambda.Tools.VertexSimpleCycleSequence", "Ising2DLambda.Tools.vertexSimpleCycleSequence_iff_isCycle", "Ising2DLambda.Tools.FiniteSimpleCycle"],
+                      lean: ["Ising2DLambda.Tools.VertexSimpleCycleSequence"],
                       statement: [
                         paragraph([
                           ref("def_finite_simple_graph"), " のグラフ ", math(String.raw`G=(V,E)`),
@@ -21279,7 +21279,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                       title: { text: "有限木" },
                       labels: ["def_finite_tree"],
                       habitat: "N",
-                      lean: ["Ising2DLambda.Tools.FiniteTreeEdgeData", "Ising2DLambda.Tools.finiteTreeEdgeData_iff", "Ising2DLambda.Tools.FiniteTree"],
+                      lean: ["Ising2DLambda.Tools.FiniteTreeEdgeData"],
                       statement: [
                         paragraph([
                           ref("def_finite_simple_graph"), " のグラフ ", math(String.raw`G=(V,E)`),
@@ -21303,7 +21303,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                       title: { text: "有限グラフの全域木" },
                       labels: ["def_finite_spanning_tree"],
                       habitat: "N",
-                      lean: ["Ising2DLambda.Tools.FiniteSpanningTreeEdgeData", "Ising2DLambda.Tools.finiteSpanningTreeEdgeData_iff", "Ising2DLambda.Tools.FiniteSpanningTree"],
+                      lean: ["Ising2DLambda.Tools.FiniteSpanningTreeEdgeData"],
                       statement: [
                         paragraph([
                           ref("def_finite_simple_graph"), " のグラフ ", math(String.raw`G=(V,E)`),
@@ -87198,10 +87198,9 @@ e
                         habitat: "Z",
                         verification: ["sagemath/check/cell-vertex-graph-edge-image"],
                         lean: [
-                          "Ising2DLambda.KacWard.cellVertexGraph_edgeFinset",
                           "Ising2DLambda.KacWard.cellVertexGraph_edge_endpoint_image",
-                          "Ising2DLambda.NecSuf.KacWard.finiteGraph_edgeSet_of_endpoint_image",
-                          "Ising2DLambda.KacWard.cellVertexGraph_edgeFinset_from_necSuf",
+                          "Ising2DLambda.NecSuf.KacWard.edge_endpoint_image",
+                          "Ising2DLambda.KacWard.cellVertexGraph_edge_endpoint_image_from_necSuf",
                         ],
                         statement: [
                           paragraph([
@@ -87260,7 +87259,8 @@ E(G_S)
                         lean: [
                           "Ising2DLambda.KacWard.cellGraphEdge_injective",
                           "Ising2DLambda.KacWard.cellGraphEdgeEquiv",
-                          "Ising2DLambda.NecSuf.KacWard.finiteGraph_edgeEquiv_of_injective",
+                          "Ising2DLambda.NecSuf.KacWard.edgeEquiv_of_injective",
+                          "Ising2DLambda.KacWard.cellGraphEdgeEquiv_from_necSuf",
                         ],
                         statement: [
                           paragraph([
@@ -87360,6 +87360,7 @@ e&=f
                           "Ising2DLambda.KacWard.cellGraphEdge_incident_card",
                           "Ising2DLambda.KacWard.cellGraphEdge_incident_even_iff",
                           "Ising2DLambda.NecSuf.KacWard.incident_edge_card_of_equiv",
+                          "Ising2DLambda.KacWard.cellGraphEdge_incident_card_from_necSuf",
                         ],
                         statement: [
                           paragraph([
@@ -88716,6 +88717,7 @@ w&\in\mathcal V_{\square}(\{p\})\cap\mathcal V_{\square}(\{q\})
                       "Ising2DLambda.KacWard.interiorCellsOfWalk_eulerNumber_eq_one",
                       "Ising2DLambda.KacWard.cellEdgeEndpointSets_card",
                       "Ising2DLambda.NecSuf.KacWard.cellEuler_eq_one_of_even_edge_counts",
+                      "Ising2DLambda.KacWard.cellEulerNumber_eq_one_of_even_edge_counts_from_necSuf",
                     ],
                     statement: [
                       paragraph([

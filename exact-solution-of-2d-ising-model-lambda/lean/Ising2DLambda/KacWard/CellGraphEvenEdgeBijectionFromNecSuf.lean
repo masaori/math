@@ -10,7 +10,7 @@ theorem cellGraphEvenEdge_bijective_from_necSuf (cells : Finset GridCell) :
       (fun A : {A : Finset (cellEdges cells) // IsEvenEncodedCellEdgeSet cells A} =>
         (⟨A.1.image (cellGraphEdgeEquiv cells),
           (cellGraphEdge_even_iff cells A.1).mp A.2⟩ :
-          {B : Finset (cellVertexGraph cells).edgeFinset //
+          {B : Finset (cellVertexGraph cells).edges //
             IsEvenCellGraphEdgeSet cells B})) := by
   exact Ising2DLambda.NecSuf.KacWard.subsetProperty_bijective_of_edgeEquiv
     (cellGraphEdgeEquiv cells)

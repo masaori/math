@@ -51,6 +51,7 @@ import Ising2DLambda.Tools.EvenEdgeTreeExtension
 import Ising2DLambda.NecSuf.Tools.EvenEdgeTreeExtension
 import Ising2DLambda.Tools.EvenEdgeTreeComplementBijection
 import Ising2DLambda.NecSuf.Tools.EvenEdgeTreeComplementBijection
+import Ising2DLambda.Tools.FiniteSimpleGraphFromNecSuf
 import Ising2DLambda.Tools.EvenEdgeTreeComplementBijectionFromNecSuf
 import Ising2DLambda.Tools.EvenEdgeSetCount
 import Ising2DLambda.NecSuf.Tools.EvenEdgeSetCount
@@ -1357,6 +1358,7 @@ import Ising2DLambda.NecSuf.KacWard.PlaneCellBoundary
 import Ising2DLambda.KacWard.PlaneCellBoundaryFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.CellEulerNumberFromEvenEdgeCounts
 import Ising2DLambda.KacWard.CellEulerNumberFromEvenEdgeCounts
+import Ising2DLambda.KacWard.CellEulerNumberFromEvenEdgeCountsFromNecSuf
 import Ising2DLambda.KacWard.PlaneCellBoundaryInjective
 import Ising2DLambda.NecSuf.KacWard.PlaneCellBoundaryInjective
 import Ising2DLambda.KacWard.EvenEdgeSetCellBoundary
@@ -1373,11 +1375,9 @@ import Ising2DLambda.KacWard.CellVertexGraph
 import Ising2DLambda.KacWard.CellGridIncidentParity
 import Ising2DLambda.KacWard.CellGridEvenEdgeCorrespondence
 import Ising2DLambda.KacWard.CellSubsetGraphEvenEdgeCount
-import Ising2DLambda.NecSuf.KacWard.CellSubsetGraphEvenEdgeCount
 import Ising2DLambda.KacWard.CellGraphEvenEdgeBijection
 import Ising2DLambda.KacWard.CellGraphEdgeSubsetCorrespondence
 import Ising2DLambda.KacWard.CellGraphEvenEdgeCount
-import Ising2DLambda.KacWard.CellGraphEvenEdgeCountFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.CellGraphEvenEdgeBijection
 import Ising2DLambda.NecSuf.KacWard.FourEdgeMembershipParity
 import Ising2DLambda.NecSuf.KacWard.AdjacentCellCornersConnected

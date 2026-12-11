@@ -8,7 +8,7 @@ namespace Ising2DLambda.KacWard
 theorem edgeConnectedCellSet_actualVertexGraphConnected_from_necSuf
     (S : Finset GridCell) (hS : S.Nonempty)
     (hconn : EdgeConnectedCellSet (S : Set GridCell)) :
-    (cellVertexGraph S).Connected := by
+    Ising2DLambda.Tools.FiniteGraphConnectedEdgeData (cellVertexGraph S) := by
   obtain ⟨hV, hpath⟩ :=
     edgeConnectedCellSet_vertexGraphConnected_from_necSuf S hS hconn
   exact cellVertexStep_eqvGen_graphConnected S hV hpath

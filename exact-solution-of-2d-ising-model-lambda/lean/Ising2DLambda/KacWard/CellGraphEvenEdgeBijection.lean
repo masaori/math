@@ -12,8 +12,8 @@ def IsEvenEncodedCellEdgeSet (cells : Finset GridCell)
 
 /-- Even incidence for a selected set of edges of the cell vertex graph. -/
 def IsEvenCellGraphEdgeSet (cells : Finset GridCell)
-    (B : Finset (cellVertexGraph cells).edgeFinset) : Prop :=
-  ∀ v : cellVertices cells, Even (B.filter (fun e => v ∈ e.1)).card
+    (B : Finset (cellVertexGraph cells).edges) : Prop :=
+  ∀ v : cellVertices cells, Even (B.filter (fun e => cellVertexIndex cells v ∈ e.1)).card
 
 /-- The edge correspondence preserves the global even-incidence condition. -/
 theorem cellGraphEdge_even_iff (cells : Finset GridCell)
@@ -41,7 +41,7 @@ theorem cellGraphEvenEdge_bijective (cells : Finset GridCell) :
       (fun A : {A : Finset (cellEdges cells) // IsEvenEncodedCellEdgeSet cells A} =>
         (⟨A.1.image (cellGraphEdgeEquiv cells),
           (cellGraphEdge_even_iff cells A.1).mp A.2⟩ :
-          {B : Finset (cellVertexGraph cells).edgeFinset //
+          {B : Finset (cellVertexGraph cells).edges //
             IsEvenCellGraphEdgeSet cells B})) := by
   constructor
   · intro A B h

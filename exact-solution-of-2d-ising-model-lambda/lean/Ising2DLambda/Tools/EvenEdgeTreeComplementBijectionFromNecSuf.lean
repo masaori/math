@@ -1,4 +1,5 @@
 import Ising2DLambda.Tools.EvenEdgeTreeComplementBijection
+import Ising2DLambda.Tools.FiniteSimpleGraphFromNecSuf
 import Ising2DLambda.NecSuf.Tools.EvenEdgeTreeComplementBijection
 
 namespace Ising2DLambda.Tools

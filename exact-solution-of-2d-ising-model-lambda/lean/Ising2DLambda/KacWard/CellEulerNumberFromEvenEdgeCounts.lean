@@ -49,65 +49,28 @@ theorem cellEulerNumber_eq_one_of_actual_even_edge_counts
       _ = 2 ^ cells.card := Finset.card_powerset cells
   have hboundary := cellSubset_graphEvenEdge_card cells hexterior
   have hgraph := cellVertexGraph_evenEdgeSubset_count cells hnonempty hconnected
-  have hedges : (cellVertexGraph cells).edgeFinset.card = (cellEdges cells).card := by
-    rw [cellVertexGraph_edgeFinset, Finset.card_image_of_injective]
-    · exact Finset.card_attach
-    · exact cellGraphEdge_injective cells
+  have hedges := cellVertexGraph_edges_card cells
   have hpowers : 2 ^ cells.card =
       2 ^ ((cellEdges cells).card + 1 - (cellVertices cells).card) := by
     calc
       2 ^ cells.card = Nat.card {T : Finset GridCell // T ⊆ cells} := hsubsets.symm
-      _ = Nat.card {B : Finset (cellVertexGraph cells).edgeFinset //
+      _ = Nat.card {B : Finset (cellVertexGraph cells).edges //
           IsEvenCellGraphEdgeSet cells B} := hboundary.symm
-      _ = 2 ^ ((cellVertexGraph cells).edgeFinset.card + 1 -
+      _ = 2 ^ ((cellVertexGraph cells).edges.card + 1 -
             (cellVertices cells).card) := hgraph
       _ = 2 ^ ((cellEdges cells).card + 1 - (cellVertices cells).card) := by rw [hedges]
-  have hG := edgeConnectedCellSet_actualVertexGraphConnected
-    cells hnonempty hconnected
-  -- Enumerate the actual cell-corner vertices before applying the finite-graph construction.
-  let G := cellVertexGraph cells
-  let n := Fintype.card (cellVertices cells)
-  let e : cellVertices cells ≃ Fin n := Fintype.equivFin (cellVertices cells)
-  let H : SimpleGraph (Fin n) := G.comap e.symm
-  let iso : G ≃g H := (SimpleGraph.Iso.comap e.symm G).symm
-  have hH : Ising2DLambda.Tools.FiniteGraphConnected H := by
-    constructor
-    · exact ⟨e (Classical.choice hG.nonempty)⟩
-    · intro u v
-      have hw := hG.preconnected (e.symm u) (e.symm v)
-      have hwH : H.Reachable u v := by
-        obtain ⟨w⟩ := hw
-        have h := w.map iso.toHom
-        simpa [iso, H] using h.reachable
-      exact ⟨hwH.some.toPath, hwH.some.toPath.isPath⟩
-  -- The paper's spanning-tree claim is stated for the edge set of the enumerated graph.
-  let Hd := Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.ofSimpleGraph H
-  have hHd : Hd.toSimpleGraph = H :=
-    Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph H
-  have hHdConnected : Ising2DLambda.Tools.FiniteGraphConnectedEdgeData Hd :=
-    (Ising2DLambda.Tools.finiteGraphConnectedEdgeData_iff Hd).mpr (hHd ▸ hH)
-  obtain ⟨Td, hTd⟩ :=
-    Ising2DLambda.Tools.finiteGraphConnected_has_spanningTree_edges Hd hHdConnected
-  let T := Td.toSimpleGraph
-  have hT : Ising2DLambda.Tools.FiniteSpanningTree H T := by
-    have h := (Ising2DLambda.Tools.finiteSpanningTreeEdgeData_iff Hd Td).mp hTd
-    rw [hHd] at h
-    exact h
-  -- The paper's edge count of a nonempty finite tree, applied to the spanning tree.
-  have hTreeCount : T.edgeFinset.card + 1 = n := by
-    rw [Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.edgeFinset_toSimpleGraph]
-    exact Ising2DLambda.Tools.finiteTreeEdgeData_edge_count n Td hTd.1
-  -- The spanning tree has no more edges than the cell-corner graph.
-  have hTreeSubset : T.edgeFinset ⊆ H.edgeFinset :=
-    SimpleGraph.edgeFinset_mono hT.2
-  have hTreeBound : n ≤ H.edgeFinset.card + 1 := by
-    have hle := Finset.card_le_card hTreeSubset
-    omega
+  -- `G_S` は空でない連結グラフである（`claim_edge_connected_cell_set_vertex_graph_connected`）。
+  have hG := edgeConnectedCellSet_actualVertexGraphConnected cells hnonempty hconnected
+  -- `G_S` の全域木の辺集合 `F_S` を取る（`claim_finite_connected_graph_has_spanning_tree`）。
+  obtain ⟨T, hTree, hTG⟩ :=
+    Ising2DLambda.Tools.finiteGraphConnected_has_spanningTree_edges (cellVertexGraph cells) hG
+  -- `V_S = |F_S| + 1`（`claim_finite_tree_edge_count`）。
+  have hTreeCount : T.edges.card + 1 = (cellVertices cells).card :=
+    Ising2DLambda.Tools.finiteTreeEdgeData_edge_count _ T hTree
+  -- `|F_S| ≤ E_S`（`F_S ⊆ ℰ□(S)` と有限集合の個数の単調性）。
+  have hle := Finset.card_le_card hTG
   have hvertices : (cellVertices cells).card ≤ (cellEdges cells).card + 1 := by
-    have hEdges : H.edgeFinset.card = (cellEdges cells).card := by
-      rw [← iso.card_edgeFinset_eq]
-      exact hedges
-    simpa [n, Fintype.card_coe, hEdges] using hTreeBound
+    omega
   -- 二つの数え上げが等しいことと頂点数の上界から、Euler 数が 1 であることを読む。
   exact cellEulerNumber_eq_one_of_even_edge_counts cells (2 ^ cells.card) rfl hpowers hvertices
 
