@@ -3,9 +3,11 @@
 
 `claim_tagged_difference_cycle_cover` を、活動点の上の二つの相手写像（短い相手と長い相手）へ
 必要十分版 `alternatingCycle_cover`・`alternatingCycle_pair_step` を適用して得る。
-対の端点が二つの相手のどちらかで結ばれることは、具体版と同じ手順で示す。
+対の端点が二つの相手のどちらかで結ばれることは必要十分版 `tagged_difference_pair_endpoints_necSuf` を
+同じ D・𝒟₀・短い標識の二元集合へ適用して得る。
 -/
 import Ising2DLambda.KacWard.TaggedDifferenceCycleCover
+import Ising2DLambda.KacWard.TaggedSymmetricDifferenceConcreteFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.TaggedDifferenceCycleCover
 
 namespace Ising2DLambda.KacWard
@@ -46,28 +48,19 @@ theorem taggedActive_cycleCover_from_necSuf {L : ℕ}
     (matchingPairColor_alternates τ υ) (matchingPairSecondColor_alternates τ υ)
   refine ⟨hself, hdisj, ?_⟩
   intro q hq i hi j hj hne
+  -- 対の二端は、i と二つの相手のどちらかで結ばれる（必要十分版 `tagged_difference_pair_endpoints_necSuf`）。
+  have hmate (M : PerfectMatching (OrientedEdge L)) :
+      Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate M i =
+        perfectMatchingMate M i :=
+    (perfectMatchingMate_eq_of_pair M i _
+      (Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate_spec M i).1
+      (Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate_spec M i).2).symm
   have hpair :
       (j = i ∨ j = perfectMatchingMate D i) ∨
         (j = i ∨ j = perfectMatchingMate R i) := by
-    rcases Set.mem_symmDiff.mp hq with ⟨hD, _⟩ | ⟨hR, _⟩
-    · obtain ⟨p, hp, hqeq⟩ := hD
-      have hip : i ∈ p := by rw [hqeq] at hi; exact hi
-      have hjp : j ∈ p := by rw [hqeq] at hj; exact hj
-      have hp0 : ({i, perfectMatchingMate D i} : Set (OrientedEdge L)) ∈ D.val :=
-        (perfectMatchingMate_spec D i).2
-      have heq : p = ({i, perfectMatchingMate D i} : Set (OrientedEdge L)) :=
-        (D.property.2 i).unique ⟨hp, hip⟩ ⟨hp0, by simp⟩
-      left
-      simpa [heq] using hjp
-    · obtain ⟨p, hp, hqeq⟩ := hR
-      have hip : i ∈ p := by rw [hqeq] at hi; exact hi
-      have hjp : j ∈ p := by rw [hqeq] at hj; exact hj
-      have hp0 : ({i, perfectMatchingMate R i} : Set (OrientedEdge L)) ∈ R.val :=
-        (perfectMatchingMate_spec R i).2
-      have heq : p = ({i, perfectMatchingMate R i} : Set (OrientedEdge L)) :=
-        (R.property.2 i).unique ⟨hp, hip⟩ ⟨hp0, by simp⟩
-      right
-      simpa [heq] using hjp
+    have h := Ising2DLambda.NecSuf.KacWard.tagged_difference_pair_endpoints_necSuf D R
+      (shortUnderlyingPairs t) q (concreteTaggedDifference_eq_necSuf D t ▸ hq) i j hi hj
+    rwa [hmate D, hmate R] at h
   let ii : {k : OrientedEdge L // k ∈ A} := ⟨i, ⟨q, hq, hi⟩⟩
   let jj : {k : OrientedEdge L // k ∈ A} := ⟨j, ⟨q, hq, hj⟩⟩
   refine ⟨ii, jj, rfl, rfl, ?_, ?_⟩

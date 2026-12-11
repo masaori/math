@@ -1,10 +1,13 @@
 /-
-「接触点分割の回転位相は交差形式で更新される」（`claim_crossing_free_contact_split_phase`）の具体版が、
-必要十分版 `crossing_free_contact_split_phase_necSuf` の特殊化として得られることの記録。
-位相の住処を `Qbar`、`s = −1`、一歩の回転数を `directionStepTurn 0`（方向番号の差による回転数）、
-軸を `directionAxis`、方向番号を接触頂点の四つの辺の方向番号に取り、和の等式・混合横断数・交差形式は
-具体版の各段（`contact_split_walk_turning_update`・`contact_split_mutual_crossing_eq_index`・
-`contact_split_index_mutual_crossing_eq_indicator`・`closedWalkMutualCrossingNumber_eq_intersection`）で与える。
+「接触点分割の回転位相は交差形式で更新される」（`claim_crossing_free_contact_split_phase`）と
+「接触点分割の循環総回転数のずれは交換した二接続の回転数差に等しい」（`claim_contact_split_turning_update`）の
+具体版が、必要十分版 `crossing_free_contact_split_phase_necSuf`・`contact_split_turning_update_necSuf` の
+特殊化として得られることの記録。
+
+添字の集合を `Fin (m + 1)`、辺を `γ`、巡回後続を `closedWalkSuccessor`、交換後の出辺を `smoothedExitEdge`、
+接続の関係を非後退の後続、一歩の回転数を `stepTurning`、方向番号を `directionNumber`、軸を `directionAxis`、
+方向差の回転数を `directionStepTurn 0`、位相の住処を `Qbar`、`s = −1` に取る。二本 `γ_A`・`γ_B` の位置から
+添字への写像は `smoothedSplitIndexA`・`smoothedSplitIndexB`。
 -/
 import Ising2DLambda.KacWard.CrossingFreeContactSplitPhase
 import Ising2DLambda.NecSuf.KacWard.CrossingFreeContactSplitPhase
@@ -24,7 +27,7 @@ theorem directionStepTurn_eq_sub (d d' : ZMod 4) :
   unfold directionStepTurn
   decide
 
-/-- 具体版が必要十分版の特殊化として得られること。 -/
+/-- 具体版 `crossing_free_contact_split_phase` が必要十分版の特殊化として得られること。 -/
 theorem crossing_free_contact_split_phase_from_necSuf {z : Qbar} (hz4 : z ^ 4 = -1)
     (γ : Fin (m + 1) → OrientedEdge L)
     (hγ : closedNonbacktrackingWalk γ) (hinj : Function.Injective fun r => (γ r).1)
@@ -38,6 +41,7 @@ theorem crossing_free_contact_split_phase_from_necSuf {z : Qbar} (hz4 : z ^ 4 = 
               (contactSplitWalkA_closed γ hγ hinj hkl hcontact)
             + cyclicTotalTurning (smoothedSplitWalkB γ hγ k l)
               (contactSplitWalkB_closed γ hγ hinj hkl hcontact)) := by
+  classical
   have hne : k ≠ l := ne_of_lt hkl
   have hA := contactSplitWalkA_closed γ hγ hinj hkl hcontact
   have hB := contactSplitWalkB_closed γ hγ hinj hkl hcontact
@@ -48,66 +52,48 @@ theorem crossing_free_contact_split_phase_from_necSuf {z : Qbar} (hz4 : z ^ 4 = 
   have hturn1 : directionStepTurn 0 1 = 1 := by decide
   have hs : z ^ (4 * directionStepTurn 0 1) = -1 := by
     rw [hturn1, mul_one, show (4 : ℤ) = ((4 : ℕ) : ℤ) from rfl, zpow_natCast, hz4]
-  obtain ⟨d1, d2, d3, d4, d5, d6⟩ := contact_halfEdge_directions_ne γ hγ hinj hne hcontact
-  have hupdate := contact_split_walk_turning_update γ hγ hkl hA hB
-  have hkk : stepTurning (γ k) (γ (closedWalkSuccessor k)) = directionStepTurn
-      (directionNumber (γ k)) (directionNumber (γ (closedWalkSuccessor k))) :=
-    stepTurning_eq_directionStepTurn (closedWalkPass_valid γ hγ k)
-  have hll : stepTurning (γ l) (γ (closedWalkSuccessor l)) = directionStepTurn
-      (directionNumber (γ l)) (directionNumber (γ (closedWalkSuccessor l))) :=
-    stepTurning_eq_directionStepTurn (closedWalkPass_valid γ hγ l)
-  rw [hkk, hll,
-    stepTurning_eq_directionStepTurn
-      (contactSwappedExit_mem_nonbacktrackingSuccessors γ hγ hinj hcontact),
-    stepTurning_eq_directionStepTurn
-      (contactSwappedExit_mem_nonbacktrackingSuccessors γ hγ hinj hcontact.symm),
-    directionStepTurn_eq_sub (directionNumber (γ k)),
-    directionStepTurn_eq_sub (directionNumber (γ l)),
-    directionStepTurn_eq_sub (directionNumber (γ k)),
-    directionStepTurn_eq_sub (directionNumber (γ l))] at hupdate
-  have hc := (contact_split_mutual_crossing_eq_index γ hγ hinj hkl hcontact hA hB).trans
-    (contact_split_index_mutual_crossing_eq_indicator γ hγ hinj hzero hkl hcontact)
+  have hexit_k : smoothedExitEdge γ k l k = γ (closedWalkSuccessor l) := by
+    unfold smoothedExitEdge
+    rw [if_pos rfl]
+  have hexit_l : smoothedExitEdge γ k l l = γ (closedWalkSuccessor k) := by
+    unfold smoothedExitEdge
+    rw [if_neg (Ne.symm hne), if_pos rfl]
+  have hI := closedWalkMutualCrossingNumber_eq_intersection
+    (smoothedSplitWalkA γ hγ k l) hA (smoothedSplitWalkB γ hγ k l) hB
+    (smoothedSplitWalkA_edge_injective γ hγ hinj hkl)
+    (smoothedSplitWalkB_edge_injective γ hγ hinj hkl)
+    (smoothedSplitWalks_edge_disjoint γ hγ hinj hkl)
+  unfold closedWalkMutualCrossingNumber at hI
   exact Ising2DLambda.NecSuf.KacWard.crossing_free_contact_split_phase_necSuf hz
     (fun x => directionStepTurn 0 x) (by decide) (by decide) hs (by norm_num)
     directionAxis (by unfold directionAxis; decide) (by unfold directionAxis; decide)
-    _ _ _ _ d1 d2 d3 d4 d5 d6 (contact_not_straight_straight γ hγ hzero hne hcontact)
-    _ _ _ hupdate _ hc _
-    (closedWalkMutualCrossingNumber_eq_intersection
-      (smoothedSplitWalkA γ hγ k l) hA (smoothedSplitWalkB γ hγ k l) hB
-      (smoothedSplitWalkA_edge_injective γ hγ hinj hkl)
-      (smoothedSplitWalkB_edge_injective γ hγ hinj hkl)
-      (smoothedSplitWalks_edge_disjoint γ hγ hinj hkl))
-
-/-- 添字 `Fin (m + 1)` の値の列を、本文の添字 `1, …, m + 1` の自然数の列として読む（範囲の外は 0）。 -/
-def finIndexToIoc {m : ℕ} (f : Fin (m + 1) → ℤ) (n : ℕ) : ℤ :=
-  if h : n - 1 < m + 1 then f ⟨n - 1, h⟩ else 0
-
-/-- `Fin (m + 1)` 上の和は、本文の添字 `Ioc 0 (m + 1)` 上の和に等しい。 -/
-theorem sum_fin_eq_sum_Ioc_finIndexToIoc {m : ℕ} (f : Fin (m + 1) → ℤ) :
-    ∑ r : Fin (m + 1), f r = ∑ n ∈ Finset.Ioc 0 (m + 1), finIndexToIoc f n := by
-  refine Finset.sum_bij' (fun r _ => r.val + 1)
-    (fun n hn => ⟨n - 1, by simp only [Finset.mem_Ioc] at hn; omega⟩) ?_ ?_ ?_ ?_ ?_
-  · intro r _
-    simp only [Finset.mem_Ioc]
-    omega
-  · intro n _
-    exact Finset.mem_univ _
-  · intro r _
-    apply Fin.ext
-    simp
-  · intro n hn
-    simp only [Finset.mem_Ioc] at hn
-    simp only
-    omega
-  · intro r _
-    have h : r.val + 1 - 1 < m + 1 := by omega
-    simp only [finIndexToIoc, dif_pos h]
-    congr 1
+    (fun x y => y ∈ nonbacktrackingSuccessors x) orientedTarget stepTurning directionNumber
+    γ (smoothedExitEdge γ k l) closedWalkSuccessor hne hcontact
+    hexit_k hexit_l (fun r hrk hrl => smoothedExitEdge_of_ne γ hrk hrl)
+    (closedWalkPass_valid γ hγ)
+    (contactSwappedExit_mem_nonbacktrackingSuccessors γ hγ hinj hcontact)
+    (contactSwappedExit_mem_nonbacktrackingSuccessors γ hγ hinj hcontact.symm)
+    (fun x y h => stepTurning_eq_zero_iff x y h)
+    (fun x y h => (stepTurning_eq_directionStepTurn h).trans (directionStepTurn_eq_sub _ _))
+    (pass_halfEdges_ne γ hγ)
+    (fun d h1 h2 => hne (pass_shared_halfEdge_eq γ hγ hinj k l d hcontact h1 h2))
+    (contact_vertex_passes γ hγ hinj hne hcontact)
+    (fun r s hrs => crossing_free_no_index_pair_crossing γ hγ hzero hrs)
+    (smoothingIndexBlockA γ hγ k l) (smoothingIndexBlockB γ hγ k l)
+    (smoothingIndexBlocks_nonempty γ hγ hkl).1 (smoothingIndexBlocks_nonempty γ hγ hkl).2
+    (fun _ hrA hrB => hrB hrA)
+    (smoothedSplitWalkA γ hγ k l) closedWalkSuccessor (smoothedSplitIndexA k l)
+    (smoothedSplitIndexA_injective hkl) (smoothedSplitIndexA_range γ hγ hkl) (fun _ => rfl)
+    (smoothedSplitWalkA_successor γ hγ hkl)
+    (smoothedSplitWalkB γ hγ k l) closedWalkSuccessor (smoothedSplitIndexB k l)
+    (smoothedSplitIndexB_injective hkl) (smoothedSplitIndexB_range γ hγ hkl) (fun _ => rfl)
+    (smoothedSplitWalkB_successor γ hγ hkl)
+    _ _ _ (contact_split_walk_turning_update γ hγ hkl hA hB) _ hI
 
 omit [NeZero L] in
-/-- `claim_contact_split_turning_update` を実際の二本へ当てたもの（`contact_split_walk_turning_update`）を、
-必要十分版 `two_point_sum_difference_necSuf` から導く。更新前の列を元の歩道の一歩の回転数、
-更新後の列を交換した出辺による一歩の回転数とし、本文の添字 `1, …, m + 1` の自然数の列として渡す。 -/
+/-- 具体版 `contact_split_walk_turning_update` が必要十分版 `contact_split_turning_update_necSuf` の
+特殊化として得られること。区間の位置の次の添字が巡回後続であること、区間の末と先頭の添字、
+位置から添字への写像の像を与える。 -/
 theorem contact_split_walk_turning_update_from_necSuf (γ : Fin (m + 1) → OrientedEdge L)
     (hγ : closedNonbacktrackingWalk γ) {k l : Fin (m + 1)} (hkl : k < l)
     (hA : closedNonbacktrackingWalk (smoothedSplitWalkA γ hγ k l))
@@ -119,61 +105,61 @@ theorem contact_split_walk_turning_update_from_necSuf (γ : Fin (m + 1) → Orie
           + stepTurning (γ l) (γ (closedWalkSuccessor l))) := by
   classical
   have hne : k ≠ l := ne_of_lt hkl
-  let updated : Fin (m + 1) → ℤ := fun r => stepTurning (γ r) (smoothedExitEdge γ k l r)
-  let old : Fin (m + 1) → ℤ := fun r => stepTurning (γ r) (γ (closedWalkSuccessor r))
+  have hk : k.val < l.val := hkl
+  have hl := l.isLt
   have hexit_k : smoothedExitEdge γ k l k = γ (closedWalkSuccessor l) := by
     unfold smoothedExitEdge
     rw [if_pos rfl]
   have hexit_l : smoothedExitEdge γ k l l = γ (closedWalkSuccessor k) := by
     unfold smoothedExitEdge
     rw [if_neg (Ne.symm hne), if_pos rfl]
-  have hk : k.val + 1 ∈ Finset.Ioc 0 (m + 1) := by
-    simp only [Finset.mem_Ioc]
-    omega
-  have hl : l.val + 1 ∈ Finset.Ioc 0 (m + 1) := by
-    simp only [Finset.mem_Ioc]
-    omega
-  have hkl' : k.val + 1 ≠ l.val + 1 := by
-    intro h
-    exact hne (Fin.ext (by omega))
-  have hother : ∀ n ∈ Finset.Ioc 0 (m + 1), n ≠ k.val + 1 → n ≠ l.val + 1 →
-      finIndexToIoc updated n = finIndexToIoc old n := by
-    intro n hn hnk hnl
-    simp only [Finset.mem_Ioc] at hn
-    have h : n - 1 < m + 1 := by omega
-    have hrk : (⟨n - 1, h⟩ : Fin (m + 1)) ≠ k := fun he => hnk (by
-      have := congrArg Fin.val he
-      simp only at this
-      omega)
-    have hrl : (⟨n - 1, h⟩ : Fin (m + 1)) ≠ l := fun he => hnl (by
-      have := congrArg Fin.val he
-      simp only at this
-      omega)
-    simp only [finIndexToIoc, dif_pos h, updated, old]
-    rw [smoothedExitEdge_of_ne γ hrk hrl]
-  have hval (f : Fin (m + 1) → ℤ) (r : Fin (m + 1)) : finIndexToIoc f (r.val + 1) = f r := by
-    have h : r.val + 1 - 1 < m + 1 := by omega
-    simp only [finIndexToIoc, dif_pos h]
-    congr 1
-  calc cyclicTotalTurning (smoothedSplitWalkA γ hγ k l) hA
-        + cyclicTotalTurning (smoothedSplitWalkB γ hγ k l) hB - cyclicTotalTurning γ hγ
-      = ∑ r : Fin (m + 1), updated r - ∑ r : Fin (m + 1), old r := by
-        rw [contactSplitWalkA_cyclicTotalTurning γ hγ hkl hA,
-          contactSplitWalkB_cyclicTotalTurning γ hγ hkl hB, Finset.sum_add_sum_compl,
-          cyclicTotalTurning_eq_sum_successor γ hγ]
-    _ = ∑ n ∈ Finset.Ioc 0 (m + 1), finIndexToIoc updated n
-          - ∑ n ∈ Finset.Ioc 0 (m + 1), finIndexToIoc old n := by
-        rw [sum_fin_eq_sum_Ioc_finIndexToIoc, sum_fin_eq_sum_Ioc_finIndexToIoc]
-    _ = (finIndexToIoc updated (k.val + 1) + finIndexToIoc updated (l.val + 1))
-          - (finIndexToIoc old (k.val + 1) + finIndexToIoc old (l.val + 1)) :=
-        Ising2DLambda.NecSuf.KacWard.two_point_sum_difference_necSuf
-          (finIndexToIoc old) (finIndexToIoc updated) (m + 1) (k.val + 1) (l.val + 1)
-          hk hl hkl' hother
-    _ = (stepTurning (γ k) (γ (closedWalkSuccessor l)) + stepTurning (γ l) (γ (closedWalkSuccessor k)))
-          - (stepTurning (γ k) (γ (closedWalkSuccessor k))
-            + stepTurning (γ l) (γ (closedWalkSuccessor l))) := by
-        rw [hval, hval, hval, hval]
-        simp only [updated, old]
-        rw [hexit_k, hexit_l]
+  have hsucc_self (x : Fin (m + 1)) :
+      closedWalkSuccessor x = ⟨(x.val + 1) % (m + 1), Nat.mod_lt _ (Nat.succ_pos m)⟩ := by
+    have h := closedWalkSuccessor_mod (m := m) x.val
+    rwa [show (⟨x.val % (m + 1), Nat.mod_lt _ (Nat.succ_pos m)⟩ : Fin (m + 1)) = x from
+      Fin.ext (Nat.mod_eq_of_lt x.isLt)] at h
+  have hstepA : ∀ j : Fin (l.val - k.val - 1),
+      smoothedSplitIndexA k l j.succ = closedWalkSuccessor (smoothedSplitIndexA k l j.castSucc) := by
+    intro j
+    unfold smoothedSplitIndexA
+    rw [closedWalkSuccessor_mod]
+    apply Fin.ext
+    simp only [Fin.val_succ, Fin.val_castSucc]
+    rw [show k.val + 1 + (j.val + 1) = k.val + 1 + j.val + 1 by omega]
+  have hlastA : smoothedSplitIndexA k l (Fin.last _) = l := by
+    apply Fin.ext
+    simp only [smoothedSplitIndexA, Fin.val_last]
+    rw [show k.val + 1 + (l.val - k.val - 1) = l.val by omega]
+    exact Nat.mod_eq_of_lt l.isLt
+  have hfirstA : smoothedSplitIndexA k l 0 = closedWalkSuccessor k := by
+    rw [hsucc_self]
+    apply Fin.ext
+    simp [smoothedSplitIndexA]
+  have hstepB : ∀ j : Fin (m - l.val + k.val),
+      smoothedSplitIndexB k l j.succ = closedWalkSuccessor (smoothedSplitIndexB k l j.castSucc) := by
+    intro j
+    unfold smoothedSplitIndexB
+    rw [closedWalkSuccessor_mod]
+    apply Fin.ext
+    simp only [Fin.val_succ, Fin.val_castSucc]
+    rw [show l.val + 1 + (j.val + 1) = l.val + 1 + j.val + 1 by omega]
+  have hlastB : smoothedSplitIndexB k l (Fin.last _) = k := by
+    apply Fin.ext
+    simp only [smoothedSplitIndexB, Fin.val_last]
+    rw [show l.val + 1 + (m - l.val + k.val) = (m + 1) + k.val by omega, Nat.add_mod_left]
+    exact Nat.mod_eq_of_lt k.isLt
+  have hfirstB : smoothedSplitIndexB k l 0 = closedWalkSuccessor l := by
+    rw [hsucc_self]
+    apply Fin.ext
+    simp [smoothedSplitIndexB]
+  rw [← cyclicTotalTurning_eq_sum_successor γ hγ]
+  exact Ising2DLambda.NecSuf.KacWard.contact_split_turning_update_necSuf γ (smoothedExitEdge γ k l)
+    stepTurning closedWalkSuccessor hne hexit_k hexit_l
+    (fun r hrk hrl => smoothedExitEdge_of_ne γ hrk hrl)
+    (Finset.univ.filter fun r => r ∈ smoothingIndexBlockA γ hγ k l)
+    (smoothedSplitIndexA k l) (smoothedSplitIndexA_injective hkl) hstepA hlastA hfirstA
+    (smoothedSplitIndexA_image γ hγ hkl)
+    (smoothedSplitIndexB k l) (smoothedSplitIndexB_injective hkl) hstepB hlastB hfirstB
+    (smoothedSplitIndexB_image γ hγ hkl)
 
 end Ising2DLambda.KacWard

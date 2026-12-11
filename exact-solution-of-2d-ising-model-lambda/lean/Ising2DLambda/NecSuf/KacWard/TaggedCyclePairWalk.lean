@@ -3,11 +3,15 @@
 必要十分版。具体版と同じ二つの手順（閉路の対を閉歩道の辺で読む、向き直しの列を閉路の対と共通対の
 連結に取って寄与を短い・長い標識へ読み分ける）を、次の一般の対象で行う。
 
-* 閉歩道の辺による読み: 任意の型 K 上の写像 ι と点列 c : ℕ → K。仮定は ι が対合であること（hι）と、
-  奇数番目の点の次の点がその ι であること（hstep。r < k の範囲だけ）である。hι を外すと
-  第一成分 c(2r) = ι(ι(c(2r))) が言えない。hstep を外すと第二成分 c(2r+1) = ι(c(2r+2)) が言えない。
-  K が向き付き辺であること、ι が反転であること、c が交互閉路の反復であることは使わない。
-* 寄与の読み分け: 有限線型順序 J の対から可換環 R への、向きを変えると負になる二つの写像 ℓ・𝔰、
+* 閉歩道の辺による読み: 型 A 上の後続写像 σ と色 first、読み出し π : A → K、K 上の写像 m₀ と ι、
+  始点 μ。点列は c(s) = π(σ^[s](μ)) である。仮定は、始点が第一色であること（hμ）、σ が一歩ごとに色を
+  入れ替えること（hswap、claim_matching_pair_successor_color の結論）、第二色の点では σ が m₀ へ進むこと
+  （hsecond、def_matching_pair_successor の第二色の場合）、m₀ が ι であること（hm₀、
+  claim_reference_long_mate_reversal の結論）、ι が対合であること（hι）だけである。
+  偶数番目の点が第一色・奇数番目の点が第二色であることと c(2r+2) = ι(c(2r+1)) は中で示す。
+  K が向き付き辺であること、A が活動点であること、σ が置換であることは使わない。
+* 寄与の読み分け: 有限線型順序 J の対から可換環 R への二つの写像 ℓ = C ∘ a・𝔰 = x · (C ∘ b)
+  （係数 a・b は対の向きを変えると負になる。向き直しの段の符号反転はこれから中で示す）、
   任意の完全マッチング D と昇順対の部分集合 t、偶数長の点列の列 cs と対の列 P。仮定は、
   連結した端点列が完全列挙であること（hc）、各閉路の対と各共通対が D の対であること（hD・hP）、
   閉路の対の昇順が t に在ること（hshort）、共通対の昇順が t に無いこと（hlong）だけである。
@@ -51,35 +55,51 @@ private theorem pairWord_pairChunks_of_even {K : Type*} :
       simpa [pairChunks, matchingPairWord] using
         congrArg (fun l => a :: b :: l) (pairWord_pairChunks_of_even rest hr)
 
-/-- 閉歩道の辺による読みの必要十分版。w_r = ι(c(2r)) と置くと、(c(2r), c(2r+1)) = (ι(w_r), w_{r+1})。 -/
-theorem cycle_pairs_walk_necSuf {K : Type*} (ι : K → K) (hι : ∀ e, ι (ι e) = e)
-    (c : ℕ → K) (k : ℕ) (hstep : ∀ r < k, c (2 * r + 2) = ι (c (2 * r + 1))) :
-    pairChunks ((List.range (2 * k)).map c) =
-      (List.range k).map (fun r => (ι (ι (c (2 * r))), ι (c (2 * (r + 1))))) := by
+/-- 閉歩道の辺による読みの必要十分版。偶数番目の点は第一色、奇数番目の点は第二色なので
+c(2r+2) = m₀(c(2r+1)) = ι(c(2r+1)) であり、w_r = ι(c(2r)) と置くと (c(2r), c(2r+1)) = (ι(w_r), w_{r+1})。 -/
+theorem cycle_pairs_walk_necSuf {A K : Type*} (σ : A → A) (first : A → Prop) (π : A → K)
+    (m₀ ι : K → K) (μ : A) (hμ : first μ) (hswap : ∀ a, first (σ a) ↔ ¬ first a)
+    (hsecond : ∀ a, ¬ first a → π (σ a) = m₀ (π a)) (hm₀ : ∀ x, m₀ x = ι x)
+    (hι : ∀ e, ι (ι e) = e) (k : ℕ) :
+    pairChunks ((List.range (2 * k)).map (fun s => π (σ^[s] μ))) =
+      (List.range k).map (fun r =>
+        (ι (ι (π (σ^[2 * r] μ))), ι (π (σ^[2 * (r + 1)] μ)))) := by
+  -- 偶数番目の点は第一色、奇数番目の点は第二色（一歩ごとの色の入れ替えについての帰納法）。
+  have hparity : ∀ s, first (σ^[s] μ) ↔ Even s := by
+    intro s
+    induction s with
+    | zero => simpa using hμ
+    | succ s ih =>
+      rw [Function.iterate_succ_apply', hswap, ih, Nat.even_add_one]
+  -- c(2r+2) = m₀(c(2r+1)) = ι(c(2r+1))。
+  have hstep : ∀ r, π (σ^[2 * r + 2] μ) = ι (π (σ^[2 * r + 1] μ)) := by
+    intro r
+    have hodd : ¬ first (σ^[2 * r + 1] μ) := by
+      rw [hparity]
+      exact Nat.not_even_iff_odd.mpr (odd_two_mul_add_one r)
+    calc
+      π (σ^[2 * r + 2] μ) = π (σ (σ^[2 * r + 1] μ)) := by
+        rw [show 2 * r + 2 = (2 * r + 1) + 1 by ring, Function.iterate_succ_apply']
+      _ = m₀ (π (σ^[2 * r + 1] μ)) := hsecond _ hodd
+      _ = ι (π (σ^[2 * r + 1] μ)) := hm₀ _
   rw [pairChunks_map_range]
   apply List.map_congr_left
-  intro r hr
-  have hr' : r < k := List.mem_range.mp hr
-  rw [hι, show 2 * (r + 1) = 2 * r + 2 by ring, hstep r hr', hι]
+  intro r _
+  rw [hι, show 2 * (r + 1) = 2 * r + 2 by ring, hstep r, hι]
 
-variable {J R : Type*} [Fintype J] [LinearOrder J] [CommRing R]
+variable {J K R : Type*} [Fintype J] [LinearOrder J] [CommRing K] [CommRing R]
 
-/-- 寄与の読み分けの必要十分版。 -/
-theorem tagged_cycle_term_split_necSuf (ℓ 𝔰 : J × J → R)
-    (hℓ : ∀ p : J × J, ℓ (p.2, p.1) = -ℓ p) (h𝔰 : ∀ p : J × J, 𝔰 (p.2, p.1) = -𝔰 p)
-    (D : PerfectMatching J) (t : Finset (J × J))
-    (ht : t ⊆ Ising2DLambda.NecSuf.AlgebraicEigenvalue.orientedMatchingPairs D)
+omit [Fintype J] [LinearOrder J] in
+/-- 本文の「W の端点を順に書き出した列は全ての向き付き辺をちょうど一度ずつ含み、W の各対は D の対である」段。
+閉路の点列を二つずつ区切った対と共通対を連結した列 W について述べる。 -/
+theorem cycle_pair_list_complete_necSuf (D : PerfectMatching J)
     (cs : List (List J)) (P : List (J × J))
     (hev : ∀ c ∈ cs, Even c.length)
     (hc : IsCompleteWord (cs.flatten ++ matchingPairWord P))
     (hD : ∀ c ∈ cs, ∀ p ∈ pairChunks c, ({p.1, p.2} : Set J) ∈ D.val)
-    (hP : ∀ p ∈ P, ({p.1, p.2} : Set J) ∈ D.val)
-    (hshort : ∀ c ∈ cs, ∀ p ∈ pairChunks c, ascendingPairOf p ∈ t)
-    (hlong : ∀ p ∈ P, ascendingPairOf p ∉ t) :
-    (∏ p ∈ Ising2DLambda.NecSuf.AlgebraicEigenvalue.orientedMatchingPairs D \ t, ℓ p) *
-      (∏ p ∈ t, 𝔰 p) =
-      (((cs.map pairChunks).flatten ++ P).map (pairOrientationIn R)).prod *
-        ((cs.map (fun c => ((pairChunks c).map 𝔰).prod)).prod * (P.map ℓ).prod) := by
+    (hP : ∀ p ∈ P, ({p.1, p.2} : Set J) ∈ D.val) :
+    IsCompleteWord (matchingPairWord ((cs.map pairChunks).flatten ++ P)) ∧
+      ∀ p ∈ (cs.map pairChunks).flatten ++ P, ({p.1, p.2} : Set J) ∈ D.val := by
   have hcycles : (cs.map pairChunks).map matchingPairWord = cs := by
     rw [List.map_map]
     conv_rhs => rw [← List.map_id cs]
@@ -94,7 +114,27 @@ theorem tagged_cycle_term_split_necSuf (ℓ 𝔰 : J × J → R)
       obtain ⟨c, hc', rfl⟩ := List.mem_map.mp hl
       exact hD c hc' p hpl
     · exact hP p hcom
-  rw [tagged_matching_term_oriented_necSuf ℓ 𝔰 hℓ h𝔰 D t ht
+  exact ⟨hcw, hDl⟩
+
+/-- 寄与の読み分けの必要十分版。 -/
+theorem tagged_cycle_term_split_necSuf (C : K →+* R) (x : R) (a b : J × J → K)
+    (ha : ∀ p : J × J, a (p.2, p.1) = -a p) (hb : ∀ p : J × J, b (p.2, p.1) = -b p)
+    (ℓ 𝔰 : J × J → R) (hℓdef : ∀ p, ℓ p = C (a p)) (h𝔰def : ∀ p, 𝔰 p = x * C (b p))
+    (D : PerfectMatching J) (t : Finset (J × J))
+    (ht : t ⊆ Ising2DLambda.NecSuf.AlgebraicEigenvalue.orientedMatchingPairs D)
+    (cs : List (List J)) (P : List (J × J))
+    (hev : ∀ c ∈ cs, Even c.length)
+    (hc : IsCompleteWord (cs.flatten ++ matchingPairWord P))
+    (hD : ∀ c ∈ cs, ∀ p ∈ pairChunks c, ({p.1, p.2} : Set J) ∈ D.val)
+    (hP : ∀ p ∈ P, ({p.1, p.2} : Set J) ∈ D.val)
+    (hshort : ∀ c ∈ cs, ∀ p ∈ pairChunks c, ascendingPairOf p ∈ t)
+    (hlong : ∀ p ∈ P, ascendingPairOf p ∉ t) :
+    (∏ p ∈ Ising2DLambda.NecSuf.AlgebraicEigenvalue.orientedMatchingPairs D \ t, ℓ p) *
+      (∏ p ∈ t, 𝔰 p) =
+      (((cs.map pairChunks).flatten ++ P).map (pairOrientationIn R)).prod *
+        ((cs.map (fun c => ((pairChunks c).map 𝔰).prod)).prod * (P.map ℓ).prod) := by
+  obtain ⟨hcw, hDl⟩ := cycle_pair_list_complete_necSuf D cs P hev hc hD hP
+  rw [tagged_matching_term_oriented_from_coefficients_necSuf C x a b ha hb ℓ 𝔰 hℓdef h𝔰def D t ht
     ascendingPairOf (by intro p; rfl) _ hcw hDl]
   congr 1
   have hcyc : ∀ c ∈ cs,

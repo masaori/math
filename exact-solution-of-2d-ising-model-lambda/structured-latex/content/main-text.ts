@@ -81860,7 +81860,10 @@ d_k&=1-d_k
               verification: ["sagemath/check/edge-simple-contact-split"],
               lean: [
                 "Ising2DLambda.KacWard.contact_split_walk_turning_update",
+                "Ising2DLambda.NecSuf.KacWard.cyclicStepSum",
+                "Ising2DLambda.NecSuf.KacWard.cyclicStepSum_segment_necSuf",
                 "Ising2DLambda.NecSuf.KacWard.two_point_sum_difference_necSuf",
+                "Ising2DLambda.NecSuf.KacWard.contact_split_turning_update_necSuf",
                 "Ising2DLambda.KacWard.contact_split_walk_turning_update_from_necSuf",
                 "Ising2DLambda.KacWard.contactSplitWalkA_cyclicTotalTurning",
                 "Ising2DLambda.KacWard.contactSplitWalkB_cyclicTotalTurning",
@@ -85320,7 +85323,8 @@ s(j_j)-s(j_k)
                     verification: ["sagemath/check/plane-lift-endpoint-winding"],
                     lean: [
                       "Ising2DLambda.KacWard.planeLift_endpoint_winding",
-                      "Ising2DLambda.NecSuf.KacWard.finite_lift_endpoint",
+                      "Ising2DLambda.NecSuf.KacWard.plane_lift_endpoint_winding_necSuf",
+                      "Ising2DLambda.KacWard.planeLift_endpoint_winding_from_necSuf",
                     ],
                     statement: [
                       paragraph([
@@ -85677,7 +85681,7 @@ N_{r,c}^{\rightarrow}(\gamma)\bmod 2
                     lean: [
                       "Ising2DLambda.KacWard.verticalEdge_oddRay_boundary",
                       "Ising2DLambda.KacWard.verticalEdge_oddRay_boundary_ofWalk",
-                      "Ising2DLambda.NecSuf.KacWard.odd_traversal_separates_cells",
+                      "Ising2DLambda.NecSuf.KacWard.odd_traversal_edge_cell_boundary_necSuf",
                       "Ising2DLambda.KacWard.verticalEdge_oddRay_boundary_from_necSuf",
                     ],
                     statement: [
@@ -85842,7 +85846,7 @@ N_{r,c}^{\rightarrow}(\gamma)+N_{r+1,c}^{\rightarrow}(\gamma)
                     verification: ["sagemath/check/adjacent-cells-boundary-parity"],
                     lean: [
                       "Ising2DLambda.KacWard.horizontalEdge_oddRay_boundary_ofWalk",
-                      "Ising2DLambda.NecSuf.KacWard.odd_shared_edge_separates_cells_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.odd_shared_edge_cell_boundary_necSuf",
                       "Ising2DLambda.KacWard.horizontalEdge_oddRay_boundary_ofWalk_from_necSuf",
                     ],
                     statement: [
@@ -85985,7 +85989,7 @@ V_{r,g}(\gamma)
                     lean: [
                       "Ising2DLambda.KacWard.vertexIncidentEdgeTraversal_even",
                       "Ising2DLambda.KacWard.vertexIncidentEdgeTraversal_even_ofWalk",
-                      "Ising2DLambda.NecSuf.KacWard.closed_endpoint_incidence_double_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.vertex_incident_edge_traversal_even_necSuf",
                       "Ising2DLambda.KacWard.vertexIncidentEdgeTraversal_even_from_necSuf",
                     ],
                     statement: [
@@ -86252,7 +86256,7 @@ C_2:=(a,b),\qquad C_3:=(a,b-1)`),
                     habitat: "Z",
                     lean: [
                       "Ising2DLambda.KacWard.vertexSimpleWalk_step_mem_interiorBoundary",
-                      "Ising2DLambda.NecSuf.KacWard.simple_step_boundary_of_four_cases",
+                      "Ising2DLambda.NecSuf.KacWard.walk_step_edge_boundary_necSuf",
                       "Ising2DLambda.KacWard.vertexSimpleWalk_step_mem_interiorBoundary_from_necSuf",
                     ],
                     verification: ["sagemath/check/walk-step-edge-interior-boundary"],
@@ -88599,7 +88603,8 @@ w&\in\mathcal V_{\square}(\{p\})\cap\mathcal V_{\square}(\{q\})
                         lean: [
                           "Ising2DLambda.KacWard.cellBoundaryEvenEdgeMap",
                           "Ising2DLambda.KacWard.cellBoundary_evenEdge_bijective",
-                          "Ising2DLambda.NecSuf.KacWard.boundary_bijective_of_even_edge_preimages",
+                          "Ising2DLambda.NecSuf.KacWard.boundaryEvenEdgeMapNecSuf",
+                          "Ising2DLambda.NecSuf.KacWard.boundary_even_edge_bijective_necSuf",
                           "Ising2DLambda.KacWard.cellBoundary_evenEdge_bijective_from_necSuf",
                         ],
                         verification: ["sagemath/check/cell-boundary-even-edge-bijection"],
@@ -89749,7 +89754,7 @@ s(i_r)-s(i_{r'})
                     verification: ["sagemath/check/winding-transverse-staircase"],
                     lean: [
                       "Ising2DLambda.KacWard.windingTransverseStaircase_step_increase",
-                      "Ising2DLambda.NecSuf.KacWard.twoPhaseStaircase_step_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.windingTransverseStaircase_step_increase_necSuf",
                       "Ising2DLambda.KacWard.windingTransverseStaircase_step_increase_from_necSuf",
                     ],
                     statement: [
@@ -90369,7 +90374,7 @@ K_{\max}(\gamma):=\max_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z`),
                     habitat: "Z",
                     lean: [
                       "Ising2DLambda.KacWard.windingParallelStaircase_step_increase",
-                      "Ising2DLambda.NecSuf.KacWard.orderedTwoPhaseStaircase_step_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.windingParallelStaircase_step_increase_necSuf",
                       "Ising2DLambda.KacWard.windingParallelStaircase_step_increase_from_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.orderedTwoPhaseStaircase_injOn_necSuf",
                     ],
@@ -90834,8 +90839,8 @@ F^{\gamma,k_0,t,c}_{j+1}-F^{\gamma,k_0,t,c}_j
                       "Ising2DLambda.KacWard.oneSidedParallelReturnFromWalk_avoids_staircases",
                       "Ising2DLambda.KacWard.oneSidedPeriodicLiftClosureFromWalk_injective",
                       "Ising2DLambda.KacWard.oneSidedClosurePointFromWalk_injective",
-                      "Ising2DLambda.NecSuf.KacWard.one_sided_four_segment_path_injective_necSuf",
-                      "Ising2DLambda.KacWard.oneSidedPeriodicLiftClosure_injective_from_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.one_sided_closure_point_injective_necSuf",
+                      "Ising2DLambda.KacWard.oneSidedPeriodicLiftClosureFromWalk_injective_from_necSuf",
                     ],
                     verification: ["sagemath/check/one-sided-periodic-lift-closure"],
                     statement: [
@@ -92057,7 +92062,7 @@ u=(-1,0)&1&\text{除外}&-1&0
                     habitat: "Z",
                     lean: [
                       "Ising2DLambda.KacWard.negatedParallelStaircase_turning_zero",
-                      "Ising2DLambda.NecSuf.KacWard.negatedTwoPhase_cyclicAdjacentSum_zero_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.negatedParallelStaircase_turning_zero_necSuf",
                       "Ising2DLambda.KacWard.negatedParallelStaircase_turning_zero_from_necSuf",
                       "Ising2DLambda.KacWard.negatedParallelStaircaseStep_eq",
                       "Ising2DLambda.KacWard.negatedParallelStaircaseStep_turn_spec",
@@ -95144,6 +95149,7 @@ c^n&=C(\zeta_8^{\,2})^{4L^2}&&\bigl(\because\ c,n\text{ の定義}\bigr)\\
                     lean: [
                       "Ising2DLambda.KacWard.gaugedPfaffian_taggedMatchingExpansion",
                       "Ising2DLambda.NecSuf.KacWard.taggedProductExpansion",
+                      "Ising2DLambda.NecSuf.KacWard.tagged_matching_expansion_necSuf",
                       "Ising2DLambda.KacWard.gaugedPfaffian_taggedMatchingExpansion_from_necSuf",
                     ],
                     statement: [
@@ -95196,7 +95202,9 @@ c_D(-1)^{|T|}
                       "Ising2DLambda.KacWard.taggedMatching_nonzero_support",
                       "Ising2DLambda.KacWard.taggedMatching_nonzero_term_support",
                       "Ising2DLambda.NecSuf.KacWard.taggedProduct_nonzero_support",
+                      "Ising2DLambda.NecSuf.KacWard.taggedTerm_nonzero_support",
                       "Ising2DLambda.KacWard.taggedMatching_nonzero_support_from_necSuf",
+                      "Ising2DLambda.KacWard.taggedMatching_nonzero_term_support_from_necSuf",
                     ],
                     statement: [
                       paragraph([ref("claim_tagged_matching_expansion"), " の標識付き完全マッチング ", math(String.raw`(D,T)`), " を取る。", math(String.raw`D\in\mathcal M(\vec E_L)`), "、", math(String.raw`T\subseteq E_D`), " である。内側の和の ", math(String.raw`(D,T)`), " に対応する ", math(String.raw`\overline{\mathbb Q}[x]`), " の項が零でないなら、"]),
@@ -95264,7 +95272,8 @@ c_D(-1)^{|T|}
                     verification: ["sagemath/check/tagged-matching-even-complement"],
                     lean: [
                       "Ising2DLambda.KacWard.taggedMatching_even_complement",
-                      "Ising2DLambda.NecSuf.KacWard.even_of_pair_contributions",
+                      "Ising2DLambda.NecSuf.KacWard.tagged_complement_iff_short_endpoint_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.tagged_even_complement_necSuf",
                       "Ising2DLambda.KacWard.taggedMatching_even_complement_from_necSuf",
                     ],
                     statement: [
@@ -95310,7 +95319,7 @@ d_{P(D,T)}(v)
                     verification: ["sagemath/check/tagged-matching-local-pairs"],
                     lean: [
                       "Ising2DLambda.KacWard.taggedMatching_local_pair_unique",
-                      "Ising2DLambda.NecSuf.KacWard.local_pair_unique_of_partition",
+                      "Ising2DLambda.NecSuf.KacWard.tagged_local_pair_unique_necSuf",
                       "Ising2DLambda.KacWard.taggedMatching_local_pair_unique_from_necSuf",
                     ],
                     statement: [
@@ -95794,7 +95803,7 @@ P(\mathcal D_\tau,T_P)&=P
                     verification: ["sagemath/check/tagged-matching-mate-outside-complement"],
                     lean: [
                       "Ising2DLambda.KacWard.taggedMatching_mate_outside_complement",
-                      "Ising2DLambda.NecSuf.KacWard.mate_outside_selected_eq_reverse",
+                      "Ising2DLambda.NecSuf.KacWard.tagged_mate_outside_complement_necSuf",
                       "Ising2DLambda.KacWard.taggedMatching_mate_outside_complement_from_necSuf",
                     ],
                     statement: [
@@ -95939,7 +95948,7 @@ P(\mathcal D_\tau,T_P)&=P
                     verification: ["sagemath/check/tagged-matching-label-recovery"],
                     lean: [
                       "Ising2DLambda.KacWard.taggedMatching_recovers_matching_and_labels",
-                      "Ising2DLambda.NecSuf.KacWard.labels_eq_filter_of_endpoint_cover",
+                      "Ising2DLambda.NecSuf.KacWard.tagged_labels_eq_complement_filter_necSuf",
                       "Ising2DLambda.KacWard.taggedMatching_recovers_labels_from_necSuf",
                       "Ising2DLambda.KacWard.taggedMatching_recovers_matching_and_labels_from_necSuf",
                     ],
@@ -96238,6 +96247,8 @@ E_D\setminus T_P&=E_D\setminus T&&\bigl(\because\ T_P=T\text{ と集合の差の
                       "Ising2DLambda.KacWard.taggedDifference_incident_iff",
                       "Ising2DLambda.NecSuf.KacWard.taggedDifference_local_degree",
                       "Ising2DLambda.NecSuf.KacWard.taggedDifference_incident_iff",
+                      "Ising2DLambda.KacWard.taggedDifference_local_degree_from_necSuf",
+                      "Ising2DLambda.KacWard.taggedDifference_incident_iff_from_necSuf",
                     ],
                     statement: [
                       paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、ねじれ ", math(String.raw`(a,b)\in\mathcal S`), "、", ref("claim_tagged_matching_expansion"), " の非零項 ", math(String.raw`(D,T)`), " を取る。任意の ", math(String.raw`\vec e\in\vec E_L`), " に対し、", ref("def_tagged_symmetric_difference"), " の ", math(String.raw`\mathcal A(D,T)`), " で ", math(String.raw`\vec e`), " を含む標識付き対は、存在しないか、長い対と短い対が各一本ずつの二本である。二本の場合は ", math(String.raw`\vec e`), " を含む ", math(String.raw`D`), " の唯一の短い対と、", math(String.raw`\mathcal D_0`), " の唯一の長い対であり、", ref("claim_perfect_matching_involution"), " の相手写像 ", math(String.raw`m_D,m_{\mathcal D_0}:\vec E_L\to\vec E_L`), " で書けば、それらの二元集合はそれぞれ ", math(String.raw`\{\vec e,m_D(\vec e)\}`), "、", math(String.raw`\{\vec e,m_{\mathcal D_0}(\vec e)\}`), " である。"]),
@@ -96340,6 +96351,7 @@ d_{\vec e}&=r_{\vec e}&&(\because\ \blkref{claim_reference_long_matching}\text{ 
                     lean: [
                       "Ising2DLambda.KacWard.taggedDifference_active_iff_short",
                       "Ising2DLambda.NecSuf.KacWard.taggedDifference_active_iff_short",
+                      "Ising2DLambda.KacWard.taggedDifference_active_iff_short_from_necSuf",
                     ],
                     statement: [
                       paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、ねじれ ", math(String.raw`(a,b)\in\mathcal S`), "、", ref("claim_tagged_matching_expansion"), " の非零項 ", math(String.raw`(D,T)`), " を取る。点 ", math(String.raw`\vec e\in\vec E_L`), " について、", ref("def_tagged_difference_active_vertices"), " の活動点であることと、", math(String.raw`D`), " において ", math(String.raw`\vec e`), " を含む唯一の対の標識が短いことは同値である。従って、活動点の集合は短い標識の対の端点集合に等しい。辺長一で長短の対の端点集合が同じでも標識は区別する。実数体と複素数体は現れない。"]),
@@ -96487,6 +96499,7 @@ c(n)&=c(0)&& (\because\ \blkref{def_finite_permutation_minimal_period}\text{ の
                       "Ising2DLambda.KacWard.taggedActive_cycleCover",
                       "Ising2DLambda.NecSuf.KacWard.alternatingCycle_cover",
                       "Ising2DLambda.NecSuf.KacWard.alternatingCycle_pair_step",
+                      "Ising2DLambda.NecSuf.KacWard.tagged_difference_pair_endpoints_necSuf",
                       "Ising2DLambda.KacWard.taggedActive_cycleCover_from_necSuf",
                     ],
                     statement: [
@@ -96805,7 +96818,7 @@ w_{r+1}
                     lean: [
                       "Ising2DLambda.KacWard.taggedActiveByLabels",
                       "Ising2DLambda.KacWard.taggedComplement_iff_active_concrete",
-                      "Ising2DLambda.NecSuf.KacWard.referencePair_uncovered_iff_active",
+                      "Ising2DLambda.NecSuf.KacWard.tagged_complement_iff_active_necSuf",
                       "Ising2DLambda.KacWard.taggedComplement_iff_active_from_necSuf",
                     ],
                     statement: [
@@ -97745,6 +97758,13 @@ c(\gamma)\bmod2
                       "Ising2DLambda.NecSuf.KacWard.contact_local_pattern_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.contact_local_table_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.contact_phase_sign_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.passCrossingCore",
+                      "Ising2DLambda.NecSuf.KacWard.passTransverseCrossing",
+                      "Ising2DLambda.NecSuf.KacWard.contact_halfEdge_directions_ne_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.contact_not_straight_straight_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.contact_exit_next_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.contact_split_mutual_crossing_eq_index_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.contact_split_index_mutual_crossing_eq_indicator_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.crossing_free_contact_split_phase_necSuf",
                       "Ising2DLambda.KacWard.directionStepTurn_eq_sub",
                       "Ising2DLambda.KacWard.crossing_free_contact_split_phase_from_necSuf",
@@ -98200,8 +98220,16 @@ n_{\mathrm{ct}}(\gamma_A)
                       "Ising2DLambda.KacWard.referenceLongMatching_sign",
                       "Ising2DLambda.KacWard.referenceLong_gaugePairWeight",
                       "Ising2DLambda.KacWard.referenceLong_longContribution",
+                      "Ising2DLambda.NecSuf.KacWard.reference_oriented_pairs_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.reference_pair_word_sortedLT_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.sorted_complete_word_eq_base",
+                      "Ising2DLambda.NecSuf.KacWard.reference_word_sign_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.reference_pair_weight_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.reference_long_contribution_necSuf",
+                      "Ising2DLambda.KacWard.referenceLongMatching_orientedPairs_from_necSuf",
+                      "Ising2DLambda.KacWard.referenceLongMatching_sign_from_necSuf",
+                      "Ising2DLambda.KacWard.referenceLong_gaugePairWeight_from_necSuf",
+                      "Ising2DLambda.KacWard.referenceLong_longContribution_from_necSuf",
                     ],
                     statement: [
                       paragraph([
@@ -98509,10 +98537,17 @@ w_{\iota(\vec e_{r-1}),\vec e_r}
                       "Ising2DLambda.KacWard.cycleReferenceOrientation_walk",
                       "Ising2DLambda.KacWard.cycle_shortContribution_product",
                       "Ising2DLambda.KacWard.taggedMatchingTerm_cycleWeight",
+                      "Ising2DLambda.NecSuf.KacWard.tagged_contribution_swap_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.tagged_matching_term_oriented_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.tagged_matching_term_oriented_from_coefficients_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.oriented_list_enumeration_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.cycle_pairs_walk_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.cycle_pair_list_complete_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.tagged_cycle_term_split_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.cycle_short_product_split_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.cycle_short_product_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.tagged_cycle_card_sign_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.common_long_contribution_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.cycle_term_compose_necSuf",
                       "Ising2DLambda.KacWard.taggedMatchingTerm_oriented_from_necSuf",
                       "Ising2DLambda.KacWard.taggedMatchingTerm_cycleWalk_from_necSuf",
@@ -98623,6 +98658,7 @@ M_{D,T}(x)
                       "Ising2DLambda.KacWard.taggedCycleBaseEdge_image",
                       "Ising2DLambda.KacWard.taggedCycleSeam_sum_mod",
                       "Ising2DLambda.NecSuf.KacWard.tagged_matching_quadratic_crossing_weight_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.cycle_support_card_necSuf",
                       "Ising2DLambda.KacWard.taggedMatchingTerm_quadraticCrossingWeight_from_necSuf",
                     ],
                     verification: ["sagemath/check/tagged-matching-quadratic-crossing-weight"],

@@ -3,7 +3,8 @@
 `tagged_matching_quadratic_crossing_weight_necSuf` の特殊化として得る。
 K = Qbar、R = Qbar[x]、C = 定数多項式、閉路の族 = 交互閉路の最小元の集合、
 φ = 閉路のねじれ符号・回転位相の積、ψ = 閉歩道の二次符号と横断数の符号とし、
-前提は具体版の補題（閉路ごとの因子、閉路族の二次符号の積、横断対の分割、台の非交和）で満たす。
+前提は具体版の補題（閉路ごとの因子、閉路族の二次符号の積、横断対の分割）で満たし、
+台の非交和は必要十分版 `cycle_support_card_necSuf` を閉路の辺の台の単射性と像へ適用して得る。
 -/
 import Ising2DLambda.KacWard.TaggedMatchingQuadraticCrossingWeight
 import Ising2DLambda.NecSuf.KacWard.TaggedMatchingQuadraticCrossingWeight
@@ -50,6 +51,11 @@ theorem taggedMatchingTerm_quadraticCrossingWeight_from_necSuf {L : ℕ} [NeZero
           (by convert Finset.sort_toFinset (taggedCycleMinima D t) (· ≤ ·)))
     (fun m _ => taggedCyclePhase_quadraticSign_minimum D t hz s ht hterm m)
     hfam (shortPairCrossingNumber_cycleSplit D t z s ht hterm)
-    (taggedComplementEdges_card D t z s ht hterm)
+    (by
+      rw [Ising2DLambda.NecSuf.KacWard.cycle_support_card_necSuf (taggedCycleMinima D t)
+        (taggedCycleLength D t) (fun a => (taggedCycleWalk D t a.1 a.2).1)
+        (taggedComplementEdges D t) (taggedCycleBaseEdge_injOn D t)
+        (taggedCycleBaseEdge_image D t z s ht hterm)]
+      exact (Finset.sum_attach (taggedCycleMinima D t) (taggedCycleLength D t)).symm)
 
 end Ising2DLambda.KacWard

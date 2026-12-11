@@ -115,13 +115,24 @@ theorem cyclePoints_even_necSuf {K : Type*} (period : K → ℕ)
   omega
 
 omit [Fintype J] [LinearOrder J] in
+/-- 本文の「c(2r+1) = m_D(c(2r))」の段から、最小元から読んだ閉路の二つずつの区切りが D の対であることを示す。
+偶数番目の点は第一色（色の偶奇の段）で、第一色では後続写像は D の相手（後続写像の定義 hsuccD）である。 -/
 theorem cycle_pairs_D_necSuf {K : Type*} (D' : Set (Set J)) (mate : J → J)
     (hD' : ∀ e, ({e, mate e} : Set J) ∈ D')
+    (successor : K → K) (color : K → Prop)
     (period : K → ℕ) (iterate : ℕ → K → K) (point : K → J) (m : K)
-    (heven : Even (period m))
-    (hstep : ∀ r, point (iterate (2 * r + 1) m) = mate (point (iterate (2 * r) m))) :
+    (hiterate : ∀ n m, iterate n m = successor^[n] m)
+    (hflip : ∀ m, color (successor m) ↔ ¬ color m)
+    (hsuccD : ∀ a, color a → point (successor a) = mate (point a))
+    (hm : color m) (heven : Even (period m)) :
     ∀ p ∈ pairChunks (cyclePointsOf period iterate point m),
       ({p.1, p.2} : Set J) ∈ D' := by
+  have hstep : ∀ r, point (iterate (2 * r + 1) m) = mate (point (iterate (2 * r) m)) := by
+    intro r
+    have hcol := (iterate_color_parity_necSuf successor color iterate hiterate hflip m hm
+      (2 * r)).mpr (even_two_mul r)
+    rw [hiterate, Function.iterate_succ_apply', ← hiterate]
+    exact hsuccD _ hcol
   intro p hp
   obtain ⟨k, hk⟩ := heven
   unfold cyclePointsOf at hp
@@ -132,15 +143,28 @@ theorem cycle_pairs_D_necSuf {K : Type*} (D' : Set (Set J)) (mate : J → J)
   exact hD' _
 
 omit [Fintype J] [LinearOrder J] in
+/-- 本文の「c(2r+2) = m_{𝒟₀}(c(2r+1))」の段から、一つ左へ巡回移動した閉路の二つずつの区切りが D₀ の対で
+あることを示す。奇数番目の点は第二色（色の偶奇の段）で、第二色では後続写像は D₀ の相手（hsucc0）である。 -/
 theorem cycle_pairs_reference_necSuf {K : Type*} (D₀' : Set (Set J)) (mate : J → J)
     (hD₀' : ∀ e, ({e, mate e} : Set J) ∈ D₀')
+    (successor : K → K) (color : K → Prop)
     (period : K → ℕ) (iterate : ℕ → K → K) (point : K → J) (m : K)
+    (hiterate : ∀ n m, iterate n m = successor^[n] m)
+    (hflip : ∀ m, color (successor m) ↔ ¬ color m)
+    (hsucc0 : ∀ a, ¬ color a → point (successor a) = mate (point a))
+    (hm : color m)
     (hpos : 0 < period m) (heven : Even (period m))
-    (hreturn : point (iterate (period m) m) = point (iterate 0 m))
-    (hstep : ∀ r, point (iterate (2 * r + 1 + 1) m) =
-      mate (point (iterate (2 * r + 1) m))) :
+    (hreturn : point (iterate (period m) m) = point (iterate 0 m)) :
     ∀ p ∈ pairChunks ((cyclePointsOf period iterate point m).rotate 1),
       ({p.1, p.2} : Set J) ∈ D₀' := by
+  have hstep : ∀ r, point (iterate (2 * r + 1 + 1) m) =
+      mate (point (iterate (2 * r + 1) m)) := by
+    intro r
+    have hcol : ¬ color (iterate (2 * r + 1) m) := by
+      rw [iterate_color_parity_necSuf successor color iterate hiterate hflip m hm (2 * r + 1)]
+      exact Nat.not_even_iff_odd.mpr (odd_two_mul_add_one r)
+    rw [hiterate, Function.iterate_succ_apply', ← hiterate]
+    exact hsucc0 _ hcol
   intro p hp
   obtain ⟨k, hk⟩ := heven
   unfold cyclePointsOf at hp

@@ -8,6 +8,7 @@
 この必要十分版の中で示す。
 -/
 import Ising2DLambda.NecSuf.KacWard.OddRayInteriorCellsBounded
+import Ising2DLambda.NecSuf.KacWard.WalkVerticalBoundaryParity
 
 namespace Ising2DLambda.NecSuf.KacWard
 
@@ -98,14 +99,33 @@ theorem vertically_adjacent_cells_boundary_parity_necSuf
       split_ifs <;> omega
   omega
 
-/-- An odd shared-edge count makes exactly one adjacent cell parity odd. -/
-theorem odd_shared_edge_separates_cells_necSuf
-    (lower upper shared : ℕ)
-    (hparity : (lower + upper) % 2 = shared % 2)
-    (hodd : Odd shared) :
-    (Odd lower ∧ ¬ Odd upper) ∨ (¬ Odd lower ∧ Odd upper) := by
-  simp only [Nat.odd_iff]
-  have hshared := Nat.odd_iff.mp hodd
-  omega
+/-- `claim_horizontal_walk_edge_odd_boundary` の必要十分版。
+
+本文の証明の段を同じ順に辿る。
+1. 二つの隣接セルの交差数の和の偶奇は共有辺の通過回数の偶奇に等しく（`hparity`、本文が引く
+   `claim_vertically_adjacent_cells_boundary_parity`）、通過回数は奇数なので、交差数のちょうど一方が奇数。
+2. 交差数が奇数のセルだけがセル集合に属する（`hcell`、`def_odd_ray_interior_cells`）ので、
+   二つの隣接セルのちょうど一方が属する。
+3. 境界辺の定義（`cellSetBoundaryEdgeNecSuf`）を満たす。 -/
+theorem odd_shared_edge_cell_boundary_necSuf {C E : Type*}
+    (side₀ side₁ : E → C) (cells : Set C) (N : C → ℕ) (e : E) (shared : ℕ)
+    (hcell : ∀ x, x ∈ cells ↔ Odd (N x))
+    (hparity : (N (side₁ e) + N (side₀ e)) % 2 = shared % 2) (hodd : Odd shared) :
+    cellSetBoundaryEdgeNecSuf side₀ side₁ cells e := by
+  -- 段 1: 交差数のちょうど一方が奇数
+  have hone : (N (side₀ e) % 2 = 1 ∧ N (side₁ e) % 2 = 0) ∨
+      (N (side₀ e) % 2 = 0 ∧ N (side₁ e) % 2 = 1) := by
+    have hshared := Nat.odd_iff.mp hodd
+    omega
+  -- 段 2: ちょうど一方がセル集合に属する
+  have hdiff : (side₀ e ∈ cells ∧ side₁ e ∉ cells) ∨ (side₀ e ∉ cells ∧ side₁ e ∈ cells) := by
+    rw [hcell (side₀ e), hcell (side₁ e)]
+    simp only [Nat.odd_iff]
+    omega
+  -- 段 3: 境界辺の定義
+  refine ⟨?_, hdiff⟩
+  rcases hdiff with h | h
+  · exact Or.inl h.1
+  · exact Or.inr h.2
 
 end Ising2DLambda.NecSuf.KacWard

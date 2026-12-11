@@ -7,6 +7,8 @@
 l = 交互閉路の最小元の列とし、前提は具体版の補題で満たす。
 -/
 import Ising2DLambda.KacWard.TaggedMatchingCycleWeight
+import Ising2DLambda.KacWard.TaggedCyclePairWalkFromNecSuf
+import Ising2DLambda.KacWard.AlternatingCycleMatchingSignFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.TaggedMatchingCycleWeight
 
 namespace Ising2DLambda.KacWard
@@ -60,9 +62,8 @@ theorem taggedMatchingTerm_cycleWeight_from_necSuf {L : ℕ} (z : Qbar) (hz : z 
     have hper := hwalk.2
     rw [hn] at hper
     let w := taggedCycleWalk D t m0
-    have hS : ∀ r < n + 1, gaugedShortContribution z s (reversal (w r), w (r + 1)) =
-        Polynomial.X * (qbarConst (gaugePairWeight z s (reversal (w r)) (w (r + 1))) *
-          qbarConst ((twistSign s (w (r + 1)) : Qbar) * rotationPhase z (w r) (w (r + 1)))) := by
+    have hcond : ∀ r < n + 1, orientedSource (w (r + 1)) = orientedSource (reversal (w r)) ∧
+        w (r + 1) ≠ reversal (w r) := by
       intro r hr
       have hp : (reversal (w r), w (r + 1)) ∈ consecutivePairs (taggedCyclePoints D t m0) := by
         rw [hwalk.1]
@@ -71,34 +72,66 @@ theorem taggedMatchingTerm_cycleWeight_from_necSuf {L : ℕ} (z : Qbar) (hz : z 
         right_ne_zero_of_mul (right_ne_zero_of_mul hterm)
       have hne := gaugedShortContribution_ne_zero_of_ascending z hz s _
         (Finset.prod_ne_zero_iff.mp hB _ (taggedCycle_pairs_short D t z s ht hterm _ hmw _ hp))
-      have hc := gaugedShortContribution_cond_of_ne_zero z s _ hne
-      rw [gaugedShortContribution, if_pos hc, reversal_involutive, qbarConst, qbarConst, qbarConst,
-        Polynomial.C_mul]
-    have hratio : ∏ r : Fin (n + 1), qbarConst (gaugePairWeight z s (reversal (w (r - 1).val))
-          (w r.val)) =
-        (-1) ^ (n + 1) * ∏ r : Fin (n + 1),
-          qbarConst (gaugePairWeight z s (w r.val) (reversal (w r.val))) := by
-      have h := congrArg qbarConst (alternating_cycle_gauge_ratio z hz s (fun r : Fin (n + 1) => w r.val))
-      simp only [qbarConst, map_prod, map_mul, map_pow, map_neg, map_one] at h ⊢
-      exact h
-    have hlong : ∀ e : OrientedEdge L, qbarConst (gaugePairWeight z s e (reversal e)) =
-        ((pairOrientation (e, reversal e) : ℤ) : Polynomial Qbar) := by
-      intro e
-      rw [gaugePairWeight_reversal_orientation z hz s e, hcast]
-    have hcyc := NecSuf.KacWard.cycle_short_product_necSuf reversal
-      (fun e f => qbarConst (gaugePairWeight z s e f))
-      (fun e => ((pairOrientation (e, reversal e) : ℤ) : Polynomial Qbar))
-      (gaugedShortContribution z s) Polynomial.X
-      (fun r => qbarConst ((twistSign s (w (r + 1)) : Qbar) * rotationPhase z (w r) (w (r + 1))))
-      n w hper hS hratio hlong
+      exact gaugedShortContribution_cond_of_ne_zero z s _ hne
+    have hcyc := NecSuf.KacWard.cycle_short_product_necSuf (Polynomial.C : Qbar →+* _)
+      Polynomial.X reversal reversal_involutive (fun e f => gaugePairWeight z s e f)
+      (fun e f => (twistSign s f : Qbar) * rotationPhase z e f)
+      (fun e => ((pairOrientation (e, reversal e) : ℤ) : Qbar))
+      (fun p => orientedSource p.2 = orientedSource p.1 ∧ p.2 ≠ p.1)
+      (gaugedShortContribution z s)
+      (fun p => by unfold gaugedShortContribution qbarConst; congr 2)
+      n w hper hcond (alternating_cycle_gauge_ratio z hz s (fun r : Fin (n + 1) => w r.val))
+      (gaugePairWeight_reversal_orientation z hz s)
     simp only [P, Y]
     rw [ha0, hn]
     simp only [w] at hcyc
     rw [hcyc, taggedCyclePhase, hn]
-    simp only [qbarConst, map_prod]
+    simp only [qbarConst, map_prod, map_mul, map_pow, map_neg, map_one, map_intCast]
     push_cast
     ring
-  have hsplit := taggedMatchingTerm_cycleWalk z hz s D t ht hterm
+  have hsplit := taggedMatchingTerm_cycleWalk_from_necSuf z hz s D t ht hterm
+  have hev : ∀ c ∈ taggedCycleWords D t, Even c.length := by
+    intro c hc
+    obtain ⟨m, _, rfl⟩ := List.mem_map.mp hc
+    exact (taggedCyclePoints_even D t m).2
+  have hD' : ∀ c ∈ taggedCycleWords D t, ∀ p ∈ NecSuf.KacWard.pairChunks c,
+      ({p.1, p.2} : Set (OrientedEdge L)) ∈ D.val := by
+    intro c hc p hp
+    rw [pairChunks_eq_consecutivePairs] at hp
+    obtain ⟨_, hmate⟩ := taggedCycle_pair_mate D t c hc p hp
+    rw [hmate]
+    exact (perfectMatchingMate_spec D p.1).2
+  have hshort' : ∀ c ∈ taggedCycleWords D t, ∀ p ∈ NecSuf.KacWard.pairChunks c,
+      NecSuf.KacWard.ascendingPairOf p ∈ t := by
+    simpa only [pairChunks_eq_consecutivePairs, NecSuf.KacWard.ascendingPairOf,
+      ascendingPair] using taggedCycle_pairs_short D t z s ht hterm
+  have hlong' : ∀ p ∈ taggedCommonPairs D t,
+      NecSuf.KacWard.ascendingPairOf p ∉ t := by
+    simpa only [NecSuf.KacWard.ascendingPairOf, ascendingPair] using
+      (fun p hp => (taggedCommonPairs_long D t z s ht hterm p hp).1)
+  have hcard : (-1 : Polynomial Qbar) ^ t.card =
+      (((taggedCycleMinima D t).sort (· ≤ ·)).map
+        (fun m => (-1 : Polynomial Qbar) ^ taggedCycleLength D t m)).prod := by
+    rw [NecSuf.KacWard.tagged_cycle_card_sign_necSuf D t ht (taggedCycleWords D t)
+      (taggedCommonPairs D t) hev (taggedCycleWords_complete D t) hD'
+      (fun p hp => (taggedCommonPairs_spec D t p hp).2.1) hshort' hlong']
+    unfold taggedCycleWords
+    rw [List.map_map]
+    apply congrArg List.prod
+    apply List.map_congr_left
+    intro m hm
+    obtain ⟨i, rfl⟩ := hmin m hm
+    simp only [Function.comp]
+    rw [pairChunks_eq_consecutivePairs, (taggedCycle_pairs_walk D t i).1, List.length_map,
+      List.length_range]
+  have hLc : ((taggedCommonPairs D t).map (gaugedLongContribution z s)).prod = 1 :=
+    NecSuf.KacWard.common_long_contribution_necSuf
+      (fun e f : PartitionPolynomial.Edge L => e.val < f.val)
+      (fun x y : OrientedEdge L => x < y) (fun x y => orientedEdge_lt_iff L x y)
+      (fun _ => lt_irrefl _) reversal (fun _ => rfl) (gaugedLongContribution z s)
+      (fun e => referenceLong_longContribution z hz s e) (taggedCommonPairs D t)
+      (fun p hp => ⟨(taggedCommonPairs_spec D t p hp).1,
+        (taggedCommonPairs_long D t z s ht hterm p hp).2⟩)
   have hsignD := (taggedAlternatingCycles_matching_sign D t).2
   rw [referenceLongMatching_sign, mul_one, ← Finset.length_sort (· ≤ ·)] at hsignD
   have hsign' : perfectMatchingSign D = (-1) ^ ((taggedCycleMinima D t).sort (· ≤ ·)).length *
@@ -134,12 +167,12 @@ theorem taggedMatchingTerm_cycleWeight_from_necSuf {L : ℕ} (z : Qbar) (hz : z 
         List.map_map, Function.comp_def])
     (fun m _ => by rw [← Int.cast_mul]; exact congrArg Int.cast (pairOrientation_list_prod_sq _) |>.trans Int.cast_one)
     (fun m _ => by rw [← Int.cast_mul]; exact congrArg Int.cast (pairOrientation_list_prod_sq _) |>.trans Int.cast_one)
-    (neg_one_pow_card_cycles z s ht hterm)
+    hcard
     (by
       rw [hAD, hcast]
       simp only [Int.cast_list_prod, List.map_map, Function.comp_def])
     hP
-    (taggedCommonPairs_longContribution D t z hz s ht hterm)
+    hLc
     (by
       rw [mul_assoc ((-1 : Polynomial Qbar) ^ t.card), hsplit, matchingSignPolynomial,
         Polynomial.C_eq_intCast])

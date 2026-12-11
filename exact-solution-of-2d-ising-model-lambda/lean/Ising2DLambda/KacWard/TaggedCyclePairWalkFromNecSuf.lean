@@ -2,8 +2,8 @@
 具体版 `taggedMatchingTerm_cycleWalk` を必要十分版の特殊化として得る。
 寄与の読み分けは R = Qbar[x]、J は辞書式順序の向き付き辺、ℓ・𝔰 は長い標識・短い標識の寄与、
 cs は実際の交互閉路の点列の列、P は共通対の列とし、前提は具体版の補題で満たす。
-閉歩道の辺による読みは K = 向き付き辺、ι = 反転、c(r) = 交互閉路の r 番目の点とし、
-奇数番目の点の次の点がその反転であることは 𝒟₀ の相手が反転であることから満たす。
+閉歩道の辺による読みは A = 活動点、σ = 交互閉路の後続写像、first = 第一色、π = 包含、
+K = 向き付き辺、m₀ = 𝒟₀ の相手、ι = 反転、μ = 閉路の最小元とする。
 -/
 import Ising2DLambda.KacWard.TaggedCyclePairWalk
 import Ising2DLambda.NecSuf.KacWard.TaggedCyclePairWalk
@@ -63,9 +63,15 @@ theorem taggedMatchingTerm_cycleWalk_from_necSuf {L : ℕ} (z : Qbar) (hz : z ^ 
   have hpairs : matchingOrientedPairs D =
       NecSuf.AlgebraicEigenvalue.orientedMatchingPairs D := rfl
   rw [hpairs]
-  rw [NecSuf.KacWard.tagged_cycle_term_split_necSuf (gaugedLongContribution z s)
-    (gaugedShortContribution z s) (gaugedLongContribution_swap z hz s)
-    (gaugedShortContribution_swap z hz s) D t ht (taggedCycleWords D t) (taggedCommonPairs D t)
+  rw [NecSuf.KacWard.tagged_cycle_term_split_necSuf (Polynomial.C : Qbar →+* _)
+    Polynomial.X
+    (fun p => if p.2 = reversal p.1 then gaugePairWeight z s p.1 p.2 else 0)
+    (fun p => if orientedSource p.2 = orientedSource p.1 ∧ p.2 ≠ p.1 then
+      gaugePairWeight z s p.1 p.2 * ((twistSign s p.2 : Qbar) * rotationPhase z (reversal p.1) p.2)
+      else 0)
+    (fun p => gaugeLongCoefficient_skew z hz s p.2 p.1)
+    (fun p => gaugeShortCoefficient_skew z hz s p.2 p.1)
+    (gaugedLongContribution z s) (gaugedShortContribution z s) (fun _ => rfl) (fun _ => rfl) D t ht (taggedCycleWords D t) (taggedCommonPairs D t)
     hev (taggedCycleWords_complete D t) hD' (fun p hp => (taggedCommonPairs_spec D t p hp).2.1)
     hshort' hlong']
   refine congrArg₂ (· * ·) ?_ ?_
@@ -98,22 +104,22 @@ theorem taggedMatchingTerm_cycleWalk_from_necSuf {L : ℕ} (z : Qbar) (hz : z ^ 
       unfold taggedCycleLength
       omega
     have hcolor := (cycleMinimum_self_and_color D t i).2
-    have hstep : ∀ r < k,
-        (finiteMapIterate (concreteAlternatingSuccessor D t) (2 * r + 2) m).1 =
-          reversal (finiteMapIterate (concreteAlternatingSuccessor D t) (2 * r + 1) m).1 := by
-      intro r _
-      have hodd : ¬ finiteMapIterate (concreteAlternatingSuccessor D t) (2 * r + 1) m ∈
-          matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t) := by
-        rw [iterate_color_parity D t m hcolor (2 * r + 1)]
-        exact Nat.not_even_iff_odd.mpr (odd_two_mul_add_one r)
-      rw [iterate_succ_val D t m (2 * r + 1), if_neg hodd]
-      exact referenceLongMate_eq_reversal _
     simp only [Function.comp]
     unfold taggedCyclePoints
-    rw [hk2,
-      NecSuf.KacWard.cycle_pairs_walk_necSuf reversal reversal_involutive
-      (fun r => (finiteMapIterate (concreteAlternatingSuccessor D t) r m).1) k hstep, hlen,
-      List.map_map]
+    rw [hk2, show ((List.range (2 * k)).map fun r =>
+        (finiteMapIterate (concreteAlternatingSuccessor D t) r m).1) =
+        (List.range (2 * k)).map fun r => Subtype.val ((concreteAlternatingSuccessor D t)^[r] m)
+        from rfl,
+      NecSuf.KacWard.cycle_pairs_walk_necSuf (concreteAlternatingSuccessor D t)
+        (fun a => a ∈ matchingPairColor (concreteShortInvolution D t) (concreteLongInvolution D t))
+        Subtype.val
+        (perfectMatchingMate (referenceLongMatching L)) reversal m hcolor
+        (fun a => matchingPairSuccessor_color _ _ a)
+        (fun a ha => by
+          have h := iterate_succ_val D t a 0
+          simp only [finiteMapIterate, zero_add, Function.iterate_one, Function.iterate_zero, id] at h
+          rw [h, if_neg ha])
+        referenceLongMate_eq_reversal reversal_involutive k, hlen, List.map_map]
     rfl
 
 end Ising2DLambda.KacWard

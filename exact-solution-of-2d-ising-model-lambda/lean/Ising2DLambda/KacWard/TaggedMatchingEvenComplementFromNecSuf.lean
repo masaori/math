@@ -1,4 +1,9 @@
-/- 具体版が必要十分版の特殊化として得られることの導出。 -/
+/-
+補辺についての三つの主張（偶部分グラフ・局所的な短い対の一意性・非選択辺の相手は反転辺）の具体版が
+必要十分版の特殊化として得られることの導出。台 = 辺、反転、昇順対 = matchingOrientedPairs D、
+始点 = orientedSource と取る。非零項の支持（長い対は反転対、短い対の二辺は同じ始点）は
+taggedMatching_nonzero_term_support が与える。
+-/
 import Ising2DLambda.KacWard.TaggedMatchingEvenComplement
 import Ising2DLambda.NecSuf.KacWard.TaggedMatchingEvenComplement
 
@@ -7,7 +12,24 @@ namespace Ising2DLambda.KacWard
 open Finset Ising2DLambda.AlgebraicEigenvalue Ising2DLambda.FisherZero
   Ising2DLambda.PartitionPolynomial
 
-/-- The generic partition statement specializes to oriented edges and their sources. -/
+/-- 一つの辺の向き付き辺は二つで、互いに反転である。 -/
+theorem orientedEdge_same_base_or_reverse {L : ℕ} (x y : OrientedEdge L) (h : x.1 = y.1) :
+    x = y ∨ x = reversal y := by
+  rcases x with ⟨e, false | true⟩ <;> rcases y with ⟨e', false | true⟩ <;>
+    change e = e' at h <;> subst e' <;> simp [reversal]
+
+/-- 補辺の定義の読み替え。 -/
+theorem taggedComplementEdges_mem_iff {L : ℕ} (D : PerfectMatching (OrientedEdge L))
+    (t : Finset (OrientedEdge L × OrientedEdge L)) (b : Edge L) :
+    b ∈ taggedComplementEdges D t ↔
+      ¬ ∃ p ∈ matchingOrientedPairs D \ t, p.1.1 = b ∧ p.2.1 = b := by
+  simp [taggedComplementEdges]
+
+theorem matchingOrientedPairs_disjoint_list {L : ℕ} (D : PerfectMatching (OrientedEdge L)) :
+    ∀ p ∈ matchingOrientedPairs D, ∀ q ∈ matchingOrientedPairs D, ∀ x,
+      x ∈ [p.1, p.2] → x ∈ [q.1, q.2] → p = q :=
+  fun _ hp _ hq _ hxp hxq => matchingOrientedPairs_disjoint D hp hq hxp hxq
+
 theorem taggedMatching_local_pair_unique_from_necSuf {L : ℕ} (z : Qbar)
     (s : SpinStructure) (D : PerfectMatching (OrientedEdge L))
     (t : Finset (OrientedEdge L × OrientedEdge L))
@@ -22,19 +44,13 @@ theorem taggedMatching_local_pair_unique_from_necSuf {L : ℕ} (z : Qbar)
         p ∈ t ∧ orientedSource p.1 = v ∧ (h = p.1 ∨ h = p.2) := by
   classical
   obtain ⟨hLong, hShort⟩ := taggedMatching_nonzero_term_support z s D t hterm
-  exact Ising2DLambda.NecSuf.KacWard.local_pair_unique_of_partition
-    t Prod.fst Prod.snd orientedSource
-    (fun h => h.1 ∈ taggedComplementEdges D t)
-    (fun h => complement_iff_short_endpoint D t ht hLong h)
-    (fun p hp => (hShort p hp).1.symm)
-    (by
-      intro p hp q hq x hxp hxq
-      have hxp' : x ∈ [p.1, p.2] := by rcases hxp with rfl | rfl <;> simp
-      have hxq' : x ∈ [q.1, q.2] := by rcases hxq with rfl | rfl <;> simp
-      exact matchingOrientedPairs_disjoint D (ht hp) (ht hq) hxp' hxq')
-    v h
+  exact Ising2DLambda.NecSuf.KacWard.tagged_local_pair_unique_necSuf
+    (fun x : OrientedEdge L => x.1) reversal (matchingOrientedPairs D) t
+    (taggedComplementEdges D t) orientedSource (fun _ => rfl)
+    orientedEdge_same_base_or_reverse ht (matching_pair_cover D)
+    (matchingOrientedPairs_disjoint_list D) hLong (fun p hp => (hShort p hp).1)
+    (taggedComplementEdges_mem_iff D t) v h
 
-/-- The concrete statement is obtained from the endpoint partition argument. -/
 theorem taggedMatching_mate_outside_complement_from_necSuf {L : ℕ} (z : Qbar)
     (s : SpinStructure) (D : PerfectMatching (OrientedEdge L))
     (t : Finset (OrientedEdge L × OrientedEdge L))
@@ -47,57 +63,19 @@ theorem taggedMatching_mate_outside_complement_from_necSuf {L : ℕ} (z : Qbar)
     perfectMatchingMate D h = reversal h := by
   classical
   obtain ⟨hLong, _⟩ := taggedMatching_nonzero_term_support z s D t hterm
-  exact Ising2DLambda.NecSuf.KacWard.mate_outside_selected_eq_reverse
-    (matchingOrientedPairs D) t Prod.fst Prod.snd
-    (perfectMatchingMate D) reversal
-    (fun k => k.1 ∈ taggedComplementEdges D t)
-    (matching_pair_cover D)
+  exact Ising2DLambda.NecSuf.KacWard.tagged_mate_outside_complement_necSuf
+    (fun x : OrientedEdge L => x.1) reversal (matchingOrientedPairs D) t
+    (taggedComplementEdges D t) (perfectMatchingMate D) (fun _ => rfl)
+    orientedEdge_same_base_or_reverse ht (matching_pair_cover D)
+    (matchingOrientedPairs_disjoint_list D) hLong (taggedComplementEdges_mem_iff D t)
     (by
       intro p hp
       have hp' := (Finset.mem_filter.mp hp).2
       exact perfectMatchingMate_eq_of_pair D p.1 p.2 hp'.1.ne' hp'.2)
-    (perfectMatchingMate_involutive D) reversal_involutive
-    (by
-      intro p hpt
-      exact ⟨(complement_iff_short_endpoint D t ht hLong p.1).2
-        ⟨p, hpt, Or.inl rfl⟩,
-        (complement_iff_short_endpoint D t ht hLong p.2).2
-        ⟨p, hpt, Or.inr rfl⟩⟩)
-    hLong h hh
+    (perfectMatchingMate_involutive D) reversal_involutive h hh
 
-/-- 完全マッチングの昇順対による全体の和の分割（具体版の同名の補助補題と同じ証明）。 -/
-private theorem matching_sum_by_pairs_for_derivation {J : Type*} [Fintype J] [LinearOrder J]
-    (D : PerfectMatching J) (f : J → ℕ) :
-    (∑ x : J, f x) =
-      ∑ p ∈ matchingOrientedPairs D, (f p.1 + f p.2) := by
-  classical
-  let pairSet : J × J → Finset J := fun p => {p.1, p.2}
-  have hdisj : (↑(matchingOrientedPairs D) : Set (J × J)).PairwiseDisjoint pairSet := by
-    intro p hp q hq hpq
-    apply Finset.disjoint_left.mpr
-    intro x hxp hxq
-    have hpq' := matchingOrientedPairs_disjoint D hp hq
-      (by simpa [pairSet] using hxp) (by simpa [pairSet] using hxq)
-    exact hpq hpq'
-  have hcover : (matchingOrientedPairs D).biUnion pairSet = Finset.univ := by
-    ext x
-    simp only [Finset.mem_biUnion, Finset.mem_univ, iff_true]
-    obtain ⟨p, hp, hx⟩ := matching_pair_cover D x
-    refine ⟨p, hp, ?_⟩
-    rcases hx with rfl | rfl <;> simp [pairSet]
-  calc
-    (∑ x : J, f x) = ∑ x ∈ (matchingOrientedPairs D).biUnion pairSet, f x := by
-      rw [hcover]
-    _ = ∑ p ∈ matchingOrientedPairs D, ∑ x ∈ pairSet p, f x :=
-      Finset.sum_biUnion hdisj
-    _ = ∑ p ∈ matchingOrientedPairs D, (f p.1 + f p.2) := by
-      apply Finset.sum_congr rfl
-      intro p hp
-      have hlt := (Finset.mem_filter.mp hp).2.1
-      simp [pairSet, hlt.ne]
-
-/-- `claim_tagged_matching_even_complement`: 各頂点の接続数を向き付き辺の和に書き、
-昇順対による分割と各対の寄与の偶数性を必要十分版 `even_of_pair_contributions` へ渡す。 -/
+/-- `claim_tagged_matching_even_complement`: 各頂点の接続数を向き付き辺の和に書き
+（incidence_as_oriented_sum）、必要十分版 `tagged_even_complement_necSuf` を適用する。 -/
 theorem taggedMatching_even_complement_from_necSuf {L : ℕ} (z : Qbar) (s : SpinStructure)
     (D : PerfectMatching (OrientedEdge L))
     (t : Finset (OrientedEdge L × OrientedEdge L))
@@ -111,29 +89,12 @@ theorem taggedMatching_even_complement_from_necSuf {L : ℕ} (z : Qbar) (s : Spi
   obtain ⟨hLong, hShort⟩ := taggedMatching_nonzero_term_support z s D t hterm
   intro v
   rw [incidence_as_oriented_sum]
-  let weight : OrientedEdge L → ℕ := fun h =>
-    if h.1 ∈ taggedComplementEdges D t ∧ orientedSource h = v then 1 else 0
-  refine Ising2DLambda.NecSuf.KacWard.even_of_pair_contributions
-    (matchingOrientedPairs D) Prod.fst Prod.snd weight
-    (matching_sum_by_pairs_for_derivation D weight) ?_
-  intro p hp
-  by_cases hpt : p ∈ t
-  · have hp₁ : p.1.1 ∈ taggedComplementEdges D t :=
-      (complement_iff_short_endpoint D t ht hLong p.1).2 ⟨p, hpt, Or.inl rfl⟩
-    have hp₂ : p.2.1 ∈ taggedComplementEdges D t :=
-      (complement_iff_short_endpoint D t ht hLong p.2).2 ⟨p, hpt, Or.inr rfl⟩
-    have hs := (hShort p hpt).1
-    by_cases hv : orientedSource p.1 = v
-    · simp [weight, hp₁, hp₂, hs, hv]
-    · simp [weight, hp₁, hp₂, hs, hv]
-  · have hpl : p ∈ matchingOrientedPairs D \ t :=
-      Finset.mem_sdiff.mpr ⟨hp, hpt⟩
-    have hrev := hLong p hpl
-    have hp₁ : p.1.1 ∉ taggedComplementEdges D t := by
-      intro hP
-      exact (Finset.mem_filter.mp hP).2 ⟨p, hpl, rfl, by simp [hrev, reversal]⟩
-    have hp₂ : p.2.1 ∉ taggedComplementEdges D t := by
-      simpa [hrev, reversal] using hp₁
-    simp [weight, hp₁, hp₂]
+  convert Ising2DLambda.NecSuf.KacWard.tagged_even_complement_necSuf
+    (fun x : OrientedEdge L => x.1) reversal (matchingOrientedPairs D) t
+    (taggedComplementEdges D t) orientedSource v (fun _ => rfl)
+    orientedEdge_same_base_or_reverse ht (matching_pair_cover D)
+    (matchingOrientedPairs_disjoint_list D)
+    (fun p hp => (Finset.mem_filter.mp hp).2.1.ne) hLong (fun p hp => (hShort p hp).1)
+    (taggedComplementEdges_mem_iff D t)
 
 end Ising2DLambda.KacWard

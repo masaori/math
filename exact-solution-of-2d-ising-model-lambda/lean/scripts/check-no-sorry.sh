@@ -143,14 +143,14 @@ targets=(
   Ising2DLambda.KacWard.verticalTwistedModes_eq_coset
   Ising2DLambda.KacWard.verticalTwistedModes_eq_coset_from_necSuf
   Ising2DLambda.KacWard.taggedMatching_recovers_labels
-  Ising2DLambda.NecSuf.KacWard.labels_eq_filter_of_endpoint_cover
+  Ising2DLambda.NecSuf.KacWard.tagged_labels_eq_complement_filter_necSuf
   Ising2DLambda.KacWard.localPairingMatching_recovers_local_mate
   Ising2DLambda.KacWard.taggedMatching_recovers_matching
   Ising2DLambda.NecSuf.KacWard.matching_eq_of_branch_mates
   Ising2DLambda.NecSuf.KacWard.splicePairingMatching_selected_mate
   Ising2DLambda.KacWard.localPairingMatching_complement_edges
   Ising2DLambda.KacWard.taggedMatching_mate_outside_complement
-  Ising2DLambda.NecSuf.KacWard.mate_outside_selected_eq_reverse
+  Ising2DLambda.NecSuf.KacWard.tagged_mate_outside_complement_necSuf
   Ising2DLambda.KacWard.taggedMatching_mate_outside_complement_from_necSuf
   Ising2DLambda.NecSuf.KacWard.selected_eq_long_pair_complement
   Ising2DLambda.KacWard.localPairingMatching_term_nonzero
@@ -639,6 +639,7 @@ targets=(
   Ising2DLambda.KacWard.periodicPlaneLift_step_remainder_from_necSuf
   Ising2DLambda.NecSuf.KacWard.negatedTwoPhaseStep_eq_necSuf
   Ising2DLambda.NecSuf.KacWard.negatedTwoPhase_cyclicAdjacentSum_zero_necSuf
+  Ising2DLambda.NecSuf.KacWard.negatedParallelStaircase_turning_zero_necSuf
   Ising2DLambda.KacWard.negatedParallelStaircaseStep_difference
   Ising2DLambda.KacWard.negatedParallelStaircaseStep_unit_negative
   Ising2DLambda.KacWard.negatedParallelStaircaseStep_turn_spec
@@ -1174,6 +1175,7 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.qbarIdentity_action_from_necSuf
   Ising2DLambda.KacWard.windingParallelStaircase_step_increase
   Ising2DLambda.NecSuf.KacWard.orderedTwoPhaseStaircase_step_necSuf
+  Ising2DLambda.NecSuf.KacWard.windingParallelStaircase_step_increase_necSuf
   Ising2DLambda.KacWard.windingParallelStaircase_step_increase_from_necSuf
   Ising2DLambda.NecSuf.KacWard.translatedPath_coordinate_between_necSuf
   Ising2DLambda.NecSuf.KacWard.translatedPath_above_upper_avoids_family_necSuf
@@ -1192,7 +1194,8 @@ targets=(
   Ising2DLambda.KacWard.oneSidedPeriodicLiftClosure_injective
   Ising2DLambda.KacWard.oneSidedClosureStaircasesFromWalk_injective
   Ising2DLambda.KacWard.oneSidedParallelReturnFromWalk_injective
-  Ising2DLambda.KacWard.oneSidedPeriodicLiftClosure_injective_from_necSuf
+  Ising2DLambda.NecSuf.KacWard.one_sided_closure_point_injective_necSuf
+  Ising2DLambda.KacWard.oneSidedPeriodicLiftClosureFromWalk_injective_from_necSuf
   Ising2DLambda.NecSuf.KacWard.translated_injective_path_whitney_turning_necSuf
   Ising2DLambda.KacWard.oneSidedClosureProjection_cyclicTurning
   Ising2DLambda.KacWard.oneSidedClosureProjection_cyclicTurning_from_necSuf
@@ -2173,7 +2176,7 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.odd_run_reaches_odd_increment_necSuf
   Ising2DLambda.KacWard.interiorCells_reachOddVerticalEdge_from_necSuf
   Ising2DLambda.KacWard.vertexIncidentEdgeTraversal_even
-  Ising2DLambda.NecSuf.KacWard.closed_endpoint_incidence_double_necSuf
+  Ising2DLambda.NecSuf.KacWard.vertex_incident_edge_traversal_even_necSuf
   Ising2DLambda.KacWard.vertexIncidentEdgeTraversal_even_from_necSuf
   Ising2DLambda.NecSuf.KacWard.interior_cell_set_edge_connected_necSuf
   Ising2DLambda.KacWard.interiorCellSetOfWalk_nonempty_edgeConnected
@@ -2190,7 +2193,7 @@ targets=(
   Ising2DLambda.NecSuf.KacWard.boundary_injective_of_symmetric_difference
   Ising2DLambda.KacWard.planeCellBoundary_injective_from_necSuf
   Ising2DLambda.KacWard.cellBoundary_evenEdge_bijective
-  Ising2DLambda.NecSuf.KacWard.boundary_bijective_of_even_edge_preimages
+  Ising2DLambda.NecSuf.KacWard.boundary_even_edge_bijective_necSuf
   Ising2DLambda.KacWard.cellBoundary_evenEdge_bijective_from_necSuf
   Ising2DLambda.KacWard.gridEdgeEndpoints_injective
   Ising2DLambda.NecSuf.KacWard.coordinateEdgeEndpoints_injective
@@ -2204,6 +2207,7 @@ targets=(
   Ising2DLambda.KacWard.periodicPlaneLift_transverseCoordinate_eq_base
   Ising2DLambda.KacWard.periodicPlaneLift_transverseCoordinate_eq_base_from_necSuf
   Ising2DLambda.NecSuf.KacWard.twoPhaseStaircase_step_necSuf
+  Ising2DLambda.NecSuf.KacWard.windingTransverseStaircase_step_increase_necSuf
   Ising2DLambda.NecSuf.KacWard.twoPhaseStaircase_injOn_necSuf
   Ising2DLambda.KacWard.windingTransverseStaircase_step_increase
   Ising2DLambda.KacWard.windingTransverseStaircase_step_increase_from_necSuf

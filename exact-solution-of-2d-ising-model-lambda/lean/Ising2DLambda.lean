@@ -1623,6 +1623,7 @@ import Ising2DLambda.NecSuf.KacWard.ClosedWalkPlaneDisplacement
 import Ising2DLambda.KacWard.ClosedWalkPlaneDisplacement
 import Ising2DLambda.NecSuf.KacWard.PlaneLiftEndpointWinding
 import Ising2DLambda.KacWard.PlaneLiftEndpointWinding
+import Ising2DLambda.KacWard.PlaneLiftEndpointWindingFromNecSuf
 import Ising2DLambda.KacWard.PlaneLiftIntegerBaseEndpoint
 import Ising2DLambda.NecSuf.KacWard.TerminalMatrix
 import Ising2DLambda.KacWard.TerminalMatrixFromNecSuf
@@ -1862,6 +1863,7 @@ import Ising2DLambda.NecSuf.AlgebraicEigenvalue.MatchingEnumerationMonomial
 import Ising2DLambda.NecSuf.KacWard.TaggedSymmetricDifferenceDegree
 import Ising2DLambda.KacWard.TaggedSymmetricDifferenceDegree
 import Ising2DLambda.KacWard.TaggedSymmetricDifferenceDegreeFromNecSuf
+import Ising2DLambda.KacWard.TaggedSymmetricDifferenceActiveVerticesFromNecSuf
 import Ising2DLambda.KacWard.TaggedSymmetricDifferenceConcreteFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.TaggedDifferenceActiveVertices
 import Ising2DLambda.KacWard.TaggedDifferenceActiveVertices

@@ -1,47 +1,45 @@
-import Ising2DLambda.NecSuf.KacWard.TaggedDifferenceActiveVertices
-import Ising2DLambda.NecSuf.KacWard.TaggedSymmetricDifferenceActiveVertices
+/-
+「補辺の両向きはちょうど活動点である」の必要十分版。
+本文の段を同じ順に行う: 台が補辺に入ることと、x を含む D の対 {x, mate x} が短い標識であることの同値
+（補辺の定義・非零項の支持・端点の一意性。共通の段 `tagged_complement_iff_short_endpoint_necSuf`）、
+短い標識であることと活動点であることの同値（本文が引く claim_tagged_symmetric_difference_active_vertices の
+結論を仮定 hactive で受ける）。
+
+舞台は `TaggedMatchingEvenComplement` の必要十分版と同じで、加えて相手 mate は昇順対の第一成分を
+第二成分へ送る対合であること、短い標識の二元集合の族 T は短い昇順対の二元集合であること（hT）だけを使う。
+-/
+import Ising2DLambda.NecSuf.KacWard.TaggedMatchingEvenComplement
+import Mathlib.Data.Set.Insert
 
 namespace Ising2DLambda.NecSuf.KacWard
 
-open Ising2DLambda.NecSuf.AlgebraicEigenvalue
-
-variable {J : Type*} [Fintype J]
-
-/-- The reference pair at a point is absent from the first matching's long
-    pairs exactly when that point is active. No lattice structure is needed. -/
-theorem referencePair_uncovered_iff_active (D R : PerfectMatching J)
-    (T : Set (Set J))
-    (hLong : ∀ p ∈ D.val, p ∉ T → p ∈ R.val) (i : J) :
-    ¬ (({i, perfectMatchingMate R i} : Set J) ∈ D.val ∧
-      ({i, perfectMatchingMate R i} : Set J) ∉ T) ↔
-      i ∈ activeVertices D R T := by
-  classical
-  have hshort : i ∈ activeVertices D R T ↔
-      ({i, perfectMatchingMate D i} : Set J) ∈ T :=
-    (mem_activeVertices_iff_incident D R T i).trans
-      (taggedDifference_active_iff_short D R T hLong i)
-  rw [hshort]
+theorem tagged_complement_iff_active_necSuf {X B : Type*} [DecidableEq X]
+    (base : X → B) (rev : X → X) (pairs t : Finset (X × X)) (P : Finset B)
+    (mate : X → X) (T : Set (Set X)) (active : X → Prop)
+    (hrevBase : ∀ x, base (rev x) = base x)
+    (hsame : ∀ x y, base x = base y → x = y ∨ x = rev y)
+    (ht : t ⊆ pairs)
+    (hcover : ∀ x, ∃ p ∈ pairs, x = p.1 ∨ x = p.2)
+    (hdisj : ∀ p ∈ pairs, ∀ q ∈ pairs, ∀ x, x ∈ [p.1, p.2] → x ∈ [q.1, q.2] → p = q)
+    (hLong : ∀ p ∈ pairs \ t, p.2 = rev p.1)
+    (hP : ∀ b, b ∈ P ↔ ¬ ∃ p ∈ pairs \ t, base p.1 = b ∧ base p.2 = b)
+    (hfirst : ∀ p ∈ pairs, mate p.1 = p.2) (hmate : Function.Involutive mate)
+    (hT : ∀ q, q ∈ T ↔ ∃ p ∈ t, q = {p.1, p.2})
+    (hactive : ∀ x, active x ↔ ({x, mate x} : Set X) ∈ T) (x : X) :
+    base x ∈ P ↔ active x := by
+  rw [tagged_complement_iff_short_endpoint_necSuf base rev pairs t P hrevBase hsame ht hcover
+    hdisj hLong hP x, hactive, hT]
   constructor
-  · intro huncovered
-    by_contra hnot
-    have hD : ({i, perfectMatchingMate D i} : Set J) ∈ D.val :=
-      (perfectMatchingMate_spec D i).2
-    have hR : ({i, perfectMatchingMate D i} : Set J) ∈ R.val :=
-      hLong _ hD hnot
-    have hpair : ({i, perfectMatchingMate R i} : Set J) =
-        ({i, perfectMatchingMate D i} : Set J) :=
-      (R.property.2 i).unique
-        ⟨(perfectMatchingMate_spec R i).2, by simp⟩ ⟨hR, by simp⟩
-    apply huncovered
-    rw [hpair]
-    exact ⟨hD, hnot⟩
-  · intro hshort huncovered
-    have hD : ({i, perfectMatchingMate D i} : Set J) ∈ D.val :=
-      (perfectMatchingMate_spec D i).2
-    have hpair : ({i, perfectMatchingMate R i} : Set J) =
-        ({i, perfectMatchingMate D i} : Set J) :=
-      (D.property.2 i).unique
-        ⟨huncovered.1, by simp⟩ ⟨hD, by simp⟩
-    exact huncovered.2 (hpair ▸ hshort)
+  · -- x を含む短い対の二元集合は {x, mate x} である。
+    rintro ⟨p, hp, hxp⟩
+    refine ⟨p, hp, ?_⟩
+    have hpair := hfirst p (ht hp)
+    rcases hxp with rfl | rfl
+    · rw [hpair]
+    · have hback : mate p.2 = p.1 := by rw [← hpair]; exact hmate p.1
+      rw [hback, Set.pair_comm]
+  · rintro ⟨p, hp, hq⟩
+    have hx : x ∈ ({p.1, p.2} : Set X) := by rw [← hq]; exact Set.mem_insert x _
+    exact ⟨p, hp, hx⟩
 
 end Ising2DLambda.NecSuf.KacWard

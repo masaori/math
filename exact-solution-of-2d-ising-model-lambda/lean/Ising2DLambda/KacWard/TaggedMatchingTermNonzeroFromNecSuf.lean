@@ -2,8 +2,9 @@
 具体版が必要十分版の特殊化として得られることの導出。
 
 `claim_local_pairing_matching_term_nonzero` を、必要十分版 `labelled_term_ne_zero` を
-`Polynomial Qbar` と、局所対のマッチングの昇順対・短い印の対・符号・二つの寄与へ適用して得る。
-符号と各因子が零でないことは具体版と同じ補題が与える。
+C = 定数多項式・x = 変数・局所対のマッチングの昇順対・短い印の対・完全マッチングの符号・
+二つの寄与の重みへ適用して得る。標識ごとの条件、重みと短い対の係数が零でないこと、符号が ±1 であることは
+本文が引く主張の具体版が与える。
 -/
 import Ising2DLambda.KacWard.TaggedMatchingTermNonzero
 import Ising2DLambda.NecSuf.KacWard.TaggedMatchingTermNonzero
@@ -33,30 +34,20 @@ theorem localPairingMatching_term_nonzero_from_necSuf {L : ℕ} [NeZero L]
   obtain ⟨_, hshort, hlong⟩ :=
     localPairingMatching_label_support P κ hlocalSelected hlocalInvolutive
       hlocalNe hlocalSource
-  have hsign : matchingSignPolynomial D ≠ 0 := by
-    rcases perfectMatchingSign_eq_one_or_neg_one D with h | h
-    · simp [matchingSignPolynomial, h]
-    · simp [matchingSignPolynomial, h]
-  have hlongFactor : ∀ p ∈ matchingOrientedPairs D \ t,
-      gaugedLongContribution z s p ≠ 0 := by
-    intro p hp
-    have hp' := (hlong p hp).1
-    unfold gaugedLongContribution
-    rw [if_pos hp']
-    exact Polynomial.C_ne_zero.mpr (gaugePairWeight_ne_zero z hz s p.1 p.2)
-  have hshortFactor : ∀ p ∈ t, gaugedShortContribution z s p ≠ 0 := by
-    intro p hp
-    obtain ⟨_, _, hsource, hne⟩ := hshort p hp
-    unfold gaugedShortContribution
-    rw [if_pos ⟨hsource, hne⟩]
-    apply mul_ne_zero X_ne_zero
-    apply Polynomial.C_ne_zero.mpr
-    simpa only [mul_assoc] using
-      shortPairCoefficient_ne_zero z hz s p.1 p.2 hsource.symm hne.symm
-  have h := Ising2DLambda.NecSuf.KacWard.labelled_term_ne_zero
-    (matchingOrientedPairs D) t (matchingSignPolynomial D)
-    (gaugedLongContribution z s) (gaugedShortContribution z s)
-    hsign hlongFactor hshortFactor
-  simpa only [mul_assoc] using h
+  exact Ising2DLambda.NecSuf.KacWard.labelled_term_ne_zero (Polynomial.C : Qbar →+* _)
+    Polynomial.C_injective Polynomial.X X_ne_zero (matchingOrientedPairs D) t
+    (fun p => p.2 = reversal p.1)
+    (fun p => orientedSource p.2 = orientedSource p.1 ∧ p.2 ≠ p.1)
+    (fun p => gaugePairWeight z s p.1 p.2)
+    (fun p => gaugePairWeight z s p.1 p.2 *
+      ((twistSign s p.2 : Qbar) * rotationPhase z (reversal p.1) p.2))
+    (perfectMatchingSign D)
+    (fun p hp => (hlong p hp).1)
+    (fun p hp => ⟨(hshort p hp).2.2.1, (hshort p hp).2.2.2⟩)
+    (fun p => gaugePairWeight_ne_zero z hz s p.1 p.2)
+    (fun p hp => by
+      simpa only [mul_assoc] using
+        shortPairCoefficient_ne_zero z hz s p.1 p.2 hp.1.symm hp.2.symm)
+    (perfectMatchingSign_eq_one_or_neg_one D)
 
 end Ising2DLambda.KacWard

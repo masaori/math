@@ -1,5 +1,6 @@
 import Ising2DLambda.NecSuf.AlgebraicEigenvalue.MatchingPairComponent
 import Ising2DLambda.NecSuf.AlgebraicEigenvalue.MatchingPairPermutation
+import Ising2DLambda.NecSuf.KacWard.TaggedSymmetricDifferenceDegree
 
 namespace Ising2DLambda.NecSuf.KacWard
 
@@ -56,5 +57,23 @@ theorem alternatingCycle_pair_step (τ υ : J → J) (C : J → Prop)
     (matchingPairSuccessor τ υ C i = υ i ∨
       matchingPairSuccessor τ υ C (υ i) = i) :=
   matchingPairSuccessor_mate_step_necSuf τ υ C hτ hυ hτcolor hυcolor i
+
+open scoped symmDiff in
+/-- 三つ目の段の前半。標識付き対称差の対の二元集合は D の対か R の対であり、点 i を含むそれぞれの対は
+{i, m_D(i)}・{i, m_R(i)} なので、同じ対の点 j は i か二つの相手のどちらかである。
+有限性は完全マッチングの型が要求するものだけを使う。 -/
+theorem tagged_difference_pair_endpoints_necSuf [Fintype J] (D R : PerfectMatching J)
+    (T : Set (Set J)) (q : Set J × Bool) (hq : q ∈ taggedEdges D T ∆ taggedEdges R ∅)
+    (i j : J) (hi : i ∈ q.1) (hj : j ∈ q.1) :
+    (j = i ∨ j = perfectMatchingMate D i) ∨ (j = i ∨ j = perfectMatchingMate R i) := by
+  rcases Set.mem_symmDiff.mp hq with ⟨hD, _⟩ | ⟨hR, _⟩
+  · have hqd := (taggedEdges_incident_iff D T i q).mp ⟨hD, hi⟩
+    left
+    rw [hqd] at hj
+    simpa [taggedPairAt] using hj
+  · have hqr := (taggedEdges_incident_iff R ∅ i q).mp ⟨hR, hi⟩
+    right
+    rw [hqr] at hj
+    simpa [taggedPairAt] using hj
 
 end Ising2DLambda.NecSuf.KacWard
