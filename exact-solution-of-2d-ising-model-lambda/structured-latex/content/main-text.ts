@@ -28928,7 +28928,7 @@ x\cdot y&\in P_s&&\bigl(\because\ \blkref{claim_quadratic_positive_cone_mul_clos
                       statement: [
                         paragraph([
                           "各 ", math(String.raw`n\in\mathbb N`), " に対して ",
-                          math(String.raw`F_n\subseteq\overline{\mathbb Q}`), " を部分体（",
+                          math(String.raw`F_n\subseteq\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体（",
                           ref("def_subfield_positive_cone"), " の前提にある部分体）とし、",
                           math(String.raw`F_n\subseteq F_{n+1}`), " を仮定する。",
                           math(String.raw`F_\infty:=\bigcup_{n\in\mathbb N}F_n`),
@@ -29004,7 +29004,7 @@ x^{-1}&\in F_\infty&&\bigl(\because\ F_i\subseteq F_\infty\bigr)
                       statement: [
                         paragraph([
                           "各 ", math(String.raw`n\in\mathbb N`), " に部分体 ",
-                          math(String.raw`F_n\subseteq\overline{\mathbb Q}`), " と正錐 ",
+                          math(String.raw`F_n\subseteq\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " と正錐 ",
                           math(String.raw`C_n\subseteq F_n`), " を与え、",
                           math(String.raw`(F_{n+1},C_{n+1})`), " は ",
                           math(String.raw`(F_n,C_n)`), " の延長（",
@@ -29100,7 +29100,7 @@ x\cdot y&\in C_\infty&&\bigl(\because\ C_k\subseteq C_\infty\text{ は和集合�
                       statement: [
                         paragraph([
                           "各 ", math(String.raw`n\in\mathbb N`), " に部分体 ",
-                          math(String.raw`F_n\subseteq\overline{\mathbb Q}`), " と正錐 ",
+                          math(String.raw`F_n\subseteq\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " と正錐 ",
                           math(String.raw`C_n\subseteq F_n`), " を与える。各 ",
                           math(String.raw`n\in\mathbb N`), " で ",
                           math(String.raw`(F_{n+1},C_{n+1})`), " が ",
@@ -29184,7 +29184,7 @@ z&\in C_{j-1}&&\bigl(\because\ C_j\cap F_{j-1}=C_{j-1},\ \blkref{def_positive_co
                       ],
                       statement: [
                         paragraph([
-                          math(String.raw`F\subseteq\overline{\mathbb Q}`), " を部分体、",
+                          math(String.raw`F\subseteq\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                           math(String.raw`C\subseteq F`), " をその正錐（",
                           ref("def_subfield_positive_cone"), "）とし、",
                           math(String.raw`x\in\overline{\mathbb Q}`), " を任意に取る。",
@@ -29249,7 +29249,7 @@ z&\in C_{j-1}&&\bigl(\because\ C_j\cap F_{j-1}=C_{j-1},\ \blkref{def_positive_co
                       ],
                       statement: [
                         paragraph([
-                          math(String.raw`F_0\subseteq\overline{\mathbb Q}`), " を部分体、",
+                          math(String.raw`F_0\subseteq\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                           math(String.raw`C_0\subseteq F_0`), " をその正錐（",
                           ref("def_subfield_positive_cone"), "）とし、",
                           math(String.raw`\xi:\mathbb N\to\overline{\mathbb Q}`), " を写像とする。",
@@ -29315,10 +29315,10 @@ z&\in C_{j-1}&&\bigl(\because\ C_j\cap F_{j-1}=C_{j-1},\ \blkref{def_positive_co
                       ],
                       statement: [
                         paragraph([
-                          math(String.raw`\xi:\mathbb N\to\overline{\mathbb Q}`), " を全射（",
+                          math(String.raw`\xi:\mathbb N\to\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を全射（",
                           ref("claim_algebraic_numbers_enumeration"), "）とする。各 ", math(String.raw`n\in\mathbb N`),
                           " に部分体 ", math(String.raw`F_n\subseteq\overline{\mathbb Q}`), " と正錐 ",
-                          math(String.raw`C_n\subseteq F_n`), " を与え、",
+                          math(String.raw`C_n\subseteq F_n`), "（", ref("def_subfield_positive_cone"), "）", " を与え、",
                           math(String.raw`(F_{n+1},C_{n+1})`), " は ", math(String.raw`(F_n,C_n)`),
                           " の延長（", ref("def_positive_cone_extension"), "）とする。さらに各 ",
                           math(String.raw`n\in\mathbb N`), " について、もし部分体 ",
@@ -29404,7 +29404,7 @@ z&\in R&&\bigl(\because\ F_{n+1}\subseteq R\bigr)
                           "二次体 ", math(String.raw`Q_s`), "（", ref("claim_quadratic_field_set_is_subfield"),
                           "）とその正錐 ", math(String.raw`P_s`), "（", ref("claim_quadratic_positive_cone_is_subfield_positive_cone"),
                           "）から部分体 ", math(String.raw`R\subseteq\overline{\mathbb Q}`),
-                          " と正錐 ", math(String.raw`C_R\subseteq R`), " が存在し、",
+                          " と正錐 ", math(String.raw`C_R\subseteq R`), "（", ref("def_subfield_positive_cone"), "）", " が存在し、",
                           math(String.raw`(R,C_R)`), " は ", math(String.raw`(Q_s,P_s)`),
                           " を延長する（", ref("def_positive_cone_extension"), "）。",
                           "任意の正錐付き部分体 ", math(String.raw`(E,D)`), " が ",
@@ -29804,7 +29804,7 @@ y\left(\frac{u}{n}-\frac{v}{n}b\right)
                       "Ising2DLambda.FisherZero.quadraticRepresentation_unique_from_necSuf",
                     ],
                     statement: [paragraph([
-                      math(String.raw`F\subseteq\overline{\mathbb Q}`), " を部分体、",
+                      math(String.raw`F\subseteq\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                       math(String.raw`b\in\overline{\mathbb Q}\setminus F`), " とする。",
                       "任意の ", math(String.raw`u,v,w,t\in F`), " について、",
                       math(String.raw`u+vb=w+tb`), " ならば ",
@@ -31513,7 +31513,7 @@ c_0
                         "Ising2DLambda.FisherZero.subfieldWeightedSquareSum_ne_neg_one_from_necSuf",
                       ],
                       statement: [paragraph([
-                        math(String.raw`F\subseteq\overline{\mathbb Q}`), " を部分体、",
+                        math(String.raw`F\subseteq\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                         math(String.raw`C_F`), " をその正錐（", ref("def_subfield_positive_cone"), "）とする。",
                         "このとき ", math(String.raw`-1\notin\mathrm{Sq}(C_F;F)`),
                         "（", ref("def_positive_weighted_square_sums"), "）である。",
@@ -31599,7 +31599,7 @@ y\in C_F&\Longrightarrow y^2\in C_F&&\bigl(\because\ \blkref{def_subfield_positi
                       "Ising2DLambda.FisherZero.squareRootAdjoinedWeightedSquareSum_ne_neg_one_from_necSuf",
                     ],
                     statement: [paragraph([
-                      math(String.raw`F\subseteq\overline{\mathbb Q}`), " を部分体、",
+                      math(String.raw`F\subseteq\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                       math(String.raw`C_F`), " をその正錐（", ref("def_subfield_positive_cone"), "）とする。",
                       math(String.raw`a\in C_F`), " と ", math(String.raw`b\in\overline{\mathbb Q}`),
                       " が ", math(String.raw`b^2=a`), "、", math(String.raw`b\notin F`), " を満たすとし、",
@@ -31728,7 +31728,7 @@ A&=-1
                     ],
                     statement: [
                       paragraph([
-                        math(String.raw`F\subseteq\overline{\mathbb Q}`), " を部分体、",
+                        math(String.raw`F\subseteq\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                         math(String.raw`C_F`), " をその正錐（", ref("def_subfield_positive_cone"), "）とする。",
                         math(String.raw`a\in C_F`), " と ", math(String.raw`b\in\overline{\mathbb Q}`),
                         " が ", math(String.raw`b^2=a`), "、", math(String.raw`b\notin F`),
@@ -31748,7 +31748,7 @@ A&=-1
                         " は生成部分体の定義から従う。",
                       ]),
                       displayMath(String.raw`\begin{aligned}
-&T\text{ は }(F,C_F)\text{ に従う }E\text{ の前錐である}
+&T\text{ は }(F,C_F)\text{ に従う }E\text{ の前錐である}\ (\blkref{def_subfield_precone})
 &&(\because\ \blkref{claim_positive_weighted_square_sums_is_precone})\\
 &-1\notin T
 &&(\because\ \blkref{claim_square_root_adjoined_weighted_square_sum_excludes_minus_one})
@@ -31807,7 +31807,7 @@ A&=-1
                     ],
                     statement: [paragraph([
                       ref("claim_enumerated_ordered_subfield_is_maximal"), " の極大な正錐付き部分体 ",
-                      math(String.raw`(R,C_R)`), " を取る。任意の ", math(String.raw`a\in C_R`),
+                      math(String.raw`(R,C_R)`), "（", ref("def_subfield_positive_cone"), "）", " を取る。任意の ", math(String.raw`a\in C_R`),
                       " に対し、零でない ", math(String.raw`b\in R`), " が存在して ",
                       math(String.raw`b^2=a`), " となる。特に ",
                       math(String.raw`a=s`), " の場合は ", ref("def_real_closed_subfield"),
@@ -31817,7 +31817,7 @@ A&=-1
                       paragraph([
                         math(String.raw`a\in C_R`), " を任意に固定する。",
                         ref("claim_positive_cone_element_qbar_square_root"), " により、零でない ",
-                        math(String.raw`b\in\overline{\mathbb Q}`), " を取る。",
+                        math(String.raw`b\in\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）を取る。",
                       ]),
                       displayMath(String.raw`b^2=a
 \qquad(\because\ \blkref{claim_positive_cone_element_qbar_square_root})`),
@@ -31827,7 +31827,7 @@ A&=-1
                         " を ", math(String.raw`(R,C_R),a,b`), " に適用する。",
                         math(String.raw`E:=R(b)`), " に正錐 ", math(String.raw`C_E`),
                         " があり、", math(String.raw`(E,C_E)`), " は ",
-                        math(String.raw`(R,C_R)`), " を延長する。",
+                        math(String.raw`(R,C_R)`), " を延長する（", ref("def_positive_cone_extension"), "）。",
                       ]),
                       displayMath(String.raw`\begin{aligned}
 E&=R&&(\because\ \blkref{claim_enumerated_ordered_subfield_is_maximal}\text{ の極大性})\\
@@ -31841,10 +31841,10 @@ b&\in R&&(\because\ E=R)
                         "また ", math(String.raw`s=\iota(0)+\iota(1)\cdot s`), "（",
                         math(String.raw`\iota`), " は ", ref("claim_enumerated_ordered_subfield_is_maximal"),
                         " の有理数の包含）の表示 ",
-                        math(String.raw`(0,1)`), " は ", ref("claim_quadratic_representation_unique"),
+                        math(String.raw`\mathrm{rep}_s(s)=(0,1)`), "（", ref("def_quadratic_representation_map"), "）は ", ref("claim_quadratic_representation_unique"),
                         " により一意なので ", math(String.raw`s\in P_s`), "（",
                         ref("def_quadratic_positive_cone"), "）であり、部分体 ",
-                        math(String.raw`Q_s`), "（", ref("claim_quadratic_field_set_is_subfield"), "）について ",
+                        math(String.raw`Q_s`), "（", ref("def_quadratic_field_set"), "、", ref("claim_quadratic_field_set_is_subfield"), "）について ",
                         math(String.raw`P_s=C_R\cap Q_s`), "（",
                         ref("claim_enumerated_ordered_subfield_is_maximal"),
                         "）から ", math(String.raw`s\in C_R`), " なので、",
@@ -31945,7 +31945,7 @@ b&\in R&&(\because\ E=R)
                       "Ising2DLambda.FisherZero.sumOfSquares_positiveRoot_plusReal_positive_from_necSuf",
                     ],
                     statement: [paragraph([
-                      math(String.raw`F\subset\overline{\mathbb Q}`), " を部分体、",
+                      math(String.raw`F\subset\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                       math(String.raw`C_F\subset F`), " を ", ref("def_subfield_positive_cone"),
                       " の正錐とする。任意の ", math(String.raw`a,b,c\in F`), " について、",
                       math(String.raw`b\ne0`), "、", math(String.raw`c\in C_F`), "、",
@@ -32017,7 +32017,7 @@ c-a&=c+(-a)&&(\because\ \overline{\mathbb Q}\text{ の四則})\\
                       "Ising2DLambda.FisherZero.imaginaryUnit_squareRootFormula_from_necSuf",
                     ],
                     statement: [paragraph([
-                      math(String.raw`F\subset\overline{\mathbb Q}`), " を部分体とし、",
+                      math(String.raw`F\subset\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体とし、",
                       math(String.raw`a,b,c,u\in F`), "、",
                       math(String.raw`\omega\in\overline{\mathbb Q}`), " を取る。",
                       math(String.raw`u\ne0`), "、", math(String.raw`c^2=a^2+b^2`), "、",
@@ -32083,7 +32083,7 @@ u^2-v^2&=\frac{c+a}{2}-v^2&&(\because\ 2u^2=c+a)\\
                       "Ising2DLambda.FisherZero.imaginaryUnitExtension_nonzeroCoefficient_squareRoot_from_necSuf",
                     ],
                     statement: [paragraph([
-                      math(String.raw`F\subset\overline{\mathbb Q}`), " を部分体、",
+                      math(String.raw`F\subset\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                       math(String.raw`C_F\subset F`), " を ", ref("def_subfield_positive_cone"),
                       " の正錐とし、", math(String.raw`C_F`), " の各元は ",
                       math(String.raw`F`), " に非零の平方根を持つと仮定する。",
@@ -32156,7 +32156,7 @@ u^2-v^2&=\frac{c+a}{2}-v^2&&(\because\ 2u^2=c+a)\\
                       "Ising2DLambda.FisherZero.imaginaryUnitExtension_zeroCoefficient_squareRoot_from_necSuf",
                     ],
                     statement: [paragraph([
-                      math(String.raw`F\subset\overline{\mathbb Q}`), " を部分体、",
+                      math(String.raw`F\subset\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                       math(String.raw`C_F\subset F`), " を ", ref("def_subfield_positive_cone"),
                       " の正錐とし、", math(String.raw`C_F`), " の各元は ",
                       math(String.raw`F`), " に平方根を持つと仮定する。任意の ",
@@ -32228,7 +32228,7 @@ u^2-v^2&=\frac{c+a}{2}-v^2&&(\because\ 2u^2=c+a)\\
                       "Ising2DLambda.FisherZero.imaginaryUnitExtension_squareRoot_from_necSuf",
                     ],
                     statement: [paragraph([
-                      math(String.raw`F\subset\overline{\mathbb Q}`), " を部分体、",
+                      math(String.raw`F\subset\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                       math(String.raw`C_F\subset F`), " を ", ref("def_subfield_positive_cone"),
                       " の正錐とし、", math(String.raw`C_F`), " の各元は ",
                       math(String.raw`F`), " に平方根を持つと仮定する。任意の ",
@@ -32633,7 +32633,7 @@ a^2+b^2&=c^2&&(\because\ c^2=a^2+b^2)\\
                       "Ising2DLambda.FisherZero.imaginaryUnit_not_mem_orderedSubfield_from_necSuf",
                     ],
                     statement: [paragraph([
-                      math(String.raw`F\subset\overline{\mathbb Q}`), " を部分体、",
+                      math(String.raw`F\subset\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                       math(String.raw`C_F\subset F`), " を ", ref("def_subfield_positive_cone"),
                       " の正錐とする。任意の ", math(String.raw`\omega\in\overline{\mathbb Q}`),
                       " について ", math(String.raw`\omega^2=-1`), " なら ",
@@ -32691,7 +32691,7 @@ a^2+b^2&=c^2&&(\because\ c^2=a^2+b^2)\\
                       "Ising2DLambda.FisherZero.imaginaryUnitExtension_quadraticRoot_from_necSuf",
                     ],
                     statement: [paragraph([
-                      math(String.raw`F\subset\overline{\mathbb Q}`), " を部分体、",
+                      math(String.raw`F\subset\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                       math(String.raw`C_F\subset F`), " を ", ref("def_subfield_positive_cone"),
                       " の正錐とし、", math(String.raw`C_F`), " の各元は ",
                       math(String.raw`F`), " に平方根を持つと仮定する。",
@@ -36390,7 +36390,7 @@ T&:=\mathrm{Sq}(C_F;E)
                             "前錐の三節の仮定に必要な事実を、一行に一つずつ確かめる。",
                           ]),
                           displayMath(String.raw`\begin{aligned}
-&T\ \text{は}\ (F,C_F)\ \text{に従う}\ E\ \text{の前錐である}
+&T\ \text{は}\ (F,C_F)\ \text{に従う}\ E\ \text{の前錐である}\ (\blkref{def_subfield_precone})
 &&(\because\ \blkref{claim_positive_weighted_square_sums_is_precone}\ \text{を}\ F\subseteq E\ \text{と}\ C_F\ \text{に当てる})\\
 &-1\notin T
 &&(\because\ \blkref{claim_odd_degree_weighted_square_sum_avoids_minus_one}\ \text{を}\ \alpha\ \text{と}\ j\ \text{に当てる})
@@ -42108,7 +42108,7 @@ N+1
                             " と同じ ",
                             math(String.raw`K`),
                             "、",
-                            math(String.raw`\alpha,\beta\in\overline{\mathbb{Q}}`),
+                            math(String.raw`\alpha,\beta\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）",
                             "、",
                             math(String.raw`c,c'\in\mathbb{Z}`),
                             "、",
@@ -43988,7 +43988,7 @@ a-b\cdot\omega
                           paragraph([
                             math(String.raw`F`),
                             "、",
-                            math(String.raw`C_F`),
+                            math(String.raw`C_F`), "（", ref("def_subfield_positive_cone"), "）",
                             "、",
                             math(String.raw`\omega`),
                             "、",
@@ -44134,7 +44134,7 @@ a-b\cdot\omega
                           paragraph([
                             math(String.raw`F`),
                             "、",
-                            math(String.raw`C_F`),
+                            math(String.raw`C_F`), "（", ref("def_subfield_positive_cone"), "）",
                             "、",
                             math(String.raw`\omega`),
                             "、",
@@ -46018,7 +46018,7 @@ d
                           paragraph([
                             math(String.raw`F`),
                             "、",
-                            math(String.raw`C_F`),
+                            math(String.raw`C_F`), "（", ref("def_subfield_positive_cone"), "）",
                             "、",
                             math(String.raw`\omega`),
                             "、",
@@ -46334,7 +46334,7 @@ d
                           paragraph([
                             math(String.raw`F`),
                             "、",
-                            math(String.raw`C_F`),
+                            math(String.raw`C_F`), "（", ref("def_subfield_positive_cone"), "）",
                             "、",
                             math(String.raw`\omega`),
                             "、",
@@ -46394,7 +46394,7 @@ d
                           displayMath(String.raw`g=\prod_{i=0}^{d-1}\bigl(t-\widehat{\alpha(i)}\bigr)`),
                           paragraph([
                             "となる写像 ",
-                            math(String.raw`\alpha:\mathbb{N}\to\overline{\mathbb{Q}}`),
+                            math(String.raw`\alpha:\mathbb{N}\to\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）",
                             " がある（",
                             math(String.raw`\overline{\mathbb{Q}}[t]`),
                             " の中で番号の小さい因子から順に掛ける有限積で、",
@@ -46617,7 +46617,7 @@ g
                           paragraph([
                             math(String.raw`F`),
                             "、",
-                            math(String.raw`C_F`),
+                            math(String.raw`C_F`), "（", ref("def_subfield_positive_cone"), "）",
                             "、",
                             math(String.raw`\omega`),
                             "、",
@@ -68621,7 +68621,7 @@ x_c
                           math(String.raw`(-1_{\overline{\mathbb Q}})+(-s)`),
                           " を表す（", ref("claim_self_dual_quadratic_roots"), " と同じ記法）。",
                           ref("claim_self_dual_root_minus_mem"),
-                          " により ", math(String.raw`-1_{\overline{\mathbb Q}}-s\in Q_s`),
+                          " により ", math(String.raw`-1_{\overline{\mathbb Q}}-s\in Q_s`), "（", ref("def_quadratic_field_set"), "）",
                           " であり、",
                           math(String.raw`\mathrm{rep}_s(-1_{\overline{\mathbb Q}}-s)=(-1_{\mathbb Q},-1_{\mathbb Q})\in\mathbb Q\times\mathbb Q`),
                           "（", ref("def_quadratic_representation_map"), "）である。",
@@ -68699,7 +68699,7 @@ x_c
                           math(String.raw`s\cdot s=2`),
                           " を満たす元とする（", ref("claim_sqrt_two_exists"), "）。",
                           ref("claim_self_dual_root_minus_mem"),
-                          " により ", math(String.raw`-1-s\in Q_s`),
+                          " により ", math(String.raw`-1-s\in Q_s`), "（", ref("def_quadratic_field_set"), "）",
                           " であり、",
                           math(String.raw`-1-s\notin P_s`),
                           "（", ref("def_quadratic_positive_cone"), "）である。",
@@ -68769,7 +68769,8 @@ b&=-1&&\bigl(\because\ \blkref{claim_self_dual_root_minus_representation}\text{ 
                   proof: [
                     paragraph([
                       math(String.raw`s,\xi\in\overline{\mathbb{Q}}`),
-                      " とし、主張の仮定を満たすものとする。正錐の所属は二次体の中で扱う。",
+                      " とし、主張の仮定を満たすものとする。正錐の所属は二次体 ",
+                      math(String.raw`Q_s`), "（", ref("def_quadratic_field_set"), "）の中で扱う。",
                     ]),
                     displayMath(String.raw`\begin{aligned}
 \xi&\in Q_s
@@ -69199,7 +69200,7 @@ H^{a,b}_L(x_{\mathrm{sd}})
                           math(String.raw`s\cdot s=\iota(2_{\mathbb Q})`),
                           " を満たす元とする（", ref("claim_sqrt_two_exists"), "）。",
                           ref("claim_self_dual_root_plus_mem"),
-                          " により ", math(String.raw`-1_{\overline{\mathbb Q}}+s\in Q_s`),
+                          " により ", math(String.raw`-1_{\overline{\mathbb Q}}+s\in Q_s`), "（", ref("def_quadratic_field_set"), "）",
                           " であり、",
                           math(String.raw`\mathrm{rep}_s(-1_{\overline{\mathbb Q}}+s)=(-1_{\mathbb Q},1_{\mathbb Q})\in\mathbb Q\times\mathbb Q`),
                           "（", ref("def_quadratic_representation_map"), "）である。",
@@ -69979,7 +69980,7 @@ s\cdot s
                           math(String.raw`s\cdot s=2`),
                           " を満たす元とする（", ref("claim_sqrt_two_exists"), "）。",
                           ref("claim_self_dual_root_plus_mem"),
-                          " により ", math(String.raw`-1+s\in Q_s`),
+                          " により ", math(String.raw`-1+s\in Q_s`), "（", ref("def_quadratic_field_set"), "）",
                           " であり、",
                           math(String.raw`-1+s\in P_s`),
                           "（", ref("def_quadratic_positive_cone"), "）である。",
@@ -70303,7 +70304,7 @@ m&=b(\sigma_{\mathrm{flip}})
                   ],
                   statement: [
                     paragraph([
-                      math(String.raw`s\in\overline{\mathbb{Q}}`), " が ", math(String.raw`s\cdot s=2`),
+                      math(String.raw`s\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）", " が ", math(String.raw`s\cdot s=2`),
                       " を満たすならば（", ref("claim_sqrt_two_exists"), "）、",
                       math(String.raw`s\in R`), " である（", ref("def_real_closed_subfield"), "）。",
                       "したがって臨界点 ", math(String.raw`x_c=-1+s`), "（", ref("def_critical_point"),
@@ -70528,7 +70529,7 @@ m&=b(\sigma_{\mathrm{flip}})
                       verification: ["sagemath/check/critical-distance-squared-zero-iff-equal"],
                       statement: [
                         paragraph([
-                          math(String.raw`\overline{\mathbb{Q}}`), " の任意の元 ", math(String.raw`\xi`),
+                          math(String.raw`\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）", " の任意の元 ", math(String.raw`\xi`),
                           " について、", math(String.raw`\mathrm{dsq}_{c}(\xi)=0`), "（",
                           ref("def_distance_squared_to_critical_point"), "）と ", math(String.raw`\xi=x_c`),
                           " は同値である。右の等式は ", math(String.raw`\overline{\mathbb{Q}}`),
