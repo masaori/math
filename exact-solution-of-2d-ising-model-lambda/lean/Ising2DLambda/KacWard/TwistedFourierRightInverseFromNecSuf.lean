@@ -38,42 +38,18 @@ theorem twistedFourier_rightInverse_from_necSuf {L : ℕ} [NeZero L]
   let ψbar (m : {z : Qbar // z ∈ horizontalTwistedModes L s} ×
       {z : Qbar // z ∈ verticalTwistedModes L s} × ZMod 4)
       (e : OrientedEdge L) := dualEndpointModeVector L m.1.val m.2.1.val m.2.2 e
-  have hU : ∀ y y' : ZMod L,
-      (∑ u : {z : Qbar // z ∈ horizontalTwistedModes L s},
-        u.1 ^ y.val * (u.1⁻¹) ^ y'.val) =
-        if y = y' then (L : Qbar) else 0 := by
-    intro y y'
-    have h := twistedMode_coordinateKernel hL (horizontalTwistedModes L s) hσa (fun z => z.2) hξa
-      (horizontalTwistedModes_powerSum hL s hξa) y.val y'.val
-      (ZMod.val_lt y) (ZMod.val_lt y')
-    have heq : y.val = y'.val ↔ y = y' := by
-      constructor
-      · intro h
-        exact ZMod.val_injective L h
-      · intro hyy
-        rw [hyy]
-    simpa only [heq] using h
-  have hV : ∀ x x' : ZMod L,
-      (∑ v : {z : Qbar // z ∈ verticalTwistedModes L s},
-        v.1 ^ x.val * (v.1⁻¹) ^ x'.val) =
-        if x = x' then (L : Qbar) else 0 := by
-    intro x x'
-    have h := twistedMode_coordinateKernel hL (verticalTwistedModes L s) hσb (fun z => z.2) hξb
-      (verticalTwistedModes_powerSum hL s hξb) x.val x'.val
-      (ZMod.val_lt x) (ZMod.val_lt x')
-    have heq : x.val = x'.val ↔ x = x' := by
-      constructor
-      · intro h
-        exact ZMod.val_injective L h
-      · intro hxx
-        rw [hxx]
-    simpa only [heq] using h
+  have hcast : algebraMap ℚ Qbar (L : ℚ) = (L : Qbar) := map_natCast _ L
   have hgen := fourier_rightInverse_necSuf κ' orientedTarget directionNumber
     targetDirection_bijective.1
     (fun u y => u.1 ^ y.val) (fun u y => (u.1⁻¹) ^ y.val)
     (fun v x => v.1 ^ x.val) (fun v x => (v.1⁻¹) ^ x.val)
     ψ ψbar (by intro m e; rfl) (by intro m e; rfl)
-    (L : Qbar) (L : Qbar) (mul_ne_zero hLq hLq) hU hV
+    (fun u => u.1) (fun v => v.1) ZMod.val ZMod.val
+    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+    hL hLq (ZMod.val_injective L) ZMod.val_lt (ZMod.val_injective L) ZMod.val_lt
+    hσa hσb (fun u => u.2) (fun v => v.2) hξa hξb
+    (fun k => by rw [horizontalTwistedModes_powerSum hL s hξa k, hcast])
+    (fun k => by rw [verticalTwistedModes_powerSum hL s hξb k, hcast])
   have hF : fourierMatrix κ' ψ = twistedFourierMatrix s κ := by
     ext e g
     rfl

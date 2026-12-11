@@ -475,8 +475,10 @@ targets=(
   Ising2DLambda.KacWard.gaugeScalar_pow_card
   Ising2DLambda.KacWard.gaugedTerminalMatrix_determinant
   Ising2DLambda.NecSuf.KacWard.mapped_eighthRoot_square_power_necSuf
+  Ising2DLambda.NecSuf.KacWard.identity_determinant_necSuf
   Ising2DLambda.NecSuf.KacWard.scaledConjugate_determinant_necSuf
   Ising2DLambda.KacWard.gaugeScalar_pow_card_from_necSuf
+  Ising2DLambda.KacWard.identityPermutationSignConstant_eq_one
   Ising2DLambda.KacWard.gaugedTerminalMatrix_determinant_from_necSuf
   Ising2DLambda.NecSuf.KacWard.determinant_mul_from_permutationSum_necSuf
   Ising2DLambda.AlgebraicEigenvalue.qbarPolynomial_det_smul

@@ -78643,6 +78643,8 @@ Q^{a,b}_L
                     verification: ["sagemath/check/finite-torus-polynomial"],
                     lean: [
                       "Ising2DLambda.KacWard.finiteTorusPolynomial",
+                      "Ising2DLambda.NecSuf.KacWard.sum_neg_one_pow_mul_sector_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.coefficient_sum_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.finiteTorusPolynomial",
                       "Ising2DLambda.KacWard.finiteTorusPolynomial_from_necSuf",
                     ],
@@ -84626,6 +84628,7 @@ c_{k+1}&=c_k&&\bigl(\because\ \blkref{claim_vertex_simple_boundary_distinct_pass
                     lean: [
                       "Ising2DLambda.KacWard.vertexSimple_base_injective",
                       "Ising2DLambda.KacWard.heightOneBoundary_signed_walk",
+                      "Ising2DLambda.NecSuf.KacWard.base_injective_of_distinct_pass_vertices_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.signed_boundary_of_injective_support",
                       "Ising2DLambda.KacWard.heightOneBoundary_signed_walk_from_necSuf",
                     ],
@@ -94981,8 +94984,10 @@ K^{\mathrm{as}}_{\vec e,\vec e}
                       "Ising2DLambda.KacWard.gaugeScalar_pow_card",
                       "Ising2DLambda.KacWard.gaugedTerminalMatrix_determinant",
                       "Ising2DLambda.NecSuf.KacWard.mapped_eighthRoot_square_power_necSuf",
+                      "Ising2DLambda.NecSuf.KacWard.identity_determinant_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.scaledConjugate_determinant_necSuf",
                       "Ising2DLambda.KacWard.gaugeScalar_pow_card_from_necSuf",
+                      "Ising2DLambda.KacWard.identityPermutationSignConstant_eq_one",
                       "Ising2DLambda.KacWard.gaugedTerminalMatrix_determinant_from_necSuf",
                     ],
                     statement: [
@@ -96690,6 +96695,7 @@ e_k
                     verification: ["sagemath/check/projected-edge-cycle-nonbacktracking"],
                     lean: [
                       "Ising2DLambda.KacWard.taggedActive_projectedCycle_nonbacktracking",
+                      "Ising2DLambda.NecSuf.KacWard.shortMate_next_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.projectedCycle_nonbacktracking",
                       "Ising2DLambda.KacWard.taggedActive_projectedCycle_nonbacktracking_from_necSuf",
                     ],
@@ -99929,6 +99935,7 @@ y^L
                 habitat: "Qbar",
                 lean: [
                   "Ising2DLambda.KacWard.twistedFourier_rightInverse",
+                  "Ising2DLambda.NecSuf.KacWard.coordinateKernel_necSuf",
                   "Ising2DLambda.NecSuf.KacWard.fourier_rightInverse_necSuf",
                   "Ising2DLambda.KacWard.twistedFourier_rightInverse_from_necSuf",
                 ],
@@ -102403,6 +102410,7 @@ P_L^{a,b}
                   "Ising2DLambda.NecSuf.KacWard.one_element_filter_rep_necSuf",
                   "Ising2DLambda.KacWard.oneElementOrbits_filter_one_one_from_necSuf",
                   "Ising2DLambda.KacWard.rationalPoint_selfDualQuadratic_ne_zero",
+                  "Ising2DLambda.NecSuf.KacWard.selfDualQuadratic_ne_zero_necSuf",
                   "Ising2DLambda.KacWard.signedEvenSubgraphPolynomial_rational_sign",
                   "Ising2DLambda.NecSuf.KacWard.sign_compose_necSuf",
                   "Ising2DLambda.KacWard.signedEvenSubgraphPolynomial_rational_sign_from_necSuf",

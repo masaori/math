@@ -52,13 +52,6 @@ theorem taggedActive_projectedCycle_nonbacktracking_from_necSuf {L : ℕ} (z : Q
       (⟨referenceLongPairs L, referenceLongMatching_isPerfectMatching L⟩ :
         PerfectMatching (OrientedEdge L)) j.val = _
     exact referenceLongMate_eq_reversal _
-  have hlocal (j : _) (_ : j ∈ C) :
-      (τ.val j).val ∈ nonbacktrackingSuccessors (υ.val j).val := by
-    change perfectMatchingMate D j.val ∈ nonbacktrackingSuccessors (υ.val j).val
-    rw [hrev]
-    apply taggedActive_shortMate_mem_nonbacktrackingSuccessors z s D t ht hterm j.val
-    rw [concreteTaggedActiveVertices_eq_activeVertices D t]
-    exact j.property
   have hflip (j : _) : σ j ∈ C ↔ j ∉ C := matchingPairSuccessor_color τ υ j
   have hsecond (j : _) (hj : j ∉ C) : σ j = υ.val j := by
     change matchingPairSuccessor τ υ j = υ.val j
@@ -69,8 +62,29 @@ theorem taggedActive_projectedCycle_nonbacktracking_from_necSuf {L : ℕ} (z : Q
   obtain ⟨k, hk, hreturn, hsteps⟩ :=
     Ising2DLambda.NecSuf.KacWard.projectedCycle_nonbacktracking
       σ τ.val υ.val (fun j => j ∈ C) hflip hsecond hfirst υ.val
-      (fun a b => b.val ∈ nonbacktrackingSuccessors a.val)
-      υ.property.2 (fun _ => rfl) hlocal m hm
+      υ.property.2 (fun _ => rfl)
+      Subtype.val reversal (perfectMatchingMate D) orientedSource orientedTarget
+      (fun a b => b ∈ nonbacktrackingSuccessors a)
+      hrev (fun _ => rfl)
+      (fun a b => by simp only [nonbacktrackingSuccessors, mem_filter, mem_univ, true_and])
+      reversal_involutive orientedTarget_reversal (perfectMatchingMate_involutive D)
+      (fun g f => (g, f) ∈ matchingOrientedPairs D)
+      (fun e => by
+        obtain ⟨p, hp, hcov⟩ := matching_pair_cover D e
+        exact ⟨p.1, p.2, hp, hcov⟩)
+      (fun g f hp => by
+        have hp' := (Finset.mem_filter.mp hp).2
+        exact perfectMatchingMate_eq_of_pair D g f hp'.1.ne' hp'.2)
+      (fun S => S ∈ shortUnderlyingPairs t) (fun g f => (g, f) ∈ t)
+      (fun g f hp => shortUnderlyingPairs_iff D t ht (g, f) hp)
+      (fun j => (taggedDifference_active_iff_short z s D t hterm j.val).mp (by
+        have h : j.val ∈ concreteTaggedActiveVertices D t := by
+          rw [concreteTaggedActiveVertices_eq_activeVertices D t]
+          exact j.property
+        exact h))
+      (fun g f h => taggedShortPair_successor z s D t hterm (g, f) h)
+      (fun g f h => (taggedMatching_nonzero_term_support z s D t hterm).2 (g, f) h)
+      m hm
   refine ⟨k, hk, ?_, ?_⟩
   · change reversal (σ^[2 * k] m).val = reversal m.val
     simpa only [hrev] using congrArg Subtype.val hreturn
