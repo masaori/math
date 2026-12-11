@@ -24125,7 +24125,7 @@ b
                                 " を満たす元とする（",
                                 ref("claim_sqrt_two_exists"),
                                 "）。任意の ",
-                                math(String.raw`\xi\in Q_s`),
+                                math(String.raw`\xi\in Q_s`), "（", ref("def_quadratic_field_set"), "）",
                                 " と ",
                                 math(String.raw`(a,b):=\mathrm{rep}_s(\xi)\in\mathbb Q\times\mathbb Q`),
                                 " について、",
@@ -25052,7 +25052,7 @@ j(a+a')+j(b+b')\cdot s
                                 " を満たす元とする（",
                                 ref("claim_sqrt_two_exists"),
                                 "）。任意の ",
-                                math(String.raw`\xi,\eta\in Q_s`),
+                                math(String.raw`\xi,\eta\in Q_s`), "（", ref("def_quadratic_field_set"), "）",
                                 " と ",
                                 math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`),
                                 "、",
@@ -25297,7 +25297,7 @@ a\cdot b'+b\cdot a'
                             " を満たす元とする（",
                             ref("claim_sqrt_two_exists"),
                             "）。任意の ",
-                            math(String.raw`\xi,\eta\in Q_s`),
+                            math(String.raw`\xi,\eta\in Q_s`), "（", ref("def_quadratic_field_set"), "）",
                             " と ",
                             math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`),
                             "、",
@@ -25481,13 +25481,13 @@ p\cdot p
                             ],
                             statement: [
                               paragraph([
-                                math(String.raw`s\in\overline{\mathbb{Q}}`),
+                                math(String.raw`s\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）",
                                 " を ",
                                 math(String.raw`s\cdot s=2`),
                                 " を満たす元とする。任意の ",
                                 math(String.raw`\xi,\eta\in Q_s`),
                                 " について、",
-                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`),
+                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), "（", ref("def_quadratic_representation_map"), "）",
                                 " と ",
                                 math(String.raw`(a',b'):=\mathrm{rep}_s(\eta)`),
                                 " がともに正錐の非負係数条件（",
@@ -25583,13 +25583,13 @@ b
                             ],
                             statement: [
                               paragraph([
-                                math(String.raw`s\in\overline{\mathbb{Q}}`),
+                                math(String.raw`s\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）",
                                 " を ",
                                 math(String.raw`s\cdot s=2`),
                                 " を満たす元とする。任意の ",
                                 math(String.raw`\xi,\eta\in Q_s`),
                                 " について、",
-                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`),
+                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), "（", ref("def_quadratic_representation_map"), "）",
                                 " が正錐の非負係数条件を満たし、",
                                 math(String.raw`(a',b'):=\mathrm{rep}_s(\eta)`),
                                 " が正錐の負の第二係数条件を満たすならば、",
@@ -25708,13 +25708,13 @@ a'\cdot a'
                             ],
                             statement: [
                               paragraph([
-                                math(String.raw`s\in\overline{\mathbb{Q}}`),
+                                math(String.raw`s\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）",
                                 " を ",
                                 math(String.raw`s\cdot s=2`),
                                 " を満たす元とする。任意の ",
                                 math(String.raw`\xi,\eta\in Q_s`),
                                 " について、",
-                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`),
+                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), "（", ref("def_quadratic_representation_map"), "）",
                                 " が正錐の非負係数条件を満たし、",
                                 math(String.raw`(a',b'):=\mathrm{rep}_s(\eta)`),
                                 " が正錐の負の第一係数条件（",
@@ -25839,13 +25839,13 @@ A\cdot A
                             ],
                             statement: [
                               paragraph([
-                                math(String.raw`s\in\overline{\mathbb{Q}}`),
+                                math(String.raw`s\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）",
                                 " を ",
                                 math(String.raw`s\cdot s=2`),
                                 " を満たす元とする。任意の ",
                                 math(String.raw`\xi,\eta\in Q_s`),
                                 " について、",
-                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`),
+                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), "（", ref("def_quadratic_representation_map"), "）",
                                 " と ",
                                 math(String.raw`(a',b'):=\mathrm{rep}_s(\eta)`),
                                 " がともに正錐の負の第二係数条件（",
@@ -25934,13 +25934,13 @@ b+b'&<0+0&&\bigl(\because\ b<0,\ b'<0;\ \blkref{def_quadratic_positive_cone}\tex
                             ],
                             statement: [
                               paragraph([
-                                math(String.raw`s\in\overline{\mathbb{Q}}`),
+                                math(String.raw`s\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）",
                                 " を ",
                                 math(String.raw`s\cdot s=2`),
                                 " を満たす元とする。任意の ",
                                 math(String.raw`\xi,\eta\in Q_s`),
                                 " について、",
-                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`),
+                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), "（", ref("def_quadratic_representation_map"), "）",
                                 " と ",
                                 math(String.raw`(a',b'):=\mathrm{rep}_s(\eta)`),
                                 " がともに正錐の負の第一係数条件（",
@@ -26029,10 +26029,10 @@ a\cdot a'&<2\cdot(b\cdot b')
                             ],
                             statement: [
                               paragraph([
-                                math(String.raw`s\in\overline{\mathbb{Q}}`),
+                                math(String.raw`s\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）",
                                 " を ", math(String.raw`s\cdot s=2`), " を満たす元とする。任意の ",
                                 math(String.raw`\xi,\eta\in Q_s`), " について、",
-                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), " が正錐の負の第二係数条件、",
+                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), "（", ref("def_quadratic_representation_map"), "）", " が正錐の負の第二係数条件、",
                                 math(String.raw`(a',b'):=\mathrm{rep}_s(\eta)`),
                                 " が正錐の負の第一係数条件を満たすならば、",
                                 math(String.raw`\xi+\eta\in P_s`), " である。すべての係数と比較は有理数体 ",
@@ -26359,10 +26359,10 @@ A\cdot A&=C\cdot C
                             ],
                             statement: [
                               paragraph([
-                                math(String.raw`s\in\overline{\mathbb{Q}}`), " を ",
+                                math(String.raw`s\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）", " を ",
                                 math(String.raw`s\cdot s=2`), " を満たす元とする。任意の ",
                                 math(String.raw`\xi,\eta\in P_s`), " について、",
-                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), " と ",
+                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), "（", ref("def_quadratic_representation_map"), "）", " と ",
                                 math(String.raw`(a',b'):=\mathrm{rep}_s(\eta)`),
                                 " がともに非負係数条件を満たすならば ",
                                 math(String.raw`\xi\cdot\eta\in P_s`), " である。ここで積は ",
@@ -26506,10 +26506,10 @@ B&=a\cdot b'+b\cdot a'
                             ],
                             statement: [
                               paragraph([
-                                math(String.raw`s\in\overline{\mathbb{Q}}`), " を ",
+                                math(String.raw`s\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）", " を ",
                                 math(String.raw`s\cdot s=2`), " を満たす元とする。任意の ",
                                 math(String.raw`\xi,\eta\in Q_s`), " について、",
-                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), " が正錐の非負係数条件、",
+                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), "（", ref("def_quadratic_representation_map"), "）", " が正錐の非負係数条件、",
                                 math(String.raw`(a',b'):=\mathrm{rep}_s(\eta)`),
                                 " が正錐の負の第二係数条件を満たすならば、",
                                 math(String.raw`\xi\cdot\eta\in P_s`), " である。ここで積は ",
@@ -26962,10 +26962,10 @@ A\cdot A
                             ],
                             statement: [
                               paragraph([
-                                math(String.raw`s\in\overline{\mathbb{Q}}`), " を ",
+                                math(String.raw`s\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）", " を ",
                                 math(String.raw`s\cdot s=2`), " を満たす元とする。任意の ",
                                 math(String.raw`\xi,\eta\in Q_s`), " について、",
-                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), " が正錐の非負係数条件、",
+                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), "（", ref("def_quadratic_representation_map"), "）", " が正錐の非負係数条件、",
                                 math(String.raw`(a',b'):=\mathrm{rep}_s(\eta)`),
                                 " が正錐の負の第一係数条件を満たすならば、",
                                 math(String.raw`\xi\cdot\eta\in P_s`), " である。ここで積は ",
@@ -27351,10 +27351,10 @@ a\cdot (c\cdot c)&\le a\cdot (2\cdot (b'\cdot b'))
                             ],
                             statement: [
                               paragraph([
-                                math(String.raw`s\in\overline{\mathbb{Q}}`), " を ",
+                                math(String.raw`s\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）", " を ",
                                 math(String.raw`s\cdot s=2`), " を満たす元とする。任意の ",
                                 math(String.raw`\xi,\eta\in Q_s`), " について、",
-                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), " と ",
+                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), "（", ref("def_quadratic_representation_map"), "）", " と ",
                                 math(String.raw`(a',b'):=\mathrm{rep}_s(\eta)`),
                                 " がともに正錐の負の第二係数条件を満たすならば、",
                                 math(String.raw`\xi\cdot\eta\in P_s`), " である。ここで積は ",
@@ -27542,10 +27542,10 @@ A \cdot A
                             ],
                             statement: [
                               paragraph([
-                                math(String.raw`s\in\overline{\mathbb{Q}}`), " を ",
+                                math(String.raw`s\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）", " を ",
                                 math(String.raw`s\cdot s=2`), " を満たす元とする。任意の ",
                                 math(String.raw`\xi,\eta\in Q_s`), " について、",
-                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), " と ",
+                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)`), "（", ref("def_quadratic_representation_map"), "）", " と ",
                                 math(String.raw`(a',b'):=\mathrm{rep}_s(\eta)`),
                                 " がともに正錐の負の第一係数条件を満たすならば、",
                                 math(String.raw`\xi\cdot\eta\in P_s`), " である。ここで積は ",
@@ -27742,10 +27742,10 @@ A \cdot A
                             statement: [
                               paragraph([
                                 "包含写像を ", math(String.raw`\iota:\mathbb Q\hookrightarrow\overline{\mathbb Q}`),
-                                " とする。", math(String.raw`s\in\overline{\mathbb{Q}}`), " が ",
+                                " とする。", math(String.raw`s\in\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）", " が ",
                                 math(String.raw`s\cdot s=\iota(2)`), " を満たすとする。任意の ",
                                 math(String.raw`\xi,\eta\in Q_s\subseteq\overline{\mathbb Q}`), " について、",
-                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)\in\mathbb Q\times\mathbb Q`),
+                                math(String.raw`(a,b):=\mathrm{rep}_s(\xi)\in\mathbb Q\times\mathbb Q`), "（", ref("def_quadratic_representation_map"), "）",
                                 " が正錐の負の第二係数条件、",
                                 math(String.raw`(a',b'):=\mathrm{rep}_s(\eta)\in\mathbb Q\times\mathbb Q`),
                                 " が正錐の負の第一係数条件を満たすならば、",
@@ -28203,7 +28203,7 @@ q
                                 math(String.raw`m\in\mathbb{N}`),
                                 " について、", math(String.raw`\overline{\mathbb{Q}}`),
                                 " の冪 ", math(String.raw`\xi^m`), " は ",
-                                math(String.raw`Q_s`), " に属し、", math(String.raw`\xi^m\in P_s`),
+                                math(String.raw`Q_s`), "（", ref("def_quadratic_field_set"), "）", " に属し、", math(String.raw`\xi^m\in P_s`),
                                 " である。ここで ", math(String.raw`\xi^0:=1_{\overline{\mathbb Q}}`),
                                 "、", math(String.raw`\xi^{m+1}:=\xi^m\cdot\xi`),
                                 " とする。",
@@ -28652,7 +28652,7 @@ q
                       ],
                       statement: [
                         paragraph([
-                          math(String.raw`s\in\overline{\mathbb Q}`), " を ",
+                          math(String.raw`s\in\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を ",
                           math(String.raw`s\cdot s=\iota(2)`), " を満たす元とする（",
                           ref("claim_sqrt_two_exists"), "）。ここで ",
                           math(String.raw`\iota:\mathbb Q\hookrightarrow\overline{\mathbb Q}`),
@@ -28884,7 +28884,7 @@ q
                         paragraph([
                           math(String.raw`\iota:\mathbb Q\hookrightarrow\overline{\mathbb Q}`), " を有理数の包含とし（", ref("def_algebraic_numbers"), "）、",
                           math(String.raw`s\in\overline{\mathbb Q}`), " は ", math(String.raw`s\cdot s=\iota(2)`), " を満たすとする。",
-                          math(String.raw`Q_s`), " の部分体構造（", ref("claim_quadratic_field_set_is_subfield"), "）と、",
+                          math(String.raw`Q_s`), "（", ref("def_quadratic_field_set"), "）", " の部分体構造（", ref("claim_quadratic_field_set_is_subfield"), "）と、",
                           math(String.raw`P_s\subseteq Q_s`), "（", ref("def_quadratic_positive_cone"), "）を用いる。",
                           "このとき ", math(String.raw`P_s`), " は ", math(String.raw`Q_s`), " の正錐（", ref("def_subfield_positive_cone"), "）である。",
                         ]),
@@ -29544,7 +29544,7 @@ b^2&=(b^2-a)+a&&(\because\ \overline{\mathbb Q}\text{ の四則})\\
                       ],
                       statement: [
                         paragraph([
-                          math(String.raw`F\subseteq\overline{\mathbb Q}`), " を部分体、",
+                          math(String.raw`F\subseteq\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                           math(String.raw`a,c_0,c_1\in F`), "、",
                           math(String.raw`b\in\overline{\mathbb Q}`), " とし、",
                           math(String.raw`b\notin F`), "、", math(String.raw`b^2=a`),
@@ -29616,7 +29616,7 @@ b&=\frac{c_0}{c_1}&&(\because\ c_0-c_1b=0,\ c_1\ne0)\\
                     ],
                     statement: [
                       paragraph([
-                        math(String.raw`F\subseteq\overline{\mathbb Q}`), " を部分体、",
+                        math(String.raw`F\subseteq\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                         math(String.raw`a\in F`), "、", math(String.raw`b\in\overline{\mathbb Q}`),
                         " とし、", math(String.raw`b^2=a`), " とする。",
                         math(String.raw`S:=\{u+vb\mid u,v\in F\}\subseteq\overline{\mathbb Q}`),
@@ -29680,7 +29680,7 @@ yz&=(u+vb)(w+tb)&&\bigl(\because\ y,z\text{ の表示}\bigr)\\
                       "Ising2DLambda.FisherZero.quadraticLinearValues_inv_mem_from_necSuf",
                     ],
                     statement: [paragraph([
-                      math(String.raw`F\subseteq\overline{\mathbb Q}`), " を部分体、",
+                      math(String.raw`F\subseteq\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                       math(String.raw`a\in F`), "、", math(String.raw`b\in\overline{\mathbb Q}`),
                       " とし、", math(String.raw`b^2=a`), "、", math(String.raw`b\notin F`),
                       " と仮定する。", math(String.raw`S:=\{u+vb\mid u,v\in F\}`),
@@ -29738,7 +29738,7 @@ y\left(\frac{u}{n}-\frac{v}{n}b\right)
                       "Ising2DLambda.FisherZero.quadraticLinearValues_eq_adjoin_from_necSuf",
                     ],
                     statement: [paragraph([
-                      math(String.raw`F\subseteq\overline{\mathbb Q}`), " を部分体、",
+                      math(String.raw`F\subseteq\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                       math(String.raw`a\in F`), "、", math(String.raw`b\in\overline{\mathbb Q}`),
                       " とし、", math(String.raw`b^2=a`), "、", math(String.raw`b\notin F`),
                       " と仮定する。", math(String.raw`F(b)`), " を ", math(String.raw`F`),
@@ -29864,7 +29864,7 @@ u&=w&&\bigl(\because\ \overline{\mathbb Q}\text{ の加法の消去律}\bigr)
                       "Ising2DLambda.FisherZero.quadraticConjugateSquareSumIdentity_from_necSuf",
                     ],
                     statement: [paragraph([
-                      math(String.raw`F\subseteq\overline{\mathbb Q}`), " を部分体、",
+                      math(String.raw`F\subseteq\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " を部分体、",
                       math(String.raw`a\in F`), "、", math(String.raw`b\in\overline{\mathbb Q}`),
                       " とし、", math(String.raw`b^2=a`), " とする。",
                       math(String.raw`I`), " を有限集合、",

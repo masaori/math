@@ -9,7 +9,10 @@ theorem quadraticInverse_mem
     (s : Qbar) (hs : s * s = algebraMap ℚ Qbar 2)
     (xi : Qbar) (hxi : xi ∈ quadraticFieldSet s) (hnonzero : xi ≠ 0) :
     xi⁻¹ ∈ quadraticFieldSet s := by
-  obtain ⟨a, b, hab⟩ := hxi
+  -- 本文: `(a,b):=rep_s(ξ)` と置き、表示写像の仕様 `ξ=ι(a)+ι(b)s` を使う。
+  obtain ⟨a, b, hab⟩ : ∃ a b : ℚ, xi = algebraMap ℚ Qbar a + algebraMap ℚ Qbar b * s :=
+    ⟨(quadraticRepresentation s ⟨xi, hxi⟩).1, (quadraticRepresentation s ⟨xi, hxi⟩).2,
+      quadraticRepresentation_spec s ⟨xi, hxi⟩⟩
   let j : ℚ →+* Qbar := algebraMap ℚ Qbar
   let d : ℚ := a * a - 2 * (b * b)
   have hproduct : xi * (j a - j b * s) = j d := by
