@@ -104206,7 +104206,7 @@ t&<_R a&&(\because\ t\in C_a\text{ と }C_a\text{ の定義})\\
                     ref("claim_rationals_are_real_algebraic"),
                     " により有理数はすべて ", math(String.raw`R`),
                     " の元であり、", math(String.raw`R`), " は ",
-                    math(String.raw`\overline{\mathbb Q}`), " の部分体なので、有理数の和 ",
+                    math(String.raw`\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " の部分体なので、有理数の和 ",
                     math(String.raw`r_a+r_b`), "・", math(String.raw`s_a+s_b`),
                     " は ", math(String.raw`R`), " の加法による和と一致する。",
                     "加法移送と ", ref("claim_real_algebraic_order_transitive"), " により",
@@ -104298,7 +104298,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}(2\cdot(q/2))
                   paragraph([
                     "任意の ", math(String.raw`a,b\in R`), " について、",
                     ref("def_real_closed_subfield"), " の体の閉性により ",
-                    math(String.raw`ab\in R`), " であり、",
+                    math(String.raw`ab\in R`), " であり、", ref("def_real_algebraic_cut_realization"), " の写像について",
                   ]),
                   displayMath(String.raw`\rho_{R\to\mathbb R}(ab)=\rho_{R\to\mathbb R}(a)\rho_{R\to\mathbb R}(b)`),
                   paragraph([
@@ -104414,7 +104414,7 @@ s'-r'
                     math(String.raw`0<_R a-r_a`), "、", math(String.raw`0<_R b-r_b`),
                     " である。", ref("claim_rationals_are_real_algebraic"),
                     " により有理数はすべて ", math(String.raw`R`), " の元であり、",
-                    math(String.raw`R`), " は ", math(String.raw`\overline{\mathbb Q}`),
+                    math(String.raw`R`), " は ", math(String.raw`\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）",
                     " の部分体なので、有理数の積は ", math(String.raw`R`),
                     " の乗法による積と一致する。",
                   ]),
@@ -104743,7 +104743,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
                 ],
                 statement: [
                   paragraph([
-                    "任意の ", math(String.raw`\xi,\eta\in\overline{\mathbb Q}`),
+                    "任意の ", math(String.raw`\xi,\eta\in\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）",
                     " について ", ref("def_complex_algebraic_realization"),
                     " の写像は次を満たす。",
                   ]),
@@ -104771,7 +104771,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
                   displayMath(String.raw`\begin{aligned}
 \rho_{\overline{\mathbb Q}\to\mathbb C}(\xi+\eta)
 &=\rho_{R\to\mathbb R}(a+c)+i\rho_{R\to\mathbb R}(b+d)
-&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\bigr)\\
+&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\text{、}\rho_{R\to\mathbb R}\text{ は }\blkref{def_real_algebraic_cut_realization}\bigr)\\
 &=\bigl(\rho_{R\to\mathbb R}(a)+\rho_{R\to\mathbb R}(c)\bigr)
  +i\bigl(\rho_{R\to\mathbb R}(b)+\rho_{R\to\mathbb R}(d)\bigr)
 &&\bigl(\because\ \blkref{claim_cut_realization_preserves_addition}\bigr)\\
@@ -104813,7 +104813,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
                 ],
                 statement: [
                   paragraph([
-                    "任意の ", math(String.raw`\xi,\eta\in\overline{\mathbb Q}`),
+                    "任意の ", math(String.raw`\xi,\eta\in\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）",
                     " について、", ref("def_complex_algebraic_realization"),
                     " の写像は次を満たす。",
                   ]),
@@ -104845,7 +104845,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
                   displayMath(String.raw`\begin{aligned}
 \rho_{\overline{\mathbb Q}\to\mathbb C}(\xi\eta)
 &=\rho_{R\to\mathbb R}(ac-bd)+i\rho_{R\to\mathbb R}(ad+bc)
-&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\bigr)\\
+&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\text{、}\rho_{R\to\mathbb R}\text{ は }\blkref{def_real_algebraic_cut_realization}\bigr)\\
 &=\rho_{R\to\mathbb R}(ac)+\rho_{R\to\mathbb R}(-bd)
  +i\bigl(\rho_{R\to\mathbb R}(ad)+\rho_{R\to\mathbb R}(bc)\bigr)
 &&\bigl(\because\ \blkref{claim_cut_realization_preserves_addition}\bigr)\\
@@ -104929,7 +104929,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
                 ],
                 proof: [
                   paragraph([
-                    "任意の ", math(String.raw`\xi,\eta\in\overline{\mathbb Q}`),
+                    "任意の ", math(String.raw`\xi,\eta\in\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）",
                     " について ",
                     math(String.raw`\rho_{\overline{\mathbb Q}\to\mathbb C}(\xi)=\rho_{\overline{\mathbb Q}\to\mathbb C}(\eta)`),
                     " と仮定する。",
@@ -104941,7 +104941,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
                   displayMath(String.raw`\begin{aligned}
 \rho_{R\to\mathbb R}(a)+i\rho_{R\to\mathbb R}(b)
 &=\rho_{\overline{\mathbb Q}\to\mathbb C}(\xi)
-&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\bigr)\\
+&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\text{、}\rho_{R\to\mathbb R}\text{ は }\blkref{def_real_algebraic_cut_realization}\bigr)\\
 &=\rho_{\overline{\mathbb Q}\to\mathbb C}(\eta)
 &&\bigl(\because\ \text{仮定}\bigr)\\
 &=\rho_{R\to\mathbb R}(c)+i\rho_{R\to\mathbb R}(d)
@@ -105010,7 +105010,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
                 statement: [
                   paragraph([
                     "任意の辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " とスピン構造 ",
-                    math(String.raw`(a,b)\in\mathcal S`), " について、",
+                    math(String.raw`(a,b)\in\mathcal S`), "（", ref("def_spin_structures"), "）", " について、",
                     ref("def_horizontal_twisted_modes"), " の任意の ",
                     math(String.raw`\varpi\in\mathcal U_a`), " と ",
                     ref("def_vertical_twisted_modes"), " の任意の ",
@@ -105021,7 +105021,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
                 ],
                 proof: [
                   paragraph([
-                    "まず任意の ", math(String.raw`z\in\overline{\mathbb Q}`), " と ",
+                    "まず任意の ", math(String.raw`z\in\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）", " と ",
                     math(String.raw`n\in\mathbb N`), " について、複素実現が冪を保つことを帰納法で示す。",
                     math(String.raw`n=0`), " では",
                   ]),
@@ -105052,7 +105052,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
                   displayMath(String.raw`\begin{aligned}
 \rho_{\overline{\mathbb Q}\to\mathbb C}((-1)^c)
 &=\rho_{R\to\mathbb R}((-1)^c)+i\rho_{R\to\mathbb R}(0)
-&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\text{ と }(-1)^c=(-1)^c+0\omega\bigr)\\
+&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\text{ と }(-1)^c=(-1)^c+0\omega\text{、}\rho_{R\to\mathbb R}\text{ は }\blkref{def_real_algebraic_cut_realization}\bigr)\\
 &=(-1)^c+i0&&\bigl(\because\ \blkref{claim_cut_realization_agrees_on_rationals}\bigr)\\
 &=(-1)^c&&\bigl(\because\ \mathbb C\text{ の零元}\bigr)
 \end{aligned}`),
@@ -105264,11 +105264,11 @@ j&=\frac{L}{2\pi i}\cdot\frac{2\pi i(j+c/2)}{L}-\frac c2&&\bigl(\because\ \mathb
                 statement: [
                   paragraph([
                     "任意の辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " と ",
-                    math(String.raw`(a,b)\in\mathcal S`), " に対し、", ref("claim_complex_root_candidates_bijection"),
+                    math(String.raw`(a,b)\in\mathcal S`), "（", ref("def_spin_structures"), "）", " に対し、", ref("claim_complex_root_candidates_bijection"),
                     " の複素根集合 ", math(String.raw`E_{L,a},E_{L,b}`), " を使う。",
                     ref("def_horizontal_twisted_modes"), " の ", math(String.raw`\mathcal U_a`),
                     " と ", ref("def_vertical_twisted_modes"), " の ", math(String.raw`\mathcal W_b`),
-                    " について、", math(String.raw`\rho_{\overline{\mathbb Q}\to\mathbb C}|_{\mathcal U_a}:\mathcal U_a\to E_{L,a}`),
+                    " について、", ref("def_complex_algebraic_realization"), " の写像 ", math(String.raw`\rho_{\overline{\mathbb Q}\to\mathbb C}:\overline{\mathbb Q}\to\mathbb C`), "（", ref("def_algebraic_numbers"), "）", " の制限 ", math(String.raw`\rho_{\overline{\mathbb Q}\to\mathbb C}|_{\mathcal U_a}:\mathcal U_a\to E_{L,a}`),
                     " および ", math(String.raw`\rho_{\overline{\mathbb Q}\to\mathbb C}|_{\mathcal W_b}:\mathcal W_b\to E_{L,b}`),
                     " はそれぞれ全単射である。",
                   ]),
@@ -105319,12 +105319,15 @@ j&=\frac{L}{2\pi i}\cdot\frac{2\pi i(j+c/2)}{L}-\frac c2&&\bigl(\because\ \mathb
                 statement: [
                   paragraph([
                     "任意の辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " とスピン構造 ",
-                    math(String.raw`(a,b)\in\mathcal S`), " に対し、", ref("claim_complex_root_candidates_bijection"),
+                    math(String.raw`(a,b)\in\mathcal S`), "（", ref("def_spin_structures"), "）", " に対し、", ref("claim_complex_root_candidates_bijection"),
                     " の複素根集合を用いて写像",
                   ]),
                   displayMath(String.raw`\Theta_{L,a,b}:\mathcal U_a\times\mathcal W_b\longrightarrow E_{L,a}\times E_{L,b},\qquad
 (\varpi,\varsigma)\longmapsto\bigl(\rho_{\overline{\mathbb Q}\to\mathbb C}(\varpi),\rho_{\overline{\mathbb Q}\to\mathbb C}(\varsigma)\bigr)`),
-                  paragraph(["を定める。この写像は全単射である。"]),
+                  paragraph([
+                    "を定める。ここで ", math(String.raw`\mathcal U_a`), " は ", ref("def_horizontal_twisted_modes"), "、", math(String.raw`\mathcal W_b`), " は ", ref("def_vertical_twisted_modes"),
+                    " の集合、", math(String.raw`\rho_{\overline{\mathbb Q}\to\mathbb C}`), " は ", ref("def_complex_algebraic_realization"), " の写像（定義域は ", ref("def_algebraic_numbers"), " の ", math(String.raw`\overline{\mathbb Q}`), "）である。この写像は全単射である。",
+                  ]),
                 ],
                 proof: [
                   paragraph([
@@ -105404,11 +105407,11 @@ j&=\frac{L}{2\pi i}\cdot\frac{2\pi i(j+c/2)}{L}-\frac c2&&\bigl(\because\ \mathb
                 statement: [
                   paragraph([
                     "任意の辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、スピン構造 ",
-                    math(String.raw`(a,b)\in\mathcal S`), "、有理点 ",
+                    math(String.raw`(a,b)\in\mathcal S`), "（", ref("def_spin_structures"), "）", "、有理点 ",
                     math(String.raw`q\in\mathbb Q`), "（", math(String.raw`0<q<1`), "）を取る。",
                     ref("def_signed_even_subgraph_polynomial"), " の値 ",
                     math(String.raw`Q_L^{a,b}(q)\in R`), " と、",
-                    ref("def_real_algebraic_cut_realization"), " の実現写像を用いる。このとき",
+                    ref("def_real_algebraic_cut_realization"), " の実現写像と、", ref("def_dispersion_polynomial"), " の分散因子 ", math(String.raw`\Delta(q;\varpi,\varsigma)`), "、", ref("def_horizontal_twisted_modes"), " の ", math(String.raw`\mathcal U_a`), "、", ref("def_vertical_twisted_modes"), " の ", math(String.raw`\mathcal W_b`), " を用いる。このとき",
                   ]),
                   displayMath(String.raw`\frac{1}{L^2}\log_{\mathbb R}\left|\rho_{R\to\mathbb R}(Q_L^{a,b}(q))\right|
 =\frac{1}{2L^2}\sum_{(\varpi,\varsigma)\in\mathcal U_a\times\mathcal W_b}
@@ -105419,14 +105422,14 @@ j&=\frac{L}{2\pi i}\cdot\frac{2\pi i(j+c/2)}{L}-\frac c2&&\bigl(\because\ \mathb
                     ref("claim_dispersion_positive_at_rational_point"), " により各因子 ",
                     math(String.raw`\Delta(q;\varpi,\varsigma)`), " は ",
                     math(String.raw`0<_R(q^2+2q-1)^2\le_R\Delta(q;\varpi,\varsigma)`),
-                    " を満たし、", ref("claim_real_algebraic_order_transitive"),
+                    "（", ref("def_real_algebraic_strict_order"), " と ", ref("def_real_algebraic_nonstrict_order"), " の順序）を満たし、", ref("claim_real_algebraic_order_transitive"),
                     " により ", math(String.raw`0<_R\Delta(q;\varpi,\varsigma)`), " である（等号の場合は左の不等式そのもの）。",
                     ref("claim_cut_realization_preserves_strict_order"), " と ",
                     ref("claim_cut_realization_agrees_on_rationals"), " の ",
                     math(String.raw`\rho_{R\to\mathbb R}(0)=\iota_{\mathbb Q\to\mathbb R}(0)=0`),
                     " によりその実現値も正の実数である。",
                     ref("claim_determinant_signed_even_subgraph_square"), " と ",
-                    ref("claim_dispersion_mode_product"), " を ", math(String.raw`x:=q`),
+                    ref("claim_dispersion_mode_product"), " の ", math(String.raw`\overline{\mathbb Q}[x]`), "（", ref("def_qbar_polynomial_ring"), "）の等式を ", math(String.raw`x:=q\in\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）",
                     " で評価すると、", math(String.raw`(Q_L^{a,b}(q))^2`),
                     " は正元の有限積に等しい。従って ", math(String.raw`Q_L^{a,b}(q)\ne0`),
                     " である。",
@@ -105447,7 +105450,7 @@ j&=\frac{L}{2\pi i}\cdot\frac{2\pi i(j+c/2)}{L}-\frac c2&&\bigl(\because\ \mathb
 &=\frac{1}{2L^2}\log_{\mathbb R}\rho_{R\to\mathbb R}((Q_L^{a,b}(q))^2)
 &&\bigl(\because\ \blkref{claim_cut_realization_preserves_multiplication}\bigr)\\
 &=\frac{1}{2L^2}\log_{\mathbb R}\rho_{R\to\mathbb R}(D_L^{a,b}(q))
-&&\bigl(\because\ \blkref{claim_determinant_signed_even_subgraph_square}\text{ を }x:=q\text{ で評価}\bigr)\\
+&&\bigl(\because\ \blkref{claim_determinant_signed_even_subgraph_square}\text{ を }x:=q\text{ で評価、}D_L^{a,b}\text{ は }\blkref{def_kac_ward_determinants}\bigr)\\
 &=\frac{1}{2L^2}\log_{\mathbb R}\rho_{R\to\mathbb R}\left(\prod_{(\varpi,\varsigma)\in\mathcal U_a\times\mathcal W_b}\Delta(q;\varpi,\varsigma)\right)
 &&\bigl(\because\ \blkref{claim_dispersion_mode_product}\text{ を }x:=q\text{ で評価}\bigr)\\
 &=\frac{1}{2L^2}\log_{\mathbb R}\left(\prod_{(\varpi,\varsigma)\in\mathcal U_a\times\mathcal W_b}\rho_{R\to\mathbb R}(\Delta(q;\varpi,\varsigma))\right)
@@ -105547,14 +105550,14 @@ j&=\frac{L}{2\pi i}\cdot\frac{2\pi i(j+c/2)}{L}-\frac c2&&\bigl(\because\ \mathb
                 statement: [
                   paragraph([
                     "任意の辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、スピン構造 ",
-                    math(String.raw`(a,b)\in\mathcal S`), "、有理点 ", math(String.raw`q\in\mathbb Q`),
+                    math(String.raw`(a,b)\in\mathcal S`), "（", ref("def_spin_structures"), "）", "、有理点 ", math(String.raw`q\in\mathbb Q`),
                     "（", math(String.raw`0<q<1`), "）を取る。", ref("claim_twisted_mode_product_bijection"),
                     " の写像について",
                   ]),
                   displayMath(String.raw`\Theta_{L,a,b}(\varpi,\varsigma)
 =\left(\exp\!\left(\frac{2\pi i(k+a/2)}{L}\right),\ \exp\!\left(\frac{2\pi i(l+b/2)}{L}\right)\right)`),
                   paragraph([
-                    "となる ", math(String.raw`(\varpi,\varsigma)\in\mathcal U_a\times\mathcal W_b`),
+                    "となる ", math(String.raw`(\varpi,\varsigma)\in\mathcal U_a\times\mathcal W_b`), "（", ref("def_horizontal_twisted_modes"), " と ", ref("def_vertical_twisted_modes"), "）",
                     " と ", math(String.raw`k,l\in\{0,\ldots,L-1\}`), " を取る。角を",
                   ]),
                   displayMath(String.raw`\theta_1:=\frac{2\pi(k+a/2)}{L}\in\mathbb R,\qquad
@@ -105613,7 +105616,7 @@ j&=\frac{L}{2\pi i}\cdot\frac{2\pi i(j+c/2)}{L}-\frac c2&&\bigl(\because\ \mathb
 &=(\alpha+\beta\omega)+(\alpha-\beta\omega)
 &&\bigl(\because\ \varpi\text{ と }\varpi^{-1}\text{ の表示}\bigr)\\
 &=2\alpha
-&&\bigl(\because\ \overline{\mathbb Q}\text{ の加法}\bigr)\\
+&&\bigl(\because\ \overline{\mathbb Q}\ (\blkref{def_algebraic_numbers})\text{ の加法}\bigr)\\
 &=2\alpha+0\cdot\omega
 &&\bigl(\because\ 0\cdot\omega=0\bigr),\\[4pt]
 \varsigma+\varsigma^{-1}
@@ -105693,7 +105696,7 @@ j&=\frac{L}{2\pi i}\cdot\frac{2\pi i(j+c/2)}{L}-\frac c2&&\bigl(\because\ \mathb
                   displayMath(String.raw`\begin{aligned}
 \Delta(q;\varpi,\varsigma)
 &=(1+q^2)^2-q(1-q^2)(\varpi+\varpi^{-1}+\varsigma+\varsigma^{-1})
-&&\bigl(\because\ \blkref{def_dispersion_polynomial}\text{ を }x:=q\text{ で評価}\bigr)\\
+&&\bigl(\because\ \blkref{def_dispersion_polynomial}\text{ を }\blkref{def_qbar_polynomial_ring}\text{ の元として }x:=q\text{ で評価}\bigr)\\
 &=m-n(\varpi+\varpi^{-1}+\varsigma+\varsigma^{-1})
 &&\bigl(\because\ m,n\text{ の定義}\bigr)\\
 &=m-n(2\alpha+2\gamma)
@@ -106030,7 +106033,7 @@ B_q(\theta_1,\theta_2)
                 statement: [
                   paragraph([
                     "有理数 ", math(String.raw`q\in\mathbb Q`), "（", math(String.raw`0<q<1`),
-                    "）とスピン構造 ", math(String.raw`(a,b)\in\mathcal S`), " を固定する。",
+                    "）とスピン構造 ", math(String.raw`(a,b)\in\mathcal S`), "（", ref("def_spin_structures"), "）", " を固定する。",
                     ref("claim_dispersion_angle_log_continuous"), " の連続関数 ", math(String.raw`f_q:\mathbb R^2\to\mathbb R`),
                     " を使う。各辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " と ",
                     math(String.raw`k,l\in\{0,\ldots,L-1\}`), " に対して",
@@ -106042,7 +106045,7 @@ t^{a,b}_{L,k,l}:=\bigl(h_L(k+a/2),h_L(l+b/2)\bigr)\in[0,2\pi]^2`),
 =\frac{1}{8\pi^2}\int_0^{2\pi}\!\int_0^{2\pi} f_q(\theta_1,\theta_2)\,d\theta_2\,d\theta_1`),
                   paragraph([
                     "が成り立つ。積分は ", ref("def_real_interval_integral"), " の区間積分、極限は ",
-                    ref("def_real_sequence_limit"), " の実数列の極限である。",
+                    ref("def_real_sequence_limit"), " の実数列の極限、", math(String.raw`\rho_{R\to\mathbb R}`), " は ", ref("def_real_algebraic_cut_realization"), " の実現写像である。",
                   ]),
                 ],
                 proof: [
@@ -106052,7 +106055,7 @@ t^{a,b}_{L,k,l}:=\bigl(h_L(k+a/2),h_L(l+b/2)\bigr)\in[0,2\pi]^2`),
                     math(String.raw`(\mathrm{rt}_{L,a}(k),\mathrm{rt}_{L,b}(l))\in E_{L,a}\times E_{L,b}`),
                     " であり、", ref("claim_twisted_mode_product_bijection"), " の全単射 ",
                     math(String.raw`\Theta_{L,a,b}`), " によるその唯一の逆像を ",
-                    math(String.raw`(\varpi^{a,b}_{L,k,l},\varsigma^{a,b}_{L,k,l})\in\mathcal U_a\times\mathcal W_b`),
+                    math(String.raw`(\varpi^{a,b}_{L,k,l},\varsigma^{a,b}_{L,k,l})\in\mathcal U_a\times\mathcal W_b`), "（", ref("def_horizontal_twisted_modes"), " と ", ref("def_vertical_twisted_modes"), "）",
                     " と書く。写像 ",
                     math(String.raw`\{0,\ldots,L-1\}\times\{0,\ldots,L-1\}\to\mathcal U_a\times\mathcal W_b,\ (k,l)\mapsto(\varpi^{a,b}_{L,k,l},\varsigma^{a,b}_{L,k,l})`),
                     " は、", ref("claim_complex_root_candidates_bijection"), " の二つの全単射の組 ",
@@ -106064,7 +106067,7 @@ t^{a,b}_{L,k,l}:=\bigl(h_L(k+a/2),h_L(l+b/2)\bigr)\in[0,2\pi]^2`),
 \frac{1}{L^2}\log_{\mathbb R}\left|\rho_{R\to\mathbb R}(Q_L^{a,b}(q))\right|
 &=\frac{1}{2L^2}\sum_{(\varpi,\varsigma)\in\mathcal U_a\times\mathcal W_b}
 \log_{\mathbb R}\rho_{R\to\mathbb R}(\Delta(q;\varpi,\varsigma))
-&&\bigl(\because\ \blkref{claim_dispersion_product_real_log_sum}\bigr)\\
+&&\bigl(\because\ \blkref{claim_dispersion_product_real_log_sum}\text{、}\Delta\text{ は }\blkref{def_dispersion_polynomial}\bigr)\\
 &=\frac{1}{2L^2}\sum_{k,l=0}^{L-1}
 \log_{\mathbb R}\rho_{R\to\mathbb R}(\Delta(q;\varpi^{a,b}_{L,k,l},\varsigma^{a,b}_{L,k,l}))
 &&\bigl(\because\ \blkref{claim_complex_root_candidates_bijection}\text{ と }\blkref{claim_twisted_mode_product_bijection}\text{ の全単射の合成による再添字付け}\bigr)\\
