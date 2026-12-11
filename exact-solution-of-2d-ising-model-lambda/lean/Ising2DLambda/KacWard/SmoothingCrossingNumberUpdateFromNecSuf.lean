@@ -43,9 +43,8 @@ theorem smoothing_crossing_number_update_from_necSuf (γ : Fin (m + 1) → Orien
   have h1 : decide ((1 : ZMod 2) = 1) = true := by decide
   -- 平滑化の前後の横断数の頂点ごとの分解（`claim_crossing_number_vertex_decomposition`）
   have hdecomp : closedWalkCrossingNumber γ hγ =
-      ∑ w : Vertex L, vertexwiseCrossingNumber γ hγ w := by
-    rw [closedWalkCrossingNumber_eq_localVisit, crossing_number_vertex_decomposition]
-    exact Finset.sum_congr rfl fun w _ => (vertexwiseCrossingNumber_eq_localVisit γ hγ w).symm
+      ∑ w : Vertex L, vertexwiseCrossingNumber γ hγ w :=
+    closedWalkCrossingNumber_eq_sum_vertexwise γ hγ
   have hdecomp' : smoothedCrossingNumber γ hγ k l =
       ∑ w : Vertex L, smoothedVertexwiseCrossingNumber γ hγ k l w := by
     rw [smoothedCrossingNumber_eq_localVisit, crossing_number_vertex_decomposition]

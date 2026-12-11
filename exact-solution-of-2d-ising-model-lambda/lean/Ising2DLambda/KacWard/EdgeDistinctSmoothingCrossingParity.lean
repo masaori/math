@@ -9,8 +9,8 @@
 - 「`c(γ) + 1 = c_sm(γ; k, l) + n_{v,0}(γ) + n_{v,1}(γ)`（`claim_smoothing_crossing_number_update`）」を
   実際の閉歩道へ当てはめたもの: `closedWalk_smoothing_crossing_number_update`。
   各通過の局所データ（直進か否か、軸）を `closedWalkLocalVisit` で読み、横断数・平滑化後の横断数・
-  直進通過数がその局所データの数え上げに一致すること（`closedWalkCrossingNumber_eq_localVisit`・
-  `smoothedCrossingNumber_eq_localVisit`・`vertexAxisStraightVisitCount_eq_localVisit`）と、
+  直進通過数がその局所データの数え上げに一致すること（横断数は頂点ごとの和として
+  `closedWalkCrossingNumber_eq_sum_vertexwise`、`smoothedCrossingNumber_eq_localVisit`・`vertexAxisStraightVisitCount_eq_localVisit`）と、
   選んだ二添字が平滑化後に直進しないこと（`smoothedExit_not_straight_left`・
   `smoothedExit_not_straight_right`。直進なら二つの方向番号が一致して軸が一致する）を使う。
 - 「`c_sm = c(γ_A) + c(γ_B) + c_×`（`claim_smoothing_split_crossing_partition`）」:
@@ -68,30 +68,6 @@ theorem closedWalkLocalVisit_vertical_eq_iff (γ out : Fin (m + 1) → OrientedE
 end LocalVisit
 
 section Update
-
-omit [NeZero L] in
-open Classical in
-/-- 横断数は、出辺を巡回後続に取った局所データの添字対の横断の数え上げに等しい
-（通過の出辺は常に非後退の後続なので、`def_index_pair_crossing` の接続の条件は常に満たされる）。 -/
-theorem closedWalkCrossingNumber_eq_localVisit (γ : Fin (m + 1) → OrientedEdge L)
-    (hγ : closedNonbacktrackingWalk γ) :
-    closedWalkCrossingNumber γ hγ =
-      ((Finset.univ ×ˢ Finset.univ).filter fun p : Fin (m + 1) × Fin (m + 1) =>
-        p.1 < p.2 ∧ IndexCrossing (fun r => orientedTarget (γ r))
-          (closedWalkLocalVisit γ fun r => γ (closedWalkSuccessor r)) p.1 p.2).card := by
-  unfold closedWalkCrossingNumber
-  congr 1
-  ext p
-  simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_univ, true_and]
-  unfold indexPairCrossing edgeTransverseCrossing IndexCrossing TransverseCrossing
-  rw [closedWalkLocalVisit_straight_iff, closedWalkLocalVisit_straight_iff,
-    closedWalkLocalVisit_vertical_ne_iff]
-  constructor
-  · rintro ⟨hlt, -, -, -, hv, hs1, hs2, hax⟩
-    exact ⟨hlt, hv, hs1, hs2, hax⟩
-  · rintro ⟨hlt, hv, hs1, hs2, hax⟩
-    exact ⟨hlt, ne_of_lt hlt, closedWalkPass_valid γ hγ p.1, closedWalkPass_valid γ hγ p.2,
-      hv, hs1, hs2, hax⟩
 
 omit [NeZero L] in
 open Classical in
@@ -269,9 +245,8 @@ theorem closedWalk_smoothing_crossing_number_update (γ : Fin (m + 1) → Orient
   have h1 : decide ((1 : ZMod 2) = 1) = true := by decide
   -- 横断数の頂点ごとの分解（`claim_crossing_number_vertex_decomposition`）
   have hdecomp : closedWalkCrossingNumber γ hγ =
-      ∑ w : Vertex L, vertexwiseCrossingNumber γ hγ w := by
-    rw [closedWalkCrossingNumber_eq_localVisit, crossing_number_vertex_decomposition]
-    exact Finset.sum_congr rfl fun w _ => (vertexwiseCrossingNumber_eq_localVisit γ hγ w).symm
+      ∑ w : Vertex L, vertexwiseCrossingNumber γ hγ w :=
+    closedWalkCrossingNumber_eq_sum_vertexwise γ hγ
   have hdecomp' : smoothedCrossingNumber γ hγ k l =
       ∑ w : Vertex L, smoothedVertexwiseCrossingNumber γ hγ k l w := by
     rw [smoothedCrossingNumber_eq_localVisit, crossing_number_vertex_decomposition]
