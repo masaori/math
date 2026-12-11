@@ -68899,7 +68899,11 @@ b&=-1&&\bigl(\because\ \blkref{claim_self_dual_root_minus_representation}\text{ 
                       labels: ["claim_sector_value_duality_at_algebraic_point"],
                       habitat: "Qbar",
                       verification: ["sagemath/check/sector-value-duality-at-self-dual-point"],
-                      lean: ["Ising2DLambda.FisherZero.sectorValueDualityAtAlgebraicPoint"],
+                      lean: [
+                        "Ising2DLambda.FisherZero.sectorValueDualityAtAlgebraicPoint",
+                        "Ising2DLambda.NecSuf.FisherZero.sector_value_duality_at_algebraic_point_necSuf",
+                        "Ising2DLambda.FisherZero.sectorValueDualityAtAlgebraicPoint_from_necSuf",
+                      ],
                       statement: [
                         paragraph([
                           math(String.raw`L\ge1`), "、", math(String.raw`a,b\in\{0,1\}`), "、",
@@ -68973,7 +68977,11 @@ H^{a,b}_L(\xi)
                       labels: ["claim_self_dual_point_low_high_sector_correspondence"],
                       habitat: "Qbar",
                       verification: ["sagemath/check/sector-value-duality-at-self-dual-point"],
-                      lean: ["Ising2DLambda.FisherZero.selfDualPointLowHighSectorCorrespondence"],
+                      lean: [
+                        "Ising2DLambda.FisherZero.selfDualPointLowHighSectorCorrespondence",
+                        "Ising2DLambda.NecSuf.FisherZero.self_dual_point_low_high_sector_correspondence_necSuf",
+                        "Ising2DLambda.FisherZero.selfDualPointLowHighSectorCorrespondence_from_necSuf",
+                      ],
                       statement: [
                         paragraph([
                           math(String.raw`L\ge1`), "、", math(String.raw`a,b\in\{0,1\}`), " とする。",

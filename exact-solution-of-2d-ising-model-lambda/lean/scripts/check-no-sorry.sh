@@ -1658,7 +1658,11 @@ targets=(
   Ising2DLambda.NecSuf.FisherZero.kw_dual_preserves_unit_interval_necSuf
   Ising2DLambda.FisherZero.kwDualTransform_preservesUnitInterval_from_necSuf
   Ising2DLambda.FisherZero.sectorValueDualityAtAlgebraicPoint
+  Ising2DLambda.NecSuf.FisherZero.sector_value_duality_at_algebraic_point_necSuf
+  Ising2DLambda.FisherZero.sectorValueDualityAtAlgebraicPoint_from_necSuf
   Ising2DLambda.FisherZero.selfDualPointLowHighSectorCorrespondence
+  Ising2DLambda.NecSuf.FisherZero.self_dual_point_low_high_sector_correspondence_necSuf
+  Ising2DLambda.FisherZero.selfDualPointLowHighSectorCorrespondence_from_necSuf
   Ising2DLambda.FisherZero.sectorValueDuality
   Ising2DLambda.NecSuf.FisherZero.sector_value_duality_necSuf
   Ising2DLambda.FisherZero.sectorValueDuality_from_necSuf
