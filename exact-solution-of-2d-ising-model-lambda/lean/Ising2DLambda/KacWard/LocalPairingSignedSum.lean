@@ -68,7 +68,51 @@ theorem localPairing_signed_sum_eq_one (S : Finset (Fin 4))
   · -- `|S|=4` なら `S = I` で、三つの対合のうち `{{0,2},{1,3}}` だけが `c=1`。
     have hS : S = Finset.univ := Finset.eq_univ_of_card S (by simpa using h4)
     subst hS
-    decide
+    -- `claim_local_pairing_four_ports_count`: 四方向の対合は三つ
+    have hC : (localPairingChoices (Finset.univ : Finset (Fin 4))).card = 3 :=
+      (localPairingChoices_card _ hcard).1 h4
+    -- `def_transverse_crossing`: 交差するのは `{{0,2},{1,3}}` だけ
+    let κc : Fin 4 → Fin 4 := ![2, 3, 0, 1]
+    have hX : (localPairingChoices (Finset.univ : Finset (Fin 4))).filter
+        (fun κ => κ 0 = 2 ∧ κ 1 = 3) = {κc} := by
+      ext κ
+      simp only [Finset.mem_filter, Finset.mem_singleton, localPairingChoices,
+        Finset.mem_univ, true_and]
+      constructor
+      · rintro ⟨⟨_, _, hinv⟩, h0, h1⟩
+        have h2 : κ 2 = 0 := by simpa [h0] using hinv 0
+        have h3 : κ 3 = 1 := by simpa [h1] using hinv 1
+        funext i
+        fin_cases i
+        · simpa [κc] using h0
+        · simpa [κc] using h1
+        · simpa [κc] using h2
+        · simpa [κc] using h3
+      · rintro rfl
+        exact ⟨by decide, rfl, rfl⟩
+    have hXc : ((localPairingChoices (Finset.univ : Finset (Fin 4))).filter
+        (fun κ => ¬(κ 0 = 2 ∧ κ 1 = 3))).card = 2 := by
+      have h := Finset.filter_card_add_filter_neg_card_eq_card
+        (s := localPairingChoices (Finset.univ : Finset (Fin 4)))
+        (fun κ : Fin 4 → Fin 4 => κ 0 = 2 ∧ κ 1 = 3)
+      rw [hX, hC, Finset.card_singleton] at h
+      omega
+    calc
+      ∑ κ ∈ localPairingChoices Finset.univ,
+          (-1 : ℤ) ^ localPairingCrossingIndicator Finset.univ κ
+          = ∑ κ ∈ localPairingChoices Finset.univ,
+              (if κ 0 = 2 ∧ κ 1 = 3 then (-1 : ℤ) else 1) := by
+            apply Finset.sum_congr rfl
+            intro κ _
+            by_cases h : κ 0 = 2 ∧ κ 1 = 3 <;> simp [localPairingCrossingIndicator, h]
+      _ = ∑ _κ ∈ (localPairingChoices Finset.univ).filter (fun κ => κ 0 = 2 ∧ κ 1 = 3),
+              (-1 : ℤ) +
+            ∑ _κ ∈ (localPairingChoices Finset.univ).filter
+              (fun κ => ¬(κ 0 = 2 ∧ κ 1 = 3)), (1 : ℤ) := Finset.sum_ite _ _
+      _ = 1 + 1 - 1 := by
+            rw [hX, Finset.sum_singleton, Finset.sum_const, hXc]
+            norm_num
+      _ = 1 := by norm_num
   · -- `|S|=0,2` なら `S ≠ I` なので `c=0`、選択は一通り。
     have hS : S ≠ Finset.univ := by
       intro hS

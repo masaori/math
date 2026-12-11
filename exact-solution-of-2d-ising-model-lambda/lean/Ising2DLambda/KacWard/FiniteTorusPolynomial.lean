@@ -4,14 +4,43 @@ namespace Ising2DLambda.KacWard
 
 open Finset Ising2DLambda.FisherZero Ising2DLambda.PartitionPolynomial
 
+/-- `∑_{a=0}^1 (-1)^{ac} = 2[c=0]`。 -/
+theorem sum_neg_one_pow_mul_sector (c : Fin 2) :
+    (∑ a : Fin 2, (-1 : Polynomial ℤ) ^ (a.val * c.val)) = if c = 0 then 2 else 0 := by
+  rw [Fin.sum_univ_two]
+  fin_cases c <;> norm_num
+
+/-- `claim_finite_torus_polynomial` の証明の符号係数の四項和 `∑_{(a,b)} (-1)^{(1+a)c+(1+b)d+cd} = 4[c=0][d=0]`。 -/
 theorem coefficient_sum (sector : Fin 2 × Fin 2) :
     (∑ spin : Fin 2 × Fin 2,
       signedEvenSubgraphCoefficient spin.1 spin.2 sector) =
         if sector = (0, 0) then 4 else 0 := by
   rcases sector with ⟨c, d⟩
-  fin_cases c <;> fin_cases d <;>
-    simp [signedEvenSubgraphCoefficient, Fintype.sum_prod_type, Fin.sum_univ_two] <;>
-    norm_num
+  have hsplit (a b : Fin 2) : signedEvenSubgraphCoefficient a b (c, d) =
+      (-1 : Polynomial ℤ) ^ (c.val + d.val + c.val * d.val) *
+        ((-1 : Polynomial ℤ) ^ (a.val * c.val) * (-1 : Polynomial ℤ) ^ (b.val * d.val)) := by
+    unfold signedEvenSubgraphCoefficient
+    rw [← pow_add, ← pow_add]
+    congr 1
+    ring
+  calc
+    (∑ spin : Fin 2 × Fin 2, signedEvenSubgraphCoefficient spin.1 spin.2 (c, d))
+        = (-1 : Polynomial ℤ) ^ (c.val + d.val + c.val * d.val) *
+            ((∑ a : Fin 2, (-1 : Polynomial ℤ) ^ (a.val * c.val)) *
+              (∑ b : Fin 2, (-1 : Polynomial ℤ) ^ (b.val * d.val))) := by
+          -- 整数の指数法則と有限和の分配則
+          rw [Fintype.sum_prod_type, Finset.sum_mul_sum, Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun a _ => ?_)
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl (fun b _ => hsplit a b)
+    _ = (-1 : Polynomial ℤ) ^ (c.val + d.val + c.val * d.val) *
+          ((if c = 0 then 2 else 0) * (if d = 0 then 2 else 0)) := by
+          -- `∑_a (-1)^{ac} = 2[c=0]`、`∑_b (-1)^{bd} = 2[d=0]`
+          rw [sum_neg_one_pow_mul_sector c, sum_neg_one_pow_mul_sector d]
+    _ = if (c, d) = (0, 0) then 4 else 0 := by
+          -- `[c=0][d=0] ≠ 0` なら `c=d=0` で符号は一
+          by_cases hc : c = 0 <;> by_cases hd : d = 0 <;> simp [hc, hd]
+          norm_num
 
 /-- Four signed sector polynomials add to twice the partition polynomial. -/
 theorem finiteTorusPolynomial (L : ℕ) [NeZero L] :
