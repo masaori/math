@@ -18559,8 +18559,10 @@ p^{[k]}(p(i))&=p^{[k+1]}(i)&&\bigl(\because\ \blkref{def_finite_map_iteration}\t
 \end{aligned}`),
                       paragraph(["これは ", math(String.raw`k<k+2`), "、", math(String.raw`p(i)\in\mathcal J`), " に対する帰納仮定に反する。これで順方向の非到達が示された。"]),
                       paragraph(["次に ", math(String.raw`q^{[n]}(i)\ne\tau(i)`), " を示す。零回では、"]),
-                      displayMath(String.raw`q^{[0]}(i)=i\qquad\bigl(\because\ \blkref{def_finite_map_iteration}\text{ の零回}\bigr)`),
-                      displayMath(String.raw`i\ne\tau(i)\qquad\bigl(\because\ \blkref{def_fixed_point_free_involution}\text{ の不動点の不在}\bigr)`),
+                      displayMath(String.raw`\begin{aligned}
+q^{[0]}(i)&=i&&\bigl(\because\ \blkref{def_finite_map_iteration}\text{ の零回}\bigr)\\
+&\ne\tau(i)&&\bigl(\because\ \blkref{def_fixed_point_free_involution}\text{ の不動点の不在}\bigr)
+\end{aligned}`),
                       paragraph([math(String.raw`n=k+1`), " で反対に ", math(String.raw`q^{[k+1]}(i)=\tau(i)`), " と仮定すると、"]),
                       displayMath(String.raw`\begin{aligned}
 q^{[k]}(i)&=\upsilon(\upsilon(q^{[k]}(i)))&&\bigl(\because\ \blkref{def_fixed_point_free_involution}\text{ の }\upsilon\text{ の対合性}\bigr)\\
@@ -71413,7 +71415,7 @@ q^{2L}\sum_{\tau\in\Sigma^{\mathrm{op}}_{L,L}}q^{\,b^{\mathrm{op}}_{L,L}(\tau)}
                 {
                   id: "thermodynamic_limit_claim_periodic_open_boundary_comparison_density_le_one",
                   kind: "claim",
-                  title: { text: "周期境界と開境界の密度の比較（Λ_Q 版。q は 1 以下）" },
+                  title: { tex: String.raw`\text{周期境界と開境界の密度の比較（}\Lambda_{\mathbb Q}\text{ 版。}q\text{ は }1\text{ 以下）}` },
                   labels: ["claim_periodic_open_boundary_comparison_density_le_one"],
                   habitat: "Lambda",
                   verification: ["sagemath/check/periodic-open-boundary-comparison-density"],
@@ -72437,7 +72439,7 @@ Z^{\mathrm{op}}_{L,L}(q)
                     {
                       id: "thermodynamic_limit_claim_open_square_subsquare_comparison_density_le_one",
                       kind: "claim",
-                      title: { text: "開境界正方形と部分正方形の比較による密度の挟み込み（Λ_Q 版。q は 1 以下）" },
+                      title: { tex: String.raw`\text{開境界正方形と部分正方形の比較による密度の挟み込み（}\Lambda_{\mathbb Q}\text{ 版。}q\text{ は }1\text{ 以下）}` },
                       labels: ["claim_open_square_subsquare_comparison_density_le_one"],
                       habitat: "Lambda",
                       verification: ["sagemath/check/open-square-subsquare-comparison-density"],
@@ -72998,7 +73000,7 @@ Z^{\mathrm{op}}_{L,L}(q)
                 {
                   id: "thermodynamic_limit_claim_open_square_block_tiling_density",
                   kind: "claim",
-                  title: { text: "開境界正方形のブロック敷き詰め評価による密度の挟み込み（Λ_Q 版）" },
+                  title: { tex: String.raw`\text{開境界正方形のブロック敷き詰め評価による密度の挟み込み（}\Lambda_{\mathbb Q}\text{ 版）}` },
                   labels: ["claim_open_square_block_tiling_density"],
                   habitat: "Lambda",
                   verification: ["sagemath/check/open-square-block-tiling-density"],
@@ -107470,7 +107472,7 @@ const chapter_fisher_zero_density = defineSection({
                 {
                   id: "thermodynamic_limit_claim_partition_polynomial_qbar_lift_nonzero_coeff_bound",
                   kind: "claim",
-                  title: { text: "持ち上げた分配多項式は零でなく、係数は $2L^2$ より上の番号で零である" },
+                  title: { tex: String.raw`\text{持ち上げた分配多項式は零でなく、係数は }2L^2\text{ より上の番号で零である}` },
                   labels: ["claim_partition_polynomial_qbar_lift_nonzero_coeff_bound"],
                   habitat: "Qbar",
                   verification: ["sagemath/check/partition-polynomial-qbar-lift-nonzero-coeff-bound"],
@@ -107610,7 +107612,7 @@ const chapter_fisher_zero_density = defineSection({
                     {
                       id: "thermodynamic_limit_claim_fisher_zero_finset_card_bound",
                       kind: "claim",
-                      title: { text: "有限格子の Fisher 零点の有限部分集合の個数は $2L^2$ を超えない" },
+                      title: { tex: String.raw`\text{有限格子の Fisher 零点の有限部分集合の個数は }2L^2\text{ を超えない}` },
                       labels: ["claim_fisher_zero_finset_card_bound"],
                       habitat: "Qbar",
                       lean: [
@@ -107705,7 +107707,7 @@ const chapter_fisher_zero_density = defineSection({
                   id: "thermodynamic_limit_claim_fisher_zero_set_finite_card_bound",
                   kind: "claim",
                   standing: "mainTheorem",
-                  title: { text: "有限格子の Fisher 零点の全体は有限集合であり元の個数は $2L^2$ を超えない" },
+                  title: { tex: String.raw`\text{有限格子の Fisher 零点の全体は有限集合であり元の個数は }2L^2\text{ を超えない}` },
                   labels: ["claim_fisher_zero_set_finite_card_bound"],
                   habitat: "Qbar",
                   lean: [
@@ -108288,7 +108290,7 @@ N_{L}(c,r)
                   id: "thermodynamic_limit_claim_fisher_zero_mult_count_le_edge_bound",
                   kind: "claim",
                   standing: "mainTheorem",
-                  title: { text: "重複度付きの個数は $2L^2$ を超えない（零点密度の挟み込み）" },
+                  title: { tex: String.raw`\text{重複度付きの個数は }2L^2\text{ を超えない（零点密度の挟み込み）}` },
                   labels: ["claim_fisher_zero_mult_count_le_edge_bound"],
                   habitat: "Qbar",
                   verification: ["sagemath/check/fisher-zero-mult-count-squeeze"],
@@ -109809,11 +109811,7 @@ z_2\cdot z_2+\beta\cdot\beta&=z_3\cdot z_3
                 habitat: "none",
                 statement: [
                   paragraph([
-                    "本文はここまでである。以下は、これから書くことだけを挙げる。",
-                    "済んだことはここに書かない（上の本文がそれである）。",
-                    "読む順序と各章が扱う量の住処は README の「章立ての予定」の表が正本であり、",
-                    "実行の順序は docs/tasks/auto-loop-state.md のセクション表が正本である。",
-                    "ここに項目を足したら、必ずセクション表にも行を足すこと（足さないと実行の列に並ばず、落ちる）。",
+                    "先頭距離の列について可算な命題が定まれば、この節に加える。",
                   ]),
                   list([
                     [
@@ -109821,7 +109819,6 @@ z_2\cdot z_2+\beta\cdot\beta&=z_3\cdot z_3
                       "「臨界指数を零点列で書く」の続き: 先頭距離の列 ",
                       math(String.raw`\{d_1(L)\}_{L\ge2}\subset R`),
                       " そのものについての可算な命題（実数体を経由しない、列の性質としての言明）が立ったら、ここへ章として足す。",
-                      "命題の候補は SageMath による厳密計算の観察から探す（観察の結果は notes 側に置き、命題に昇格したものだけを本文へ書く）。",
                     ],
                   ]),
                 ],
