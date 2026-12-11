@@ -95526,7 +95526,7 @@ p(\iota(\vec e))
                     lean: [
                       "Ising2DLambda.KacWard.projectedCycleSupportUnion",
                       "Ising2DLambda.KacWard.projectedCycleSupportUnion_eq_complement",
-                      "Ising2DLambda.NecSuf.KacWard.projectedCycleSupportUnion_eq_range",
+                      "Ising2DLambda.NecSuf.KacWard.projectedCycleSupportUnion_necSuf",
                       "Ising2DLambda.KacWard.projectedCycleSupportUnion_eq_complement_from_necSuf",
                     ],
                     statement: [
