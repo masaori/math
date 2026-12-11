@@ -50197,11 +50197,19 @@ b(\sigma)
 \end{aligned}`),
                         paragraph([
                           math(String.raw`(i,j)`),
-                          " は任意だったので、写像として ",
-                          math(String.raw`\mathrm{conf}\circ\mathrm{rows}=\mathrm{id}`),
-                          " かつ ",
-                          math(String.raw`\mathrm{rows}\circ\mathrm{conf}=\mathrm{id}`),
-                          " である。したがって ",
+                          " は任意だったので、最初の計算から写像として",
+                        ]),
+                        displayMath(String.raw`\mathrm{conf}\circ\mathrm{rows}=\mathrm{id}_{\Sigma_L}
+\qquad(\because\ \text{配位の各頂点で値が等しい})`),
+                        paragraph([
+                          "また ",
+                          math(String.raw`i,j`),
+                          " は任意だったので、二つ目の計算から写像として",
+                        ]),
+                        displayMath(String.raw`\mathrm{rows}\circ\mathrm{conf}=\mathrm{id}_{C_L}
+\qquad(\because\ \text{各行配位の各列で値が等しい})`),
+                        paragraph([
+                          "が成り立つ。したがって ",
                           math(String.raw`\mathrm{rows}`),
                           " は ",
                           math(String.raw`\mathrm{conf}`),
@@ -50284,7 +50292,11 @@ b(\sigma)
                         paragraph([
                           "配位 ",
                           math(String.raw`\sigma\in\Sigma_L`),
-                          " を固定する。",
+                          " を固定する（",
+                          ref("def_configuration"),
+                          "）。以下の式で使う行内・行間の破れ数は ",
+                          ref("def_intra_row_broken_count"),
+                          " の定義による。",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \prod_{i\in\mathbb{Z}/L\mathbb{Z}}T_{\rho_i(\sigma),\,\rho_{i+_{\mathbb{Z}/L\mathbb{Z}}\bar1}(\sigma)}
