@@ -100967,7 +100967,8 @@ P_L^{a,b}
                 verification: ["sagemath/check/signed-even-subgraph-duality-up-to-sign"],
                 lean: [
                   "Ising2DLambda.KacWard.signedEvenSubgraphDuality_up_to_sign",
-                  "Ising2DLambda.NecSuf.KacWard.duality_up_to_sign",
+                  "Ising2DLambda.NecSuf.KacWard.denominatorCleared_ratFunc_necSuf",
+                  "Ising2DLambda.NecSuf.KacWard.duality_up_to_sign_necSuf",
                   "Ising2DLambda.KacWard.signedEvenSubgraphDuality_up_to_sign_from_necSuf",
                 ],
                 statement: [
