@@ -28899,7 +28899,7 @@ q
                       verification: ["sagemath/check/quadratic-positive-cone-subfield-positive-cone"],
                       lean: [
                         "Ising2DLambda.FisherZero.quadraticPositiveCone_isSubfieldPositiveCone",
-                        "Ising2DLambda.NecSuf.FisherZero.positiveCone_of_closed_trichotomy",
+                        "Ising2DLambda.NecSuf.FisherZero.ambient_positiveCone_of_element_closed_necSuf",
                         "Ising2DLambda.FisherZero.quadraticPositiveCone_isSubfieldPositiveCone_from_necSuf",
                       ],
                       statement: [
@@ -47420,7 +47420,7 @@ b&<_{R}a&&\bigl(\because\ \blkref{def_real_algebraic_strict_order}\bigr).
                             verification: ["sagemath/check/real-closed-sum-of-two-squares-zero"],
                             lean: [
                               "Ising2DLambda.FisherZero.realClosed_sq_add_sq_eq_zero",
-                              "Ising2DLambda.NecSuf.FisherZero.sq_add_sq_eq_zero_factor_necSuf",
+                              "Ising2DLambda.NecSuf.FisherZero.sq_add_sq_eq_zero_necSuf",
                               "Ising2DLambda.FisherZero.realClosed_sq_add_sq_eq_zero_from_necSuf",
                             ],
                             statement: [
@@ -47506,7 +47506,7 @@ y&=0&&\bigl(\because\ R\text{ の加法の逆元}\bigr).
                             verification: ["sagemath/check/real-closed-sum-of-two-squares-is-square"],
                             lean: [
                               "Ising2DLambda.FisherZero.realClosed_sum_of_two_squares_is_square",
-                              "Ising2DLambda.NecSuf.FisherZero.gauss_sum_of_two_squares_identity_necSuf",
+                              "Ising2DLambda.NecSuf.FisherZero.sum_of_two_squares_is_square_necSuf",
                               "Ising2DLambda.FisherZero.realClosed_sum_of_two_squares_is_square_from_necSuf",
                             ],
                             statement: [
@@ -64855,7 +64855,7 @@ const chapter_fisher_zero = defineSection({
                   habitat: "Qbar",
                   lean: [
                     "Ising2DLambda.FisherZero.fisherZero_algebraicity",
-                    "Ising2DLambda.NecSuf.FisherZero.nonzero_root_witness_necSuf",
+                    "Ising2DLambda.NecSuf.FisherZero.nonzero_root_of_coefficient_sum_necSuf",
                     "Ising2DLambda.FisherZero.fisherZero_algebraicity_from_necSuf",
                   ],
                   verification: ["sagemath/check/fisher-zero-algebraicity"],
@@ -65754,7 +65754,7 @@ b'&=\varepsilon_{L,\mathrm{v}}(A)
                       habitat: "N",
                       lean: [
                         "Ising2DLambda.FisherZero.dualEdgeEquiv_bijective",
-                        "Ising2DLambda.NecSuf.FisherZero.map_bijective_of_two_sided_inverse_necSuf",
+                        "Ising2DLambda.NecSuf.FisherZero.dual_edge_map_bijective_necSuf",
                         "Ising2DLambda.FisherZero.dualEdgeEquiv_bijective_from_necSuf",
                       ],
                       verification: ["sagemath/check/dual-edge-map-bijective"],

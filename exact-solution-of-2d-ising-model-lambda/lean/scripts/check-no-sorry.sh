@@ -68,7 +68,7 @@ targets=(
   Ising2DLambda.NecSuf.FisherZero.quadraticLinearValues_ringClosed_necSuf
   Ising2DLambda.FisherZero.quadraticLinearValues_ringClosed_from_necSuf
   Ising2DLambda.FisherZero.quadraticPositiveCone_isSubfieldPositiveCone
-  Ising2DLambda.NecSuf.FisherZero.positiveCone_of_closed_trichotomy
+  Ising2DLambda.NecSuf.FisherZero.ambient_positiveCone_of_element_closed_necSuf
   Ising2DLambda.FisherZero.quadraticPositiveCone_isSubfieldPositiveCone_from_necSuf
   Ising2DLambda.AlgebraicEigenvalue.algebraicNumbersEnumeration
   Ising2DLambda.NecSuf.AlgebraicEigenvalue.algebraicExtensionEnumeration
@@ -1377,7 +1377,7 @@ targets=(
   Ising2DLambda.AlgebraicEigenvalue.qbarEigenspaces_span_from_necSuf
   Ising2DLambda.FisherZero.partitionPolynomial_ne_zero
   Ising2DLambda.FisherZero.fisherZero_algebraicity
-  Ising2DLambda.NecSuf.FisherZero.nonzero_root_witness_necSuf
+  Ising2DLambda.NecSuf.FisherZero.nonzero_root_of_coefficient_sum_necSuf
   Ising2DLambda.FisherZero.fisherZero_algebraicity_from_necSuf
   Ising2DLambda.FisherZero.globalSpinReversal_brokenEdge_iff
   Ising2DLambda.NecSuf.FisherZero.injective_map_ne_iff
@@ -1399,7 +1399,7 @@ targets=(
   Ising2DLambda.NecSuf.FisherZero.admissible_fiber_label_unique_necSuf
   Ising2DLambda.FisherZero.torusHomologySector_unique_from_necSuf
   Ising2DLambda.FisherZero.dualEdgeEquiv_bijective
-  Ising2DLambda.NecSuf.FisherZero.map_bijective_of_two_sided_inverse_necSuf
+  Ising2DLambda.NecSuf.FisherZero.dual_edge_map_bijective_necSuf
   Ising2DLambda.FisherZero.dualEdgeEquiv_bijective_from_necSuf
   Ising2DLambda.NecSuf.FisherZero.four_signs_even_necSuf
   Ising2DLambda.FisherZero.dualBrokenEdgeSet_isEven
@@ -2031,10 +2031,10 @@ targets=(
   Ising2DLambda.NecSuf.ThermodynamicLimit.boundedSequence_liminf_limsup_bounds_necSuf
   Ising2DLambda.ThermodynamicLimit.fisherZeroDensityLiminf_limsup_bounds_from_necSuf
   Ising2DLambda.FisherZero.realClosed_sq_add_sq_eq_zero
-  Ising2DLambda.NecSuf.FisherZero.sq_add_sq_eq_zero_factor_necSuf
+  Ising2DLambda.NecSuf.FisherZero.sq_add_sq_eq_zero_necSuf
   Ising2DLambda.FisherZero.realClosed_sq_add_sq_eq_zero_from_necSuf
   Ising2DLambda.FisherZero.realClosed_sum_of_two_squares_is_square
-  Ising2DLambda.NecSuf.FisherZero.gauss_sum_of_two_squares_identity_necSuf
+  Ising2DLambda.NecSuf.FisherZero.sum_of_two_squares_is_square_necSuf
   Ising2DLambda.FisherZero.realClosed_sum_of_two_squares_is_square_from_necSuf
   Ising2DLambda.FisherZero.two_is_square_in_realClosed
   Ising2DLambda.FisherZero.neg_two_not_square_in_realClosed
