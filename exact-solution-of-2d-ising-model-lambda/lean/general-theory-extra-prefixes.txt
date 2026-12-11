@@ -18,3 +18,8 @@ Set.countable_iUnion
 Nat.factorization
 UniformContinuousOn
 IsCompact.uniformContinuousOn
+# 多項式への代入を環準同型として扱う一般論（代入の環準同型・その和と積の保存の補題）。
+Polynomial.eval₂
+Polynomial.eval₂RingHom
+MvPolynomial.eval₂
+MvPolynomial.eval₂Hom

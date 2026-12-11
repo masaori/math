@@ -2,3 +2,10 @@
 # 「接頭辞<TAB>人手のラベル」はその接頭辞を具体版の全てに、三列目に宣言の名前を足した行はその宣言一つだけに許す。
 # 代数的数の全体の第三条件は、ℚ の代数閉包の構成から多項式の値（代数の準同型 Polynomial.aeval）を経て取り出すほかない。
 AlgHom	def_algebraic_numbers	Ising2DLambda.AlgebraicEigenvalue.qbar_rationalPolynomialRoot_exists
+# 多項式環からの代入が環準同型であることは、本文が記法の約束として定義せずに用いる（一変数の整係数多項式の代入、有限個の変数の多項式の代入と点での値）。
+Polynomial.eval₂	def_integer_polynomial_substitution
+Polynomial.eval₂RingHom	def_integer_polynomial_substitution
+MvPolynomial.eval₂	def_qbar_multivariate_substitution
+MvPolynomial.eval₂	def_qbar_multivariate_point_value
+MvPolynomial.eval₂Hom	def_qbar_multivariate_substitution
+MvPolynomial.eval₂Hom	def_qbar_multivariate_point_value
