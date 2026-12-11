@@ -1,7 +1,21 @@
 /-
-全単射の添字写像を置換へ移し、多項式行列式の乗法性を閉じる具体版。
-値を Polynomial Qbar に固定し、右合成の両逆・符号の移送・有限積の再添字付け・
-零項の除去・有限和の因数分離を本文と同じ順に辿る。
+多項式行列式の乗法性（`claim_polynomial_determinant_mul`）の具体版。値は Polynomial Qbar に固定する。
+本文の証明の段との対応は次のとおり。
+
+  本文の証明                                        このファイル
+  c_{φ∘τ} = c_φ c_τ の五行                          qbarPolynomial_sign_comp
+  T_τ と S_τ が互いに逆であることの三行二つ          qbarPolynomial_bijective_inner_sum の hGF・hFG
+  τ による有限積の再添字付けの二行                   qbarPolynomial_bijective_inner_sum の hprod
+  I(α(τ)) = c_τ det_x(B) の十一行                    qbarPolynomial_bijective_inner_sum の calc
+  α と β が互いに逆であることの三行二つ              qbarPolynomial_det_mul の hperm・hfun
+  単射なら像の元の数が等しく全射                     qbarPolynomial_det_mul の hsurjective
+  f ∉ U なら I(f) = 0、P(f) I(f) = 0 の二行          qbarPolynomial_det_mul の hzero
+  det_x(AB) = det_x(A) det_x(B) の十行               qbarPolynomial_det_mul の calc
+
+本文の段の順は、零項の除去、α と β、T_τ と S_τ、係数の積、有限積の再添字付け、内側の和、外側の和である。
+Lean では内側の和までを補題として先に置き、`qbarPolynomial_det_mul` の中では α と β を零項の除去より
+先に置く。外側の和の calc は、U 上の有限和を全単射の部分型の上の和へ移す一段（`Finset.sum_subtype`）を
+本文の二行目と三行目の間に足した十一段である。それ以外の calc の段は本文の行と一つずつ対応する。
 符号の乗法性は具体版 `finiteOrderedSign_comp`（`claim_permutation_sign_mul`）を引く。
 -/
 import Ising2DLambda.AlgebraicEigenvalue.QbarPolynomialNoninjectiveCancellation
@@ -100,7 +114,8 @@ theorem qbarPolynomial_bijective_inner_sum
       congrArg (c τ * ·) (qbarPolynomial_det_row_expansion B).symm
 
 /-- 非単射項を消し、全単射と置換の明示的な対応から二つの行列式を分離する。
-非空性は既存の本文の展開定理に合わせた仮定であり、この再添字付け自体は空でも成り立つ。 -/
+非空性は本文の主張の仮定で、展開 `qbarPolynomial_det_mul_function_expansion`
+（`claim_polynomial_determinant_function_expansion`）へ渡すために要る。この再添字付け自体は空でも成り立つ。 -/
 theorem qbarPolynomial_det_mul
     {J : Type*} [Fintype J] [LinearOrder J] [Nonempty J]
     (A B : Matrix J J (Polynomial Qbar)) :

@@ -8,8 +8,8 @@
 を、本文の式鎖の順に示す。
 
   人手証明                                               このファイル・引く具体版
-  準備（K^as は零対角反対称）                            `gaugedTerminalMatrix_diagonal_zero`・
-                                                          `gaugedTerminalMatrix_skew`
+  準備（claim_gauged_terminal_matrix_skew により          `gaugedTerminalMatrix_isZeroDiagonalSkew`
+    K^as は零対角反対称）                                  （`gaugedTerminalMatrix_diagonal_zero`・`gaugedTerminalMatrix_skew`）
   一行目（claim_gauged_terminal_matrix_determinant）     `gaugedTerminalMatrix_determinant`
   二行目（claim_qbar_polynomial_pfaffian_square_
     determinant）                                        `qbarPolynomialPfaffian_sq_eq_det`

@@ -1,7 +1,20 @@
 /-
-実際の方向番号と切断線の偶奇から定めた対角変換の逆行列。
-本文の整数冪九行、対角成分の二方向、有限和の成分計算を独立に証明する。
-必要十分版は呼ばない。係数の住処は Qbar、指数の住処は整数である。
+「対角変換には両側逆行列がある」（`claim_diagonal_gauge_inverse`）の具体版と、
+「対角変換と逆行列の候補」（`def_diagonal_gauge`）の `U = diag(u_e)`、`V = diag(v_e)`。
+
+  人手証明                                                    このファイル
+  ζ_8 ≠ 0（零の四乗は零で ζ_8^4 = −1 と両立しない。定義の文）  `diagonalGauge_root_ne_zero`
+  p_e := −r_4(dir(e))、q_e := −2κ_{a,b}(e)、u_e、v_e、U、V       `directionGaugeExponent`、`twistGaugeExponent`、
+                                                              `diagonalGaugeWeight`、`diagonalGaugeInverseWeight`、
+                                                              `diagonalGauge`、`diagonalGaugeInverse`
+  準備の九等号 (ζ^p ζ^q)(ζ^{−q} ζ^{−p}) = 1                     `diagonalGauge_powerPair_cancel`
+  u_e v_e = 1 の三等号                                          `diagonalGaugeWeight_mul_inverse`
+  v_e u_e = 1 の五等号                                          `diagonalGaugeInverseWeight_mul_weight`
+  組 (M,N) = (U,V), (V,U) について、g ≠ e の項が零の二等号、
+  (MN)_{e,f} = m_e N_{e,f} の三等号、f = e と f ≠ e の三等号ずつ  `diagonalGauge_mul_inverse` の `hmatrix`
+
+Lean は ζ_8 を `z ^ 4 = -1` を満たす任意の `z` として受け取る。必要十分版は呼ばない。
+係数の住処は Qbar、指数の住処は整数である。
 -/
 import Ising2DLambda.KacWard.TerminalMatrix
 import Ising2DLambda.KacWard.DirectionGateCrossingTurning

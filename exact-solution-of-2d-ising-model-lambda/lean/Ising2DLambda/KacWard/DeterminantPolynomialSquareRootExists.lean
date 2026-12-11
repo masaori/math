@@ -9,14 +9,22 @@
 ことを、本文の証明の順に示す。
 
   人手証明                                               このファイル・引く具体版
-  定数項の式鎖（def_signed_even_subgraph_polynomial）    `signedEvenSubgraphPolynomial_coeff_zero`
-    一行目: 係数の包含は係数ごと                          `Polynomial.coeff_map`
-    二行目: 次数零の係数は |A| = 0 の項の和               `signedEvenSubgraphPolynomial_coeff_zero_eq_sum`
-    三行目: |A| = 0 の偶部分グラフは空集合だけ            `emptyEdgeSubset_isEven`・`Finset.card_eq_zero`
-    四行目: 空集合の巻き付き偶奇は零                      `torusHomologySector_empty`
+  係数の包含は係数ごとに施すので、定数項は ℤ の中で
+    計算してよい                                          `Polynomial.coeff_map`（`kacWardDeterminant_qbarPolynomialSquareRoot`）
+  定数項の式鎖 `ac_0(Q^{a,b}_L) = 1`                     `signedEvenSubgraphPolynomial_coeff_zero`
+    一行目: def_signed_even_subgraph_polynomial の
+      x^0 の係数は |A| = 0 の偶部分グラフの項の和         `signedEvenSubgraphPolynomial_coeff_zero_eq_sum`
+    二行目: |A| = 0 ⟺ A = ∅、def_even_edge_subset で
+      Even_L(∅)（各頂点で d_∅(v) = 0 = 2·0）              `Finset.card_eq_zero`・`emptyEdgeSubset_isEven`
+    三行目: def_torus_winding_parities で空集合の
+      巻き付き偶奇は零                                    `torusHomologySector_empty`
+    四行目: (−1)^0 = 1
   平方（claim_determinant_signed_even_subgraph_square）  `kacWardDeterminant_eq_signedEvenSubgraphPolynomial_sq`
   存在の証人                                             `kacWardDeterminant_qbarPolynomialSquareRoot`
-  一意性（claim_qbar_polynomial_square_root_unique）     `qbarPolynomialSquareRoot_unique`
+  一意性 S^{a,b}_L = Q^{a,b}_L
+    （claim_qbar_polynomial_square_root_unique）          `kacWardDeterminant_squareRoot_eq_signedEvenSubgraphPolynomial`
+                                                          （`qbarPolynomialSquareRoot_unique` を引く）
+  存在と一意性をまとめた主張                             `kacWardDeterminant_existsUnique_qbarPolynomialSquareRoot`
 
 本文の `(a,b) ∈ 𝒮` は `SpinStructure = Bool × Bool` で持ち、`Q^{a,b}_L` の側の `Fin 2` とは
 `spinComponentFin` で結ぶ。本文の `ζ_8` は `z ^ 4 = -1` を満たす `z : Qbar` で受ける。
@@ -43,7 +51,7 @@ theorem torusHomologySector_empty (L : ℕ) [NeZero L] :
     torusHomologySector L ∅ = (0, 0) := by
   simp [torusHomologySector, horizontalWindingParity, verticalWindingParity]
 
-/-- 二行目: `Q^{a,b}_L` の次数零の係数は、`|A| = 0` の偶部分グラフの符号の和である。 -/
+/-- 定数項の式鎖の一行目: `Q^{a,b}_L` の次数零の係数は、`|A| = 0` の偶部分グラフの符号の和である。 -/
 theorem signedEvenSubgraphPolynomial_coeff_zero_eq_sum (L : ℕ) [NeZero L] (a b : Fin 2) :
     (signedEvenSubgraphPolynomial L a b).coeff 0 =
       ∑ A ∈ (univ : Finset (Finset (Edge L))).filter (IsEvenEdgeSubset L),
@@ -66,10 +74,10 @@ theorem signedEvenSubgraphPolynomial_coeff_zero (L : ℕ) [NeZero L] (a b : Fin 
       = ∑ A ∈ (univ : Finset (Finset (Edge L))).filter (IsEvenEdgeSubset L),
           if A.card = 0 then (signedEvenSubgraphCoefficient a b (torusHomologySector L A)).coeff 0
           else 0 :=
-        -- 二行目: 次数零の係数は |A| = 0 の項だけから来る
+        -- 一行目: 次数零の係数は |A| = 0 の項だけから来る
         signedEvenSubgraphPolynomial_coeff_zero_eq_sum L a b
     _ = (signedEvenSubgraphCoefficient a b (torusHomologySector L ∅)).coeff 0 := by
-        -- 三行目: |A| = 0 の偶部分グラフは空集合だけで、空集合は偶部分グラフである
+        -- 二行目: |A| = 0 の偶部分グラフは空集合だけで、空集合は偶部分グラフである
         rw [Finset.sum_eq_single (∅ : Finset (Edge L))]
         · simp
         · intro A _ hA
@@ -79,10 +87,10 @@ theorem signedEvenSubgraphPolynomial_coeff_zero (L : ℕ) [NeZero L] (a b : Fin 
           exact False.elim (hnot (Finset.mem_filter.mpr
             ⟨Finset.mem_univ _, emptyEdgeSubset_isEven L⟩))
     _ = (signedEvenSubgraphCoefficient a b (0, 0)).coeff 0 := by
-        -- 四行目: 空集合の巻き付き偶奇は零
+        -- 三行目: 空集合の巻き付き偶奇は零
         rw [torusHomologySector_empty]
     _ = 1 := by
-        -- 五行目: 指数は (1+a)·0 + (1+b)·0 + 0·0 = 0 なので (-1)^0 = 1
+        -- 四行目: 指数は (1+a)·0 + (1+b)·0 + 0·0 = 0 なので (-1)^0 = 1
         simp [signedEvenSubgraphCoefficient]
 
 /-- 存在の証人: `Q^{a,b}_L` は `D^{a,b}_L` の定数項一の平方根である。 -/

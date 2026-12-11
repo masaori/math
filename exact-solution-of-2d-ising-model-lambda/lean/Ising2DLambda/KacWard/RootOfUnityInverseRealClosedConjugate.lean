@@ -8,13 +8,18 @@
   zw の一意表示、conj_R(zw) の三行                                   `realClosedConj_mul`
   r ∈ R の表示 r+0ω と conj_R(r) = r の二行                          `realClosedConj_of_mem`、`realClosedConj_one`
   conj_R(conj_R(z)) = z の三行、従って全単射                         `realClosedConj_involutive`、`realClosedConj_bijective`
-  N := ζ conj_R(ζ) = α²+β² の二行                                    `realClosedConj_norm`
-  N^n = (ζ conj_R ζ)^n = ζ^n conj_R(ζ)^n = ζ^n conj_R(ζ^n) = 1        `realClosedConj_pow`、`realClosedNorm_pow_eq_one`
-  α²+β² = c·c（二つの平方の和は平方）、c ≠ 0、0 <_R N                `rootOfUnity_realClosedNorm_pos`
+  N := ζ conj_R(ζ) = α²+β² の四行（Lean は ζ の表示の代入と conj_R の定義を一つの書き換えにまとめる）
+                                                                    `realClosedConj_norm`
+  N^n = (ζ conj_R ζ)^n = ζ^n conj_R(ζ)^n = ζ^n conj_R(ζ^n) = 1·conj_R(1) = 1
+                                                                    `realClosedConj_pow`、`realClosedNorm_pow_eq_one`
+  N = c·c（二つの平方の和は平方）、c = 0 なら N^n = 0 ≠ 1 なので c ≠ 0  `rootOfUnity_realClosedNorm_pos`
   1 <_R N なら 1 <_R N^m（帰納法の四行）                             `realClosedNorm_one_lt_pow`
   N <_R 1 なら N^m <_R 1（帰納法の四行）                             `realClosedNorm_pow_lt_one`
+  1 <_R N^n = 1 なら 0 = 1−1 = w·w で w = 0 となる矛盾（N <_R 1 も同じ）  `realClosed_not_one_lt_one`
   三分法で N = 1                                                     `rootOfUnity_realClosedNorm_eq_one`
-  α²+β² = 1、ζ^{-1} = conj_R(ζ) = α−βω の四行                         `rootOfUnity_inverse_realClosedConj`
+  ζ ≠ 0、α²+β² = N = 1 の二行、ζ^{-1} = ζ^{-1}N = ζ^{-1}(ζ conj_R ζ) = conj_R(ζ) = α−βω の四行
+  （Lean は ζ^{-1} = ζ^{-1}·1 = ζ^{-1}(α²+β²) = ζ^{-1}(ζ conj_R ζ) と N の計算を経由し、
+  最後の行は `realClosedConj_eq` で別に示す）                         `rootOfUnity_inverse_realClosedConj`
 
 順序の事実は本文の定義・主張（狭義順序の定義、推移律、三分法、二つの平方の和は平方）の具体版を引く。
 必要十分版の定理・定義は使わない。住処: Qbar（実閉部分体 R ⊂ Qbar）。実数体・複素数体は現れない。
@@ -144,7 +149,7 @@ theorem realClosedNorm_pow_eq_one (data : RealClosedSubfieldData) (n : ℕ) (z :
   push_cast at hchain ⊢
   exact hchain
 
-/-- 二つの平方の和は平方 `N = c·c`。`c = 0` なら `N^n = 0 ≠ 1` なので `c ≠ 0`、すなわち `0 <_R N`。 -/
+/-- 二つの平方の和は平方 `N = c·c`。`c = 0` なら `N^n = 0 ≠ 1` なので `c ≠ 0`。 -/
 theorem rootOfUnity_realClosedNorm_pos (data : RealClosedSubfieldData) (n : ℕ) (hn : 0 < n)
     (a b : data.carrier) (hpow : (a * a + b * b) ^ n = 1) :
     ∃ c : data.carrier, c ≠ 0 ∧ a * a + b * b = c * c := by

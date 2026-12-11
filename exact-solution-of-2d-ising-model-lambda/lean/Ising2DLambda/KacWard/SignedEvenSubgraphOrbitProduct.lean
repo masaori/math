@@ -4,16 +4,18 @@
 `(P^{a,b}_L)^2 = D^{a,b}_L` は `SignedEvenSubgraphOrbitProductSquare.lean` の `orbitExplicitProduct_sq`。
 
   人手証明                                                    このファイル・引く具体版
-  定数項の式鎖
+  定数項の式鎖 `ac_0(P^{a,b}_L) = 1`                           `orbitExplicitProduct_coeff_zero`
     一行目: `P^{a,b}_L` の定義                                 `orbitExplicitProduct`
     二行目: 有限積の定数項は各因子の定数項の積
             （def_qbar_polynomial_ring の積の係数を因子ごとに）  `coeff_zero_finset_prod`
     三行目: `F_O` の定義から定数項は一                          `oneElementOrbitFactor_coeff_zero`
     四行目: def_dispersion_polynomial から `ac_0(Δ_O) = 1`     `dispersionPolynomial_coeff_zero`
   `P = S`（claim_qbar_polynomial_square_root_unique と平方・定数項）
-                                                              `qbarPolynomialSquareRoot_unique`・`orbitExplicitProduct_sq`
+                                                              `qbarPolynomialSquareRoot_unique`・`orbitExplicitProduct_sq`・
+                                                              `orbitExplicitProduct_coeff_zero`
   `S = Q`（claim_determinant_polynomial_square_root_exists）   `kacWardDeterminant_existsUnique_qbarPolynomialSquareRoot`・
                                                               `kacWardDeterminant_squareRoot_eq_signedEvenSubgraphPolynomial`
+  二つを合わせて `P = Q`                                       `orbitExplicitProduct_eq_signedEvenSubgraphPolynomial`
 
 本文の `S^{a,b}_L` は `claim_determinant_polynomial_square_root_exists` が存在を述べる平方根で、
 ここでは存在と一意性の具体版から取り出す。必要十分版を呼ばない。住処は Qbar と Qbar[x]。

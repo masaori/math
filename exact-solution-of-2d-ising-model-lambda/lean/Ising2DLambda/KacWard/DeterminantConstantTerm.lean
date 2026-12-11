@@ -6,6 +6,10 @@ Qbar[x] 成分の有限行列                         `QbarPolynomialMatrix`
 K(x) = I - x C(M)（成分ごとの定義）            `kacWardPolynomialMatrix`
 D(x) = det_x K(x)                            `kacWardDeterminant`
 
+`K(x)` の定義は本文の定義「四つの Kac--Ward 多項式行列」（`def_kac_ward_polynomial_matrices`）で、
+その欄 `lean:` の具体版は `TerminalMatrix.lean` の `spinKacWardPolynomialMatrix` である。
+ここでは添字集合と M を一般に取った `kacWardPolynomialMatrix` を置き、行列の差とスカラー倍で書く。
+その (e, f) 成分は定義により本文の成分 `I_{e,f} - x·C(M_{e,f})` そのものである。
 添字集合を向き付き辺に特殊化し、M を四つの遷移行列に取れば本文の四つの行列式を得る。
 住処は Qbar と Qbar[x] であり、ℝ / ℂ は現れない。
 -/

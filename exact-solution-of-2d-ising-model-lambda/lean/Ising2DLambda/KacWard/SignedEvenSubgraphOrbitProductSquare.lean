@@ -8,8 +8,11 @@
 - `Δ_O` は元の選択に依らない（`claim_dispersion_inversion_invariant` の具体版を二度引く）。
 - 二つの軌道が交われば一致する（逆元操作は互いに可換な対合）。
 - 一元軌道では `F_O^2 = Δ_O`（`claim_dispersion_special_mode_squares` の具体版）。
-- 平方の五行: 冪の法則、一元軌道の平方、軌道の元数と `Δ_O` の不変性、`𝔐` が `𝒦` の分割であること、
-  `claim_dispersion_mode_product` の具体版。
+- 平方の六行: 一行目 冪の法則、二行目 一元軌道の平方、三行目 軌道の元数
+  （`claim_mode_inversion_orbit_cardinality`）、四行目 `Δ_O` の不変性（`claim_dispersion_inversion_invariant`）、
+  五行目 `𝔐` が `𝒦` の分割であること、六行目 `claim_dispersion_mode_product` の具体版。
+  三行目と四行目は `prod_orbits_by_card` が一つにまとめて示す（中では四行目の `prod_orbit_eq_pow` を先に使い、
+  元数で積を分ける三行目を後に行う）。
 
 住処は Qbar と Qbar[x]。実数体・複素数体は使わない。
 -/
@@ -72,7 +75,8 @@ theorem modeInversionOrbit_eq_of_mem {varpi varsigma : Qbar} (hvarpi : varpi ≠
   rw [modeInversionOrbit_eq_product, modeInversionOrbit_eq_product,
     inversionPair_eq_of_mem hvarpi hp.1, inversionPair_eq_of_mem hvarsigma hp.2]
 
-/-- モード集合の元の座標は零でない（`claim_dispersion_inversion_invariant` の証明の三行）。 -/
+/-- モード集合の元の座標は零でない（`claim_dispersion_inversion_invariant` の具体版の証明の段
+`twistedMode_ne_zero`。逆元操作が対合であるために使う）。 -/
 theorem fourierModePair_ne_zero {L : ℕ} [NeZero L] {s : SpinStructure} (m : FourierModePair L s) :
     m.1.1 ≠ 0 ∧ m.1.2 ≠ 0 :=
   ⟨twistedMode_ne_zero (Nat.one_le_iff_ne_zero.mpr (NeZero.ne L)) s.1 m.1.1 m.2.1,
@@ -140,7 +144,7 @@ theorem oneElementOrbitFactor_sq {L : ℕ} [NeZero L] {s : SpinStructure}
   · exact hm1.symm
   · exact hmm.symm
 
-/-- `𝔐` は `𝒦` の分割である: `∏_{m ∈ 𝒦} Δ(x; m) = ∏_{O ∈ 𝔐} ∏_{p ∈ O} Δ(x; p)`。 -/
+/-- 本文の平方の五行目（`𝔐` は `𝒦` の分割である）: `∏_{m ∈ 𝒦} Δ(x; m) = ∏_{O ∈ 𝔐} ∏_{p ∈ O} Δ(x; p)`。 -/
 theorem prod_modes_eq_prod_orbits {L : ℕ} [NeZero L] (s : SpinStructure) :
     (∏ m : FourierModePair L s, dispersionPolynomial m.1.1 m.1.2) =
       ∏ O ∈ modeInversionOrbits L s, ∏ p ∈ O, dispersionPolynomial p.1 p.2 := by
@@ -179,7 +183,7 @@ theorem prod_modes_eq_prod_orbits {L : ℕ} [NeZero L] (s : SpinStructure) :
   rw [himage, ← hunion, Finset.prod_biUnion hdisj]
   rfl
 
-/-- 軌道の元数と `Δ_O` の不変性: `O ∈ 𝔐` なら `∏_{p ∈ O} Δ(x; p) = Δ_O^{|O|}`。 -/
+/-- 本文の平方の四行目（`Δ_O` の不変性）: `O ∈ 𝔐` なら `∏_{p ∈ O} Δ(x; p) = Δ_O^{|O|}`。 -/
 theorem prod_orbit_eq_pow {L : ℕ} [NeZero L] {s : SpinStructure}
     {O : Finset (Qbar × Qbar)} (hO : O ∈ modeInversionOrbits L s) :
     (∏ p ∈ O, dispersionPolynomial p.1 p.2) = orbitDispersion O ^ O.card := by
@@ -187,7 +191,7 @@ theorem prod_orbit_eq_pow {L : ℕ} [NeZero L] {s : SpinStructure}
   rw [orbitDispersion_eq m, ← Finset.prod_const]
   exact Finset.prod_congr rfl (fun p hp => dispersion_eq_of_mem_modeInversionOrbit m hp)
 
-/-- 本文の第三行: 元数が一・二・四の軌道ごとにまとめた積は、軌道ごとの `Δ` の積に等しい。 -/
+/-- 本文の平方の三行目と四行目: 元数が一・二・四の軌道ごとにまとめた積は、軌道ごとの `Δ` の積に等しい。 -/
 theorem prod_orbits_by_card {L : ℕ} [NeZero L] (s : SpinStructure) :
     (∏ O ∈ (modeInversionOrbits L s).filter (fun O => O.card = 1), orbitDispersion O) *
       (∏ O ∈ (modeInversionOrbits L s).filter (fun O => O.card = 2), orbitDispersion O ^ 2) *
@@ -222,7 +226,7 @@ theorem prod_orbits_by_card {L : ℕ} [NeZero L] (s : SpinStructure) :
     Finset.prod_congr rfl (fun O hO => by rw [(Finset.mem_filter.mp hO).2])
   rw [f2, f4, e1, e2, e4, mul_assoc]
 
-/-- 本文の平方の五行: `(P^{a,b}_L)^2 = D^{a,b}_L(x)`。 -/
+/-- 本文の平方の六行: `(P^{a,b}_L)^2 = D^{a,b}_L(x)`。 -/
 theorem orbitExplicitProduct_sq {L : ℕ} [NeZero L] (z : Qbar) (hz4 : z ^ 4 = -1)
     (s : SpinStructure) :
     orbitExplicitProduct L s ^ 2 = kacWardDeterminant (kacWardTransitionMatrix L z s) := by
@@ -253,13 +257,13 @@ theorem orbitExplicitProduct_sq {L : ℕ} [NeZero L] (z : Qbar) (hz4 : z ^ 4 = -
         -- 二行目: `claim_dispersion_special_mode_squares`
         rw [hF]
     _ = ∏ O ∈ M, ∏ p ∈ O, dispersionPolynomial p.1 p.2 :=
-        -- 三行目: `claim_mode_inversion_orbit_cardinality` と `claim_dispersion_inversion_invariant`
+        -- 三行目と四行目: `claim_mode_inversion_orbit_cardinality` と `claim_dispersion_inversion_invariant`
         prod_orbits_by_card s
     _ = ∏ m : FourierModePair L s, dispersionPolynomial m.1.1 m.1.2 :=
-        -- 四行目: `𝔐` は `𝒦` の分割
+        -- 五行目: `𝔐` は `𝒦` の分割
         (prod_modes_eq_prod_orbits s).symm
     _ = kacWardDeterminant (kacWardTransitionMatrix L z s) :=
-        -- 五行目: `claim_dispersion_mode_product`
+        -- 六行目: `claim_dispersion_mode_product`
         (dispersion_mode_product z hz4 s).symm
 
 end Ising2DLambda.KacWard

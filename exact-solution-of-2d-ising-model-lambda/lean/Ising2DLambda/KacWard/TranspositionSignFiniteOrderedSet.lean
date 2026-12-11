@@ -5,12 +5,14 @@
   人手証明                                        このファイル
   t_{a,b}（場合分けによる定義）                    finiteTransposition
   二回合成すると各元を元へ戻すので全単射           finiteTransposition_involutive・finiteTranspositionPerm
-  二点の名前を交換しても同じ写像                   finiteTranspositionPerm_comm
-  M, A, B, C                                      transpositionBetween, transpositionLeftPairs,
-                                                  transpositionRightPairs, {(a,b)}
-  I = A ∪ B ∪ C（場合分けによる両包含）            transpositionInversionSet_eq
+  三分律で a ≺ b か b ≺ a、名前を交換しても        finiteTransposition_sign（finiteTranspositionPerm_comm を引く）
+    同じ写像なので a ≺ b とする
+  P, M, I, A, B, C                                finiteOrderedPairs, transpositionBetween, transpositionInversionSet,
+                                                  transpositionLeftPairs, transpositionRightPairs, {(a,b)}
+  I = A ∪ B ∪ C（五つの場合分け）                  transpositionInversionSet_eq
+  A, B, C は互いに素、|A| = |B| = |M|、|C| = 1     finiteTransposition_inversionCount の hAB・hC・hAcard・hBcard
   inv(t_{a,b}) = |M| + |M| + 1 = 2|M| + 1          finiteTransposition_inversionCount
-  sgn(t_{a,b}) の四行                              finiteTransposition_sign
+  sgn(t_{a,b}) の五行（a ≺ b のとき）              finiteTransposition_sign_of_lt
 
 符号・転倒数・順序対の集合は、本文の定義 `def_permutation_sign` をそのまま書いた定義
 （`finiteOrderedSign`・`finiteOrderedInversionCount`・`finiteOrderedPairs`）を使う。定理は一つも引かない。
@@ -104,7 +106,7 @@ theorem mem_transpositionInversionSet {a b : J} {p : J × J} :
   simp [transpositionInversionSet, finiteOrderedPairs]
 
 /-- 人手証明の集合の等号 `I = A ∪ B ∪ C`。`⊆` は人手証明の五つの場合分け、
-`⊇` は三集合それぞれの確認に対応する。 -/
+`⊇` は場合分けの中で C・A・B の元が転倒であると述べた三つの文に対応する。 -/
 theorem transpositionInversionSet_eq {a b : J} (hab : a < b) :
     transpositionInversionSet a b =
       transpositionLeftPairs a b ∪ transpositionRightPairs a b ∪ {(a, b)} := by
@@ -116,7 +118,8 @@ theorem transpositionInversionSet_eq {a b : J} (hab : a < b) :
   constructor
   · rintro ⟨huv, hinv⟩
     by_cases hua : u = a
-    · -- u = a の場合。v = b、a ≺ v ≺ b、b ≺ v の三場合。
+    · -- u = a の場合。v = b なら C の元。v ≠ b なら転倒の条件が v = t(v) ≺ t(a) = b になり
+      -- A の元（本文の b ≺ v の場合はこの条件に反するので現れない）。
       subst hua
       have hvu : v ≠ u := ne_of_gt huv
       by_cases hvb : v = b
@@ -124,7 +127,8 @@ theorem transpositionInversionSet_eq {a b : J} (hab : a < b) :
       · rw [finiteTransposition_apply_left, finiteTransposition_apply_of_ne u b hvu hvb] at hinv
         exact Or.inl (Or.inl ⟨v, ⟨huv, hinv⟩, rfl, rfl⟩)
     · by_cases hvb : v = b
-      · -- v = b かつ u ≠ a の場合。a ≺ u ≺ b と u ≺ a の二場合。
+      · -- v = b かつ u ≠ a の場合。転倒の条件が a = t(b) ≺ t(u) = u になり B の元
+        -- （本文の u ≺ a の場合はこの条件に反するので現れない）。
         subst hvb
         have hub : u ≠ v := ne_of_lt huv
         rw [finiteTransposition_apply_right, finiteTransposition_apply_of_ne a v hua hub] at hinv
@@ -197,7 +201,8 @@ theorem finiteTransposition_inversionCount {a b : J} (hab : a < b) :
         rw [hAcard, hBcard]
     _ = 2 * (transpositionBetween a b).card + 1 := by ring
 
-/-- 人手証明の符号の四行。`a ≺ b` の場合。 -/
+/-- 人手証明の符号の五行。`a ≺ b` の場合。最後の二行（`(-1)^2 = 1` と `1^{|M|} = 1`）は
+`norm_num` の一段にまとめている。 -/
 theorem finiteTransposition_sign_of_lt {a b : J} (hab : a < b) :
     finiteOrderedSign (finiteTranspositionPerm a b) = -1 := by
   calc finiteOrderedSign (finiteTranspositionPerm a b)
@@ -208,7 +213,8 @@ theorem finiteTransposition_sign_of_lt {a b : J} (hab : a < b) :
         rw [pow_add, pow_mul, pow_one]
     _ = -1 := by norm_num
 
-/-- 主張の本体。三分律で `a ≺ b` か `b ≺ a` に分け、後者は名前を交換して前者へ帰着する。 -/
+/-- 主張の本体。人手証明の冒頭の、三分律で `a ≺ b` か `b ≺ a` に分け、後者は名前を交換して
+前者へ帰着する段。 -/
 theorem finiteTransposition_sign {a b : J} (hab : a ≠ b) :
     finiteOrderedSign (finiteTranspositionPerm a b) = -1 := by
   rcases lt_or_gt_of_ne hab with hlt | hgt

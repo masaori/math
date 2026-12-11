@@ -1,6 +1,9 @@
 /-
-完全マッチングの符号（`def_perfect_matching_sign`）と列挙順序独立性
-（`claim_perfect_matching_sign_enumeration_independent`）の具体版。
+完全マッチングの符号の節の具体版。昇順対の列挙と端点の連結列（`def_perfect_matching_enumeration`）、
+列挙の存在と端点の完全列挙（`claim_perfect_matching_enumeration_complete`）、完全列挙の置換とその符号
+（`def_matching_word_sign`・`def_perfect_matching_sign`）、隣接交換による符号の反転
+（`claim_matching_word_sign_swap`）、符号の列挙順序独立性
+（`claim_perfect_matching_sign_enumeration_independent`）を置く。
 昇順対の列挙から実際の置換を作り、線型順序を持つ任意の有限集合の上の符号の乗法性の具体版
 （`finiteOrderedSign_comp`）と互換の符号の具体版（`KacWard.finiteTransposition_sign`）を用いる。
 互換は具体版の `KacWard.finiteTranspositionPerm`（本文の `t_{a,b}`）である。必要十分版の定理は引かない。
@@ -137,7 +140,8 @@ theorem matchingWordPermutation_map (w : List J) (h : IsCompleteWord w)
     _ = p (matchingWordPermutation w h ((matchingBaseWord J).get k)) := by
       rw [matchingWordPermutation_apply_get]
 
-/-- 既存の転倒符号の乗法性を、上の実際の置換の等号へ適用する。 -/
+/-- 符号の乗法性（`claim_permutation_sign_mul` の具体版 `finiteOrderedSign_comp`）を、
+上の実際の置換の等号へ適用する。 -/
 theorem matchingWordSign_map (w : List J) (h : IsCompleteWord w) (p : Equiv.Perm J) :
     matchingWordSign (w.map p) =
       finiteOrderedSign p * matchingWordSign w := by

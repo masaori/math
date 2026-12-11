@@ -75,7 +75,11 @@ private theorem prod_direction_four {R : Type*} [CommMonoid R] (f : ZMod 4 → R
 （`claim_opposite_direction_permutation_term_zero`）→ 九つの置換の列挙
 （`claim_admissible_direction_permutations`）→ 符号（`claim_admissible_direction_permutation_signs`）
 → 七つの成分積（`claim_mode_small_matrix_remaining_terms`）→ 四周期二項
-（`claim_mode_small_matrix_four_cycle_terms`）→ 代数の整理（`claim_mode_small_matrix_signed_sum_algebra`）。 -/
+（`claim_mode_small_matrix_four_cycle_terms`）→ 代数の整理（`claim_mode_small_matrix_signed_sum_algebra`）。
+Lean の calc は同じ七つの段を持つ。ただし一つ目の段で、定義の符号を符号の主張の
+`directionPermSign_eq_sign`（方向番号の転倒数による符号）へ書き換えておき、四つ目の段は
+符号の主張の `admissibleDirectionPermutationSigns` を使って、九つの `P_σ` を成分 `A_{j,σ(j)}` の積で書いた和にする。
+`ζ_8 ≠ 0` は `z^4 = -1` から示す（`hz`）。 -/
 theorem modeSmallMatrix_determinant_dispersion
     (z varpi varsigma : Qbar) (hz4 : z ^ 4 = -1)
     (hp : varpi ≠ 0) (hs : varsigma ≠ 0) :

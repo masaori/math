@@ -178,7 +178,10 @@ theorem reversalPerm_sign (L : ℕ) :
 set_option maxHeartbeats 200000
 
 /-- 本文の行指定置換展開では、反転置換の項以外は零になる。
-反転が置換であること（本文「反転は置換である」）は、対合性から逆写像を自身に取って作る。 -/
+段の順は本文と同じで、零項の除去、反転の項への縮約、成分一の有限積、一との積、
+`reversalPerm_sign` による符号一である。反転が置換であることは、本文が
+`claim_reversal_is_involution`（反転写像は対合である）から引くとおり、
+対合性 `reversal_involutive` で逆写像を自身に取って作る。 -/
 theorem reversalMatrix_determinant (L : ℕ) :
     IntegerMatrix.determinant (reversalMatrix L) = 1 := by
   classical
@@ -194,7 +197,17 @@ theorem reversalMatrix_determinant (L : ℕ) :
       exact hσ (Equiv.ext h)
     have hentry : reversalMatrix L e (σ e) = 0 := if_neg he
     have hproduct : (∏ e, reversalMatrix L e (σ e)) = 0 :=
-      Finset.prod_eq_zero (Finset.mem_univ e) hentry
+      calc
+        (∏ e, reversalMatrix L e (σ e)) =
+            reversalMatrix L e (σ e) *
+              ∏ f ∈ Finset.univ.erase e, reversalMatrix L f (σ f) :=
+          -- `e ∈ E_L` で有限積を分ける。
+          (Finset.mul_prod_erase Finset.univ (fun f => reversalMatrix L f (σ f))
+            (Finset.mem_univ e)).symm
+        _ = 0 * ∏ f ∈ Finset.univ.erase e, reversalMatrix L f (σ f) := by
+          -- 直前の零因子を代入する。
+          rw [hentry]
+        _ = 0 := zero_mul _
     calc
       finiteOrderedSign σ *
           ∏ e, reversalMatrix L e (σ e) =

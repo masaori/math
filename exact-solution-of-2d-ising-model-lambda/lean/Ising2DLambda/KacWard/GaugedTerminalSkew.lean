@@ -1,9 +1,20 @@
 /-
-「対角相似による反対称化」の具体版。
-本文の重みの六等号と指数型変換、方向位相の十六通りの表、長項・短項の符号反転、
-定数埋込みを通した二寄与の合成を独立に計算する。必要十分版は呼ばない。
+本文の二つの主張の具体版。
+`claim_gauged_terminal_coefficient_skew`（変換後の端末行列の長い係数と短い係数はそれぞれ反対称である）は、
+本文の段の順に、重みの整数冪表示を `gaugePairWeight_zpow`、符号の整数冪表示を
+`twistSign_cast_eq_zpow`、反転辺との重みを `gaugePairWeight_reversal`、
+補助位相 R の表と指数表示を `rotationPhase_reversal_eq_directionPhase` と
+`gaugeDirectionPhase_table`、R の三場合を `gaugeDirectionPhase_weighted`、
+補助係数 d の計算を `gaugeShortCoefficient_value`、σ の反対称と d の交換を
+`gaugeDirectionSign_skew` と `gaugeShortScalarCoefficient_skew` が受け、
+長い係数と短い係数の結論を `gaugeLongCoefficient_skew` と `gaugeShortCoefficient_skew` が述べる。
+`claim_gauged_terminal_matrix_skew`（変換後の端末行列は零対角の反対称行列である）は、
+定数埋込みを通した二寄与の合成、係数の反対称性の代入、対角成分の順に
+`gaugedTerminalMatrix_entry_separated`・`gaugedTerminalMatrix_skew`・
+`gaugedTerminalMatrix_diagonal_zero` へ対応する。必要十分版は呼ばない。
 係数は Qbar、指数は ℤ、最終成分は Polynomial Qbar に属する。
-零対角は反転の固定点不在と接続条件だけから導き、四乗根の条件を使わない。
+零対角は反転の固定点不在（`claim_reversal_has_no_fixed_point`）と、相異なる辺という条件が
+対角で偽であることだけから導き、四乗根の条件を使わない。
 -/
 import Ising2DLambda.KacWard.GaugedTerminalMatrix
 import Ising2DLambda.KacWard.TwistSignParity
@@ -89,7 +100,9 @@ lemma gaugeDirectionPhase_weighted (z : Qbar) (hz : z ^ (4 : ℕ) = -1)
 lemma twistParity_reversal {L : ℕ} (s : SpinStructure) (e : OrientedEdge L) :
     twistParity s (reversal e) = twistParity s e := rfl
 
-/-- 本文の重みの六等号に指数型変換を加え、定義・四回の冪結合・指数整理を分ける。 -/
+/-- 本文の重みの七等号（`def_gauged_terminal_matrix` と `def_diagonal_gauge` の展開、
+四回の整数冪の加法則、指数の整理）。Lean は二つの定義の展開を一段にまとめ、
+`z ^ 2` の自然数指数を整数指数に直す段を加える。 -/
 lemma gaugePairWeight_zpow {L : ℕ} (z : Qbar) (hnz : z ≠ 0)
     (s : SpinStructure) (e f : OrientedEdge L) :
     gaugePairWeight z s e f = z ^ (2 + directionStandardRepresentative (directionNumber e) -
@@ -117,7 +130,9 @@ lemma gaugePairWeight_zpow {L : ℕ} (z : Qbar) (hnz : z ≠ 0)
       rw [← zpow_add₀ hnz]
     _ = z ^ (2 + r - t + 2 * k - 2 * l) := by congr 1; ring
 
-/-- 整数の符号を係数へ送り、四乗根の条件から整数指数に直す五等号。 -/
+/-- 本文の符号の四等号（`claim_twist_sign_from_parity`、包含準同型 j による一・加法逆元・
+自然数冪の保存、z⁴ = -1 の代入、冪の乗法則）に、本文が冒頭で断る
+自然数指数から整数指数への書き換えを最後の段として加える。 -/
 lemma twistSign_cast_eq_zpow {L : ℕ} (z : Qbar) (hz : z ^ (4 : ℕ) = -1)
     (s : SpinStructure) (e : OrientedEdge L) :
     (twistSign s e : Qbar) = z ^ (4 * (twistParity s e : ℤ)) := by

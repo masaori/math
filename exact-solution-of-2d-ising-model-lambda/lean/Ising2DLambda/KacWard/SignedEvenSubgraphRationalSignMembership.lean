@@ -3,12 +3,20 @@
 具体版のうち、モード `(1,1)` の所属の段。因子の符号の段と積の符号の合成は別のファイルで行う。
 
   人手証明                                                    このファイル
-  `(1,1) ∈ 𝒰_a × 𝒲_b ⟺ 1^L = (−1)^a かつ 1^L = (−1)^b`         `horizontalTwistedModes`・`verticalTwistedModes` の定義
-                  `⟺ 1 = (−1)^a かつ 1 = (−1)^b`（`1^L = 1`）
-                  `⟺ (a,b) = (0,0)`（`(−1)^1 = −1 ≠ 1`）        `oneOne_mem_twistedModes_iff`
+  `(1,1) ∈ 𝒰_a × 𝒲_b ⟺ 1 ∈ 𝒰_a かつ 1 ∈ 𝒲_b`（直積集合の定義）  主張を `1 ∈ 𝒰_a ∧ 1 ∈ 𝒲_b` の形で述べる
+                  `⟺ 1^L = (−1)^a かつ 1^L = (−1)^b`
+                    （`def_horizontal_twisted_modes`・`def_vertical_twisted_modes`）
+                                                              `oneOne_mem_twistedModes_iff` の一段目
+                  `⟺ 1 = (−1)^a かつ 1 = (−1)^b`（`1^L = 1`）   同じく二段目
+                  `⟺ (a,b) = (0,0)`（`(−1)^0 = 1`、`(−1)^1 = −1 ≠ 1` と
+                    `def_spin_structures`）                     同じく三段目・四段目（`one_eq_twistSign_iff`）
   `1⁻¹ = 1` なので `O(1,1) = {(1,1)}`                         `modeInversionOrbit_one_one`
-  `(1,1) ∈ O(ϖ,ς)` なら `ϖ = 1` かつ `ς = 1`                    `eq_one_one_of_one_one_mem_modeInversionOrbit`
-  `{(1,1)}` の形の一元軌道は `(a,b) = (0,0)` のときただ一つ      `oneElementOrbits_filter_one_one`
+  `(1,1) ∈ O(ϖ,ς)` なら `1 ∈ {ϖ,ϖ⁻¹}` かつ `1 ∈ {ς,ς⁻¹}` で、
+    `ϖ⁻¹ = 1` なら `ϖ = 1⁻¹ = 1`。よって `ϖ = 1` かつ `ς = 1`     `eq_one_of_one_mem_inversionPair`・
+                                                              `eq_one_one_of_one_one_mem_modeInversionOrbit`
+  したがって `{(1,1)}` の形の一元軌道は、`(a,b) = (0,0)` のとき
+    `𝔐^{0,0}_L` にただ一つ属し、それ以外のときは属さない         `singleton_one_one_mem_modeInversionOrbits_iff`（属する条件）・
+                                                              `oneElementOrbits_filter_one_one`（ただ一つ）
 
 Lean の軌道の因子 `F_O` は代表元 `orbitRepresentative O` で場合を分けるので、最後の主張は
 「一元軌道のうち代表元が `(1,1)` のものの集合」で述べる。`O ∈ 𝔐` の代表元は `O` に属するので、
@@ -35,7 +43,7 @@ theorem one_eq_twistSign_iff (a : Bool) : ((1 : Qbar) = if a then -1 else 1) ↔
   · simp
   · simp [qbar_one_ne_neg_one]
 
-/-- 本文の三行: `(1,1) ∈ 𝒰_a × 𝒲_b ⟺ (a,b) = (0,0)`。 -/
+/-- 本文の式鎖: `(1,1) ∈ 𝒰_a × 𝒲_b ⟺ (a,b) = (0,0)`（直積の段は主張の形 `1 ∈ 𝒰_a ∧ 1 ∈ 𝒲_b` に含める）。 -/
 theorem oneOne_mem_twistedModes_iff (L : ℕ) (s : SpinStructure) :
     ((1 : Qbar) ∈ horizontalTwistedModes L s ∧ (1 : Qbar) ∈ verticalTwistedModes L s) ↔
       s = (false, false) := by
@@ -47,7 +55,7 @@ theorem oneOne_mem_twistedModes_iff (L : ℕ) (s : SpinStructure) :
         -- `1^L = 1`
         rw [one_pow]
     _ ↔ (s.1 = false ∧ s.2 = false) := by
-        -- `(−1)^0 = 1`、`(−1)^1 = −1 ≠ 1`
+        -- `(−1)^0 = 1`、`(−1)^1 = −1 ≠ 1`（`Bool.false`・`Bool.true` が本文の 0・1）
         rw [one_eq_twistSign_iff, one_eq_twistSign_iff]
     _ ↔ s = (false, false) := by
         -- `def_spin_structures`（`𝒮 = {0,1} × {0,1}`）

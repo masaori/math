@@ -3,8 +3,11 @@
 （`claim_determinant_square_root_torus_formula`）の具体版。
 
   人手証明                                                  このファイル・引く具体版
-  一行目: `Z_L = ½(2 Z_L)`（`Qbar` の四則と `½·2 = 1`）       `Polynomial.C_mul`・`one_mul`
-  二行目: `claim_finite_torus_polynomial` を係数ごとに送る      `finiteTorusPolynomial`・`Polynomial.map_sum`
+  一行目: `Z_L = ½(2 Z_L)`（`Qbar` の四則と `½·2 = 1`）       `mul_assoc`・`Polynomial.C_ofNat`・`Polynomial.C_mul` で
+                                                            `C(½·2)` にまとめ、`norm_num` で `½·2 = 1` と一との積
+  二行目: `claim_finite_torus_polynomial` を係数ごとに送る      `finiteTorusPolynomial_map_qbar`
+                                                            （`finiteTorusPolynomial` を `Polynomial.map_sum`・
+                                                            `Polynomial.map_mul`・`Polynomial.map_ofNat` で送る）
   三行目: `S^{a,b}_L = Q^{a,b}_L`
           （`claim_determinant_polynomial_square_root_exists`） `kacWardDeterminant_squareRoot_eq_signedEvenSubgraphPolynomial`
 

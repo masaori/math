@@ -9,11 +9,15 @@ namespace Ising2DLambda.KacWard
 open Ising2DLambda.AlgebraicEigenvalue
 
 /-- 本文の主張 `claim_fourier_fiber_direction_determinant`。
+ファイバー `𝒥_m` と方向写像 `d_m` は `claim_fourier_fiber_direction_bijection` の `fourierFiberDirectionEquiv` で、
+`d_m⁻¹(δ) = κ⁻¹(ϖ,ς,δ)` はその逆写像の定義である。
+本文の順に、まず成分の等式 `(T|_{𝒥_m×𝒥_m})_{d_m⁻¹(δ),d_m⁻¹(δ')} = (I − x M̆)_{δ,δ'}` を
+`claim_fourier_mode_block_entries`（`fourier_mode_block_entries`）から示し（`hentry`）、
 両辺の行列式を本文の定義 `def_qbar_polynomial_determinant` の置換の有限和へ開き
 （順序は、塊の添字集合では向き付き辺の順序の制限、方向番号では `0 < 1 < 2 < 3`）、
 置換 `σ` を `d_m ∘ σ ∘ d_m⁻¹` へ移す全単射で再添字付けする。符号は
 `claim_permutation_sign_transport`（`finiteOrderedSign_permCongr`）で一致し、
-成分の有限積は `claim_fourier_mode_block_entries` の成分の一致を `d_m` で再添字付けして一致する。 -/
+成分の有限積は `δ = d_m(j)` と再添字付けして成分の等式で一致する。 -/
 theorem fourier_fiber_direction_determinant {L : ℕ} [NeZero L]
     (z : Qbar) (s : SpinStructure)
     (κ : OrientedEdge L ≃ {u // u ∈ fourierModeIndexSet L s})

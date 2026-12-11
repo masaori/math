@@ -27,7 +27,8 @@ def verticalSeamParity {L : ℕ} (e : OrientedEdge L) : ℕ :=
 def twistSign {L : ℕ} (s : SpinStructure) (e : OrientedEdge L) : ℤ :=
   (-1) ^ (s.1.toNat * horizontalSeamParity e + s.2.toNat * verticalSeamParity e)
 
-/-- 本文の三つの回転位相。定義域外の反対方向へは零を割り当てて全域化する。 -/
+/-- 本文の三つの回転位相。定義域外の反対方向へは零を割り当てて全域化する。
+引数 `z` は本文の `ζ_8` の位置に置き、この定義と端末行列の成分の計算は `z⁴ = -1` を仮定しない。 -/
 noncomputable def rotationPhase {L : ℕ} (z : Qbar) (e f : OrientedEdge L) : Qbar :=
   if directionNumber f = directionNumber e then 1
   else if directionNumber f = directionNumber e + 1 then z

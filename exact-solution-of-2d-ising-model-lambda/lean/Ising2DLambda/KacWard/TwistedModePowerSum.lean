@@ -1,3 +1,24 @@
+/-
+「ねじれた横・縦モードの冪和」（`claim_twisted_mode_power_sum`）の具体版。
+
+本文の段とこのファイルの対応（横方向。縦方向は `𝒲_b`、`η_b`、`claim_vertical_twisted_modes_coset` で同じ）:
+- `a = 0`: `𝒰_a = μ_L` で、`ξ_a ∈ μ_L` による乗法は `μ_L` の全単射である。Lean は `ξ^L = σ`（`σ ≠ 0`）を満たす
+  `ξ` を掛ける全単射 `twistedModeRootEquiv` を `σ = 1` で使う（`twistedModes_powerSum_of_coset` の `false` の枝）。
+- `a = 1`: `claim_horizontal_twisted_modes_coset`（`horizontalTwistedModes_eq_coset`）により `𝒰_a = ξ_a μ_L` であり、
+  `ξ_a ≠ 0` なので乗法は像への全単射である（同じ補題の `true` の枝。剰余類の表示は仮定 `hcoset` で受け取る）。
+- 冪和の三行: `Σ_{z∈𝒰_a} z^k = Σ_{y∈μ_L} (ξ_a y)^k`（再添字付け）`= ξ_a^k Σ_{y∈μ_L} y^k`（冪法則と有限和の分配律）
+  `= ξ_a^k·(L∣k なら L、そうでなければ 0)`（`claim_root_of_unity_power_sum_value` の `powerSumValue`、`n = L`、`m = k`）。
+  Lean は二行目を `mul_pow` と `Finset.mul_sum` の二つの段に分ける。
+- 横方向の主張は `horizontalTwistedModes_powerSum`、縦方向の主張は `verticalTwistedModes_powerSum`。
+  本文が固定する `ξ_a`、`η_b` は仮定 `hξ` で受け取る（存在は本文の主張文が `claim_antiperiodic_mode_exists` で述べる）。
+
+`twistedMode_coordinateKernel` はこの主張の具体版ではなく、`claim_twisted_fourier_right_inverse` の証明の段
+`z^{j_e}(z^{-1})^{j_f} = σ_a^{-1} z^k`（`k = j_e + L − j_f`）、`L ∣ k ⟺ j_e = j_f`、
+`Σ_{z∈𝒰_a} z^{j_e}(z^{-1})^{j_f} = σ_a^{-1} Σ_{z∈𝒰_a} z^k = σ_a^{-1} ξ_a^k·(L または 0) = L·[j_e = j_f]` を、
+冪和を仮定 `hsum` で受け取って示す（右逆の具体版が横・縦の二回呼ぶ）。
+
+住処は Qbar。実数体・複素数体は使わない。
+-/
 import Ising2DLambda.AlgebraicEigenvalue.RootOfUnityPowerSumValue
 import Ising2DLambda.KacWard.HorizontalTwistedModesCoset
 import Ising2DLambda.KacWard.VerticalTwistedModesCoset
@@ -138,7 +159,8 @@ theorem verticalTwistedModes_powerSum {L : ℕ} (hL : 1 ≤ L)
   rw [hset]
   exact (verticalTwistedModes_eq_coset L ξ (by simpa [hs] using hξ)).2
 
-/-- ねじれたモード集合 `U` の冪和 `hsum` から、座標の単項式の対の和を求める。 -/
+/-- `claim_twisted_fourier_right_inverse` の証明の段。ねじれたモード集合 `U` の冪和 `hsum` から、
+座標の単項式の対の和 `Σ_{z∈U} z^i (z^{-1})^j = L·[i = j]`（`i, j < L`）を求める。 -/
 theorem twistedMode_coordinateKernel {L : ℕ} (hL : 1 ≤ L)
     (U : Set Qbar) [Fintype U] {σ ξ : Qbar} (hσ : σ ≠ 0)
     (hmem : ∀ z : U, z.1 ^ L = σ) (hξ : ξ ^ L = σ)
