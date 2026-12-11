@@ -21,6 +21,7 @@ for (const entry of entries) {
 const kinds = new Map<string, string>();
 const uses = new Map<string, Set<string>>();
 const typeUses = new Map<string, Set<string>>();
+const mathlibTheorems = new Map<string, Set<string>>();
 for (const line of readFileSync(dependenciesPath, "utf8").trimEnd().split("\n")) {
   const [name, relation, target, extra] = line.split("\t");
   if (!name || !relation || !target || extra !== undefined) throw new Error(`不正な TSV 行: ${line}`);
@@ -35,6 +36,10 @@ for (const line of readFileSync(dependenciesPath, "utf8").trimEnd().split("\n"))
     const edges = typeUses.get(name) ?? new Set<string>();
     edges.add(target);
     typeUses.set(name, edges);
+  } else if (relation === "mathlibTheorem") {
+    const edges = mathlibTheorems.get(name) ?? new Set<string>();
+    edges.add(target);
+    mathlibTheorems.set(name, edges);
   } else {
     throw new Error(`不明な依存の種類: ${relation}`);
   }
@@ -43,6 +48,7 @@ for (const line of readFileSync(dependenciesPath, "utf8").trimEnd().split("\n"))
 const result = entries.map((entry) => {
   const found = new Set<string>();
   const visited = new Set<string>();
+  const usedMathlibTheorems = new Set<string>();
   const pending = [...entry.concrete];
   for (const name of entry.concrete) {
     for (const dependency of typeUses.get(name) ?? []) {
@@ -58,6 +64,7 @@ const result = entries.map((entry) => {
     const name = pending.pop()!;
     if (visited.has(name)) continue;
     visited.add(name);
+    for (const theorem of mathlibTheorems.get(name) ?? []) usedMathlibTheorems.add(theorem);
     for (const dependency of uses.get(name) ?? []) {
       const dependencyOwners = owners.get(dependency);
       if (dependencyOwners) {
@@ -71,6 +78,13 @@ const result = entries.map((entry) => {
       }
     }
   }
-  return { id: entry.id, kind: entry.kind, labels: entry.labels, concrete: entry.concrete, used: [...found].sort() };
+  return {
+    id: entry.id,
+    kind: entry.kind,
+    labels: entry.labels,
+    concrete: entry.concrete,
+    used: [...found].sort(),
+    usedMathlibTheorems: [...usedMathlibTheorems].sort(),
+  };
 });
 process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);

@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 
 type Entry = { id: string; kind: string; labels: string[]; concrete: string[]; citations: string[]; statementCitations: string[] };
-type Trace = { id: string; kind: string; labels: string[]; concrete: string[]; used: string[] };
+type Trace = { id: string; kind: string; labels: string[]; concrete: string[]; used: string[]; usedMathlibTheorems: string[] };
 
 const [citationsPath, tracedPath, ledgerPath, mode] = process.argv.slice(2);
 if (!citationsPath || !tracedPath || !ledgerPath || (mode !== undefined && mode !== "--print")) {
@@ -31,6 +31,9 @@ let matched = 0;
 for (let i = 0; i < entries.length; i++) {
   const entry = entries[i]!;
   const trace = traces[i]!;
+  if (!Array.isArray(trace.usedMathlibTheorems)) {
+    throw new Error(`${trace.id} の mathlib 定理の直接依存が抽出されていません`);
+  }
   if (entry.id !== trace.id || entry.kind !== trace.kind || JSON.stringify(entry.labels) !== JSON.stringify(trace.labels) ||
       JSON.stringify(entry.concrete) !== JSON.stringify(trace.concrete)) {
     throw new Error(`引用と追跡の登録が一致しません: ${entry.id} / ${trace.id}`);
@@ -67,4 +70,6 @@ if (mode === "--print") {
   }
   const paperOnly = differences.filter((line) => line.startsWith("PAPER_ONLY\t")).length;
   console.log(`一対一の差分台帳は一致しています（完全一致 ${matched} 件、論文側のみ ${paperOnly} 行、Lean 側のみ ${differences.length - paperOnly} 行、具体版未登録 ${withoutConcrete} 件）。`);
+  const mathlibUses = traces.filter((trace) => trace.kind !== "definition").reduce((sum, trace) => sum + trace.usedMathlibTheorems.length, 0);
+  console.log(`具体版の証明と補助定理による mathlib 定理の直接依存は ${mathlibUses} 件です（本文との照合は未実施）。`);
 }

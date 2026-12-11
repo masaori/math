@@ -13,6 +13,16 @@ def isProjectConstant (env : Environment) (moduleNames : Array Name) (n : Name) 
   | none => false
   | some i => (`Ising2DLambda).isPrefixOf moduleNames[i.toNat]!
 
+def isMathlibTheorem (env : Environment) (moduleNames : Array Name) (n : Name) : Bool :=
+  match env.getModuleIdxFor? n with
+  | none => false
+  | some i =>
+    if !(`Mathlib).isPrefixOf moduleNames[i.toNat]! then false
+    else
+      match env.find? n with
+      | some (.thmInfo _) => true
+      | _ => false
+
 def isConcreteConstant (env : Environment) (moduleNames : Array Name) (n : Name) : Bool :=
   if !isProjectConstant env moduleNames n then false
   else
@@ -48,3 +58,5 @@ def isConcreteConstant (env : Environment) (moduleNames : Array Name) (n : Name)
           if isConcreteConstant env moduleNames d then
             if let some (.thmInfo _) := env.find? d then
               pending := pending.push d
+        else if isMathlibTheorem env moduleNames d then
+          out.putStrLn s!"{n}\tmathlibTheorem\t{d}"
