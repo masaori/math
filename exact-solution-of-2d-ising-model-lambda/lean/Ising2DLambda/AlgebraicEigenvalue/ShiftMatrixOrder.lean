@@ -86,9 +86,12 @@ theorem rowShiftIterate_apply (k : ℕ) (τ : RowConfig L) (y : ZMod L) :
   | zero => rfl
   | succ k ih =>
     -- (S^[k+1](τ))(y) = (S^[k](τ))(γ(y)) = τ(γ^[k](γ(y))) = τ(γ^[k+1](y))
-    show rowShiftIterate L k τ (columnTranslation L y)
-      = τ (columnTranslationIterate L k (columnTranslation L y))
-    exact ih (columnTranslation L y)
+    calc
+      rowShiftIterate L (k + 1) τ y
+          = rowShift L (rowShiftIterate L k τ) y := rfl
+      _ = rowShiftIterate L k τ (columnTranslation L y) := by rw [rowShift]
+      _ = τ (columnTranslationIterate L k (columnTranslation L y)) := ih (columnTranslation L y)
+      _ = τ (columnTranslationIterate L (k + 1) y) := rfl
 
 /-- 人手証明の主張「巡回シフトを L 回施すと恒等写像になる」。 -/
 theorem rowShiftIterate_period (τ : RowConfig L) : rowShiftIterate L L τ = τ := by

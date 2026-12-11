@@ -51831,17 +51831,6 @@ const chapter_shift_symmetry = defineSection({
                           ref("def_column_translation"),
                           "）。",
                         ]),
-                        displayMath(String.raw`\begin{aligned}
-b_{\mathrm h}(\tau)
-&=\left|\bigl\{z\in\mathbb Z/L\mathbb Z\mid
-  \tau(z)\ne\tau(z+_{\mathbb Z/L\mathbb Z}\bar1)\bigr\}\right|
-&&\bigl(\because\ \blkref{def_intra_row_broken_count}\bigr)\\
-&=\left|\bigl\{z\in\mathbb Z/L\mathbb Z\mid
-  \tau(z)\ne\tau\bigl(\gamma(z)\bigr)\bigr\}\right|
-&&\bigl(\because\ \blkref{def_column_translation}\bigr)\\
-&=|X|
-&&\bigl(\because\ X\text{ の定義}\bigr)
-\end{aligned}`),
                         paragraph([
                           "また ",
                           math(String.raw`y\in\mathbb{Z}/L\mathbb{Z}`),
@@ -51873,8 +51862,14 @@ b_{\mathrm{h}}\bigl(S(\tau)\bigr)
 &&(\because\ \blkref{def_intra_row_broken_count}\ \text{と上の同値})\\
 &=|X|
 &&(\because\ \blkref{claim_column_translation_bijective}\ \text{より}\ \gamma\ \text{は}\ \gamma^{-1}(X)\ \text{から}\ X\ \text{への全単射})\\
+&=\left|\bigl\{z\in\mathbb Z/L\mathbb Z\mid
+  \tau(z)\ne\tau\bigl(\gamma(z)\bigr)\bigr\}\right|
+&&(\because\ X\ \text{の定め方})\\
+&=\left|\bigl\{z\in\mathbb Z/L\mathbb Z\mid
+  \tau(z)\ne\tau(z+_{\mathbb Z/L\mathbb Z}\bar1)\bigr\}\right|
+&&(\because\ \blkref{def_column_translation})\\
 &=b_{\mathrm{h}}(\tau)
-&&(\because\ X\ \text{の定め方})
+&&(\because\ \blkref{def_intra_row_broken_count})
 \end{aligned}`),
                         paragraph([
                           "を得る。",
