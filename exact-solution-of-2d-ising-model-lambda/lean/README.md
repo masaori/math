@@ -47,7 +47,7 @@ lake build
 bash scripts/check-after-build.sh   # 次の五つを同時に起動し、全ての終わりを待つ（作り直しの要るモジュールがあれば始めない。止めるときは本体の番号へ kill を送る。一つだけ打ち直すときは、そのスクリプトを単独で打つ）
 bash scripts/check-no-sorry.sh
 bash scripts/check-concrete-necsuf-separation.sh   # 具体版と必要十分版が互いを参照していないこと（本体はリポジトリ直下の scripts/lean-concrete-necsuf-separation/。既知の違反は concrete-necsuf-separation-ledger.txt。行は減らすだけ）
-bash scripts/connection-to-goal-theorems/check.sh   # 具体版の宣言（必要十分版・導出を除く）が通しの定理 Ising2DLambda.RealEscape.goalTheorems か、本文で主定理を宣言したブロックの具体版（欄 lean: から取る）の依存に入っていること（既知の例外は unconnected-concrete-declarations-ledger.txt。行は減らすだけ）
+bash scripts/connection-to-goal-theorems/check.sh   # 具体版の宣言（必要十分版・導出を除く）が通しの定理 Ising2DLambda.RealEscape.goalTheorems か、本文で主定理を宣言したブロックの具体版（欄 lean: から取る）の依存に入っていること（既知の例外は unconnected-concrete-declarations-ledger.txt。行は減らすだけ）。同じ検査が、具体版の本体に、ほかの宣言を使う値を使わずに捨てる `_` の束縛（`have _h := 補題 …`・`obtain ⟨_, _⟩ := 補題 …`）が無いことも確かめる（既知の例外は discarded-bindings-in-concrete-proofs-ledger.txt）
 bash ../../scripts/lean-concrete-general-theory/check.sh .   # 具体版が mathlib の線型代数の一般論を使っていないこと（本文が「定義せずに用いる」と明示したものは declared-general-theory.txt で許す。既知の違反は concrete-general-theory-ledger.txt。行は減らすだけ）
 ```
 

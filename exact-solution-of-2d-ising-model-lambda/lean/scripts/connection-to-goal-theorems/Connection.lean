@@ -25,7 +25,10 @@ mathlib の定数は Ising2DLambda の定数を使わないので、たどるの
 「具体版の宣言が全て、具体版だけを通って起点に届く」は、この検査の台帳と分離の台帳がともに空のとき成り立つ。
 
 書き出すもの（タブ区切り、一行に一件）: `UNCONNECTED  <宣言>  <モジュール>`、
-数えた宣言のどれも届かないモジュールの `MODULE_WITHOUT_CONNECTED  <モジュール>`、起点の数の `ROOTS  <起点の定数の数>`、最後に `TOTAL  <数えた具体版の宣言の数>`。
+数えた宣言のどれも届かないモジュールの `MODULE_WITHOUT_CONNECTED  <モジュール>`、
+数える宣言とそれから生まれた定数の本体で、使わずに捨てる束縛の `DISCARDED  <宣言>  <形と束縛の名前>  <モジュール>`
+（`discardedBindings`。捨てる束縛の値も依存に数えられるので、依存を作るために置いたものを見つける）、
+起点の数の `ROOTS  <起点の定数の数>`、最後に `TOTAL  <数えた具体版の宣言の数>`。
 -/
 import Ising2DLambda
 open Lean
@@ -104,6 +107,103 @@ def necSufOrDerivationName (u : Name) : Bool :=
     | .str _ last => (last.toLower.splitOn "necsuf").length > 1
     | _ => false
 
+/-- 捨てる名前か。`_` で始まる名前（`have _h`・`obtain ⟨_h, …⟩`）と、`_` から作られて名前で引けない名前
+（`have _ :`・`obtain ⟨_, …⟩`。マクロのスコープを持つ）。 -/
+def discardName (n : Name) : Bool :=
+  n.hasMacroScopes ||
+    match n.eraseMacroScopes with
+    | .str _ s => s.startsWith "_"
+    | _ => false
+
+/-- 項の中の、捨てる名前の束縛で、本体がその束縛を使わないもの。束縛の値は項に残るので、値が使う定数は
+宣言の依存に数えられるが、主張の証明には効いていない。数えるのは、捨てる値が Ising2DLambda のほかの宣言への依存を作るもの
+（`mentions` が真のもの。`discardedValueUsesIsing`）だけである。mathlib の定理だけを使う値や束縛した変数だけの値は、繋がりにも一対一にも数える
+依存を作らない（本文の証明が使わない段を書き、具体版が一対一にそれを写したものもある）。見るのは三つの形である。
+`have`・`let`（`letE`）、`fun` をすぐ値に当てたもの（β 簡約できる適用）、帰納型の `casesOn`（`obtain`・`rcases`）で
+動機が分解する対象に依らず、全ての場合の全てのフィールドが捨てる名前で使われないもの。
+`omega`・`simp` などが仮定として使った束縛は、本体（補助の証明 `_proof_N` への引数を含む）に現れるので数えない。 -/
+partial def discardedBindings (env : Environment) (mentions : Expr → Bool) (e : Expr) :
+    StateM (Std.HashSet Expr × Array (String × String)) Unit := do
+  -- 証明の項は部分項を共有するので、一度見た部分項は見ない（見ないと共有の数だけ指数的に増える）。
+  if (← get).1.contains e then return
+  modify fun (seen, acc) => (seen.insert e, acc)
+  let push (kind : String) (n : String) : StateM (Std.HashSet Expr × Array (String × String)) Unit :=
+    modify fun (seen, acc) => (seen, acc.push (kind, n))
+  match e with
+  | .letE n t v b _ =>
+    if discardName n && !b.hasLooseBVar 0 && mentions v then push "have" (toString n.eraseMacroScopes)
+    discardedBindings env mentions t
+    discardedBindings env mentions v
+    discardedBindings env mentions b
+  | .app .. =>
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    if let .lam n _ b _ := fn then
+      if discardName n && !b.hasLooseBVar 0 && args.size > 0 && mentions args[0]! then
+        push "fun" (toString n.eraseMacroScopes)
+    if let some names := casesOnDiscards fn args then push "casesOn" names
+    discardedBindings env mentions fn
+    for x in args do
+      discardedBindings env mentions x
+  | .lam _ t b _ => discardedBindings env mentions t; discardedBindings env mentions b
+  | .forallE _ t b _ => discardedBindings env mentions t; discardedBindings env mentions b
+  | .mdata _ b => discardedBindings env mentions b
+  | .proj _ _ b => discardedBindings env mentions b
+  | _ => pure ()
+where
+  /-- `I.casesOn` の適用で、全ての場合のフィールドが捨てる名前で使われないなら、フィールドの名前を `,` でつないで返す。 -/
+  casesOnDiscards (fn : Expr) (args : Array Expr) : Option String := do
+    let .const (.str ind "casesOn") _ := fn | none
+    let some (.inductInfo iv) := env.find? ind | none
+    let motivePos := iv.numParams
+    let majorPos := iv.numParams + 1 + iv.numIndices
+    let minorsStart := majorPos + 1
+    guard (args.size ≥ minorsStart + iv.ctors.length)
+    guard (mentions args[majorPos]!)
+    -- 動機が分解する対象に依るなら（`rfl` の置き換えなど）、場合分けは型を変えるので数えない。
+    let mut motive := args[motivePos]!
+    for _ in [0:iv.numIndices + 1] do
+      let .lam _ _ b _ := motive | none
+      motive := b
+    for j in [0:iv.numIndices + 1] do
+      guard (!motive.hasLooseBVar j)
+    let mut names : Array Name := #[]
+    for i in [0:iv.ctors.length] do
+      let some (.ctorInfo cv) := env.find? iv.ctors[i]! | none
+      let mut minor := args[minorsStart + i]!
+      let mut binders : Array Name := #[]
+      for _ in [0:cv.numFields] do
+        let .lam n _ b _ := minor | none
+        binders := binders.push n
+        minor := b
+      -- 本体が使うフィールドがあれば、場合分けは効いている。
+      for j in [0:cv.numFields] do
+        guard (!minor.hasLooseBVar j)
+      for n in binders do
+        guard (discardName n)
+      names := names ++ binders.map Name.eraseMacroScopes
+    guard (names.size > 0)
+    return ", ".intercalate (names.toList.map toString)
+
+/-- 捨てる値が、ほかの Ising2DLambda の宣言への依存を作るか。値の中の Ising2DLambda の定理（宣言 `r` から生まれた
+定数を除く）か、値の頭の Ising2DLambda の定数を数える。値の型の引数に現れる定義（`Qbar` など）は、捨てなくても値の型として
+現れるので数えない。宣言 `r` から生まれた補助の証明（`have _h : P := by simp [補題]` は `r._proof_N` になる）は、その本体を同じ規則で見る。 -/
+partial def discardedValueUsesIsing (env : Environment) (inIsing : Name → Bool) (r : Name) (x : Expr) : Bool :=
+  let isTheorem (c : Name) : Bool := match env.find? c with
+    | some (.thmInfo _) => true
+    | _ => false
+  let headUses := match x.consumeMData.getAppFn with
+    | .const c _ => inIsing c && rootDecl env c != r
+    | _ => false
+  headUses || (x.find? fun y => match y with
+    | .const c _ =>
+      inIsing c &&
+        if rootDecl env c != r then isTheorem c
+        else c != r && match env.find? c with
+          | some (.thmInfo t) => discardedValueUsesIsing env inIsing r t.value
+          | _ => false
+    | _ => false).isSome
+
 def usedConstants (ci : ConstantInfo) : Array Name :=
   ci.type.getUsedConstants ++ match ci with
     | .inductInfo i => i.ctors.toArray
@@ -172,6 +272,15 @@ def usedConstants (ci : ConstantInfo) : Array Name :=
     if necSufOrDerivationName (userName r) then continue
     counted := counted.insert r m
   let out ← IO.FS.Handle.mk (System.FilePath.mk ".lake/connection-to-goal-theorems/unconnected.tsv") .write
+  -- 数える具体版の宣言と、それから生まれた定数（`_proof_N` など）の本体の、捨てる名前の束縛を書き出す。
+  for (n, ci) in env.constants.toList do
+    unless inIsing n do continue
+    let r := rootDecl env n
+    let some m := counted.get? r | continue
+    let some v := ci.value? (allowOpaque := true) | continue
+    let ((), (_, found)) := (discardedBindings env (discardedValueUsesIsing env inIsing r) v).run ({}, #[])
+    for (kind, b) in found do
+      out.putStrLn s!"DISCARDED\t{userName r}\t{kind} {b}\t{m}"
   let mut modulesWithReached : Std.HashSet Name := {}
   let mut modules : Std.HashSet Name := {}
   for (r, m) in counted.toList do
