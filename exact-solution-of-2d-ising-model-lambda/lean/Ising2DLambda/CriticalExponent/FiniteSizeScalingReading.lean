@@ -4,6 +4,7 @@
   人手証明                                                       このファイル
   0 <_R d_1(L) を ρ で送り 0 < ρ(d_1(L))（分子の正値性）          `realizedLeadingDistance_pos`
   1 < ι(L)、log_ℝ の狭義単調性、log_ℝ(1) = 0（分母の正値性）      `latticeSizeCast_pos`・`latticeSizeRealLog_pos`
+  0 < 2·log_ℝ(ι(L))（正の実数どうしの積）                         `scalingDenominator`
   a_ρ(L) := −log_ℝ(ρ(d_1(L))) / (2·log_ℝ(ι(L)))                  `scalingLogRatio`
   「指数 ν を読める」の ε–N 条件                                   `FiniteSizeScalingReads`
 
@@ -48,6 +49,11 @@ theorem latticeSizeRealLog_pos (L : ℕ) (hL : 2 ≤ L) :
   -- 人手証明: log_ℝ(1) = 0（claim_real_logarithm_int_power）
   rwa [realLog_one] at hlt
 
+/-- 分母 `2·log_ℝ(ι(L))` を、正であることと組にして持つ（本文: 分母が零でないことを確かめてから割る）。 -/
+noncomputable def scalingDenominator (L : ℕ) (hL : 2 ≤ L) : PositiveReal :=
+  ⟨2 * realLog ⟨(L : ℝ), latticeSizeCast_pos L hL⟩,
+    mul_pos two_pos (latticeSizeRealLog_pos L hL)⟩
+
 /-- 読みの列 `a_ρ(L) := −log_ℝ(ρ(d_1(L))) / (2·log_ℝ(ι(L)))`。 -/
 noncomputable def scalingLogRatio (base : RealClosedSubfieldData)
     (real : RealClosedRealization base) (s : Qbar) (hs : s * s = 2)
@@ -55,7 +61,7 @@ noncomputable def scalingLogRatio (base : RealClosedSubfieldData)
   haveI : NeZero L := ⟨by omega⟩;
   -(realLog ⟨real.toRingHom (leadingDistance L hL base s hs),
       realizedLeadingDistance_pos base real s hs L hL⟩) /
-    (2 * realLog ⟨(L : ℝ), latticeSizeCast_pos L hL⟩)
+    (scalingDenominator L hL).1
 
 /-- 「実現データ ρ の下で指数 ν を読める」の ε–N 条件。
     量化は ℕ と ℚ の上を走り、実数体に住むのは比較される値だけである。 -/

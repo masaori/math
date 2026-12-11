@@ -109230,6 +109230,7 @@ z_2\cdot z_2+\beta\cdot\beta&=z_3\cdot z_3
                   lean: [
                     "Ising2DLambda.CriticalExponent.realizedLeadingDistance_pos",
                     "Ising2DLambda.CriticalExponent.latticeSizeRealLog_pos",
+                    "Ising2DLambda.CriticalExponent.scalingDenominator",
                     "Ising2DLambda.CriticalExponent.scalingLogRatio",
                     "Ising2DLambda.CriticalExponent.FiniteSizeScalingReads",
                   ],
