@@ -106258,11 +106258,21 @@ f^{\mathrm{per}}(q)
                     math(String.raw`J_q\in\mathbb R`), " を取る。",
                     ref("claim_sequence_lower_set_sup_eq_real_limit"),
                     " をこの列と ", math(String.raw`J_q`), " に適用する。",
+                    ref("def_open_square_free_energy_density"), " と ",
+                    ref("def_periodic_free_energy_density_le_one"), " の上限が定まること（像 ",
+                    math(String.raw`\rho_{\mathbb R}(A^{\mathrm{op}}(q))`), " と ",
+                    math(String.raw`\rho_{\mathbb R}(A^{\mathrm{per}}(q))`),
+                    " が空でなく上に有界であること）は、",
+                    math(String.raw`q\le1`), " なので ", ref("claim_periodic_density_lower_set_eq_open_square_le_one"),
+                    " により ", math(String.raw`A^{\mathrm{per}}(q)=A^{\mathrm{op}}(q)`), " であることと、",
+                    ref("claim_open_square_density_lower_set_nonempty"), " と、",
+                    ref("claim_open_square_density_lower_set_le_upper_bound"), " の上からの評価を ",
+                    ref("claim_rational_log_order_group_realization_monotone"), " で実数へ移したものから従う。",
                   ]),
                   displayMath(String.raw`\begin{aligned}
 f^{\mathrm{per}}(q)
 &=f^{\mathrm{op}}(q)
-&&\bigl(\because\ \blkref{def_periodic_free_energy_density_le_one}\text{ の等式、}0<q\le1\bigr)\\
+&&\bigl(\because\ \blkref{def_periodic_free_energy_density_le_one}\text{ の等式、}0<q\le1\text{、上限が定まることは上の四つの主張}\bigr)\\
 &=\sup\rho_{\mathbb R}(A^{\mathrm{op}}(q))
 &&\bigl(\because\ \blkref{def_open_square_free_energy_density}\bigr)\\
 &=J_q
