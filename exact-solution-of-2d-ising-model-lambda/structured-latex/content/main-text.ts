@@ -897,18 +897,12 @@ v_p(a)-v_p(b)
                                 math(String.raw`\log(q^{\,k})=k\,\log q`),
                                 " が成り立つとすると",
                               ]),
-                              paragraph([
-                                math(String.raw`q\in\mathbb{Q}_{>0}`),
-                                " より ",
-                                math(String.raw`q^{\,k}\in\mathbb{Q}_{>0}`),
-                                " である。",
-                              ]),
                               displayMath(String.raw`\begin{aligned}
 \log\bigl(q^{\,k+1}\bigr)
 &=\log\bigl(q^{\,k}\cdot q\bigr)
 &&\bigl(\because\ \text{冪の定義}\bigr)\\
 &=\log\bigl(q^{\,k}\bigr)+\log q
-&&\bigl(\because\ \blkref{claim_log_additive}\bigr)\\
+&&\bigl(\because\ \blkref{claim_log_additive}\text{ と }q^{\,k},q\in\mathbb{Q}_{>0}\bigr)\\
 &=k\,\log q+\log q
 &&\bigl(\because\ \text{帰納法の仮定}\bigr)\\
 &=k\,\log q+1\,\log q
