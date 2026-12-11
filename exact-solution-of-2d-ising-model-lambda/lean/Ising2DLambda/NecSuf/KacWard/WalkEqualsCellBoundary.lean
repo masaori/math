@@ -28,47 +28,6 @@ private theorem listWeight_sum {E : Type*} [Fintype E] [DecidableEq E]
       funext edge
       simp [add_mul]
 
-/-- Equality of the integer coefficient of every basis edge determines every
-weighted evaluation of a finite walk and a finite family of cell boundaries. -/
-theorem equal_coefficients_equal_weighted_evaluations
-    {E C I : Type*} [Fintype E] [DecidableEq E] [Fintype I]
-    [DecidableEq C] (walk : I → E × Bool) (cells : Finset C)
-    (boundary : C → List (E × Bool))
-    (hcoeff : ∀ edge : E,
-      (∑ i : I, coefficient edge (walk i)) =
-        ∑ cell ∈ cells, ((boundary cell).map (coefficient edge)).sum)
-    (weight : E → ℤ) :
-    (∑ i : I, (1 - 2 * ((walk i).2.toNat : ℤ)) * weight (walk i).1) =
-      ∑ cell ∈ cells,
-        ((boundary cell).map fun occurrence =>
-          (1 - 2 * (occurrence.2.toNat : ℤ)) * weight occurrence.1).sum := by
-  classical
-  calc
-    _ = ∑ i : I, ∑ edge : E,
-          coefficient edge (walk i) * weight edge := by
-            apply Finset.sum_congr rfl
-            intro i _
-            exact occurrenceWeight_sum (walk i) weight
-    _ = ∑ edge : E, ∑ i : I,
-          coefficient edge (walk i) * weight edge := Finset.sum_comm
-    _ = ∑ edge : E, (∑ i : I, coefficient edge (walk i)) * weight edge := by
-          simp [Finset.sum_mul]
-    _ = ∑ edge : E,
-          (∑ cell ∈ cells, ((boundary cell).map (coefficient edge)).sum) *
-            weight edge := by
-          apply Finset.sum_congr rfl
-          intro edge _
-          rw [hcoeff edge]
-    _ = ∑ cell ∈ cells, ∑ edge : E,
-          ((boundary cell).map (coefficient edge)).sum * weight edge := by
-          simp only [Finset.sum_mul]
-          exact Finset.sum_comm
-    _ = _ := by
-          apply Finset.sum_congr rfl
-          intro cell _
-          symm
-          exact listWeight_sum (boundary cell) weight
-
 theorem signed_coefficients_zero_weighted_evaluation
     {E C I : Type*} [Fintype E] [DecidableEq E] [Fintype I]
     [DecidableEq C] (walk : I → E × Bool) (cells : Finset C)

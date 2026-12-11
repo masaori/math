@@ -229,19 +229,6 @@ theorem cycleWords_cover_necSuf {K : Type*} [Fintype K] [LinearOrder K]
   · exact List.mem_map.mpr ⟨m, (Finset.mem_sort _).mpr hm, rfl⟩
   · exact List.mem_map.mpr ⟨r, List.mem_range.mpr hr, by rw [hir]⟩
 
-omit [Fintype J] [LinearOrder J] in
-/-- 各点が代表点の軌道に属し、その軌道を一周期の反復が列挙すれば、
-    代表点の一周期内に各点が現れる。 -/
-theorem cycleMinima_iterate_surjective_necSuf {K : Type*} [Fintype K]
-    (minimum : K → K) (period : K → ℕ) (iterate : ℕ → K → K)
-    (orbit : K → Set K)
-    (hmember : ∀ i, i ∈ orbit (minimum i))
-    (henum : ∀ m i, i ∈ orbit m → ∃ r, r < period m ∧ iterate r m = i)
-    (i : K) :
-    ∃ m ∈ cycleMinimaOf minimum, ∃ r, r < period m ∧ iterate r m = i := by
-  refine ⟨minimum i, (mem_cycleMinimaOf minimum _).mpr ⟨i, rfl⟩, ?_⟩
-  exact henum (minimum i) i (hmember i)
-
 theorem cycleWords_complete_necSuf (mate : J → J)
     (hmate_ne : ∀ e, mate e ≠ e)
     (hmate_inv : ∀ e, mate (mate e) = e)
@@ -302,6 +289,5 @@ theorem cycleWords_complete_necSuf (mate : J → J)
           (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hout', by rw [hyx]; exact hgt⟩), rfl⟩
 
 end Facts
-
 
 end Ising2DLambda.NecSuf.KacWard

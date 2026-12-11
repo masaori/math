@@ -46,17 +46,6 @@ theorem conjOf_eq (z : K) (a b : R) (h : z = ι a + ι b * ω) :
   have hab := (Classical.choose_spec (hdec z)).2 (a, b) h
   simp only [conjOf, ← hab]
 
-include hdec in
-theorem conjOf_add (z w : K) :
-    conjOf ι ω hdec (z + w) = conjOf ι ω hdec z + conjOf ι ω hdec w := by
-  obtain ⟨⟨a, b⟩, hz, _⟩ := hdec z
-  obtain ⟨⟨c, d⟩, hw, _⟩ := hdec w
-  have hzw : z + w = ι (a + c) + ι (b + d) * ω := by
-    rw [hz, hw, map_add, map_add]; ring
-  calc conjOf ι ω hdec (z + w) = ι (a + c) - ι (b + d) * ω := conjOf_eq ι ω hdec _ _ _ hzw
-    _ = conjOf ι ω hdec z + conjOf ι ω hdec w := by
-        rw [conjOf_eq ι ω hdec z a b hz, conjOf_eq ι ω hdec w c d hw, map_add, map_add]; ring
-
 include hω hdec in
 theorem conjOf_mul (z w : K) :
     conjOf ι ω hdec (z * w) = conjOf ι ω hdec z * conjOf ι ω hdec w := by
@@ -81,25 +70,6 @@ theorem conjOf_of_mem (r : R) : conjOf ι ω hdec (ι r) = ι r := by
 include hdec in
 theorem conjOf_one : conjOf ι ω hdec 1 = 1 := by
   simpa using conjOf_of_mem ι ω hdec 1
-
-include hdec in
-theorem conjOf_involutive (z : K) : conjOf ι ω hdec (conjOf ι ω hdec z) = z := by
-  obtain ⟨⟨a, b⟩, hz, _⟩ := hdec z
-  have hc : conjOf ι ω hdec z = ι a + ι (-b) * ω := by
-    rw [conjOf_eq ι ω hdec z a b hz, map_neg]; ring
-  calc conjOf ι ω hdec (conjOf ι ω hdec z) = ι a - ι (-b) * ω := conjOf_eq ι ω hdec _ _ _ hc
-    _ = ι a + ι b * ω := by rw [map_neg]; ring
-    _ = z := hz.symm
-
-include hdec in
-theorem conjOf_bijective : Function.Bijective (conjOf ι ω hdec) := by
-  constructor
-  · intro z w h
-    calc z = conjOf ι ω hdec (conjOf ι ω hdec z) := (conjOf_involutive ι ω hdec z).symm
-      _ = conjOf ι ω hdec (conjOf ι ω hdec w) := by rw [h]
-      _ = w := conjOf_involutive ι ω hdec w
-  · intro z
-    exact ⟨conjOf ι ω hdec z, conjOf_involutive ι ω hdec z⟩
 
 include hω hdec in
 theorem conjOf_pow (z : K) : ∀ m : ℕ, conjOf ι ω hdec (z ^ m) = conjOf ι ω hdec z ^ m := by

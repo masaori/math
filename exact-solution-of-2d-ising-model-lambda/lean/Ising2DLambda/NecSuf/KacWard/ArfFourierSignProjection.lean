@@ -6,8 +6,6 @@ namespace Ising2DLambda.NecSuf.KacWard
 def quadraticParity (a b h v : Bool) : Bool :=
   Bool.xor (Bool.xor (h && v) ((!a) && h)) ((!b) && v)
 
-def arfParity (a b : Bool) : Bool := (!a) && (!b)
-
 def sign (b : Bool) : ℤ := if b then -1 else 1
 
 end Ising2DLambda.NecSuf.KacWard

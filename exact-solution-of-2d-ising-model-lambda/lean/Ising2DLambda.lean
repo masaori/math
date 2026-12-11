@@ -1533,7 +1533,6 @@ import Ising2DLambda.KacWard.OddRayInteriorCellsFromWalkFinite
 import Ising2DLambda.KacWard.InteriorCellsOfWalkEulerNumber
 import Ising2DLambda.KacWard.PlaneSimplePolygonCyclicTurningOfWalk
 import Ising2DLambda.NecSuf.KacWard.EdgeIncidencePartition
-import Ising2DLambda.NecSuf.KacWard.TwoCellEdgeIncidence
 import Ising2DLambda.KacWard.InteriorCellsReachOddVerticalEdgeFromWalk
 import Ising2DLambda.KacWard.InteriorCellReachesWalkSideBand
 import Ising2DLambda.KacWard.PeriodicLiftStepRepetition
@@ -1876,10 +1875,6 @@ import Ising2DLambda.NecSuf.KacWard.AlternatingCycleEnumeration
 import Ising2DLambda.NecSuf.KacWard.AlternatingCycleAtRepresentative
 import Ising2DLambda.KacWard.TaggedDifferenceAlternatingCycle
 import Ising2DLambda.KacWard.TaggedDifferenceAlternatingCycleFromNecSuf
-import Ising2DLambda.NecSuf.KacWard.AlternatingComponentCover
-import Ising2DLambda.NecSuf.KacWard.AlternatingComponentSuccessor
-import Ising2DLambda.NecSuf.KacWard.AlternatingComponentOrbitClosure
-import Ising2DLambda.NecSuf.KacWard.TaggedDifferencePairComponent
 import Ising2DLambda.NecSuf.KacWard.TaggedDifferenceCycleCover
 import Ising2DLambda.KacWard.TaggedDifferenceCycleCover
 import Ising2DLambda.NecSuf.KacWard.TaggedShortPairSuccessor

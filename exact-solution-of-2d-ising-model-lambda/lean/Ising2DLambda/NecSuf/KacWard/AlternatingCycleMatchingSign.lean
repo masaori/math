@@ -106,12 +106,6 @@ variable (F : List J → R)
     IsCompleteWord (u ++ a :: b :: v) → F (u ++ b :: a :: v) = -F (u ++ a :: b :: v))
 include hswap
 
-/-- 列挙の取り替え。具体版の列挙独立性と同じく、既存の前置列付きの帰納法を F へ当てる。 -/
-theorem matchingSignOf_enumeration (D : PerfectMatching J) (l : List (J × J))
-    (hl : IsMatchingPairEnumeration D l) :
-    F (matchingPairWord l) = matchingSignOf F D := by
-  exact matchingValue_enumeration F hswap D l hl
-
 /-- 向き直しの等式。第一端点の集合による向きの選択を必要十分版で行う。 -/
 theorem orientedPairWord_value (D : PerfectMatching J) (l : List (J × J))
     (hc : IsCompleteWord (matchingPairWord l))
