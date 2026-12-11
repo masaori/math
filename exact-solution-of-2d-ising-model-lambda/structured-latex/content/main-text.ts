@@ -4198,6 +4198,7 @@ g_c(a_n)-g_c(a_1)
                       lean: [
                         "Ising2DLambda.KacWard.cyclicShift_adjacent_integer_sum",
                         "Ising2DLambda.NecSuf.KacWard.permutedAdjacentSum_necSuf",
+                        "Ising2DLambda.NecSuf.KacWard.cyclicShiftAdjacentSum_necSuf",
                         "Ising2DLambda.KacWard.cyclicShift_adjacent_integer_sum_from_necSuf",
                       ],
                       verification: ["sagemath/check/cyclic-shift-adjacent-integer-sum"],
@@ -97802,6 +97803,7 @@ const chapter_finite_fourier = defineSection({
                 lean: [
                   "Ising2DLambda.KacWard.twistedModes_subset_doubleRoots",
                   "Ising2DLambda.NecSuf.KacWard.twistedPow_mem_doubleRoots_necSuf",
+                  "Ising2DLambda.NecSuf.KacWard.twistedPow_mem_doubleRoots_of_signPow_necSuf",
                   "Ising2DLambda.KacWard.twistedModes_subset_doubleRoots_from_necSuf",
                 ],
                 statement: [
