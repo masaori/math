@@ -20,8 +20,9 @@
 `claim_rational_exponent_well_defined`（Lean では `rationalExponent_well_defined`）である。
 
 冪の法則の人手証明も Step を持たず、`k` についての帰納法の 2 つの段がそれぞれ一続きの式である。
-このファイルもその形に対応させる（`k = 0` の段が `logRat_one` と `zero_nsmul`、
+このファイルもその形に対応させる（`k = 0` の段が `pow_zero`・`zero_nsmul` と素数ごとの値の計算、
 帰納段の 4 つの等号が `pow_succ`・`logRat_mul`・帰納法の仮定・`succ_nsmul`）。
+`log 1 = 0`（`logRat_one`）は、主張の文の「とくに `k = 0` のとき」どおり `logRat_pow` の `k = 0` から得る。
 人手証明の整数倍 `k log q` は、`k : ℕ` に対する `k • ·`（k 個の和）にあたる。
 `Λ` の整数倍の定義は素数ごとの積なので、両者は素数ごとに同じ値である。
 
@@ -85,20 +86,23 @@ theorem logRat_mul {q₁ q₂ : ℚ} (h₁ : 0 < q₁) (h₂ : 0 < q₂) :
   -- 第 5 の等号。ℤ の加法の可換性と結合性で並べ替える。
   abel
 
-/-- 冪の法則の帰納法の出発点（`k = 0` の段）で使う。`log 1 = 0`。 -/
-lemma logRat_one : logRat 1 = 0 := by
-  refine Finsupp.ext fun p => ?_
-  simp [logRat]
-
 /-- 冪の法則。`log(q^k) = k • log q`。`k` についての帰納法の 2 つの段に対応する。 -/
 theorem logRat_pow {q : ℚ} (hq : 0 < q) : ∀ k : ℕ, logRat (q ^ k) = k • logRat q := by
   intro k
   induction k with
-  | zero => rw [pow_zero, logRat_one, zero_nsmul]
+  | zero =>
+    -- `k = 0` の段。`q^0 = 1` と `0 • log q = 0` を当て、素数ごとに `w_p(1) = v_p(1) - v_p(1) = 0` を見る。
+    rw [pow_zero, zero_nsmul]
+    refine Finsupp.ext fun p => ?_
+    simp [logRat]
   | succ k ih =>
     -- 帰納段の第 1・第 2 の等号。q^(k+1) = q^k · q へ加法性を適用する（正の有理数の積は正の有理数）。
     rw [pow_succ, logRat_mul (pow_pos hq k) hq]
     -- 帰納段の第 3・第 4 の等号。帰納法の仮定を代入し、k • g + g = (k+1) • g で括る。
     rw [ih, succ_nsmul]
+
+/-- 冪の法則の主張が「とくに」と述べる `k = 0` の場合。`log 1 = log(1^0) = 0 • log 1 = 0`。 -/
+lemma logRat_one : logRat 1 = 0 := by
+  simpa using logRat_pow (q := 1) one_pos 0
 
 end Ising2DLambda.FreeEntropy

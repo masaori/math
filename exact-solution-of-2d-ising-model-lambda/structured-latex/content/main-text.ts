@@ -829,7 +829,6 @@ v_p(a)-v_p(b)
                             habitat: "Lambda",
                             lean: [
                               "Ising2DLambda.FreeEntropy.logRat_pow",
-                              "Ising2DLambda.FreeEntropy.logRat_one",
                               "Ising2DLambda.FreeEntropy.logRat_pow_from_necSuf",
                               "Ising2DLambda.NecSuf.FreeEntropy.map_pow_eq_nsmul",
                             ],
