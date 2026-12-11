@@ -47,15 +47,6 @@ theorem realClosedSubfieldData_exists : Nonempty RealClosedSubfieldData := by
   obtain ⟨data⟩ := realClosedSubfield_exists s hs'
   exact ⟨data.toRealClosedSubfieldData⟩
 
-/-- `theorem_periodic_density_onsager_integral` の具体版から実閉部分体のデータの引数を外したもの:
-`f^per(q) = I_q`。 -/
-theorem periodicFreeEnergyDensity_eq_dispersionIntegral_withoutRealClosedData
-    (q : ℚ) (hq0 : 0 < q) (hq1 : q < 1) :
-    periodicFreeEnergyDensity q = dispersionIntegral q hq0 hq1 := by
-  obtain ⟨data⟩ := realClosedSubfieldData_exists
-  obtain ⟨z, hz4⟩ := eighthRoot_exists
-  exact periodicFreeEnergyDensity_eq_dispersionIntegral data z hz4 q hq0 hq1
-
 /-- `claim_periodic_density_sequence_real_limit_onsager_integral` の具体版から実閉部分体のデータの引数を外したもの:
 `ρ(Ψ_L(q)) → I_q`。 -/
 theorem tendsto_periodicDensitySequence_dispersionIntegral_withoutRealClosedData
@@ -66,15 +57,31 @@ theorem tendsto_periodicDensitySequence_dispersionIntegral_withoutRealClosedData
   obtain ⟨z, hz4⟩ := eighthRoot_exists
   exact tendsto_periodicDensitySequence_dispersionIntegral data z hz4 q hq0 hq1
 
+/-- `theorem_periodic_density_onsager_integral` の具体版から実閉部分体のデータの引数を外したもの:
+`f^per(q) = I_q`。 -/
+theorem periodicFreeEnergyDensity_eq_dispersionIntegral_withoutRealClosedData
+    (q : ℚ) (hq0 : 0 < q) (hq1 : q < 1) :
+    periodicFreeEnergyDensity q = dispersionIntegral q hq0 hq1 :=
+  -- claim_periodic_density_sequence_real_limit_onsager_integral と、上限の段
+  periodicFreeEnergyDensity_eq_of_tendsto q _
+    (tendsto_periodicDensitySequence_dispersionIntegral_withoutRealClosedData q hq0 hq1)
+
 /-- `theorem_open_square_density_real_limit_onsager_integral` の具体版から実閉部分体のデータの引数を外したもの:
 `ρ(Ψ^op_L(q)) → I_q`。 -/
 theorem tendsto_openSquareDensitySequence_dispersionIntegral_withoutRealClosedData
     (q : ℚ) (hq0 : 0 < q) (hq1 : q < 1) :
     Tendsto (fun L => realizeRational (openSquareDensitySequence q L)) atTop
       (𝓝 (dispersionIntegral q hq0 hq1)) := by
-  obtain ⟨data⟩ := realClosedSubfieldData_exists
-  obtain ⟨z, hz4⟩ := eighthRoot_exists
-  exact tendsto_openSquareDensitySequence_dispersionIntegral data z hz4 q hq0 hq1
+  -- claim_open_square_real_limit_eq_periodic_density（q < 1 なので q ≤ 1）
+  obtain ⟨J, hlim, hJ⟩ :=
+    openSquare_realLimit_eq_periodicFreeEnergyDensity_of_le_one hq0 (le_of_lt hq1)
+  have hJI : J = dispersionIntegral q hq0 hq1 := by
+    calc J = periodicFreeEnergyDensity q := hJ.symm
+      -- theorem_periodic_density_onsager_integral
+      _ = dispersionIntegral q hq0 hq1 :=
+          periodicFreeEnergyDensity_eq_dispersionIntegral_withoutRealClosedData q hq0 hq1
+  rw [← hJI]
+  exact hlim
 
 /-- `claim_onsager_hyperbolic_integral_form` の具体版から実閉部分体のデータの引数を外したもの。 -/
 theorem periodicFreeEnergyDensity_onsagerForm_withoutRealClosedData
