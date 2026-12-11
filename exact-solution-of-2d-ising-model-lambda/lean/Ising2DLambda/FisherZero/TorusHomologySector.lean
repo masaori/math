@@ -31,7 +31,9 @@ def IsInTorusHomologySector (L : ℕ) [NeZero L] (A : Finset (Edge L))
 theorem torusHomologySector_unique (L : ℕ) [NeZero L]
     (A : Finset (Edge L)) (hEven : IsEvenEdgeSubset L A) :
     ∃! sector : Fin 2 × Fin 2, IsInTorusHomologySector L A sector := by
-  refine ⟨torusHomologySector L A, ⟨hEven, rfl⟩, ?_⟩
+  -- 存在: 本文どおり組を二つの巻き付き偶奇 `(ε_h(A), ε_v(A))` に取る。
+  refine ⟨(horizontalWindingParity L A, verticalWindingParity L A), ⟨hEven, rfl⟩, ?_⟩
+  -- 一意性: セクターの定義の第二成分から、別の組の各成分は二つの巻き付き偶奇に等しい。
   intro sector hsector
   exact hsector.2.symm
 

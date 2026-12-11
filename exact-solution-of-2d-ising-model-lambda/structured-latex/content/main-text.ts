@@ -64948,12 +64948,12 @@ const chapter_fisher_zero = defineSection({
                     ]),
                     displayMath(String.raw`Z_L\ne0,\qquad \mathrm{Ev}^{F}_{\xi}(Z_L)=0`),
                     paragraph([
-                      "が成り立つ。したがって ", math(String.raw`\xi\in\overline{\mathbb{Q}}`),
-                      " は整数係数、したがって有理数係数の零でない多項式の根という意味で代数的である。",
+                      "が成り立つ（", math(String.raw`Z_L`), " は ", ref("def_partition_polynomial"), "、", math(String.raw`\mathrm{Ev}^{F}_{\xi}`), " は ", ref("def_qbar_polynomial_evaluation"), "）。したがって ", math(String.raw`\xi\in\overline{\mathbb{Q}}`),
+                      "（", ref("def_algebraic_numbers"), "）は整数係数、したがって有理数係数の零でない多項式の根という意味で代数的である。",
                     ]),
                   ],
                   proof: [
-                    paragraph(["まず ", math(String.raw`Z_L`), " が零多項式でないことを確かめる。"]),
+                    paragraph(["まず ", math(String.raw`Z_L`), " が零多項式でないことを確かめる（", math(String.raw`\Omega_L(m)`), " は ", ref("def_multiplicity"), "）。"]),
                     displayMath(String.raw`\begin{aligned}
 Z_L(1)
 &=\sum_{m=0}^{2L^2}\Omega_L(m)\,1^{m}
@@ -65039,8 +65039,9 @@ Z_L(1)
                       verification: ["sagemath/check/global-spin-reversal-broken-edge"],
                       statement: [
                         paragraph([
-                          math(String.raw`L\ge1`), "、", math(String.raw`\sigma\in\Sigma_L`), "、",
-                          math(String.raw`e\in E_L`), " を任意に取る。このとき",
+                          math(String.raw`L\ge1`), "、", math(String.raw`\sigma\in\Sigma_L`), "（", ref("def_configuration"), "）、",
+                          math(String.raw`e\in E_L`), "（", ref("def_lattice"), "）を任意に取る。端点写像 ",
+                          math(String.raw`\partial_0,\partial_1`), " は ", ref("def_boundary_maps"), " である。このとき",
                         ]),
                         displayMath(String.raw`\bigl(\nu_L(\sigma)\bigr)(\partial_0(e))\ne\bigl(\nu_L(\sigma)\bigr)(\partial_1(e))
 \quad\Longleftrightarrow\quad
@@ -65083,7 +65084,7 @@ Z_L(1)
                       statement: [
                         paragraph([
                           math(String.raw`L\ge1`), " とし、配位 ", math(String.raw`\sigma,\tau\in\Sigma_L`),
-                          " を任意に取る。すべての辺 ", math(String.raw`e\in E_L`), " について",
+                          "（", ref("def_configuration"), "）を任意に取る。すべての辺 ", math(String.raw`e\in E_L`), "（", ref("def_lattice"), "）について",
                         ]),
                         displayMath(String.raw`\sigma(\partial_0(e))\ne\sigma(\partial_1(e))
 \quad\Longleftrightarrow\quad
@@ -65105,6 +65106,10 @@ Z_L(1)
                         paragraph([
                           math(String.raw`(i,j)\in V_L`), " を任意に取り、自然数の代表 ",
                           math(String.raw`s(i),s(j)\in\{0,1,\dots,L-1\}`), " を用いる。",
+                          ref("def_edge_numbering"), " の横辺 ", math(String.raw`n_{\mathrm h}(k,l)`), " の端点は ",
+                          math(String.raw`(k,l)`), " と ", math(String.raw`(k,l+_{\mathbb Z/L\mathbb Z}\bar1)`), "、縦辺 ",
+                          math(String.raw`n_{\mathrm v}(k,l)`), " の端点は ", math(String.raw`(k,l)`), " と ",
+                          math(String.raw`(k+_{\mathbb Z/L\mathbb Z}\bar1,l)`), " である（", ref("def_boundary_maps"), "）。",
                         ]),
                         displayMath(String.raw`C((i,j))\quad\Longleftrightarrow\quad C((0,0))
 \qquad(\because\ \blkref{claim_edge_row_partition}\text{ の横辺を }s(j)\text{ 回、縦辺を }s(i)\text{ 回たどる二つの帰納法})`),
@@ -65232,9 +65237,9 @@ Z_L(1)
                   ],
                   proof: [
                     paragraph([
-                      math(String.raw`B\in\mathfrak{B}_L`), " を任意に取り、",
+                      math(String.raw`B\in\mathfrak{B}_L`), "（", ref("def_attainable_broken_edge_sets"), "）を任意に取り、",
                       math(String.raw`\mathcal{B}_L(\sigma)=B`), " を満たす ", math(String.raw`\sigma\in\Sigma_L`),
-                      " を一つ取る。", math(String.raw`B`), " の原像を",
+                      "（", ref("def_configuration"), "）を一つ取る。", math(String.raw`B`), " の原像を",
                     ]),
                     displayMath(String.raw`\Sigma_L(B):=\left\{\,\tau\in\Sigma_L\ \middle|\ \mathcal{B}_L(\tau)=B\,\right\}`),
                     paragraph(["と書く。"]),
@@ -65245,7 +65250,7 @@ Z_L(1)
 &=B&&\bigl(\because\ \mathcal{B}_L(\sigma)=B\bigr)
 \end{aligned}`),
                     paragraph([
-                      "である。また、", math(String.raw`(0,0)\in V_L`), " で ",
+                      "である。また、", math(String.raw`(0,0)\in V_L`), "（", ref("def_lattice"), "）で ",
                       math(String.raw`\sigma((0,0))\in\{+1,-1\}`), " なので、",
                     ]),
                     displayMath(String.raw`\begin{aligned}
@@ -65276,7 +65281,7 @@ Z_L(1)
 &=2
 &&\bigl(\because\ \nu_L(\sigma)\ne\sigma\bigr)
 \end{aligned}`),
-                    paragraph(["を得る。したがって有限和を ", math(String.raw`\mathcal{B}_L`), " の値ごとにまとめると"]),
+                    paragraph(["を得る。したがって有限和を ", math(String.raw`\mathcal{B}_L`), " の値ごとにまとめると（端点写像 ", math(String.raw`\partial_0,\partial_1`), " は ", ref("def_boundary_maps"), "）"]),
                     displayMath(String.raw`\begin{aligned}
 Z_L
 &=\sum_{\tau\in\Sigma_L}x^{\,b(\tau)}
@@ -65425,7 +65430,7 @@ Z_L
                         paragraph(["が成り立つ。"]),
                       ],
                       proof: [
-                        paragraph([ref("def_edge_subset_incidence_count"), " と有限積の可換則より、任意の配位 ", math(String.raw`\sigma\in\Sigma_L`), " について"]),
+                        paragraph([ref("def_edge_subset_incidence_count"), " と有限積の可換則より、任意の配位 ", math(String.raw`\sigma\in\Sigma_L`), "（", ref("def_configuration"), "）について（端点写像 ", math(String.raw`\partial_0,\partial_1`), " は ", ref("def_boundary_maps"), "）"]),
                         displayMath(String.raw`\begin{aligned}
 \prod_{e\in A}\sigma(\partial_0(e))\sigma(\partial_1(e))
 &=\prod_{v\in V_L}\sigma(v)^{d_A(v)}
@@ -65535,8 +65540,8 @@ S_L(A)
                   ],
                   proof: [
                     paragraph([
-                      math(String.raw`\sigma\in\Sigma_L`), " と ", math(String.raw`e\in E_L`),
-                      " を任意に取る。辺の両端のスピンの積は、辺が破れていなければ ", math(String.raw`1`),
+                      math(String.raw`\sigma\in\Sigma_L`), "（", ref("def_configuration"), "）と ", math(String.raw`e\in E_L`),
+                      " を任意に取る。辺の両端（", ref("def_boundary_maps"), " の ", math(String.raw`\partial_0(e),\partial_1(e)`), "）のスピンの積は、辺が破れていなければ ", math(String.raw`1`),
                       "、破れていれば ", math(String.raw`-1`), " なので、",
                     ]),
                     displayMath(String.raw`(1+x)+(1-x)\sigma(\partial_0(e))\sigma(\partial_1(e))
@@ -65583,7 +65588,7 @@ S_L(A)
 &=2^{2L^2}x^{|\mathcal B_L(\sigma)|}
 &&(\because\ \blkref{def_lattice})\\
 &=2^{2L^2}x^{b(\sigma)}
-&&(\because\ \blkref{def_broken_edge_set})
+&&(\because\ \blkref{def_broken_edge_set},\ \blkref{def_broken_bond_count})
 \end{aligned}`),
                     paragraph(["となる。全配位について足すと"]),
                     displayMath(String.raw`\begin{aligned}
@@ -65636,7 +65641,7 @@ S_L(A)
 &&(\because\ \blkref{def_edge_subset_spin_sum})\\
 &=\sum_{A\subseteq E_L}(1+x)^{2L^2-|A|}(1-x)^{|A|}
 \begin{cases}2^{L^2},&\operatorname{Even}_L(A),\\0,&\neg\operatorname{Even}_L(A)\end{cases}
-&&(\because\ \blkref{claim_even_subgraph_spin_sum})\\
+&&(\because\ \blkref{claim_even_subgraph_spin_sum},\ \operatorname{Even}_L\text{ は }\blkref{def_even_edge_subset})\\
 &=\sum_{\substack{A\subseteq E_L\\ \operatorname{Even}_L(A)}}
 (1+x)^{2L^2-|A|}(1-x)^{|A|}2^{L^2}
 &&(\because\ \text{零の項を有限和から除く})\\
@@ -65766,7 +65771,7 @@ C_{L,\mathrm{v}}:=\{n_{\mathrm{v}}(\operatorname{red}(-1),j)\mid j\in\mathbb{Z}/
                       statement: [
                         paragraph([
                           math(String.raw`L\ge1`), " とする。任意の偶部分グラフ ", math(String.raw`A\subseteq E_L`),
-                          " に対し、", math(String.raw`A\in\mathcal{E}^{a,b}_L`), " を満たす組 ",
+                          "（偶部分グラフは ", ref("def_even_edge_subset"), "、", math(String.raw`E_L`), " は ", ref("def_lattice"), "）に対し、", math(String.raw`A\in\mathcal{E}^{a,b}_L`), " を満たす組 ",
                           math(String.raw`(a,b)\in\{0,1\}\times\{0,1\}`), " がただ一つ存在する。",
                         ]),
                       ],
@@ -65842,7 +65847,7 @@ b'&=\varepsilon_{L,\mathrm{v}}(A)
                       statement: [
                         paragraph([
                           math(String.raw`L\ge1`), " とする。写像 ", math(String.raw`\delta_L:E_L\to E_L`),
-                          " は全単射である。",
+                          "（", math(String.raw`E_L`), " は ", ref("def_lattice"), "）は全単射である。",
                         ]),
                       ],
                       proof: [
@@ -65918,14 +65923,14 @@ b'&=\varepsilon_{L,\mathrm{v}}(A)
                       statement: [
                         paragraph([
                           math(String.raw`L\ge1`), " とし、配位 ", math(String.raw`\sigma\in\Sigma_L`),
-                          " を任意に取る。破れた辺集合の双対像を",
+                          "（", ref("def_configuration"), "）を任意に取る。破れた辺集合の双対像を",
                         ]),
                         displayMath(String.raw`A_\sigma:=\delta_L\bigl(\mathcal{B}_L(\sigma)\bigr)\subseteq E_L`),
                         paragraph(["と置く。このとき ", math(String.raw`\operatorname{Even}_L(A_\sigma)`), " である。"]),
                       ],
                       proof: [
                         paragraph([
-                          "頂点 ", math(String.raw`(i,j)\in V_L`), " を任意に取る。辺 ", math(String.raw`e\in E_L`),
+                          "頂点 ", math(String.raw`(i,j)\in V_L`), "（", ref("def_lattice"), "）を任意に取る。辺 ", math(String.raw`e\in E_L`),
                           " について、", math(String.raw`e\in A_\sigma`), " ならば ", math(String.raw`a_\sigma(e):=1`),
                           "、そうでなければ ", math(String.raw`a_\sigma(e):=0`), " と定める。また、",
                           math(String.raw`e\in\mathcal{B}_L(\sigma)`), " ならば ", math(String.raw`q_\sigma(e):=1`),
@@ -65937,7 +65942,8 @@ b'&=\varepsilon_{L,\mathrm{v}}(A)
 \quad\bigl(\because\ \blkref{def_broken_edge_set},\ \sigma\ \text{の値は }+1\text{ または }-1\bigr)`),
                         paragraph([
                           ref("def_edge_subset_incidence_count"), " と ", ref("def_dual_edge_map"), " を順に開き、",
-                          ref("claim_dual_edge_map_bijective"), " により双対辺の唯一の原像を取ると",
+                          ref("claim_dual_edge_map_bijective"), " により双対辺の唯一の原像を取る。辺の番号 ",
+                          math(String.raw`n_{\mathrm h},n_{\mathrm v}`), " は ", ref("def_edge_numbering"), " である。すると",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 d_{A_\sigma}(i,j)
@@ -66042,7 +66048,7 @@ s_0,s_1,s_2,s_3\in\{+1,-1\}\subset\mathbb Z
                       statement: [
                         paragraph([
                           math(String.raw`L\ge1`), " とし、配位 ", math(String.raw`\sigma\in\Sigma_L`),
-                          " を任意に取る。", ref("claim_dual_broken_edges_even"), " の辺集合 ",
+                          "（", ref("def_configuration"), "）を任意に取る。", ref("claim_dual_broken_edges_even"), " の辺集合 ",
                           math(String.raw`A_\sigma=\delta_L(\mathcal{B}_L(\sigma))`), " について",
                         ]),
                         displayMath(String.raw`\varepsilon_{L,\mathrm h}(A_\sigma)=0,\qquad
@@ -66058,14 +66064,15 @@ s_0,s_1,s_2,s_3\in\{+1,-1\}\subset\mathbb Z
                           " と書く。", ref("def_broken_edge_set"), " の指示関数 ",
                           math(String.raw`q_\sigma:E_L\to\{0,1\}\subset\mathbb N`), " について、任意の辺 ",
                           math(String.raw`e\in E_L`), " の両端点を ",
-                          math(String.raw`v,w\in V_L`), " とすると、四つの符号の組ごとに",
+                          math(String.raw`v,w\in V_L`), "（", ref("def_lattice"), "）とすると、四つの符号の組ごとに",
                         ]),
                         displayMath(String.raw`q_\sigma(e)
 =\bigl(c(\sigma(v))+c(\sigma(w))\bigr)\bmod2
 \quad\bigl(\because\ \blkref{def_broken_edge_set}\text{ と二値の符号化の定義}\bigr)`),
                         paragraph([
                           "である。双対辺写像の定義を開くと、横向き境界を横切る双対辺の唯一の原像は、",
-                          "列 ", math(String.raw`\operatorname{red}(-1)`), " に並ぶ縦向き辺である。",
+                          "列 ", math(String.raw`\operatorname{red}(-1)`), " に並ぶ縦向き辺である（辺の番号 ",
+                          math(String.raw`n_{\mathrm h},n_{\mathrm v}`), " は ", ref("def_edge_numbering"), "）。",
                           "以下の ", math(String.raw`i,j`), " は ", math(String.raw`\mathbb Z/L\mathbb Z`),
                           " 全体を走り、頂点座標の加減法はこの剰余類の加減法を表す。",
                         ]),
@@ -66126,7 +66133,8 @@ s_0,s_1,s_2,s_3\in\{+1,-1\}\subset\mathbb Z
 &=0
 &&\bigl(\because\ \text{二の倍数の二で割った余りは零}\bigr).
 \end{aligned}`),
-                        paragraph([ref("claim_dual_broken_edges_even"), " と ", ref("def_torus_homology_sector"),
+                        paragraph([ref("claim_dual_broken_edges_even"), " の ", math(String.raw`\operatorname{Even}_L(A_\sigma)`),
+                          "（", ref("def_even_edge_subset"), "）と ", ref("def_torus_homology_sector"),
                           " より ", math(String.raw`A_\sigma\in\mathcal E_L^{0,0}`),
                           " である。全過程は有限集合・二値・自然数の偶奇だけで閉じる。" ]),
                       ],
@@ -67017,8 +67025,8 @@ e\in\mathcal B_L(\sigma_A)
                           math(String.raw`B\in\mathfrak{B}_L`), " を任意に取る。",
                           ref("def_attainable_broken_edge_sets"), " より、",
                           math(String.raw`\mathcal{B}_L(\sigma)=B`), " を満たす配位 ",
-                          math(String.raw`\sigma\in\Sigma_L`), " が存在する。", math(String.raw`A_\sigma:=\delta_L(\mathcal B_L(\sigma))\subseteq E_L`),
-                          " と置く。偶性と巻き付き偶奇をそれぞれ明示すると、",
+                          math(String.raw`\sigma\in\Sigma_L`), "（", ref("def_configuration"), "）が存在する。", math(String.raw`A_\sigma:=\delta_L(\mathcal B_L(\sigma))\subseteq E_L`),
+                          "（", ref("def_dual_edge_map"), "、", ref("def_broken_edge_set"), "、", ref("def_lattice"), "）と置く。偶性（", ref("def_even_edge_subset"), "）と巻き付き偶奇をそれぞれ明示すると、",
                         ]),
                         displayMath(String.raw`\operatorname{Even}_L(A_\sigma)
 \qquad\bigl(\because\ \blkref{claim_dual_broken_edges_even}\bigr),`),
@@ -67111,7 +67119,7 @@ e\in\mathcal B_L(\sigma_A)
                     paragraph([math(String.raw`L\ge1`), " とする。このとき ", math(String.raw`\mathbb{Z}[x]`), " の中で"]),
                     displayMath(String.raw`Z_L=2G^{0,0}_L`),
                     paragraph([
-                      "が成り立つ。分配多項式は自明セクターの生成多項式の二倍であり、",
+                      "が成り立つ（", math(String.raw`Z_L`), " は ", ref("def_partition_polynomial"), "）。分配多項式は自明セクターの生成多項式の二倍であり、",
                       "温度や指数関数を導入せず、二つの有限な数え上げ多項式の等式として述べている。",
                     ]),
                   ],
@@ -67120,7 +67128,7 @@ e\in\mathcal B_L(\sigma_A)
                       math(String.raw`L\in\mathbb N,\ L\ge1`), " を固定する。", ref("def_attainable_broken_edge_sets"), " の各 ",
                       math(String.raw`B\in\mathfrak{B}_L`), " をその ", ref("def_dual_edge_map"),
                       " による像へ送る対応を ", math(String.raw`\Xi_L(B):=\delta_L(B)\subseteq E_L`),
-                      " と書く。部分集合に対する ", math(String.raw`\delta_L^{-1}`),
+                      "（", ref("def_lattice"), "）と書く。部分集合に対する ", math(String.raw`\delta_L^{-1}`),
                       " は、", ref("claim_dual_edge_map_bijective"), " の逆写像による像を表す。終域と全射性は",
                     ]),
                     displayMath(String.raw`\begin{aligned}
@@ -67237,12 +67245,12 @@ Z_L
                     paragraph([
                       math(String.raw`L\in\mathbb N,\ L\ge1`), " を固定し、和の添字の集合を確かめる。",
                       "任意の組 ", math(String.raw`(a,b)\in\{0,1\}\times\{0,1\}`),
-                      " と辺の部分集合 ", math(String.raw`A\subseteq E_L`), " に対して、",
+                      " と辺の部分集合 ", math(String.raw`A\subseteq E_L`), "（", ref("def_lattice"), "）に対して、",
                     ]),
                     displayMath(String.raw`A\in\mathcal E_L^{a,b}\ \Longrightarrow\ \operatorname{Even}_L(A)
 \qquad\bigl(\because\ \blkref{def_torus_homology_sector}\bigr).`),
                     paragraph([
-                      "逆に、", math(String.raw`\operatorname{Even}_L(A)`), " を満たす任意の ",
+                      "逆に、", math(String.raw`\operatorname{Even}_L(A)`), "（", ref("def_even_edge_subset"), "）を満たす任意の ",
                       math(String.raw`A\subseteq E_L`), " に対して、",
                     ]),
                     displayMath(String.raw`\exists!\,(a,b)\in\{0,1\}\times\{0,1\},\quad A\in\mathcal E_L^{a,b}
@@ -68405,7 +68413,7 @@ Z_L(x_c)
                           " とし、値 ",
                           math(String.raw`\xi:=\sum_{m=0}^{2L^2}j(\nu(\Omega_L(m)))\,x_c^m\in\overline{\mathbb Q}`),
                           " と置く。有限和・積・冪は代数的数体の演算であり、",
-                          math(String.raw`m\in\mathbb N`), " である。係数組の零は有理数の零とする。",
+                          math(String.raw`m\in\mathbb N`), " である（", math(String.raw`Z_L`), " は ", ref("def_partition_polynomial"), "、", math(String.raw`\Omega_L(m)`), " は ", ref("def_multiplicity"), "）。係数組の零は有理数の零とする。",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \mathrm{Ev}^{F}_{x_c}(Z_L)
@@ -68419,7 +68427,7 @@ Z_L(x_c)
 &&\bigl(\because\ \blkref{claim_critical_partition_value_mem_positive_cone}\bigr)\\
 \xi
 &\in Q_s
-&&\bigl(\because\ \xi\in P_s,\ \blkref{def_quadratic_positive_cone}\bigr)
+&&\bigl(\because\ \xi\in P_s,\ \blkref{def_quadratic_positive_cone},\ \blkref{def_quadratic_field_set}\bigr)
 \end{aligned}`),
                         paragraph([
                           "組 ", math(String.raw`(a,b):=\mathrm{rep}_s(\xi)\in\mathbb Q\times\mathbb Q`),
@@ -69577,7 +69585,9 @@ H^{a,b}_L(q)
                           math(String.raw`\mathrm{KW}(q)`),
                           " は ",
                           math(String.raw`\mathbb{Q}`),
-                          " の元である。以下の式変形はすべて ",
+                          " の元である。",
+                          math(String.raw`H_L`), " は ", ref("def_high_temperature_polynomial"), "、",
+                          math(String.raw`H^{a,b}_L`), " は ", ref("def_high_temperature_sector_polynomial"), " である。以下の式変形はすべて ",
                           math(String.raw`\mathbb{Q}`),
                           " の等式である。",
                         ]),
@@ -69699,7 +69709,7 @@ H^{a,b}_L(q)
                       ref("claim_value_at_rational_is_positive"),
                       " により ",
                       math(String.raw`Z_L(q)\in\mathbb{Q}_{>0}`),
-                      " であり、正の有理数どうしの積は正なので ",
+                      "（", math(String.raw`Z_L`), " は ", ref("def_partition_polynomial"), "）であり、正の有理数どうしの積は正なので ",
                       math(String.raw`2^{L^2}\cdot Z_L(q)\in\mathbb{Q}_{>0}`),
                       " である。最後に ",
                       math(String.raw`0<S`),
@@ -69720,7 +69730,7 @@ L^2\,\ell_2+\Phi_L(q)
 &=L^2\,\ell_2+\log Z_L(q)
 &&\bigl(\because\ \blkref{def_finite_free_entropy}\bigr)\\
 &=L^2\,\log2+\log Z_L(q)
-&&\bigl(\because\ 2\ \text{は素数なので}\ \log2=\ell_2\ \text{（}\blkref{def_rational_log}\text{）}\bigr)\\
+&&\bigl(\because\ 2\ \text{は素数なので}\ v_2(2)=1,\ p\ne2\ \text{で}\ v_p(2)=0\ \text{（}\blkref{def_prime_exponent}\text{）、}\log2=\ell_2\ \text{（}\blkref{def_rational_log}\text{）}\bigr)\\
 &=\log\bigl(2^{L^2}\bigr)+\log Z_L(q)
 &&\bigl(\because\ \blkref{claim_log_power}\bigr)\\
 &=\log\bigl(2^{L^2}\cdot Z_L(q)\bigr)
