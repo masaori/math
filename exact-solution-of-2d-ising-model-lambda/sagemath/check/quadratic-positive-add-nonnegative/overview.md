@@ -2,7 +2,7 @@
 
 **対象ラベル**: `claim_quadratic_positive_add_nonnegative`
 
-本文の証明24行を一行一ファイルで検算する。`QQ` と `QQbar` の厳密計算を使い、
+本文の証明16行を一行一ファイルで検算する。`QQ` と `QQbar` の厳密計算を使い、
 浮動小数点や実数体の順序は使わない。
 
 ## 標本と背理法の扱い
@@ -31,18 +31,10 @@
 | `check_first_addition_monotone.sage` | $a+0\le a+a'$ | 対象係数は符号付き標本、他方の加数は非負標本 | PASS（2026-10-11） | 276 |
 | `check_first_sum_zero.sage` | $a+a'=0$ | 対象係数を符号付き標本から取り、他方をその加法逆元とする | PASS（2026-10-11） | 23 |
 | `check_first_antisymmetry.sage` | $a=0$ | 零以下かつ非負の標本（零のみ） | PASS（2026-10-11） | 1 |
-| `check_first_prime_zero_identity.sage` | $a'=0+a'$ | 対象係数を符号付き標本から取る | PASS（2026-10-11） | 23 |
-| `check_first_prime_addition_monotone.sage` | $0+a'\le a+a'$ | 対象係数は符号付き標本、他方の加数は非負標本 | PASS（2026-10-11） | 276 |
-| `check_first_prime_sum_zero.sage` | $a+a'=0$ | 対象係数を符号付き標本から取り、他方をその加法逆元とする | PASS（2026-10-11） | 23 |
-| `check_first_prime_antisymmetry.sage` | $a'=0$ | 零以下かつ非負の標本（零のみ） | PASS（2026-10-11） | 1 |
 | `check_second_zero_identity.sage` | $b=b+0$ | 対象係数を符号付き標本から取る | PASS（2026-10-11） | 23 |
 | `check_second_addition_monotone.sage` | $b+0\le b+b'$ | 対象係数は符号付き標本、他方の加数は非負標本 | PASS（2026-10-11） | 276 |
 | `check_second_sum_zero.sage` | $b+b'=0$ | 対象係数を符号付き標本から取り、他方をその加法逆元とする | PASS（2026-10-11） | 23 |
 | `check_second_antisymmetry.sage` | $b=0$ | 零以下かつ非負の標本（零のみ） | PASS（2026-10-11） | 1 |
-| `check_second_prime_zero_identity.sage` | $b'=0+b'$ | 対象係数を符号付き標本から取る | PASS（2026-10-11） | 23 |
-| `check_second_prime_addition_monotone.sage` | $0+b'\le b+b'$ | 対象係数は符号付き標本、他方の加数は非負標本 | PASS（2026-10-11） | 276 |
-| `check_second_prime_sum_zero.sage` | $b+b'=0$ | 対象係数を符号付き標本から取り、他方をその加法逆元とする | PASS（2026-10-11） | 23 |
-| `check_second_prime_antisymmetry.sage` | $b'=0$ | 零以下かつ非負の標本（零のみ） | PASS（2026-10-11） | 1 |
 | `check_pair_zero.sage` | $(a,b)=(0,0)$ | 各成分が零である一組 | PASS（2026-10-11） | 1 |
 | `check_sum_pair_nonzero.sage` | $(a+a',b+b')\ne(0,0)$ | 四係数を非負標本から取り、両入力組を非零とする | PASS（2026-10-11） | 20,449 |
 | `check_positive_cone_membership.sage` | $\xi+\eta\in P_s$ | 非負標本の四係数・両入力組非零・s の両根 | PASS（2026-10-11） | 40,898 |
@@ -51,9 +43,10 @@
 
 - 2026-08-14: 既存の `sage check.sage` が成功。
 - 2026-10-11: 行別24本104,884確認と既存統合検算3,744,225組がすべて成功。既存の `check.sage` は分子・分母の上限8の非負有理数を使う統合検算として保持する。
+- 2026-12-12: 第二の組の係数を零へ導く8行を本文から除いたのに合わせ、行別16本と統合検算3,744,225組を回し直してすべて成功。
 
-四係数の零への導出は本文と Lean 具体版に対応する。必要十分版は、非零性の証明に使う
-第一の組の二係数だけを零とし、第二の組の零化だけに必要な零元則と加法単調性を仮定しない。
+本文・Lean 具体版・必要十分版は、矛盾に使う第一の組の二係数だけを零へ導く。
+第二の組の係数を零へ導く段は、どこにも使わないので置かない。
 
 これは有限個の標本の厳密検算であり、一般の有理数についての証明は本文と Lean に置く。
 

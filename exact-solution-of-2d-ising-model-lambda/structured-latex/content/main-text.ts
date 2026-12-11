@@ -25527,7 +25527,7 @@ a+a'&=0
 b+b'&=0
 &&\bigl(\because\ \text{背理仮定の第二成分}\bigr)
 \end{aligned}`),
-                              paragraph(["第一係数の二つの加数について、"]),
+                              paragraph(["第一係数の第一の加数について、"]),
                               displayMath(String.raw`\begin{aligned}
 a
 &=a+0
@@ -25538,19 +25538,9 @@ a
 &&\bigl(\because\ a+a'=0\bigr),\\
 a
 &=0
-&&\bigl(\because\ a\le0,\ 0\le a\text{ と反対称性}\bigr),\\[3pt]
-a'
-&=0+a'
-&&\bigl(\because\ \text{加法の零元}\bigr)\\
-&\le a+a'
-&&\bigl(\because\ 0\le a\text{ と加法の単調性}\bigr)\\
-&=0
-&&\bigl(\because\ a+a'=0\bigr),\\
-a'
-&=0
-&&\bigl(\because\ a'\le0,\ 0\le a'\text{ と反対称性}\bigr)
+&&\bigl(\because\ a\le0,\ 0\le a\text{ と反対称性}\bigr)
 \end{aligned}`),
-                              paragraph(["第二係数の二つの加数について、"]),
+                              paragraph(["第二係数の第一の加数について、"]),
                               displayMath(String.raw`\begin{aligned}
 b
 &=b+0
@@ -25561,17 +25551,7 @@ b
 &&\bigl(\because\ b+b'=0\bigr),\\
 b
 &=0
-&&\bigl(\because\ b\le0,\ 0\le b\text{ と反対称性}\bigr),\\[3pt]
-b'
-&=0+b'
-&&\bigl(\because\ \text{加法の零元}\bigr)\\
-&\le b+b'
-&&\bigl(\because\ 0\le b\text{ と加法の単調性}\bigr)\\
-&=0
-&&\bigl(\because\ b+b'=0\bigr),\\
-b'
-&=0
-&&\bigl(\because\ b'\le0,\ 0\le b'\text{ と反対称性}\bigr)
+&&\bigl(\because\ b\le0,\ 0\le b\text{ と反対称性}\bigr)
 \end{aligned}`),
                               displayMath(String.raw`(a,b)=(0,0)
 \qquad\bigl(\because\ a=0,\ b=0\text{ と組の等号}\bigr)`),
