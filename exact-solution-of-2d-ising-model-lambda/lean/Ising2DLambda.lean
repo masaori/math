@@ -1404,6 +1404,7 @@ import Ising2DLambda.KacWard.BoundaryVertexTurnSum
 import Ising2DLambda.NecSuf.KacWard.WalkLiftPointBoundaryVertex
 import Ising2DLambda.NecSuf.KacWard.WalkBoundaryVertexCoverage
 import Ising2DLambda.KacWard.WalkLiftPointBoundaryVertex
+import Ising2DLambda.KacWard.WalkBoundaryVertexCoverageFromNecSuf
 import Ising2DLambda.KacWard.WalkBoundaryVertexBijection
 import Ising2DLambda.KacWard.StepTurningDirectionPair
 import Ising2DLambda.NecSuf.KacWard.BoundaryVertexBijection

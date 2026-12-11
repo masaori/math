@@ -87744,6 +87744,7 @@ H_{a,b}(\gamma)&=0
                       "Ising2DLambda.KacWard.vertexSimpleWalk_cyclicTotalTurning_eq_neg_boundary_turn_sum_right_from_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.boundary_vertices_equiv_positions",
                       "Ising2DLambda.NecSuf.KacWard.boundary_vertices_covered",
+                      "Ising2DLambda.KacWard.interiorCellsOfWalk_boundaryVertex_has_departure_from_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.departure_mem_edgeBoundaryVertices",
                       "Ising2DLambda.KacWard.stepTurning_reversed_pair",
                       "Ising2DLambda.NecSuf.KacWard.reversed_pair_turn_sign_necSuf",
