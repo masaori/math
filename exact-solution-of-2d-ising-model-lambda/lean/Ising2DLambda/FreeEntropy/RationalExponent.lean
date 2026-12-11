@@ -34,7 +34,8 @@ lemma mul_eq_mul_of_div_eq_div {a b a' b' : ℕ} (hb : b ≠ 0) (hb' : b' ≠ 0)
 theorem rationalExponent_well_defined (p : Nat.Primes) {a b a' b' : ℕ}
     (ha : a ≠ 0) (hb : b ≠ 0) (ha' : a' ≠ 0) (hb' : b' ≠ 0)
     (h : (a : ℚ) / b = (a' : ℚ) / b') :
-    rationalExponent p a b = rationalExponent p a' b' := by
+    (primeExponent p a : ℤ) - (primeExponent p b : ℤ) =
+      (primeExponent p a' : ℤ) - (primeExponent p b' : ℤ) := by
   -- Step 1。
   have hmul : a * b' = a' * b := mul_eq_mul_of_div_eq_div hb hb' h
   -- Step 3。両辺は同じ 1 以上の整数なので、その指数も等しい。
