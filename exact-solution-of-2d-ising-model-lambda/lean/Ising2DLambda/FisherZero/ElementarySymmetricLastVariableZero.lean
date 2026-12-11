@@ -73,9 +73,10 @@ theorem lastVariableZero_elementarySymmetric (n j : ℕ) :
   unfold qbarElementarySymmetric
   -- 第二の等号: B_1（末尾を含む）と B_0（末尾を含まない）に分ける。
   rw [← Finset.sum_filter_add_sum_filter_not _ (fun S => Fin.last n ∈ S)]
-  -- 第三の等号: lz_n は和と積を保つ。
-  rw [map_add, map_sum, map_sum]
-  simp_rw [map_prod]
+  -- 第三の等号: lz_n は代入 ms_{xv}（`def_qbar_multivariate_substitution`）なので和と積を保つ。
+  have hlz : lastVariableZero n = qbarMvSubst (lastVariableZeroValues n) := rfl
+  rw [hlz, map_add, map_sum, map_sum]
+  simp_rw [map_prod, ← hlz]
   -- 第五の等号の前半: B_1 の各項は因子 lz_n(X_n) = 0 を持つので零。
   have hB1 : ∑ S ∈ (Finset.powersetCard j (Finset.univ : Finset (Fin (n + 1)))).filter
       (fun S => Fin.last n ∈ S), ∏ k ∈ S, lastVariableZero n (X k) = 0 := by

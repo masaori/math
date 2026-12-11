@@ -11,8 +11,9 @@
   主張 `claim_qbar_elementary_symmetric_is_symmetric`            `elementarySymmetric_isQbarSymmetric`
     第一の準備（∏_{k∈S} X_{ϱ(k)} = ∏_{i∈ϱ(S)} X_i）               `elementarySymmetric_term_perm`
     第二の準備（S ↦ ϱ(S) は j 元部分集合の全単射）                `Finset.sum_nbij'` の五つの段
-    第二の等号（代入は有限和・有限積を保つ）                     `map_sum`・`map_prod`
-    第三の等号（vs_ϱ(X_k) = X_{ϱ(k)}）                            `variablePermutation_X`
+    第二の等号（vs_ϱ = ms_{xv_{n,ϱ}}）                            `hvs`
+    第三の等号（代入は有限和・有限積を保つ）                     `map_sum`・`map_prod`
+    第四・第五の等号（vs_ϱ(X_k) = X_{ϱ(k)}）                      `hvs`・`variablePermutation_X`
   定義 `def_elementary_symmetric_substitution`                   `elementarySymmetricValues`・`elementarySymmetricSubst`
   主張 `claim_elementary_symmetric_substitution_symmetric`       `elementarySymmetricSubst_isQbarSymmetric`
     準備（vs_ϱ ∘ ee_n = ee_n）                                    `variablePermutation_comp_elementarySymmetricValues`
@@ -66,11 +67,14 @@ theorem elementarySymmetric_isQbarSymmetric (n j : ℕ) :
   intro ϱ
   -- 第一の等号: 基本対称式の定義。
   unfold qbarElementarySymmetric
-  -- 第二の等号: 代入は有限和と有限積を保つ。
+  have hvs : variablePermutation n ϱ = qbarMvSubst (variablePermutationValues n ϱ) := rfl
+  -- 第二の等号: vs_ϱ = ms_{xv_{n,ϱ}}（`def_qbar_variable_permutation`）。
+  rw [hvs]
+  -- 第三の等号: 代入 ms は有限和と有限積を保つ（`def_qbar_multivariate_substitution`）。
   rw [map_sum]
   simp_rw [map_prod]
-  -- 第三の等号: vs_ϱ(X_k) = X_{ϱ(k)}。
-  simp_rw [variablePermutation_X]
+  -- 第四の等号: ms_{xv_{n,ϱ}}(X_k) = vs_ϱ(X_k)。第五の等号: vs_ϱ(X_k) = X_{ϱ(k)}。
+  simp_rw [← hvs, variablePermutation_X]
   -- 第四の等号: 第一の準備。
   simp_rw [elementarySymmetric_term_perm]
   -- 第五の等号: 第二の準備（S ↦ ϱ(S) は j 元部分集合の全単射、逆は T ↦ ϱ^{-1}(T)）。
