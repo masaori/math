@@ -1346,7 +1346,11 @@ q
                                 math(String.raw`\Lambda`),
                                 " 上の線型順序である。すなわち任意の ",
                                 math(String.raw`\lambda,\mu,\nu\in\Lambda`),
-                                " について次の四つが成り立つ。",
+                                "（",
+                                math(String.raw`\Lambda`),
+                                " は ",
+                                ref("def_log_order_group"),
+                                "）について次の四つが成り立つ。",
                               ]),
                               list([
                                 ["反射律: ", math(String.raw`\lambda\le_{\Lambda}\lambda`), "。"],
@@ -1408,7 +1412,7 @@ q
                               displayMath(String.raw`\begin{aligned}
 \lambda
 &=\log\bigl(\operatorname{rat}_{\Lambda}(\lambda)\bigr)
-&&\bigl(\because\ \blkref{claim_rational_log_surjective}\bigr)\\
+&&\bigl(\because\ \blkref{claim_rational_log_surjective}\text{、}\log\text{ は }\blkref{def_rational_log}\text{、}\operatorname{rat}_{\Lambda}\text{ は }\blkref{def_rational_of_log}\bigr)\\
 &=\log\bigl(\operatorname{rat}_{\Lambda}(\mu)\bigr)
 &&\bigl(\because\ \operatorname{rat}_{\Lambda}(\lambda)=\operatorname{rat}_{\Lambda}(\mu)\bigr)\\
 &=\mu
@@ -1446,7 +1450,11 @@ q
                               paragraph([
                                 "任意の ",
                                 math(String.raw`\lambda,\nu\in\Lambda`),
-                                " について",
+                                "（",
+                                math(String.raw`\Lambda`),
+                                " は ",
+                                ref("def_log_order_group"),
+                                "）について",
                               ]),
                               displayMath(String.raw`\operatorname{rat}_{\Lambda}(\lambda+\nu)
 =\operatorname{rat}_{\Lambda}(\lambda)\operatorname{rat}_{\Lambda}(\nu)
@@ -1462,7 +1470,7 @@ q
                               displayMath(String.raw`\begin{aligned}
 \log\bigl(\operatorname{rat}_{\Lambda}(\lambda+\nu)\bigr)
 &=\lambda+\nu
-&&\bigl(\because\ \blkref{claim_rational_log_surjective}\bigr)\\
+&&\bigl(\because\ \blkref{claim_rational_log_surjective}\text{、}\log\text{ は }\blkref{def_rational_log}\bigr)\\
 &=\log\bigl(\operatorname{rat}_{\Lambda}(\lambda)\bigr)+\nu
 &&\bigl(\because\ \blkref{claim_rational_log_surjective}\text{ を }\lambda\text{ へ適用}\bigr)\\
 &=\log\bigl(\operatorname{rat}_{\Lambda}(\lambda)\bigr)
@@ -1499,7 +1507,11 @@ q
                               paragraph([
                                 "任意の ",
                                 math(String.raw`\lambda,\mu,\nu\in\Lambda`),
-                                " について",
+                                "（",
+                                math(String.raw`\Lambda`),
+                                " は ",
+                                ref("def_log_order_group"),
+                                "）について",
                               ]),
                               displayMath(String.raw`\lambda\le_{\Lambda}\mu
 \quad\Longrightarrow\quad
@@ -1774,7 +1786,11 @@ a^{k+1}
                             ref("claim_rational_log_surjective"),
                             " を ",
                             math(String.raw`\lambda:=\log q\in\Lambda`),
-                            " に適用すると",
+                            "（",
+                            math(String.raw`\Lambda`),
+                            " は ",
+                            ref("def_log_order_group"),
+                            "）に適用すると",
                           ]),
                           displayMath(String.raw`\begin{aligned}
 \log\bigl(\operatorname{rat}_{\Lambda}(\log q)\bigr)
@@ -2842,6 +2858,10 @@ N_{\mu}N_{\lambda}
                                 " は ",
                                 ref("def_common_denominator"),
                                 " の一意な証人、",
+                                math(String.raw`\Lambda`),
+                                " は ",
+                                ref("def_log_order_group"),
+                                "、",
                                 math(String.raw`\le_{\Lambda}`),
                                 " は ",
                                 ref("def_log_order_group_order"),
@@ -3031,6 +3051,11 @@ N&=(N_{\lambda}N_{\mu})N_{\nu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合
                                 math(String.raw`\le_{\Lambda_{\mathbb{Q}}}`),
                                 " について、任意の ",
                                 math(String.raw`\lambda,\mu,\nu\in\Lambda_{\mathbb{Q}}`),
+                                "（",
+                                math(String.raw`\Lambda_{\mathbb{Q}}`),
+                                " は ",
+                                ref("def_rational_log_order_group"),
+                                "）",
                                 " について、",
                                 math(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\mu`),
                                 " かつ ",
@@ -3052,6 +3077,11 @@ N&=(N_{\lambda}N_{\mu})N_{\nu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合
                                 math(String.raw`N\ge1`),
                                 " を一つ取る。以下、証人を ",
                                 math(String.raw`\lambda_N,\mu_N,\nu_N\in\Lambda`),
+                                "（",
+                                math(String.raw`\Lambda`),
+                                " は ",
+                                ref("def_log_order_group"),
+                                "）",
                                 " と書く（",
                                 ref("def_common_denominator"),
                                 " の一意性）。",
@@ -3064,7 +3094,7 @@ N&=(N_{\lambda}N_{\mu})N_{\nu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合
                               displayMath(String.raw`\begin{aligned}
 \lambda_N
 &\le_{\Lambda}\mu_N
-&&\bigl(\because\ \text{第一の仮定と }\blkref{claim_rational_log_order_group_order_some_iff_all}\bigr)\\
+&&\bigl(\because\ \text{第一の仮定と }\blkref{claim_rational_log_order_group_order_some_iff_all}\text{、}\le_{\Lambda}\text{ は }\blkref{def_log_order_group_order}\bigr)\\
 &\le_{\Lambda}\nu_N
 &&\bigl(\because\ \text{第二の仮定と }\blkref{claim_rational_log_order_group_order_some_iff_all}\bigr)
 \end{aligned}`),
@@ -3097,6 +3127,11 @@ N&=(N_{\lambda}N_{\mu})N_{\nu}&&\bigl(\because\ \mathbb{N}\text{ の積の結合
                                 math(String.raw`\le_{\Lambda_{\mathbb{Q}}}`),
                                 " について、任意の ",
                                 math(String.raw`\lambda,\mu\in\Lambda_{\mathbb{Q}}`),
+                                "（",
+                                math(String.raw`\Lambda_{\mathbb{Q}}`),
+                                " は ",
+                                ref("def_rational_log_order_group"),
+                                "）",
                                 " について、",
                                 math(String.raw`\lambda\le_{\Lambda_{\mathbb{Q}}}\mu`),
                                 " または ",
@@ -3132,6 +3167,11 @@ N:=N_{\lambda}N_{\mu}
                                 math(String.raw`\mu`),
                                 " の両方の共通分母である。証人を ",
                                 math(String.raw`\lambda_N,\mu_N\in\Lambda`),
+                                "（",
+                                math(String.raw`\Lambda`),
+                                " は ",
+                                ref("def_log_order_group"),
+                                "）",
                                 " と書く（",
                                 ref("def_common_denominator"),
                                 " の一意性）。",
@@ -3140,6 +3180,11 @@ N:=N_{\lambda}N_{\mu}
                                 ref("claim_log_order_group_linear_order"),
                                 " の比較可能性から ",
                                 math(String.raw`\lambda_N\le_{\Lambda}\mu_N`),
+                                "（",
+                                math(String.raw`\le_{\Lambda}`),
+                                " は ",
+                                ref("def_log_order_group_order"),
+                                "）",
                                 " または ",
                                 math(String.raw`\mu_N\le_{\Lambda}\lambda_N`),
                                 " が成り立つ。前者の場合は",
@@ -3211,6 +3256,11 @@ N:=N_{\lambda}N_{\mu}
                                 math(String.raw`N\ge1`),
                                 " を取り、証人を ",
                                 math(String.raw`\lambda_N,\mu_N,\nu_N\in\Lambda`),
+                                "（",
+                                math(String.raw`\Lambda`),
+                                " は ",
+                                ref("def_log_order_group"),
+                                "）",
                                 " と書く（",
                                 ref("def_common_denominator"),
                                 " の一意性）。",
@@ -3277,6 +3327,11 @@ N\cdot(\mu+\nu)
                                 math(String.raw`N`),
                                 " において読むと ",
                                 math(String.raw`\lambda_N\le_{\Lambda}\mu_N`),
+                                "（",
+                                math(String.raw`\le_{\Lambda}`),
+                                " は ",
+                                ref("def_log_order_group_order"),
+                                "）",
                                 " である。",
                                 ref("claim_log_order_group_add_monotone"),
                                 " を ",
@@ -3499,6 +3554,11 @@ c\cdot\lambda\le_{\Lambda_{\mathbb{Q}}}c\cdot\mu`),
                                 ref("def_common_denominator"),
                                 "）が ",
                                 math(String.raw`\lambda_N\le_{\Lambda}\mu_N`),
+                                "（",
+                                math(String.raw`\le_{\Lambda}`),
+                                " は ",
+                                ref("def_log_order_group_order"),
+                                "）",
                                 " を満たすものを一つ取る。",
                               ]),
                               paragraph([
@@ -49229,6 +49289,10 @@ const chapter_free_entropy = defineSection({
                           math(String.raw`|\Sigma_L|=2^{L^2}\ge1`),
                           " なので（",
                           ref("def_configuration"),
+                          "。頂点の個数 ",
+                          math(String.raw`|V_L|=L^2`),
+                          " は ",
+                          ref("def_lattice"),
                           "）、下の和は少なくとも 1 個の項を持つ。",
                         ]),
                         displayMath(String.raw`\begin{aligned}
@@ -49384,9 +49448,9 @@ Z_L(q)
                     displayMath(String.raw`\begin{aligned}
 \Phi_L(1)
 &=\log Z_L(1)
-&&\bigl(\because\ \blkref{def_finite_free_entropy}\text{、}1\in\mathbb{Q}_{>0}\bigr)\\
+&&\bigl(\because\ \blkref{def_finite_free_entropy}\text{、}1\in\mathbb{Q}_{>0}\text{、}Z_L\text{ は }\blkref{def_partition_polynomial}\bigr)\\
 &=\log\Bigl(\sum_{m=0}^{2L^2}\Omega_L(m)\cdot1^{\,m}\Bigr)
-&&\bigl(\because\ \blkref{claim_coefficient_representation}\text{、代入は環準同型}\bigr)\\
+&&\bigl(\because\ \blkref{claim_coefficient_representation}\text{、代入は環準同型、}\Omega_L\text{ は }\blkref{def_multiplicity}\bigr)\\
 &=\log\Bigl(\sum_{m=0}^{2L^2}\Omega_L(m)\Bigr)
 &&\bigl(\because\ 1^{\,m}=1\bigr)\\
 &=\log\bigl(2^{L^2}\bigr)
@@ -49396,7 +49460,7 @@ Z_L(q)
 &=L^2\sum_{p:\ w_p(2)\ne0}w_p(2)\,\ell_p
 &&\bigl(\because\ \blkref{def_rational_log}\bigr)\\
 &=L^2\sum_{p:\ v_p(2)\ne0}v_p(2)\,\ell_p
-&&\bigl(\because\ w_p(2)=v_p(2)-v_p(1),\ v_p(1)=0\bigr)\\
+&&\bigl(\because\ w_p(2)=v_p(2)-v_p(1),\ v_p(1)=0\text{、}v_p\text{ は }\blkref{def_prime_exponent}\bigr)\\
 &=L^2\,\ell_2
 &&\bigl(\because\ 2\text{ は素数なので }v_2(2)=1,\ p\ne2\ \Rightarrow\ v_p(2)=0\bigr)
 \end{aligned}`),
@@ -72589,6 +72653,11 @@ q^{2L}\sum_{\tau\in\Sigma^{\mathrm{op}}_{L,L}}q^{\,b^{\mathrm{op}}_{L,L}(\tau)}
                           ref("claim_value_at_rational_is_positive"),
                           " により ",
                           math(String.raw`Z_L(q)\in\mathbb{Q}_{>0}`),
+                          "（",
+                          math(String.raw`Z_L`),
+                          " は ",
+                          ref("def_partition_polynomial"),
+                          "）",
                           "、",
                           ref("claim_open_rectangle_value_at_rational_is_positive"),
                           " を ",
@@ -72838,6 +72907,11 @@ q^{2L}\sum_{\tau\in\Sigma^{\mathrm{op}}_{L,L}}q^{\,b^{\mathrm{op}}_{L,L}(\tau)}
                       math(String.raw`\iota:=\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`),
                       " と略記する（この証明の中だけ）。第一に、以下で扱う ",
                       math(String.raw`\log Z_L(q),\ \log Z^{\mathrm{op}}_{L,L}(q)\in\Lambda`),
+                      "（",
+                      math(String.raw`Z^{\mathrm{op}}_{L,L}(q)`),
+                      " は ",
+                      ref("def_open_rectangle_partition_value_at_positive_rational"),
+                      "）",
                       " は、",
                       ref("claim_periodic_open_boundary_comparison_log_le_one"),
                       " の主張が対数 ",
@@ -72904,7 +72978,7 @@ q^{2L}\sum_{\tau\in\Sigma^{\mathrm{op}}_{L,L}}q^{\,b^{\mathrm{op}}_{L,L}(\tau)}
 &=\frac{1}{L^2}\cdot\iota\bigl(2L\,\log q+\log Z^{\mathrm{op}}_{L,L}(q)\bigr)
 &&(\because\ \text{準備の第二を右辺から左辺の向きで読む})\\
 &\le_{\Lambda_{\mathbb{Q}}}\frac{1}{L^2}\cdot\iota\bigl(\Phi_L(q)\bigr)
-&&(\because\ \blkref{claim_scaled_embedding_order_transfer}\text{ を }L:=L\text{、}\lambda:=2L\log q+\log Z^{\mathrm{op}}_{L,L}(q)\text{、}\mu:=\Phi_L(q)\text{ で右辺から左辺の向きに読み、}\blkref{claim_periodic_open_boundary_comparison_log_le_one}\text{ の左の不等式を移す})\\
+&&(\because\ \Phi_L\text{ は }\blkref{def_finite_free_entropy}\text{、}\blkref{claim_scaled_embedding_order_transfer}\text{ を }L:=L\text{、}\lambda:=2L\log q+\log Z^{\mathrm{op}}_{L,L}(q)\text{、}\mu:=\Phi_L(q)\text{ で右辺から左辺の向きに読み、}\blkref{claim_periodic_open_boundary_comparison_log_le_one}\text{ の左の不等式を移す})\\
 &=\Psi_L(q)
 &&(\because\ \blkref{def_finite_free_entropy_density})
 \end{aligned}`),
@@ -73170,6 +73244,11 @@ b^{\mathrm{op}}_{a,b}(\tau_{+})
                           math(String.raw`b:=L`),
                           " で読んで ",
                           math(String.raw`Z^{\mathrm{op}}_{L,L}(q)\in\mathbb{Q}_{>0}`),
+                          "（",
+                          math(String.raw`Z^{\mathrm{op}}_{L,L}(q)`),
+                          " は ",
+                          ref("def_open_rectangle_partition_value_at_positive_rational"),
+                          "）",
                           " であり、",
                           ref("claim_open_rectangle_value_ge_one_at_positive_rational"),
                           " を同じく ",
@@ -73232,9 +73311,9 @@ b^{\mathrm{op}}_{a,b}(\tau_{+})
                         displayMath(String.raw`\begin{aligned}
 0
 &=\log 1
-&&(\because\ \text{準備の第二})\\
+&&(\because\ \text{準備の第二、}\log\text{ は }\blkref{def_rational_log})\\
 &\le_{\Lambda}\log Z^{\mathrm{op}}_{L,L}(q)
-&&(\because\ \blkref{claim_rational_log_order_iff}\text{ を }q:=1\text{、}q':=Z^{\mathrm{op}}_{L,L}(q)\text{ で読み、準備の第一 }1\le Z^{\mathrm{op}}_{L,L}(q)\text{ を移す})
+&&(\because\ \le_{\Lambda}\text{ は }\blkref{def_log_order_group_order}\text{、}\blkref{claim_rational_log_order_iff}\text{ を }q:=1\text{、}q':=Z^{\mathrm{op}}_{L,L}(q)\text{ で読み、準備の第一 }1\le Z^{\mathrm{op}}_{L,L}(q)\text{ を移す})
 \end{aligned}`),
                         paragraph([
                           "次に ",
@@ -73880,6 +73959,11 @@ Z^{\mathrm{op}}_{L,L}(q)
                           math(String.raw`\iota:=\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`),
                           " と略記する（この証明の中だけ）。第一に、以下で扱う ",
                           math(String.raw`\log Z^{\mathrm{op}}_{a,a}(q),\ \log Z^{\mathrm{op}}_{L,L}(q)\in\Lambda`),
+                          "（",
+                          math(String.raw`Z^{\mathrm{op}}_{a,a}(q),\ Z^{\mathrm{op}}_{L,L}(q)`),
+                          " は ",
+                          ref("def_open_rectangle_partition_value_at_positive_rational"),
+                          "）",
                           " は、",
                           ref("claim_open_square_subsquare_comparison_log_le_one"),
                           " の主張が対数 ",
@@ -74093,6 +74177,11 @@ Z^{\mathrm{op}}_{L,L}(q)
                           math(String.raw`b:=L`),
                           " で読んで ",
                           math(String.raw`Z^{\mathrm{op}}_{L,L}(q)\in\mathbb{Q}_{>0}`),
+                          "（",
+                          math(String.raw`Z^{\mathrm{op}}_{L,L}(q)`),
+                          " は ",
+                          ref("def_open_rectangle_partition_value_at_positive_rational"),
+                          "）",
                           " であり、",
                           ref("claim_open_rectangle_value_upper_bound_at_positive_rational"),
                           " を同じく ",
@@ -74157,7 +74246,7 @@ Z^{\mathrm{op}}_{L,L}(q)
                         displayMath(String.raw`\begin{aligned}
 \log Z^{\mathrm{op}}_{L,L}(q)
 &\le_{\Lambda}\log\bigl(2^{L^2}\cdot(1+q)^{2L^2}\bigr)
-&&(\because\ \blkref{claim_rational_log_order_iff}\text{ を }q:=Z^{\mathrm{op}}_{L,L}(q)\text{、}q':=2^{L^2}\cdot(1+q)^{2L^2}\text{ で読み、準備の第一を移す})\\
+&&(\because\ \le_{\Lambda}\text{ は }\blkref{def_log_order_group_order}\text{、}\blkref{claim_rational_log_order_iff}\text{ を }q:=Z^{\mathrm{op}}_{L,L}(q)\text{、}q':=2^{L^2}\cdot(1+q)^{2L^2}\text{ で読み、準備の第一を移す})\\
 &=\log\bigl(2^{L^2}\bigr)+\log\bigl((1+q)^{2L^2}\bigr)
 &&(\because\ \blkref{claim_log_additive}\text{、}2^{L^2},\ (1+q)^{2L^2}\in\mathbb{Q}_{>0})\\
 &=L^2\,\log2+2L^2\,\log(1+q)
@@ -74429,6 +74518,11 @@ Z^{\mathrm{op}}_{L,L}(q)
                       math(String.raw`\iota:=\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`),
                       " と略記する（この証明の中だけ）。第一に、以下で扱う ",
                       math(String.raw`\log Z^{\mathrm{op}}_{a,a}(q),\ \log Z^{\mathrm{op}}_{ka,ka}(q)\in\Lambda`),
+                      "（",
+                      math(String.raw`Z^{\mathrm{op}}_{a,a}(q),\ Z^{\mathrm{op}}_{ka,ka}(q)`),
+                      " は ",
+                      ref("def_open_rectangle_partition_value_at_positive_rational"),
+                      "）",
                       " は、",
                       ref("claim_open_square_block_tiling_log"),
                       " の主張が対数 ",
@@ -75414,7 +75508,7 @@ L^2
                     displayMath(String.raw`\begin{aligned}
 q\le q'
 &\iff\log q\le_{\Lambda}\log q'
-&&(\because\ \blkref{claim_rational_log_order_iff})\\
+&&(\because\ \blkref{claim_rational_log_order_iff}\text{、}\le_{\Lambda}\text{ は }\blkref{def_log_order_group_order})\\
 &\iff\frac{1}{1^2}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\log q)\le_{\Lambda_{\mathbb{Q}}}\frac{1}{1^2}\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\log q')
 &&(\because\ \blkref{claim_scaled_embedding_order_transfer}\text{ を }L:=1\text{ で})\\
 &\iff1\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\log q)\le_{\Lambda_{\mathbb{Q}}}1\cdot\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\log q')
@@ -75633,6 +75727,8 @@ q\le q'
                           math(String.raw`2`),
                           " は素数。",
                           ref("def_rational_log"),
+                          "、素数ごとの指数は ",
+                          ref("def_prime_exponent"),
                           "）を使う。",
                         ]),
                         displayMath(String.raw`\begin{aligned}
@@ -76218,6 +76314,9 @@ q\le q'
                           math(String.raw`\iota`),
                           " は準同型）、",
                           math(String.raw`\log2=\ell_2`),
+                          "（素数ごとの指数は ",
+                          ref("def_prime_exponent"),
+                          "）",
                           " と合わせて ",
                           math(String.raw`0\le_{\Lambda_{\mathbb{Q}}}\iota(\ell_2)`),
                           " と ",
@@ -76537,6 +76636,9 @@ a
                           math(String.raw`\iota`),
                           " は準同型）、",
                           math(String.raw`\log2=\ell_2`),
+                          "（素数ごとの指数は ",
+                          ref("def_prime_exponent"),
+                          "）",
                           " と合わせて得る。第四に、非負の元の有理数倍を係数の大小で比べる。",
                         ]),
                         displayMath(String.raw`\begin{aligned}
@@ -76794,6 +76896,11 @@ a
                           ref("claim_rational_embedded_log_order_iff"),
                           " を ",
                           math(String.raw`q:=1,\ q':=2`),
+                          "（",
+                          math(String.raw`\log2=\ell_2`),
+                          "。素数ごとの指数は ",
+                          ref("def_prime_exponent"),
+                          "）",
                           " と ",
                           math(String.raw`q:=1,\ q':=1+p`),
                           "（",
@@ -77382,7 +77489,15 @@ a
                           math(String.raw`a\ne0`),
                           "）と加法・逆元は ",
                           ref("def_rational_log_order_group"),
-                          " のものであり、右辺の加法は左から順に結合する。右辺は ",
+                          " のもの（",
+                          math(String.raw`\ell_2\in\Lambda`),
+                          " は ",
+                          ref("def_log_order_group"),
+                          " の生成元、",
+                          math(String.raw`\log(1+q),\ \log q\in\Lambda`),
+                          " は ",
+                          ref("def_rational_log"),
+                          " の対数）であり、右辺の加法は左から順に結合する。右辺は ",
                           ref("claim_open_square_large_sides_density_difference_upper_le_one"),
                           " の右辺、および ",
                           ref("claim_open_square_large_sides_density_difference_lower_le_one"),
@@ -77627,6 +77742,17 @@ a
                       math(String.raw`\iota(0)=0`),
                       "、",
                       math(String.raw`\log2=\ell_2`),
+                      "（",
+                      math(String.raw`\log`),
+                      " は ",
+                      ref("def_rational_log"),
+                      "、その値は素数ごとの ",
+                      ref("def_prime_exponent"),
+                      " の差、",
+                      math(String.raw`\ell_2`),
+                      " は ",
+                      ref("def_log_order_group"),
+                      " の生成元）",
                       " と合わせて得る。第二に、",
                       math(String.raw`0\le_{\Lambda_{\mathbb{Q}}}X`),
                       " を作る。",
@@ -103392,6 +103518,11 @@ const chapter_real_escape = defineSection({
                           math(String.raw`\iota:=\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}`),
                           " と略記する。準備として二つ置く。第一に ",
                           math(String.raw`0\le_{\Lambda_{\mathbb{Q}}}\iota(\ell_2)`),
+                          "（",
+                          math(String.raw`\le_{\Lambda_{\mathbb{Q}}}`),
+                          " は ",
+                          ref("def_rational_log_order_group_order"),
+                          "）",
                           " である。",
                           math(String.raw`\log1=0`),
                           "（",
@@ -103410,6 +103541,8 @@ const chapter_real_escape = defineSection({
                           math(String.raw`2`),
                           " は素数。",
                           ref("def_rational_log"),
+                          "、素数ごとの指数は ",
+                          ref("def_prime_exponent"),
                           "）を使う。",
                         ]),
                         displayMath(String.raw`\begin{aligned}
@@ -103530,7 +103663,15 @@ const chapter_real_escape = defineSection({
                       math(String.raw`q`),
                       " だけで決まる ",
                       math(String.raw`\Lambda_{\mathbb{Q}}`),
-                      " の元）であり、記号もそこと同じである。すなわち下組は ",
+                      " の元）であり、記号もそこと同じである（",
+                      math(String.raw`\ell_2\in\Lambda`),
+                      " は ",
+                      ref("def_log_order_group"),
+                      " の生成元、",
+                      math(String.raw`\log(1+q)\in\Lambda`),
+                      " は ",
+                      ref("def_rational_log"),
+                      " の対数）。すなわち下組は ",
                       math(String.raw`\le_{\Lambda_{\mathbb{Q}}}`),
                       "（",
                       ref("def_rational_log_order_group_order"),
@@ -103583,6 +103724,11 @@ const chapter_real_escape = defineSection({
                       math(String.raw`L:=N`),
                       " で読むと ",
                       math(String.raw`\mu+\varepsilon\le_{\Lambda_{\mathbb{Q}}}\Psi^{\mathrm{op}}_N(q)`),
+                      "（",
+                      math(String.raw`\Psi^{\mathrm{op}}_N(q)`),
+                      " は ",
+                      ref("def_open_square_free_entropy_density"),
+                      "）",
                       " である。一続きである。",
                     ]),
                     displayMath(String.raw`\begin{aligned}
@@ -106687,6 +106833,10 @@ d^{a,b}_{L,k,l}(\theta_1,\theta_2)&:=f_q(\theta_1,\theta_2)-f_q(t^{a,b}_{L,k,l})
                           " は ",
                           ref("def_common_denominator"),
                           " の一意な証人で、",
+                          math(String.raw`\Lambda`),
+                          " は ",
+                          ref("def_log_order_group"),
+                          "、",
                           math(String.raw`N\cdot\lambda=\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\lambda_N)`),
                           "、",
                           math(String.raw`N\cdot\mu=\iota_{\Lambda\to\Lambda_{\mathbb{Q}}}(\mu_N)`),
@@ -106732,7 +106882,7 @@ d^{a,b}_{L,k,l}(\theta_1,\theta_2)&:=f_q(\theta_1,\theta_2)-f_q(t^{a,b}_{L,k,l})
                         displayMath(String.raw`\begin{aligned}
 &\lambda_N\le_{\Lambda}\mu_N\\
 \Longrightarrow\ &\operatorname{rat}_{\Lambda}(\lambda_N)\le\operatorname{rat}_{\Lambda}(\mu_N)
-&&(\because\ \blkref{def_log_order_group_order})\\
+&&(\because\ \blkref{def_log_order_group_order}\text{、}\operatorname{rat}_{\Lambda}\text{ は }\blkref{def_rational_of_log})\\
 \Longrightarrow\ &\iota\bigl(\operatorname{rat}_{\Lambda}(\lambda_N)\bigr)\le\iota\bigl(\operatorname{rat}_{\Lambda}(\mu_N)\bigr)
 &&(\because\ \iota\text{ は順序を保つ、}\blkref{def_real_logarithm})\\
 \Longrightarrow\ &\log_{\mathbb{R}}\Bigl(\iota\bigl(\operatorname{rat}_{\Lambda}(\lambda_N)\bigr)\Bigr)\le\log_{\mathbb{R}}\Bigl(\iota\bigl(\operatorname{rat}_{\Lambda}(\mu_N)\bigr)\Bigr)
@@ -107828,8 +107978,18 @@ b
                           math(String.raw`L`),
                           " で使え、",
                           math(String.raw`\Psi_L(q)`),
+                          "（",
+                          math(String.raw`\Psi_L(q)`),
+                          " は ",
+                          ref("def_finite_free_entropy_density"),
+                          "）",
                           " と ",
                           math(String.raw`\Psi^{\mathrm{op}}_L(q)`),
+                          "（",
+                          math(String.raw`\Psi^{\mathrm{op}}_L(q)`),
+                          " は ",
+                          ref("def_open_square_free_entropy_density"),
+                          "）",
                           " が定まる。一続きである。",
                         ]),
                         displayMath(String.raw`\begin{aligned}
@@ -107910,6 +108070,11 @@ b
                       ref("def_open_square_density_lower_set"),
                       "。どちらも ",
                       math(String.raw`\Lambda_{\mathbb{Q}}`),
+                      "（",
+                      math(String.raw`\Lambda_{\mathbb{Q}}`),
+                      " は ",
+                      ref("def_rational_log_order_group"),
+                      "）",
                       " の部分集合）。集合の等号は外延性の意味である。すなわち、任意の ",
                       math(String.raw`\mu\in\Lambda_{\mathbb{Q}}`),
                       " について、",
