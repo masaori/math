@@ -16,7 +16,11 @@ theorem evenEdgeSubset_treeComplement_injective_from_necSuf (n : ℕ)
         ∀ f ∈ D, v ∈ f → f = e := by
     intro D hD hne
     obtain ⟨v, w, hvw, hunique⟩ :=
-      nonemptyTreeEdgeSubset_has_leaf n T hT D hD hne
+      nonemptyTreeEdgeSubset_has_leaf n (FiniteSimpleGraphEdgeData.ofSimpleGraph T)
+        ((finiteTreeEdgeData_iff _).mpr (by
+          rw [FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph]
+          exact (finiteTree_iff_isTree T).mpr hT))
+        D hD hne
     refine ⟨v, s(v, w), hvw, Sym2.mem_mk_left v w, ?_⟩
     intro f hf hvf
     obtain ⟨u, rfl⟩ := Sym2.mem_iff_exists.mp hvf

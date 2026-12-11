@@ -41,6 +41,7 @@ import Ising2DLambda.NecSuf.Tools.FiniteRootedDescent
 import Ising2DLambda.Tools.RootedLeafEdge
 import Ising2DLambda.NecSuf.Tools.RootedLeafEdge
 import Ising2DLambda.Tools.RootedLeafEdgeFromNecSuf
+import Ising2DLambda.Tools.RootedTreeHasNonrootLeafFromNecSuf
 import Ising2DLambda.Tools.InducedTreeLeafStep
 import Ising2DLambda.NecSuf.Tools.InducedTreeLeafStep
 import Ising2DLambda.Tools.InducedTreeRemoveLeaf

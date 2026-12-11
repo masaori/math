@@ -45,12 +45,8 @@ GT	Ising2DLambda.Tools.finiteSpanningTreeEdgeData_iff	SimpleGraph
 GT	Ising2DLambda.Tools.finiteTreeEdgeData_iff	SimpleGraph
 GT	Ising2DLambda.Tools.finiteTreeEdgeData_inducedSubgraph_iff_isTree	SimpleGraph
 GT	Ising2DLambda.Tools.finiteTree_iff_isTree	SimpleGraph
-GT	Ising2DLambda.Tools.inducedTree_has_nonrootLeaf	SimpleGraph
 GT	Ising2DLambda.Tools.inducedTree_leafStep	SimpleGraph
 GT	Ising2DLambda.Tools.inducedTree_removeLeaf	SimpleGraph
-GT	Ising2DLambda.Tools.nonemptyTreeEdgeSubset_has_leaf	SimpleGraph
-GT	Ising2DLambda.Tools.rootedLeafEdge_unselected	SimpleGraph
-GT	Ising2DLambda.Tools.rootedTree_has_nonrootLeaf	SimpleGraph
 GT	Ising2DLambda.Tools.tree_induce_remove_leaf	SimpleGraph
 GT	Ising2DLambda.Tools.vertexSimpleCycleSequence_iff_isCycle	SimpleGraph
 GT	Ising2DLambda.Tools.vertexSimplePathSequence_iff_isPath	SimpleGraph

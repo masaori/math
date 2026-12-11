@@ -2142,6 +2142,15 @@ targets=(
   Ising2DLambda.Tools.integerSequence_levelCrossing
   Ising2DLambda.NecSuf.Tools.adjacent_difference_sum_necSuf
   Ising2DLambda.Tools.integerSequence_levelCrossing_from_necSuf
+  Ising2DLambda.Tools.nonemptyTreeEdgeSubset_has_leaf
+  Ising2DLambda.NecSuf.Tools.nonemptyTreeEdgeData_has_leaf
+  Ising2DLambda.Tools.nonemptyTreeEdgeSubset_has_leaf_from_necSuf
+  Ising2DLambda.Tools.rootedTree_has_nonrootLeaf
+  Ising2DLambda.NecSuf.Tools.rootedTreeEdgeData_has_nonrootLeaf
+  Ising2DLambda.Tools.rootedTree_has_nonrootLeaf_from_necSuf
+  Ising2DLambda.Tools.inducedTree_has_nonrootLeaf
+  Ising2DLambda.Tools.rootedLeafEdge_unselected
+  Ising2DLambda.Tools.rootedLeafEdge_unselected_from_necSuf
   Ising2DLambda.KacWard.oddRayInteriorCells_finite
   Ising2DLambda.NecSuf.KacWard.odd_support_finite_necSuf
   Ising2DLambda.KacWard.oddRayInteriorCells_finite_from_necSuf

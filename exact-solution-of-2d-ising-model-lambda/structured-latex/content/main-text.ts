@@ -21670,7 +21670,7 @@ F_i&=F_{i-1}\cup\{e\}\quad\bigl(\because\ \text{辺選択の規則}\bigr)\\
                       habitat: "N",
                       lean: [
                         "Ising2DLambda.Tools.nonemptyTreeEdgeSubset_has_leaf",
-                        "Ising2DLambda.NecSuf.Tools.nonemptyTreeEdgeSubset_has_leaf",
+                        "Ising2DLambda.NecSuf.Tools.nonemptyTreeEdgeData_has_leaf",
                         "Ising2DLambda.Tools.nonemptyTreeEdgeSubset_has_leaf_from_necSuf",
                       ],
                       verification: ["sagemath/check/nonempty-tree-edge-subset-leaf"],
@@ -21994,7 +21994,8 @@ d_{A_1}(v)\bmod 2
                       habitat: "N",
                       lean: [
                         "Ising2DLambda.Tools.rootedTree_has_nonrootLeaf",
-                        "Ising2DLambda.NecSuf.Tools.rootedTree_has_nonrootLeaf",
+                        "Ising2DLambda.NecSuf.Tools.rootedTreeEdgeData_has_nonrootLeaf",
+                        "Ising2DLambda.Tools.rootedTree_has_nonrootLeaf_from_necSuf",
                       ],
                       verification: ["sagemath/check/rooted-tree-nonroot-leaf"],
                       statement: [
@@ -22202,7 +22203,7 @@ A_i\cap(E\setminus F)
                           habitat: "N",
                           lean: [
                             "Ising2DLambda.Tools.inducedTree_has_nonrootLeaf",
-                            "Ising2DLambda.NecSuf.Tools.rootedTree_has_nonrootLeaf",
+                            "Ising2DLambda.NecSuf.Tools.rootedTreeEdgeData_has_nonrootLeaf",
                           ],
                           verification: ["sagemath/check/induced-tree-nonroot-leaf"],
                           statement: [

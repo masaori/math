@@ -1,4 +1,5 @@
 import Ising2DLambda.Tools.NonemptyTreeEdgeSubsetLeaf
+import Ising2DLambda.Tools.FiniteInducedSubgraphEdgeData
 import Ising2DLambda.Tools.EvenEdgeSymmDiff
 
 namespace Ising2DLambda.Tools
@@ -54,7 +55,11 @@ theorem evenEdgeSubset_treeComplement_injective (n : ℕ)
   have hD_empty : D = ∅ := by
     by_contra hne
     obtain ⟨v, w, hvw, hunique⟩ :=
-      nonemptyTreeEdgeSubset_has_leaf n T hT D hD_tree (Finset.nonempty_iff_ne_empty.mpr hne)
+      nonemptyTreeEdgeSubset_has_leaf n (FiniteSimpleGraphEdgeData.ofSimpleGraph T)
+        ((finiteTreeEdgeData_iff _).mpr (by
+          rw [FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph]
+          exact (finiteTree_iff_isTree T).mpr hT))
+        D hD_tree (Finset.nonempty_iff_ne_empty.mpr hne)
     have hodd : edgeParity n D v = 1 := edgeParity_eq_one_of_unique n D v w hvw hunique
     have heven := hD_even v
     have : (1 : ZMod 2) = 0 := hodd.symm.trans heven

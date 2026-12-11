@@ -26,8 +26,13 @@ theorem inducedTree_leafStep (n : ℕ) (G T : SimpleGraph (Fin n))
       (∀ f ∈ A', f ∈ T.edgeFinset → ∃ w ∈ f, w ∉ U.erase leaf.1) ∧
       A' ∩ (G.edgeFinset \ T.edgeFinset) = A ∩ (G.edgeFinset \ T.edgeFinset) := by
   classical
-  obtain ⟨leaf, parent, hleaf, hadj, hunique⟩ :=
-    inducedTree_has_nonrootLeaf n T U hU hTree root
+  obtain ⟨leaf, parent, hleaf, hadjE, huniqueE⟩ :=
+    inducedTree_has_nonrootLeaf n (FiniteSimpleGraphEdgeData.ofSimpleGraph T) U hU hTree root
+  have hadj : (FiniteInducedSubgraph T (U : Set (Fin n))).Adj leaf parent :=
+    SimpleGraph.mem_edgeFinset.mp hadjE
+  have hunique : ∀ w : {w : Fin n // w ∈ U},
+      (FiniteInducedSubgraph T (U : Set (Fin n))).Adj leaf w → w = parent :=
+    fun w hw => huniqueE w (SimpleGraph.mem_edgeFinset.mpr hw)
   let e : Sym2 (Fin n) := s(leaf.1, parent.1)
   have heT : e ∈ T.edgeFinset := SimpleGraph.mem_edgeFinset.mpr hadj
   have heG : e ∈ G.edgeFinset := SimpleGraph.mem_edgeFinset.mpr (hTG hadj)
@@ -38,7 +43,9 @@ theorem inducedTree_leafStep (n : ℕ) (G T : SimpleGraph (Fin n))
     · exact parent.2
   have hve : leaf.1 ∈ e := by simp [e]
   have hnotA : e ∉ A :=
-    rootedLeafEdge_unselected n G T hTG U A hinside leaf parent hadj
+    rootedLeafEdge_unselected n (FiniteSimpleGraphEdgeData.ofSimpleGraph G)
+      (FiniteSimpleGraphEdgeData.ofSimpleGraph T) (SimpleGraph.edgeFinset_mono hTG) U A
+      hinside leaf parent hadjE
   obtain ⟨A', hA'E, _, hA'processed, hA'inside, hA'outside, _⟩ :=
     evenEdge_leafStep n A G.edgeFinset T.edgeFinset U leaf.1 e
       hve heU heT heG hAE hinside hprocessed
