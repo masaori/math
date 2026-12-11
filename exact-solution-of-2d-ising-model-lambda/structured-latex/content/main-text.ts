@@ -51925,11 +51925,6 @@ b_{\mathrm{h}}\bigl(S(\tau)\bigr)
                           math(String.raw`Y`),
                           " そのものである。",
                         ]),
-                        displayMath(String.raw`\begin{aligned}
-b_{\mathrm{v}}(\tau,\tau')
-&=|Y|
-&&(\because\ \blkref{def_inter_row_broken_count}\ \text{と}\ Y\ \text{の定め方})
-\end{aligned}`),
                         paragraph([
                           "また ",
                           math(String.raw`y\in\mathbb{Z}/L\mathbb{Z}`),
@@ -51955,8 +51950,10 @@ b_{\mathrm{v}}\bigl(S(\tau),S(\tau')\bigr)
 &&(\because\ \blkref{def_inter_row_broken_count}\ \text{と上の同値})\\
 &=|Y|
 &&(\because\ \blkref{claim_column_translation_bijective}\ \text{より}\ \gamma\ \text{は}\ \gamma^{-1}(Y)\ \text{から}\ Y\ \text{への全単射})\\
+&=\bigl|\{\,z\in\mathbb{Z}/L\mathbb{Z}\mid\tau(z)\ne\tau'(z)\,\}\bigr|
+&&(\because\ Y\ \text{の定め方})\\
 &=b_{\mathrm{v}}(\tau,\tau')
-&&(\because\ Y\ \text{の定め方})
+&&(\because\ \blkref{def_inter_row_broken_count})
 \end{aligned}`),
                         paragraph([
                           "を得る。",

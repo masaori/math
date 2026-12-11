@@ -95,11 +95,11 @@ def rowsEquiv : Config L ≃ RowFamily L where
 /-- 主張「配位の重みは、行に沿った転送行列の成分の積である」の具体版。
 `∏_i T_{ρ_i(σ), ρ_{i+1}(σ)} = x^{b(σ)}`。 -/
 theorem transfer_weight_product (σ : Config L) :
-    ∏ i : ZMod L, transferMatrix L (rowsOf L σ i) (rowsOf L σ (i + 1))
+    ∏ i : ZMod L, transferMatrix L (rowRestriction L σ i) (rowRestriction L σ (i + 1))
       = Polynomial.X ^ brokenBondCount L σ := by
   -- Step 1。各因子を `x` の冪として書き下す（`transferMatrix` の定義そのもの）。
   have h1 : ∀ i : ZMod L,
-      transferMatrix L (rowsOf L σ i) (rowsOf L σ (i + 1))
+      transferMatrix L (rowRestriction L σ i) (rowRestriction L σ (i + 1))
         = (Polynomial.X : Polynomial ℤ) ^
             (intraRowBrokenCount L (rowRestriction L σ i)
               + interRowBrokenCount L (rowRestriction L σ i) (rowRestriction L σ (i + 1))) :=
