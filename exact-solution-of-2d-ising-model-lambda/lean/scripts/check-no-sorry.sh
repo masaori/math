@@ -2152,13 +2152,13 @@ targets=(
   Ising2DLambda.Tools.rootedLeafEdge_unselected
   Ising2DLambda.Tools.rootedLeafEdge_unselected_from_necSuf
   Ising2DLambda.KacWard.oddRayInteriorCells_finite
-  Ising2DLambda.NecSuf.KacWard.odd_support_finite_necSuf
+  Ising2DLambda.NecSuf.KacWard.odd_ray_interior_cells_bounded_necSuf
   Ising2DLambda.KacWard.oddRayInteriorCells_finite_from_necSuf
   Ising2DLambda.KacWard.rightRayCrossingCount_adjacent
   Ising2DLambda.NecSuf.KacWard.integer_tail_sum_split_necSuf
   Ising2DLambda.KacWard.rightRayCrossingCount_adjacent_from_necSuf
   Ising2DLambda.KacWard.verticallyAdjacentCells_boundaryParity
-  Ising2DLambda.NecSuf.KacWard.boundary_three_part_parity_necSuf
+  Ising2DLambda.NecSuf.KacWard.vertically_adjacent_cells_boundary_parity_necSuf
   Ising2DLambda.KacWard.verticallyAdjacentCells_boundaryParity_from_necSuf
   Ising2DLambda.KacWard.interiorCells_reachOddVerticalEdge
   Ising2DLambda.NecSuf.KacWard.odd_run_reaches_odd_increment_necSuf
@@ -2166,10 +2166,10 @@ targets=(
   Ising2DLambda.KacWard.vertexIncidentEdgeTraversal_even
   Ising2DLambda.NecSuf.KacWard.closed_endpoint_incidence_double_necSuf
   Ising2DLambda.KacWard.vertexIncidentEdgeTraversal_even_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.connected_of_connected_core_and_reaches_necSuf
+  Ising2DLambda.NecSuf.KacWard.interior_cell_set_edge_connected_necSuf
   Ising2DLambda.KacWard.interiorCellSetOfWalk_nonempty_edgeConnected
   Ising2DLambda.KacWard.interiorCellSet_nonempty_edgeConnected_from_necSuf
-  Ising2DLambda.NecSuf.KacWard.connected_of_two_connected_cores_and_reaches_necSuf
+  Ising2DLambda.NecSuf.KacWard.exterior_cell_set_edge_connected_necSuf
   Ising2DLambda.KacWard.exteriorCellSetOfWalk_nonempty_edgeConnected
   Ising2DLambda.KacWard.outsideBoundingRectangle_subset_exteriorCells
   Ising2DLambda.KacWard.outsideBoundingRectangle_subset_exteriorCellsOfWalk

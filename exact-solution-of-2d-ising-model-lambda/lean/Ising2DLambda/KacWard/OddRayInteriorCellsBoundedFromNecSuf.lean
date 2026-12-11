@@ -1,12 +1,15 @@
 /-
 具体版が必要十分版の特殊化として得られることの導出。
 
-具体版で示した四つの境界事実を、奇数支持の有限性だけを抽出した必要十分版へ渡す。
+交差数を具体版の `rightRayCrossingCount` に、水準横断数の恒等式を具体版
+`integerSequence_levelCrossing` に、行座標の閉性・隣接差・四端の性質を具体版の仮定にとる。
 -/
 import Ising2DLambda.KacWard.OddRayInteriorCellsBounded
 import Ising2DLambda.NecSuf.KacWard.OddRayInteriorCellsBounded
 
 namespace Ising2DLambda.KacWard
+
+open Ising2DLambda.Tools
 
 /-- `claim_odd_ray_interior_cells_bounded` を必要十分版から導く。 -/
 theorem oddRayInteriorCells_finite_from_necSuf
@@ -16,17 +19,11 @@ theorem oddRayInteriorCells_finite_from_necSuf
     (hclosed : row n = row 0)
     (hstep : ∀ k < n, row (k + 1) - row k = -1 ∨
       row (k + 1) - row k = 0 ∨ row (k + 1) - row k = 1) :
-    (oddRayInteriorCells n row col).Finite := by
-  exact Ising2DLambda.NecSuf.KacWard.odd_support_finite_necSuf
-    (fun p => rightRayCrossingCount n row col p.1 p.2)
-    rMin rMax cMin cMax
-    (fun r c hr => rightRayCrossingCount_eq_zero_of_row_lt n row col rMin r c
-      (fun k hk => (hrow k hk).1) hr)
-    (fun r c hr => rightRayCrossingCount_eq_zero_of_row_ge n row col rMax r c
-      (fun k hk => (hrow k hk).2) hr)
-    (fun r c hc => rightRayCrossingCount_even_of_col_lt n row col cMin r c
-      (fun k hk => (hcol k hk).1) hc hclosed hstep)
-    (fun r c hc => rightRayCrossingCount_eq_zero_of_col_ge n row col cMax r c
-      (fun k hk => (hcol k hk).2) hc)
+    (oddRayInteriorCells n row col).Finite :=
+  (Ising2DLambda.NecSuf.KacWard.odd_ray_interior_cells_bounded_necSuf
+    n row col (fun r c => rightRayCrossingCount n row col r c)
+    (fun r c => by unfold rightRayCrossingCount; rfl)
+    (fun a r ha => integerSequence_levelCrossing n a r ha)
+    hclosed hstep rMin rMax cMin cMax hrow hcol).2
 
 end Ising2DLambda.KacWard
