@@ -1,18 +1,6 @@
 # 具体版が mathlib の一般論を使っている既知の箇所。scripts/lean-concrete-general-theory/check.sh（リポジトリ直下）が読む。
 # GT 行は「具体版の宣言・使っている一般論の接頭辞」。人手の証明が定義・証明した主張を引く形に直すか、本文で明示して
 # declared-general-theory.txt に書いたら、同じ回にこの行を消す。行は減らすだけにする。
-GT	Ising2DLambda.AlgebraicEigenvalue.algebraicNumbersEnumeration	Countable
-GT	Ising2DLambda.AlgebraicEigenvalue.instCountablePolynomialRat_ising2DLambda	Countable
-GT	Ising2DLambda.AlgebraicEigenvalue.qbar_countable	Countable
-GT	Ising2DLambda.AlgebraicEigenvalue.qbar_countable	Set.countable_iUnion
-GT	Ising2DLambda.FisherZero.noSquareTwo_of_pos	Nat.factorization
-GT	Ising2DLambda.FreeEntropy.logNat	Nat.factorization
-GT	Ising2DLambda.FreeEntropy.logRat_prime	Nat.factorization
-GT	Ising2DLambda.FreeEntropy.logRat_two	Nat.factorization
-GT	Ising2DLambda.FreeEntropy.nat_eq_of_primeExponent_eq	Nat.factorization
-GT	Ising2DLambda.FreeEntropy.primeExponent	Nat.factorization
-GT	Ising2DLambda.FreeEntropy.primeExponent_mul	Nat.factorization
-GT	Ising2DLambda.FreeEntropy.primeExponent_one	Nat.factorization
 GT	Ising2DLambda.KacWard.IsEvenCellGraphEdgeSet	SimpleGraph
 GT	Ising2DLambda.KacWard.cellEdgeEndpointSets_card	SimpleGraph
 GT	Ising2DLambda.KacWard.cellEulerNumber_eq_one_of_actual_even_edge_counts	SimpleGraph

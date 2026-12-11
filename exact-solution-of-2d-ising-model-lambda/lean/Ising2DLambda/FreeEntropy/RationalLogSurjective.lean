@@ -30,12 +30,11 @@ lemma logRat_prime (p : Nat.Primes) : logRat (p.1 : ℚ) = generator p := by
   have hden : (p.1 : ℚ).den = 1 := by simp
   rw [hnum, hden, primeExponent_one]
   simp only [Nat.cast_zero, sub_zero]
-  change ((p.1.factorization r : ℕ) : ℤ) = generator p r
-  rw [p.property.factorization]
+  rw [primeExponent_of_prime p.property r]
   by_cases h : r = p
   · subst h; simp [generator]
   · have hcoe : (p : ℕ) ≠ (r : ℕ) := fun he => h (Subtype.ext he.symm)
-    simp [generator, h, hcoe]
+    simp [generator, h, Ne.symm hcoe]
 
 /-- 正の有理数の逆数では対数の符号が反転する。 -/
 lemma logRat_inv {q : ℚ} (hq : 0 < q) : logRat q⁻¹ = -logRat q := by

@@ -36,13 +36,13 @@ lemma logRat_two : logRat 2 = generator ⟨2, Nat.prime_two⟩ := by
   refine Finsupp.ext fun p => ?_
   have hnum : (2 : ℚ).num.natAbs = 2 := by norm_num
   have hden : (2 : ℚ).den = 1 := by norm_num
-  rw [logRat_apply, rationalExponent, hnum, hden, primeExponent, primeExponent,
-    Nat.Prime.factorization Nat.prime_two]
+  rw [logRat_apply, rationalExponent, hnum, hden, primeExponent_of_prime Nat.prime_two p,
+    primeExponent_one]
   -- p が 2 かどうかで分ける（2 の因子は 2 だけで、その指数は 1）。
   by_cases h : p = (⟨2, Nat.prime_two⟩ : Nat.Primes)
   · subst h; simp [generator]
   · have hp' : (2 : ℕ) ≠ (p : ℕ) := fun he => h (Subtype.ext he.symm)
-    simp [generator, hp', h]
+    simp [generator, Ne.symm hp', h]
 
 variable (L : ℕ) [NeZero L]
 

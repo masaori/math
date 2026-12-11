@@ -271,6 +271,7 @@ const chapter_tools = defineSection({
                               displayMath(String.raw`n=\prod_{i=1}^{k}p_i^{\,e_i}`),
                               paragraph([
                                 "と書け、この表示は素数の並べ方の違いを除いてただ一通りである。",
+                                "算術の基本定理（この表示の存在と、並べ方を除いた一意性）は、本文では証明せず、一般論として定義せずに用いる。",
                                 "右辺は有限個の因子の積であり、無限個の素数にわたる積は書いていない。",
                                 math(String.raw`n=1`),
                                 " のときは ",

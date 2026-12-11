@@ -4,8 +4,8 @@
 人手証明と同じ順で辿る。
   (i)   任意の素数 p について、log q = log q' を p で読んで w_p の移項と指数の加法性で
         v_p(a b') = v_p(a' b) を得る（`primeExponent_cross_eq`）。
-  (ii)  すべての素数で指数が一致するので、有限積表示（算術の基本定理）から a b' = a' b
-        （`Nat.eq_of_factorization_eq`。人手証明が明示的に引いている一意性そのもの）。
+  (ii)  すべての素数で指数が一致するので、`def_prime_exponent` の有限積表示を両辺に書いて
+        a b' = a' b（`nat_eq_of_primeExponent_eq`。本文の三行の式変形）。
   (iii) ℚ の約分で q = q'（`Rat.eq_iff_mul_eq_mul`）。
 
 表示 q = a/b には Lean の既約表示 `q.num.natAbs / q.den` を使う（`logRat` の定義と同じ）。
@@ -42,14 +42,20 @@ theorem primeExponent_cross_eq (p : Nat.Primes) {a b a' b' : ℕ}
             rw [primeExponent_mul ha' hb p]; push_cast; ring
   exact_mod_cast hcast
 
-/-- (ii)。すべての素数で指数が一致する 1 以上の整数は等しい（有限積表示）。 -/
+/-- (ii)。すべての素数で指数が一致する 1 以上の整数は等しい（有限積表示）。
+`v_p(m) ≠ 0` の素数の集合は `v_p(n) ≠ 0` の素数の集合と一致するので、二つの有限積は同じである。 -/
 theorem nat_eq_of_primeExponent_eq {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0)
     (h : ∀ p : Nat.Primes, primeExponent p m = primeExponent p n) : m = n := by
-  apply Nat.eq_of_factorization_eq hm hn
-  intro p
-  by_cases hp : p.Prime
-  · exact h ⟨p, hp⟩
-  · rw [Nat.factorization_eq_zero_of_not_prime m hp, Nat.factorization_eq_zero_of_not_prime n hp]
+  have hset : primeFactorSet m = primeFactorSet n := by
+    ext p
+    rw [← primeExponent_ne_zero_iff hm p, ← primeExponent_ne_zero_iff hn p, h p]
+  calc
+    m = ∏ p ∈ primeFactorSet m, (p : ℕ) ^ primeExponent p m := prod_primeExponent hm
+    -- すべての素数で v_p(m) = v_p(n)
+    _ = ∏ p ∈ primeFactorSet n, (p : ℕ) ^ primeExponent p n := by
+      rw [hset]
+      exact Finset.prod_congr rfl fun p _ => by rw [h p]
+    _ = n := (prod_primeExponent hn).symm
 
 /-- `claim_rational_log_injective`。正の有理数の対数は単射である。 -/
 theorem logRat_injective_of_pos {q q' : ℚ} (hq : 0 < q) (hq' : 0 < q')

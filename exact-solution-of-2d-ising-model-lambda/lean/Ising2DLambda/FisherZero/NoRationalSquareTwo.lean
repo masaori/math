@@ -17,7 +17,8 @@ private lemma noSquareTwo_of_pos {r : ℚ} (hr : 0 < r) : r * r ≠ 2 := by
   let w : ℚ → ℤ := fun x => rationalExponent primeTwo x.num.natAbs x.den
   let m : ℤ := w r
   have hPrimeTwo : primeExponent primeTwo 2 = 1 := by
-    norm_num [primeExponent, primeTwo, Nat.Prime.factorization_self Nat.prime_two]
+    rw [primeExponent_of_prime Nat.prime_two primeTwo]
+    exact if_pos rfl
   have hRepresentation : w (2 : ℚ) =
       (primeExponent primeTwo 2 : ℤ) - (primeExponent primeTwo 1 : ℤ) := by
     rfl

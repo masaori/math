@@ -27,8 +27,8 @@ theorem noRationalSquareTwo_from_necSuf (q : ℚ) : q * q ≠ 2 := by
   · exact neg_mul
   · exact mul_neg
   · exact neg_neg
-  · norm_num [primeExponent, primeTwoForDerivation,
-      Nat.Prime.factorization_self Nat.prime_two]
+  · rw [primeExponent_of_prime Nat.prime_two primeTwoForDerivation]
+    exact congrArg (Nat.cast : ℕ → ℤ) (if_pos rfl)
   · rw [primeExponent_one, Nat.cast_zero]
   · rfl
   · intro r

@@ -9,3 +9,7 @@ MvPolynomial.eval₂	def_qbar_multivariate_substitution
 MvPolynomial.eval₂	def_qbar_multivariate_point_value
 MvPolynomial.eval₂Hom	def_qbar_multivariate_substitution
 MvPolynomial.eval₂Hom	def_qbar_multivariate_point_value
+# 算術の基本定理（素因数分解の表示の存在と一意性）は、本文が素因数分解の指数の定義で一般論として定義せずに用いる。
+# mathlib の素因数分解からそれを取り出すのは存在と一意性の二つの宣言だけで、指数・有限積表示・加法性は本文どおりその二つから示す。
+Nat.factorization	def_prime_exponent	Ising2DLambda.FreeEntropy.fundamentalTheoremOfArithmetic_exists
+Nat.factorization	def_prime_exponent	Ising2DLambda.FreeEntropy.fundamentalTheoremOfArithmetic_unique

@@ -10,7 +10,7 @@
   Step 4（移項）                    同上（`sub_eq_sub_iff_add_eq_add`）
 
 Step 2 が使う指数の加法性は、人手証明が算術の基本定理の一意性から明示的に出している事柄で、
-`Basic.primeExponent_mul` として分けてある（中身は mathlib の `Nat.factorization_mul`）。
+`Basic.primeExponent_mul` として分けてある（本文どおり有限積表示を掛け合わせ、算術の基本定理の一意性で指数を読む）。
 それ以外の計算は一般論へ委ねていない。
 
 住処: 人手証明のこのブロックは ℤ を宣言している。ここに ℝ / ℂ は現れない
