@@ -49896,14 +49896,26 @@ n_{\mathrm{h}}
                     paragraph([
                       "配位 ",
                       math(String.raw`\sigma\in\Sigma_L`),
-                      " を固定する。この証明の中だけで使う記号として、破れている辺の番号の集合を",
+                      " を固定する（",
+                      ref("def_configuration"),
+                      "）。この証明の中だけで使う記号として、破れている辺の番号の集合を",
+                    ]),
+                    paragraph([
+                      "辺の端点 ",
+                      math(String.raw`\partial_0,\partial_1`),
+                      " は ",
+                      ref("def_boundary_maps"),
+                      " による。",
                     ]),
                     displayMath(String.raw`B(\sigma):=\bigl\{\,e\in E_L \;\bigm|\; \sigma(\partial_0(e))\ne\sigma(\partial_1(e))\,\bigr\}`),
-                    displayMath(String.raw`b(\sigma)=|B(\sigma)|\qquad\bigl(\because\ \blkref{def_broken_bond_count}\bigr)`),
                     paragraph([
                       "と置く。あわせて、各 ",
                       math(String.raw`i\in\mathbb{Z}/L\mathbb{Z}`),
-                      " について次の 2 つを準備する。",
+                      " について次の 2 つを準備する。辺番号 ",
+                      math(String.raw`n_{\mathrm{h}},n_{\mathrm{v}}`),
+                      " は ",
+                      ref("def_edge_numbering"),
+                      " による。",
                     ]),
                     displayMath(String.raw`\begin{aligned}
 \bigl|B(\sigma)\cap E_{L,\mathrm{h},i}\bigr|
@@ -49930,7 +49942,7 @@ n_{\mathrm{h}}
                     displayMath(String.raw`\begin{aligned}
 b(\sigma)
 &=|B(\sigma)|
-&&\bigl(\because\ \text{上の準備}\bigr)\\
+&&\bigl(\because\ \blkref{def_broken_bond_count}\bigr)\\
 &=\bigl|B(\sigma)\cap E_{L,\mathrm{h}}\bigr|+\bigl|B(\sigma)\cap E_{L,\mathrm{v}}\bigr|
 &&\bigl(\because\ E_L=E_{L,\mathrm{h}}\cup E_{L,\mathrm{v}}\ \text{は互いに素な合併}\bigr)\\
 &=\sum_{i\in\mathbb{Z}/L\mathbb{Z}}\bigl|B(\sigma)\cap E_{L,\mathrm{h},i}\bigr|
