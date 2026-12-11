@@ -7,6 +7,7 @@ type ProofBlock = {
   kind: string;
   labels: readonly string[];
   proof?: unknown;
+  statement?: unknown;
   lean?: readonly string[];
 };
 
@@ -57,10 +58,23 @@ const result = blocks
     }
     return {
       id: block.id,
+      kind: block.kind,
       labels: block.labels,
       concrete: concreteRegistrations(block.lean),
       citations,
+      statementCitations: proofCitations(block.statement),
     };
   });
 
-process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+const definitions = blocks
+  .filter((block) => block.kind === "definition")
+  .map((block) => ({
+    id: block.id,
+    kind: block.kind,
+    labels: block.labels,
+    concrete: concreteRegistrations(block.lean).filter((name) => name.startsWith("Ising2DLambda.")),
+    citations: [] as string[],
+    statementCitations: proofCitations(block.statement),
+  }));
+
+process.stdout.write(`${JSON.stringify([...result, ...definitions], null, 2)}\n`);

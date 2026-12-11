@@ -2,8 +2,8 @@
 /** 本文の証明中の主張引用と、具体版から到達する登録済み主張の差分を照合する。 */
 import { readFileSync } from "node:fs";
 
-type Entry = { id: string; labels: string[]; concrete: string[]; citations: string[] };
-type Trace = { id: string; labels: string[]; concrete: string[]; used: string[] };
+type Entry = { id: string; kind: string; labels: string[]; concrete: string[]; citations: string[]; statementCitations: string[] };
+type Trace = { id: string; kind: string; labels: string[]; concrete: string[]; used: string[] };
 
 const [citationsPath, tracedPath, ledgerPath, mode] = process.argv.slice(2);
 if (!citationsPath || !tracedPath || !ledgerPath || (mode !== undefined && mode !== "--print")) {
@@ -15,11 +15,13 @@ const traces = JSON.parse(readFileSync(tracedPath, "utf8")) as Trace[];
 if (entries.length !== traces.length) throw new Error("引用と追跡のブロック数が違います");
 
 const canonical = new Map<string, string>();
+const definitions = new Set<string>();
 for (const entry of entries) {
   if (!entry.labels[0]) throw new Error(`${entry.id} に主ラベルがありません`);
   for (const label of entry.labels) {
     if (canonical.has(label)) throw new Error(`ラベルが重複しています: ${label}`);
     canonical.set(label, entry.labels[0]);
+    if (entry.kind === "definition") definitions.add(entry.labels[0]);
   }
 }
 
@@ -29,15 +31,17 @@ let matched = 0;
 for (let i = 0; i < entries.length; i++) {
   const entry = entries[i]!;
   const trace = traces[i]!;
-  if (entry.id !== trace.id || JSON.stringify(entry.labels) !== JSON.stringify(trace.labels) ||
+  if (entry.id !== trace.id || entry.kind !== trace.kind || JSON.stringify(entry.labels) !== JSON.stringify(trace.labels) ||
       JSON.stringify(entry.concrete) !== JSON.stringify(trace.concrete)) {
     throw new Error(`引用と追跡の登録が一致しません: ${entry.id} / ${trace.id}`);
   }
+  if (entry.kind === "definition") continue;
   if (entry.concrete.length === 0) {
     withoutConcrete++;
     continue;
   }
-  const paper = new Set(entry.citations.filter((label) => canonical.has(label)).map((label) => canonical.get(label)!));
+  const referenced = [...entry.citations, ...entry.statementCitations.filter((label) => definitions.has(canonical.get(label) ?? ""))];
+  const paper = new Set(referenced.filter((label) => canonical.has(label)).map((label) => canonical.get(label)!));
   const lean = new Set(trace.used);
   const before = differences.length;
   for (const label of lean) {
