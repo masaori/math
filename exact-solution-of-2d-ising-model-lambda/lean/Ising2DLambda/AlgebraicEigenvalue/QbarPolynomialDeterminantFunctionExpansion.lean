@@ -1,7 +1,8 @@
 /-
 多項式行列積の行列式を添字写像ごとの和へ開く具体版。
 本文の十等号を Polynomial Qbar 上で独立に辿る。行列式は本文の定義（転倒数の符号による
-行指定の置換和）であり、mathlib の行列式と符号は一致の補題一本だけが使う。
+行指定の置換和）であり、mathlib の行列式との一致は導出だけが使うので
+`QbarPolynomialDeterminantMathlibFromNecSuf` に置く。
 -/
 import Ising2DLambda.IntegerMatrix.Determinant
 import Ising2DLambda.AlgebraicEigenvalue.QbarPolynomialProductSum
@@ -27,24 +28,6 @@ theorem qbarPolynomialDeterminant_eq_signedPermutationSum
     qbarPolynomialDeterminant A = ∑ σ : Equiv.Perm J,
       Polynomial.C ((qbarPermutationSign σ : ℤ) : Qbar) *
         ∏ i : J, A i (σ i) := rfl
-
-/-- mathlib の行列式との一致（本文の行列式の定義と mathlib の `Matrix.det` を結ぶ唯一の補題）。
-mathlib の列指定展開を転置で行指定へ直し、符号は転倒数の符号と mathlib の符号の一致で結ぶ。
-具体版の証明はこれを使わない。 -/
-theorem qbarPolynomialDeterminant_eq_mathlib {J : Type*} [Fintype J] [LinearOrder J]
-    (A : Matrix J J (Polynomial Qbar)) :
-    qbarPolynomialDeterminant A = Matrix.det A := by
-  classical
-  calc
-    qbarPolynomialDeterminant A = ∑ σ : Equiv.Perm J,
-        Polynomial.C ((qbarPermutationSign σ : ℤ) : Qbar) *
-          ∏ i : J, A i (σ i) := rfl
-    _ = ∑ σ : Equiv.Perm J, ((Equiv.Perm.sign σ : ℤ) : Polynomial Qbar) *
-        ∏ i : J, A.transpose (σ i) i := by
-      simp only [qbarPermutationSign, IntegerMatrix.inversionSignIndependent_eq_mathlibSign,
-        Matrix.transpose_apply, map_intCast]
-    _ = Matrix.det A.transpose := (Matrix.det_apply' _).symm
-    _ = Matrix.det A := Matrix.det_transpose A
 
 theorem qbarPolynomial_det_row_expansion {J : Type*} [Fintype J] [LinearOrder J]
     (A : Matrix J J (Polynomial Qbar)) :

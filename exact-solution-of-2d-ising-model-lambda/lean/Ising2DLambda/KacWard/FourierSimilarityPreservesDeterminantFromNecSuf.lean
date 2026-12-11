@@ -1,4 +1,5 @@
 /- claim_fourier_similarity_preserves_determinant の必要十分版に実際の Fourier 行列を渡す。 -/
+import Ising2DLambda.AlgebraicEigenvalue.QbarPolynomialDeterminantMathlibFromNecSuf
 import Ising2DLambda.KacWard.FourierSimilarityPreservesDeterminant
 import Ising2DLambda.NecSuf.KacWard.FourierSimilarityPreservesDeterminant
 

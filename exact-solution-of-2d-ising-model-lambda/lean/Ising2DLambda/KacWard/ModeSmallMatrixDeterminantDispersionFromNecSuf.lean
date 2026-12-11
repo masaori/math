@@ -1,3 +1,4 @@
+import Ising2DLambda.AlgebraicEigenvalue.QbarPolynomialDeterminantMathlibFromNecSuf
 import Ising2DLambda.KacWard.ModeSmallMatrixDeterminantDispersion
 import Ising2DLambda.KacWard.ModeSmallMatrixFromNecSuf
 import Ising2DLambda.NecSuf.KacWard.ModeSmallMatrixDeterminantDispersion

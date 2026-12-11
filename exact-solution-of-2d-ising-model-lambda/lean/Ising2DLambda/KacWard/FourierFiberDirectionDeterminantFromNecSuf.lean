@@ -1,3 +1,4 @@
+import Ising2DLambda.AlgebraicEigenvalue.QbarPolynomialDeterminantMathlibFromNecSuf
 import Ising2DLambda.KacWard.FourierFiberDirectionDeterminant
 import Ising2DLambda.NecSuf.KacWard.FiberDirectionDeterminant
 

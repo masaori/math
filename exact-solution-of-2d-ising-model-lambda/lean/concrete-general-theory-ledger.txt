@@ -3,8 +3,6 @@
 # declared-general-theory.txt に書いたら、同じ回にこの行を消す。行は減らすだけにする。
 GT	Ising2DLambda.AlgebraicEigenvalue.algebraicNumbersEnumeration	Countable
 GT	Ising2DLambda.AlgebraicEigenvalue.instCountablePolynomialRat_ising2DLambda	Countable
-GT	Ising2DLambda.AlgebraicEigenvalue.qbarPolynomialDeterminant_eq_mathlib	Equiv.Perm.sign
-GT	Ising2DLambda.AlgebraicEigenvalue.qbarPolynomialDeterminant_eq_mathlib	Matrix.det
 GT	Ising2DLambda.AlgebraicEigenvalue.qbar_countable	Countable
 GT	Ising2DLambda.AlgebraicEigenvalue.qbar_countable	Set.countable_iUnion
 GT	Ising2DLambda.FisherZero.noSquareTwo_of_pos	Nat.factorization
@@ -15,8 +13,6 @@ GT	Ising2DLambda.FreeEntropy.nat_eq_of_primeExponent_eq	Nat.factorization
 GT	Ising2DLambda.FreeEntropy.primeExponent	Nat.factorization
 GT	Ising2DLambda.FreeEntropy.primeExponent_mul	Nat.factorization
 GT	Ising2DLambda.FreeEntropy.primeExponent_one	Nat.factorization
-GT	Ising2DLambda.IntegerMatrix.inversionSignIndependent_eq_mathlibSign	Equiv.Perm.sign
-GT	Ising2DLambda.IntegerMatrix.signAux_eq_sign	Equiv.Perm.sign
 GT	Ising2DLambda.KacWard.IsEvenCellGraphEdgeSet	SimpleGraph
 GT	Ising2DLambda.KacWard.cellEdgeEndpointSets_card	SimpleGraph
 GT	Ising2DLambda.KacWard.cellEulerNumber_eq_one_of_actual_even_edge_counts	SimpleGraph

@@ -1,3 +1,4 @@
+import Ising2DLambda.AlgebraicEigenvalue.QbarPolynomialDeterminantMathlibFromNecSuf
 import Ising2DLambda.KacWard.FourierModePairIndex
 import Ising2DLambda.KacWard.FourierSimilarityPreservesDeterminant
 import Ising2DLambda.AlgebraicEigenvalue.BlockDiagonalDeterminantProduct

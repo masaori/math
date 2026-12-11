@@ -1,4 +1,5 @@
 /- 必要十分版へ実際の整数反転行列、整数包含と定数埋め込み、その行列式一を渡す。 -/
+import Ising2DLambda.AlgebraicEigenvalue.QbarPolynomialDeterminantMathlibFromNecSuf
 import Ising2DLambda.KacWard.TerminalMatrixDeterminant
 import Ising2DLambda.NecSuf.KacWard.TerminalMatrixDeterminant
 
