@@ -7,17 +7,17 @@ import Mathlib.Algebra.Group.Defs
 
 namespace Ising2DLambda.NecSuf.FisherZero
 
-/-- 非零評価から非零性を導いて根の証拠を構成する。 -/
+/-- 別の点での評価が零でないことから `f ≠ 0` を導き、根の条件と組にする。 -/
 theorem nonzero_root_witness_necSuf {P V W : Type} [Zero P] [Zero V] [Zero W]
     (evaluate : V → P → V) (xi : V) (f : P)
     (testEvaluate : P → W) (testValue : W)
     (hzero : testEvaluate 0 = 0) (hvalue : testEvaluate f = testValue)
     (hne : testValue ≠ 0) (hroot : evaluate xi f = 0) :
-    ∃ g : P, g ≠ 0 ∧ evaluate xi g = 0 := by
+    f ≠ 0 ∧ evaluate xi f = 0 := by
   have hf : f ≠ 0 := by
     intro hfzero
     have htestzero : testEvaluate f = 0 := by rw [hfzero, hzero]
     exact hne (hvalue.symm.trans htestzero)
-  exact ⟨f, hf, hroot⟩
+  exact ⟨hf, hroot⟩
 
 end Ising2DLambda.NecSuf.FisherZero

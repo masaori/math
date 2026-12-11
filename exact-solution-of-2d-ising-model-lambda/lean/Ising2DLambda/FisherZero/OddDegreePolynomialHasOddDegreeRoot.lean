@@ -14,8 +14,10 @@
     e + d = n                                               `hed`
     d が奇数の場合 / 偶数の場合（帰納法の仮定）              最後の場合分け
 
-本文の「零でない多項式 u の係数が零でない番号の最大値 e」は `Polynomial.natDegree`
-（定義の対応。`Polynomial.coeff_eq_zero_of_natDegree_lt` と `Polynomial.leadingCoeff_ne_zero`）で読む。
+本文の「零でない多項式 u の係数が零でない番号の最大値 e」は、係数が零でない番号の有限集合
+`u.support` の最大元 `Finset.max'` で取る（`def_qbar_polynomial_ring` の「ac_k(f) ≠ 0 となる k は有限個」）。
+d = 0 の場合の値 `aev_β(p) = ac_0(p)` は、`def_qbar_poly_evaluation` の和（係数が零でない番号だけの有限和）から読む。
+値を取る写像が積を保つことは `def_qbar_poly_evaluation` が証明せずに置く約束で、`qbarPolyEval_mul` に一度だけ書く。
 本文の「ある j で n = 2j+1」は `Odd n`（定義が同じ）。
 
 住処: Qbar。R / C は現れない。
@@ -47,6 +49,12 @@ theorem qbarPolyProductTopCoeff (f g : QbarPoly) (a b : ℕ) (hf : ∀ k, a < k 
   · intro h
     exact absurd (Finset.mem_antidiagonal.mpr (rfl : a + b = a + b)) h
 
+/-- `def_qbar_poly_evaluation` が置く約束: 値を取る写像 `aev_w` は積を保つ
+（多項式環からの代入が環準同型であること。本文では証明すべきことではないとしている）。 -/
+theorem qbarPolyEval_mul (w : Qbar) (f g : QbarPoly) :
+    qbarPolyEval w (f * g) = qbarPolyEval w f * qbarPolyEval w g := by
+  rw [qbarPolyEval_eq_eval, qbarPolyEval_eq_eval, qbarPolyEval_eq_eval, Polynomial.eval_mul]
+
 /-- `claim_odd_degree_polynomial_has_odd_degree_root` の具体版。最高次の番号 `n` が奇数の
 `f ∈ F[t]` は、`deg_F(β)` が奇数で `n` 以下の根 `β` を持つ（`n` についての強い帰納法）。 -/
 theorem oddDegreePolynomial_hasOddDegreeRoot (F : Subfield Qbar) :
@@ -75,14 +83,17 @@ theorem oddDegreePolynomial_hasOddDegreeRoot (F : Subfield Qbar) :
   have hd1 : 1 ≤ d := by
     by_contra hlt
     have hd0 : d = 0 := by omega
-    have hpC : p = Polynomial.C (p.coeff 0) := by
-      ext k
-      rw [Polynomial.coeff_C]
-      by_cases hk : k = 0
-      · rw [if_pos hk, hk]
-      · rw [if_neg hk]; exact htop k (by omega)
+    -- ac_k(p) ≠ 0 となる k は 0 だけなので、`def_qbar_poly_evaluation` の和は k = 0 の項だけ。
     have hval : qbarPolyEval β p = p.coeff 0 := by
-      rw [qbarPolyEval_eq_eval, hpC, Polynomial.eval_C, Polynomial.coeff_C_zero]
+      calc qbarPolyEval β p
+          = ∑ k ∈ p.support, p.coeff k * β ^ k := rfl
+        _ = p.coeff 0 * β ^ 0 := by
+            apply Finset.sum_eq_single 0
+            · intro k hk hk0
+              exact absurd (htop k (by omega)) (Polynomial.mem_support_iff.mp hk)
+            · intro h0
+              rw [Polynomial.notMem_support_iff.mp h0, zero_mul]
+        _ = p.coeff 0 := by rw [pow_zero, mul_one]
     rw [hd0] at hpd
     exact hpd (hval ▸ hpβ)
   -- 割る（`claim_minimal_vanishing_polynomial_divides`）。
@@ -91,10 +102,14 @@ theorem oddDegreePolynomial_hasOddDegreeRoot (F : Subfield Qbar) :
     intro h
     apply hfn
     rw [hfu, h, zero_mul, Polynomial.coeff_zero]
-  set e := u.natDegree with he
-  have hue : u.coeff e ≠ 0 := Polynomial.leadingCoeff_ne_zero.mpr hu0
-  have hub : ∀ k : ℕ, e < k → u.coeff k = 0 :=
-    fun k hk => Polynomial.coeff_eq_zero_of_natDegree_lt hk
+  -- ac_k(u) ≠ 0 となる k の有限集合は空でなく、その最大値を e と置く。
+  have hsupp : u.support.Nonempty := Polynomial.support_nonempty.mpr hu0
+  set e := u.support.max' hsupp with he
+  have hue : u.coeff e ≠ 0 := Polynomial.mem_support_iff.mp (u.support.max'_mem hsupp)
+  have hub : ∀ k : ℕ, e < k → u.coeff k = 0 := by
+    intro k hk
+    by_contra hne
+    exact absurd (u.support.le_max' k (Polynomial.mem_support_iff.mpr hne)) (by omega)
   -- 積の最高次の番号は和になる: e + d = n。
   have htopf : f.coeff (e + d) ≠ 0 := by
     rw [hfu, qbarPolyProductTopCoeff u p e d hub htop]
@@ -121,8 +136,7 @@ theorem oddDegreePolynomial_hasOddDegreeRoot (F : Subfield Qbar) :
     refine ⟨γ, ?_, hγodd, by omega⟩
     calc qbarPolyEval γ f
         = qbarPolyEval γ (u * p) := by rw [hfu]
-      _ = qbarPolyEval γ u * qbarPolyEval γ p := by
-          simp only [qbarPolyEval_eq_eval, Polynomial.eval_mul]
+      _ = qbarPolyEval γ u * qbarPolyEval γ p := qbarPolyEval_mul γ u p
       _ = 0 * qbarPolyEval γ p := by rw [huγ]
       _ = 0 := zero_mul _
 

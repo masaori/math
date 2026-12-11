@@ -8,7 +8,7 @@ open Ising2DLambda PartitionPolynomial AlgebraicEigenvalue
 
 theorem fisherZero_algebraicity_from_necSuf
     (L : ℕ) [NeZero L] (xi : Qbar) (hxi : xi ∈ FisherZeroSet L) :
-    ∃ f : Polynomial ℤ, f ≠ 0 ∧ qbarPolynomialEval xi f = 0 := by
+    partitionPolynomial L ≠ 0 ∧ qbarPolynomialEval xi (partitionPolynomial L) = 0 := by
   apply Ising2DLambda.NecSuf.FisherZero.nonzero_root_witness_necSuf
     qbarPolynomialEval xi (partitionPolynomial L)
     (Polynomial.eval₂ (Int.castRingHom ℚ) (1 : ℚ)) ((2 ^ L ^ 2 : ℕ) : ℚ)

@@ -47,9 +47,10 @@ theorem partitionPolynomial_ne_zero (L : ℕ) [NeZero L] : partitionPolynomial L
   have hpow : (0 : ℚ) < ((2 ^ L ^ 2 : ℕ) : ℚ) := by positivity
   exact (ne_of_lt hpow) hvalue
 
-/-- Fisher 零点は、零元でない整係数多項式 `Z_L` の根である。 -/
+/-- 本文の主張どおり、Fisher 零点 `ξ` について `Z_L ≠ 0` かつ `Ev^F_ξ(Z_L) = 0`。
+第一成分は第 1 の鎖の結び、第二成分は Fisher 零点の定義（`def_finite_lattice_fisher_zeros`）の根の条件。 -/
 theorem fisherZero_algebraicity (L : ℕ) [NeZero L] (xi : Qbar) (hxi : xi ∈ FisherZeroSet L) :
-    ∃ f : Polynomial ℤ, f ≠ 0 ∧ qbarPolynomialEval xi f = 0 := by
-  exact ⟨partitionPolynomial L, partitionPolynomial_ne_zero L, (mem_fisherZero).1 hxi⟩
+    partitionPolynomial L ≠ 0 ∧ qbarPolynomialEval xi (partitionPolynomial L) = 0 :=
+  ⟨partitionPolynomial_ne_zero L, (mem_fisherZero).1 hxi⟩
 
 end Ising2DLambda.FisherZero

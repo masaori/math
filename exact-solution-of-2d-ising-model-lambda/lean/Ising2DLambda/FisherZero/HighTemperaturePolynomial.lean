@@ -48,22 +48,60 @@ lemma highTemperatureEdgeWeight_eq (L : ℕ) (σ : Config L) (e : Edge L) :
       apply Subtype.ext
       omega
 
-/-- 一辺表示を全辺へ掛けると `2^(2L²) x^b(σ)` になる。 -/
+/-- 本文の全辺積の第 2 の等号: 一辺の二値評価を破れた辺の集合 `B_L(σ)`（`def_broken_edge_set`）で書く。 -/
+lemma highTemperatureEdgeWeight_eq_brokenEdgeSet (L : ℕ) (σ : Config L) (e : Edge L) :
+    highTemperatureEdgeWeight L σ e =
+      if e ∈ brokenEdgeSet L σ then 2 * Polynomial.X else 2 := by
+  rw [highTemperatureEdgeWeight_eq]
+  by_cases heq : σ (boundary0 L e) = σ (boundary1 L e)
+  · have hnot : e ∉ brokenEdgeSet L σ := by
+      simp [brokenEdgeSet, heq]
+    rw [if_pos heq, if_neg hnot]
+  · have hmem : e ∈ brokenEdgeSet L σ := by
+      simp [brokenEdgeSet, heq]
+    rw [if_neg heq, if_pos hmem]
+
+/-- 一辺表示を全辺へ掛けると `2^(2L²) x^b(σ)` になる（本文の全辺積の鎖）。 -/
 lemma highTemperatureEdgeWeight_prod (L : ℕ) [NeZero L] (σ : Config L) :
     ∏ e : Edge L, highTemperatureEdgeWeight L σ e =
       2 ^ (2 * L ^ 2) * Polynomial.X ^ brokenBondCount L σ := by
   classical
-  -- 本文の全辺積: 一辺の二値評価、条件での分割、一定値の積。
-  simp_rw [highTemperatureEdgeWeight_eq]
-  rw [Finset.prod_ite]
-  simp only [Finset.prod_const]
-  -- 積の冪、結合則、指数の加法、補集合と部分集合の個数、格子の辺数。
-  rw [mul_pow, ← mul_assoc, ← pow_add]
-  have hcard := Finset.card_filter_add_card_filter_not
-    (s := (univ : Finset (Edge L)))
-    (fun e => σ (boundary0 L e) = σ (boundary1 L e))
-  rw [hcard, Finset.card_univ, card_edge]
-  rfl
+  set B := brokenEdgeSet L σ with hB
+  calc ∏ e : Edge L, highTemperatureEdgeWeight L σ e
+      -- 一辺の二値評価と `def_broken_edge_set`
+      = ∏ e : Edge L, (if e ∈ B then 2 * Polynomial.X else (2 : Polynomial ℤ)) :=
+        Finset.prod_congr rfl fun e _ => highTemperatureEdgeWeight_eq_brokenEdgeSet L σ e
+    -- 条件の真偽による有限積の分割
+    _ = (∏ e ∈ univ \ B, (2 : Polynomial ℤ)) * ∏ e ∈ B, 2 * Polynomial.X := by
+        rw [← Finset.prod_sdiff (Finset.subset_univ B)]
+        congr 1
+        · apply Finset.prod_congr rfl
+          intro e he
+          rw [if_neg (Finset.mem_sdiff.mp he).2]
+        · apply Finset.prod_congr rfl
+          intro e he
+          rw [if_pos he]
+    -- 一定値の有限積
+    _ = 2 ^ (univ \ B).card * (2 * Polynomial.X) ^ B.card := by
+        rw [Finset.prod_const, Finset.prod_const]
+    -- 積の自然数冪
+    _ = 2 ^ (univ \ B).card * (2 ^ B.card * Polynomial.X ^ B.card) := by
+        rw [mul_pow]
+    -- ℤ[x] の乗法の結合則
+    _ = (2 ^ (univ \ B).card * 2 ^ B.card) * Polynomial.X ^ B.card := by
+        rw [mul_assoc]
+    -- 自然数指数の加法法則
+    _ = 2 ^ ((univ \ B).card + B.card) * Polynomial.X ^ B.card := by
+        rw [pow_add]
+    -- 補集合と部分集合の個数の和
+    _ = 2 ^ (univ : Finset (Edge L)).card * Polynomial.X ^ B.card := by
+        rw [Finset.card_sdiff_add_card_eq_card (Finset.subset_univ B)]
+    -- `def_lattice` の `|E_L| = 2L²`
+    _ = 2 ^ (2 * L ^ 2) * Polynomial.X ^ B.card := by
+        rw [Finset.card_univ, card_edge]
+    -- `def_broken_edge_set` の `|B_L(σ)| = b(σ)`
+    _ = 2 ^ (2 * L ^ 2) * Polynomial.X ^ brokenBondCount L σ := by
+        rw [hB, brokenEdgeSet_card]
 
 /-- 全辺の二項展開。 -/
 lemma highTemperatureEdgeWeight_expand (L : ℕ) [NeZero L] (σ : Config L) :

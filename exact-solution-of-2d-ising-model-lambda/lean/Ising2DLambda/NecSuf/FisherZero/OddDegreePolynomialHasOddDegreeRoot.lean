@@ -75,14 +75,17 @@ theorem oddDegreePolynomial_hasOddDegreeRoot_necSuf {K : Type*} [Field K] (S : S
   have hd1 : 1 ≤ deg β := by
     by_contra hlt
     have hd0 : deg β = 0 := by omega
-    have hpC : p = Polynomial.C (p.coeff 0) := by
-      ext k
-      rw [Polynomial.coeff_C]
-      by_cases hk : k = 0
-      · rw [if_pos hk, hk]
-      · rw [if_neg hk]; exact htop k (by omega)
     have hval : p.eval β = p.coeff 0 := by
-      rw [hpC, Polynomial.eval_C, Polynomial.coeff_C_zero]
+      calc p.eval β
+          = ∑ k ∈ p.support, p.coeff k * β ^ k := by
+            rw [Polynomial.eval_eq_sum, Polynomial.sum_def]
+        _ = p.coeff 0 * β ^ 0 := by
+            apply Finset.sum_eq_single 0
+            · intro k hk hk0
+              exact absurd (htop k (by omega)) (Polynomial.mem_support_iff.mp hk)
+            · intro h0
+              rw [Polynomial.notMem_support_iff.mp h0, zero_mul]
+        _ = p.coeff 0 := by rw [pow_zero, mul_one]
     rw [hd0] at hpd
     exact hpd (hval ▸ hpβ)
   obtain ⟨u, hu, hfu⟩ := minimalVanishingPolynomial_dvd_necSuf S h0 hadd hsub hmul hdiv β (deg β)
@@ -91,18 +94,22 @@ theorem oddDegreePolynomial_hasOddDegreeRoot_necSuf {K : Type*} [Field K] (S : S
     intro h
     apply hfn
     rw [hfu, h, zero_mul, Polynomial.coeff_zero]
-  have hue : u.coeff u.natDegree ≠ 0 := Polynomial.leadingCoeff_ne_zero.mpr hu0
-  have hub : ∀ k : ℕ, u.natDegree < k → u.coeff k = 0 :=
-    fun k hk => Polynomial.coeff_eq_zero_of_natDegree_lt hk
-  have htopf : f.coeff (u.natDegree + deg β) ≠ 0 := by
-    rw [hfu, productTopCoeff_necSuf u p u.natDegree (deg β) hub htop]
+  have hsupp : u.support.Nonempty := Polynomial.support_nonempty.mpr hu0
+  set e := u.support.max' hsupp with he
+  have hue : u.coeff e ≠ 0 := Polynomial.mem_support_iff.mp (u.support.max'_mem hsupp)
+  have hub : ∀ k : ℕ, e < k → u.coeff k = 0 := by
+    intro k hk
+    by_contra hne
+    exact absurd (u.support.le_max' k (Polynomial.mem_support_iff.mpr hne)) (by omega)
+  have htopf : f.coeff (e + deg β) ≠ 0 := by
+    rw [hfu, productTopCoeff_necSuf u p e (deg β) hub htop]
     exact mul_ne_zero hue hpd
-  have hboundf : ∀ k : ℕ, u.natDegree + deg β < k → f.coeff k = 0 := by
+  have hboundf : ∀ k : ℕ, e + deg β < k → f.coeff k = 0 := by
     intro k hk
     rw [hfu]
-    exact productCoeffBound_necSuf u p u.natDegree (deg β) hub htop k hk
-  have hed : u.natDegree + deg β = n := by
-    rcases lt_trichotomy (u.natDegree + deg β) n with h | h | h
+    exact productCoeffBound_necSuf u p e (deg β) hub htop k hk
+  have hed : e + deg β = n := by
+    rcases lt_trichotomy (e + deg β) n with h | h | h
     · exact absurd (hboundf n h) hfn
     · exact h
     · exact absurd (hfz _ h) htopf
@@ -110,9 +117,9 @@ theorem oddDegreePolynomial_hasOddDegreeRoot_necSuf {K : Type*} [Field K] (S : S
   · exact ⟨β, hfβ, hdodd, by omega⟩
   · obtain ⟨h, hh⟩ := Nat.not_odd_iff_even.mp hdodd
     obtain ⟨j, hj⟩ := hodd
-    have heodd : Odd u.natDegree := ⟨j - h, by omega⟩
-    have hen : u.natDegree < n := by omega
-    obtain ⟨γ, huγ, hγodd, hγle⟩ := ih u.natDegree hen u hu heodd hue hub
+    have heodd : Odd e := ⟨j - h, by omega⟩
+    have hen : e < n := by omega
+    obtain ⟨γ, huγ, hγodd, hγle⟩ := ih e hen u hu heodd hue hub
     refine ⟨γ, ?_, hγodd, by omega⟩
     rw [hfu, Polynomial.eval_mul, huγ, zero_mul]
 
