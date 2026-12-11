@@ -5,7 +5,7 @@
 具体版と同じ手順で進む:
   第 1 の仮定: p ≠ zero。零なら n 以下の係数がすべて 0（仮定 `hcoeff_of_zero`）、
     係数の総和が total（仮定 `hsum`）で total ≠ 0（仮定 `htotal`）なので矛盾。
-    具体版では `partitionPolynomial_coeff`・`claim_coefficient_sum`・2^{L^2} ≠ 0。
+    具体版では `integerPolynomialQbarLift_partitionPolynomial_coeff`・`claim_coefficient_sum`・2^{L^2} ≠ 0。
   第 2 の仮定: Bound n p（仮定 `hbound`。具体版では 2L^2 < k で ac_k = 0）。
   第 3 の仮定: S ⊂ F の元は p の根（仮定 `hF`。具体版では持ち上げの値の一致と F_L の定義）。
   個数の上界（仮定 `cardBound`。具体版では `claim_qbar_distinct_roots_card_bound`）を当てる。

@@ -17,7 +17,7 @@ theorem fisherZeroSet_nonempty_from_necSuf (L : ℕ) [NeZero L] (hL : 2 ≤ L) :
     rw [← hσ]
     exact brokenBondCount_le L σ
   have hcoeff : g.coeff m = (PartitionPolynomial.multiplicity L m : Qbar) := by
-    simp only [g, integerPolynomialQbarLift_coeff, partitionPolynomial_coeff L m, if_pos hmle]
+    simp only [g, integerPolynomialQbarLift_partitionPolynomial_coeff L m, if_pos hmle]
     norm_num
   have hcoeffne : g.coeff m ≠ 0 := by
     rw [hcoeff]

@@ -108704,6 +108704,7 @@ const chapter_fisher_zero_density = defineSection({
                   lean: [
                     "Ising2DLambda.ThermodynamicLimit.integerPolynomialQbarLift",
                     "Ising2DLambda.ThermodynamicLimit.integerPolynomialQbarLift_coeff",
+                    "Ising2DLambda.ThermodynamicLimit.integerPolynomialQbarLift_coeff_of_sum",
                   ],
                   statement: [
                     paragraph([
@@ -108880,7 +108881,7 @@ const chapter_fisher_zero_density = defineSection({
                   habitat: "Qbar",
                   verification: ["sagemath/check/partition-polynomial-qbar-lift-nonzero-coeff-bound"],
                   lean: [
-                    "Ising2DLambda.ThermodynamicLimit.partitionPolynomial_coeff",
+                    "Ising2DLambda.ThermodynamicLimit.integerPolynomialQbarLift_partitionPolynomial_coeff",
                     "Ising2DLambda.ThermodynamicLimit.integerPolynomialQbarLift_partitionPolynomial_ne_zero",
                     "Ising2DLambda.ThermodynamicLimit.integerPolynomialQbarLift_partitionPolynomial_coeff_eq_zero_of_lt",
                   ],

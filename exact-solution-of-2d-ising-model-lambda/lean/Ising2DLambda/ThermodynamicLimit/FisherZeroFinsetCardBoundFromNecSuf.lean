@@ -26,7 +26,7 @@ theorem fisherZeroSet_finset_card_le_from_necSuf (L : ℕ) [NeZero L]
       have hle : m ≤ 2 * L ^ 2 := Nat.lt_succ_iff.mp (Finset.mem_range.mp hm)
       have hcoeff : ((PartitionPolynomial.multiplicity L m : ℤ) : Qbar)
           = (integerPolynomialQbarLift (partitionPolynomial L)).coeff m := by
-        rw [integerPolynomialQbarLift_coeff, partitionPolynomial_coeff, if_pos hle]
+        rw [integerPolynomialQbarLift_partitionPolynomial_coeff, if_pos hle]
       rw [hzero, Polynomial.coeff_zero] at hcoeff
       exact_mod_cast hcoeff)
     (multiplicity_sum_eq_two_pow L).symm
