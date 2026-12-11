@@ -239,6 +239,8 @@ export const ALL_LABELS = [
   "claim_iterated_staircase_parallel_width_bound",
   "claim_iterated_transverse_staircase_lower_bound",
   "claim_kw_dual_preserves_unit_interval",
+  "claim_kw_dual_transform_domain",
+  "claim_kw_dual_transform_involution",
   "claim_kw_self_dual_quadratic_equivalence",
   "claim_last_fixed_permutation_extension_is_bijection",
   "claim_last_variable_extension_subfield_coefficient",

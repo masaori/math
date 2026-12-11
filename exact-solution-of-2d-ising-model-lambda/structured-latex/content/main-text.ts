@@ -65756,6 +65756,361 @@ H_L
                   role: "supportingClaim",
                   element:
                     {
+                      id: "fisher_zero_claim_kw_dual_transform_domain",
+                      kind: "claim",
+                      title: { text: "双対変換の値は分母を零にしない" },
+                      labels: ["claim_kw_dual_transform_domain"],
+                      habitat: "Qbar",
+                      verification: ["sagemath/check/kw-dual-transform-domain"],
+                      lean: [
+                        "Ising2DLambda.FisherZero.kwDualTransform_domain",
+                        "Ising2DLambda.NecSuf.FisherZero.kw_dual_transform_domain_necSuf",
+                        "Ising2DLambda.FisherZero.kwDualTransform_domain_from_necSuf",
+                      ],
+                      statement: [
+                        paragraph([
+                          math(String.raw`\xi\in\overline{\mathbb{Q}}`),
+                          "（", ref("def_algebraic_numbers"), "）が ",
+                          math(String.raw`1+\xi\ne0`),
+                          " を満たすとする。このとき",
+                        ]),
+                        displayMath(String.raw`1+\mathrm{KW}(\xi)\ne0`),
+                        paragraph([
+                          "が成り立つ（",
+                          math(String.raw`\mathrm{KW}`),
+                          " は ",
+                          ref("def_kw_dual_transform"),
+                          "）。したがって ",
+                          math(String.raw`\mathrm{KW}(\xi)`),
+                          " は再び ",
+                          ref("def_kw_dual_transform"),
+                          " の仮定を満たし、",
+                          math(String.raw`\mathrm{KW}(\mathrm{KW}(\xi))`),
+                          " が定義できる。",
+                        ]),
+                      ],
+                      proof: [
+                        paragraph([
+                          "準備。",
+                          math(String.raw`2:=1+1\in\mathbb{Q}`),
+                          " と置く。",
+                          math(String.raw`\mathbb{Q}`),
+                          " の中で ",
+                          math(String.raw`2\ne0`),
+                          " であり、",
+                          math(String.raw`\mathbb{Q}`),
+                          " は ",
+                          math(String.raw`\overline{\mathbb{Q}}`),
+                          " の部分体である（",
+                          ref("def_algebraic_numbers"),
+                          "）から、同じ 2 つの元は ",
+                          math(String.raw`\overline{\mathbb{Q}}`),
+                          " の元としても異なる。すなわち ",
+                          math(String.raw`\overline{\mathbb{Q}}`),
+                          " の中で ",
+                          math(String.raw`2\ne0`),
+                          " かつ ",
+                          math(String.raw`1\ne0`),
+                          " である。また仮定 ",
+                          math(String.raw`1+\xi\ne0`),
+                          " により、",
+                          math(String.raw`(1+\xi)(1+\xi)^{-1}=1`),
+                          " を満たす積の逆元 ",
+                          math(String.raw`(1+\xi)^{-1}\in\overline{\mathbb{Q}}`),
+                          " が取れる（",
+                          ref("def_algebraic_numbers"),
+                          "）。まず ",
+                          math(String.raw`1+\mathrm{KW}(\xi)`),
+                          " を計算する。",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+1+\mathrm{KW}(\xi)
+&=1+(1-\xi)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \blkref{def_kw_dual_transform}\bigr)\\
+&=(1+\xi)(1+\xi)^{-1}+(1-\xi)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ 1=(1+\xi)(1+\xi)^{-1}\bigr)\\
+&=\bigl((1+\xi)+(1-\xi)\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb{Q}}\ \text{の分配則}\bigr)\\
+&=\bigl((1+\xi)+(1+(-\xi))\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \text{減法の定義}\bigr)\\
+&=\bigl(1+(\xi+(1+(-\xi)))\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb{Q}}\ \text{の加法の結合則}\bigr)\\
+&=\bigl(1+((\xi+1)+(-\xi))\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb{Q}}\ \text{の加法の結合則}\bigr)\\
+&=\bigl(1+((1+\xi)+(-\xi))\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb{Q}}\ \text{の加法の交換則}\bigr)\\
+&=\bigl(1+(1+(\xi+(-\xi)))\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb{Q}}\ \text{の加法の結合則}\bigr)\\
+&=\bigl(1+(1+0)\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \xi+(-\xi)=0\bigr)\\
+&=(1+1)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ 1+0=1\bigr)\\
+&=2\cdot(1+\xi)^{-1}
+&&\bigl(\because\ 2:=1+1\bigr)
+\end{aligned}`),
+                        paragraph([
+                          "次に ",
+                          math(String.raw`2\cdot(1+\xi)^{-1}\ne0`),
+                          " を背理法で示す。",
+                          math(String.raw`2\cdot(1+\xi)^{-1}=0`),
+                          " と仮定する。準備より ",
+                          math(String.raw`2\ne0`),
+                          " であるから、",
+                          ref("claim_qbar_no_zero_divisors"),
+                          " を ",
+                          math(String.raw`a=2`),
+                          "、",
+                          math(String.raw`b=(1+\xi)^{-1}`),
+                          " へ適用して ",
+                          math(String.raw`(1+\xi)^{-1}=0`),
+                          " を得る。すると",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+1
+&=(1+\xi)(1+\xi)^{-1}
+&&\bigl(\because\ (1+\xi)(1+\xi)^{-1}=1\bigr)\\
+&=(1+\xi)\cdot 0
+&&\bigl(\because\ (1+\xi)^{-1}=0\bigr)\\
+&=0
+&&\bigl(\because\ \overline{\mathbb{Q}}\ \text{の零元との積は零元}\bigr)
+\end{aligned}`),
+                        paragraph([
+                          "となり、準備の ",
+                          math(String.raw`1\ne0`),
+                          " と矛盾する。したがって",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+1+\mathrm{KW}(\xi)
+&=2\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \text{上の計算}\bigr)\\
+&\ne0
+&&\bigl(\because\ 2\ne0\text{ と零因子の不在}\blkref{claim_qbar_no_zero_divisors}\bigr)
+\end{aligned}`),
+                        paragraph([
+                          "である。全過程は体 ",
+                          math(String.raw`\overline{\mathbb{Q}}`),
+                          " の加法・積・逆元の中で閉じ、実数体も複素数体も現れない。",
+                        ]),
+                      ],
+                    },
+                },
+                {
+                  role: "supportingClaim",
+                  element:
+                    {
+                      id: "fisher_zero_claim_kw_dual_transform_involution",
+                      kind: "claim",
+                      standing: "mainTheorem",
+                      title: { text: "双対変換の対合性" },
+                      labels: ["claim_kw_dual_transform_involution"],
+                      habitat: "Qbar",
+                      verification: ["sagemath/check/kw-dual-transform-involution"],
+                      lean: [
+                        "Ising2DLambda.FisherZero.kwDualTransform_involution",
+                        "Ising2DLambda.NecSuf.FisherZero.kw_dual_transform_involution_necSuf",
+                        "Ising2DLambda.FisherZero.kwDualTransform_involution_from_necSuf",
+                      ],
+                      statement: [
+                        paragraph([
+                          math(String.raw`\xi\in\overline{\mathbb{Q}}`),
+                          "（", ref("def_algebraic_numbers"), "）が ",
+                          math(String.raw`1+\xi\ne0`),
+                          " を満たすとする。このとき",
+                        ]),
+                        displayMath(String.raw`\mathrm{KW}(\mathrm{KW}(\xi))=\xi`),
+                        paragraph([
+                          "が成り立つ（",
+                          math(String.raw`\mathrm{KW}`),
+                          " は ",
+                          ref("def_kw_dual_transform"),
+                          "。左辺が定義できることは ",
+                          ref("claim_kw_dual_transform_domain"),
+                          " による）。",
+                        ]),
+                      ],
+                      proof: [
+                        paragraph([
+                          "準備。仮定 ",
+                          math(String.raw`1+\xi\ne0`),
+                          " により、",
+                          math(String.raw`(1+\xi)(1+\xi)^{-1}=1`),
+                          " を満たす積の逆元 ",
+                          math(String.raw`(1+\xi)^{-1}\in\overline{\mathbb{Q}}`),
+                          " が取れる（",
+                          ref("def_algebraic_numbers"),
+                          "）。また ",
+                          ref("claim_kw_dual_transform_domain"),
+                          " により ",
+                          math(String.raw`1+\mathrm{KW}(\xi)\ne0`),
+                          " であるから、",
+                          math(String.raw`\bigl(1+\mathrm{KW}(\xi)\bigr)\bigl(1+\mathrm{KW}(\xi)\bigr)^{-1}=1`),
+                          " を満たす積の逆元 ",
+                          math(String.raw`\bigl(1+\mathrm{KW}(\xi)\bigr)^{-1}\in\overline{\mathbb{Q}}`),
+                          " が取れ（",
+                          ref("def_algebraic_numbers"),
+                          "）、",
+                          math(String.raw`\mathrm{KW}(\mathrm{KW}(\xi))`),
+                          " が ",
+                          ref("def_kw_dual_transform"),
+                          " を ",
+                          math(String.raw`\mathrm{KW}(\xi)`),
+                          " へ適用して定義できる。また ",
+                          math(String.raw`2:=1+1`),
+                          " と置く。まず ",
+                          math(String.raw`1+\mathrm{KW}(\xi)`),
+                          " と ",
+                          math(String.raw`1-\mathrm{KW}(\xi)`),
+                          "（",
+                          math(String.raw`1+\bigl(-\mathrm{KW}(\xi)\bigr)`),
+                          " を表す）を計算する。",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+1+\mathrm{KW}(\xi)
+&=1+(1-\xi)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \blkref{def_kw_dual_transform}\bigr)\\
+&=(1+\xi)(1+\xi)^{-1}+(1-\xi)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \text{準備の等式}\ (1+\xi)(1+\xi)^{-1}=1\bigr)\\
+&=\bigl((1+\xi)+(1-\xi)\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の分配則}\bigr)\\
+&=\bigl((1+\xi)+(1+(-\xi))\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }\text{減法の定義}\bigr)\\
+&=\bigl(1+(\xi+(1+(-\xi)))\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }\text{加法の結合則}\bigr)\\
+&=\bigl(1+((\xi+1)+(-\xi))\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }\text{加法の結合則}\bigr)\\
+&=\bigl(1+((1+\xi)+(-\xi))\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }\text{加法の交換則}\bigr)\\
+&=\bigl(1+(1+(\xi+(-\xi)))\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }\text{加法の結合則}\bigr)\\
+&=\bigl(1+(1+0)\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }\xi+(-\xi)=0\bigr)\\
+&=\bigl(1+1\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }\text{加法の零元}\bigr)\\
+&=\bigl(2\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }2:=1+1\bigr)
+\end{aligned}`),
+                        displayMath(String.raw`\begin{aligned}
+1-\mathrm{KW}(\xi)
+&=1-(1-\xi)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \blkref{def_kw_dual_transform}\bigr)\\
+&=(1+\xi)(1+\xi)^{-1}-(1-\xi)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \text{準備の等式}\ (1+\xi)(1+\xi)^{-1}=1\bigr)\\
+&=\bigl((1+\xi)-(1-\xi)\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の分配則}\bigr)\\
+&=\bigl((1+\xi)+(-(1-\xi))\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }\text{減法の定義}\bigr)\\
+&=\bigl((1+\xi)+(\xi-1)\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }-(1-\xi)=\xi-1\bigr)\\
+&=\bigl((1+\xi)+(\xi+(-1))\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }\text{減法の定義}\bigr)\\
+&=\bigl(((1+\xi)+\xi)+(-1)\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }\text{加法の結合則}\bigr)\\
+&=\bigl((1+(\xi+\xi))+(-1)\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }\text{加法の結合則}\bigr)\\
+&=\bigl(((\xi+\xi)+1)+(-1)\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }\text{加法の交換則}\bigr)\\
+&=\bigl((\xi+\xi)+(1+(-1))\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }\text{加法の結合則}\bigr)\\
+&=\bigl((\xi+\xi)+0\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }1+(-1)=0\bigr)\\
+&=\bigl(\xi+\xi\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }\text{加法の零元}\bigr)\\
+&=\bigl(1\cdot\xi+\xi\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }1\cdot\xi=\xi\text{ を第一項へ適用}\bigr)\\
+&=\bigl(1\cdot\xi+1\cdot\xi\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }1\cdot\xi=\xi\text{ を第二項へ適用}\bigr)\\
+&=\bigl((1+1)\cdot\xi\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }\text{分配則}\bigr)\\
+&=\bigl(2\xi\bigr)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の四則: }2:=1+1\bigr)
+\end{aligned}`),
+                        paragraph([
+                          "次に、",
+                          math(String.raw`\mathrm{KW}(\mathrm{KW}(\xi))`),
+                          " と ",
+                          math(String.raw`\xi`),
+                          " のそれぞれに ",
+                          math(String.raw`1+\mathrm{KW}(\xi)`),
+                          " を掛けた値を計算する。",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\mathrm{KW}(\mathrm{KW}(\xi))\cdot\bigl(1+\mathrm{KW}(\xi)\bigr)
+&=\Bigl(\bigl(1-\mathrm{KW}(\xi)\bigr)\cdot\bigl(1+\mathrm{KW}(\xi)\bigr)^{-1}\Bigr)\cdot\bigl(1+\mathrm{KW}(\xi)\bigr)
+&&\bigl(\because\ \blkref{def_kw_dual_transform}\ \text{を}\ \mathrm{KW}(\xi)\ \text{へ適用}\bigr)\\
+&=\bigl(1-\mathrm{KW}(\xi)\bigr)\cdot\Bigl(\bigl(1+\mathrm{KW}(\xi)\bigr)^{-1}\cdot\bigl(1+\mathrm{KW}(\xi)\bigr)\Bigr)
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の積の結合則}\bigr)\\
+&=\bigl(1-\mathrm{KW}(\xi)\bigr)\cdot\Bigl(\bigl(1+\mathrm{KW}(\xi)\bigr)\cdot\bigl(1+\mathrm{KW}(\xi)\bigr)^{-1}\Bigr)
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の積の可換則}\bigr)\\
+&=\bigl(1-\mathrm{KW}(\xi)\bigr)\cdot1
+&&\bigl(\because\ \bigl(1+\mathrm{KW}(\xi)\bigr)\bigl(1+\mathrm{KW}(\xi)\bigr)^{-1}=1\bigr)\\
+&=1-\mathrm{KW}(\xi)
+&&\bigl(\because\ \text{単位元との積}\bigr)
+\end{aligned}`),
+                        displayMath(String.raw`\begin{aligned}
+\xi\cdot\bigl(1+\mathrm{KW}(\xi)\bigr)
+&=\xi\cdot\bigl(2\cdot(1+\xi)^{-1}\bigr)
+&&\bigl(\because\ 1+\mathrm{KW}(\xi)=2\cdot(1+\xi)^{-1}\bigr)\\
+&=(\xi\cdot2)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の積の結合則}\bigr)\\
+&=(2\cdot\xi)\cdot(1+\xi)^{-1}
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の積の可換則}\bigr)\\
+&=1-\mathrm{KW}(\xi)
+&&\bigl(\because\ 1-\mathrm{KW}(\xi)=2\xi\cdot(1+\xi)^{-1}\bigr)
+\end{aligned}`),
+                        paragraph([
+                          "二つの値が一致したので、差に ",
+                          math(String.raw`1+\mathrm{KW}(\xi)`),
+                          " を掛けた値を計算する。",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\bigl(1+\mathrm{KW}(\xi)\bigr)\cdot\bigl(\mathrm{KW}(\mathrm{KW}(\xi))-\xi\bigr)
+&=\bigl(1+\mathrm{KW}(\xi)\bigr)\cdot\mathrm{KW}(\mathrm{KW}(\xi))-\bigl(1+\mathrm{KW}(\xi)\bigr)\cdot\xi
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の分配則}\bigr)\\
+&=\mathrm{KW}(\mathrm{KW}(\xi))\cdot\bigl(1+\mathrm{KW}(\xi)\bigr)-\bigl(1+\mathrm{KW}(\xi)\bigr)\cdot\xi
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の積の可換則を第一の積へ適用}\bigr)\\
+&=\mathrm{KW}(\mathrm{KW}(\xi))\cdot\bigl(1+\mathrm{KW}(\xi)\bigr)-\xi\cdot\bigl(1+\mathrm{KW}(\xi)\bigr)
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の積の可換則を第二の積へ適用}\bigr)\\
+&=\bigl(1-\mathrm{KW}(\xi)\bigr)-\xi\cdot\bigl(1+\mathrm{KW}(\xi)\bigr)
+&&\bigl(\because\ \mathrm{KW}(\mathrm{KW}(\xi))\bigl(1+\mathrm{KW}(\xi)\bigr)=1-\mathrm{KW}(\xi)\bigr)\\
+&=\bigl(1-\mathrm{KW}(\xi)\bigr)-\bigl(1-\mathrm{KW}(\xi)\bigr)
+&&\bigl(\because\ \xi\bigl(1+\mathrm{KW}(\xi)\bigr)=1-\mathrm{KW}(\xi)\bigr)\\
+&=0
+&&\bigl(\because\ \text{加法の逆元}\bigr)
+\end{aligned}`),
+                        paragraph([
+                          "準備より ",
+                          math(String.raw`1+\mathrm{KW}(\xi)\ne0`),
+                          " であるから、",
+                          ref("claim_qbar_no_zero_divisors"),
+                          " を ",
+                          math(String.raw`a=1+\mathrm{KW}(\xi)`),
+                          "、",
+                          math(String.raw`b=\mathrm{KW}(\mathrm{KW}(\xi))-\xi`),
+                          " へ適用して ",
+                          math(String.raw`\mathrm{KW}(\mathrm{KW}(\xi))-\xi=0`),
+                          " を得る。したがって、",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+\mathrm{KW}(\mathrm{KW}(\xi))
+&=\bigl(\mathrm{KW}(\mathrm{KW}(\xi))-\xi\bigr)+\xi
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の加減の打ち消し}\bigr)\\
+&=0+\xi
+&&\bigl(\because\ \mathrm{KW}(\mathrm{KW}(\xi))-\xi=0\bigr)\\
+&=\xi
+&&\bigl(\because\ \overline{\mathbb Q}\text{ の加法の零元}\bigr)
+\end{aligned}`),
+                        paragraph([
+                          "である。全過程は体 ",
+                          math(String.raw`\overline{\mathbb{Q}}`),
+                          " の加法・積・逆元の中で閉じ、実数体も複素数体も現れない。",
+                        ]),
+                      ],
+                    },
+                },
+                {
+                  role: "supportingClaim",
+                  element:
+                    {
                       id: "fisher_zero_claim_kw_self_dual_quadratic_equivalence",
                       kind: "claim",
                       title: { text: "自己双対条件は二次方程式と同値" },
@@ -66676,7 +67031,15 @@ b&=-1&&\bigl(\because\ \blkref{claim_self_dual_root_minus_representation}\text{ 
                       math(String.raw`P_s`),
                       " に属する不動点は ",
                       math(String.raw`x_c`),
-                      " に限る。不動点は双対変換で自分自身に写る点であり、この意味で ",
+                      " に限る。さらに ",
+                      ref("claim_kw_dual_transform_involution"),
+                      " により ",
+                      math(String.raw`\mathrm{KW}`),
+                      " は対合であり、点 ",
+                      math(String.raw`\xi`),
+                      " と ",
+                      math(String.raw`\mathrm{KW}(\xi)`),
+                      " は対等に対応する。不動点はその対応で自分自身に写る点であり、この意味で ",
                       math(String.raw`x_c`),
                       " は自己双対な点である。",
                     ]),

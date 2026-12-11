@@ -1466,6 +1466,12 @@ targets=(
   Ising2DLambda.NecSuf.FisherZero.sum_eq_sum_label_fibers_necSuf
   Ising2DLambda.FisherZero.highTemperatureSectorDecomposition_from_necSuf
   Ising2DLambda.FisherZero.highTemperatureSectorSum_eq_twoPow_mul_trivialSector
+  Ising2DLambda.FisherZero.kwDualTransform_domain
+  Ising2DLambda.NecSuf.FisherZero.kw_dual_transform_domain_necSuf
+  Ising2DLambda.FisherZero.kwDualTransform_domain_from_necSuf
+  Ising2DLambda.FisherZero.kwDualTransform_involution
+  Ising2DLambda.NecSuf.FisherZero.kw_dual_transform_involution_necSuf
+  Ising2DLambda.FisherZero.kwDualTransform_involution_from_necSuf
   Ising2DLambda.FisherZero.kwSelfDual_quadratic_equivalence
   Ising2DLambda.NecSuf.FisherZero.kw_self_dual_quadratic_equivalence_necSuf
   Ising2DLambda.FisherZero.kwSelfDual_quadratic_equivalence_from_necSuf
