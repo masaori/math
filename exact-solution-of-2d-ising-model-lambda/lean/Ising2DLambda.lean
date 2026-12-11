@@ -1256,6 +1256,7 @@ import Ising2DLambda.NecSuf.KacWard.DirectionUnitVector
 import Ising2DLambda.KacWard.DirectionUnitVector
 import Ising2DLambda.NecSuf.KacWard.LiftedNonbacktracking
 import Ising2DLambda.KacWard.LiftedNonbacktracking
+import Ising2DLambda.KacWard.LiftedNonbacktrackingFromNecSuf
 import Ising2DLambda.KacWard.SmoothingVertexCrossingNumber
 import Ising2DLambda.KacWard.SmoothingVertexCrossingNumberFromNecSuf
 import Ising2DLambda.KacWard.SmoothingOtherVertexInvariance

@@ -83688,6 +83688,8 @@ u(\operatorname{red}_4(3)):=(-1,0)`),
                     lean: [
                       "Ising2DLambda.KacWard.liftedAdjacentSteps_not_opposite",
                       "Ising2DLambda.NecSuf.KacWard.adjacentSteps_not_opposite",
+                      "Ising2DLambda.NecSuf.KacWard.lifted_steps_do_not_reverse_necSuf",
+                      "Ising2DLambda.KacWard.liftedAdjacentSteps_not_opposite_from_necSuf",
                     ],
                     statement: [
                       paragraph([
