@@ -15676,7 +15676,7 @@ N_{k,l}
   \widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\tau_k))}
   \prod_{i\in\mathcal J_k}B_{\nu_k(i),\nu_k(\tau_k(i))}
 \right)
-&&(\because\ \overline{\mathbb Q}[x]\text{ の有限積の乗法性})
+&&(\because\ \blkref{def_qbar_polynomial_ring}\text{ の }\overline{\mathbb Q}[x]\text{ の有限積の乗法性})
 \end{aligned}`),
                     ],
                   },
@@ -52455,6 +52455,17 @@ T_{S(\tau),S(\tau')}
                           " についての帰納法で示す。",
                         ]),
                         paragraph([
+                          "準備として、",
+                          ref("def_lattice"),
+                          " の ",
+                          math(String.raw`\operatorname{red}(n)=n+L\mathbb{Z}`),
+                          " と剰余類の加法 ",
+                          math(String.raw`(a+L\mathbb{Z})+_{\mathbb{Z}/L\mathbb{Z}}(b+L\mathbb{Z})=(a+b)+L\mathbb{Z}`),
+                          " より、",
+                          math(String.raw`\operatorname{red}(a)+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(b)=\operatorname{red}(a+b)`),
+                          " である。",
+                        ]),
+                        paragraph([
                           math(String.raw`k=0`),
                           " のとき、",
                           math(String.raw`y\in\mathbb{Z}/L\mathbb{Z}`),
@@ -52491,7 +52502,7 @@ T_{S(\tau),S(\tau')}
 &=y+_{\mathbb{Z}/L\mathbb{Z}}\bigl(\operatorname{red}(1)+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(k)\bigr)
 &&(\because\ \blkref{def_lattice}\ \text{の}\ \bar1=\operatorname{red}(1))\\
 &=y+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(1+k)
-&&(\because\ \operatorname{red}\ \text{は加法を保つ})\\
+&&(\because\ \blkref{def_lattice}\ \text{から得た準備の等式})\\
 &=y+_{\mathbb{Z}/L\mathbb{Z}}\operatorname{red}(k+1)
 &&(\because\ \mathbb{Z}\ \text{の加法の可換性})
 \end{aligned}`),
@@ -52499,17 +52510,6 @@ T_{S(\tau),S(\tau')}
                           "である。したがってすべての ",
                           math(String.raw`k\in\mathbb{N}`),
                           " について主張が成り立つ。",
-                        ]),
-                        paragraph([
-                          "第 6 の等号で使った「",
-                          math(String.raw`\operatorname{red}`),
-                          " は加法を保つ」は、",
-                          ref("def_lattice"),
-                          " の ",
-                          math(String.raw`\operatorname{red}(n)=n+L\mathbb{Z}`),
-                          " と剰余類の加法の定め方 ",
-                          math(String.raw`(a+L\mathbb{Z})+_{\mathbb{Z}/L\mathbb{Z}}(b+L\mathbb{Z})=(a+b)+L\mathbb{Z}`),
-                          " から直ちに従う。",
                         ]),
                         paragraph([
                           "現れるのは ",

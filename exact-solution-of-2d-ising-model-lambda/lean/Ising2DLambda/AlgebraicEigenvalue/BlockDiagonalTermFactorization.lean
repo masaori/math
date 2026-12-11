@@ -1,5 +1,6 @@
 import Ising2DLambda.AlgebraicEigenvalue.BlockDiagonalDeterminantFiberReindex
 import Ising2DLambda.AlgebraicEigenvalue.BlockPreservingSign
+import Ising2DLambda.AlgebraicEigenvalue.QbarPolyPowerDifferenceFactorization
 
 namespace Ising2DLambda.AlgebraicEigenvalue
 
@@ -49,14 +50,14 @@ theorem blockDiagonal_term_eq_prod_fiber_terms
         exact Fintype.prod_sigma (fun p : Σ k : K, {j : J // block j = k} =>
           B p.2.1 ((parts p.1 p.2).1))
   calc
-    _ = Polynomial.C (((∏ k : K, qbarPermutationSign (parts k) : ℤ) : Qbar)) *
+    _ = qbarConst (((∏ k : K, qbarPermutationSign (parts k) : ℤ) : Qbar)) *
         ∏ k : K, ∏ i : {v : J // block v = k}, B i.1 ((parts k i).1) := by
-      change Polynomial.C ((qbarPermutationSign σ.1 : ℤ) : Qbar) *
+      change qbarConst ((qbarPermutationSign σ.1 : ℤ) : Qbar) *
         (∏ i : J, B i (σ.1 i)) = _
       rw [hsign]
       exact congrArg (fun p : Polynomial Qbar =>
-        Polynomial.C (((∏ k : K, qbarPermutationSign (parts k) : ℤ) : Qbar)) * p)
+        qbarConst (((∏ k : K, qbarPermutationSign (parts k) : ℤ) : Qbar)) * p)
           hentry
-    _ = _ := by simp [map_prod, Finset.prod_mul_distrib]
+    _ = _ := by simp [qbarConst, map_prod, Finset.prod_mul_distrib]
 
 end Ising2DLambda.AlgebraicEigenvalue
