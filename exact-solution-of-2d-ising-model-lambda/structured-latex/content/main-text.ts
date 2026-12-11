@@ -81477,6 +81477,7 @@ s(j')-s(j)
                     lean: [
                       "Ising2DLambda.KacWard.closedWalk_horizontal_column_parity_invariant",
                       "Ising2DLambda.NecSuf.KacWard.horizontalCross_column_parity_invariant",
+                      "Ising2DLambda.KacWard.closedWalk_horizontal_column_parity_invariant_from_necSuf",
                     ],
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge1`), "、閉じた非後退辺列 ", math(String.raw`\gamma`),
@@ -81535,6 +81536,7 @@ A_\gamma(j+1)
                     lean: [
                       "Ising2DLambda.KacWard.closedWalk_vertical_row_parity_invariant",
                       "Ising2DLambda.NecSuf.KacWard.verticalCross_row_parity_invariant",
+                      "Ising2DLambda.KacWard.closedWalk_vertical_row_parity_invariant_from_necSuf",
                     ],
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge1`), "、閉じた非後退辺列 ", math(String.raw`\gamma`),
@@ -81591,6 +81593,7 @@ B_\gamma(i+1)
                     lean: [
                       "Ising2DLambda.KacWard.horizontal_seam_column_parity",
                       "Ising2DLambda.NecSuf.KacWard.seam_column_parity",
+                      "Ising2DLambda.KacWard.horizontal_seam_column_parity_from_necSuf",
                     ],
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge1`), " と閉じた非後退辺列 ",
@@ -81645,6 +81648,7 @@ B_\gamma(i+1)
                     lean: [
                       "Ising2DLambda.KacWard.vertical_seam_row_parity",
                       "Ising2DLambda.NecSuf.KacWard.seam_column_parity",
+                      "Ising2DLambda.KacWard.vertical_seam_row_parity_from_necSuf",
                     ],
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge1`), " と閉じた非後退辺列 ",
@@ -81699,6 +81703,7 @@ B_\gamma(i+1)
                     lean: [
                       "Ising2DLambda.KacWard.closedWalk_horizontal_column_parity_zero",
                       "Ising2DLambda.NecSuf.KacWard.horizontalCross_column_parity_zero",
+                      "Ising2DLambda.KacWard.closedWalk_horizontal_column_parity_zero_from_necSuf",
                     ],
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge1`), "、閉じた非後退辺列 ",
@@ -81794,6 +81799,7 @@ A_\gamma(j)
                     lean: [
                       "Ising2DLambda.KacWard.closedWalk_vertical_row_parity_zero",
                       "Ising2DLambda.NecSuf.KacWard.verticalCross_row_parity_zero",
+                      "Ising2DLambda.KacWard.closedWalk_vertical_row_parity_zero_from_necSuf",
                     ],
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge1`), "、閉じた非後退辺列 ",
@@ -81889,6 +81895,7 @@ B_\gamma(i)
                     lean: [
                       "Ising2DLambda.KacWard.rectangle_crossing_parity",
                       "Ising2DLambda.NecSuf.KacWard.rectangle_crossing_parity",
+                      "Ising2DLambda.KacWard.rectangle_crossing_parity_from_necSuf",
                     ],
                     statement: [
                       paragraph([
@@ -81942,6 +81949,7 @@ B_\gamma(i)
                       "Ising2DLambda.KacWard.standardDualHeight_vertical_internal_changes",
                       "Ising2DLambda.NecSuf.KacWard.standardDualHeight_vertical_internal",
                       "Ising2DLambda.NecSuf.KacWard.standardDualHeight_vertical_internal_changes",
+                      "Ising2DLambda.KacWard.standardDualHeight_vertical_internal_changes_from_necSuf",
                       "Ising2DLambda.KacWard.standardDualHeight_vertical_internal_from_necSuf",
                     ],
                     statement: [
@@ -82030,7 +82038,9 @@ f_\gamma(i,j+1)
                       "Ising2DLambda.KacWard.standardDualHeight_horizontal_internal",
                       "Ising2DLambda.KacWard.standardDualHeight_horizontal_internal_changes",
                       "Ising2DLambda.NecSuf.KacWard.standardDualHeight_horizontal_internal",
+                      "Ising2DLambda.KacWard.standardDualHeight_horizontal_internal_from_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.standardDualHeight_horizontal_internal_changes",
+                      "Ising2DLambda.KacWard.standardDualHeight_horizontal_internal_changes_from_necSuf",
                     ],
                     statement: [
                       paragraph([
@@ -82081,7 +82091,9 @@ f_\gamma(i+1,j)
                       "Ising2DLambda.KacWard.standardDualHeight_horizontal_seam_of_line_parity",
                       "Ising2DLambda.KacWard.standardDualHeight_horizontal_seam_changes_of_line_parity",
                       "Ising2DLambda.NecSuf.KacWard.standardDualHeight_horizontal_seam_of_line_parity",
+                      "Ising2DLambda.KacWard.standardDualHeight_horizontal_seam_of_line_parity_from_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.standardDualHeight_horizontal_seam_changes_of_line_parity",
+                      "Ising2DLambda.KacWard.standardDualHeight_horizontal_seam_changes_of_line_parity_from_necSuf",
                     ],
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge2`), "、閉じた非後退辺列 ", math(String.raw`\gamma`),
@@ -82134,7 +82146,9 @@ f_\gamma(L-1,j)&=(C_j+R_j)\bmod2&&\bigl(\because\ \blkref{def_standard_dual_heig
                       "Ising2DLambda.KacWard.closedWalk_standardDualHeight_vertical_seam_of_line_parity",
                       "Ising2DLambda.KacWard.closedWalk_standardDualHeight_vertical_seam_changes_of_line_parity",
                       "Ising2DLambda.NecSuf.KacWard.standardDualHeight_vertical_seam_of_line_parity",
+                      "Ising2DLambda.KacWard.closedWalk_standardDualHeight_vertical_seam_of_line_parity_from_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.standardDualHeight_vertical_seam_changes_of_line_parity",
+                      "Ising2DLambda.KacWard.closedWalk_standardDualHeight_vertical_seam_changes_of_line_parity_from_necSuf",
                     ],
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge2`), "、閉じた非後退辺列 ",
@@ -82202,7 +82216,9 @@ f_\gamma(i,j+1)
                       "Ising2DLambda.KacWard.closedWalk_standardDualHeight_horizontal_seam",
                       "Ising2DLambda.KacWard.closedWalk_standardDualHeight_horizontal_seam_changes",
                       "Ising2DLambda.NecSuf.KacWard.standardDualHeight_horizontal_seam_of_column_parity",
+                      "Ising2DLambda.KacWard.closedWalk_standardDualHeight_horizontal_seam_from_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.standardDualHeight_horizontal_seam_changes_of_column_parity",
+                      "Ising2DLambda.KacWard.closedWalk_standardDualHeight_horizontal_seam_changes_from_necSuf",
                     ],
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge2`), "、閉じた非後退辺列 ",
@@ -82247,7 +82263,9 @@ f_\gamma(i,j+1)
                       "Ising2DLambda.KacWard.closedWalk_standardDualHeight_vertical_seam",
                       "Ising2DLambda.KacWard.closedWalk_standardDualHeight_vertical_seam_changes",
                       "Ising2DLambda.NecSuf.KacWard.standardDualHeight_vertical_seam_of_row_parity",
+                      "Ising2DLambda.KacWard.closedWalk_standardDualHeight_vertical_seam_from_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.standardDualHeight_vertical_seam_changes_of_row_parity",
+                      "Ising2DLambda.KacWard.closedWalk_standardDualHeight_vertical_seam_changes_from_necSuf",
                     ],
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge2`), "、閉じた非後退辺列 ",
