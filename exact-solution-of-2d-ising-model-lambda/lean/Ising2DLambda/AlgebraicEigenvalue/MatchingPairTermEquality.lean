@@ -157,7 +157,7 @@ theorem matchingPairTermData (τ υ : FixedPointFreeInvolution J)
       matchingMatrixMonomial A (involutionToPerfectMatching τ) := hactual.1
   have hactualυ : (lυ.map (fun p => A p.1 p.2)).prod =
       matchingMatrixMonomial A (involutionToPerfectMatching υ) := hactual.2
-  have hprod : (∏ i : J, A i (matchingPairPermutation τ υ i)) =
+  have hprod : (∏ i : J, A i (matchingPairSuccessor τ υ i)) =
       (Polynomial.C ((ατ : ℤ) : Qbar) * Polynomial.C ((αυ : ℤ) : Qbar)) *
         (matchingMatrixMonomial A (involutionToPerfectMatching τ) *
           matchingMatrixMonomial A (involutionToPerfectMatching υ)) := by
