@@ -296,7 +296,7 @@ theorem taggedMatchingTerm_quadraticCrossingWeight_from_necSuf {L : ℕ} [NeZero
       intro δ hδ
       obtain ⟨m, _, rfl⟩ := List.mem_map.mp hδ
       exact taggedCycleMinWalk_injective D t m.1 m.2
-    have hfam := torusQuadraticSign_walkFamily s.1 s.2 (l.map γ) hinj
+    have hfam := torusQuadraticSign_walkFamily s (l.map γ) hinj
     simp only [List.map_map, Function.comp_def] at hfam
     rw [← pairSum_eq_chainPairIntersectionSum (fun m => (γ m).support) l] at hfam
     simp only [hseam] at hfam

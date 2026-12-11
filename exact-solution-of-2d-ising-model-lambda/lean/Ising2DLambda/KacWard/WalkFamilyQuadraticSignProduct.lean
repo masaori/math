@@ -209,13 +209,17 @@ theorem seam_decide_eq_mod (δ : ClosedNonbacktrackingWalkData L) :
 
 /-- 「`claim_torus_quadratic_sign_polarization` の反復」: 各列の辺の標識が相異なる閉歩道の族について
 `χ_{a,b}(⊕_i h(δ_i), ⊕_i v(δ_i)) = (−1)^{Σ_{i<j} I_L(C_i, C_j)} Π_i χ_{a,b}(h(δ_i), v(δ_i))`。 -/
-theorem torusQuadraticSign_walkFamily (a b : Bool) (δs : List (ClosedNonbacktrackingWalkData L))
+theorem torusQuadraticSign_walkFamily (s : SpinStructure)
+    (δs : List (ClosedNonbacktrackingWalkData L))
     (hδs : ∀ δ ∈ δs, Function.Injective fun r => (δ.walk r).1) :
-    ((torusQuadraticSign a b (decide ((δs.map fun δ => δ.seam.1).sum % 2 = 1))
+    ((torusQuadraticSign s.1 s.2 (decide ((δs.map fun δ => δ.seam.1).sum % 2 = 1))
         (decide ((δs.map fun δ => δ.seam.2).sum % 2 = 1)) : ℤ) : Qbar) =
       (-1 : Qbar) ^ (chainPairIntersectionSum (δs.map (·.support))).val *
         (δs.map fun δ =>
-          ((torusQuadraticSign a b (decide (δ.seam.1 = 1)) (decide (δ.seam.2 = 1)) : ℤ) : Qbar)).prod := by
+          ((torusQuadraticSign s.1 s.2 (decide (δ.seam.1 = 1)) (decide (δ.seam.2 = 1)) : ℤ) :
+            Qbar)).prod := by
+  -- 本文: スピン構造 `(a,b) ∈ 𝒮`（`def_spin_structures`）の二成分を取る。
+  obtain ⟨a, b⟩ := s
   induction δs with
   | nil =>
     -- 空の族: χ_{a,b}(0, 0) = 1、空の和と空の積
@@ -246,7 +250,7 @@ theorem torusQuadraticSign_walkFamily (a b : Bool) (δs : List (ClosedNonbacktra
               torusQuadraticSign a b (decide (H % 2 = 1)) (decide (V % 2 = 1)) *
               (-1 : ℤ) ^ ((decide (δ.seam.1 % 2 = 1)).toNat * (decide (V % 2 = 1)).toNat +
                 (decide (H % 2 = 1)).toNat * (decide (δ.seam.2 % 2 = 1)).toNat) : ℤ) : Qbar) := by
-          rw [torusQuadraticSign_polarization]
+          rw [torusQuadraticSign_polarization (a, b)]
         -- 指数を二を法として読み直す
       _ = ((torusQuadraticSign a b (decide (δ.seam.1 = 1)) (decide (δ.seam.2 = 1)) : ℤ) : Qbar) *
             ((torusQuadraticSign a b (decide (H % 2 = 1)) (decide (V % 2 = 1)) : ℤ) : Qbar) *

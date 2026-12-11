@@ -78,7 +78,8 @@ theorem taggedActive_alternatingCycle {L : ℕ}
   constructor
   · exact matchingPairSuccessor_color τ υ
   · intro j
-    rfl
+    change matchingPairSuccessor τ υ j = _
+    rw [matchingPairSuccessor]
 
 /-- 本文の主張のうち、周期が偶数であることと周期で始点へ帰ることだけを取り出す。
 引く側が軌道の列挙を使わないとき、列挙の全単射を結論の型に持ち込まないためにこちらを引く。 -/

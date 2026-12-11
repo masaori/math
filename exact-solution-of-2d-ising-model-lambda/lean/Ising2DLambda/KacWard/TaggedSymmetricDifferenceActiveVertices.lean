@@ -13,9 +13,11 @@ theorem taggedDifference_active_iff_short {L : ℕ} (z : Qbar)
         (∏ p ∈ matchingOrientedPairs D \ t, gaugedLongContribution z s p) *
         (∏ p ∈ t, gaugedShortContribution z s p)) ≠ 0)
     (e : OrientedEdge L) :
-    (∃ q ∈ concreteTaggedDifference D t, e ∈ q.1) ↔
+    e ∈ concreteTaggedActiveVertices D t ↔
         ({e, perfectMatchingMate D e} : Set (OrientedEdge L)) ∈ shortUnderlyingPairs t := by
   classical
+  -- 本文: `def_tagged_difference_active_vertices` により、活動点とは標識付き対称差の対に接する点である。
+  change (∃ q ∈ concreteTaggedDifference D t, e ∈ q.1) ↔ _
   let R : PerfectMatching (OrientedEdge L) :=
     ⟨referenceLongPairs L, referenceLongMatching_isPerfectMatching L⟩
   let d := concreteTaggedPairAt D t e

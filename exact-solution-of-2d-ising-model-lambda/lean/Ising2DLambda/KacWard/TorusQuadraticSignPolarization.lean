@@ -34,10 +34,12 @@ theorem parityToSign_xor_and (h₁ v₂ h₂ v₁ : Bool) :
 
 /-- 指数の式鎖:
 `q(h₁⊕h₂, v₁⊕v₂) ≡ q(h₁,v₁) + q(h₂,v₂) + h₁v₂ + h₂v₁ (mod 2)`。 -/
-theorem torusQuadraticParity_polarization (a b h₁ v₁ h₂ v₂ : Bool) :
-    torusQuadraticParity a b (xor h₁ h₂) (xor v₁ v₂) =
-      xor (xor (torusQuadraticParity a b h₁ v₁) (torusQuadraticParity a b h₂ v₂))
+theorem torusQuadraticParity_polarization (s : SpinStructure) (h₁ v₁ h₂ v₂ : Bool) :
+    torusQuadraticParity s.1 s.2 (xor h₁ h₂) (xor v₁ v₂) =
+      xor (xor (torusQuadraticParity s.1 s.2 h₁ v₁) (torusQuadraticParity s.1 s.2 h₂ v₂))
         (xor (h₁ && v₂) (h₂ && v₁)) := by
+  -- 本文: スピン構造 `(a,b) ∈ 𝒮`（`def_spin_structures`）の二成分を取る。
+  obtain ⟨a, b⟩ := s
   calc torusQuadraticParity a b (xor h₁ h₂) (xor v₁ v₂)
       -- 定義（`def_torus_quadratic_sign`）と偶奇の代入 h = h₁⊕h₂, v = v₁⊕v₂
       = xor (xor ((xor h₁ h₂) && (xor v₁ v₂)) ((!a) && (xor h₁ h₂))) ((!b) && (xor v₁ v₂)) := rfl
@@ -58,10 +60,12 @@ theorem torusQuadraticParity_polarization (a b h₁ v₁ h₂ v₂ : Bool) :
 
 /-- 巻き付き二次符号の積と交差形式（本文 `claim_torus_quadratic_sign_polarization`）:
 `χ_{a,b}(h₁⊕h₂, v₁⊕v₂) = χ_{a,b}(h₁,v₁) χ_{a,b}(h₂,v₂) (-1)^{h₁v₂+h₂v₁}`。 -/
-theorem torusQuadraticSign_polarization (a b h₁ v₁ h₂ v₂ : Bool) :
-    torusQuadraticSign a b (xor h₁ h₂) (xor v₁ v₂) =
-      torusQuadraticSign a b h₁ v₁ * torusQuadraticSign a b h₂ v₂ *
+theorem torusQuadraticSign_polarization (s : SpinStructure) (h₁ v₁ h₂ v₂ : Bool) :
+    torusQuadraticSign s.1 s.2 (xor h₁ h₂) (xor v₁ v₂) =
+      torusQuadraticSign s.1 s.2 h₁ v₁ * torusQuadraticSign s.1 s.2 h₂ v₂ *
         (-1 : ℤ) ^ (h₁.toNat * v₂.toNat + h₂.toNat * v₁.toNat) := by
+  -- 本文: スピン構造 `(a,b) ∈ 𝒮`（`def_spin_structures`）の二成分を取る。
+  obtain ⟨a, b⟩ := s
   calc torusQuadraticSign a b (xor h₁ h₂) (xor v₁ v₂)
       -- 定義（`def_torus_quadratic_sign`）
       = parityToSign (torusQuadraticParity a b (xor h₁ h₂) (xor v₁ v₂)) :=
@@ -69,7 +73,7 @@ theorem torusQuadraticSign_polarization (a b h₁ v₁ h₂ v₂ : Bool) :
       -- 上の合同式（指数の式鎖）
     _ = parityToSign (xor (xor (torusQuadraticParity a b h₁ v₁) (torusQuadraticParity a b h₂ v₂))
           (xor (h₁ && v₂) (h₂ && v₁))) := by
-        rw [torusQuadraticParity_polarization]
+        exact congrArg parityToSign (torusQuadraticParity_polarization (a, b) h₁ v₁ h₂ v₂)
       -- 整数指数の加法則
     _ = parityToSign (torusQuadraticParity a b h₁ v₁) *
           parityToSign (torusQuadraticParity a b h₂ v₂) *

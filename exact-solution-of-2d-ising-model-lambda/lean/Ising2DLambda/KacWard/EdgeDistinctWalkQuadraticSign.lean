@@ -105,7 +105,7 @@ theorem edgeDistinctWalk_quadraticSign {m : ℕ} (s : SpinStructure) {z : Qbar} 
       -- claim_torus_quadratic_sign_polarization の反復と切断線偶奇、claim_even_edge_chain_intersection
     _ = (-1 : Qbar) ^ k * ((-1 : Qbar) ^ P.val *
           ((torusQuadraticSign a b (decide (H % 2 = 1)) (decide (V % 2 = 1)) : ℤ) : Qbar)) := by
-        rw [torusQuadraticSign_walkFamily a b δs hinjs]
+        rw [torusQuadraticSign_walkFamily (a, b) δs hinjs]
         linear_combination (-((-1 : Qbar) ^ k *
           (δs.map fun δ =>
             ((torusQuadraticSign a b (decide (δ.seam.1 = 1)) (decide (δ.seam.2 = 1)) : ℤ) :

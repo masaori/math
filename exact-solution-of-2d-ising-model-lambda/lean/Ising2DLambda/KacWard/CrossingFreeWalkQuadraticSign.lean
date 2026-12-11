@@ -97,6 +97,6 @@ theorem crossingFreeWalk_quadraticSign {m : ℕ} (s : SpinStructure) {z : Qbar} 
           ((contactPairCount_eq_zero_iff_pass_vertices_injective α.walk α.closed).mpr (hgood α hα).2.1)
       -- claim_even_edge_chain_intersection と claim_torus_quadratic_sign_polarization の反復
     _ = ((torusQuadraticSign a b (decide (H % 2 = 1)) (decide (V % 2 = 1)) : ℤ) : Qbar) :=
-        (torusQuadraticSign_walkFamily a b αs fun α hα => (hgood α hα).1).symm
+        (torusQuadraticSign_walkFamily (a, b) αs fun α hα => (hgood α hα).1).symm
 
 end Ising2DLambda.KacWard

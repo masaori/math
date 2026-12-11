@@ -20,9 +20,10 @@ theorem taggedDifference_active_iff_short_from_necSuf {L : ℕ} (z : Qbar)
         (∏ p ∈ matchingOrientedPairs D \ t, gaugedLongContribution z s p) *
         (∏ p ∈ t, gaugedShortContribution z s p)) ≠ 0)
     (e : OrientedEdge L) :
-    (∃ q ∈ concreteTaggedDifference D t, e ∈ q.1) ↔
+    e ∈ concreteTaggedActiveVertices D t ↔
         ({e, perfectMatchingMate D e} : Set (OrientedEdge L)) ∈ shortUnderlyingPairs t := by
   classical
+  change (∃ q ∈ concreteTaggedDifference D t, e ∈ q.1) ↔ _
   have hmate : perfectMatchingMate D e =
       Ising2DLambda.NecSuf.AlgebraicEigenvalue.perfectMatchingMate D e :=
     perfectMatchingMate_eq_of_pair D e _

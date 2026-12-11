@@ -105,14 +105,15 @@ theorem taggedActive_cycleCover {L : ℕ}
         rw [hsub]
         by_cases hc : ii ∈ matchingPairColor τ υ
         · left
-          change (if ii ∈ matchingPairColor τ υ then τ.val ii else υ.val ii) = τ.val ii
-          rw [if_pos hc]
+          -- 本文: `def_matching_pair_successor` により第一色の後続は第一の相手である。
+          change matchingPairSuccessor τ υ ii = τ.val ii
+          rw [matchingPairSuccessor, if_pos hc]
         · right
           have hm : τ.val ii ∈ matchingPairColor τ υ :=
             (matchingPairColor_alternates τ υ ii).mpr hc
-          change (if τ.val ii ∈ matchingPairColor τ υ then
-            τ.val (τ.val ii) else υ.val (τ.val ii)) = ii
-          rw [if_pos hm, τ.property.2 ii]
+          -- 本文: `def_matching_pair_successor` の第一色の場合と対合性。
+          change matchingPairSuccessor τ υ (τ.val ii) = ii
+          rw [matchingPairSuccessor, if_pos hm, τ.property.2 ii]
     · rcases hr with h | h
       · exact False.elim (hne h.symm)
       · have hsub : jj = υ.val ii := Subtype.ext h
@@ -122,11 +123,12 @@ theorem taggedActive_cycleCover {L : ℕ}
           have hm : υ.val ii ∉ matchingPairColor τ υ := by
             intro h
             exact ((matchingPairSecondColor_alternates τ υ ii).mp h) hc
-          change (if υ.val ii ∈ matchingPairColor τ υ then
-            τ.val (υ.val ii) else υ.val (υ.val ii)) = ii
-          rw [if_neg hm, υ.property.2 ii]
+          -- 本文: `def_matching_pair_successor` の第二色の場合と対合性。
+          change matchingPairSuccessor τ υ (υ.val ii) = ii
+          rw [matchingPairSuccessor, if_neg hm, υ.property.2 ii]
         · left
-          change (if ii ∈ matchingPairColor τ υ then τ.val ii else υ.val ii) = υ.val ii
-          rw [if_neg hc]
+          -- 本文: `def_matching_pair_successor` により第二色の後続は第二の相手である。
+          change matchingPairSuccessor τ υ ii = υ.val ii
+          rw [matchingPairSuccessor, if_neg hc]
 
 end Ising2DLambda.KacWard

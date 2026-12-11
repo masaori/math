@@ -59,14 +59,16 @@ theorem seamParity_vertical_indicator [NeZero L] (e : Edge L) :
   by_cases h1 : e.val < L ^ 2 <;> by_cases h2 : edgeRow L e = L - 1 <;>
     simp [h1, h2, Nat.not_lt.mpr, not_le.mpr]
 
-theorem torusQuadraticSign_walkFamily_from_necSuf (a b : Bool)
+theorem torusQuadraticSign_walkFamily_from_necSuf (s : SpinStructure)
     (δs : List (ClosedNonbacktrackingWalkData L))
     (hδs : ∀ δ ∈ δs, Function.Injective fun r => (δ.walk r).1) :
-    ((torusQuadraticSign a b (decide ((δs.map fun δ => δ.seam.1).sum % 2 = 1))
+    ((torusQuadraticSign s.1 s.2 (decide ((δs.map fun δ => δ.seam.1).sum % 2 = 1))
         (decide ((δs.map fun δ => δ.seam.2).sum % 2 = 1)) : ℤ) : Qbar) =
       (-1 : Qbar) ^ (chainPairIntersectionSum (δs.map (·.support))).val *
         (δs.map fun δ =>
-          ((torusQuadraticSign a b (decide (δ.seam.1 = 1)) (decide (δ.seam.2 = 1)) : ℤ) : Qbar)).prod := by
+          ((torusQuadraticSign s.1 s.2 (decide (δ.seam.1 = 1)) (decide (δ.seam.2 = 1)) : ℤ) :
+            Qbar)).prod := by
+  obtain ⟨a, b⟩ := s
   have h1 : (fun δ : ClosedNonbacktrackingWalkData L => δ.seam.1) =
       fun δ => (∑ k, horizontalSeamParity ((δ.walk k).1, false)) % 2 :=
     funext fun δ => (walkData_seam_eq_sum δ).1

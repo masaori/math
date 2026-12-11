@@ -189,7 +189,7 @@ theorem taggedCycleFamily_quadraticSign (z : Qbar) (s : SpinStructure)
     obtain ⟨m, _, rfl⟩ := List.mem_map.mp hδ
     exact taggedCycleMinWalk_injective D t m.1 m.2
   -- 一行目の根拠（claim_walk_family_quadratic_sign_product を (γ_Y)_Y に適用）
-  have hfam := torusQuadraticSign_walkFamily a b (l.map γ) hinj
+  have hfam := torusQuadraticSign_walkFamily (a, b) (l.map γ) hinj
   -- 列にわたる和・積は閉路の集合にわたる和・積
   have hsum1 : ((l.map γ).map fun δ => δ.seam.1).sum = ∑ m ∈ M.attach, (γ m).seam.1 := by
     rw [List.map_map, ← hlS, List.sum_toFinset _ hnd]
