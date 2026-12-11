@@ -20087,7 +20087,7 @@ B_C(\mathcal L_\tau(w))
                       paragraph(["各 ", math(String.raw`d\in C^{\mathrm c}`), " に対して"]),
                       displayMath(String.raw`\upsilon(d)\in C\quad\bigl(\because\ \blkref{claim_matching_pair_second_coloring_alternates}\bigr)`),
                       paragraph(["昇順対 ", math(String.raw`q_\upsilon(d)`), " の第二色側の端点は ", math(String.raw`d`), " だけなので、", math(String.raw`q_\upsilon(d)=q_\upsilon(e)`), " なら ", math(String.raw`d=e`), " である。従って ", math(String.raw`\mathcal L_\upsilon(w_2)`), " に重複はない。"]),
-                      paragraph(["第二マッチング ", math(String.raw`\mathcal D_\upsilon`), " の任意の昇順対 ", math(String.raw`(a,b)`), " を取る。", ref("claim_matching_pair_orientation_product"), " の『選んだ端点と昇順対』の対応を組 ", math(String.raw`(\upsilon,C^{\mathrm c})`), " に用いると、ある ", math(String.raw`d\in C^{\mathrm c}`), " について ", math(String.raw`(a,b)=q_\upsilon(d)`), " である。", math(String.raw`w_2`), " は ", math(String.raw`C^{\mathrm c}`), " の全元を含むので、この対は ", math(String.raw`\mathcal L_\upsilon(w_2)`), " に現れる。逆に、各 ", math(String.raw`q_\upsilon(d)`), " は第二マッチングの対である。よって列は全昇順対を一度ずつ含む。"]),
+                      paragraph(["第二マッチングの任意の対は ", math(String.raw`\upsilon`), " の二元軌道であり、二端点の一方だけが ", math(String.raw`C^{\mathrm c}`), " にある。", math(String.raw`w_2`), " の完全列挙によってその対は ", math(String.raw`\mathcal L_\upsilon(w_2)`), " に一度現れる。"]),
                       paragraph(["各 ", math(String.raw`d\in C^{\mathrm c}`), " について、", math(String.raw`d\prec\upsilon(d)`), " の場合は ", math(String.raw`q_\upsilon(d)=(d,\upsilon(d))`), "、逆の場合は ", math(String.raw`q_\upsilon(d)=(\upsilon(d),d)`), " である。どちらも第二色側を先に戻すと ", math(String.raw`[d,\upsilon(d)]`), " になる。従って"]),
                       displayMath(String.raw`\begin{aligned}
 B_{C^{\mathrm c}}(\mathcal L_\upsilon(w_2))

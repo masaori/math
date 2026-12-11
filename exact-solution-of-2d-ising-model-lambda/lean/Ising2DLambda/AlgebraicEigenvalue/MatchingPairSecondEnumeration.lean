@@ -68,9 +68,47 @@ theorem matchingPairSecondEnumeration (τ υ : FixedPointFreeInvolution J)
           obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hp
           exact List.mem_map.mpr ⟨i, (hcolor₂ i).mpr (by simpa [S] using hi), rfl⟩
       rw [hmem]
-      exact Finset.ext_iff.mp (selectedAscendingPairs_eq_matchingOrientedPairs υ S (by
-        intro i
-        simpa [S] using hflip i)) p
+      constructor
+      · intro hp
+        obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hp
+        by_cases hlt : i < υ.val i
+        · refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_, ?_⟩
+          · simpa [concreteAscendingMatePair, hlt]
+          · simpa only [involutionToPerfectMatching, involutionPairs,
+              Set.mem_setOf_eq, concreteAscendingMatePair, if_pos hlt] using
+              (show ∃ j : J, ({i, υ.val i} : Set J) = {j, υ.val j} from ⟨i, rfl⟩)
+        · have hgt : υ.val i < i := lt_of_le_of_ne (le_of_not_gt hlt) (υ.property.1 i)
+          refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_, ?_⟩
+          · simpa [concreteAscendingMatePair, hlt] using hgt
+          · simpa only [involutionToPerfectMatching, involutionPairs,
+              Set.mem_setOf_eq, concreteAscendingMatePair, if_neg hlt] using
+              (show ∃ j : J, ({υ.val i, i} : Set J) = {j, υ.val j} from
+                ⟨υ.val i, by rw [υ.property.2 i]⟩)
+      · intro hp
+        obtain ⟨_, hlt, hpair⟩ := Finset.mem_filter.mp hp
+        change ∃ i : J, ({p.1, p.2} : Set J) = {i, υ.val i} at hpair
+        obtain ⟨i, hi⟩ := hpair
+        rcases Set.pair_eq_pair_iff.mp hi with h | h
+        · have hm : υ.val p.1 = p.2 := by simpa [h.1, h.2]
+          by_cases hs : p.1 ∈ S
+          · refine Finset.mem_image.mpr ⟨p.1, hs, ?_⟩
+            simp [concreteAscendingMatePair, hm, hlt]
+          · have hs2 : p.2 ∈ S := by simpa [S, hm] using (hflip p.1).mpr (by simpa [S] using hs)
+            refine Finset.mem_image.mpr ⟨p.2, hs2, ?_⟩
+            have hm2 : υ.val p.2 = p.1 := by rw [← hm, υ.property.2]
+            simp [concreteAscendingMatePair, hm2, not_lt.mpr hlt.le]
+        · have hm : υ.val p.1 = p.2 := by
+            calc
+              υ.val p.1 = υ.val (υ.val i) := by rw [h.1]
+              _ = i := υ.property.2 i
+              _ = p.2 := h.2.symm
+          by_cases hs : p.1 ∈ S
+          · refine Finset.mem_image.mpr ⟨p.1, hs, ?_⟩
+            simp [concreteAscendingMatePair, hm, hlt]
+          · have hs2 : p.2 ∈ S := by simpa [S, hm] using (hflip p.1).mpr (by simpa [S] using hs)
+            refine Finset.mem_image.mpr ⟨p.2, hs2, ?_⟩
+            have hm2 : υ.val p.2 = p.1 := by rw [← hm, υ.property.2]
+            simp [concreteAscendingMatePair, hm2, not_lt.mpr hlt.le]
   · rw [List.flatMap_map]
     apply List.flatMap_congr
     intro i hi
