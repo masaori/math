@@ -13,4 +13,16 @@ theorem binaryHeight_horizontal_edge (top bottom edge : ZMod 2)
   rcases hcases edge with he | he <;>
   simp [ht, hb, he] at hjump ⊢
 
+/-- 後半: 高さ一のセルの集合の境界辺であることは、上下のセルのちょうど一方が高さ一であることで、
+前半によりそれは辺が選ばれていることと同値である。 -/
+theorem binaryHeight_horizontal_boundary_necSuf (top bottom edge : ZMod 2)
+    (hjump : top + bottom = edge)
+    (inTop inBottom inBoundary inEdges : Prop)
+    (hTop : inTop ↔ top = 1) (hBottom : inBottom ↔ bottom = 1)
+    (hBoundary : inBoundary ↔ (inTop ∧ ¬ inBottom) ∨ (¬ inTop ∧ inBottom))
+    (hEdges : inEdges ↔ edge = 1) :
+    inBoundary ↔ inEdges := by
+  rw [hBoundary, hTop, hBottom, hEdges]
+  exact binaryHeight_horizontal_edge top bottom edge hjump
+
 end Ising2DLambda.NecSuf.KacWard

@@ -86602,7 +86602,9 @@ h_Z(r,c)+h_Z(r-1,c)
                           "Ising2DLambda.KacWard.planeHeightOne_horizontal_edge",
                           "Ising2DLambda.KacWard.planeHeightOne_horizontal_boundary",
                           "Ising2DLambda.NecSuf.KacWard.binaryHeight_horizontal_edge",
+                          "Ising2DLambda.NecSuf.KacWard.binaryHeight_horizontal_boundary_necSuf",
                           "Ising2DLambda.KacWard.planeHeightOne_horizontal_edge_from_necSuf",
+                          "Ising2DLambda.KacWard.planeHeightOne_horizontal_boundary_from_necSuf",
                         ],
                         verification: ["sagemath/check/plane-height-one-horizontal-edge"],
                         statement: [
