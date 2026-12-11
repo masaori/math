@@ -63084,11 +63084,11 @@ A=\mathrm{Ev}_{\xi}(U),\ B=\mathrm{Ev}_{\xi}(T)\ \text{に当てた}\\
                     ]),
                     paragraph([
                       "準備 2。",
-                      math(String.raw`a_{\mathcal{J}}=a_0`),
+                      math(String.raw`a_L=a_0`),
                       " である。実際",
                     ]),
                     displayMath(String.raw`\begin{aligned}
-a_{\mathcal{J}}&=\bigl(A^{L}\cdot v\bigr)(u)
+a_L&=\bigl(A^{L}\cdot v\bigr)(u)
 &&(\because\ \text{準備 1})\\
 &=\bigl(I^{\overline{\mathbb{Q}}}_{\mathcal{J}}\cdot v\bigr)(u)
 &&(\because\ \text{仮定}\ A^{L}=I^{\overline{\mathbb{Q}}}_{\mathcal{J}})\\

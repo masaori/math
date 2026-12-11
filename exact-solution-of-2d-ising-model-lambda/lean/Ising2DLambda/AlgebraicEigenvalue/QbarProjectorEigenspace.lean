@@ -10,9 +10,10 @@
   準備 2（a_L = a_0）                             h_prep2（hA と qbarIdentity_action）
   準備 3（z^{L+1} = z）                           h_prep3（hz と pow_succ）
   鎖の第 1 段（前の主張の右辺）                   qbarProjector_action
-  添字のずらしと k=0 の項の分離                   Finset.sum_range_succ'
+  k から j=k+1 への添字のずらし                  sum_congr と g の定義
   j=L の項の分離                                  Finset.sum_range_succ
-  準備 2・3 を当てて境界の 2 項を消す             add_right_cancel
+  準備 2・3 を境界の項に順に当てる               h_aL・h_a0・h_prep3
+  k=0 の項を和へ戻す                             Finset.sum_range_succ'
   分配則で z を外へ出す                           Finset.mul_sum
 
 mathlib の一般論へは委ねず、人手証明の鎖をそのまま書く（引いているのは有限和の
@@ -56,13 +57,6 @@ theorem qbarProjector_mem_eigenspace (L : ℕ) [NeZero L]
   -- 準備 3。z^{L+1} = z^L z = 1 z = z。
   have h_prep3 : z ^ (n + 1 + 1) = z := by
     rw [pow_succ, hz, one_mul]
-  -- 境界の 2 項が等しいこと（準備 2 と準備 3）。
-  have h_bdry : g (n + 1) = g 0 := by
-    have h1 : g (n + 1) = z * v τ := by
-      simp [hg, h_aL]
-    have h2 : g 0 = z * v τ := by
-      simp [hg, h_a0, h_prep3]
-    rw [h1, h2]
   -- 左辺の各項が g (k+1) であること（n+2-(k+1) = n+1-k）。
   have h_left : ∀ k, z ^ (n + 1 - k) * a (k + 1) = g (k + 1) := by
     intro k
@@ -78,14 +72,22 @@ theorem qbarProjector_mem_eigenspace (L : ℕ) [NeZero L]
   calc ∑ k ∈ range (n + 1), z ^ (n + 1 - k) * a (k + 1)
       = ∑ k ∈ range (n + 1), g (k + 1) := sum_congr rfl fun k _ => h_left k
         -- 準備 1 と、左辺の項の書き換え。
+    _ = (∑ j ∈ range n, g (j + 1)) + g (n + 1) := by
+        -- 最後の項 j = L を分ける。
+        rw [sum_range_succ]
+    _ = (∑ j ∈ range n, g (j + 1)) + z * a (n + 1) := by
+        -- 最後の項の冪は z¹ = z。
+        simp [hg]
+    _ = (∑ j ∈ range n, g (j + 1)) + z * a 0 := by
+        -- 準備 2 を最後の項へ代入する。
+        rw [h_aL, h_a0]
+    _ = (∑ j ∈ range n, g (j + 1)) + z ^ (n + 1 + 1) * a 0 := by
+        -- 準備 3 を最後の項へ代入する。
+        rw [h_prep3]
     _ = ∑ k ∈ range (n + 1), g k := by
-        -- 添字のずらし・境界の 2 項の分離・準備 2・3・k=0 の項の復帰。
-        have h_shift : (∑ k ∈ range (n + 1), g (k + 1)) + g 0
-            = ∑ i ∈ range (n + 1 + 1), g i := (sum_range_succ' g (n + 1)).symm
-        have h_last : (∑ k ∈ range (n + 1), g k) + g (n + 1)
-            = ∑ i ∈ range (n + 1 + 1), g i := (sum_range_succ g (n + 1)).symm
-        refine add_right_cancel (b := g 0) ?_
-        rw [h_shift, ← h_last, h_bdry]
+        -- k = 0 の項を和へ戻す。
+        rw [sum_range_succ']
+        simp [hg]
     _ = ∑ k ∈ range (n + 1), z * (z ^ (n + 1 - k) * a k) :=
         sum_congr rfl fun k hk => (h_right k hk).symm
         -- 各項へ準備 1 を戻す。
