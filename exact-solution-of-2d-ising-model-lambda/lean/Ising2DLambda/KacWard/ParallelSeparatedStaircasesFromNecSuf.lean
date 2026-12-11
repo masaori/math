@@ -1,5 +1,6 @@
 /- 具体版が必要十分版の整数格子上の二つの反復横断階段への特殊化であることの導出。 -/
 import Ising2DLambda.KacWard.ParallelSeparatedStaircases
+import Ising2DLambda.NecSuf.KacWard.ParallelSeparatedStaircases
 
 namespace Ising2DLambda.KacWard
 
@@ -15,7 +16,15 @@ theorem parallelSeparatedIteratedTransverseStaircases_ne_from_necSuf
         windingParallelCoordinate wv wh rightBase| > |wh * wv|) :
     iteratedTransverseStaircase wh wv leftBase s ≠
       iteratedTransverseStaircase wh wv rightBase s' :=
-  parallelSeparatedIteratedTransverseStaircases_ne
-    wh wv hwind leftBase rightBase t t' s s' ht ht' hs hs' hseparated
+  by
+  have hwidth : max 0 (wh * wv) - min 0 (wh * wv) = |wh * wv| := by
+    simpa using (max_sub_min_eq_abs (0 : ℤ) (wh * wv))
+  exact NecSuf.KacWard.separated_bases_bounded_families_disjoint_necSuf
+    (fun _ : Unit => iteratedTransverseStaircase wh wv leftBase s)
+    (fun _ : Unit => iteratedTransverseStaircase wh wv rightBase s')
+    (windingParallelCoordinate wv wh) leftBase rightBase (min 0 (wh * wv)) (max 0 (wh * wv))
+    (fun _ => iteratedTransverseStaircase_parallel_width_bound wh wv leftBase hwind s)
+    (fun _ => iteratedTransverseStaircase_parallel_width_bound wh wv rightBase hwind s')
+    (by rw [hwidth]; exact hseparated) () ()
 
 end Ising2DLambda.KacWard

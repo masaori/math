@@ -1,5 +1,6 @@
 /- 具体版が必要十分版の特殊化として得られることの導出。 -/
 import Ising2DLambda.KacWard.LocalPairingMatching
+import Ising2DLambda.NecSuf.KacWard.LocalPairingMatching
 import Ising2DLambda.NecSuf.KacWard.MatchingRecovery
 import Ising2DLambda.NecSuf.KacWard.TaggedMatchingLabelRecovery
 
@@ -30,14 +31,8 @@ theorem localPairingMatching_pair_support_from_necSuf {L : ℕ}
       p.1 p.2 hp'.1.ne' hp'.2
     rw [localPairingMatching_mate] at h
     exact h.symm
-  constructor
-  · intro hP
-    have hpair : p.2 = κ p.1 := by simpa [hP] using hmate
-    exact ⟨hpair, hpair ▸ hlocalSelected p.1 hP,
-      hpair ▸ hlocalSource p.1 hP⟩
-  · intro hP
-    have hpair : p.2 = reversal p.1 := by simpa [hP] using hmate
-    refine ⟨hpair, ?_⟩
-    simpa [hpair, reversal] using hP
+  exact NecSuf.KacWard.splice_pair_support (fun h : OrientedEdge L => h.1 ∈ P) κ reversal
+    orientedSource (fun h hh => hlocalSelected h hh) (fun h hh => hlocalSource h hh)
+    (fun h hh => by simpa [reversal] using hh) p hmate
 
 end Ising2DLambda.KacWard

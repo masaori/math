@@ -51,20 +51,4 @@ theorem smoothing_vertex_crossing_number_update {m : ℕ} {V : Type} [DecidableE
     _ = (n₀ - 1) * n₁' := by rw [h₀']
     _ = (n₀ - 1) * (n₁ - 1) := by rw [h₁']
 
-/-- 具体版が必要十分版の特殊化として得られることの記録。 -/
-theorem smoothing_vertex_crossing_number_update_from_necSuf {m : ℕ} {V : Type}
-    [DecidableEq V]
-    (vertex : Fin m → V) (visit visit' : Fin m → LocalVisit) (a b : Fin m)
-    (hcross : IndexCrossing vertex visit a b)
-    (hother : ∀ r, r ≠ a → r ≠ b → visit' r = visit r)
-    (ha : (visit' a).turn ≠ .straight) (hb : (visit' b).turn ≠ .straight) :
-    ((((Finset.univ ×ˢ Finset.univ).filter fun p : Fin m × Fin m =>
-        p.1 < p.2 ∧ IndexCrossing vertex visit' p.1 p.2).filter
-          fun p => vertex p.1 = vertex a).card)
-      = ((Finset.univ.filter fun k : Fin m => vertex k = vertex a ∧
-          (visit k).turn = .straight ∧ (visit k).vertical = false).card - 1)
-        * ((Finset.univ.filter fun k : Fin m => vertex k = vertex a ∧
-          (visit k).turn = .straight ∧ (visit k).vertical = true).card - 1) :=
-  smoothing_vertex_crossing_number_update vertex visit visit' a b hcross hother ha hb
-
 end Ising2DLambda.KacWard

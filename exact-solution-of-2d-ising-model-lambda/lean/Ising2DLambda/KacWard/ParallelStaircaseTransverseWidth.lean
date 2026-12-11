@@ -12,7 +12,7 @@ import Mathlib.Tactic
 
 namespace Ising2DLambda.KacWard
 
-private lemma windingParallelStaircase_transverse_between
+lemma windingParallelStaircase_transverse_between
     (L : ℕ) (wh wv : ℤ) (s : ℕ)
     (hs : s ≤ L * wh.natAbs + L * wv.natAbs) :
     -(L : ℤ) * |wh * wv| ≤

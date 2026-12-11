@@ -1,5 +1,6 @@
 /- 具体版が必要十分版の四部分の連結路への特殊化として得られることの導出。 -/
 import Ising2DLambda.KacWard.OneSidedPeriodicLiftClosureSimple
+import Ising2DLambda.NecSuf.KacWard.OneSidedPeriodicLiftClosureSimple
 
 namespace Ising2DLambda.KacWard
 
@@ -33,10 +34,9 @@ theorem oneSidedPeriodicLiftClosure_injective_from_necSuf
             periodLength transverseLength parallelLength i =
           oneSidedPeriodicLiftClosure periodicLift upperStaircase parallelReturn lowerStaircase
             periodLength transverseLength parallelLength j → i = j :=
-  oneSidedPeriodicLiftClosure_injective
+  NecSuf.KacWard.one_sided_four_segment_path_injective_necSuf
     periodicLift upperStaircase parallelReturn lowerStaircase
     periodLength transverseLength parallelLength
-    hperiodicLift hupperStaircase hparallelReturn hlowerStaircase
-    h12 h13 h14 h23 h24 h34
+    hperiodicLift hupperStaircase hparallelReturn hlowerStaircase h12 h13 h14 h23 h24 h34
 
 end Ising2DLambda.KacWard

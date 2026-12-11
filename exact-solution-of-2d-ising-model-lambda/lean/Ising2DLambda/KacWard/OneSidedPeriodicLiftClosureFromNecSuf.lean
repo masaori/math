@@ -1,5 +1,6 @@
 /- 具体版が必要十分版の四部分の有限路への特殊化として得られることの導出。 -/
 import Ising2DLambda.KacWard.OneSidedPeriodicLiftClosure
+import Ising2DLambda.NecSuf.KacWard.OneSidedPeriodicLiftClosure
 
 namespace Ising2DLambda.KacWard
 
@@ -40,10 +41,15 @@ theorem oneSidedPeriodicLiftClosure_closed_unit_steps_from_necSuf
             periodLength transverseLength parallelLength (j + 1)).2 -
             (oneSidedPeriodicLiftClosure periodicLift upperStaircase parallelReturn lowerStaircase
               periodLength transverseLength parallelLength j).2| = 1 :=
-  oneSidedPeriodicLiftClosure_closed_unit_steps
+  NecSuf.KacWard.one_sided_four_segments_closed_steps_necSuf
+    (fun P Q : ℤ × ℤ => |Q.1 - P.1| + |Q.2 - P.2| = 1)
     periodicLift upperStaircase parallelReturn lowerStaircase
     periodLength transverseLength parallelLength
     hperiodLength htransverseLength hparallelLength h12 h23 h34 h41
-    hperiodicLift hupperStaircase hparallelReturn hlowerStaircase
+    hperiodicLift hupperStaircase hparallelReturn
+    (fun i hi => by
+      have h := hlowerStaircase i hi
+      rw [abs_sub_comm (lowerStaircase i).1, abs_sub_comm (lowerStaircase i).2]
+      exact h)
 
 end Ising2DLambda.KacWard
