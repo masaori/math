@@ -8,6 +8,7 @@
 -/
 import Ising2DLambda.KacWard.PlaneSimplePolygonCyclicTurningOfWalk
 import Ising2DLambda.NecSuf.KacWard.PlaneSimplePolygonCyclicTurning
+import Ising2DLambda.KacWard.BoundaryVertexTurnSumFromNecSuf
 
 namespace Ising2DLambda.KacWard
 
@@ -54,7 +55,7 @@ theorem vertexSimpleWalk_cyclicTotalTurning_four_from_necSuf {L m : ℕ} [NeZero
   have hedgeIncidence := interiorCellsOfWalk_edgeIncidence_boundary_interior γ hγ hh hv
   have hedge := cellEdges_card_eq_interior_add_boundary cells
   have heuler := interiorCellsOfWalk_eulerNumber_eq_one γ hγ hh hv hdistinct
-  have hturnSum := interiorCellsOfWalk_boundary_turn_sum γ hγ hh hv hdistinct
+  have hturnSum := interiorCellsOfWalk_boundary_turn_sum_from_necSuf γ hγ hh hv hdistinct
   dsimp only at hvertexIncidence hedgeIncidence hturnSum
   unfold cellEulerNumber at heuler
   rw [cellEdgeEndpointSets_card] at heuler
