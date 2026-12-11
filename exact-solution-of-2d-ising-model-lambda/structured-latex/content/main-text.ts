@@ -90588,6 +90588,71 @@ F_{j+1}-F_j&=S_{N-(j+1)}-S_{N-j}&&\bigl(\because\ F\text{ の第四の場合}\bi
               labels: [],
               title: { text: "符号反転平行階段の循環総回転数" },
               children: [{
+                role: "supporting",
+                element: {
+                  kind: "elementGroup",
+                  id: "group_of_kac_ward_claim_unit_step_direction_pair_turning",
+                  focus: {
+                    id: "kac_ward_claim_unit_step_direction_pair_turning",
+                    kind: "claim",
+                    title: { text: "方向差が二でない単位歩の対では一歩の回転数は整数の重みに等しい" },
+                    labels: ["claim_unit_step_direction_pair_turning"],
+                    habitat: "Z",
+                    verification: ["sagemath/check/unit-step-direction-pair-turning"],
+                    lean: [
+                      "Ising2DLambda.KacWard.unitStepDirection_turning",
+                    ],
+                    statement: [
+                      paragraph([
+                        "単位歩の集合を ",
+                        math(String.raw`D:=\{(0,1),(1,0),(0,-1),(-1,0)\}\subset\mathbb Z\times\mathbb Z`),
+                        " と置き、", math(String.raw`d:D\to\mathbb Z/4\mathbb Z`),
+                        " をこの順に ", math(String.raw`\bar0,\bar1,\bar2,\bar3`),
+                        " を返す写像とする。", math(String.raw`L\in\mathbb N_{>0}`), "、",
+                        math(String.raw`\vec e\in\vec E_L`), "、", math(String.raw`\vec f\in\operatorname{Next}(\vec e)`),
+                        "、", math(String.raw`u,v\in D`), " が ",
+                        math(String.raw`\operatorname{dir}(\vec e)=d(u)`), " と ",
+                        math(String.raw`\operatorname{dir}(\vec f)=d(v)`), " を満たすなら、",
+                      ]),
+                      displayMath(String.raw`\tau(\vec e,\vec f)=\vartheta(u,v)`),
+                      paragraph([
+                        "が整数として成り立つ。", math(String.raw`\operatorname{dir}`), " は ",
+                        ref("def_oriented_edge_direction"), "、", math(String.raw`\tau`), " は ",
+                        ref("def_step_turning"), "、", math(String.raw`\vartheta`), " は ",
+                        ref("def_lattice_turning_weight"), " による。",
+                      ]),
+                    ],
+                    proof: [
+                      paragraph([
+                        ref("def_step_turning"), " の三つの場合は後続辺を尽くすので、",
+                        math(String.raw`d(v)-d(u)=\operatorname{dir}(\vec f)-\operatorname{dir}(\vec e)`),
+                        " は ", math(String.raw`\bar0,\bar1,-\bar1`), " のいずれかで、",
+                        math(String.raw`\bar2`), " ではない。", math(String.raw`\tau(\vec e,\vec f)`),
+                        " は差 ", math(String.raw`d(v)-d(u)`), " の場合分けで ", math(String.raw`0,1,-1`),
+                        " と決まる。", math(String.raw`(u,v)\in D\times D`), " の十六通りのうち差が ",
+                        math(String.raw`\bar2`), " の四通りを除いた十二通りで、", ref("def_step_turning"),
+                        " の値と ", ref("def_lattice_turning_weight"), " の値 ",
+                        math(String.raw`\vartheta(u,v)=u_2v_1-u_1v_2`), " を並べると、",
+                      ]),
+                      displayMath(String.raw`\begin{array}{c|rrrr}
+u\mathbin{\backslash}v
+ &(0,1)&(1,0)&(0,-1)&(-1,0)\\ \hline
+u=(0,1)&0&1&\text{除外}&-1\\
+u=(1,0)&-1&0&1&\text{除外}\\
+u=(0,-1)&\text{除外}&-1&0&1\\
+u=(-1,0)&1&\text{除外}&-1&0
+\end{array}`),
+                      paragraph([
+                        "となり、各欄で二つの値は一致する。例えば ", math(String.raw`u=(0,1)`), "、",
+                        math(String.raw`v=(1,0)`), " では ", math(String.raw`d(v)-d(u)=\bar1`),
+                        " なので ", math(String.raw`\tau=1`), "、", math(String.raw`\vartheta=1\cdot1-0\cdot0=1`),
+                        " である。「除外」は差が ", math(String.raw`\bar2`),
+                        " の場合で、上で示したとおり生じない。使うのは有限集合と整数の積と差だけである。",
+                      ]),
+                    ],
+                  },
+                },
+              }, {
                 role: "primary",
                 element: {
                   kind: "elementGroup",
@@ -90605,6 +90670,7 @@ F_{j+1}-F_j&=S_{N-(j+1)}-S_{N-j}&&\bigl(\because\ F\text{ の第四の場合}\bi
                       "Ising2DLambda.KacWard.negatedParallelStaircaseStep_eq",
                       "Ising2DLambda.KacWard.negatedParallelStaircaseStep_turn_spec",
                       "Ising2DLambda.KacWard.negatedParallelStaircase_turnValue_sum_eq",
+                      "Ising2DLambda.KacWard.negatedParallelStaircase_projectedTurning_zero",
                     ],
                     verification: ["sagemath/check/negated-parallel-staircase-turning"],
                     statement: [
@@ -90707,13 +90773,14 @@ v_s&=(-G^{\gamma}_{s+1})-(-G^{\gamma}_s)
                         ref("def_plane_unit_path_torus_projection"), "）。歩は単位歩で隣接する対は逆向きでないので、回転の重み ",
                         math(String.raw`\vartheta`), "（", ref("def_lattice_turning_weight"),
                         "）と一歩の回転数の照合 ", ref("claim_lattice_turning_weight_step_turning_agreement"),
-                        " を適用できる。従って、",
+                        " を適用できる。その等式の各項は、射影辺の方向が歩の方向であること（", ref("def_plane_unit_path_torus_projection"),
+                        "）と ", ref("claim_unit_step_direction_pair_turning"), " による。従って、",
                       ]),
                       displayMath(String.raw`\begin{aligned}
 t_{\circ}(R_-)&=\sum_{s=0}^{n-2}\tau(\vec r_{s+1},\vec r_{s+2})+\tau(\vec r_n,\vec r_1)
 &&\bigl(\because\ \blkref{def_cyclic_total_turning}\bigr)\\
 &=\sum_{s=0}^{n-2}\vartheta(v_s,v_{s+1})+\vartheta(v_{n-1},v_0)
-&&\bigl(\because\ \blkref{claim_lattice_turning_weight_step_turning_agreement}\bigr)
+&&\bigl(\because\ \blkref{claim_lattice_turning_weight_step_turning_agreement}\text{、各項は }\blkref{claim_unit_step_direction_pair_turning}\bigr)
 \end{aligned}`),
                       paragraph([
                         "長さ一の内部和は空和とする。", math(String.raw`p=0`), " または ",
@@ -91285,24 +91352,11 @@ u_j &p_j(W)&\operatorname{dir}(p_j(W))\\ \hline
                         " は ", math(String.raw`(j,j+1)\ (0\le j<n-1)`), " または ",
                         math(String.raw`(n-1,0)`), " である。各対は ",
                         ref("def_closed_nonbacktracking_walk"), " により連続する非後退辺対である。",
-                        "一歩の回転数の表（", ref("def_step_turning"),
-                        "）へ直前の方向を代入し、整数の重み ",
-                        math(String.raw`\vartheta(u,v)=u_2v_1-u_1v_2`), " を評価すると、",
-                      ]),
-                      displayMath(String.raw`\begin{array}{c|rrrr}
-u_j\mathbin{\backslash}u_k
- &(0,1)&(1,0)&(0,-1)&(-1,0)\\ \hline
-u_j=(0,1)&0&1&\text{除外}&-1\\
-u_j=(1,0)&-1&0&1&\text{除外}\\
-u_j=(0,-1)&\text{除外}&-1&0&1\\
-u_j=(-1,0)&1&\text{除外}&-1&0
-\end{array}`),
-                      paragraph([
-                        "を得る。「除外」は方向差が ", math(String.raw`\bar2`),
-                        " となる場合で、", ref("def_step_turning"),
-                        " の非後退の仮定により生じない。表の残りの十二場合で ",
-                        math(String.raw`\tau(p_j(W),p_k(W))=\vartheta(u_j,u_k)`),
-                        " が得られたので、内部和と閉じ目へ順に代入する。",
+                        "従って ", ref("claim_unit_step_direction_pair_turning"), " を ",
+                        math(String.raw`u=u_j`), "、", math(String.raw`v=u_k`), "、",
+                        math(String.raw`\vec e=p_j(W)`), "、", math(String.raw`\vec f=p_k(W)`),
+                        " に適用でき、", math(String.raw`\tau(p_j(W),p_k(W))=\vartheta(u_j,u_k)`),
+                        " を得る。この等式を内部和と閉じ目へ順に代入する。",
                       ]),
                       displayMath(String.raw`\begin{aligned}
 t_{\circ}(\Pi(W))
@@ -91311,9 +91365,9 @@ t_{\circ}(\Pi(W))
 &=\sum_{j=0}^{n-2}\tau(p_j(W),p_{j+1}(W))+\tau(p_{n-1}(W),p_0(W))
 &&\bigl(\because\ \blkref{def_total_turning}\text{、零始まりの添字}\bigr)\\
 &=\sum_{j=0}^{n-2}\vartheta(u_j,u_{j+1})+\tau(p_{n-1}(W),p_0(W))
-&&\bigl(\because\ \text{直前の十二場合の等式を内部の各項へ代入}\bigr)\\
+&&\bigl(\because\ \blkref{claim_unit_step_direction_pair_turning}\text{ の等式を内部の各項へ代入}\bigr)\\
 &=\sum_{j=0}^{n-2}\vartheta(u_j,u_{j+1})+\vartheta(u_{n-1},u_0)
-&&\bigl(\because\ \text{直前の十二場合の等式を閉じ目へ代入}\bigr)\\
+&&\bigl(\because\ \blkref{claim_unit_step_direction_pair_turning}\text{ の等式を閉じ目へ代入}\bigr)\\
 &=C_n(u)
 &&\bigl(\because\ \blkref{def_cyclic_adjacent_sum}\bigr).
 \end{aligned}`),
@@ -91579,8 +91633,8 @@ u^{(k_0)}_j
 &=D_{[k_0+j]_m}&&\bigl(\because\ \blkref{claim_periodic_plane_lift_step_displacement}\text{ に }h=k_0+j\text{ を代入}\bigr)\\
 &=D_{\rho_{k_0}(j)}&&\bigl(\because\ \rho_{k_0}\text{ の定義}\bigr).
 \end{aligned}`),
-                      paragraph(["変位の四つの値と辺の方向の対応は ", ref("claim_displacement_is_direction_unit"), " で確かめた。", math(String.raw`\gamma`), " の循環する隣接辺対は全て非後退なので、", ref("claim_plane_projection_cyclic_turning"), " の証明中の十二方向対の表を読むと、任意の ", math(String.raw`i\in I_m`), " について"]),
-                      displayMath(String.raw`\vartheta(D_i,D_{\rho_1(i)})=\tau(\vec e_{i+1},\vec e_{\rho_1(i)+1})\qquad\bigl(\because\ \blkref{claim_plane_projection_cyclic_turning}\text{ の十二方向対の表}\bigr).`),
+                      paragraph(["変位の四つの値と辺の方向の対応は ", ref("claim_displacement_is_direction_unit"), " で確かめた。", math(String.raw`\gamma`), " の循環する隣接辺対は全て非後退なので、", ref("claim_unit_step_direction_pair_turning"), " を ", math(String.raw`u=D_i`), "、", math(String.raw`v=D_{\rho_1(i)}`), "、", math(String.raw`\vec e=\vec e_{i+1}`), "、", math(String.raw`\vec f=\vec e_{\rho_1(i)+1}`), " に適用すると、任意の ", math(String.raw`i\in I_m`), " について"]),
+                      displayMath(String.raw`\vartheta(D_i,D_{\rho_1(i)})=\tau(\vec e_{i+1},\vec e_{\rho_1(i)+1})\qquad\bigl(\because\ \blkref{claim_unit_step_direction_pair_turning}\bigr).`),
                       paragraph(["整数の表 ", math(String.raw`a:I_m\times I_m\to\mathbb Z`), " を ", math(String.raw`a(i,j):=\vartheta(D_i,D_j)`), " と定める。", math(String.raw`\rho_1(j)=j+1`), "（", math(String.raw`j<m-1`), "）と ", math(String.raw`\rho_1(m-1)=0`), " を使い、循環和を次のように変形する。", math(String.raw`m=1`), " のとき内部の和は空和 ", math(String.raw`0`), " と読む。"]),
                       displayMath(String.raw`\begin{aligned}
 C_m\bigl(u^{(k_0)}\bigr)

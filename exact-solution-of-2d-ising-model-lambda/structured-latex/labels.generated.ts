@@ -823,6 +823,7 @@ export const ALL_LABELS = [
   "claim_two_is_square_in_real_closed",
   "claim_two_shifted_values_determine_product",
   "claim_two_shifted_values_determine_sum_and_product",
+  "claim_unit_step_direction_pair_turning",
   "claim_unprocessed_tree_edge_unselected",
   "claim_upward_seam_mode_phase",
   "claim_value_at_rational_is_positive",

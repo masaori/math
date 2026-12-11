@@ -3,7 +3,7 @@
 本文の証明と同じ根拠を通る: 任意の一歩を元の辺の変位として読み
 （`periodicPlaneLiftFromWalk_step_edgeDisplacement`）、
 その変位を方向の単位ベクトルとして読み（`orientedEdgeLatticeStep_eq_directionUnitVector`）、
-十二方向対の表（`planeProjection_cyclicTurning`）で隣接対の回転を方向対の回転へ移し、
+十二方向対の表（`unitStepDirection_turning`）で隣接対の回転を方向対の回転へ移し、
 巡回移動（`cyclicShift_adjacent_integer_sum`）で基点を零へ戻す。
 -/
 import Ising2DLambda.KacWard.PeriodicPlaneLiftStepDisplacement
@@ -59,30 +59,27 @@ theorem periodicPlaneLiftFromWalk_periodTurning {L m : ℕ} [NeZero L]
       ring
     rw [← hk]
     simpa [W, Nat.cast_add, add_assoc] using h
-  have hunit (j : ℕ) (_ : j < m + 1) :
-      let u := W (j + 1) - W j
-      u = (0, 1) ∨ u = (1, 0) ∨ u = (0, -1) ∨ u = (-1, 0) := by
-    simp only
-    rw [hu j]
-    exact directionUnitVector_unit _
-  -- 射影辺の方向は、元の辺の方向である
-  have hdir (j : ℕ) :
-      directionNumber (projectedUnitStep L (W j) (W (j + 1) - W j)) =
-        directionNumber (γz ((j : ZMod (m + 1)) + (k₀ : ZMod (m + 1)))) := by
-    rw [projectedUnitStep_direction, hu j, unitStepDirection_directionUnitVector]
+  -- 方向の単位ベクトルの対の重みは、方向対の回転数である（`claim_unit_step_direction_pair_turning`）
+  have hturn (a b : ZMod 4) :
+      latticeStepTurning (directionUnitVector a) (directionUnitVector b) =
+        directionPairTurning a b := by
+    rw [← unitStepDirection_turning _ _ (directionUnitVector_unit a) (directionUnitVector_unit b),
+      unitStepDirection_directionUnitVector, unitStepDirection_directionUnitVector]
   calc
     _ = cyclicAdjacentSum latticeStepTurning (m + 1) (fun j => W (j + 1) - W j) := by
       congr 1
       funext j
       simp only [W, Nat.cast_add, Nat.cast_one, add_assoc]
-    _ = cyclicAdjacentSum
-        (fun e f => directionPairTurning (directionNumber e) (directionNumber f)) (m + 1)
-        (fun j => projectedUnitStep L (W j) (W (j + 1) - W j)) :=
-      (planeProjection_cyclicTurning L (m + 1) (by omega) W hunit).symm
+    _ = cyclicAdjacentSum latticeStepTurning (m + 1)
+        (fun j : ℕ => directionUnitVector
+          (directionNumber (γz ((j : ZMod (m + 1)) + (k₀ : ZMod (m + 1)))))) := by
+      congr 1
+      funext j
+      exact hu j
     _ = cyclicAdjacentSum directionPairTurning (m + 1)
         (fun j : ℕ => directionNumber (γz ((j : ZMod (m + 1)) + (k₀ : ZMod (m + 1))))) := by
       unfold cyclicAdjacentSum
-      simp only [hdir]
+      simp only [hturn]
     _ = ∑ j : ZMod (m + 1), directionPairTurning (directionNumber (γz (j + (k₀ : ZMod (m + 1)))))
         (directionNumber (γz ((j + 1) + (k₀ : ZMod (m + 1))))) :=
       cyclicAdjacentSum_zmod directionPairTurning (m + 1)
