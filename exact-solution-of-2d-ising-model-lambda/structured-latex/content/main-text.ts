@@ -775,7 +775,7 @@ v_p(a)-v_p(b)
                                 math(String.raw`q_2=a_2/b_2`),
                                 " と書く。素数 ",
                                 math(String.raw`p`),
-                                " を固定すると",
+                                " を固定する。", ref("claim_rational_exponent_well_defined"), " により、積 ", math(String.raw`q_1q_2`), " の表示 ", math(String.raw`a_1a_2/(b_1b_2)`), " を用いても ", math(String.raw`w_p(q_1q_2)`), " の値は変わらない。そこで",
                               ]),
                               displayMath(String.raw`\begin{aligned}
 \bigl(\log(q_1q_2)\bigr)(p)
@@ -784,7 +784,7 @@ v_p(a)-v_p(b)
 &=w_p\Bigl(\frac{a_1a_2}{b_1b_2}\Bigr)
 &&\bigl(\because\ \text{有理数の積の定義}\bigr)\\
 &=v_p(a_1a_2)-v_p(b_1b_2)
-&&\bigl(\because\ \blkref{def_rational_log}\text{ と }\blkref{claim_rational_exponent_well_defined}\bigr)\\
+&&\bigl(\because\ \blkref{def_rational_log}\bigr)\\
 &=\bigl(v_p(a_1)+v_p(a_2)\bigr)-\bigl(v_p(b_1)+v_p(b_2)\bigr)
 &&\bigl(\because\ \blkref{def_prime_exponent}\bigr)\\
 &=\bigl(v_p(a_1)+v_p(a_2)\bigr)-v_p(b_1)-v_p(b_2)
