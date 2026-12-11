@@ -250,19 +250,4 @@ theorem finiteGraphConnected_has_spanningTree_edges {n : ℕ}
   rintro u ⟨m, vertices, hcycle, _⟩
   exact hinvariant.2 m vertices hcycle
 
-/-- The same statement for a graph given by its adjacency relation. -/
-theorem finiteGraphConnected_has_spanningTree {n : ℕ} (G : FiniteSimpleGraph n)
-    (hG : FiniteGraphConnected G) :
-    ∃ T : FiniteSimpleGraph n, FiniteSpanningTree G T := by
-  classical
-  let Gd := FiniteSimpleGraphEdgeData.ofSimpleGraph G
-  have hGd : Gd.toSimpleGraph = G :=
-    FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph G
-  obtain ⟨Td, hTd⟩ := finiteGraphConnected_has_spanningTree_edges Gd
-    ((finiteGraphConnectedEdgeData_iff Gd).mpr (hGd ▸ hG))
-  refine ⟨Td.toSimpleGraph, ?_⟩
-  have h := (finiteSpanningTreeEdgeData_iff Gd Td).mp hTd
-  rw [hGd] at h
-  exact h
-
 end Ising2DLambda.Tools

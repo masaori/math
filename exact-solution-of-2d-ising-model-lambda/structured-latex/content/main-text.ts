@@ -21328,7 +21328,7 @@ W_\upsilon(w)&=B_{\mathcal J\setminus C}(\mathcal L_\upsilon(w_2))&&\bigl(\becau
                       title: { text: "頂点部分集合上の誘導部分グラフ" },
                       labels: ["def_finite_induced_subgraph"],
                       habitat: "N",
-                      lean: ["Ising2DLambda.Tools.FiniteInducedSubgraphEdgeData", "Ising2DLambda.Tools.finiteInducedSubgraphEdgeData_iff", "Ising2DLambda.Tools.FiniteInducedSubgraph"],
+                      lean: ["Ising2DLambda.Tools.FiniteInducedSubgraphEdgeData"],
                       statement: [
                         paragraph([
                           ref("def_finite_simple_graph"), " のグラフ ", math(String.raw`G=(V,E)`),
@@ -21537,7 +21537,6 @@ F_i&=F_{i-1}\cup\{e\}\quad\bigl(\because\ \text{辺選択の規則}\bigr)\\
                       habitat: "N",
                       lean: [
                         "Ising2DLambda.Tools.finiteGraphConnected_has_spanningTree_edges",
-                        "Ising2DLambda.Tools.finiteGraphConnected_has_spanningTree",
                         "Ising2DLambda.NecSuf.Tools.forestEdgeScan_spanningTree",
                       ],
                       verification: ["sagemath/check/finite-graph-spanning-tree-edge-scan"],
@@ -22725,7 +22724,6 @@ A\cap(E\setminus F)
                       habitat: "N",
                       lean: [
                         "Ising2DLambda.Tools.finiteConnectedGraph_evenEdgeSet_count_edges",
-                        "Ising2DLambda.Tools.finiteConnectedGraph_evenEdgeSet_count",
                         "Ising2DLambda.NecSuf.Tools.evenEdgeSet_count",
                         "Ising2DLambda.Tools.finiteConnectedGraph_evenEdgeSet_count_from_necSuf",
                       ],

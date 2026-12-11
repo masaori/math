@@ -1,5 +1,4 @@
 import Ising2DLambda.Tools.FiniteTreeEdgeData
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 namespace Ising2DLambda.Tools
 
@@ -18,49 +17,74 @@ noncomputable def FiniteInducedSubgraphEdgeData {n : ℕ}
     simpa [edges] using hv
   exact G.noLoops _ h
 
-theorem finiteInducedSubgraphEdgeData_iff {n : ℕ}
-    (G : FiniteSimpleGraphEdgeData n) (U : Finset (Fin n)) :
-    (FiniteInducedSubgraphEdgeData G U).toSimpleGraph =
-      (G.toSimpleGraph.induce U).comap (Fintype.equivFin U).symm := by
+/-- An edge of the induced graph on `U` is an edge of `G` between the corresponding vertices of `U`. -/
+theorem finiteInducedSubgraphEdgeData_mem_edges {n : ℕ}
+    (G : FiniteSimpleGraphEdgeData n) (U : Finset (Fin n))
+    (i j : Fin (Fintype.card U)) :
+    s(i, j) ∈ (FiniteInducedSubgraphEdgeData G U).edges ↔
+      s(((Fintype.equivFin U).symm i).1, ((Fintype.equivFin U).symm j).1) ∈ G.edges := by
   classical
-  ext u v
-  simp [FiniteInducedSubgraphEdgeData, FiniteSimpleGraphEdgeData.toSimpleGraph,
-    SimpleGraph.comap, SimpleGraph.induce]
+  simp [FiniteInducedSubgraphEdgeData]
 
-/-- On numbered vertices, the paper's tree condition is mathlib's tree condition. -/
-theorem finiteTree_iff_isTree {m : ℕ} (H : FiniteSimpleGraph m) :
-    FiniteTree H ↔ H.IsTree := by
-  constructor
-  · rintro ⟨⟨hne, hpaths⟩, hcycles⟩
-    refine { connected := ?_, isAcyclic := ?_ }
-    · refine { preconnected := ?_, nonempty := hne }
-      intro u v
-      exact (hpaths u v).some.1.reachable
-    · intro u p hp
-      exact hcycles u ⟨⟨p, hp⟩⟩
-  · intro hTree
-    refine ⟨⟨hTree.connected.nonempty, ?_⟩, ?_⟩
-    · intro u v
-      classical
-      let p := (hTree.connected.preconnected u v).some.toPath
-      exact ⟨⟨p.1, p.2⟩⟩
-    · rintro u ⟨⟨p, hp⟩⟩
-      exact hTree.isAcyclic p hp
+/-- A vertex list satisfies the path condition exactly when its image along an injective
+map that matches the edges does. -/
+theorem vertexSimplePathSequence_map {a b : ℕ}
+    (G : FiniteSimpleGraphEdgeData a) (H : FiniteSimpleGraphEdgeData b)
+    (f : Fin a → Fin b) (hf : Function.Injective f)
+    (hedge : ∀ i j : Fin a, s(i, j) ∈ G.edges ↔ s(f i, f j) ∈ H.edges)
+    (m : ℕ) (l : List (Fin a)) :
+    VertexSimplePathSequence G m l ↔ VertexSimplePathSequence H m (l.map f) := by
+  unfold VertexSimplePathSequence
+  rw [List.length_map, List.isChain_map, List.nodup_map_iff hf]
+  simp only [← hedge]
 
-/-- The induced graph of the paper is a tree exactly when mathlib's induced graph is a tree. -/
-theorem finiteTreeEdgeData_inducedSubgraph_iff_isTree {n : ℕ}
-    (T : FiniteSimpleGraph n) [DecidableRel T.Adj] (U : Finset (Fin n)) :
-    FiniteTreeEdgeData
-        (FiniteInducedSubgraphEdgeData (FiniteSimpleGraphEdgeData.ofSimpleGraph T) U) ↔
-      (FiniteInducedSubgraph T (U : Set (Fin n))).IsTree := by
-  classical
-  rw [finiteTreeEdgeData_iff, finiteInducedSubgraphEdgeData_iff,
-    FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph, finiteTree_iff_isTree]
-  let iso : (T.induce (U : Set (Fin n))).comap (Fintype.equivFin U).symm ≃g
-      T.induce (U : Set (Fin n)) := {
-    __ := (Fintype.equivFin U).symm
-    map_rel_iff' := Iff.rfl
-  }
-  exact iso.isTree_iff
+/-- A vertex list satisfies the cycle condition exactly when its image along an injective
+map that matches the edges does. -/
+theorem vertexSimpleCycleSequence_map {a b : ℕ}
+    (G : FiniteSimpleGraphEdgeData a) (H : FiniteSimpleGraphEdgeData b)
+    (f : Fin a → Fin b) (hf : Function.Injective f)
+    (hedge : ∀ i j : Fin a, s(i, j) ∈ G.edges ↔ s(f i, f j) ∈ H.edges)
+    (m : ℕ) (l : List (Fin a)) :
+    VertexSimpleCycleSequence G m l ↔ VertexSimpleCycleSequence H m (l.map f) := by
+  unfold VertexSimpleCycleSequence
+  rw [List.length_map, List.isChain_map, ← List.map_dropLast, List.nodup_map_iff hf,
+    ← List.map_reverse, List.head?_map, List.head?_map,
+    (Option.map_injective hf).eq_iff]
+  simp only [← hedge]
+
+/-- A list whose entries all lie in the image of `f` is the image of a list. -/
+theorem list_exists_map_preimage {α β : Type*} (f : α → β) (l : List β)
+    (hl : ∀ y ∈ l, ∃ x, f x = y) : ∃ l' : List α, l'.map f = l := by
+  induction l with
+  | nil => exact ⟨[], rfl⟩
+  | cons y rest ih =>
+    obtain ⟨x, hx⟩ := hl y (by simp)
+    obtain ⟨rest', hrest'⟩ := ih (fun z hz => hl z (by simp [hz]))
+    exact ⟨x :: rest', by simp [hx, hrest']⟩
+
+/-- The tree condition is carried along a bijection of numbered vertices matching the edges. -/
+theorem finiteTreeEdgeData_of_equiv {a b : ℕ}
+    (G : FiniteSimpleGraphEdgeData a) (H : FiniteSimpleGraphEdgeData b)
+    (φ : Fin a ≃ Fin b)
+    (hedge : ∀ i j : Fin a, s(i, j) ∈ G.edges ↔ s(φ i, φ j) ∈ H.edges)
+    (hG : FiniteTreeEdgeData G) : FiniteTreeEdgeData H := by
+  have hedge' : ∀ i j : Fin b, s(i, j) ∈ H.edges ↔ s(φ.symm i, φ.symm j) ∈ G.edges := by
+    intro i j
+    rw [hedge, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+  obtain ⟨⟨hne, hpaths⟩, hcycles⟩ := hG
+  refine ⟨⟨⟨φ hne.some⟩, ?_⟩, ?_⟩
+  · intro u v
+    obtain ⟨m, l, hpath, hu, hv⟩ := hpaths (φ.symm u) (φ.symm v)
+    refine ⟨m, l.map φ, (vertexSimplePathSequence_map G H φ φ.injective hedge m l).mp hpath,
+      ?_, ?_⟩
+    · rw [List.head?_map, hu]
+      simp
+    · rw [List.getLast?_map, hv]
+      simp
+  · rintro u ⟨m, l, hcycle, hu⟩
+    refine hcycles (φ.symm u) ⟨m, l.map φ.symm,
+      (vertexSimpleCycleSequence_map H G φ.symm φ.symm.injective hedge' m l).mp hcycle, ?_⟩
+    rw [List.head?_map, hu]
+    rfl
 
 end Ising2DLambda.Tools

@@ -1,5 +1,4 @@
 import Ising2DLambda.Tools.NonemptyTreeEdgeSubsetLeaf
-import Ising2DLambda.Tools.FiniteInducedSubgraphEdgeData
 import Ising2DLambda.Tools.EvenEdgeSymmDiff
 
 namespace Ising2DLambda.Tools
@@ -25,23 +24,21 @@ private theorem edgeParity_eq_one_of_unique (n : ℕ)
   · simp
 
 theorem evenEdgeSubset_treeComplement_injective (n : ℕ)
-    (G T : SimpleGraph (Fin n)) [DecidableRel G.Adj] [DecidableRel T.Adj]
-    (hT : T.IsTree) (_hTG : T ≤ G)
+    (G T : FiniteSimpleGraphEdgeData n)
+    (hT : FiniteTreeEdgeData T) (_hTG : T.edges ⊆ G.edges)
     (A B : Finset (Sym2 (Fin n)))
-    (hA : IsEvenEdgeSubsetOfData n (FiniteSimpleGraphEdgeData.ofSimpleGraph G) A) (hB : IsEvenEdgeSubsetOfData n (FiniteSimpleGraphEdgeData.ofSimpleGraph G) B)
-    (hsame : A ∩ (G.edgeFinset \ T.edgeFinset) =
-      B ∩ (G.edgeFinset \ T.edgeFinset)) : A = B := by
+    (hA : IsEvenEdgeSubsetOfData n G A) (hB : IsEvenEdgeSubsetOfData n G B)
+    (hsame : A ∩ (G.edges \ T.edges) = B ∩ (G.edges \ T.edges)) : A = B := by
   classical
   let D := A ∆ B
   -- 本文の対称差の偶数性。
   have hD_even : IsEvenEdgeSet n D :=
-    (evenEdgeSubset_symmDiff n (FiniteSimpleGraphEdgeData.ofSimpleGraph G)
-      A B hA hB).2
+    (evenEdgeSubset_symmDiff n G A B hA hB).2
   -- 木外辺での一致により、対称差に残る辺は木の辺だけである。
-  have hD_tree : D ⊆ T.edgeFinset := by
+  have hD_tree : D ⊆ T.edges := by
     intro e he
     by_contra hnot
-    have heG : e ∈ G.edgeFinset := by
+    have heG : e ∈ G.edges := by
       rcases Finset.mem_union.mp (Finset.symmDiff_subset_union he) with ha | hb
       · exact hA.1 ha
       · exact hB.1 hb
@@ -55,11 +52,7 @@ theorem evenEdgeSubset_treeComplement_injective (n : ℕ)
   have hD_empty : D = ∅ := by
     by_contra hne
     obtain ⟨v, w, hvw, hunique⟩ :=
-      nonemptyTreeEdgeSubset_has_leaf n (FiniteSimpleGraphEdgeData.ofSimpleGraph T)
-        ((finiteTreeEdgeData_iff _).mpr (by
-          rw [FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph]
-          exact (finiteTree_iff_isTree T).mpr hT))
-        D hD_tree (Finset.nonempty_iff_ne_empty.mpr hne)
+      nonemptyTreeEdgeSubset_has_leaf n T hT D hD_tree (Finset.nonempty_iff_ne_empty.mpr hne)
     have hodd : edgeParity n D v = 1 := edgeParity_eq_one_of_unique n D v w hvw hunique
     have heven := hD_even v
     have : (1 : ZMod 2) = 0 := hodd.symm.trans heven
