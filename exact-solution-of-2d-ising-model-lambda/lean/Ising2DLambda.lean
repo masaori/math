@@ -13,6 +13,7 @@ import Ising2DLambda.Tools.ForestEdgeScan
 import Ising2DLambda.NecSuf.Tools.ForestEdgeScan
 import Ising2DLambda.Tools.FiniteTreeEdgeCount
 import Ising2DLambda.NecSuf.Tools.FiniteTreeEdgeCount
+import Ising2DLambda.Tools.FiniteTreeEdgeCountFromNecSuf
 import Ising2DLambda.Tools.NonemptyTreeEdgeSubsetLeaf
 import Ising2DLambda.NecSuf.Tools.NonemptyTreeEdgeSubsetLeaf
 import Ising2DLambda.Tools.NonemptyTreeEdgeSubsetLeafFromNecSuf

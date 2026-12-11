@@ -26,7 +26,11 @@ theorem finiteConnectedGraph_evenEdgeSet_count {n : ℕ} (G : FiniteSimpleGraph 
   have hbij := evenEdge_treeComplementBijection n G T hT.2 hTree root
   have hcard := Fintype.card_congr (Equiv.ofBijective _ hbij)
   have hsubset : T.edgeFinset ⊆ G.edgeFinset := SimpleGraph.edgeFinset_mono hT.2
-  have hcount := finiteTree_edge_count n T hTree
+  have hcount : T.edgeFinset.card + 1 = n := by
+    have hTd : FiniteTreeEdgeData (FiniteSimpleGraphEdgeData.ofSimpleGraph T) := by
+      rw [finiteTreeEdgeData_iff, FiniteSimpleGraphEdgeData.toSimpleGraph_ofSimpleGraph]
+      exact hT.1
+    exact finiteTreeEdgeData_edge_count n _ hTd
   have hle := Finset.card_le_card hsubset
   have hout : (G.edgeFinset \ T.edgeFinset).card = G.edgeFinset.card + 1 - n := by
     rw [Finset.card_sdiff_of_subset hsubset]

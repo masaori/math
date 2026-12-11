@@ -93,14 +93,10 @@ theorem cellEulerNumber_eq_one_of_actual_even_edge_counts
     have h := (Ising2DLambda.Tools.finiteSpanningTreeEdgeData_iff Hd Td).mp hTd
     rw [hHd] at h
     exact h
-  have hTree : T.IsTree := by
-    refine { connected := ?_, isAcyclic := ?_ }
-    · refine { preconnected := ?_, nonempty := hH.1 }
-      intro u v
-      exact (hT.1.1.2 u v).some.1.reachable
-    · intro u p hp
-      exact hT.1.2 u ⟨p, hp⟩
-  have hTreeCount := Ising2DLambda.Tools.finiteTree_edge_count n T hTree
+  -- The paper's edge count of a nonempty finite tree, applied to the spanning tree.
+  have hTreeCount : T.edgeFinset.card + 1 = n := by
+    rw [Ising2DLambda.Tools.FiniteSimpleGraphEdgeData.edgeFinset_toSimpleGraph]
+    exact Ising2DLambda.Tools.finiteTreeEdgeData_edge_count n Td hTd.1
   -- The spanning tree has no more edges than the cell-corner graph.
   have hTreeSubset : T.edgeFinset ⊆ H.edgeFinset :=
     SimpleGraph.edgeFinset_mono hT.2
