@@ -97145,7 +97145,6 @@ w_{\iota(\vec e_{r-1}),\vec e_r}
                       "Ising2DLambda.KacWard.neg_one_pow_card_cycles",
                       "Ising2DLambda.KacWard.cycleReferenceOrientation_walk",
                       "Ising2DLambda.KacWard.cycle_shortContribution_product",
-                      "Ising2DLambda.KacWard.cycle_sign_bookkeeping",
                       "Ising2DLambda.KacWard.taggedMatchingTerm_cycleWeight",
                       "Ising2DLambda.NecSuf.KacWard.tagged_matching_term_oriented_necSuf",
                       "Ising2DLambda.NecSuf.KacWard.cycle_pairs_walk_necSuf",

@@ -1,23 +1,20 @@
 /-
 「非零項は閉歩道ごとのねじれ・回転位相の積に分かれる」（claim_tagged_matching_cycle_weight）の
-具体版のうち、閉路ごとの合成（本文の主鎖の四等号）。向き直し（`taggedMatchingTerm_oriented`）と
+具体版のうち、閉路ごとの合成と本文の主鎖の十段。向き直し（`taggedMatchingTerm_oriented`）と
 閉歩道の辺による読み（`taggedMatchingTerm_cycleWalk`）で項を
-C(∏η) · ∏_C ∏_r 𝖲(ι(w_r), w_{r+1}) · ∏_{共通対} 𝖫 と書いたものに、交互閉路による符号比較
-（`taggedAlternatingCycles_matching_sign`）、対角変換因子の比（`alternating_cycle_gauge_ratio`）、
-基準マッチングの長い対の重み（`referenceLong_gaugePairWeight`）を合わせる。
+C(∏η) · ∏_C ∏_r 𝖲(ι(w_r), w_{r+1}) · ∏_{共通対} 𝖫 と書く。
 
   人手証明                                              このファイル
   長い対 (e, ι(e)) の重みは昇順へ直す符号 η(e, ι(e))     `gaugePairWeight_reversal_orientation`
-  （基準項が一であることの各対の形）
   共通対の長い寄与は一                                  `taggedCommonPairs_longContribution`
   非零項の短い寄与の条件（同じ始点の相異なる二辺）      `gaugedShortContribution_cond_of_ne_zero`
   (-1)^{|T|} = ∏_C (-1)^{k_C}（|T| = Σ_C k_C）           `neg_one_pow_card_cycles`
   α₀(C) を閉歩道の長い対の η で読む                     `cycleReferenceOrientation_walk`
-  閉路ごとの比: 短い対の重みの積 = (-1)^{k_C} α₀(C)      `cycle_shortContribution_product`
-  （主鎖の三行目）
-  符号の整理 sgn(D)·∏α_D·∏(-1)^{k}·∏(-1)^{k}α₀ = (-1)^{|𝒞|}  `cycle_sign_bookkeeping`
-  （主鎖の一・二・四行目。α² = 1、(-1)^{2k} = 1）
-  本文の主張                                            `taggedMatchingTerm_cycleWeight`
+  閉路ごとの等式: 短い対の重みの積 = (-1)^{k_C} α₀(C) x^{k_C} C(Φ_C)
+                                                        `cycle_shortContribution_product`
+  主鎖の十段                                            `taggedMatchingTerm_cycleWeight` の `calc`
+  （向き直し、共通対、|T|、閉路ごとの等式、指数法則、c_D と sgn(𝒟₀) = 1、
+    claim_alternating_cycle_matching_sign、C の積の保存と並べ替え、α² = 1 と (-1)^{2k} = 1）
 
 本文の積 ∏_{r∈ℤ/k_C} ε(e_{C,r}) ρ(e_{C,r-1}, e_{C,r}) は、e_{C,r} = w_r、w_{k_C} = w_0 として
 ∏_{r<k_C} ε(w_{r+1}) ρ(w_r, w_{r+1}) と書く（添字を一つずらした同じ積）。
@@ -345,34 +342,6 @@ theorem neg_one_pow_card_cycles (z : Qbar) (s : SpinStructure)
 
 end ActualTerm
 
-/-- 符号の整理（本文の主鎖の一・二・四行目）。sgn(D)·sgn(𝒟₀) = (-1)^{|𝒞|}∏α_D α₀、sgn(𝒟₀) = 1、
-    α_D² = α₀² = 1、((-1)^k)² = 1 から、sgn(D)·∏(-1)^{k}·∏α_D·∏((-1)^{k}α₀) = (-1)^{|𝒞|}。 -/
-theorem cycle_sign_bookkeeping {ι : Type*} (l : List ι) (sD : ℤ) (k : ι → ℕ) (aD a0 : ι → ℤ)
-    (hsign : sD = (-1) ^ l.length * (l.map (fun m => aD m * a0 m)).prod)
-    (hD : ∀ m ∈ l, aD m * aD m = 1) (h0 : ∀ m ∈ l, a0 m * a0 m = 1) :
-    sD * (l.map (fun m => (-1 : ℤ) ^ k m)).prod * (l.map aD).prod *
-        (l.map (fun m => (-1 : ℤ) ^ k m * a0 m)).prod = (-1) ^ l.length := by
-  have hone : (l.map (fun m => aD m * a0 m * (-1 : ℤ) ^ k m * aD m * ((-1 : ℤ) ^ k m * a0 m))).prod
-      = 1 := by
-    apply List.prod_eq_one
-    intro x hx
-    obtain ⟨m, hm, rfl⟩ := List.mem_map.mp hx
-    calc
-      aD m * a0 m * (-1 : ℤ) ^ k m * aD m * ((-1 : ℤ) ^ k m * a0 m) =
-          (aD m * aD m) * (a0 m * a0 m) * ((-1 : ℤ) ^ k m * (-1) ^ k m) := by ring
-      _ = 1 := by rw [hD m hm, h0 m hm, ← mul_pow]; norm_num
-  rw [hsign]
-  simp only [List.prod_map_mul] at hone
-  calc
-    (-1) ^ l.length * (l.map (fun m => aD m * a0 m)).prod *
-          (l.map (fun m => (-1 : ℤ) ^ k m)).prod * (l.map aD).prod *
-          (l.map (fun m => (-1 : ℤ) ^ k m * a0 m)).prod =
-        (-1) ^ l.length * ((l.map aD).prod * (l.map a0).prod * (l.map (fun m => (-1 : ℤ) ^ k m)).prod *
-          (l.map aD).prod * ((l.map (fun m => (-1 : ℤ) ^ k m)).prod * (l.map a0).prod)) := by
-      simp only [List.prod_map_mul]
-      ring
-    _ = (-1) ^ l.length := by rw [hone, mul_one]
-
 /-- 昇順へ直す符号の列の積は ±1 である。 -/
 theorem pairOrientation_list_prod_sq {J : Type*} [LinearOrder J] (l : List (J × J)) :
     (l.map pairOrientation).prod * (l.map pairOrientation).prod = 1 := by
@@ -455,84 +424,124 @@ theorem taggedMatchingTerm_cycleWeight (z : Qbar) (hz : z ^ (4 : ℕ) = -1) (s :
     unfold taggedCycleWalkOrientation taggedCyclePhase
     rw [hn, cycle_shortContribution_product z hz s n _ hper hne, qbarConst,
       Polynomial.C_eq_intCast]
-  -- 項を閉路の比と共通対で読む
+  -- 項を閉路の比と共通対で読む（本文の向き直しの等式）
   have hsplit := taggedMatchingTerm_cycleWalk z hz s D t ht hterm
-  rw [taggedOrientationList_orientation D t, List.map_congr_left hP,
-    taggedCommonPairs_longContribution D t z hz s ht hterm, mul_one, List.prod_map_mul] at hsplit
+  rw [taggedOrientationList_orientation D t] at hsplit
   have hcard := neg_one_pow_card_cycles z s ht hterm
-  -- 符号の整理
   have hsignD := (taggedAlternatingCycles_matching_sign D t).2
   rw [referenceLongMatching_sign, mul_one] at hsignD
   set Sm := (taggedCycleMinima D t).sort (· ≤ ·) with hSm
   have hlenSm : (taggedCycleMinima D t).card = Sm.length := (Finset.length_sort _).symm
   rw [hlenSm] at hsignD
-  have hwords : ((taggedCycleWords D t).map cycleShortOrientation).prod =
-      (Sm.map (fun m => cycleShortOrientation (taggedCyclePoints D t m))).prod := by
+  -- 閉路 m の α_D、α₀、短い対の積、x^k C(Φ)
+  let aD : TaggedActive D t → ℤ := fun m => cycleShortOrientation (taggedCyclePoints D t m)
+  let a0 : TaggedActive D t → ℤ := fun m => cycleReferenceOrientation (taggedCyclePoints D t m)
+  let S : TaggedActive D t → Polynomial Qbar := fun m =>
+    ((List.range (taggedCycleLength D t m)).map (fun r =>
+      gaugedShortContribution z s
+        (reversal (taggedCycleWalk D t m r), taggedCycleWalk D t m (r + 1)))).prod
+  let Y : TaggedActive D t → Polynomial Qbar := fun m =>
+    Polynomial.X ^ taggedCycleLength D t m * qbarConst (taggedCyclePhase z s D t m)
+  have hwords : ((taggedCycleWords D t).map cycleShortOrientation).prod = (Sm.map aD).prod := by
     unfold taggedCycleWords
     rw [List.map_map]
     rfl
-  have hZ : (perfectMatchingSign D : ℤ) * (Sm.map (fun m => (-1 : ℤ) ^ taggedCycleLength D t m)).prod *
-      (Sm.map (fun m => cycleShortOrientation (taggedCyclePoints D t m))).prod *
-      (Sm.map (fun m => (-1 : ℤ) ^ taggedCycleLength D t m * taggedCycleWalkOrientation D t m)).prod =
-        (-1) ^ Sm.length := by
-    have ha0 : Sm.map (fun m => (-1 : ℤ) ^ taggedCycleLength D t m * taggedCycleWalkOrientation D t m) =
-        Sm.map (fun m => (-1 : ℤ) ^ taggedCycleLength D t m *
-          cycleReferenceOrientation (taggedCyclePoints D t m)) := by
-      apply List.map_congr_left
-      intro m hm
-      obtain ⟨i, rfl⟩ := hmin m hm
-      rw [taggedCycleWalkOrientation, cycleReferenceOrientation_walk D t i]
-    rw [ha0]
-    apply cycle_sign_bookkeeping Sm _ (taggedCycleLength D t)
-      (fun m => cycleShortOrientation (taggedCyclePoints D t m))
-      (fun m => cycleReferenceOrientation (taggedCyclePoints D t m))
-    · rw [hsignD]
-      unfold taggedCycleWords
-      rw [List.map_map]
-      rfl
-    · intro m _
-      exact pairOrientation_list_prod_sq _
-    · intro m _
-      exact pairOrientation_list_prod_sq _
-  let Y : TaggedActive D t → Polynomial Qbar := fun m =>
-    Polynomial.X ^ taggedCycleLength D t m * qbarConst (taggedCyclePhase z s D t m)
+  have hsignD' : (perfectMatchingSign D : ℤ) =
+      (-1) ^ Sm.length * (Sm.map (fun m => aD m * a0 m)).prod := by
+    rw [hsignD]
+    unfold taggedCycleWords
+    rw [List.map_map]
+    rfl
+  -- 閉路ごとの等式 ∏_r S = (-1)^k α₀ x^k C(Φ)
+  have hP' : ∀ m ∈ Sm, S m =
+      (-1 : Polynomial Qbar) ^ taggedCycleLength D t m * ((a0 m : ℤ) : Polynomial Qbar) * Y m := by
+    intro m hm
+    rw [show S m = _ from hP m hm]
+    obtain ⟨i, rfl⟩ := hmin m hm
+    rw [taggedCycleWalkOrientation, ← cycleReferenceOrientation_walk D t i]
+    push_cast
+    ring
+  have hsqD : ∀ m ∈ Sm, aD m * aD m = 1 := fun m _ => pairOrientation_list_prod_sq _
+  have hsq0 : ∀ m ∈ Sm, a0 m * a0 m = 1 := fun m _ => pairOrientation_list_prod_sq _
   have hcast : ∀ a : ℤ, qbarConst ((a : ℤ) : Qbar) = ((a : ℤ) : Polynomial Qbar) := fun a =>
     Polynomial.C_eq_intCast a
   calc
     matchingSignPolynomial D *
         ((-1 : Polynomial Qbar) ^ t.card *
           (∏ p ∈ matchingOrientedPairs D \ t, gaugedLongContribution z s p) *
-          (∏ p ∈ t, gaugedShortContribution z s p)) =
-        ((perfectMatchingSign D : ℤ) : Polynomial Qbar) *
-          ((Sm.map (fun m => (-1 : Polynomial Qbar) ^ taggedCycleLength D t m)).prod *
-          (((Sm.map (fun m => cycleShortOrientation (taggedCyclePoints D t m))).prod : ℤ) :
-            Polynomial Qbar) *
-          ((Sm.map (fun m => ((((-1 : ℤ) ^ taggedCycleLength D t m *
-            taggedCycleWalkOrientation D t m : ℤ) : Polynomial Qbar)))).prod *
-          (Sm.map Y).prod)) := by
-      rw [mul_assoc ((-1 : Polynomial Qbar) ^ t.card), hsplit, hcard, hwords, matchingSignPolynomial,
-        Polynomial.C_eq_intCast, hcast]
-      ring
-    _ = ((((perfectMatchingSign D : ℤ) * (Sm.map (fun m => (-1 : ℤ) ^ taggedCycleLength D t m)).prod *
-          (Sm.map (fun m => cycleShortOrientation (taggedCyclePoints D t m))).prod *
-          (Sm.map (fun m => (-1 : ℤ) ^ taggedCycleLength D t m *
-            taggedCycleWalkOrientation D t m)).prod : ℤ)) : Polynomial Qbar) *
-          (Sm.map Y).prod := by
-      simp only [Int.cast_mul, Int.cast_list_prod, List.map_map, Function.comp_def, Int.cast_pow,
-        Int.cast_neg, Int.cast_one]
-      ring
-    _ = (((-1 : ℤ) ^ Sm.length : ℤ) : Polynomial Qbar) * (Sm.map Y).prod := by rw [hZ]
-    _ = (Sm.map (fun m => (-1 : Polynomial Qbar) * Y m)).prod := by
-      rw [show (Sm.map (fun m => (-1 : Polynomial Qbar) * Y m)).prod =
-          (Sm.map (fun _ => (-1 : Polynomial Qbar))).prod * (Sm.map Y).prod from List.prod_map_mul,
-        List.map_const', List.prod_replicate]
-      push_cast
-      rfl
-    _ = _ := by
-      apply congrArg List.prod
-      apply List.map_congr_left
-      intro m _
-      simp only [Y, taggedCyclePhase]
-      ring
+          (∏ p ∈ t, gaugedShortContribution z s p))
+        -- 上の向き直しの等式
+        = matchingSignPolynomial D * ((-1 : Polynomial Qbar) ^ t.card *
+            ((Sm.map (fun m => ((aD m : ℤ) : Polynomial Qbar) * S m)).prod *
+              ((taggedCommonPairs D t).map (gaugedLongContribution z s)).prod)) := by
+          rw [mul_assoc ((-1 : Polynomial Qbar) ^ t.card), hsplit, hwords, hcast,
+            List.prod_map_mul, Int.cast_list_prod, List.map_map]
+          simp only [Function.comp_def]
+          ring
+    -- 共通対の長い寄与は一
+    _ = matchingSignPolynomial D * ((-1 : Polynomial Qbar) ^ t.card *
+          (Sm.map (fun m => ((aD m : ℤ) : Polynomial Qbar) * S m)).prod) := by
+          rw [taggedCommonPairs_longContribution D t z hz s ht hterm, mul_one]
+    -- |T| = Σ k_Y
+    _ = matchingSignPolynomial D * (Sm.map (fun m =>
+          (-1 : Polynomial Qbar) ^ taggedCycleLength D t m * ((aD m : ℤ) : Polynomial Qbar) * S m)).prod := by
+          rw [hcard, ← List.prod_map_mul]
+          simp only [mul_assoc]
+    -- 閉路ごとの等式
+    _ = matchingSignPolynomial D * (Sm.map (fun m =>
+          (-1 : Polynomial Qbar) ^ taggedCycleLength D t m * ((aD m : ℤ) : Polynomial Qbar) *
+            ((-1 : Polynomial Qbar) ^ taggedCycleLength D t m * ((a0 m : ℤ) : Polynomial Qbar) *
+              Y m))).prod := by
+          rw [List.map_congr_left (fun m hm => by rw [hP' m hm])]
+    -- ℤ の積の可換則と指数法則
+    _ = matchingSignPolynomial D * (Sm.map (fun m =>
+          (-1 : Polynomial Qbar) ^ (2 * taggedCycleLength D t m) *
+            ((aD m * a0 m : ℤ) : Polynomial Qbar) * Y m)).prod := by
+          refine congrArg (fun q => matchingSignPolynomial D * q) ?_
+          apply congrArg List.prod
+          apply List.map_congr_left
+          intro m _
+          push_cast
+          ring
+    -- c_D = C(sgn D) と sgn(𝒟₀) = 1
+    _ = ((perfectMatchingSign D : ℤ) : Polynomial Qbar) * (Sm.map (fun m =>
+          (-1 : Polynomial Qbar) ^ (2 * taggedCycleLength D t m) *
+            ((aD m * a0 m : ℤ) : Polynomial Qbar) * Y m)).prod := by
+          rw [matchingSignPolynomial, Polynomial.C_eq_intCast]
+    -- claim_alternating_cycle_matching_sign
+    _ = (((-1) ^ Sm.length * (Sm.map (fun m => aD m * a0 m)).prod : ℤ) : Polynomial Qbar) *
+          (Sm.map (fun m => (-1 : Polynomial Qbar) ^ (2 * taggedCycleLength D t m) *
+            ((aD m * a0 m : ℤ) : Polynomial Qbar) * Y m)).prod := by
+          rw [hsignD']
+    -- C の積の保存と有限積の並べ替え
+    _ = (Sm.map (fun m => -((-1 : Polynomial Qbar) ^ (2 * taggedCycleLength D t m) *
+          ((aD m * aD m * (a0 m * a0 m) : ℤ) : Polynomial Qbar) * Y m))).prod := by
+          push_cast
+          rw [List.map_map]
+          simp only [Function.comp_def, Int.cast_mul]
+          rw [show (Sm.map (fun m => -((-1 : Polynomial Qbar) ^ (2 * taggedCycleLength D t m) *
+                ((aD m : Polynomial Qbar) * aD m * (a0 m * a0 m)) * Y m))).prod =
+              (Sm.map (fun _ => (-1 : Polynomial Qbar))).prod *
+                ((Sm.map (fun m => ((aD m : Polynomial Qbar) * a0 m))).prod *
+                  (Sm.map (fun m => (-1 : Polynomial Qbar) ^ (2 * taggedCycleLength D t m) *
+                    ((aD m : Polynomial Qbar) * a0 m) * Y m)).prod) by
+            rw [← List.prod_map_mul, ← List.prod_map_mul]
+            apply congrArg List.prod
+            apply List.map_congr_left
+            intro m _
+            ring]
+          rw [List.map_const', List.prod_replicate]
+          ring
+    -- α_D, α₀ ∈ {-1, 1}、(-1)^{2k} = 1
+    _ = (Sm.map (fun m => -(Polynomial.X ^ taggedCycleLength D t m) *
+          qbarConst (∏ r ∈ Finset.range (taggedCycleLength D t m),
+            (twistSign s (taggedCycleWalk D t m (r + 1)) : Qbar) *
+              rotationPhase z (taggedCycleWalk D t m r) (taggedCycleWalk D t m (r + 1))))).prod := by
+          apply congrArg List.prod
+          apply List.map_congr_left
+          intro m hm
+          rw [hsqD m hm, hsq0 m hm, pow_mul]
+          simp only [Y, taggedCyclePhase]
+          norm_num
 
 end Ising2DLambda.KacWard

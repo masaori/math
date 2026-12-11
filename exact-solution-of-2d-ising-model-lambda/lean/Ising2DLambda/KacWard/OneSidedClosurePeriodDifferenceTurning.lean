@@ -48,58 +48,6 @@ theorem latticeUnitStep_iff_abs_sum (x y : ℤ × ℤ) :
       rcases abs_cases (y₂ - x₂) with ⟨hb, _⟩ | ⟨hb, _⟩ <;>
       rw [ha, hb] at h <;> omega
 
-/-- 本文の第一部分。周期持ち上げの一歩は、商と余りの読み替えにより平面持ち上げの一歩であり、
-単位格子ベクトルである。余りが最後の添字なら端点の周期並進を代入する。 -/
-theorem periodicPlaneLift_step_unit_of_remainder
-    (m L : ℕ) [NeZero m] (base : ℤ → ℤ × ℤ) (wv wh : ℤ)
-    (γ : ZMod m → OrientedEdge L)
-    (hstep : ∀ j : ℕ, j < m →
-      base ((j : ℤ) + 1) = base j + orientedEdgeLatticeStep (γ (j : ZMod m)))
-    (hend : base m = base 0 + windingShift L wv wh) (k : ℤ) :
-    let u := periodicPlaneLift m base L wv wh (k + 1) - periodicPlaneLift m base L wv wh k
-    u = (0, 1) ∨ u = (1, 0) ∨ u = (0, -1) ∨ u = (-1, 0) := by
-  have hm : 0 < m := NeZero.pos m
-  have hmz : (m : ℤ) ≠ 0 := by omega
-  have hbase (j : ℕ) (hj : j < m) : periodicPlaneLift m base L wv wh j = base j := by
-    simp [periodicPlaneLift,
-      Int.emod_eq_of_lt (by omega : (0 : ℤ) ≤ j) (by omega : (j : ℤ) < m),
-      Int.ediv_eq_zero_of_lt (by omega : (0 : ℤ) ≤ j) (by omega : (j : ℤ) < m)]
-  have hterminal : periodicPlaneLift m base L wv wh m = base m := by
-    simp [periodicPlaneLift, Int.ediv_self hmz, hend]
-  -- 余り r の一歩: r + 1 < m なら P_{r+1} - P_r、r = m - 1 なら端点の並進で P_m - P_{m-1}
-  have hfinite (j : ℕ) (hj : j < m) :
-      periodicPlaneLift m base L wv wh ((j : ℤ) + 1) -
-          periodicPlaneLift m base L wv wh j = orientedEdgeLatticeStep (γ (j : ZMod m)) := by
-    have hnext : periodicPlaneLift m base L wv wh ((j : ℤ) + 1) = base ((j : ℤ) + 1) := by
-      by_cases hlt : j + 1 < m
-      · exact_mod_cast hbase (j + 1) hlt
-      · have heq : (j : ℤ) + 1 = m := by omega
-        rw [heq, hterminal]
-    rw [hnext, hbase j hj, hstep j hj]
-    abel
-  -- 商と余りの読み替え k = (k mod m) + (k div m)·m
-  have hdiv : k = k / (m : ℤ) * m + k % m := (Int.ediv_mul_add_emod k m).symm
-  have hleft : k + 1 = (k % m + 1) + (k / m) * m := by omega
-  have hright : k = k % m + (k / m) * m := by omega
-  have hr0 : 0 ≤ k % (m : ℤ) := Int.emod_nonneg k hmz
-  have hrm : k % (m : ℤ) < m := Int.emod_lt_of_pos k (by omega)
-  have hrcast : ((k % (m : ℤ)).toNat : ℤ) = k % m := Int.toNat_of_nonneg hr0
-  have hreduce :
-      periodicPlaneLift m base L wv wh (k + 1) - periodicPlaneLift m base L wv wh k =
-        periodicPlaneLift m base L wv wh (((k % (m : ℤ)).toNat : ℤ) + 1) -
-          periodicPlaneLift m base L wv wh ((k % (m : ℤ)).toNat : ℤ) := by
-    rw [hrcast]
-    calc
-      _ = periodicPlaneLift m base L wv wh ((k % m + 1) + (k / m) * m) -
-          periodicPlaneLift m base L wv wh (k % m + (k / m) * m) := by
-        rw [← hleft, ← hright]
-      _ = _ := by
-        rw [periodicPlaneLift_translate m L hm, periodicPlaneLift_translate m L hm]
-        simp only [add_sub_add_right_eq_sub]
-  dsimp only
-  rw [hreduce, hfinite _ (by omega)]
-  exact orientedEdgeLatticeStep_unit _
-
 /-- 本文の第三部分。平行帰路の一歩は、商と余りの読み替えにより平行階段の一歩の逆向きであり、
 単位格子ベクトルである。余りが最後の添字なら平行階段の終点が一周期の並進であることを代入する。 -/
 theorem oneSidedParallelReturn_step_unit_of_remainder (L : ℕ) (wh wv : ℤ)
