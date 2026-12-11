@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 
 type Entry = { id: string; kind: string; labels: string[]; concrete: string[]; citations: string[]; statementCitations: string[] };
-type Trace = { id: string; kind: string; labels: string[]; concrete: string[]; used: string[]; usedMathlibTheorems: string[] };
+type Trace = { id: string; kind: string; labels: string[]; concrete: string[]; used: string[]; usedMathlibTheorems: string[]; usedMathlibNormalizationTheorems: string[] };
 
 const [citationsPath, tracedPath, ledgerPath, mode] = process.argv.slice(2);
 if (!citationsPath || !tracedPath || !ledgerPath || (mode !== undefined && mode !== "--print")) {
@@ -33,6 +33,12 @@ for (let i = 0; i < entries.length; i++) {
   const trace = traces[i]!;
   if (!Array.isArray(trace.usedMathlibTheorems)) {
     throw new Error(`${trace.id} の mathlib 定理の直接依存が抽出されていません`);
+  }
+  const expectedNormalization = trace.usedMathlibTheorems.filter((name) =>
+    name.startsWith("Mathlib.Tactic.Ring.") || name.startsWith("Mathlib.Meta.NormNum."));
+  if (!Array.isArray(trace.usedMathlibNormalizationTheorems) ||
+      JSON.stringify(trace.usedMathlibNormalizationTheorems) !== JSON.stringify(expectedNormalization)) {
+    throw new Error(`${trace.id} の計算整理の補題の分類が不正です`);
   }
   if (entry.id !== trace.id || entry.kind !== trace.kind || JSON.stringify(entry.labels) !== JSON.stringify(trace.labels) ||
       JSON.stringify(entry.concrete) !== JSON.stringify(trace.concrete)) {
@@ -71,5 +77,6 @@ if (mode === "--print") {
   const paperOnly = differences.filter((line) => line.startsWith("PAPER_ONLY\t")).length;
   console.log(`一対一の差分台帳は一致しています（完全一致 ${matched} 件、論文側のみ ${paperOnly} 行、Lean 側のみ ${differences.length - paperOnly} 行、具体版未登録 ${withoutConcrete} 件）。`);
   const mathlibUses = traces.filter((trace) => trace.kind !== "definition").reduce((sum, trace) => sum + trace.usedMathlibTheorems.length, 0);
-  console.log(`具体版の証明と補助定理による mathlib 定理の直接依存は ${mathlibUses} 件です（本文との照合は未実施）。`);
+  const normalizationUses = traces.filter((trace) => trace.kind !== "definition").reduce((sum, trace) => sum + trace.usedMathlibNormalizationTheorems.length, 0);
+  console.log(`具体版の証明と補助定理による mathlib 定理の直接依存は ${mathlibUses} 件です（計算整理の証明用補題 ${normalizationUses} 件、残り ${mathlibUses - normalizationUses} 件。本文との照合は未実施）。`);
 }

@@ -4,8 +4,7 @@
 
 人手証明の正本は `structured-latex/content/main-text.ts`。このファイルは定義 1 件
 （`def_qbar_vector_smul`）と主張 1 件
-（`claim_qbar_action_smul`）に対応する。作用が和を保つ主張は参照用ノートへ移し、
-その形式化は `lean/archive/algebraic-eigenvalue-unused-claims/` に置いた。
+（`claim_qbar_action_smul`）に対応する。
 
   人手証明                                  このファイル
   スカラー倍 z ⊙ v                          qbarVectorSmul

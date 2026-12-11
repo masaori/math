@@ -22,6 +22,8 @@ const kinds = new Map<string, string>();
 const uses = new Map<string, Set<string>>();
 const typeUses = new Map<string, Set<string>>();
 const mathlibTheorems = new Map<string, Set<string>>();
+const isNormalizationCertificate = (name: string): boolean =>
+  name.startsWith("Mathlib.Tactic.Ring.") || name.startsWith("Mathlib.Meta.NormNum.");
 for (const line of readFileSync(dependenciesPath, "utf8").trimEnd().split("\n")) {
   const [name, relation, target, extra] = line.split("\t");
   if (!name || !relation || !target || extra !== undefined) throw new Error(`不正な TSV 行: ${line}`);
@@ -78,13 +80,15 @@ const result = entries.map((entry) => {
       }
     }
   }
+  const mathlibNames = [...usedMathlibTheorems].sort();
   return {
     id: entry.id,
     kind: entry.kind,
     labels: entry.labels,
     concrete: entry.concrete,
     used: [...found].sort(),
-    usedMathlibTheorems: [...usedMathlibTheorems].sort(),
+    usedMathlibTheorems: mathlibNames,
+    usedMathlibNormalizationTheorems: mathlibNames.filter(isNormalizationCertificate),
   };
 });
 process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
