@@ -96425,6 +96425,54 @@ c(\gamma)\bmod2
               labels: [],
               title: { text: "接触点分割の帰納法と頂点単純閉路族の回転位相" },
               children: [{
+                role: "supporting",
+                element: {
+                  kind: "elementGroup",
+                  id: "group_of_kac_ward_claim_neg_one_power_f2_exponent_sum",
+                  focus: {
+                    id: "kac_ward_claim_neg_one_power_f2_exponent_sum",
+                    kind: "claim",
+                    title: { text: "二元体の元を零か一として読んだ負の一の冪は指数の和を積に変える" },
+                    labels: ["claim_neg_one_power_f2_exponent_sum"],
+                    habitat: "Qbar",
+                    verification: ["sagemath/check/neg-one-power-f2-exponent-sum"],
+                    lean: [
+                      "Ising2DLambda.KacWard.neg_one_pow_zmod_two_val_add",
+                    ],
+                    statement: [
+                      paragraph([
+                        math(String.raw`\mathbb F_2=\{0,1\}`), " の元 ", math(String.raw`x`), " を自然数 ",
+                        math(String.raw`0`), " または ", math(String.raw`1`), " として読んだものを ",
+                        math(String.raw`[x]\in\{0,1\}\subset\mathbb N`), " と書く。任意の ",
+                        math(String.raw`x,y\in\mathbb F_2`), " について、",
+                        math(String.raw`\overline{\mathbb Q}`), " の等式",
+                      ]),
+                      displayMath(String.raw`(-1)^{[x+y]}=(-1)^{[x]}\,(-1)^{[y]}`),
+                      paragraph([
+                        "が成り立つ。", math(String.raw`x+y`), " は ", math(String.raw`\mathbb F_2`),
+                        " の和である。実数体・複素数体は使わない。",
+                      ]),
+                    ],
+                    proof: [
+                      paragraph([
+                        math(String.raw`[x]+[y]\in\{0,1,2\}`), " であり、", math(String.raw`\mathbb F_2`),
+                        " の和の定義により ", math(String.raw`[x+y]`), " は ", math(String.raw`[x]+[y]`),
+                        " を二で割った余りである。従って ", math(String.raw`[x]+[y]=[x+y]+2q`),
+                        " となる ", math(String.raw`q\in\{0,1\}`), " がある。",
+                      ]),
+                      displayMath(String.raw`\begin{aligned}
+(-1)^{[x]}\,(-1)^{[y]}
+&=(-1)^{[x]+[y]}
+&&\bigl(\because\ \text{自然数の指数の加法則}\bigr)\\
+&=(-1)^{[x+y]}\bigl((-1)^{2}\bigr)^{q}
+&&\bigl(\because\ [x]+[y]=[x+y]+2q\text{ と指数の加法則・乗法則}\bigr)\\
+&=(-1)^{[x+y]}
+&&\bigl(\because\ (-1)^{2}=1\bigr).
+\end{aligned}`),
+                    ],
+                  },
+                },
+              }, {
                 role: "primary",
                 element: {
                   kind: "elementGroup",
@@ -96437,7 +96485,6 @@ c(\gamma)\bmod2
                     habitat: "Qbar",
                     verification: ["sagemath/check/crossing-free-contact-elimination-phase"],
                     lean: [
-                      "Ising2DLambda.KacWard.neg_one_pow_zmod_two_val_add",
                       "Ising2DLambda.KacWard.exists_contact_pair_of_contactPairCount_pos",
                       "Ising2DLambda.KacWard.ContactEliminationFamily",
                       "Ising2DLambda.KacWard.crossing_free_contact_elimination_phase",
@@ -96530,7 +96577,7 @@ n_{\mathrm{ct}}(\gamma_A)
 &&\bigl(\because\ \text{二本への帰納法の仮定}\bigr)\\
 &=(-1)^{(p+q-1)+\sum_{1\le i<j\le p+q}I_L(C_i,C_j)}
 \prod_{i=1}^{p+q}\zeta_8^{\,t_{\circ}(\delta_i)}
-&&\bigl(\because\ \text{上の交差形式の分配、有限積の分割、}\mathbb F_2\text{ の加法}\bigr).
+&&\bigl(\because\ \text{上の交差形式の分配、有限積の分割、}\mathbb F_2\text{ の加法と }\blkref{claim_neg_one_power_f2_exponent_sum}\bigr).
 \end{aligned}`),
                       paragraph(["接触対数の狭義減少により帰納法は止まる。有限集合と代数的数の整数冪だけを使った。"]),
                     ],
@@ -96547,6 +96594,80 @@ n_{\mathrm{ct}}(\gamma_A)
               labels: [],
               title: { text: "閉歩道の位相と巻き付き二次符号" },
               children: [{
+                role: "supporting",
+                element: {
+                  kind: "elementGroup",
+                  id: "group_of_kac_ward_claim_walk_family_quadratic_sign_product",
+                  focus: {
+                    id: "kac_ward_claim_walk_family_quadratic_sign_product",
+                    kind: "claim",
+                    title: { text: "閉歩道の族の二次符号の積は切断線偶奇の和の二次符号と台の交差数で書ける" },
+                    labels: ["claim_walk_family_quadratic_sign_product"],
+                    habitat: "Z",
+                    verification: ["sagemath/check/walk-family-quadratic-sign-product"],
+                    lean: [
+                      "Ising2DLambda.KacWard.torusQuadraticSign_walkFamily",
+                    ],
+                    statement: [
+                      paragraph([
+                        math(String.raw`L\in\mathbb N_{>0}`), "、", math(String.raw`(a,b)\in\mathcal S`),
+                        "（", ref("def_spin_structures"), "）とする。", math(String.raw`n\in\mathbb N`),
+                        " と閉じた非後退辺列の族 ", math(String.raw`(\delta_i)_{1\le i\le n}`),
+                        " を取り、各 ", math(String.raw`\delta_i`), " の無向辺の標識は相異なるとする。",
+                        math(String.raw`\delta_i`), " に現れる無向辺の有限集合を辺鎖として ", math(String.raw`C_i`),
+                        " と書き、", ref("def_edge_sequence_seam_parities"), " の切断線偶奇を ",
+                        math(String.raw`h(\delta_i),v(\delta_i)\in\{0,1\}`), " と書く。このとき整数の等式",
+                      ]),
+                      displayMath(String.raw`\chi_{a,b}\Bigl(\bigoplus_{i=1}^{n}h(\delta_i),\bigoplus_{i=1}^{n}v(\delta_i)\Bigr)
+=(-1)^{\sum_{1\le i<j\le n}I_L(C_i,C_j)}\prod_{i=1}^{n}\chi_{a,b}\bigl(h(\delta_i),v(\delta_i)\bigr)`),
+                      paragraph([
+                        "が成り立つ。", math(String.raw`\chi_{a,b}`), " は ", ref("def_torus_quadratic_sign"),
+                        " の二次符号、", math(String.raw`\bigoplus`), " は法二の和、", math(String.raw`I_L`),
+                        " は ", ref("def_even_edge_chain_intersection"), " の交差数であり、指数の和は ",
+                        math(String.raw`\mathbb F_2`), " の元 ", math(String.raw`0,1`),
+                        " を自然数として読んで取る（", math(String.raw`(-1)`), " の冪は指数の偶奇だけで決まる）。",
+                        math(String.raw`n=0`), " では両辺とも一である。実数体・複素数体は使わない。",
+                      ]),
+                    ],
+                    proof: [
+                      paragraph([
+                        math(String.raw`n`), " についての帰納法で示す。", math(String.raw`n=0`),
+                        " では、左辺は ", math(String.raw`\chi_{a,b}(0,0)=(-1)^{0}=1`), "（", ref("def_torus_quadratic_sign"),
+                        "）、右辺は空和の指数と空積で一である。",
+                      ]),
+                      paragraph([
+                        math(String.raw`n\ge1`), " とし、", math(String.raw`n-1`), " 本の族 ",
+                        math(String.raw`(\delta_i)_{2\le i\le n}`), " で等式が成り立つとする。",
+                        math(String.raw`h_i:=h(\delta_i),\ v_i:=v(\delta_i)`), "、",
+                        math(String.raw`H:=\bigoplus_{i=2}^{n}h_i,\ V:=\bigoplus_{i=2}^{n}v_i`),
+                        " と置く。各 ", math(String.raw`C_i`), " は偶辺鎖である（", ref("claim_disjoint_walk_mutual_crossing_intersection"),
+                        " の台）。", math(String.raw`\delta_i`), " の無向辺の標識は相異なるので、", math(String.raw`C_i`),
+                        " の各辺は ", math(String.raw`\delta_i`), " にちょうど一度現れ、", ref("def_seam_parities"),
+                        " の偶奇の和を台の辺で数え直すと、", math(String.raw`C_i`), " の切断線偶奇は ",
+                        math(String.raw`(h_i,v_i)`), " に等しい。従って ", ref("claim_even_edge_chain_intersection"),
+                        " により、各 ", math(String.raw`j\ge2`), " で ", math(String.raw`I_L(C_1,C_j)=h_1v_j+v_1h_j`),
+                        "（", math(String.raw`\mathbb F_2`), "）である。",
+                      ]),
+                      displayMath(String.raw`\begin{aligned}
+\chi_{a,b}\Bigl(\bigoplus_{i=1}^{n}h_i,\bigoplus_{i=1}^{n}v_i\Bigr)
+&=\chi_{a,b}(h_1\oplus H,v_1\oplus V)
+&&\bigl(\because\ H,V\text{ の定義と法二の和の結合則}\bigr)\\
+&=\chi_{a,b}(h_1,v_1)\chi_{a,b}(H,V)(-1)^{h_1V+Hv_1}
+&&\bigl(\because\ \blkref{claim_torus_quadratic_sign_polarization}\bigr)\\
+&=\chi_{a,b}(h_1,v_1)(-1)^{\sum_{2\le i<j\le n}I_L(C_i,C_j)}\prod_{i=2}^{n}\chi_{a,b}(h_i,v_i)\,(-1)^{h_1V+Hv_1}
+&&\bigl(\because\ \text{帰納法の仮定}\bigr)\\
+&=(-1)^{\sum_{2\le i<j\le n}I_L(C_i,C_j)+\sum_{j=2}^{n}(h_1v_j+v_1h_j)}\prod_{i=1}^{n}\chi_{a,b}(h_i,v_i)
+&&\bigl(\because\ \mathbb F_2\text{ の分配則と }\blkref{claim_neg_one_power_f2_exponent_sum}\bigr)\\
+&=(-1)^{\sum_{2\le i<j\le n}I_L(C_i,C_j)+\sum_{j=2}^{n}I_L(C_1,C_j)}\prod_{i=1}^{n}\chi_{a,b}(h_i,v_i)
+&&\bigl(\because\ \blkref{claim_even_edge_chain_intersection}\bigr)\\
+&=(-1)^{\sum_{1\le i<j\le n}I_L(C_i,C_j)}\prod_{i=1}^{n}\chi_{a,b}(h_i,v_i)
+&&\bigl(\because\ \text{二重和を }i=1\text{ と }i\ge2\text{ に分ける}\bigr).
+\end{aligned}`),
+                      paragraph(["使った和と積は全て有限であり、値は整数の符号である。"]),
+                    ],
+                  },
+                },
+              }, {
                 role: "primary",
                 element: {
                   kind: "elementGroup",
@@ -96561,7 +96682,6 @@ n_{\mathrm{ct}}(\gamma_A)
                     lean: [
                       "Ising2DLambda.KacWard.edgeDistinctWalk_quadraticSign",
                       "Ising2DLambda.KacWard.crossingFreeWalk_quadraticSign",
-                      "Ising2DLambda.KacWard.torusQuadraticSign_walkFamily",
                       "Ising2DLambda.NecSuf.KacWard.edge_distinct_walk_quadratic_sign_necSuf",
                       "Ising2DLambda.KacWard.edgeDistinctWalk_quadraticSign_from_necSuf",
                     ],
@@ -96588,8 +96708,7 @@ n_{\mathrm{ct}}(\gamma_A)
                         ref("claim_edge_distinct_crossing_elimination_parity"), " により、",
                         math(String.raw`\gamma`), " は横断のない閉歩道の族 ",
                         math(String.raw`(\delta_i)_{1\le i\le n}`), " に分かれる。",
-                        "各台（", ref("claim_disjoint_walk_mutual_crossing_intersection"),
-                        " の二本の辺の台と同じく、辺列に現れる無向辺の有限集合）を ", math(String.raw`C_i`), " と置く。切断線偶奇と回転数は同じ主張の等式を満たす。",
+                        "各 ", math(String.raw`\delta_i`), " に現れる無向辺の有限集合を ", math(String.raw`C_i`), " と置く。",
                         "まず各 ", math(String.raw`\delta_i`), " に ",
                         ref("claim_crossing_free_contact_elimination_phase"), " を適用し、",
                         "頂点単純な閉歩道の族 ", math(String.raw`(\alpha_j)_{1\le j\le p}`),
@@ -96608,22 +96727,19 @@ n_{\mathrm{ct}}(\gamma_A)
 -(-1)^{a h(\delta_i)+b v(\delta_i)}\zeta_8^{\,t_{\circ}(\delta_i)}
 &=(-1)^{\sum_{j<k}I_L(A_j,A_k)}
  \prod_{j=1}^{p}\bigl(-(-1)^{a h(\alpha_j)+b v(\alpha_j)}\zeta_8^{\,t_{\circ}(\alpha_j)}\bigr)
-&&\bigl(\because\ \blkref{claim_crossing_free_contact_elimination_phase}\text{ と整数指数の加法則}\bigr)\\
+&&\bigl(\because\ \blkref{claim_crossing_free_contact_elimination_phase}\text{ と }\blkref{claim_neg_one_power_f2_exponent_sum}\bigr)\\
 &=(-1)^{\sum_{j<k}I_L(A_j,A_k)}
  \prod_{j=1}^{p}\chi_{a,b}\bigl(h(\alpha_j),v(\alpha_j)\bigr)
 &&\bigl(\because\ \blkref{claim_vertex_simple_orbit_quadratic_sign}\text{ を各子へ適用}\bigr)\\
-&=(-1)^{\sum_{j<k}(h(\alpha_j)v(\alpha_k)+v(\alpha_j)h(\alpha_k))}
- \prod_{j=1}^{p}\chi_{a,b}\bigl(h(\alpha_j),v(\alpha_j)\bigr)
-&&\bigl(\because\ \blkref{claim_even_edge_chain_intersection}\bigr)\\
 &=\chi_{a,b}\bigl(h(\delta_i),v(\delta_i)\bigr)
-&&\bigl(\because\ \blkref{claim_torus_quadratic_sign_polarization}\text{ の反復と }
+&&\bigl(\because\ \blkref{claim_walk_family_quadratic_sign_product}\text{ を }(\alpha_j)_j\text{ へ適用し、}
 \blkref{claim_crossing_free_contact_elimination_phase}\text{ の切断線偶奇}\bigr).
 \end{aligned}`),
                       paragraph([
-                        "最後の行では、二次符号の加法則を ", math(String.raw`p-1`),
-                        " 回適用し、交差形式の二重和を ",
-                        math(String.raw`\sum_{j<k}I_L(A_j,A_k)`),
-                        " と同定した。次に横断消去の族全体に同じ加法則を適用する。",
+                        "最後の行では、", ref("claim_crossing_free_contact_elimination_phase"),
+                        " の切断線偶奇により ", math(String.raw`(\alpha_j)_j`), " の切断線偶奇の和は ",
+                        math(String.raw`(h(\delta_i),v(\delta_i))`), " である。",
+                        "次に横断消去の族全体に ", ref("claim_walk_family_quadratic_sign_product"), " を適用する。",
                       ]),
                       displayMath(String.raw`\begin{aligned}
 -\Bigl(\prod_{k=1}^{m}\varepsilon_{a,b}(\vec e_k)\Bigr)\zeta_8^{\,t_{\circ}(\gamma)}
@@ -96631,16 +96747,13 @@ n_{\mathrm{ct}}(\gamma_A)
 &&\bigl(\because\ \blkref{claim_walk_twist_sign_product}\bigr)\\
 &=(-1)^{n-1}\prod_{i=1}^{n}
  \bigl(-(-1)^{a h(\delta_i)+b v(\delta_i)}\zeta_8^{\,t_{\circ}(\delta_i)}\bigr)
-&&\bigl(\because\ \blkref{claim_edge_distinct_crossing_elimination_parity}\text{ と整数指数の加法則}\bigr)\\
+&&\bigl(\because\ \blkref{claim_edge_distinct_crossing_elimination_parity}\text{ と }\blkref{claim_neg_one_power_f2_exponent_sum}\bigr)\\
 &=(-1)^{n-1}\prod_{i=1}^{n}\chi_{a,b}\bigl(h(\delta_i),v(\delta_i)\bigr)
 &&\bigl(\because\ \text{上で各 }\delta_i\text{ に示した等式}\bigr)\\
-&=(-1)^{n-1+\sum_{i<j}(h(\delta_i)v(\delta_j)+v(\delta_i)h(\delta_j))}
- \chi_{a,b}\bigl(h(\gamma),v(\gamma)\bigr)
-&&\bigl(\because\ \blkref{claim_torus_quadratic_sign_polarization}\text{ の反復と }
-\blkref{claim_edge_distinct_crossing_elimination_parity}\text{ の切断線偶奇}\bigr)\\
 &=(-1)^{n-1+\sum_{i<j}I_L(C_i,C_j)}
  \chi_{a,b}\bigl(h(\gamma),v(\gamma)\bigr)
-&&\bigl(\because\ \blkref{claim_even_edge_chain_intersection}\bigr)\\
+&&\bigl(\because\ \blkref{claim_walk_family_quadratic_sign_product}\text{ を }(\delta_i)_i\text{ へ適用し、}
+\blkref{claim_edge_distinct_crossing_elimination_parity}\text{ の切断線偶奇}\bigr)\\
 &=(-1)^{c(\gamma)}\chi_{a,b}\bigl(h(\gamma),v(\gamma)\bigr)
 &&\bigl(\because\ \blkref{claim_edge_distinct_crossing_elimination_parity}\bigr).
 \end{aligned}`),
@@ -96834,7 +96947,7 @@ w_{(e,0),(e,1)}
                       paragraph(["が成り立つ。空の閉路集合では右辺は一である。辺長一で同じ二元集合に長短の標識が付く一歩閉路も含む。実数体・複素数体は使わない。"]),
                     ],
                     proof: [
-                      paragraph(["準備として、各閉路の点列を最小元から読む。", math(String.raw`C\in\mathcal C`), " の ", ref("def_matching_pair_component_minimum"), " の最小元を ", math(String.raw`\mu_C\in C`), " と書く。", ref("claim_matching_pair_component_basepoint"), " により ", math(String.raw`\mu_C`), " を含む二歩軌道の合併も ", math(String.raw`C`), " に等しいので、その最小元は ", math(String.raw`\mu_C`), " 自身であり、相異なる閉路の最小元は相異なる。", math(String.raw`\mu_C`), " は ", ref("def_finite_permutation_orbit"), " の零回の反復で自分の二歩軌道に属するので、", ref("def_matching_pair_coloring"), " により第一色である。", ref("claim_matching_pair_permutation"), " により後続写像 ", math(String.raw`\sigma`), " は置換であり、", ref("claim_finite_permutation_positive_return"), " により ", math(String.raw`\sigma`), " は正の回数で ", math(String.raw`\mu_C`), " へ戻るので、", ref("def_finite_permutation_minimal_period"), " の最小周期 ", math(String.raw`n_C\in\mathbb N`), " は ", math(String.raw`0<n_C`), " と ", math(String.raw`\sigma^{[n_C]}(\mu_C)=\mu_C`), " を満たす。", ref("claim_finite_permutation_orbit_enumeration"), " により ", math(String.raw`n_C`), " は軌道長に等しく、", ref("claim_matching_pair_even_orbit"), " によりそれは偶数である。", math(String.raw`k_C:=n_C/2\in\mathbb N_{>0}`), "、", math(String.raw`c_C(s):=\sigma^{[s]}(\mu_C)\ (0\le s\le n_C)`), " と置くと ", math(String.raw`c_C(2k_C)=c_C(0)`), " である。", ref("claim_matching_pair_reconstructed_orbit"), " により ", math(String.raw`\sigma`), " の ", math(String.raw`\mu_C`), " を通る軌道は ", math(String.raw`C`), " に等しいので、", ref("claim_finite_permutation_orbit_enumeration"), " により ", math(String.raw`C`), " の点は ", math(String.raw`c_C(0),\ldots,c_C(2k_C-1)`), " で重複なく尽くされる。"]),
+                      paragraph(["準備として、各閉路の点列を最小元から読む。", math(String.raw`C\in\mathcal C`), " の ", ref("def_matching_pair_component_minimum"), " の最小元を ", math(String.raw`\mu_C\in C`), " と書く。", ref("claim_matching_pair_component_basepoint"), " により ", math(String.raw`\mu_C`), " を含む二歩軌道の合併も ", math(String.raw`C`), " に等しいので、その最小元は ", math(String.raw`\mu_C`), " 自身であり、相異なる閉路の最小元は相異なる。", math(String.raw`\mu_C`), " は ", ref("def_finite_permutation_orbit"), " の零回の反復で自分の二歩軌道に属するので、", ref("def_matching_pair_coloring"), " により第一色である。", ref("claim_matching_pair_permutation"), " により後続写像 ", math(String.raw`\sigma`), " は置換であり、", ref("claim_finite_permutation_positive_return"), " により ", math(String.raw`\sigma`), " は正の回数で ", math(String.raw`\mu_C`), " へ戻るので、", ref("def_finite_permutation_minimal_period"), " の最小周期 ", math(String.raw`n_C\in\mathbb N`), " は ", math(String.raw`0<n_C`), " と ", math(String.raw`\sigma^{[n_C]}(\mu_C)=\mu_C`), " を満たす。", ref("claim_finite_permutation_orbit_enumeration"), " により ", math(String.raw`n_C`), " は軌道長に等しく、", ref("claim_matching_pair_even_orbit"), " によりそれは偶数である。", math(String.raw`k_C:=n_C/2\in\mathbb N_{>0}`), "、", math(String.raw`c_C(s):=\sigma^{[s]}(\mu_C)\ (0\le s\le n_C)`), " と置くと ", math(String.raw`c_C(2k_C)=c_C(0)`), " である。"]),
                       paragraph([ref("claim_tagged_cycle_common_pair_partition"), " により、閉路の点列 ", math(String.raw`c_C(0),\ldots,c_C(2k_C-1)`), " を連結し、続いて両マッチングに共通する対の集合 ", math(String.raw`\mathcal P_{\mathrm{com}}`), " の元を第一端点の昇順に一度ずつ並べてその端点を書き足した列は、全ての向き付き辺をちょうど一度ずつ含む。同じ主張により、", math(String.raw`\mathcal P_{\mathrm{com}}`), " の元は昇順で、", math(String.raw`D`), " の対であって ", math(String.raw`\mathcal D_0`), " の対でもある。共通対を各閉路の後ろへこの順で付ける。" ]),
                       paragraph(["各閉路 ", math(String.raw`C`), " について、", ref("claim_matching_pair_successor_color"), " により後続写像は一歩ごとに色を入れ替えるので偶数番目の点は第一色、奇数番目の点は第二色であり、", ref("def_matching_pair_successor"), " により ", math(String.raw`c_C(2r+1)=m_D(c_C(2r))`), "、", math(String.raw`c_C(2r+2)=m_{\mathcal D_0}(c_C(2r+1))`), " である。", ref("claim_perfect_matching_involution"), " により各点とその相手は対をなすので、", math(String.raw`(c_C(2r),c_C(2r+1))`), " は ", math(String.raw`D`), " の対の向き付き列挙であり、", math(String.raw`(c_C(2r+1),c_C(2r+2))`), " は ", math(String.raw`\mathcal D_0`), " の対の向き付き列挙である。共通する対は両列挙で同じ昇順の向きに取る。" ]),
                       paragraph(["閉路を同じ順で並べて ", math(String.raw`D`), " の向き付き端点列を ", math(String.raw`W_D`), "、基準マッチングの列を ", math(String.raw`W_0`), " と書く。各列の対の第一端点を選んだ集合は各対から一端点だけを含むので、", ref("claim_matching_pair_word_orientation_sign"), " を適用できる。各閉路で後者の部分列は前者の ", math(String.raw`2k_C`), " 個の文字を一つ左へ巡回移動したもの、すなわち先頭の一文字を隣接交換 ", math(String.raw`2k_C-1`), " 回で末尾へ送ったものなので、", ref("claim_matching_word_sign_swap"), " を各交換に適用して符号は ", math(String.raw`(-1)^{2k_C-1}=-1`), " 倍になる。共通対の部分列は変わらない。", ref("def_matching_word_sign"), " に従って端点列の符号を ", math(String.raw`\varepsilon`), " と書くと、"]),
@@ -97128,12 +97241,12 @@ c_Y(2r+2)&=m_{\mathcal D_0}(c_Y(2r+1))&&\bigl(\because\ \blkref{def_matching_pai
                       paragraph(["短い標識の対と通過を対応させる。各 ", math(String.raw`Y`), " と ", math(String.raw`0\le r<k_Y`), " について、", math(String.raw`\{c_Y(2r),c_Y(2r+1)\}=\{\iota(\vec e_{Y,r}),\vec e_{Y,r+1}\}`), " は ", math(String.raw`c_Y(2r)`), " を含む ", math(String.raw`D`), " の対であり、", math(String.raw`c_Y(2r)`), " は活動点なので、", ref("claim_ascending_mate_pair_short_iff_active"), " によりそれを昇順に向けた対は ", math(String.raw`T`), " の元である。この対応 ", math(String.raw`(Y,r)\mapsto\{\iota(\vec e_{Y,r}),\vec e_{Y,r+1}\}`), " は単射である。二つの像が等しければ ", math(String.raw`c_Y(2r)`), " は ", math(String.raw`c_{Y'}(2r')`), " か ", math(String.raw`c_{Y'}(2r'+1)`), " に等しく、相異なる閉路は点を共有せず、一周期の列挙は各点を一度ずつ並べるので、", math(String.raw`Y=Y'`), " かつ ", math(String.raw`2r=2r'`), " である（", math(String.raw`2r=2r'+1`), " は偶奇で起きない）。この対応は全射でもある。", math(String.raw`T`), " の元 ", math(String.raw`(\vec p_1,\vec p_2)`), " は ", math(String.raw`E_D`), " の昇順対なので ", ref("claim_perfect_matching_involution"), " により ", math(String.raw`\vec p_2=m_D(\vec p_1)`), " であり、", ref("claim_ascending_mate_pair_short_iff_active"), " により ", math(String.raw`\vec p_1`), " は活動点である。", math(String.raw`\vec p_1`), " を含む閉路 ", math(String.raw`Y`), " を取ると、上の列挙により ", math(String.raw`\vec p_1=c_Y(j)`), " となる ", math(String.raw`0\le j<2k_Y`), " がある。", math(String.raw`j=2q`), " なら像は ", math(String.raw`(Y,q)`), " のものである。", math(String.raw`j=2q+1`), " なら ", math(String.raw`m_D`), " が対合であること（", ref("claim_perfect_matching_involution"), "）により ", math(String.raw`c_Y(2q)=m_D(c_Y(2q+1))=\vec p_2`), " であり、像はやはり ", math(String.raw`(Y,q)`), " のものである。"]),
                       paragraph(["短い対 ", math(String.raw`\{\iota(\vec e_{Y,r}),\vec e_{Y,r+1}\}`), " の通過は ", math(String.raw`\vec e_{Y,r}\to\vec e_{Y,r+1}`), " である。短い対 ", math(String.raw`\{\vec y,\vec z\}`), " の二点のどちらを先に書いても横断の条件は変わらない。", math(String.raw`\vec z\in\operatorname{Next}(\iota(\vec y))`), " の通過が直進なら、", ref("claim_reversal_direction_shift"), " により ", math(String.raw`\operatorname{dir}(\vec z)=\operatorname{dir}(\iota(\vec y))=\operatorname{dir}(\vec y)+2`), "、従って ", math(String.raw`\operatorname{dir}(\vec y)=\operatorname{dir}(\iota(\vec z))`), " であり、", ref("claim_reversal_is_involution"), " と合わせて逆向きの通過 ", math(String.raw`\iota(\vec z)\to\vec y`), " も同じ頂点で直進し、方向軸も等しいからである。従って横断する短い対の順序のない対は、", ref("def_transverse_crossing"), " で横断する通過の順序のない対に一対一に対応し、同じ閉路内のもの（", ref("def_closed_walk_crossing_number"), " の横断数 ", math(String.raw`c(\gamma_Y)`), " 個）と相異なる二閉路間のもの（", ref("claim_disjoint_walk_mutual_crossing_intersection"), " の混合横断数 ", math(String.raw`c_{\mathrm{mut}}(\gamma_Y,\gamma_{Y'})`), " 個）に重複なく分かれる。閉路集合には任意の線型順序を固定し、", math(String.raw`Y<Y'`), " はその順序で読む。"]),
                       displayMath(String.raw`t(D,T)=\sum_Y c(\gamma_Y)+\sum_{Y<Y'}c_{\mathrm{mut}}(\gamma_Y,\gamma_{Y'})\quad(\because\ \text{短い対と通過の一対一対応と横断対の分割})`),
-                      paragraph(["二次符号の積は、", ref("claim_edge_distinct_walk_quadratic_sign"), " の証明で横断消去の族に適用した二次符号の加法則（各閉歩道の無向辺が相異なる族について、二次符号の積を切断線偶奇の和の二次符号と台の交差形式で書く）を ", math(String.raw`(\gamma_Y)_Y`), " に適用して書き直す。"]),
+                      paragraph(["二次符号の積は、", ref("claim_walk_family_quadratic_sign_product"), " を ", math(String.raw`(\gamma_Y)_Y`), " に適用して書き直す。"]),
                       displayMath(String.raw`\begin{aligned}
 \prod_Y\chi_{a,b}(h(\gamma_Y),v(\gamma_Y))(-1)^{c(\gamma_Y)}
 &=\chi_{a,b}(h(P),v(P))
   (-1)^{\sum_Y c(\gamma_Y)+\sum_{Y<Y'}I_L(P_Y,P_{Y'})}
-&&\bigl(\because\ \blkref{claim_edge_distinct_walk_quadratic_sign}\text{ の証明の加法則と上の切断線偶奇の和}\bigr)\\
+&&\bigl(\because\ \blkref{claim_walk_family_quadratic_sign_product}\text{ と上の切断線偶奇の和}\bigr)\\
 &=\chi_{a,b}(h(P),v(P))
   (-1)^{\sum_Y c(\gamma_Y)+\sum_{Y<Y'}c_{\mathrm{mut}}(\gamma_Y,\gamma_{Y'})}
 &&\bigl(\because\ \blkref{claim_disjoint_walk_mutual_crossing_intersection}\text{ を各二閉路へ適用}\bigr)\\
