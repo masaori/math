@@ -109581,7 +109581,7 @@ const chapter_fisher_zero_density = defineSection({
                           math(String.raw`\mathcal{F}_{L}\subset\overline{\mathbb{Q}}`),
                           "（",
                           ref("def_finite_lattice_fisher_zeros"),
-                          "）の有限部分集合 ",
+                          "、", ref("def_algebraic_numbers"), "）の有限部分集合 ",
                           math(String.raw`S\subset\mathcal{F}_{L}`),
                           " を任意に取る。このとき",
                         ]),
@@ -109606,7 +109606,7 @@ const chapter_fisher_zero_density = defineSection({
                           math(String.raw`\operatorname{Lift}^{F}(Z_L)\in\overline{\mathbb{Q}}[t]`),
                           "（",
                           ref("def_integer_polynomial_qbar_lift"),
-                          "）、有限集合 ",
+                          "、", ref("def_partition_polynomial"), "）、有限集合 ",
                           math(String.raw`S`),
                           "、上界 ",
                           math(String.raw`2L^{2}`),
@@ -109625,7 +109625,7 @@ const chapter_fisher_zero_density = defineSection({
                           math(String.raw`w\in S`),
                           " ならば ",
                           math(String.raw`\mathrm{aev}_{w}(\operatorname{Lift}^{F}(Z_L))=0`),
-                          " である。",
+                          " である（", ref("def_qbar_poly_evaluation"), "）。",
                           math(String.raw`S\subset\mathcal{F}_{L}`),
                           " より ",
                           math(String.raw`w\in\mathcal{F}_{L}`),
@@ -109634,7 +109634,7 @@ const chapter_fisher_zero_density = defineSection({
                         displayMath(String.raw`\begin{aligned}
 \mathrm{aev}_{w}\bigl(\operatorname{Lift}^{F}(Z_L)\bigr)
 &=\mathrm{Ev}^{F}_{w}(Z_L)
-&&(\because\ \blkref{claim_integer_polynomial_qbar_lift_evaluation})\\
+&&(\because\ \blkref{def_qbar_polynomial_evaluation},\ \blkref{claim_integer_polynomial_qbar_lift_evaluation})\\
 &=0
 &&(\because\ w\in\mathcal{F}_{L}\text{、}\ \blkref{def_finite_lattice_fisher_zeros})
 \end{aligned}`),
