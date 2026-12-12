@@ -85787,14 +85787,13 @@ k\in\{1,\ldots,m\}\ \middle|\
                     statement: [
                       paragraph([
                         "任意の閉じた非後退辺列 ", math(String.raw`\gamma`),
-                        "（", ref("def_closed_nonbacktracking_walk"), "）と任意の整数 ",
+                        " と任意の整数 ",
                         math(String.raw`r,c\in\mathbb Z`), " について",
                       ]),
                       displayMath(String.raw`N_{r,c}^{\rightarrow}(\gamma)
 =N_{r,c+1}^{\rightarrow}(\gamma)+V_{r,c+1}(\gamma)`),
                       paragraph([
-                        "が成り立つ（", ref("def_right_ray_vertical_crossing_count"), "、",
-                        ref("def_vertical_edge_traversal_count"), "）。とくに、横に隣り合う二つの単位正方形の",
+                        "が成り立つ。とくに、横に隣り合う二つの単位正方形の",
                         "交差数の奇偶が異なることと、二つの正方形が共有する縦辺の通過回数が奇数であることは同値である。",
                       ]),
                     ],
