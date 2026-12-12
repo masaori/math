@@ -95879,7 +95879,7 @@ w_{\vec e,\vec f}&\ne0
                       "Ising2DLambda.KacWard.shortPairRotationPhase_ne_zero_from_necSuf",
                     ],
                     statement: [
-                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N,\ L\ge1`), "（格子は ", ref("def_lattice"), "）、同じ始点（", ref("def_oriented_edge_endpoints"), " の ", math(String.raw`\operatorname{src}`), "）を持つ相異なる向き付き辺 ", math(String.raw`\vec e,\vec f\in\vec E_L`), "（", ref("def_oriented_edges"), "）を取る。", ref("def_edge_reversal"), " の反転辺から ", math(String.raw`\vec f`), " への回転位相（", ref("def_rotation_phase"), "）は"]),
+                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N,\ L\ge1`), "、同じ始点を持つ相異なる向き付き辺 ", math(String.raw`\vec e,\vec f\in\vec E_L`), " を取る。", ref("def_edge_reversal"), " の反転辺から ", math(String.raw`\vec f`), " への回転位相（", ref("def_rotation_phase"), "）は"]),
                       displayMath(String.raw`\rho(\iota(\vec e),\vec f)\in\{1,\zeta_8,\zeta_8^{-1}\}\subset\overline{\mathbb Q}\setminus\{0\}.`),
                     ],
                     proof: [
@@ -95918,9 +95918,9 @@ w_{\vec e,\vec f}&\ne0
                       "Ising2DLambda.KacWard.shortPairCoefficient_ne_zero_from_necSuf",
                     ],
                     statement: [
-                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N,\ L\ge1`), "（格子は ", ref("def_lattice"), "）、ねじれ ", math(String.raw`(a,b)\in\mathcal S`), "（", ref("def_spin_structures"), "）、同じ始点（", ref("def_oriented_edge_endpoints"), " の ", math(String.raw`\operatorname{src}`), "）を持つ相異なる二辺 ", math(String.raw`\vec e,\vec f\in\vec E_L`), "（", ref("def_oriented_edges"), "）を取る。", ref("def_tagged_matching_contributions"), " の短い対の係数は"]),
+                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N,\ L\ge1`), "、ねじれ ", math(String.raw`(a,b)\in\mathcal S`), "、同じ始点を持つ相異なる二辺 ", math(String.raw`\vec e,\vec f\in\vec E_L`), " を取る。", ref("def_tagged_matching_contributions"), " の短い対の係数は"]),
                       displayMath(String.raw`q_{\vec e,\vec f}=w_{\vec e,\vec f}\varepsilon_{a,b}(\vec f)\rho(\iota(\vec e),\vec f)\ne0\quad\text{in }\overline{\mathbb Q}.`),
-                      paragraph(["ここで ", math(String.raw`w_{\vec e,\vec f}`), " は ", ref("def_gauged_terminal_matrix"), " のゲージの重み、", math(String.raw`\iota`), " は ", ref("def_edge_reversal"), " の反転、", math(String.raw`\rho`), " は ", ref("def_rotation_phase"), " の回転位相、", math(String.raw`\overline{\mathbb Q}`), " は ", ref("def_algebraic_numbers"), " である。整数値のねじれ符号は標準の単射 ", math(String.raw`\mathbb Z\hookrightarrow\overline{\mathbb Q}`), " で代数的数として読む。実数体と複素数体は現れない。"]),
+                      paragraph(["ここで ", math(String.raw`w_{\vec e,\vec f}`), " はゲージの重み、", math(String.raw`\iota`), " は辺の反転、", math(String.raw`\rho`), " は回転位相である。整数値のねじれ符号は標準の単射 ", math(String.raw`\mathbb Z\hookrightarrow\overline{\mathbb Q}`), " で代数的数として読む。実数体と複素数体は現れない。"]),
                     ],
                     proof: [
                       paragraph([ref("claim_gauge_pair_weight_nonzero"), "、", ref("claim_twist_sign_nonzero"), " と定数埋込みの単射性、", ref("claim_short_pair_rotation_phase_nonzero"), " から、", math(String.raw`w_{\vec e,\vec f}\ne0`), "、", math(String.raw`\varepsilon_{a,b}(\vec f)\ne0`), "、", math(String.raw`\rho(\iota(\vec e),\vec f)\ne0`), " を得る。前二者の積も ", math(String.raw`w_{\vec e,\vec f}\varepsilon_{a,b}(\vec f)\ne0`), " である（代数的数の零積性）。"]),
