@@ -95993,7 +95993,7 @@ c_{\mathcal D_\tau}&=\widehat{\iota_{\mathbb Z}(\operatorname{sgn}(\mathcal D_\t
                       "Ising2DLambda.KacWard.localPairingMatching_complement_edges_from_necSuf",
                     ],
                     statement: [
-                      paragraph([ref("claim_local_pairing_matching_label_support"), " の辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、選択辺 ", math(String.raw`P\subseteq E_L`), "（", ref("def_lattice"), "）、局所対合 ", math(String.raw`\kappa`), "（", ref("claim_local_pairing_matching_pair_support"), " と同じく始点 ", math(String.raw`\operatorname{src}`), " を保つ。", ref("def_oriented_edge_endpoints"), "）、構成した完全マッチング（", ref("def_finite_perfect_matching"), "） ", math(String.raw`\mathcal D_\tau`), " と短い標識の対集合 ", math(String.raw`T_P\subseteq E_{\mathcal D_\tau}`), "（", ref("def_perfect_matching_enumeration"), "）を取る。", ref("def_tagged_matching_complement_edges"), " の補辺について"]),
+                      paragraph([ref("claim_local_pairing_matching_label_support"), " の辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、選択辺 ", math(String.raw`P\subseteq E_L`), "、始点を保つ局所対合 ", math(String.raw`\kappa`), "、構成した完全マッチング ", math(String.raw`\mathcal D_\tau`), " と短い標識の対集合 ", math(String.raw`T_P\subseteq E_{\mathcal D_\tau}`), " を取る。", ref("def_tagged_matching_complement_edges"), " の補辺について"]),
                       displayMath(String.raw`P(\mathcal D_\tau,T_P)=P`),
                       paragraph(["が成り立つ。辺長一の自己ループでも二つの端点番号を区別し、長短の標識は対の二元集合と別のデータとして扱う。"]),
                     ],
