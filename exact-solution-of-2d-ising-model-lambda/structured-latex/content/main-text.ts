@@ -54215,11 +54215,7 @@ O(\tau_1)
                   statement: [
                     paragraph([
                       math(String.raw`\mathcal{O}_L`),
-                      " は次の 3 つを満たす（",
-                      math(String.raw`\mathcal{O}_L`),
-                      " は ",
-                      ref("def_row_config_orbit_set"),
-                      "）。すなわち ",
+                      " は次の 3 つを満たす。すなわち ",
                       math(String.raw`\mathcal{O}_L`),
                       " は ",
                       math(String.raw`R_L`),
@@ -54291,9 +54287,19 @@ O(\tau_1)
                       math(String.raw`\tau_1,\tau_2\in R_L`),
                       " が取れ、",
                       ref("claim_row_config_orbit_disjoint_or_eq"),
-                      " より ",
-                      math(String.raw`O_1=O(\tau_1)=O(\tau_2)=O_2`),
-                      " である。対偶を取れば、",
+                      " より",
+                    ]),
+                    displayMath(String.raw`\begin{aligned}
+O_1
+&=O(\tau_1)
+&&(\because\ O_1\ \text{の選び方})\\
+&=O(\tau_2)
+&&(\because\ \blkref{claim_row_config_orbit_disjoint_or_eq})\\
+&=O_2
+&&(\because\ O_2\ \text{の選び方})
+\end{aligned}`),
+                    paragraph([
+                      "である。対偶を取れば、",
                       math(String.raw`O_1\ne O_2`),
                       " ならば ",
                       math(String.raw`O_1\cap O_2=\emptyset`),
