@@ -82162,7 +82162,7 @@ t_{\circ}(\gamma_A)+t_{\circ}(\gamma_B)-t_{\circ}(\gamma)
                   math(String.raw`\nu(r)=\sigma(r)=r+1`), " である。",
                   "二つの準備をする。第一に、", math(String.raw`t_{\circ}(\gamma_A)`),
                   " を ", ref("def_contact_split_edge_sequences"), " の添字区間 ",
-                  math(String.raw`A=\{r\in I_m\mid k<r\le l\}`), "（式は ", ref("def_smoothed_split_edge_sequences"), " と同じで、", math(String.raw`A`), " と補集合 ", math(String.raw`B=I_m\setminus A`), " は ", ref("def_smoothing_index_blocks"), " の分割である）の上の和として表す。",
+                  math(String.raw`A=\{r\in I_m\mid k<r\le l\}`), " の上の和として表す。",
                 ]),
                 displayMath(String.raw`\begin{aligned}
 t_{\circ}(\gamma_A)
@@ -82317,7 +82317,7 @@ t_{\circ}(\gamma_A)+t_{\circ}(\gamma_B)-t_{\circ}(\gamma)
                   math(String.raw`n_{\mathrm{ct}}(\gamma)=|S|`),
                   "）。添字の二集合を ",
                   math(String.raw`A:=\{r\in I_m\mid k<r\le l\}`), "、",
-                  math(String.raw`B:=I_m\setminus A`), " と置き", "（式は ", ref("def_smoothed_split_edge_sequences"), " と同じで、", math(String.raw`A`), " と補集合 ", math(String.raw`B=I_m\setminus A`), " は ", ref("def_smoothing_index_blocks"), " の分割である）、", math(String.raw`S`),
+                  math(String.raw`B:=I_m\setminus A`), " と置き、", math(String.raw`S`),
                   " の三つの部分を",
                 ]),
                 displayMath(String.raw`S_A:=\{(a,b)\in S\mid a\in A\text{ かつ }b\in A\},\qquad
