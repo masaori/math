@@ -79110,7 +79110,7 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                       proof: [
                         paragraph([
                           math(String.raw`\alpha_k:=a\,c_{\mathrm h}(\vec e_k)+b\,c_{\mathrm v}(\vec e_k)\in\mathbb N`),
-                          " と置く。求めたい積から始めると",
+                          " と置く（切断線指示値 ", math(String.raw`c_{\mathrm h},c_{\mathrm v}`), " は ", ref("def_seam_parities"), "）。求めたい積から始めると",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \prod_{k=1}^{m}\varepsilon_{a,b}(\vec e_k)
@@ -80175,7 +80175,7 @@ v(\gamma):=\left(\sum_{k=1}^{m}c_{\mathrm v}(\vec e_k)\right)\bmod2`),
                           "第一の通過を ", math(String.raw`u=(\vec e\to\vec f)`),
                           "、第二の通過を ", math(String.raw`v=(\vec e'\to\vec f')`),
                           " と書く。", math(String.raw`u`), " と ", math(String.raw`v`),
-                          " が横断すると仮定する。定義から",
+                          " が横断すると仮定する。一歩の回転数 ", math(String.raw`\tau`), "（", ref("def_step_turning"), "）、方向 ", math(String.raw`\operatorname{dir}`), "（", ref("def_oriented_edge_direction"), "）、軸 ", math(String.raw`\operatorname{ax}`), "（", ref("def_direction_axis"), "）を使う。定義から",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \tau(\vec e',\vec f')&=0
@@ -83950,7 +83950,7 @@ f_\gamma(i,j+1)
                       paragraph([
                         "横切断線の指示値は横辺の列座標だけで決まり、二つの横辺は同じ ",
                         math(String.raw`j`), " を持つ。縦辺の横切断線指示値は零である（",
-                        ref("def_seam_parities"), "、", ref("def_lattice"), " の辺の番号の座標）。したがって",
+                        ref("def_seam_parities"), "、", ref("def_lattice"), " の辺の番号の座標）。代表 ", math(String.raw`s`), " は ", ref("def_residue_maps"), " である。したがって",
                       ]),
                       displayMath(String.raw`\begin{aligned}
 \sum_{t=1}^{4}c_{\mathrm h}(B_L(i,j)_t)(1-2d(B_L(i,j)_t))
@@ -90521,7 +90521,7 @@ K_{\max}(\gamma):=\max_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z`),
                         ref("def_winding_transverse_coordinate"),
                         "）を満たすとし、反復回数 ", math(String.raw`t\in\mathbb N`), "、",
                         math(String.raw`t\ge1`), " を任意に取る。このとき、任意の ",
-                        math(String.raw`s\in\{1,\ldots,t\,n_{\perp}\}`), " と任意の ",
+                        math(String.raw`s\in\{1,\ldots,t\,n_{\perp}\}`), "（", math(String.raw`n_{\perp}`), " は ", ref("def_winding_transverse_staircase"), "）と任意の ",
                         math(String.raw`k\in\mathbb Z`), " について、反復横断階段（",
                         ref("def_iterated_transverse_staircase"), "）の頂点と周期延長した平面持ち上げ（",
                         ref("def_periodic_plane_lift"), "）の点は",
@@ -91461,7 +91461,7 @@ cL W_{\perp}(\gamma)
                     ],
                     proof: [
                       paragraph([
-                        "まず端点の等式を四つの場合で確かめる。差が ",
+                        "まず端点の等式を四つの場合で確かめる。境界写像 ", math(String.raw`\partial_0,\partial_1`), " は ", ref("def_boundary_maps"), " である。差が ",
                         math(String.raw`(0,1)`), " の場合、", math(String.raw`\operatorname{vt}(W_j)=(i,k)`),
                         " と書くと、一続きである。",
                       ]),
@@ -92896,7 +92896,7 @@ k_0+i&=k_0+(am+b)&&\bigl(\because\ i=am+b\bigr)\\
                         "反復横断階段（", ref("def_iterated_transverse_staircase"), "）の記号を使い、",
                         math(String.raw`\gamma`), " と反復回数 ", math(String.raw`t\in\mathbb N`), "、",
                         math(String.raw`t\ge1`), " を固定する。",
-                        math(String.raw`b:=t n_{\perp}\in\mathbb N`), "、", math(String.raw`b\ge1`),
+                        math(String.raw`b:=t n_{\perp}\in\mathbb N`), "（", math(String.raw`n_{\perp}`), " は ", ref("def_winding_transverse_staircase"), "）、", math(String.raw`b\ge1`),
                         " と置き、二つの添字写像 ",
                         math(String.raw`j_0,j_1:\{0,\ldots,b\}\longrightarrow\{0,\ldots,b\}`),
                         " を ", math(String.raw`j_0(s):=s`), "、", math(String.raw`j_1(s):=b-s`),
@@ -93402,7 +93402,7 @@ u^{(k_0)}_j
 &=D_{[k_0+j]_m}&&\bigl(\because\ \blkref{claim_periodic_plane_lift_step_displacement}\text{ に }h=k_0+j\text{ を代入}\bigr)\\
 &=D_{\rho_{k_0}(j)}&&\bigl(\because\ \rho_{k_0}\text{ の定義}\bigr).
 \end{aligned}`),
-                      paragraph(["変位の四つの値と辺の方向の対応は ", ref("claim_displacement_is_direction_unit"), " で確かめた。", math(String.raw`\gamma`), " の循環する隣接辺対は全て非後退なので、", ref("claim_unit_step_direction_pair_turning"), " を ", math(String.raw`u=D_i`), "、", math(String.raw`v=D_{\rho_1(i)}`), "、", math(String.raw`\vec e=\vec e_{i+1}`), "、", math(String.raw`\vec f=\vec e_{\rho_1(i)+1}`), " に適用すると、任意の ", math(String.raw`i\in I_m`), " について"]),
+                      paragraph(["変位の四つの値と辺の方向の対応は ", ref("claim_displacement_is_direction_unit"), " で確かめた。", math(String.raw`\gamma`), " の循環する隣接辺対は全て非後退なので、", ref("claim_unit_step_direction_pair_turning"), " を ", math(String.raw`u=D_i`), "、", math(String.raw`v=D_{\rho_1(i)}`), "、", math(String.raw`\vec e=\vec e_{i+1}`), "、", math(String.raw`\vec f=\vec e_{\rho_1(i)+1}`), " に適用すると、任意の ", math(String.raw`i\in I_m`), " について、一歩の回転数 ", math(String.raw`\tau`), "（", ref("def_step_turning"), "）を使って"]),
                       displayMath(String.raw`\vartheta(D_i,D_{\rho_1(i)})=\tau(\vec e_{i+1},\vec e_{\rho_1(i)+1})\qquad\bigl(\because\ \blkref{claim_unit_step_direction_pair_turning}\bigr).`),
                       paragraph(["整数の表 ", math(String.raw`a:I_m\times I_m\to\mathbb Z`), " を ", math(String.raw`a(i,j):=\vartheta(D_i,D_j)`), " と定める。", math(String.raw`\rho_1(j)=j+1`), "（", math(String.raw`j<m-1`), "）と ", math(String.raw`\rho_1(m-1)=0`), " を使い、循環和を次のように変形する。", math(String.raw`m=1`), " のとき内部の和は空和 ", math(String.raw`0`), " と読む。"]),
                       displayMath(String.raw`\begin{aligned}
@@ -93473,7 +93473,7 @@ C_m\bigl(u^{(k_0)}\bigr)
                         " を固定する。周期数 ", math(String.raw`c\in\mathbb N`), "、",
                         math(String.raw`c\ge1`), " に対し全歩数を ",
                         math(String.raw`N_c:=cm+2t n_{\perp}+c n_{\parallel}\in\mathbb N_{>0}`),
-                        " とし、一側閉包を ",
+                        "（", math(String.raw`n_{\perp}`), " は ", ref("def_winding_transverse_staircase"), "）とし、一側閉包を ",
                         math(String.raw`W_c:=\bigl(F^{\gamma,k_0,t,c}_0,\ldots,F^{\gamma,k_0,t,c}_{N_c}\bigr)`),
                         "、そのトーラス射影（", ref("def_plane_unit_path_torus_projection"), "）を ",
                         math(String.raw`\Gamma_c:=\Pi(W_c)`), " と書く。このとき循環総回転数（",
