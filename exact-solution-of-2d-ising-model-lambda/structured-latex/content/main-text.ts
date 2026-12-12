@@ -85532,9 +85532,7 @@ s(j_j)-s(j_k)
                       ]),
                       displayMath(String.raw`P_m(\gamma)=P_0(\gamma)+\bigl(L\,w_{\mathrm v}(\gamma),\ L\,w_{\mathrm h}(\gamma)\bigr)`),
                       paragraph([
-                        "が成り立つ。持ち上げは ", ref("def_plane_lift"),
-                        "、整数巻き付き数は ", ref("def_directed_winding_numbers"),
-                        " である。すなわち、閉歩道の平面持ち上げが平面で閉じる（",
+                        "が成り立つ。すなわち、閉歩道の平面持ち上げが平面で閉じる（",
                         math(String.raw`P_m(\gamma)=P_0(\gamma)`),
                         "）ことと、巻き付きベクトルが零であることのずれは、巻き付きベクトルの ",
                         math(String.raw`L`), " 倍という一つの整数の組で書ける。",
