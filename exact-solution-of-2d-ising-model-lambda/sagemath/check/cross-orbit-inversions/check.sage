@@ -31,9 +31,7 @@
 
 import itertools
 import os
-import sys
-
-_dir = os.path.dirname(os.path.abspath(sys.argv[0]))
+_dir = os.path.dirname(os.path.abspath(__file__))
 load(os.path.join(_dir, '..', '..', '_shared', 'defs.sage'))
 
 

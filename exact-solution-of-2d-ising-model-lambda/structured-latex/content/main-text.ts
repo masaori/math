@@ -55887,11 +55887,7 @@ O(\tau)
                           math(String.raw`\varphi(\tau)`),
                           " と ",
                           math(String.raw`\varphi(\tau')`),
-                          " についても同じことが言える。したがって ",
-                          ref("def_cross_orbit_ordered_pairs"),
-                          " と ",
-                          ref("def_cross_orbit_ordered_pairs_image"),
-                          " より",
+                          " についても同じことが言える。したがって、",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 F(O,O')\setminus F_\varphi(O,O')
