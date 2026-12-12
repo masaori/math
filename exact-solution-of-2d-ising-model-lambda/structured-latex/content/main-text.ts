@@ -80570,10 +80570,10 @@ c_v(\gamma)&=|H_v\times V_v|
                       ],
                       statement: [
                         paragraph([
-                          "任意の閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), "（", ref("def_closed_nonbacktracking_walk"), "。各 ", math(String.raw`\vec e_r`), " は ", ref("def_oriented_edges"), " の向き付き辺）",
+                          "任意の閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
                           "、横断する添字 ", math(String.raw`k<l`), "、その共通の通過頂点 ",
                           math(String.raw`v\in V_L`), " について、任意の格子頂点 ",
-                          math(String.raw`w\in V_L`), "（", ref("def_lattice"), "）と軸 ",
+                          math(String.raw`w\in V_L`), " と軸 ",
                           math(String.raw`a\in\mathbb Z/2\mathbb Z`), " に対し",
                         ]),
                         displayMath(String.raw`n^{\mathrm{sm}}_{w,a}(\gamma;k,l)=
@@ -80594,7 +80594,7 @@ n_{w,a}(\gamma) & (w\ne v)
                           math(String.raw`S_{w,a}:=\{r\in I_m\mid\operatorname{tgt}(\vec e_r)=w,\ \tau(\vec e_r,\vec e_{\sigma(r)})=0,\ \operatorname{ax}(\operatorname{dir}(\vec e_r))=a\}`),
                           "、",
                           math(String.raw`S^{\mathrm{sm}}_{w,a}:=\{r\in I_m\mid\operatorname{tgt}(\vec e_r)=w,\ \tau(\vec e_r,\vec f_r)=0,\ \operatorname{ax}(\operatorname{dir}(\vec e_r))=a\}`),
-                          " と置く。ここで ", math(String.raw`\operatorname{tgt}`), " は ", ref("def_oriented_edge_endpoints"), " の終点写像、", math(String.raw`\sigma`), " は ", ref("def_closed_walk_passes"), " の巡回後続写像、", math(String.raw`\tau`), " は ", ref("def_step_turning"), " の一歩の回転数、", math(String.raw`\operatorname{dir}`), " は ", ref("def_oriented_edge_direction"), " の方向番号、", math(String.raw`\operatorname{ax}`), " は ", ref("def_direction_axis"), " の方向軸である。", ref("def_vertex_axis_straight_visit_count"), " より ",
+                          " と置く。", ref("def_vertex_axis_straight_visit_count"), " より ",
                           math(String.raw`|S_{w,a}|=n_{w,a}(\gamma)`), "、",
                           ref("def_smoothing_straight_visit_count"), " より ",
                           math(String.raw`|S^{\mathrm{sm}}_{w,a}|=n^{\mathrm{sm}}_{w,a}(\gamma;k,l)`),
