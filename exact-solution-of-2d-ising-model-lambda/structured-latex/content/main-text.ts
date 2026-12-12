@@ -90634,7 +90634,7 @@ D^{\gamma,S,t}_{N-j},&cm+t\,n_{\perp}+c\,n_{\parallel}\le j\le N.
                     verification: ["sagemath/check/one-sided-periodic-lift-closure"],
                     statement: [
                       paragraph([
-                        "整数巻き付き数（", ref("def_directed_winding_numbers"), "）が ", math(String.raw`(w_{\mathrm h}(\gamma),w_{\mathrm v}(\gamma))\ne(0,0)`), " である閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), "（", ref("def_closed_nonbacktracking_walk"), "）と、その周期延長した平面持ち上げ ", math(String.raw`\widetilde P_k(\gamma)`), "（", ref("def_periodic_plane_lift"), "）から作った一側閉包（", ref("def_one_sided_periodic_lift_closure"), "）は",
+                        "整数巻き付き数が ", math(String.raw`(w_{\mathrm h}(\gamma),w_{\mathrm v}(\gamma))\ne(0,0)`), " である閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), "と、その周期延長した平面持ち上げ ", math(String.raw`\widetilde P_k(\gamma)`), "から作った一側閉包（", ref("def_one_sided_periodic_lift_closure"), "）は",
                       ]),
                       displayMath(String.raw`F^{\gamma,k_0,t,c}_0=F^{\gamma,k_0,t,c}_N=\widetilde P_{k_0}(\gamma)`),
                       paragraph([
