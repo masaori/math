@@ -89569,7 +89569,7 @@ s(i_r)-s(i_{r'})
                     statement: [
                       paragraph([
                         "閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
-                        "（", ref("def_closed_nonbacktracking_walk"), "）について、任意の ",
+                        "について、任意の ",
                         math(String.raw`k\in\mathbb Z`), " を ", math(String.raw`k=qm+r`), "（",
                         math(String.raw`q\in\mathbb Z`), "、", math(String.raw`r\in\{0,\ldots,m-1\}`),
                         "）と書く。このとき",
@@ -89577,8 +89577,7 @@ s(i_r)-s(i_{r'})
                       displayMath(String.raw`\kappa_{\gamma}\!\left(\widetilde P_k(\gamma)\right)
 =\kappa_{\gamma}\!\left(P_r(\gamma)\right)`),
                       paragraph([
-                        "が成り立つ（", ref("def_winding_transverse_coordinate"), "、",
-                        ref("def_periodic_plane_lift"), "）。したがって周期延長した持ち上げの横断座標の値全体は",
+                        "が成り立つ。したがって周期延長した持ち上げの横断座標の値全体は",
                       ]),
                       displayMath(String.raw`\left\{\kappa_{\gamma}\!\left(\widetilde P_k(\gamma)\right)\ \middle|\ k\in\mathbb Z\right\}
 =\left\{\kappa_{\gamma}\!\left(P_r(\gamma)\right)\ \middle|\ r\in\{0,\ldots,m-1\}\right\}`),
@@ -89589,7 +89588,7 @@ s(i_r)-s(i_{r'})
                     proof: [
                       paragraph([
                         math(String.raw`P_r(\gamma)=(a_r,b_r)\in\mathbb Z\times\mathbb Z`),
-                        " と書く（", ref("def_plane_lift"), "）。横断座標を計算すると",
+                        " と書く。横断座標を計算すると",
                       ]),
                       displayMath(String.raw`\begin{aligned}
 \kappa_{\gamma}\!\left(\widetilde P_k(\gamma)\right)
