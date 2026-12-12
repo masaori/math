@@ -82863,8 +82863,7 @@ s(j')-s(j)
                     ],
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge1`), "、閉じた非後退辺列 ", math(String.raw`\gamma`),
-                        "、頂点 ", math(String.raw`(i,j)\in V_L`), " を取る（", ref("def_closed_nonbacktracking_walk"),
-                        "、", ref("def_lattice"), "）。", ref("def_walk_base_edge_parity"), " の通過偶奇について、"]),
+                        "、頂点 ", math(String.raw`(i,j)\in V_L`), " を取る。", ref("def_walk_base_edge_parity"), " の通過偶奇について、"]),
                       displayMath(String.raw`\bigl(N_\gamma(n_{\mathrm h}(i,j))+N_\gamma(n_{\mathrm h}(i,j-1))+N_\gamma(n_{\mathrm v}(i,j))+N_\gamma(n_{\mathrm v}(i-1,j))\bigr)\bmod2=0`),
                       paragraph(["が成り立つ。四辺は位置ごとに数え、", math(String.raw`L=1`), " で同じ辺が現れても重複を保つ。"]),
                     ],
