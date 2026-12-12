@@ -64620,38 +64620,20 @@ A=\mathrm{Ev}_{\xi}(U),\ B=\mathrm{Ev}_{\xi}(T)\ \text{に当てた}\\
                   statement: [
                     paragraph([
                       math(String.raw`A\in\mathrm{Mat}_{\mathcal{J}}(\overline{\mathbb{Q}})`),
-                      "（",
-                      ref("def_qbar_matrix"),
-                      "）、",
+                      "、",
                       math(String.raw`z\in\overline{\mathbb{Q}}`),
                       "、",
                       math(String.raw`v\in V_{\mathcal{J}}`),
-                      "（",
-                      ref("def_qbar_vector"),
-                      "）を任意に取る。",
+                      " を任意に取る。",
                       math(String.raw`A^{L}=I^{\overline{\mathbb{Q}}}_{\mathcal{J}}`),
-                      "（",
-                      ref("def_qbar_matrix_power"),
-                      "、",
-                      ref("def_qbar_identity_matrix"),
-                      "）と ",
+                      " と ",
                       math(String.raw`z^{L}=1`),
                       " を仮定すると",
                     ]),
                     displayMath(
                       String.raw`P_{A,z}(v)\in E_{A}(z)`,
                     ),
-                    paragraph([
-                      "が成り立つ（",
-                      math(String.raw`P_{A,z}`),
-                      " は ",
-                      ref("def_qbar_projector"),
-                      "、",
-                      math(String.raw`E_{A}(z)`),
-                      " は ",
-                      ref("def_qbar_eigenspace"),
-                      "）。",
-                    ]),
+                    paragraph(["が成り立つ。"]),
                   ],
                   proof: [
                     paragraph([
@@ -64862,14 +64844,10 @@ z^{\,L+1}&=z^{L}\,z
                       math(String.raw`z\in\mu_L`), " ごとに次の列ベクトルを定める。",
                     ]),
                     displayMath(String.raw`u_z:=\frac{1}{L}\odot P_{A,z}(v)`),
-                    displayMath(String.raw`\begin{aligned}
-P_{A,z}(v)&\in E_A(z)
-&&(\because\ \blkref{claim_qbar_projector_image_eigenspace},\ A^L=I_L^{\overline{\mathbb{Q}}},\ z^L=1)\\
-u_z&=\frac{1}{L}\odot P_{A,z}(v)
-&&(\because\ u_z\ \text{の定義})\\
-&\in E_A(z)
-&&(\because\ \blkref{claim_qbar_eigenspace_smul})
-\end{aligned}`),
+                    displayMath(String.raw`P_{A,z}(v)\in E_A(z)
+\qquad(\because\ \blkref{claim_qbar_projector_image_eigenspace},\ A^L=I_L^{\overline{\mathbb{Q}}},\ z^L=1)`),
+                    displayMath(String.raw`u_z\in E_A(z)
+\qquad(\because\ u_z\ \text{の定義と}\ \blkref{claim_qbar_eigenspace_smul})`),
                     displayMath(String.raw`\begin{aligned}
 \bigoplus_{z\in\mu_L}u_z
 &=\bigoplus_{z\in\mu_L}\frac{1}{L}\odot P_{A,z}(v)
