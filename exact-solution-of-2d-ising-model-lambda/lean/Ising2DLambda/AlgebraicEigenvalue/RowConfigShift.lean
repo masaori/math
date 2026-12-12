@@ -123,6 +123,9 @@ theorem interRowBrokenCount_rowShift (τ τ' : RowConfig L) :
   classical
   show (univ.filter fun y : ZMod L => rowShift L τ y ≠ rowShift L τ' y).card
     = (univ.filter fun z : ZMod L => τ z ≠ τ' z).card
+  change (univ.filter fun y : ZMod L =>
+      τ (columnTranslation L y) ≠ τ' (columnTranslation L y)).card
+    = (univ.filter fun z : ZMod L => τ z ≠ τ' z).card
   exact card_filter_columnTranslation (fun z => τ z ≠ τ' z)
 
 /-- 人手証明の主張「転送行列の成分は行と列を同時に巡回シフトしても変わらない」。
