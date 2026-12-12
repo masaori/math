@@ -53753,20 +53753,39 @@ S\bigl(S^{[k]}(\tau_1)\bigr)
                           math(String.raw`d<e`),
                           " をともに満たすならば ",
                           math(String.raw`d=0`),
-                          " である。実際 ",
+                          " である。割り切ることから ",
                           math(String.raw`d=e\,q`),
-                          " と書けて、もし ",
+                          " を満たす ",
+                          math(String.raw`q\in\mathbb{N}`),
+                          " が取れる。もし ",
                           math(String.raw`q\ge1`),
-                          " ならば ",
-                          math(String.raw`d=e\,q\ge e\cdot1=e`),
-                          " となり ",
-                          math(String.raw`d<e`),
-                          " に反するので ",
-                          math(String.raw`q=0`),
-                          "、すなわち ",
-                          math(String.raw`d=0`),
-                          " である。",
+                          " ならば",
                         ]),
+                        displayMath(String.raw`\begin{aligned}
+d
+&=e\,q
+&&(\because\ e\mid d\text{ の証人 }q)\\
+&\ge e\cdot1
+&&(\because\ q\ge1\text{ と }\blkref{def_row_config_shift_minimal_period}\text{ の }e\ge1)\\
+&=e
+&&(\because\ 1\text{ は自然数の乗法の単位元})
+\end{aligned}`),
+                        paragraph([
+                          "となって ",
+                          math(String.raw`d<e`),
+                          " に反する。したがって ",
+                          math(String.raw`q=0`),
+                          " であり、",
+                        ]),
+                        displayMath(String.raw`\begin{aligned}
+d
+&=e\,q
+&&(\because\ e\mid d\text{ の証人 }q)\\
+&=e\cdot0
+&&(\because\ q=0)\\
+&=0
+&&(\because\ 0\text{ は自然数の乗法の零元})
+\end{aligned}`),
                         paragraph([
                           math(String.raw`\eta_\tau`),
                           " が単射であること。",
