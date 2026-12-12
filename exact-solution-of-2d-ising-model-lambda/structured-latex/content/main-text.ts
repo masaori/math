@@ -70391,7 +70391,7 @@ m&=b(\sigma_{\mathrm{flip}})
                         paragraph([
                           math(String.raw`\overline{\mathbb{Q}}`), "（", ref("def_algebraic_numbers"), "）", " の任意の元 ", math(String.raw`\xi`),
                           " について、", math(String.raw`\mathrm{dsq}_{c}(\xi)=0`), "（",
-                          ref("def_distance_squared_to_critical_point"), "）と ", math(String.raw`\xi=x_c`), "（", ref("def_critical_point"), "）",
+                          ref("def_distance_squared_to_critical_point"), "）と ", math(String.raw`\xi=x_c`),
                           " は同値である。右の等式は ", math(String.raw`\overline{\mathbb{Q}}`),
                           " の中の等式であり、", math(String.raw`x_c\in R`), " は ",
                           ref("claim_critical_point_mem_real_closed"), " による。",
