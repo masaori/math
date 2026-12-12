@@ -1346,11 +1346,7 @@ q
                                 math(String.raw`\Lambda`),
                                 " 上の線型順序である。すなわち任意の ",
                                 math(String.raw`\lambda,\mu,\nu\in\Lambda`),
-                                "（",
-                                math(String.raw`\Lambda`),
-                                " は ",
-                                ref("def_log_order_group"),
-                                "）について次の四つが成り立つ。",
+                                " について次の四つが成り立つ。",
                               ]),
                               list([
                                 ["反射律: ", math(String.raw`\lambda\le_{\Lambda}\lambda`), "。"],
@@ -1450,11 +1446,7 @@ q
                               paragraph([
                                 "任意の ",
                                 math(String.raw`\lambda,\nu\in\Lambda`),
-                                "（",
-                                math(String.raw`\Lambda`),
-                                " は ",
-                                ref("def_log_order_group"),
-                                "）について",
+                                " について",
                               ]),
                               displayMath(String.raw`\operatorname{rat}_{\Lambda}(\lambda+\nu)
 =\operatorname{rat}_{\Lambda}(\lambda)\operatorname{rat}_{\Lambda}(\nu)
@@ -1470,7 +1462,7 @@ q
                               displayMath(String.raw`\begin{aligned}
 \log\bigl(\operatorname{rat}_{\Lambda}(\lambda+\nu)\bigr)
 &=\lambda+\nu
-&&\bigl(\because\ \blkref{claim_rational_log_surjective}\text{、}\log\text{ は }\blkref{def_rational_log}\bigr)\\
+&&\bigl(\because\ \blkref{claim_rational_log_surjective}\bigr)\\
 &=\log\bigl(\operatorname{rat}_{\Lambda}(\lambda)\bigr)+\nu
 &&\bigl(\because\ \blkref{claim_rational_log_surjective}\text{ を }\lambda\text{ へ適用}\bigr)\\
 &=\log\bigl(\operatorname{rat}_{\Lambda}(\lambda)\bigr)
@@ -1507,11 +1499,7 @@ q
                               paragraph([
                                 "任意の ",
                                 math(String.raw`\lambda,\mu,\nu\in\Lambda`),
-                                "（",
-                                math(String.raw`\Lambda`),
-                                " は ",
-                                ref("def_log_order_group"),
-                                "）について",
+                                " について",
                               ]),
                               displayMath(String.raw`\lambda\le_{\Lambda}\mu
 \quad\Longrightarrow\quad
