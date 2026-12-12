@@ -82264,13 +82264,11 @@ t_{\circ}(\gamma_A)+t_{\circ}(\gamma_B)-t_{\circ}(\gamma)
               ],
               statement: [
                 paragraph([
-                  ref("claim_edge_simple_contact_split"), " と同じ仮定", "（閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), "（", ref("def_closed_nonbacktracking_walk"), "。各 ", math(String.raw`\vec e_r`), " は ", ref("def_oriented_edges"), " の元）と接触対 ", math(String.raw`k<l`), "）の下で、自然数の不等式",
+                  ref("claim_edge_simple_contact_split"), " と同じ仮定", "（閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), " と接触対 ", math(String.raw`k<l`), "）の下で、自然数の不等式",
                 ]),
                 displayMath(String.raw`n_{\mathrm{ct}}(\gamma_A)+n_{\mathrm{ct}}(\gamma_B)<n_{\mathrm{ct}}(\gamma)`),
                 paragraph([
-                  "が成り立つ（二本の辺列は ", ref("def_contact_split_edge_sequences"),
-                  "、接触対の個数は ", ref("def_contact_pair_count"),
-                  "）。この狭義減少が、接触点分割を繰り返す整礎帰納の測度を与える。",
+                  "が成り立つ。この狭義減少が、接触点分割を繰り返す整礎帰納の測度を与える。",
                 ]),
               ],
               proof: [
