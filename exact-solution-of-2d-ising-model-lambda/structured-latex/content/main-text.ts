@@ -96753,9 +96753,9 @@ p(m_D^{\mathcal A}(\vec e))
                       "Ising2DLambda.KacWard.referenceLongMate_eq_reversal_from_necSuf",
                     ],
                     statement: [
-                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " と任意の向き付き辺 ", math(String.raw`\vec e\in\vec E_L`), "（", ref("def_oriented_edges"), "）を取る。", ref("def_reference_long_pairs"), " と ", ref("claim_reference_long_matching"), " の基準完全マッチング（", ref("def_finite_perfect_matching"), " の意味の完全マッチング）を ", math(String.raw`\mathcal D_0`), "、", ref("claim_perfect_matching_involution"), " の相手写像を ", math(String.raw`m_{\mathcal D_0}:\vec E_L\to\vec E_L`), " とすると、"]),
+                      paragraph(["辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " と任意の向き付き辺 ", math(String.raw`\vec e\in\vec E_L`), "を取る。", ref("def_reference_long_pairs"), " と ", ref("claim_reference_long_matching"), " の基準完全マッチングを ", math(String.raw`\mathcal D_0`), "、", ref("claim_perfect_matching_involution"), " の相手写像を ", math(String.raw`m_{\mathcal D_0}:\vec E_L\to\vec E_L`), " とすると、"]),
                       displayMath(String.raw`m_{\mathcal D_0}(\vec e)=\iota(\vec e)`),
-                      paragraph(["である（", math(String.raw`\iota`), " は ", ref("def_edge_reversal"), " の反転）。", math(String.raw`L=1`), " でも向きの異なる二辺は相異なる。実数体と複素数体は現れない。"]),
+                      paragraph(["である（", math(String.raw`\iota`), " は向きの反転）。", math(String.raw`L=1`), " でも向きの異なる二辺は相異なる。実数体と複素数体は現れない。"]),
                     ],
                     proof: [
                       paragraph([ref("claim_reference_long_matching"), " により ", math(String.raw`\mathcal D_0`), " は完全マッチングである。", ref("def_reference_long_pairs"), " により ", math(String.raw`\{\vec e,\iota(\vec e)\}\in\mathcal D_0`), " であり、", ref("claim_reversal_has_no_fixed_point"), " により ", math(String.raw`\iota(\vec e)\ne\vec e`), " である。", ref("claim_perfect_matching_involution"), " の相手の一意性をこの対へ適用すると"]),
