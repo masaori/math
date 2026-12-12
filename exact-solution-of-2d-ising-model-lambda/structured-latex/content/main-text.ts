@@ -98735,7 +98735,7 @@ M_{D,T}(x)
                       paragraph(["辺長一でも端点番号付き半辺を別々に数える。実数体・複素数体は現れない。"]),
                     ],
                     proof: [
-                      paragraph(["各頂点 ", math(String.raw`v\in V_L`), " の選択数は（", math(String.raw`(e,d)`), " は ", ref("def_oriented_edges"), " の向き付き辺）"]),
+                      paragraph(["各頂点 ", math(String.raw`v\in V_L`), " の選択数は"]),
                       displayMath(String.raw`\begin{aligned}
 |S_v(P)|
 &=|H_v(P)|
