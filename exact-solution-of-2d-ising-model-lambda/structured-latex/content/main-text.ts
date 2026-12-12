@@ -110276,7 +110276,7 @@ N_{L}(c,r)
                     paragraph([
                       ref("claim_qbar_finite_root_multiplicity_sum_le_coeff_bound"),
                       " を、多項式 ", math(String.raw`\operatorname{Lift}^{F}(Z_L)\in\overline{\mathbb{Q}}[t]`),
-                      "（", ref("def_integer_polynomial_qbar_lift"), "）、有限集合 ",
+                      "（", ref("def_integer_polynomial_qbar_lift"), "、", ref("def_partition_polynomial"), "）、有限集合 ",
                       math(String.raw`\mathcal{F}_{L}\cap D(c,r)`),
                       "（有限であることは ", ref("def_fisher_zero_count_in_rational_disc"),
                       " で見たとおり）、上界 ", math(String.raw`2L^{2}`),
