@@ -82711,7 +82711,7 @@ s(j')-s(j)
                                    displayMath(String.raw`\begin{aligned}
 \sum_{k=1}^{m}\delta_{\mathrm{row}}(\vec e_k)
 &=\sum_{k=1}^{m}\Bigl(\bigl(s(i_{\sigma(k)})-s(i_k)\bigr)+L\,c_{\mathrm v}(\vec e_k)(1-2d_k)\Bigr)
-&&\bigl(\because\ \blkref{claim_edge_representative_displacement}\text{ を移項し、}\operatorname{tgt}(\vec e_k)=(i_{\sigma(k)},j_{\sigma(k)})\text{ を代入する。}s\text{ は }\blkref{def_residue_maps}\text{、}c_{\mathrm v}\text{ は }\blkref{def_seam_parities}\bigr)\\
+&&\bigl(\because\ \blkref{claim_edge_representative_displacement}\text{ を移項し、}\operatorname{tgt}(\vec e_k)=(i_{\sigma(k)},j_{\sigma(k)})\text{ を代入する}\bigr)\\
 &=\sum_{k=1}^{m}\bigl(s(i_{\sigma(k)})-s(i_k)\bigr)+\sum_{k=1}^{m}L\,c_{\mathrm v}(\vec e_k)(1-2d_k)
 &&\bigl(\because\ \text{有限和の分割}\bigr)\\
 &=\sum_{k=1}^{m}s(i_{\sigma(k)})-\sum_{k=1}^{m}s(i_k)+\sum_{k=1}^{m}L\,c_{\mathrm v}(\vec e_k)(1-2d_k)
@@ -85310,7 +85310,7 @@ u\bigl(\operatorname{dir}(\vec f)\bigr)
 &=\operatorname{tgt}(\vec e)
 &&\bigl(\because\ \vec f\in\operatorname{Next}(\vec e)\text{ と }\blkref{def_nonbacktracking_successors}\bigr)\\
 &=\operatorname{src}(\iota(\vec e))
-&&\bigl(\because\ \vec e=(e,d)\text{、}e\in E_L\text{（}\blkref{def_lattice}\text{）と書き、}\blkref{def_edge_reversal}\text{ と }\blkref{def_oriented_edge_endpoints}\text{ の向き }d=0,1\text{ の場合}\bigr)
+&&\bigl(\because\ \blkref{def_edge_reversal}\text{ と }\blkref{def_oriented_edge_endpoints}\text{ の向き }d=0,1\text{ の場合}\bigr)
 \end{aligned}`),
                       displayMath(String.raw`\begin{aligned}
 \operatorname{dir}(\vec f)
@@ -85333,7 +85333,7 @@ u\bigl(\operatorname{dir}(\vec f)\bigr)
                       displayMath(String.raw`\begin{aligned}
 \bigl(\delta_{\mathrm{row}}(\vec f),\,\delta_{\mathrm{col}}(\vec f)\bigr)
 &=u\bigl(\operatorname{dir}(\vec f)\bigr)
-&&\bigl(\because\ \blkref{claim_displacement_is_direction_unit}\text{。変位は }\blkref{def_plane_displacement}\bigr)\\
+&&\bigl(\because\ \blkref{claim_displacement_is_direction_unit}\bigr)\\
 &\ne-u\bigl(\operatorname{dir}(\vec e)\bigr)
 &&\bigl(\because\ \text{上で示した主張}\bigr)\\
 &=-\bigl(\delta_{\mathrm{row}}(\vec e),\,\delta_{\mathrm{col}}(\vec e)\bigr)
@@ -85442,7 +85442,7 @@ P_k(\gamma):=P_{k-1}(\gamma)+\bigl(\delta_{\mathrm{row}}(\vec e_k),\,\delta_{\ma
                       displayMath(String.raw`\begin{aligned}
 P_1(\gamma)_{\mathrm{row}}
 &=s(i_1)+\delta_{\mathrm{row}}(\vec e_1)
-&&\bigl(\because\ \blkref{def_plane_lift}\text{ の }P_0\text{ と漸化式。}\delta_{\mathrm{row}}\text{ は }\blkref{def_plane_displacement}\bigr)\\
+&&\bigl(\because\ \blkref{def_plane_lift}\text{ の }P_0\text{ と漸化式}\bigr)\\
 &=s(i_1)+\bigl(s(i'_1)-s(i_1)\bigr)+L\,c_{\mathrm v}(\vec e_1)(1-2d_1)
 &&\bigl(\because\ \blkref{claim_edge_representative_displacement}\text{ を移項する}\bigr)\\
 &=s(i'_1)+L\sum_{t=1}^{1}c_{\mathrm v}(\vec e_t)(1-2d_t)
@@ -85779,8 +85779,8 @@ N_{r,c}^{\rightarrow}(\gamma)\equiv1\pmod 2
                     ],
                     statement: [
                       paragraph([
-                        "整数巻き付き数（", ref("def_directed_winding_numbers"), "）が零である閉じた非後退辺列（", ref("def_closed_nonbacktracking_walk"), "） ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
-                        "（各項は ", math(String.raw`\vec E_L`), " の元で、", ref("def_oriented_edges"), "）の平面持ち上げを ", math(String.raw`P_k(\gamma)=(p_k^{\mathrm{row}},p_k^{\mathrm{col}})`), " と書き、",
+                        "整数巻き付き数が零である閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
+                        " の平面持ち上げを ", math(String.raw`P_k(\gamma)=(p_k^{\mathrm{row}},p_k^{\mathrm{col}})`), " と書き、",
                       ]),
                       displayMath(String.raw`\begin{aligned}
 r_{\min}&:=\min_{0\le k\le m}p_k^{\mathrm{row}},&
@@ -85808,7 +85808,7 @@ c_{\max}&:=\max_{0\le k\le m}p_k^{\mathrm{col}}
                       displayMath(String.raw`\begin{aligned}
 U_r(a)-D_r(a)
 &=0
-&&\bigl(\because\ \blkref{claim_integer_sequence_level_crossing}\text{ と }a_1=a_{m+1}\text{。}U_r,D_r\text{ は }\blkref{def_integer_sequence_level_crossing_counts}\bigr),\\
+&&\bigl(\because\ \blkref{claim_integer_sequence_level_crossing}\text{ と }a_1=a_{m+1}\bigr),\\
 U_r(a)
 &=D_r(a)
 &&\bigl(\because\ \mathbb Z\text{ の四則}\bigr),\\
@@ -86194,7 +86194,7 @@ N_{r,c}^{\rightarrow}(\gamma)+N_{r+1,c}^{\rightarrow}(\gamma)
                         "整数巻き付き数（", ref("def_directed_winding_numbers"), "）が ",
                         math(String.raw`w_{\mathrm h}(\gamma)=w_{\mathrm v}(\gamma)=0`),
                         " である任意の閉じた非後退辺列 ", math(String.raw`\gamma`),
-                        "（", ref("def_closed_nonbacktracking_walk"), "。各項は ", math(String.raw`\vec E_L`), " の元で、", ref("def_oriented_edges"), "）と任意の内側セル ",
+                        "（", ref("def_closed_nonbacktracking_walk"), "）と任意の内側セル ",
                         math(String.raw`(r,c)\in\mathcal F_{\rightarrow}(\gamma)`),
                         "（", ref("def_odd_ray_interior_cells"), "）について、ある整数 ",
                         math(String.raw`g\in\mathbb Z`), " が存在して次の三つを満たす。",
@@ -86214,7 +86214,7 @@ N_{r,c}^{\rightarrow}(\gamma)+N_{r+1,c}^{\rightarrow}(\gamma)
                       paragraph([
                         "外接長方形の列座標の最大値を ",
                         math(String.raw`c_{\max}:=\max_{0\le k\le m}p_k^{\mathrm{col}}`),
-                        " と書き（", math(String.raw`P_k(\gamma)=(p_k^{\mathrm{row}},p_k^{\mathrm{col}})`), " は平面持ち上げ ", ref("def_plane_lift"), "。", ref("claim_odd_ray_interior_cells_bounded"), "）、右側にある外側セルの列座標の集合を",
+                        " と書き（", ref("claim_odd_ray_interior_cells_bounded"), "）、右側にある外側セルの列座標の集合を",
                       ]),
                       displayMath(String.raw`J:=\left\{j\in\mathbb Z\ \middle|\ c<j\ \text{かつ}\ (r,j)\notin\mathcal F_{\rightarrow}(\gamma)\right\}`),
                       paragraph([
