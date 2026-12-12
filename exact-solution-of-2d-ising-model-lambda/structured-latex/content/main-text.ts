@@ -88759,18 +88759,15 @@ w&\in\mathcal V_{\square}(\{p\})\cap\mathcal V_{\square}(\{q\})
                     statement: [
                       paragraph([
                         "空でない有限集合 ", math(String.raw`S\subset\mathbb Z\times\mathbb Z`),
-                        "（セルの集合）が辺連結であり（", ref("def_edge_connected_cell_set"), "）、補集合 ",
+                        "（セルの集合）が辺連結であり、補集合 ",
                         math(String.raw`(\mathbb Z\times\mathbb Z)\setminus S`),
-                        " も辺連結であるとする。このとき、セル集合の Euler 数（",
-                        ref("def_cell_euler_number"), "）は",
+                        " も辺連結であるとする。このとき、セル集合の Euler 数は",
                       ]),
                       displayMath(String.raw`\chi_{\square}(S)=1`),
                       paragraph([
                         "を満たす。とくに、閉じた非後退辺列 ",
-                        math(String.raw`\gamma`), "（", ref("def_closed_nonbacktracking_walk"), "）で、整数巻き付き数が零（",
-                        ref("def_directed_winding_numbers"), "）であり、平面持ち上げ（", ref("def_plane_lift"),
-                        "）の一周期の持ち上げ点が二つずつ相異なるものの内側セル集合 ",
-                        math(String.raw`\mathcal F_{\rightarrow}(\gamma)`), "（", ref("def_odd_ray_interior_cells"), "）はこの仮定を満たす。",
+                        math(String.raw`\gamma`), " で、整数巻き付き数が零であり、平面持ち上げの一周期の持ち上げ点が二つずつ相異なるものの内側セル集合 ",
+                        math(String.raw`\mathcal F_{\rightarrow}(\gamma)`), " はこの仮定を満たす。",
                       ]),
                     ],
                     proof: [
@@ -89136,14 +89133,13 @@ H_{a,b}(\gamma)&=0
                       paragraph([
                         "任意の閉じた非後退辺列 ",
                         math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
-                        "（", ref("def_closed_nonbacktracking_walk"), "）について、一周期の持ち上げ点 ",
-                        math(String.raw`P_0(\gamma),\ldots,P_{m-1}(\gamma)`), "（", ref("def_plane_lift"),
-                        "）が二つずつ相異なるとする。整数巻き付き数（",
-                        ref("def_directed_winding_numbers"), "）が",
+                        " について、一周期の持ち上げ点 ",
+                        math(String.raw`P_0(\gamma),\ldots,P_{m-1}(\gamma)`),
+                        " が二つずつ相異なるとする。整数巻き付き数が",
                       ]),
                       displayMath(String.raw`w_{\mathrm h}(\gamma)=0,\qquad w_{\mathrm v}(\gamma)=0`),
                       paragraph([
-                        "を満たすならば、循環総回転数（", ref("def_cyclic_total_turning"), "）は",
+                        "を満たすならば、循環総回転数は",
                       ]),
                       displayMath(String.raw`t_{\circ}(\gamma)\in\{4,-4\}`),
                       paragraph([
@@ -89153,7 +89149,7 @@ H_{a,b}(\gamma)&=0
                     proof: [
                       paragraph([
                         "持ち上げ点を ", math(String.raw`P_0(\gamma),\ldots,P_m(\gamma)\in\mathbb Z\times\mathbb Z`),
-                        " と書く（", ref("def_plane_lift"), "）。巻き付き数が二つとも零なので",
+                        " と書く。巻き付き数が二つとも零なので",
                       ]),
                       displayMath(String.raw`\begin{aligned}
 P_m(\gamma)
@@ -89176,7 +89172,7 @@ P_m(\gamma)
                       paragraph([
                         "右半直線との交差奇偶で定めた内側セルの有限集合を ",
                         math(String.raw`\mathcal F:=\mathcal F_{\rightarrow}(\gamma)`),
-                        " とする（", ref("def_odd_ray_interior_cells"), "、", ref("claim_odd_ray_interior_cells_bounded"), "）。",
+                        " とする（", ref("claim_odd_ray_interior_cells_bounded"), "）。",
                         "内側セル集合は空でなく有限かつ辺連結で、その補集合も辺連結なので（",
                         ref("claim_odd_ray_interior_cells_bounded"), "、", ref("claim_interior_cell_set_edge_connected"), "、",
                         ref("claim_exterior_cell_set_edge_connected"), "）、", ref("claim_hole_free_cell_set_euler_number_one"),
@@ -89192,7 +89188,7 @@ P_m(\gamma)
                         "、内部辺数を ", math(String.raw`E_{\mathrm{int}}`), " と置く。",
                         "境界頂点集合を ",
                         math(String.raw`\mathcal V_{\partial}:=\bigcup_{e\in\mathcal B_{\square}(\mathcal F)}e`),
-                        " と書く（", ref("def_plane_cell_boundary_edge_set"), "）。",
+                        " と書く。",
                         "各境界辺は相異なる二端点を持ち、対角二セル配置が無いので各境界頂点には境界辺が二本接する。",
                       ]),
                       displayMath(String.raw`\begin{aligned}
