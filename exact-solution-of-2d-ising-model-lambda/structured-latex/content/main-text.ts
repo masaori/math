@@ -104698,7 +104698,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
                 ],
                 statement: [
                   paragraph([
-                    "任意の ", math(String.raw`\xi,\eta\in\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）",
+                    "任意の ", math(String.raw`\xi,\eta\in\overline{\mathbb Q}`),
                     " について ", ref("def_complex_algebraic_realization"),
                     " の写像は次を満たす。",
                   ]),
@@ -104726,7 +104726,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
                   displayMath(String.raw`\begin{aligned}
 \rho_{\overline{\mathbb Q}\to\mathbb C}(\xi+\eta)
 &=\rho_{R\to\mathbb R}(a+c)+i\rho_{R\to\mathbb R}(b+d)
-&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\text{、}\rho_{R\to\mathbb R}\text{ は }\blkref{def_real_algebraic_cut_realization}\bigr)\\
+&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\bigr)\\
 &=\bigl(\rho_{R\to\mathbb R}(a)+\rho_{R\to\mathbb R}(c)\bigr)
  +i\bigl(\rho_{R\to\mathbb R}(b)+\rho_{R\to\mathbb R}(d)\bigr)
 &&\bigl(\because\ \blkref{claim_cut_realization_preserves_addition}\bigr)\\
@@ -104768,7 +104768,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
                 ],
                 statement: [
                   paragraph([
-                    "任意の ", math(String.raw`\xi,\eta\in\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）",
+                    "任意の ", math(String.raw`\xi,\eta\in\overline{\mathbb Q}`),
                     " について、", ref("def_complex_algebraic_realization"),
                     " の写像は次を満たす。",
                   ]),
@@ -104800,7 +104800,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
                   displayMath(String.raw`\begin{aligned}
 \rho_{\overline{\mathbb Q}\to\mathbb C}(\xi\eta)
 &=\rho_{R\to\mathbb R}(ac-bd)+i\rho_{R\to\mathbb R}(ad+bc)
-&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\text{、}\rho_{R\to\mathbb R}\text{ は }\blkref{def_real_algebraic_cut_realization}\bigr)\\
+&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\bigr)\\
 &=\rho_{R\to\mathbb R}(ac)+\rho_{R\to\mathbb R}(-bd)
  +i\bigl(\rho_{R\to\mathbb R}(ad)+\rho_{R\to\mathbb R}(bc)\bigr)
 &&\bigl(\because\ \blkref{claim_cut_realization_preserves_addition}\bigr)\\
@@ -104884,7 +104884,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
                 ],
                 proof: [
                   paragraph([
-                    "任意の ", math(String.raw`\xi,\eta\in\overline{\mathbb Q}`), "（", ref("def_algebraic_numbers"), "）",
+                    "任意の ", math(String.raw`\xi,\eta\in\overline{\mathbb Q}`),
                     " について ",
                     math(String.raw`\rho_{\overline{\mathbb Q}\to\mathbb C}(\xi)=\rho_{\overline{\mathbb Q}\to\mathbb C}(\eta)`),
                     " と仮定する。",
@@ -104896,7 +104896,7 @@ d&<\iota_{\mathbb Q\to\mathbb R}((q/K)K)
                   displayMath(String.raw`\begin{aligned}
 \rho_{R\to\mathbb R}(a)+i\rho_{R\to\mathbb R}(b)
 &=\rho_{\overline{\mathbb Q}\to\mathbb C}(\xi)
-&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\text{、}\rho_{R\to\mathbb R}\text{ は }\blkref{def_real_algebraic_cut_realization}\bigr)\\
+&&\bigl(\because\ \blkref{def_complex_algebraic_realization}\bigr)\\
 &=\rho_{\overline{\mathbb Q}\to\mathbb C}(\eta)
 &&\bigl(\because\ \text{仮定}\bigr)\\
 &=\rho_{R\to\mathbb R}(c)+i\rho_{R\to\mathbb R}(d)
