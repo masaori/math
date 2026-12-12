@@ -55,16 +55,21 @@ def orderedIndexPair (a b : Fin (m + 1)) : Fin (m + 1) × Fin (m + 1) :=
 omit [NeZero L] in
 /-- 子の位置から元の添字への単射 `idx` が添字の集合 `P` の上への 1 対 1 対応なら、子の接触対の個数は、
 元の接触対のうち両方の添字が `P` に属するものの個数に等しい（本文の `S_A`・`S_B` との 1 対 1 対応）。 -/
-theorem contactPairCount_reindex (γ : Fin (m + 1) → OrientedEdge L) {n : ℕ}
+theorem contactPairCount_reindex (γ : Fin (m + 1) → OrientedEdge L)
+    (hγ : closedNonbacktrackingWalk γ) {n : ℕ}
     (δ : Fin (n + 1) → OrientedEdge L) (hδ : closedNonbacktrackingWalk δ)
     (idx : Fin (n + 1) → Fin (m + 1)) (hidx : Function.Injective idx)
     (happ : ∀ j, δ j = γ (idx j)) (P : Fin (m + 1) → Prop) [DecidablePred P]
     (hP : ∀ r, P r ↔ ∃ j, idx j = r) :
     contactPairCount δ hδ =
       (((univ ×ˢ univ).filter fun p : Fin (m + 1) × Fin (m + 1) =>
-          p.1 < p.2 ∧ orientedTarget (γ p.1) = orientedTarget (γ p.2)).filter
+          p.1 < p.2 ∧ closedWalkPassVertex γ hγ p.1 = closedWalkPassVertex γ hγ p.2).filter
         fun p => P p.1 ∧ P p.2).card := by
   classical
+  change contactPairCount δ hδ =
+    (((univ ×ˢ univ).filter fun p : Fin (m + 1) × Fin (m + 1) =>
+      p.1 < p.2 ∧ orientedTarget (γ p.1) = orientedTarget (γ p.2)).filter
+      fun p => P p.1 ∧ P p.2).card
   unfold contactPairCount
   refine Finset.card_bij (fun p _ => orderedIndexPair (idx p.1) (idx p.2)) ?_ ?_ ?_
   · -- 子の接触対は、両方の添字が `P` に属する元の接触対へ送られる。
@@ -150,12 +155,12 @@ theorem contact_split_walks_pair_descent (γ : Fin (m + 1) → OrientedEdge L)
   -- 子の接触対は `S_A`・`S_B` と 1 対 1 に対応する。
   have hA : contactPairCount (smoothedSplitWalkA γ hγ k l)
       (contactSplitWalkA_closed γ hγ hinj hkl hcontact) = SA.card :=
-    contactPairCount_reindex γ _ _ (smoothedSplitIndexA k l) (smoothedSplitIndexA_injective hkl)
+    contactPairCount_reindex γ hγ _ _ (smoothedSplitIndexA k l) (smoothedSplitIndexA_injective hkl)
       (smoothedSplitWalkA_apply γ hγ k l) (· ∈ smoothingIndexBlockA γ hγ k l)
       (smoothedSplitIndexA_range γ hγ hkl)
   have hB : contactPairCount (smoothedSplitWalkB γ hγ k l)
       (contactSplitWalkB_closed γ hγ hinj hkl hcontact) = SB.card :=
-    contactPairCount_reindex γ _ _ (smoothedSplitIndexB k l) (smoothedSplitIndexB_injective hkl)
+    contactPairCount_reindex γ hγ _ _ (smoothedSplitIndexB k l) (smoothedSplitIndexB_injective hkl)
       (smoothedSplitWalkB_apply γ hγ k l) (· ∈ smoothingIndexBlockB γ hγ k l)
       (smoothedSplitIndexB_range γ hγ hkl)
   rw [hA, hB, contactPairCount_eq_card]
