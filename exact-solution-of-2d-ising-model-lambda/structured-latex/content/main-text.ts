@@ -85098,16 +85098,12 @@ u(\operatorname{red}_4(3)):=(-1,0)`),
                     ],
                     statement: [
                       paragraph([
-                        "任意の向き付き辺 ", math(String.raw`\vec e=(e,d)\in\vec E_L`),
-                        "（", ref("def_oriented_edges"), "）について、",
+                        "任意の向き付き辺 ", math(String.raw`\vec e=(e,d)\in\vec E_L`), " について、",
                         math(String.raw`\mathbb Z\times\mathbb Z`), " の等式",
                       ]),
                       displayMath(String.raw`\bigl(\delta_{\mathrm{row}}(\vec e),\,\delta_{\mathrm{col}}(\vec e)\bigr)=u\bigl(\operatorname{dir}(\vec e)\bigr)`),
                       paragraph([
-                        "が成り立つ。変位は ", ref("def_plane_displacement"),
-                        "、方向番号は ", ref("def_oriented_edge_direction"),
-                        "、方向単位ベクトルは ", ref("def_direction_unit_vector"),
-                        " である。すなわち、平面へ持ち上げた一歩の変位は方向番号だけで決まる。",
+                        "が成り立つ。すなわち、平面へ持ち上げた一歩の変位は方向番号だけで決まる。",
                       ]),
                     ],
                     proof: [
