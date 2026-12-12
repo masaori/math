@@ -85424,7 +85424,7 @@ P_{k+1}(\gamma)_{\mathrm{row}}
                     statement: [
                       paragraph([
                         "任意の閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
-                        "（", ref("def_closed_nonbacktracking_walk"), "）について、通過の頂点が相異なる、すなわち ",
+                        "について、通過の頂点が相異なる、すなわち ",
                         math(String.raw`n_{\mathrm{ct}}(\gamma)=0`), "（", ref("def_contact_pair_count"),
                         "）ならば、一周期の始点を含み終点を除いた持ち上げ点",
                       ]),
