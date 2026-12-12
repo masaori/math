@@ -89697,11 +89697,11 @@ s(i_r)-s(i_{r'})
                     ],
                     statement: [
                       paragraph([
-                        "正の横断階段（", ref("def_winding_transverse_staircase"), "）について、任意の ",
+                        "正の横断階段について、任意の ",
                         math(String.raw`s\in\{0,\ldots,n_{\perp}-1\}`), " に対し差 ",
                         math(String.raw`C^{\gamma}_{s+1}-C^{\gamma}_s`), " は ",
                         math(String.raw`(1,0),(-1,0),(0,1),(0,-1)`),
-                        " のいずれかであり、整数横断座標（", ref("def_winding_transverse_coordinate"), "）は",
+                        " のいずれかであり、整数横断座標は",
                       ]),
                       displayMath(String.raw`\kappa_{\gamma}(C^{\gamma}_{s+1})>
 \kappa_{\gamma}(C^{\gamma}_s)`),
