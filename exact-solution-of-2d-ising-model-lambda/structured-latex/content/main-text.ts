@@ -108402,7 +108402,7 @@ J_q
                     ref("claim_eighth_root_exists"), " により存在するものを固定したものである。",
                   ]),
                   paragraph([
-                    ref("def_real_exponential"), " の二つの性質から、次の二つの式鎖を得る。",
+                    "実指数関数の二つの性質から、次の二つの式鎖を得る。",
                   ]),
                   displayMath(String.raw`\begin{aligned}
 \exp_{\mathbb R}(-2K_q)
