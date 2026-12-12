@@ -98388,9 +98388,9 @@ n_{\mathrm{ct}}(\gamma_A)
                     statement: [
                       paragraph([
                         math(String.raw`L\in\mathbb N_{>0}`), "、", math(String.raw`(a,b)\in\mathcal S`),
-                        " とする。", ref("def_reference_long_pairs"), " と ", ref("claim_reference_long_matching"), " の基準完全マッチング ",
+                        " とする。基準完全マッチング ",
                         math(String.raw`\mathcal D_0`), " を取る。辺番号を先に、向きを後に比べる辞書式順序で、",
-                        ref("def_tagged_matching_contributions"), " の長い寄与について",
+                        "長い寄与について",
                       ]),
                       displayMath(String.raw`\operatorname{sgn}(\mathcal D_0)=1,\qquad
 \mathsf L_{(e,0),(e,1)}=1\quad(e\in E_L).`),
