@@ -95728,17 +95728,17 @@ q_{\vec e,\vec f}
                       "Ising2DLambda.KacWard.localPairingMatching_term_nonzero_from_necSuf",
                     ],
                     statement: [
-                      paragraph([ref("claim_local_pairing_matching_label_support"), " の偶部分グラフ ", math(String.raw`P\subseteq E_L`), "、局所対合 ", math(String.raw`\kappa`), "、完全マッチング ", math(String.raw`\mathcal D_\tau`), "（", ref("def_finite_perfect_matching"), "）と短い標識の対集合 ", math(String.raw`T_P\subseteq E_{\mathcal D_\tau}`), "（", ref("def_perfect_matching_enumeration"), " の昇順対の部分集合）を取る。辺長 ", math(String.raw`L\in\mathbb N,\ L\ge1`), "（格子は ", ref("def_lattice"), "）、ねじれ ", math(String.raw`(a,b)\in\mathcal S`), "（", ref("def_spin_structures"), "）とする。", ref("claim_tagged_matching_expansion"), " におけるこの標識付きマッチングの項は"]),
+                      paragraph([ref("claim_local_pairing_matching_label_support"), " の偶部分グラフ ", math(String.raw`P\subseteq E_L`), "、局所対合 ", math(String.raw`\kappa`), "、完全マッチング ", math(String.raw`\mathcal D_\tau`), " と短い標識の対集合 ", math(String.raw`T_P\subseteq E_{\mathcal D_\tau}`), " を取る。辺長 ", math(String.raw`L\in\mathbb N,\ L\ge1`), "、ねじれ ", math(String.raw`(a,b)\in\mathcal S`), " とする。", ref("claim_tagged_matching_expansion"), " におけるこの標識付きマッチングの項は"]),
                       displayMath(String.raw`M_{\mathcal D_\tau,T_P}(x)=c_{\mathcal D_\tau}(-1)^{|T_P|}\prod_{p\in E_{\mathcal D_\tau}\setminus T_P}\mathsf L_p\prod_{p\in T_P}\mathsf S_p\ne0\quad\text{in }\overline{\mathbb Q}[x].`),
-                      paragraph([math(String.raw`\overline{\mathbb Q}[x]`), " は ", ref("def_qbar_polynomial_ring"), "（", math(String.raw`\overline{\mathbb Q}`), " は ", ref("def_algebraic_numbers"), "）である。長短の標識は別のデータとして扱い、辺長一も含む。実数体と複素数体は現れない。"]),
+                      paragraph(["長短の標識は別のデータとして扱い、辺長一も含む。実数体と複素数体は現れない。"]),
                     ],
                     proof: [
-                      paragraph([ref("claim_local_pairing_matching_label_support"), " により、長い標識の対 ", math(String.raw`p=(\vec e,\vec f)\in E_{\mathcal D_\tau}\setminus T_P`), " では ", math(String.raw`\vec f=\iota(\vec e)`), "（", math(String.raw`\vec e,\vec f`), " は ", ref("def_oriented_edges"), " の元、", math(String.raw`\iota`), " は ", ref("def_edge_reversal"), " の反転）である。重み ", math(String.raw`w_{\vec e,\vec f}`), " は ", ref("def_gauged_terminal_matrix"), "、定数埋込み ", math(String.raw`C`), " は ", ref("def_qbar_constant_embedding"), " による。", ref("def_tagged_matching_contributions"), " と ", ref("claim_gauge_pair_weight_nonzero"), " から、その寄与は非零である。"]),
+                      paragraph([ref("claim_local_pairing_matching_label_support"), " により、長い標識の対 ", math(String.raw`p=(\vec e,\vec f)\in E_{\mathcal D_\tau}\setminus T_P`), " では ", math(String.raw`\vec f=\iota(\vec e)`), " である。寄与は次の式で非零と分かる。"]),
                       displayMath(String.raw`\begin{aligned}
 \mathsf L_p&=C(w_{\vec e,\vec f})&&\bigl(\because\ \blkref{def_tagged_matching_contributions}\text{ と }\vec f=\iota(\vec e)\bigr)\\
 &\ne0&&\bigl(\because\ \blkref{claim_gauge_pair_weight_nonzero}\text{ と }C\text{ の単射性}\bigr).
 \end{aligned}`),
-                      paragraph(["短い標識の対 ", math(String.raw`p=(\vec e,\vec f)\in T_P`), " では、同じ始点（", ref("def_oriented_edge_endpoints"), "）を持ち ", math(String.raw`\vec e\ne\vec f`), " である（", ref("claim_local_pairing_matching_label_support"), "）。", ref("claim_short_pair_coefficient_nonzero"), " と ", ref("def_tagged_matching_contributions"), " から ", math(String.raw`q_{\vec e,\vec f}\ne0`), "（", math(String.raw`q_{\vec e,\vec f}`), " は重みと ", ref("def_rotation_phase"), " の回転位相から作る係数）なので、"]),
+                      paragraph(["短い標識の対 ", math(String.raw`p=(\vec e,\vec f)\in T_P`), " では、同じ始点を持ち ", math(String.raw`\vec e\ne\vec f`), " である（", ref("claim_local_pairing_matching_label_support"), "）。", ref("claim_short_pair_coefficient_nonzero"), " より ", math(String.raw`q_{\vec e,\vec f}\ne0`), " なので、"]),
                       displayMath(String.raw`\begin{aligned}
 \mathsf S_p&=xC(q_{\vec e,\vec f})&&\bigl(\because\ \blkref{def_tagged_matching_contributions}\bigr)\\
 &\ne0&&\bigl(\because\ x\ne0,\ C\text{ の単射性と多項式環の零積性}\bigr).
