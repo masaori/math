@@ -108480,9 +108480,8 @@ f^{\mathrm{per}}(q)
                 ],
                 statement: [
                   paragraph([
-                    "任意の ", math(String.raw`\xi\in R`), "（", ref("def_real_closed_subfield"),
-                    "）で ", math(String.raw`0<_R\xi<_R1`), " を満たすものを取る。",
-                    "実現写像 ", ref("def_real_algebraic_cut_realization"), " により ",
+                    "任意の ", math(String.raw`\xi\in R`), " で ", math(String.raw`0<_R\xi<_R1`), " を満たすものを取る。",
+                    "実現写像により ",
                     math(String.raw`r:=\rho_{R\to\mathbb R}(\xi)\in\mathbb R`), " と置く。",
                     "実数の角 ", math(String.raw`\theta_1,\theta_2\in[0,2\pi]`), " に対する値を",
                   ]),
@@ -108491,8 +108490,8 @@ f^{\mathrm{per}}(q)
                   displayMath(String.raw`\min_{(\theta_1,\theta_2)\in[0,2\pi]^2}B_\xi(\theta_1,\theta_2)=(1-2r-r^2)^2`),
                   paragraph([
                     "であり、最小値は ", math(String.raw`(\theta_1,\theta_2)=(0,0)`), " で達成する。",
-                    "最小値が零であることと ", math(String.raw`\xi=x_c`), "（", ref("def_critical_point"),
-                    "）は同値であり、この点では ", math(String.raw`\mathrm{KW}(\xi)=\xi`), " である。",
+                    "最小値が零であることと ", math(String.raw`\xi=x_c`),
+                    " は同値であり、この点では ", math(String.raw`\mathrm{KW}(\xi)=\xi`), " である。",
                     "これは分散式の零条件であり、密度の非解析性は主張しない。",
                   ]),
                 ],
