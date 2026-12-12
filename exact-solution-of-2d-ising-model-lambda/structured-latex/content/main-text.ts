@@ -105859,10 +105859,7 @@ t^{a,b}_{L,k,l}:=\bigl(h_L(k+a/2),h_L(l+b/2)\bigr)\in[0,2\pi]^2`),
                   paragraph(["と置く。このとき四つの ", math(String.raw`(a,b)\in\mathcal S`), " のどれについても"]),
                   displayMath(String.raw`\lim_{L\to\infty}\frac{1}{L^2}\log_{\mathbb R}\left|\rho_{R\to\mathbb R}(Q_L^{a,b}(q))\right|
 =\frac{1}{8\pi^2}\int_0^{2\pi}\!\int_0^{2\pi} f_q(\theta_1,\theta_2)\,d\theta_2\,d\theta_1`),
-                  paragraph([
-                    "が成り立つ。積分は ", ref("def_real_interval_integral"), " の区間積分、極限は ",
-                    ref("def_real_sequence_limit"), " の実数列の極限である。",
-                  ]),
+                  paragraph(["が成り立つ。"]),
                 ],
                 proof: [
                   paragraph([
@@ -105950,7 +105947,7 @@ d^{a,b}_{L,k,l}(\theta_1,\theta_2)&:=f_q(\theta_1,\theta_2)-f_q(t^{a,b}_{L,k,l})
 \end{aligned}`),
                   paragraph([
                     "右辺は ", math(String.raw`\varepsilon`), " より小さい。これは任意の ", math(String.raw`\varepsilon>0`), " と全ての ",
-                    math(String.raw`L\ge L_0`), " について成り立つので、",
+                    math(String.raw`L\ge L_0`), " について成り立つので、", ref("def_real_sequence_limit"), " により ",
                     math(String.raw`h_L^2\sum_{k,l}f_q(t^{a,b}_{L,k,l})\to I`),
                     " である。結論まで一続きに計算する。",
                   ]),
