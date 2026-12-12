@@ -62601,7 +62601,7 @@ t+\iota\bigl(-\kappa(1)\bigr) & (\lvert O\rvert=1\ \text{のとき})
                         ]),
                         paragraph([
                           ref("claim_orbit_factor_zero"),
-                          " により、軌道ごとの和で零元でありうるのは ",
+                          " により、軌道ごとの和で零元でない値を取りうるのは ",
                           math(String.raw`\mathrm{id}_{O}`),
                           " と ",
                           math(String.raw`S\!\restriction_{O}`),
