@@ -101471,7 +101471,7 @@ D^{a,b}_L(x)
 \quad\text{in }\overline{\mathbb Q}[x].`),
                 ],
                 proof: [
-                  paragraph(["上の ", math(String.raw`\delta`), " を固定する。", ref("claim_mode_small_matrix_entries"), " の逆方向成分は零であり、", ref("def_qbar_constant_embedding"), " は零を零へ送る。したがって、"]),
+                  paragraph(["上の ", math(String.raw`\delta`), " を固定する。"]),
                   displayMath(String.raw`\begin{aligned}
 \bigl(I_4-x\widehat{\breve M(\varpi,\varsigma)}\bigr)_{\delta,\sigma(\delta)}
 &=\bigl(I_4-x\widehat{\breve M(\varpi,\varsigma)}\bigr)_{\delta,\delta+2}
