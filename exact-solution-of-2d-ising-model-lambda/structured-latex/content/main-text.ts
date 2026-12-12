@@ -51888,13 +51888,7 @@ const chapter_shift_symmetry = defineSection({
                         displayMath(
                           String.raw`X:=\bigl\{\,z\in\mathbb{Z}/L\mathbb{Z}\;\bigm|\;\tau(z)\ne\tau\bigl(\gamma(z)\bigr)\,\bigr\}`,
                         ),
-                        paragraph([
-                          "と置く（",
-                          math(String.raw`\gamma`),
-                          " は ",
-                          ref("def_column_translation"),
-                          "）。",
-                        ]),
+                        paragraph(["と置く。"]),
                         paragraph([
                           "また ",
                           math(String.raw`y\in\mathbb{Z}/L\mathbb{Z}`),
