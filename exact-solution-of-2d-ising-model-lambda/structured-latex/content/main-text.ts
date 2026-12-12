@@ -107101,8 +107101,7 @@ b
 &&(\because\ \text{実数の符号反転})
 \end{aligned}`),
                   paragraph([
-                    "である。", ref("claim_rational_log_order_group_realization_smul"),
-                    " と ", ref("def_rational_log_order_group"), " を順に使った。",
+                    "である。",
                     ref("claim_log_order_group_realization_real_log"), " と ",
                     ref("def_real_logarithm"), " の狭義単調性により ",
                     math(String.raw`c=\log_{\mathbb R}2>0`), " である。",
