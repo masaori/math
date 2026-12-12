@@ -82983,7 +82983,8 @@ s(j')-s(j)
                     proof: [
                       paragraph(["基底辺 ", math(String.raw`e\in E_L`), " の通過回数を ",
                         math(String.raw`T_\gamma(e):=\sum_{k=1}^{m}\mathbf1_{\operatorname{base}(\vec e_k)=e}\in\mathbb N`),
-                        " と書く。", ref("claim_edge_row_partition"), " の端点表示より、各 ",
+                        " と書く。向き付き辺の始点 ", math(String.raw`\operatorname{src}`), " と終点 ", math(String.raw`\operatorname{tgt}`),
+                        " は ", ref("def_oriented_edge_endpoints"), " による。", ref("claim_edge_row_partition"), " の端点表示より、各 ",
                         math(String.raw`k\in\{1,\ldots,m\}`), " について次の四位置の等式が成り立つ。"]),
                       displayMath(String.raw`\begin{aligned}
 &\mathbf1_{\operatorname{base}(\vec e_k)=n_{\mathrm h}(i,j)}
@@ -85762,7 +85763,8 @@ s(j_j)-s(j_k)
                     proof: [
                       paragraph([
                         "平面持ち上げの漸化式を ", math(String.raw`m`), " 回足し、",
-                        "行と列の二つの成分をそれぞれ計算する。",
+                        "行と列の二つの成分をそれぞれ計算する。行変位 ", math(String.raw`\delta_{\mathrm{row}}`),
+                        " と列変位 ", math(String.raw`\delta_{\mathrm{col}}`), " は ", ref("def_plane_displacement"), " である。",
                       ]),
                       displayMath(String.raw`\begin{aligned}
 P_m(\gamma)_{\mathrm{row}}
@@ -91003,7 +91005,7 @@ G^{\gamma}_{s+1}-G^{\gamma}_s
                       paragraph(["が成り立つ。巻き付きが非零であることは仮定しない。"]),
                     ],
                     proof: [
-                      paragraph(["この証明では ", math(String.raw`P_j:=P_j(\gamma)`), "、", math(String.raw`\widetilde P_h:=\widetilde P_h(\gamma)`), "、", math(String.raw`B:=(Lw_{\mathrm v}(\gamma),Lw_{\mathrm h}(\gamma))\in\mathbb Z^2`), " と略記する。まず一周期内の点を読み直す。", math(String.raw`r\in I_m`), " について"]),
+                      paragraph(["この証明では ", math(String.raw`P_j:=P_j(\gamma)`), "、", math(String.raw`\widetilde P_h:=\widetilde P_h(\gamma)`), "、", math(String.raw`B:=(Lw_{\mathrm v}(\gamma),Lw_{\mathrm h}(\gamma))\in\mathbb Z^2`), "（整数巻き付き数は ", ref("def_directed_winding_numbers"), "）と略記する。まず一周期内の点を読み直す。", math(String.raw`r\in I_m`), " について"]),
                       displayMath(String.raw`\widetilde P_r=P_r\qquad\bigl(\because\ \blkref{def_periodic_plane_lift}\text{、商 }0\text{ と余り }r\bigr)`),
                       paragraph([math(String.raw`r+1<m`), " ならば、同じ定義で"]),
                       displayMath(String.raw`\widetilde P_{r+1}=P_{r+1}\qquad\bigl(\because\ \blkref{def_periodic_plane_lift}\text{、商 }0\text{ と余り }r+1\bigr)`),
@@ -93898,7 +93900,7 @@ a+cb&=t_{\circ}(\Gamma_c)
                   "（", ref("def_closed_nonbacktracking_walk"), "。各項は ", math(String.raw`\vec E_L`), " の元。", ref("def_oriented_edges"), "）が、通過の頂点が相異なる、すなわち ",
                   math(String.raw`n_{\mathrm{ct}}(\gamma)=0`), "（", ref("def_contact_pair_count"),
                   "）を満たすとする。切断線偶奇（", ref("def_edge_sequence_seam_parities"),
-                  "）と循環総回転数（", ref("def_cyclic_total_turning"), "）について",
+                  "。各辺の ", ref("def_seam_parities"), " の偶奇の和）と循環総回転数（", ref("def_cyclic_total_turning"), "）について",
                 ]),
                 displayMath(String.raw`\begin{cases}
 t_{\circ}(\gamma)\in\{4,-4\},&\bigl(h(\gamma),v(\gamma)\bigr)=(0,0),\\
@@ -93912,13 +93914,13 @@ t_{\circ}(\gamma)=0,&\bigl(h(\gamma),v(\gamma)\bigr)\ne(0,0)
                 paragraph([
                   "まず ", math(String.raw`\bigl(h(\gamma),v(\gamma)\bigr)=(0,0)`),
                   " とする。接触対数零も仮定しているので、",
-                  ref("claim_vertex_simple_zero_seam_winding"), " により",
+                  ref("claim_vertex_simple_zero_seam_winding"), " により、整数巻き付き数（", ref("def_directed_winding_numbers"), "）について",
                 ]),
                 displayMath(String.raw`\bigl(w_{\mathrm h}(\gamma),w_{\mathrm v}(\gamma)\bigr)=(0,0)
 \qquad\bigl(\because\ \blkref{claim_vertex_simple_zero_seam_winding}\bigr)`),
                 paragraph([
                   "さらに ", ref("claim_vertex_simple_plane_lift_points_distinct"),
-                  " により一周期の持ち上げ点は二つずつ相異なるので、",
+                  " により一周期の平面持ち上げ（", ref("def_plane_lift"), "）の点は二つずつ相異なるので、",
                   ref("claim_plane_simple_polygon_cyclic_turning"), " を適用して",
                 ]),
                 displayMath(String.raw`t_{\circ}(\gamma)\in\{4,-4\}
