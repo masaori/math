@@ -82567,9 +82567,7 @@ w_{\mathrm v}(\gamma)\bmod2
 \qquad
 s(j')-s(j)=\delta_{\mathrm{col}}(\vec e)-L\,c_{\mathrm h}(\vec e)(1-2d)`),
                                      paragraph([
-                                       "が成り立つ。変位は ", ref("def_plane_displacement"),
-                                       "、切断線指示値は ", ref("def_seam_parities"),
-                                       "、代表 ", math(String.raw`s`), " は ", ref("def_residue_maps"), " である。",
+                                       "が成り立つ。",
                                      ]),
                                    ],
                                    proof: [
