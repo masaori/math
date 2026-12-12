@@ -10,7 +10,7 @@
 四辺の各々の通過回数が高々一であることを導く。
 -/
 import Ising2DLambda.KacWard.PlaneLift
-import Ising2DLambda.KacWard.PlaneLiftIntegerBaseEndpoint
+import Ising2DLambda.KacWard.PlaneLiftEndpointWinding
 import Ising2DLambda.KacWard.LiftedNonbacktracking
 import Ising2DLambda.KacWard.VertexIncidentEdgeTraversalEven
 import Mathlib.Tactic
@@ -27,10 +27,16 @@ theorem liftedWalkCoordinates_closed {L m : ℕ} [NeZero L]
     let col : ℕ → ℤ := fun j => (planeLift γ (Fin.ofNat (m + 2) j)).2
     row (m + 1) = row 0 ∧ col (m + 1) = col 0 := by
   dsimp only
-  have h := planeLiftIntegerBase_endpoint γ hγ
-  have hpoint : planeLiftIntegerBase γ (m + 1) = planeLiftIntegerBase γ 0 := by
-    simpa [hh, hv, windingShift, Prod.add_def] using h
-  exact ⟨congrArg Prod.fst hpoint, congrArg Prod.snd hpoint⟩
+  have hlast : Fin.ofNat (m + 2) (m + 1) = Fin.last (m + 1) := by
+    apply Fin.ext
+    simp [Fin.ofNat]
+  have hzero : Fin.ofNat (m + 2) 0 = 0 := by
+    apply Fin.ext
+    simp [Fin.ofNat]
+  have h := planeLift_endpoint_winding γ hγ
+  rw [hh, hv, mul_zero] at h
+  rw [hlast, hzero, h]
+  exact ⟨add_zero _, add_zero _⟩
 
 /-- 実際の閉歩道の持ち上げ座標は、各辺で単位格子歩を進む。 -/
 theorem liftedWalkCoordinates_unit {L m : ℕ}
