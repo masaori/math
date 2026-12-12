@@ -16797,7 +16797,6 @@ p&\in\mathcal D_{m_{\mathcal D}}&&\bigl(\because\ \blkref{def_fixed_point_free_i
 \end{aligned}`),
                           paragraph(["基準列が全元を含むので、置換の外延性から次の等号を得る。"]),
                           displayMath(String.raw`\varphi_{w'}=t_{a,b}\circ\varphi_w\qquad\bigl(\because\ \text{全ての }j_k\text{ での上記等号と基準列の完全性}\bigr)`),
-                          paragraph(["したがって、"]),
                           displayMath(String.raw`\begin{aligned}
 \varepsilon(w')&=\operatorname{sgn}(\varphi_{w'})&&\bigl(\because\ \blkref{def_matching_word_sign}\bigr)\\
  &=\operatorname{sgn}(t_{a,b}\circ\varphi_w)&&\bigl(\because\ \text{上で得た置換の等号}\bigr)\\
@@ -64294,15 +64293,9 @@ const chapter_algebraic_eigenvalue = defineSection({
                       statement: [
                         paragraph([
                           math(String.raw`\xi\in\overline{\mathbb{Q}}`),
-                          "（",
-                          ref("def_algebraic_numbers"),
-                          "）を任意に取り、",
-                          ref("def_shift_matrix"),
-                          " のシフト行列 ",
+                          " を任意に取り、シフト行列 ",
                           math(String.raw`U\in\mathrm{Mat}_{R_L}(\mathbb{Z}[x])`),
-                          " を ",
-                          ref("def_qbar_matrix_eval"),
-                          " で運んだ行列 ",
+                          " を代数的数へ評価した行列 ",
                           math(String.raw`\mathrm{Ev}_{\xi}(U)\in\mathrm{Mat}_{R_L}(\overline{\mathbb{Q}})`),
                           " を考える。",
                           math(String.raw`z\in\overline{\mathbb{Q}}`),
