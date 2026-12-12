@@ -82663,8 +82663,7 @@ s(j')-s(j)
 \qquad
 \sum_{k=1}^{m}\delta_{\mathrm{col}}(\vec e_k)=L\,w_{\mathrm h}(\gamma)`),
                                    paragraph([
-                                     "が成り立つ。変位は ", ref("def_plane_displacement"),
-                                     "、整数巻き付き数は ", ref("def_directed_winding_numbers"), " である。",
+                                     "が成り立つ。",
                                    ]),
                                  ],
                                  proof: [
@@ -82832,7 +82831,7 @@ s(j')-s(j)
                         math(String.raw`v`), " に等しいものの総数は偶数である。すなわち",
                       ]),
                       displayMath(String.raw`\left(\sum_{k=1}^{m}\bigl(\mathbf1_{\operatorname{src}(\vec e_k)=v}+\mathbf1_{\operatorname{tgt}(\vec e_k)=v}\bigr)\right)\bmod2=0`),
-                      paragraph(["向き付き辺の始点と終点は ", ref("def_oriented_edge_endpoints"), " による。端点は重複を保って数えるため、ループ辺も二回寄与する。"]),
+                      paragraph(["端点は重複を保って数えるため、ループ辺も二回寄与する。"]),
                     ],
                     proof: [
                       paragraph(["閉性により、各辺の終点は次の辺の始点であり、末辺の終点は始辺の始点である（", ref("def_closed_nonbacktracking_walk"), "。隣り合う二項は ", math(String.raw`\vec e_{k+1}\in\operatorname{Next}(\vec e_k)`), "（", ref("def_nonbacktracking_edge_sequence"), "）を満たし、", ref("def_nonbacktracking_successors"), " により ", math(String.raw`\operatorname{tgt}(\vec e_k)=\operatorname{src}(\vec e_{k+1})`), " である）。したがって巡回添字の付け替えで"]),
