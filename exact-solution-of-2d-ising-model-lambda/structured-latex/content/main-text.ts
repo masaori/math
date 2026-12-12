@@ -85924,17 +85924,16 @@ N_{r,c}^{\rightarrow}(\gamma)\bmod 2
                     ],
                     statement: [
                       paragraph([
-                        "整数巻き付き数（", ref("def_directed_winding_numbers"), "）が ",
+                        "整数巻き付き数が ",
                         math(String.raw`w_{\mathrm h}(\gamma)=w_{\mathrm v}(\gamma)=0`),
                         " である任意の閉じた非後退辺列 ", math(String.raw`\gamma`),
-                        "（", ref("def_closed_nonbacktracking_walk"), "）と任意の整数 ",
+                        " と任意の整数 ",
                         math(String.raw`r,c\in\mathbb Z`), " について",
                       ]),
                       displayMath(String.raw`N_{r,c}^{\rightarrow}(\gamma)+N_{r+1,c}^{\rightarrow}(\gamma)
 \equiv H_{r+1,c}(\gamma)\pmod 2`),
                       paragraph([
-                        "が成り立つ（", ref("def_right_ray_vertical_crossing_count"), "、",
-                        ref("def_horizontal_edge_traversal_count"), "）。したがって、上下に隣り合う二つの単位正方形の",
+                        "が成り立つ。したがって、上下に隣り合う二つの単位正方形の",
                         "交差数の奇偶が異なることと、二つの正方形が共有する横辺の通過回数が奇数であることは同値である。",
                       ]),
                     ],
@@ -85980,7 +85979,9 @@ X&=U_0(s)+D_0(s)
                         math(String.raw`\{(r+1,c),(r+1,c+1)\}`), " である。それぞれの項数は定義により ",
                         math(String.raw`N_{r,c}^{\rightarrow}(\gamma)`), "、",
                         math(String.raw`N_{r+1,c}^{\rightarrow}(\gamma)`), "、",
-                        math(String.raw`H_{r+1,c}(\gamma)`), " である。ゆえに",
+                        math(String.raw`H_{r+1,c}(\gamma)`), " である（",
+                        ref("def_right_ray_vertical_crossing_count"), "、",
+                        ref("def_horizontal_edge_traversal_count"), "）。ゆえに",
                       ]),
                       displayMath(String.raw`\begin{aligned}
 N_{r,c}^{\rightarrow}(\gamma)+N_{r+1,c}^{\rightarrow}(\gamma)+H_{r+1,c}(\gamma)
