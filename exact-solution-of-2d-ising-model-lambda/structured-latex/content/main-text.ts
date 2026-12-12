@@ -90402,11 +90402,10 @@ G^{\gamma}_{s+1}-G^{\gamma}_s
                     verification: ["sagemath/check/parallel-staircase-transverse-width"],
                     statement: [
                       paragraph([
-                        "正の平行階段（", ref("def_winding_parallel_staircase"), "）について ",
+                        "正の平行階段について ",
                         math(String.raw`A:=w_{\mathrm h}(\gamma)w_{\mathrm v}(\gamma)\in\mathbb Z`),
                         " と置く。任意の基点 ", math(String.raw`Q\in\mathbb Z\times\mathbb Z`),
-                        " と任意の ", math(String.raw`s\in\{0,\ldots,n_{\parallel}\}`), " に対し、横断座標（",
-                        ref("def_winding_transverse_coordinate"), "）は",
+                        " と任意の ", math(String.raw`s\in\{0,\ldots,n_{\parallel}\}`), " に対し、横断座標は",
                       ]),
                       displayMath(String.raw`-L|A|\ \le\ \kappa_{\gamma}(Q+G^{\gamma}_s)-\kappa_{\gamma}(Q)\ \le\ 0`),
                       paragraph([
@@ -90414,8 +90413,7 @@ G^{\gamma}_{s+1}-G^{\gamma}_s
                       ]),
                       displayMath(String.raw`\kappa_{\gamma}(Q)-L|A|>K_{\max}(\gamma)`),
                       paragraph([
-                        "を満たすなら、平行階段の全頂点は周期延長した平面持ち上げ（",
-                        ref("def_periodic_plane_lift"), "）の整数帯より上にあり、任意の ",
+                        "を満たすなら、平行階段の全頂点は周期延長した平面持ち上げの整数帯より上にあり、任意の ",
                         math(String.raw`s\in\{0,\ldots,n_{\parallel}\}`), " と任意の ",
                         math(String.raw`k\in\mathbb Z`), " について",
                       ]),
