@@ -85347,9 +85347,7 @@ P_k(\gamma):=P_{k-1}(\gamma)+\bigl(\delta_{\mathrm{row}}(\vec e_k),\,\delta_{\ma
                       ]),
                       displayMath(String.raw`P_k(\gamma)=\Bigl(s(i'_k)+L\sum_{t=1}^{k}c_{\mathrm v}(\vec e_t)(1-2d_t),\ \ s(j'_k)+L\sum_{t=1}^{k}c_{\mathrm h}(\vec e_t)(1-2d_t)\Bigr)`),
                       paragraph([
-                        "が成り立つ。持ち上げは ", ref("def_plane_lift"),
-                        "、切断線指示値は ", ref("def_seam_parities"),
-                        " である。すなわち、持ち上げ点の各座標は、その時点の頂点の代表座標と ",
+                        "が成り立つ。すなわち、持ち上げ点の各座標は、その時点の頂点の代表座標と ",
                         math(String.raw`L`), " の整数倍だけしか違わない。",
                       ]),
                     ],
