@@ -64270,9 +64270,7 @@ const chapter_algebraic_eigenvalue = defineSection({
                           math(String.raw`z\in\overline{\mathbb{Q}}`),
                           " が ",
                           math(String.raw`\mathrm{Ev}_{\xi}(U)`),
-                          " の固有値（",
-                          ref("def_qbar_eigenvalue"),
-                          "）ならば",
+                          " の固有値ならば",
                         ]),
                         displayMath(String.raw`z\in\mu_{L}`),
                         paragraph([
