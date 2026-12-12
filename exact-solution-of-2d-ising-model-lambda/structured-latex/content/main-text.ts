@@ -50348,11 +50348,7 @@ b(\sigma)
                         paragraph([
                           "配位 ",
                           math(String.raw`\sigma\in\Sigma_L`),
-                          " を固定する（",
-                          ref("def_configuration"),
-                          "）。以下の式で使う行内・行間の破れ数は ",
-                          ref("def_intra_row_broken_count"),
-                          " の定義による。",
+                          " を固定する。",
                         ]),
                         displayMath(String.raw`\begin{aligned}
 \prod_{i\in\mathbb{Z}/L\mathbb{Z}}T_{\rho_i(\sigma),\,\rho_{i+_{\mathbb{Z}/L\mathbb{Z}}\bar1}(\sigma)}
