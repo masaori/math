@@ -53231,10 +53231,6 @@ S'(\tau'')=S^{[k]}(\tau)
                       verification: ["sagemath/check/row-shift-minimal-period"],
                       statement: [
                         paragraph([
-                          ref("def_row_configuration"),
-                          " の行配位と ",
-                          ref("def_row_config_shift"),
-                          " の巡回シフトを用いる。",
                           "任意の ",
                           math(String.raw`a,b\in\mathbb{N}`),
                           " と任意の ",
@@ -53320,8 +53316,6 @@ S^{[(a+1)+b]}(\tau)
                       verification: ["sagemath/check/row-shift-minimal-period"],
                       statement: [
                         paragraph([
-                          ref("def_row_configuration"),
-                          " に従い、",
                           "任意の ",
                           math(String.raw`\tau\in R_L`),
                           " と任意の ",
@@ -53475,8 +53469,6 @@ S^{[e\,(q+1)]}(\tau)
                   verification: ["sagemath/check/row-shift-minimal-period"],
                   statement: [
                     paragraph([
-                      ref("def_row_configuration"),
-                      " に従い、",
                       "任意の ",
                       math(String.raw`\tau\in R_L`),
                       " について、",
