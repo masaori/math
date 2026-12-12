@@ -63635,14 +63635,12 @@ const chapter_algebraic_eigenvalue = defineSection({
 &=z^{\,m}-\bigl(\kappa(1)\bigr)(\xi)
 &&(\because\ \text{代入は加法についての逆元を逆元へ送ること})\\
 &=z^{\,m}-1
-&&(\because\ \blkref{def_constant_polynomial}\ \text{により}\ \kappa(1)\ \text{は定数多項式}\ 1\ \text{であること})
+&&(\because\ \blkref{def_constant_polynomial}\ \text{により}\ \kappa(1)\ \text{は定数多項式}\ 1\ \text{であること})\\
+&=0
+&&(\because\ \text{仮定})
 \end{aligned}`),
+                        displayMath(String.raw`z^{\,m}=1\qquad(\because\ z^{\,m}-1=0\ \text{の移項})`),
                         paragraph([
-                          "したがって ",
-                          math(String.raw`z^{\,m}-1=0`),
-                          " であり、",
-                          math(String.raw`z^{\,m}=1`),
-                          " である。",
                           math(String.raw`z\in\overline{\mathbb{Q}}`),
                           " なので、",
                           ref("def_root_of_unity_set"),
@@ -64344,8 +64342,6 @@ const chapter_algebraic_eigenvalue = defineSection({
                           math(String.raw`v\in V_{R_L}`),
                           " が存在する（",
                           ref("def_qbar_eigenvector"),
-                          "、",
-                          ref("def_qbar_vector"),
                           "）。この ",
                           math(String.raw`v`),
                           " を 1 つ固定する。",
