@@ -34,9 +34,8 @@
 #   本文の主張は任意の L と任意の (xi, z) についてのものなので、有限個で確かめたことは証明ではない。
 
 import os
-import sys
 
-_dir = os.path.dirname(os.path.abspath(sys.argv[0]))
+_dir = os.path.dirname(os.path.abspath(__file__))
 load(os.path.join(_dir, '..', '..', '_shared', 'defs.sage'))
 
 
