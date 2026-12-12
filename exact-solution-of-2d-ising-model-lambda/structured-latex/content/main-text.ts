@@ -84962,10 +84962,9 @@ c_{k+1}&=c_k&&\bigl(\because\ \blkref{claim_vertex_simple_boundary_distinct_pass
                     ],
                     statement: [
                       paragraph(["任意の ", math(String.raw`L\ge1`), " と閉じた非後退辺列 ",
-                        math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), " を取る（",
-                        ref("def_closed_nonbacktracking_walk"), "。各項は ", math(String.raw`\vec E_L`), " の元で、", ref("def_oriented_edges"), "）。接触対数（", ref("def_contact_pair_count"), "）と横・縦切断線偶奇が零なら、"]),
+                        math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), " を取る。接触対数と横・縦切断線偶奇が零なら、"]),
                       displayMath(String.raw`w_{\mathrm h}(\gamma)=0,\qquad w_{\mathrm v}(\gamma)=0\quad\text{in }\mathbb Z`),
-                      paragraph(["が成り立つ。巻き付き数は ", ref("def_directed_winding_numbers"), " による。"]),
+                      paragraph(["が成り立つ。"]),
                     ],
                     proof: [
                       paragraph([ref("claim_height_one_boundary_signed_walk"), " により、高さ一のセル集合 ",
