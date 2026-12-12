@@ -96064,7 +96064,7 @@ P(\mathcal D_\tau,T_P)&=P
                       "Ising2DLambda.KacWard.localPairingMatching_recovers_local_mate_from_necSuf",
                     ],
                     statement: [
-                      paragraph([ref("claim_local_pairing_matching_construction"), " の辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、選択辺 ", math(String.raw`P\subseteq E_L`), "（", ref("def_lattice"), "）、局所対合 ", math(String.raw`\kappa`), " と、構成した完全マッチング ", math(String.raw`\mathcal D_\tau`), " を取る。任意の向き付き辺 ", math(String.raw`\vec e\in H(P)\subseteq\vec E_L`), "（", ref("def_oriented_edges"), "）について、", ref("claim_perfect_matching_involution"), " の相手写像を ", math(String.raw`\operatorname{mate}_{\mathcal D_\tau}`), " と書けば、"]),
+                      paragraph([ref("claim_local_pairing_matching_construction"), " の辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、選択辺 ", math(String.raw`P\subseteq E_L`), "、局所対合 ", math(String.raw`\kappa`), " と、構成した完全マッチング ", math(String.raw`\mathcal D_\tau`), " を取る。任意の向き付き辺 ", math(String.raw`\vec e\in H(P)\subseteq\vec E_L`), " について、相手写像を ", math(String.raw`\operatorname{mate}_{\mathcal D_\tau}`), " と書けば、"]),
                       displayMath(String.raw`\operatorname{mate}_{\mathcal D_\tau}(\vec e)=\kappa(\vec e).`),
                       paragraph(["端点番号を区別した向き付き辺の等式なので、辺長一でも成立する。"]),
                     ],
@@ -96073,7 +96073,7 @@ P(\mathcal D_\tau,T_P)&=P
                       displayMath(String.raw`\begin{aligned}
 \operatorname{mate}_{\mathcal D_\tau}(\vec e)
 &=\tau(\vec e)&&\bigl(\because\ \blkref{claim_local_pairing_matching_construction}\text{ の相手写像は }\tau\bigr)\\
-&=\kappa(\vec e)&&\bigl(\because\ \vec e\in H(P)\text{ に対する }\tau\text{ の選択辺の場合分け（非選択辺の値は }\blkref{def_edge_reversal}\text{ の反転）}\bigr).
+&=\kappa(\vec e)&&\bigl(\because\ \vec e\in H(P)\text{ に対する }\tau\text{ の選択辺の場合分け}\bigr).
 \end{aligned}`),
                     ],
                   },
