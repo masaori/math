@@ -64125,13 +64125,9 @@ const chapter_algebraic_eigenvalue = defineSection({
                   statement: [
                     paragraph([
                       math(String.raw`\xi\in\overline{\mathbb{Q}}`),
-                      "（",
-                      ref("def_algebraic_numbers"),
-                      "）と ",
+                      " と ",
                       math(String.raw`A\in\mathrm{Mat}_{R_L}\bigl(\mathbb{Z}[x]\bigr)`),
-                      "（",
-                      ref("def_matrix_over_row_configs"),
-                      "）と、",
+                      " と、",
                       math(String.raw`k\ge1`),
                       " を満たす整数 ",
                       math(String.raw`k`),
