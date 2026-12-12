@@ -95529,7 +95529,7 @@ c_D(-1)^{|T|}
                       paragraph(["が成り立つ。", math(String.raw`L=1`), " で同じ二元集合が両条件を満たす場合も、対に付けた標識によってどちらの条件を使うかが決まる。"]),
                     ],
                     proof: [
-                      paragraph(["項の符号因子を除いた二つの有限積を ", math(String.raw`A:=\prod_{p\in E_D\setminus T}\mathsf L_p`), "、", math(String.raw`B:=\prod_{p\in T}\mathsf S_p`), " と置く。項が零でないので ", math(String.raw`A\ne0`), " かつ ", math(String.raw`B\ne0`), " である（多項式の零積性）。したがって両有限積の各因子も零でない（零因子がないこと）。", ref("def_tagged_matching_contributions"), " により、各対の条件が偽なら対応する寄与は零になる（定数埋込み ", math(String.raw`C`), " は ", ref("def_qbar_constant_embedding"), "。寄与の中の ", "係数 ", math(String.raw`\ell_{\vec e,\vec f},q_{\vec e,\vec f}`), " は ", ref("def_gauged_terminal_matrix"), " の重み ", math(String.raw`w_{\vec e,\vec f}`), " と ", ref("def_rotation_phase"), " の回転位相 ", math(String.raw`\rho`), " から作られ、", math(String.raw`\ell_{\vec e,\vec f}`), " は ", math(String.raw`\vec f=\iota(\vec e)`), "（", ref("def_edge_reversal"), "）のとき、", math(String.raw`q_{\vec e,\vec f}`), " は ", math(String.raw`\operatorname{src}(\vec f)=\operatorname{src}(\vec e),\ \vec f\ne\vec e`), "（", ref("def_oriented_edge_endpoints"), "）のときにだけ零でありうる）。ゆえに"]),
+                      paragraph(["項の符号因子を除いた二つの有限積を ", math(String.raw`A:=\prod_{p\in E_D\setminus T}\mathsf L_p`), "、", math(String.raw`B:=\prod_{p\in T}\mathsf S_p`), " と置く。項が零でないので ", math(String.raw`A\ne0`), " かつ ", math(String.raw`B\ne0`), " である（多項式の零積性）。したがって両有限積の各因子も零でない（零因子がないこと）。", ref("def_tagged_matching_contributions"), " により、各対の条件が偽なら対応する寄与は零になる（定数埋込み ", math(String.raw`C`), " は ", ref("def_qbar_constant_embedding"), "）。ゆえに"]),
                       displayMath(String.raw`\begin{aligned}
 \mathsf L_{\vec e,\vec f}\ne0
 &\Longrightarrow \ell_{\vec e,\vec f}\ne0
