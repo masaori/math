@@ -107122,7 +107122,7 @@ b
                 statement: [
                   paragraph([
                     math(String.raw`(\lambda_L)_{L\ge1}`), " を ", math(String.raw`\Lambda_{\mathbb Q}`),
-                    " の Cauchy 列とする（", ref("def_rational_log_order_group_cauchy_sequence"), "）。",
+                    " の Cauchy 列とする。",
                     "その実現像 ", math(String.raw`\rho_{\mathbb R}(\lambda_L)`),
                     " は実数の Cauchy 列であり、ある ", math(String.raw`I\in\mathbb R`),
                     " に収束する。とくに ", math(String.raw`q\in\mathbb Q`), "、",
@@ -107198,7 +107198,8 @@ b
 \end{aligned}`),
                   paragraph([
                     "である。よって ", math(String.raw`\varepsilon\ne0`), " である。",
-                    "Cauchy 条件をこの ", math(String.raw`\varepsilon`), " に適用すると、",
+                    ref("def_rational_log_order_group_cauchy_sequence"),
+                    " の Cauchy 条件をこの ", math(String.raw`\varepsilon`), " に適用すると、",
                     "ある ", math(String.raw`N\ge1`), " について、すべての ",
                     math(String.raw`L,M\ge N`), " で",
                   ]),
