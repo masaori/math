@@ -89,3 +89,5 @@ def period_turning_cases():
                         yield dict(m=m, L=L, P=tuple(P), B=B, D=D, edges=edges,
                                    table=table, turns=turns, internal=internal, k=k,
                                    points=points, u=u)
+
+_period_turning_rows = list(period_turning_cases())

@@ -1,5 +1,5 @@
 # 対象ラベル: claim_periodic_plane_lift_step_displacement
-load('sagemath/check/periodic-plane-lift-period-turning/_prelude.sage')
+load('sagemath/check/periodic-plane-lift-period-turning/construction.sage')
 _step_displacement_dir = Path('sagemath/check/periodic-plane-lift-step-displacement').resolve()
 for filename in (
     'check_base_representative.sage',

@@ -1,7 +1,7 @@
 # 対象ラベル: claim_periodic_plane_lift_step_displacement
 # 帰属: 有限集合と任意精度の整数。浮動小数点は使わない。
 if '_period_turning_rows' not in globals():
-    load('sagemath/check/periodic-plane-lift-period-turning/_prelude.sage')
+    load('sagemath/check/periodic-plane-lift-period-turning/construction.sage')
 # 式ペア: tilde P_m = P_0+B
 checked = 0
 for row in _period_turning_rows:
