@@ -99815,13 +99815,13 @@ y^L
                 ],
                 statement: [
                   paragraph([
-                    "辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " に対し、向き付き辺（", ref("def_oriented_edges"), "）の終点と方向番号を取る写像",
+                    "辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " に対し、向き付き辺の終点と方向番号を取る写像",
                   ]),
                   displayMath(String.raw`\vec E_L\longrightarrow V_L\times\mathbb Z/4\mathbb Z,\qquad
 \vec e\longmapsto(\operatorname{tgt}(\vec e),\operatorname{dir}(\vec e))`),
                   paragraph([
                     "は全単射である。終点と方向番号は ", ref("def_oriented_edge_endpoints"), " と ",
-                    ref("def_oriented_edge_direction"), " に従い、", math(String.raw`V_L`), " は ", ref("def_lattice"), " の頂点集合である。",
+                    ref("def_oriented_edge_direction"), " に従う。",
                   ]),
                 ],
                 proof: [
