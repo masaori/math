@@ -63947,13 +63947,9 @@ const chapter_algebraic_eigenvalue = defineSection({
                       statement: [
                         paragraph([
                           math(String.raw`\xi\in\overline{\mathbb{Q}}`),
-                          "（",
-                          ref("def_algebraic_numbers"),
-                          "）と ",
+                          " と ",
                           math(String.raw`A,B\in\mathrm{Mat}_{R_L}\bigl(\mathbb{Z}[x]\bigr)`),
-                          "（",
-                          ref("def_matrix_over_row_configs"),
-                          "）を任意に取る。このとき",
+                          " を任意に取る。このとき",
                         ]),
                         displayMath(
                           String.raw`\mathrm{Ev}_{\xi}(AB)=\mathrm{Ev}_{\xi}(A)\,\mathrm{Ev}_{\xi}(B)`,
