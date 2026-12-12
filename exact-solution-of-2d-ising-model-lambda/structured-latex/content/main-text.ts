@@ -106860,15 +106860,14 @@ d^{a,b}_{L,k,l}(\theta_1,\theta_2)&:=f_q(\theta_1,\theta_2)-f_q(t^{a,b}_{L,k,l})
                 statement: [
                   paragraph([
                     math(String.raw`(\lambda_L)_{L\ge1}`), " を ", math(String.raw`\Lambda_{\mathbb Q}`),
-                    " の任意の列とし（", ref("def_rational_log_order_group_sequence_lower_set"), "）、",
-                    math(String.raw`I\in\mathbb R`), " とする。", ref("def_rational_log_order_group_realization"),
-                    " の実現写像について、実数列 ", math(String.raw`\rho_{\mathbb R}(\lambda_L)`),
+                    " の任意の列とし、",
+                    math(String.raw`I\in\mathbb R`), " とする。実現写像について、実数列 ", math(String.raw`\rho_{\mathbb R}(\lambda_L)`),
                     " が ", math(String.raw`I`), " に収束すると仮定する。このとき",
                   ]),
                   displayMath(String.raw`\sup\{\rho_{\mathbb R}(\mu)\in\mathbb R\mid\mu\in A((\lambda_L)_{L\ge1})\}=I`),
                   paragraph([
                     "が成り立つ。", math(String.raw`A((\lambda_L)_{L\ge1})\subset\Lambda_{\mathbb Q}`),
-                    " は ", ref("def_rational_log_order_group_sequence_lower_set"), " の下組である。",
+                    " はこの列の下組である。",
                     "左辺の集合は空でなく、", math(String.raw`I`), " はその最小上界である。上限の存在に実数の完備性は使わない。",
                     "この主張は Ising の列に限らない。",
                   ]),
