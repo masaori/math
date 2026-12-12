@@ -86156,10 +86156,10 @@ V_{r,g}(\gamma)
                     ],
                     statement: [
                       paragraph([
-                        "整数巻き付き数（", ref("def_directed_winding_numbers"), "）が ",
+                        "整数巻き付き数が ",
                         math(String.raw`w_{\mathrm h}(\gamma)=w_{\mathrm v}(\gamma)=0`),
                         " である任意の閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
-                        "（", ref("def_closed_nonbacktracking_walk"), "）と任意の格子点 ",
+                        "と任意の格子点 ",
                         math(String.raw`(a,b)\in\mathbb Z\times\mathbb Z`), " について、",
                         math(String.raw`\mathbb N`), " の等式",
                       ]),
