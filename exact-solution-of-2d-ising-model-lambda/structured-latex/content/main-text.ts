@@ -106007,7 +106007,7 @@ B_q(\theta_1,\theta_2)
                 statement: [
                   paragraph([
                     "有理数 ", math(String.raw`q\in\mathbb Q`), "（", math(String.raw`0<q<1`),
-                    "）とスピン構造 ", math(String.raw`(a,b)\in\mathcal S`), "（", ref("def_spin_structures"), "）", " を固定する。",
+                    "）とスピン構造 ", math(String.raw`(a,b)\in\mathcal S`), " を固定する。",
                     ref("claim_dispersion_angle_log_continuous"), " の連続関数 ", math(String.raw`f_q:\mathbb R^2\to\mathbb R`),
                     " を使う。各辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), " と ",
                     math(String.raw`k,l\in\{0,\ldots,L-1\}`), " に対して",
@@ -106019,7 +106019,7 @@ t^{a,b}_{L,k,l}:=\bigl(h_L(k+a/2),h_L(l+b/2)\bigr)\in[0,2\pi]^2`),
 =\frac{1}{8\pi^2}\int_0^{2\pi}\!\int_0^{2\pi} f_q(\theta_1,\theta_2)\,d\theta_2\,d\theta_1`),
                   paragraph([
                     "が成り立つ。積分は ", ref("def_real_interval_integral"), " の区間積分、極限は ",
-                    ref("def_real_sequence_limit"), " の実数列の極限、", math(String.raw`\rho_{R\to\mathbb R}`), " は ", ref("def_real_algebraic_cut_realization"), " の実現写像である。",
+                    ref("def_real_sequence_limit"), " の実数列の極限である。",
                   ]),
                 ],
                 proof: [
@@ -106029,7 +106029,7 @@ t^{a,b}_{L,k,l}:=\bigl(h_L(k+a/2),h_L(l+b/2)\bigr)\in[0,2\pi]^2`),
                     math(String.raw`(\mathrm{rt}_{L,a}(k),\mathrm{rt}_{L,b}(l))\in E_{L,a}\times E_{L,b}`),
                     " であり、", ref("claim_twisted_mode_product_bijection"), " の全単射 ",
                     math(String.raw`\Theta_{L,a,b}`), " によるその唯一の逆像を ",
-                    math(String.raw`(\varpi^{a,b}_{L,k,l},\varsigma^{a,b}_{L,k,l})\in\mathcal U_a\times\mathcal W_b`), "（", ref("def_horizontal_twisted_modes"), " と ", ref("def_vertical_twisted_modes"), "）",
+                    math(String.raw`(\varpi^{a,b}_{L,k,l},\varsigma^{a,b}_{L,k,l})\in\mathcal U_a\times\mathcal W_b`),
                     " と書く。写像 ",
                     math(String.raw`\{0,\ldots,L-1\}\times\{0,\ldots,L-1\}\to\mathcal U_a\times\mathcal W_b,\ (k,l)\mapsto(\varpi^{a,b}_{L,k,l},\varsigma^{a,b}_{L,k,l})`),
                     " は、", ref("claim_complex_root_candidates_bijection"), " の二つの全単射の組 ",
@@ -106041,7 +106041,7 @@ t^{a,b}_{L,k,l}:=\bigl(h_L(k+a/2),h_L(l+b/2)\bigr)\in[0,2\pi]^2`),
 \frac{1}{L^2}\log_{\mathbb R}\left|\rho_{R\to\mathbb R}(Q_L^{a,b}(q))\right|
 &=\frac{1}{2L^2}\sum_{(\varpi,\varsigma)\in\mathcal U_a\times\mathcal W_b}
 \log_{\mathbb R}\rho_{R\to\mathbb R}(\Delta(q;\varpi,\varsigma))
-&&\bigl(\because\ \blkref{claim_dispersion_product_real_log_sum}\text{、}\Delta\text{ は }\blkref{def_dispersion_polynomial}\bigr)\\
+&&\bigl(\because\ \blkref{claim_dispersion_product_real_log_sum}\bigr)\\
 &=\frac{1}{2L^2}\sum_{k,l=0}^{L-1}
 \log_{\mathbb R}\rho_{R\to\mathbb R}(\Delta(q;\varpi^{a,b}_{L,k,l},\varsigma^{a,b}_{L,k,l}))
 &&\bigl(\because\ \blkref{claim_complex_root_candidates_bijection}\text{ と }\blkref{claim_twisted_mode_product_bijection}\text{ の全単射の合成による再添字付け}\bigr)\\
