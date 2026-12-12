@@ -64826,10 +64826,10 @@ z^{\,L+1}&=z^{L}\,z
                   statement: [
                     paragraph([
                       math(String.raw`A\in\mathrm{Mat}_{R_L}(\overline{\mathbb{Q}})`),
-                      "（", ref("def_qbar_matrix"), "）が ",
+                      " が ",
                       math(String.raw`A^L=I_L^{\overline{\mathbb{Q}}}`), " を満たし、",
-                      math(String.raw`v\in V_{R_L}`), "（", ref("def_qbar_vector"),
-                      "）であるとする。このとき、各 ", math(String.raw`z\in\mu_L`), " に対して ",
+                      math(String.raw`v\in V_{R_L}`),
+                      " であるとする。このとき、各 ", math(String.raw`z\in\mu_L`), " に対して ",
                       math(String.raw`u_z\in E_A(z)`), " を満たす列ベクトルの族 ",
                       math(String.raw`(u_z)_{z\in\mu_L}`), " が存在して、",
                     ]),
