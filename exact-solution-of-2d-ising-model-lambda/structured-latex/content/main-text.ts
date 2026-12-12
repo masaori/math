@@ -108305,7 +108305,7 @@ f^{\mathrm{per}}(q)
                 statement: [
                   paragraph([
                     "有理数 ", math(String.raw`q\in\mathbb Q`), "（", math(String.raw`0<q<1`), "）を取り、",
-                    ref("def_real_logarithm"), " の包含写像で ",
+                    "包含写像で ",
                     math(String.raw`r:=\iota_{\mathbb Q\to\mathbb R}(q)\in\mathbb R`), " と置き、",
                   ]),
                   displayMath(String.raw`I_q:=\frac{1}{8\pi^2}\int_0^{2\pi}\!\int_0^{2\pi}\log_{\mathbb R}\!\left[(1+r^2)^2-2r(1-r^2)(\cos\theta_1+\cos\theta_2)\right]d\theta_2\,d\theta_1\in\mathbb R`),
@@ -108313,11 +108313,10 @@ f^{\mathrm{per}}(q)
                     "と置く。被対数は ", ref("claim_dispersion_angle_log_continuous"), " の ",
                     math(String.raw`B_q(\theta_1,\theta_2)`), " であり、角 ",
                     math(String.raw`\theta_1,\theta_2\in[0,2\pi]`), " で正である。",
-                    "積分は ", ref("def_real_interval_integral"), " の区間積分である。",
-                    ref("def_open_square_free_entropy_density"), " の ", math(String.raw`\Psi^{\mathrm{op}}_L(q)\in\Lambda_{\mathbb Q}`), " と ",
-                    ref("def_rational_log_order_group_realization"), " の実現写像 ", math(String.raw`\rho_{\mathbb R}`),
+                    "積分は区間積分である。",
+                    "開境界正方形の自由エントロピー密度 ", math(String.raw`\Psi^{\mathrm{op}}_L(q)\in\Lambda_{\mathbb Q}`), " と実現写像 ", math(String.raw`\rho_{\mathbb R}`),
                     " について、実数列 ", math(String.raw`(\rho_{\mathbb R}(\Psi^{\mathrm{op}}_L(q)))_{L\ge1}`), " は ",
-                    ref("def_real_sequence_limit"), " の意味で ", math(String.raw`I_q`), " に収束する。",
+                    math(String.raw`I_q`), " に収束する。",
                   ]),
                 ],
                 proof: [
