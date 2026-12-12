@@ -73274,9 +73274,7 @@ b^{\mathrm{op}}_{a,b}(\tau_{+})
                           math(String.raw`b\ge1`),
                           " と、各 ",
                           math(String.raw`q\in\mathbb{Q}_{>0}`),
-                          " に対し、",
-                          ref("def_open_rectangle_partition_value_at_positive_rational"),
-                          " の値は",
+                          " に対し、開境界長方形の分配多項式の値は",
                         ]),
                         displayMath(String.raw`Z^{\mathrm{op}}_{a,b}(q)\le 2^{ab}\cdot(1+q)^{2ab}`),
                         paragraph([
