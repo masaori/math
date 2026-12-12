@@ -1412,7 +1412,7 @@ q
                               displayMath(String.raw`\begin{aligned}
 \lambda
 &=\log\bigl(\operatorname{rat}_{\Lambda}(\lambda)\bigr)
-&&\bigl(\because\ \blkref{claim_rational_log_surjective}\text{、}\log\text{ は }\blkref{def_rational_log}\text{、}\operatorname{rat}_{\Lambda}\text{ は }\blkref{def_rational_of_log}\bigr)\\
+&&\bigl(\because\ \blkref{claim_rational_log_surjective}\bigr)\\
 &=\log\bigl(\operatorname{rat}_{\Lambda}(\mu)\bigr)
 &&\bigl(\because\ \operatorname{rat}_{\Lambda}(\lambda)=\operatorname{rat}_{\Lambda}(\mu)\bigr)\\
 &=\mu
