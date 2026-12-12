@@ -100483,8 +100483,8 @@ G^{a,b,\kappa}_{\vec g,\vec f}
                 ],
                 statement: [
                   paragraph([
-                    "辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "（格子は ", ref("def_lattice"), "）、向き付き辺 ",
-                    math(String.raw`\vec e\in\vec E_L`), "（", ref("def_oriented_edges"), "）、方向番号 ",
+                    "辺長 ", math(String.raw`L\in\mathbb N_{\ge1}`), "、向き付き辺 ",
+                    math(String.raw`\vec e\in\vec E_L`), "、方向番号 ",
                     math(String.raw`\delta'\in\mathbb Z/4\mathbb Z`), " を任意に取る。",
                     "始点が ", math(String.raw`\operatorname{tgt}(\vec e)`), "、方向番号が ",
                     math(String.raw`\delta'`), " である向き付き辺 ",
@@ -100495,7 +100495,7 @@ G^{a,b,\kappa}_{\vec g,\vec f}
 \delta'\ne\operatorname{dir}(\vec e)+2\quad(\mathbb Z/4\mathbb Z).`),
                   paragraph([
                     "ここで ", math(String.raw`\operatorname{Next}`), " は ",
-                    ref("def_nonbacktracking_successors"), " に従い、", math(String.raw`\operatorname{dir}`), " は ", ref("def_oriented_edge_direction"), " の方向番号である。",
+                    ref("def_nonbacktracking_successors"), " に従う。",
                     "辺長一でも辺の番号と向きを区別する。実数体・複素数体は使わない。",
                   ]),
                 ],
