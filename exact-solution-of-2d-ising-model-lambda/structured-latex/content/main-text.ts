@@ -80911,8 +80911,9 @@ r<s,\ \operatorname{tgt}(\vec e_r)=\operatorname{tgt}(\vec e_s),\
                     ],
                     statement: [
                       paragraph([
-                        "任意の閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`), "（", ref("def_closed_nonbacktracking_walk"), "。", ref("def_nonbacktracking_edge_sequence"), " の辺列で、各 ", math(String.raw`\vec e_r`), " は ", ref("def_oriented_edges"), " の元、", math(String.raw`\vec e_{r+1}\in\operatorname{Next}(\vec e_r)`), " は ", ref("def_nonbacktracking_successors"), "）、", ref("def_index_pair_crossing"), " の意味で横断する添字 ", math(String.raw`k<l`),
-                        "、その共通の通過頂点 ", math(String.raw`v=\operatorname{tgt}(\vec e_k)\in V_L`), "（", ref("def_oriented_edge_endpoints"), "、", ref("def_lattice"), "）について",
+                        "任意の閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
+                        " と横断する添字 ", math(String.raw`k<l`),
+                        "、その共通の通過頂点 ", math(String.raw`v=\operatorname{tgt}(\vec e_k)\in V_L`), " について",
                       ]),
                       displayMath(String.raw`c(\gamma)+1=c_{\mathrm{sm}}(\gamma;k,l)+n_{v,0}(\gamma)+n_{v,1}(\gamma)`),
                       paragraph([
