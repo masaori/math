@@ -89455,8 +89455,8 @@ t_{\circ}(\gamma)
                       paragraph([
                         "任意の閉じた非後退辺列 ", math(String.raw`\gamma=(\vec e_1,\ldots,\vec e_m)`),
                         "（", ref("def_closed_nonbacktracking_walk"), "）について、通過の頂点が相異なる、すなわち ",
-                        math(String.raw`n_{\mathrm{ct}}(\gamma)=0`), "（", ref("def_contact_pair_count"),
-                        "）であり、かつ整数巻き付き数（", ref("def_directed_winding_numbers"), "）が",
+                        math(String.raw`n_{\mathrm{ct}}(\gamma)=0`),
+                        " であり、かつ整数巻き付き数が",
                       ]),
                       displayMath(String.raw`\bigl(w_{\mathrm h}(\gamma),\,w_{\mathrm v}(\gamma)\bigr)\ne(0,0)`),
                       paragraph([
