@@ -64032,15 +64032,10 @@ const chapter_algebraic_eigenvalue = defineSection({
                       statement: [
                         paragraph([
                           math(String.raw`\xi\in\overline{\mathbb{Q}}`),
-                          "（",
-                          ref("def_algebraic_numbers"),
-                          "）を任意に取る。",
-                          ref("def_identity_matrix"),
-                          " の単位行列 ",
+                          " を任意に取る。単位行列 ",
                           math(String.raw`I\in\mathrm{Mat}_{R_L}(\mathbb{Z}[x])`),
                           " と ",
-                          ref("def_qbar_identity_matrix"),
-                          " の単位行列 ",
+                          "単位行列 ",
                           math(String.raw`I^{\overline{\mathbb{Q}}}_L\in\mathrm{Mat}_{R_L}(\overline{\mathbb{Q}})`),
                           " について",
                         ]),
@@ -64048,9 +64043,7 @@ const chapter_algebraic_eigenvalue = defineSection({
                         paragraph([
                           "が成り立つ（",
                           math(String.raw`\mathrm{Ev}_{\xi}`),
-                          " は ",
-                          ref("def_qbar_matrix_eval"),
-                          "）。左辺と右辺は成分の型が違う 2 つの単位行列を結ぶ等式であり、同一視ではない。",
+                          " は成分ごとの評価）。左辺と右辺は成分の型が違う 2 つの単位行列を結ぶ等式であり、同一視ではない。",
                         ]),
                       ],
                       proof: [
