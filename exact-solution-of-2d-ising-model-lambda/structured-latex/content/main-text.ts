@@ -28456,15 +28456,11 @@ q
                           math(String.raw`p\in\mathcal{P}`),
                           " の ",
                           math(String.raw`\overline{\mathbb{Q}}`),
-                          " における根の集合（値の定義は ",
-                          ref("def_qbar_poly_evaluation"),
-                          "）を ",
+                          " における根の集合を ",
                           math(String.raw`R_p`),
                           " とする。有理数の包含写像で ",
                           math(String.raw`p`),
-                          " を ",
-                          ref("def_qbar_polynomial_ring"),
-                          " の代数的数係数多項式へ送っても零でなく、次数は変わらない。次数を ",
+                          " を代数的数係数へ送っても零でなく、次数は変わらない。次数を ",
                           math(String.raw`\deg p\in\mathbb{N}`),
                           " とすると、",
                           ref("claim_qbar_distinct_roots_card_bound"),
@@ -109525,7 +109521,7 @@ const chapter_fisher_zero_density = defineSection({
                           math(String.raw`\mathcal{F}_{L}\subset\overline{\mathbb{Q}}`),
                           "（",
                           ref("def_finite_lattice_fisher_zeros"),
-                          "、", ref("def_algebraic_numbers"), "）の有限部分集合 ",
+                          "）の有限部分集合 ",
                           math(String.raw`S\subset\mathcal{F}_{L}`),
                           " を任意に取る。このとき",
                         ]),
@@ -109550,7 +109546,7 @@ const chapter_fisher_zero_density = defineSection({
                           math(String.raw`\operatorname{Lift}^{F}(Z_L)\in\overline{\mathbb{Q}}[t]`),
                           "（",
                           ref("def_integer_polynomial_qbar_lift"),
-                          "、", ref("def_partition_polynomial"), "）、有限集合 ",
+                          "）、有限集合 ",
                           math(String.raw`S`),
                           "、上界 ",
                           math(String.raw`2L^{2}`),
@@ -109569,7 +109565,7 @@ const chapter_fisher_zero_density = defineSection({
                           math(String.raw`w\in S`),
                           " ならば ",
                           math(String.raw`\mathrm{aev}_{w}(\operatorname{Lift}^{F}(Z_L))=0`),
-                          " である（", ref("def_qbar_poly_evaluation"), "）。",
+                          " である。",
                           math(String.raw`S\subset\mathcal{F}_{L}`),
                           " より ",
                           math(String.raw`w\in\mathcal{F}_{L}`),
@@ -109578,7 +109574,7 @@ const chapter_fisher_zero_density = defineSection({
                         displayMath(String.raw`\begin{aligned}
 \mathrm{aev}_{w}\bigl(\operatorname{Lift}^{F}(Z_L)\bigr)
 &=\mathrm{Ev}^{F}_{w}(Z_L)
-&&(\because\ \blkref{def_qbar_polynomial_evaluation},\ \blkref{claim_integer_polynomial_qbar_lift_evaluation})\\
+&&(\because\ \blkref{claim_integer_polynomial_qbar_lift_evaluation})\\
 &=0
 &&(\because\ w\in\mathcal{F}_{L}\text{、}\ \blkref{def_finite_lattice_fisher_zeros})
 \end{aligned}`),
@@ -110218,7 +110214,7 @@ N_{L}(c,r)
                     paragraph([
                       ref("claim_qbar_finite_root_multiplicity_sum_le_coeff_bound"),
                       " を、多項式 ", math(String.raw`\operatorname{Lift}^{F}(Z_L)\in\overline{\mathbb{Q}}[t]`),
-                      "（", ref("def_integer_polynomial_qbar_lift"), "、", ref("def_partition_polynomial"), "）、有限集合 ",
+                      "（", ref("def_integer_polynomial_qbar_lift"), "）、有限集合 ",
                       math(String.raw`\mathcal{F}_{L}\cap D(c,r)`),
                       "（有限であることは ", ref("def_fisher_zero_count_in_rational_disc"),
                       " で見たとおり）、上界 ", math(String.raw`2L^{2}`),
