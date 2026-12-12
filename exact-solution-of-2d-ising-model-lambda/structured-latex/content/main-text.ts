@@ -69634,11 +69634,7 @@ const chapter_zero_pinching = defineSection({
                     ]),
                     displayMath(String.raw`q\notin\mathcal{F}_{L}`),
                     paragraph([
-                      "が成り立つ（",
-                      math(String.raw`\mathcal{F}_{L}`),
-                      " は ",
-                      ref("def_finite_lattice_fisher_zeros"),
-                      "）。すなわち、どの有限格子でも Fisher 零点の集合は正の有理数を 1 つも含まない。",
+                      "が成り立つ。すなわち、どの有限格子でも Fisher 零点の集合は正の有理数を 1 つも含まない。",
                       "「零点が正実軸に触れること」として述べる相転移は有限系では起きず、",
                       "格子を大きくしたときの零点の詰め寄りとしてだけ問える。これがこの章の出発点である。",
                     ]),
