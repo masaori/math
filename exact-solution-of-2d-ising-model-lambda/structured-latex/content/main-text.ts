@@ -90319,11 +90319,11 @@ K_{\max}(\gamma):=\max_{0\le r<m}\kappa_{\gamma}(P_r(\gamma))\in\mathbb Z`),
                     verification: ["sagemath/check/winding-parallel-staircase"],
                     statement: [
                       paragraph([
-                        "正の平行階段（", ref("def_winding_parallel_staircase"), "）について、任意の ",
+                        "正の平行階段について、任意の ",
                         math(String.raw`s\in\{0,\ldots,n_{\parallel}-1\}`), " に対し差 ",
                         math(String.raw`G^{\gamma}_{s+1}-G^{\gamma}_s`), " は ",
                         math(String.raw`(1,0),(-1,0),(0,1),(0,-1)`),
-                        " のいずれかであり、平行座標（", ref("def_winding_parallel_coordinate"), "）は",
+                        " のいずれかであり、平行座標は",
                       ]),
                       displayMath(String.raw`\operatorname{par}_{\gamma}(G^{\gamma}_{s+1})>
 \operatorname{par}_{\gamma}(G^{\gamma}_s)`),
